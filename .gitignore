@@ -1,0 +1,12 @@
+# Word 임시 파일
+~$*.docx
+
+# 렌더링 검수 산출물
+_qa_*/
+*.pdf
+page-*.png
+contact-*.png
+
+# Python 임시 파일
+__pycache__/
+*.pyc
