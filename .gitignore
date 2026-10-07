@@ -10,3 +10,7 @@ contact-*.png
 # Python 임시 파일
 __pycache__/
 *.pyc
+
+# 브라우저 검수 산출물
+.playwright-cli/
+output/playwright/
