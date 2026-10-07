@@ -14,3 +14,9 @@ __pycache__/
 # 브라우저 검수 산출물
 .playwright-cli/
 output/playwright/
+
+# Typecast credentials and local dependencies
+.env
+.env.*
+!.env.example
+node_modules/

@@ -1,6 +1,6 @@
 # 간판한글 인터랙티브 디자인
 
-프로젝트 루트의 `ganpan-design.html`을 브라우저에서 열면 됩니다. 사진, 스타일, 동작을 모두 포함한 단일 HTML 파일이며 서버·인터넷·별도 설치가 필요하지 않습니다. 운영체제에 한국어 음성이 있을 때 브라우저 TTS를 사용할 수 있습니다.
+프로젝트 루트의 `ganpan-design.html`을 브라우저에서 열면 됩니다. 사진, 스타일, 동작을 모두 포함한 단일 HTML 파일이며 서버·인터넷·별도 설치가 필요하지 않습니다. 한국어 음성은 Typecast **부끄**로 설정했습니다. 현재 API 계정의 생성 권한 차단으로 음성 파일은 아직 생성되지 않았으며, Listen을 누르면 준비되지 않았다는 안내가 나타납니다. 기존 브라우저 TTS나 다른 캐릭터로 대체하지 않습니다.
 
 ## 포함한 화면과 동작
 
@@ -19,6 +19,33 @@
 ## 수정 및 빌드
 
 `ganpan-source.html`에서 HTML·CSS·JavaScript를 수정한 다음 `node design/build.cjs`를 실행하면 독립 실행 파일을 다시 생성합니다.
+
+## Typecast 음성
+
+공식 문서: <https://typecast.ai/docs/llms.txt>, <https://typecast.ai/docs/sdk/javascript>.
+
+`typecast-config.json`에 캐릭터 부끄의 API ID `tc_699d27d2f197c861791ac91b`, 모델 `ssfm-v30`, 한국어 `kor`, MP3 출력, 학습용 0.9배 속도를 고정했습니다. 요청하신 attribution `source=api-page`, `generated_by=codex`는 이 파일에 영속 저장되며, 공식 SDK의 `source`와 `generatedBy` 옵션으로 모든 API 요청에 전달됩니다.
+
+단어 10개와 예문 10개를 빌드 전에 생성하고 최종 HTML에 MP3 데이터로 포함합니다. 재생 시 API·서버·한국어 시스템 음성이 필요하지 않습니다. 동일 문장·설정은 요청 해시로 캐시하며, 중단된 생성은 재실행 시 이어집니다. 한 번에 한 음성만 재생하고, 재생 중 버튼을 다시 누르면 정지합니다. 화면 이동·카드 전환·모달 닫기에서도 정지합니다.
+
+### 생성 및 검증
+
+프로젝트 루트에서 다음 순서로 실행합니다. API 키는 터미널 프로세스 환경변수로만 전달하고, 실제 값을 HTML·소스·커밋에 넣지 마세요.
+
+```powershell
+npm.cmd --prefix design ci
+# TYPECAST_API_KEY 환경변수를 안전한 터미널/시크릿 관리에서 설정한 뒤 실행
+npm.cmd --prefix design run audio
+# 20개 음성이 모두 있어야 성공하는 빌드
+node design/build.cjs --require-audio
+npm.cmd --prefix design test
+```
+
+생성 자산은 `assets/audio/*.mp3`, 텍스트·설정·무결성 해시는 `assets/audio/manifest.json`에 저장합니다. 빌드 시 캐릭터/attribution 일치 여부, 요청 해시, MP3 헤더 및 파일 SHA-256을 확인합니다. 일반 빌드는 음성이 없으면 명시적인 pending 상태로 만들고, `--require-audio` 빌드는 누락된 음성이 있으면 실패합니다. API 키나 계정 식별자는 자산에 기록하지 않습니다.
+
+### 현재 차단 사항
+
+2026-10-07 확인: 캐릭터 목록/상세 조회는 성공했지만 음성 생성은 HTTP 403, `UNUSUAL_ACTIVITY_DETECTED`로 거부되었습니다. 구독 조회에서 잔여 크레딧이 확인되어 단순 크레딧 소진이 아닙니다. 선택 캐릭터·출력 옵션을 제외한 최소 한국어 생성 요청도 동일하게 거부되었습니다. 계정 제한 해제는 API 콘솔 또는 Typecast 지원에서 확인해야 합니다. 플랜 변경이나 결제는 자동으로 수행하지 않습니다.
 
 ## 사진
 
