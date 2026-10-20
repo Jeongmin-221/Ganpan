@@ -4,10 +4,21 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+enum RecognitionPhase {
+  idle,
+  preparing,
+  listening,
+  recognizing,
+  completed,
+  error,
+}
+
 /// Shared device engine. Latest request wins; the persisted speed scale is unchanged.
 class VoiceService extends ChangeNotifier {
   final FlutterTts tts = FlutterTts();
-  final SpeechToText stt = SpeechToText();
+  final SpeechToText stt;
+  VoiceService({SpeechToText? recognition})
+    : stt = recognition ?? SpeechToText();
   String transcript = '',
       status = 'Korean audio uses your device voice.',
       activeText = '';
@@ -39,6 +50,11 @@ class VoiceService extends ChangeNotifier {
   }
 
   int _generation = 0;
+  int get activityGeneration => _generation;
+  RecognitionPhase recognitionPhase = RecognitionPhase.idle;
+  int recognitionSerial = 0;
+  String finalTranscript = '';
+  Timer? _recognitionDeadline;
   bool _recognitionActive = false, _disposed = false, _cancelMicPending = false;
   Future<void> _queue = Future.value();
   Timer? _watchdog;
@@ -78,6 +94,8 @@ class VoiceService extends ChangeNotifier {
     }
     if (!force && active(text) && activeLocale == locale) return stop();
     final id = ++_generation;
+    _recognitionDeadline?.cancel();
+    recognitionPhase = RecognitionPhase.idle;
     _watchdog?.cancel();
     _cancelMicPending = _cancelMicPending || _recognitionActive || listening;
     _recognitionActive = false;
@@ -250,6 +268,9 @@ class VoiceService extends ChangeNotifier {
     if (_disposed || listening || (_recognitionActive && busy)) return;
     _watchdog?.cancel();
     final generation = ++_generation;
+    _recognitionDeadline?.cancel();
+    recognitionPhase = RecognitionPhase.preparing;
+    finalTranscript = '';
     busy = true;
     speaking = false;
     activeText = '';
@@ -260,32 +281,45 @@ class VoiceService extends ChangeNotifier {
     try {
       await _bounded(tts.stop());
       if (_stale(generation)) return;
-      final ready = await stt.initialize(
-        onStatus: (s) {
-          if (!_recognitionActive || _stale(generation)) return;
-          listening = s == 'listening';
-          if (s == 'done' || s == 'notListening') {
-            status = transcript.isEmpty
-                ? 'No speech recognized. Try again in a quiet place.'
-                : 'Recognition complete.';
-          }
-          _notify();
-        },
-        onError: (e) {
-          if (!_recognitionActive || _stale(generation)) return;
-          listening = false;
-          final code = e.errorMsg.toLowerCase();
-          status =
-              code.contains('permission') ||
-                  code.contains('not_allowed') ||
-                  code.contains('audio') && code.contains('denied')
-              ? 'Microphone permission denied. Enable it in device settings.'
-              : 'Speech recognition failed (${e.errorMsg}). Check your connection and try again.';
-          _notify();
-        },
-      );
+      void onStatus(String s) {
+        if (!_recognitionActive || _stale(generation)) return;
+        listening = s == 'listening';
+        if (listening) recognitionPhase = RecognitionPhase.listening;
+        if (s == 'done' || s == 'notListening') {
+          // A platform may report notListening before its final words.
+          // Keep the session alive; only onResult commits a transcript.
+          recognitionPhase = RecognitionPhase.recognizing;
+          status = 'Recognizing…';
+          _waitForFinal(generation);
+        }
+        _notify();
+      }
+
+      void onError(dynamic e) {
+        if (!_recognitionActive || _stale(generation)) return;
+        listening = false;
+        _recognitionDeadline?.cancel();
+        _recognitionActive = false;
+        recognitionPhase = RecognitionPhase.error;
+        final code = e.errorMsg.toLowerCase();
+        status =
+            code.contains('permission') ||
+                code.contains('not_allowed') ||
+                code.contains('audio') && code.contains('denied')
+            ? 'Microphone permission denied. Enable it in device settings.'
+            : 'Speech recognition failed (${e.errorMsg}). Check your connection and try again.';
+        _notify();
+      }
+
+      final ready = await stt.initialize(onStatus: onStatus, onError: onError);
+      if (_stale(generation)) return;
+      stt.statusListener = onStatus;
+      stt.errorListener = onError;
+
       if (_stale(generation)) return;
       if (!ready) {
+        recognitionPhase = RecognitionPhase.error;
+        _recognitionActive = false;
         status = 'Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.';
         return;
       }
@@ -296,10 +330,13 @@ class VoiceService extends ChangeNotifier {
             l.localeId.toLowerCase().replaceAll('_', '-').startsWith(language),
       );
       if (matching.isEmpty) {
+        recognitionPhase = RecognitionPhase.error;
+        _recognitionActive = false;
         status = 'The selected recognition language is not installed on this device.';
         return;
       }
       listening = true;
+      recognitionPhase = RecognitionPhase.listening;
       status = 'Listening… Speak a short phrase.';
       _notify();
       await stt.listen(
@@ -309,10 +346,18 @@ class VoiceService extends ChangeNotifier {
           pauseFor: const Duration(seconds: 4),
         ),
         onResult: (r) {
-          if (_stale(generation)) return;
+          if (_stale(generation) || !_recognitionActive) return;
           transcript = r.recognizedWords;
           if (r.finalResult) {
+            _recognitionDeadline?.cancel();
+            _recognitionActive = false;
             listening = false;
+            busy = false;
+            finalTranscript = transcript.trim();
+            recognitionPhase = finalTranscript.isEmpty
+                ? RecognitionPhase.error
+                : RecognitionPhase.completed;
+            if (finalTranscript.isNotEmpty) recognitionSerial++;
             status = transcript.isEmpty
                 ? 'No speech recognized. Please try again.'
                 : 'Recognition complete.';
@@ -323,6 +368,8 @@ class VoiceService extends ChangeNotifier {
     } catch (_) {
       if (!_stale(generation)) {
         listening = false;
+        _recognitionActive = false;
+        recognitionPhase = RecognitionPhase.error;
         status = 'Speech recognition could not start. Check permissions, device support and network.';
       }
     } finally {
@@ -330,6 +377,46 @@ class VoiceService extends ChangeNotifier {
         busy = false;
         _notify();
       }
+    }
+  }
+
+  void _waitForFinal(int generation) {
+    if (_recognitionDeadline?.isActive ?? false) return;
+    _recognitionDeadline = Timer(const Duration(seconds: 5), () {
+      _recognitionDeadline = null;
+      if (_stale(generation) || !_recognitionActive) return;
+      _recognitionActive = false;
+      listening = busy = false;
+      recognitionPhase = RecognitionPhase.error;
+      status = 'No speech recognized. Please try again.';
+      unawaited(_bounded(stt.cancel()).catchError((_) {}));
+      _notify();
+    });
+  }
+
+  /// Finish this utterance and wait for the recognizer's final result.
+  /// Unlike stop/cancel, this does not invalidate the current callbacks.
+  Future<void> finishListening() async {
+    if (!_recognitionActive ||
+        _disposed ||
+        recognitionPhase == RecognitionPhase.recognizing) {
+      return;
+    }
+    final generation = _generation;
+    listening = false;
+    recognitionPhase = RecognitionPhase.recognizing;
+    status = 'Recognizing…';
+    _notify();
+    _waitForFinal(generation);
+    try {
+      await _bounded(stt.stop());
+    } catch (_) {
+      if (_stale(generation) || !_recognitionActive) return;
+      _recognitionActive = false;
+      _recognitionDeadline?.cancel();
+      recognitionPhase = RecognitionPhase.error;
+      status = 'Speech recognition could not start. Check permissions, device support and network.';
+      _notify();
     }
   }
 
@@ -343,6 +430,9 @@ class VoiceService extends ChangeNotifier {
 
   Future<void> stop() async {
     final id = ++_generation;
+    _recognitionDeadline?.cancel();
+    _recognitionDeadline = null;
+    recognitionPhase = RecognitionPhase.idle;
     _watchdog?.cancel();
     final cancelMic = _cancelMicPending || _recognitionActive || listening;
     _cancelMicPending = false;
