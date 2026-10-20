@@ -6,6 +6,7 @@ import '../data/signs.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
+import '../widgets/lesson_carousel.dart';
 import 'travel_page.dart';
 import 'settings_panel.dart';
 import 'voice_page.dart';
@@ -59,6 +60,17 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     voice.stop();
     super.dispose();
   }
+
+  List<Widget> insetHomeChildren(List<Widget> children) => children
+      .map(
+        (child) => child is LessonCarousel
+            ? child
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: child,
+              ),
+      )
+      .toList();
 
   Widget section(String text) => Padding(
     padding: const EdgeInsets.only(top: 24, bottom: 12),
@@ -129,8 +141,8 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
-            children: [
+            padding: const EdgeInsets.only(top: 12, bottom: 28),
+            children: insetHomeChildren([
               if (store.warning != null) Text(store.warning!),
               if (tab == 0) ...[
                 if (store.settings['onboarded'] != true)
@@ -233,61 +245,13 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     ),
                   ),
                 ),
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(22),
-                  child: ColoredBox(
-                    color: navy,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SignPhoto(card: signCards.first, height: 190),
-                        Padding(
-                          padding: const EdgeInsets.all(18),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'TODAY’S LESSON',
-                                style: TextStyle(
-                                  color: Color(0xffc4d6e5),
-                                  fontSize: 10,
-                                  letterSpacing: 1.5,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'Your first day in Korea',
-                                style: TextStyle(
-                                  fontSize: 23,
-                                  fontWeight: FontWeight.w700,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              const Text(
-                                '10 everyday signs · about 3 min',
-                                style: TextStyle(color: Color(0xffc4d6e5)),
-                              ),
-                              const SizedBox(height: 16),
-                              FilledButton(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: Colors.white,
-                                  foregroundColor: navy,
-                                  minimumSize: const Size(double.infinity, 50),
-                                ),
-                                onPressed: () => open(
-                                  PhotoLesson(
-                                    store: store,
-                                    voice: voice,
-                                    items: signCards,
-                                  ),
-                                ),
-                                child: const Text('Start learning'),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
+                LessonCarousel(
+                  onStart: (deck) => open(
+                    PhotoLesson(
+                      store: store,
+                      voice: voice,
+                      items: deck.cards,
+                      title: deck.name,
                     ),
                   ),
                 ),
@@ -424,7 +388,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
               if (tab == 1) ReviewPanel(store: store, voice: voice),
               if (tab == 2) ProgressPanel(store: store),
               if (tab == 3) SettingsPanel(store: store, voice: voice),
-            ],
+            ]),
           ),
         ),
       ),

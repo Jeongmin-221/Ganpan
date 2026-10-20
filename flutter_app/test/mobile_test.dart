@@ -307,7 +307,13 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Explore your everyday'), 150);
+    await tester.scrollUntilVisible(
+      find.text('Explore your everyday'),
+      150,
+      scrollable: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Settings'));
@@ -321,7 +327,13 @@ void main() {
     await s.setSetting('onboarded', true);
     await tester.pumpWidget(GanpanApp(store: s));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Start learning'), 120);
+    await tester.scrollUntilVisible(
+      find.text('Start learning'),
+      120,
+      scrollable: find.byWidgetPredicate(
+        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+      ),
+    );
     await Scrollable.ensureVisible(
       tester.element(find.text('Start learning')),
       alignment: .4,

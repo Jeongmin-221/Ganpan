@@ -6,11 +6,15 @@ class SignPhoto extends StatelessWidget {
   final Word card;
   final double height;
   final bool label;
+  final BoxFit fit;
+  final Alignment alignment;
   const SignPhoto({
     super.key,
     required this.card,
     this.height = 220,
     this.label = true,
+    this.fit = BoxFit.contain,
+    this.alignment = Alignment.center,
   });
   @override
   Widget build(BuildContext context) => SizedBox(
@@ -22,7 +26,8 @@ class SignPhoto extends StatelessWidget {
         const ColoredBox(color: Color(0xffe4ebf2)),
         Image.asset(
           card.image!,
-          fit: BoxFit.contain,
+          fit: fit,
+          alignment: alignment,
           cacheWidth: 768,
           semanticLabel: 'AI sign example. Korean text: ${card.ko}',
           errorBuilder: (_, error, stack) => ColoredBox(
