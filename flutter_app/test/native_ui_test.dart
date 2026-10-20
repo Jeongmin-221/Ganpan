@@ -6,6 +6,9 @@ import 'package:ganpan/main.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/screens/sign_home.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
+import 'package:ganpan/screens/photo_lesson.dart';
+import 'package:ganpan/data/signs.dart';
+import 'package:ganpan/voice_service.dart';
 
 Finder nav(String label) =>
     find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
@@ -164,6 +167,103 @@ void main() {
           expect(tester.takeException(), isNull);
         }
       }
+    },
+  );
+  testWidgets(
+    'immersive lesson keeps photo large and judgments reachable at 2x text',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 780);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final s = await store();
+      await tester.pumpWidget(
+        MaterialApp(
+          builder: (c, child) => MediaQuery(
+            data: MediaQuery.of(c)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: PhotoLesson(
+            store: s,
+            voice: VoiceService(),
+            items: signCards.take(2).toList(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<SignPhoto>(find.byType(SignPhoto)).height,
+        greaterThanOrEqualTo(300),
+      );
+      await tester.scrollUntilVisible(find.text('Reveal meaning'), 100);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Reveal meaning')),
+        alignment: .3,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reveal meaning'));
+      await tester.pumpAndSettle();
+      expect(find.text('Coffee'), findsOneWidget);
+      expect(
+        tester.getRect(find.widgetWithText(FilledButton, 'I know')).bottom,
+        lessThanOrEqualTo(780),
+      );
+      await tester.tap(find.text('I know'));
+      await tester.pumpAndSettle();
+      expect(s.marks['sign:coffee'], 'known');
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(s.marks['sign:coffee'], isNull);
+      expect(find.text('1 of 2'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+  testWidgets(
+    'review completion returns to original Review tab and keeps saved state',
+    (tester) async {
+      final s = await store();
+      await s.mark('sign:coffee', 'review');
+      await tester.pumpWidget(GanpanApp(store: s));
+      await tester.pumpAndSettle();
+      await tester.tap(nav('Review'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Start review'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('I know'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        2,
+      );
+      expect(s.progress['sign:coffee']!.status, LearningStatus.reviewCompleted);
+      expect((await store()).marks['sign:coffee'], 'known');
+    },
+  );
+  testWidgets(
+    'learning microphone action opens its own target sentence then returns',
+    (tester) async {
+      final s = await store();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PhotoLesson(
+            store: s,
+            voice: VoiceService(),
+            items: [signCards.first],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Practice this sentence'));
+      await tester.pumpAndSettle();
+      expect(find.text(signCards.first.example), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('1 of 1'), findsOneWidget);
+      expect(s.marks, isEmpty);
     },
   );
 }

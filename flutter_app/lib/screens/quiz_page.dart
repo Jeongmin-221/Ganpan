@@ -126,7 +126,7 @@ class _QuizState extends State<QuizPage> {
                   OutlinedButton(
                     onPressed: () =>
                         Navigator.popUntil(context, (route) => route.isFirst),
-                    child: const Text('Back to home'),
+                    child: const Text('Done'),
                   ),
                 ] else ...[
                   Text(

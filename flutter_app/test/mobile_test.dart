@@ -358,7 +358,7 @@ void main() {
     expect(s.known, 5);
     expect(s.review.length, 5);
     expect(s.unfinished, isEmpty);
-    await tester.tap(find.text('Back to home'));
+    await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(find.byType(SignHome), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);

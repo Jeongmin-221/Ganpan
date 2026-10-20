@@ -104,9 +104,9 @@ class _VoiceState extends State<VoicePage> {
                   ),
                 ] else ...[
                   const Text(
-                    'Listen. Say it. Compare.',
+                    'Listen and repeat',
                     style: TextStyle(
-                      fontSize: 28,
+                      fontSize: 20,
                       fontWeight: FontWeight.w800,
                       color: ink,
                     ),

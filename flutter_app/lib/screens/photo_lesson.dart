@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../theme/app_theme.dart';
 
 import '../content.dart';
 import '../learning_store.dart';
@@ -32,6 +35,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
   bool revealed = false, busy = false, ready = false;
   double drag = 0;
   Timer? timer;
+  final cardScroll = ScrollController();
   StudySession? get session => widget.store.sessions[sessionId];
   List<Word> get cards =>
       session?.ids.map((id) => cardFor(id)!).toList() ?? widget.items;
@@ -60,6 +64,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
   @override
   void dispose() {
     timer?.cancel();
+    cardScroll.dispose();
     widget.store.expireUndo();
     widget.voice.stop();
     super.dispose();
@@ -83,6 +88,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
     if (!mounted) return;
     await widget.store.judgeSession(sessionId!, known ? 'known' : 'review');
     if (!mounted) return;
+    if (!reduce) HapticFeedback.selectionClick();
+    if (cardScroll.hasClients) cardScroll.jumpTo(0);
     timer?.cancel();
     setState(() {
       revealed = false;
@@ -101,6 +108,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
     timer?.cancel();
     await widget.voice.stop();
     await widget.store.undoSession(sessionId!);
+    if (cardScroll.hasClients) cardScroll.jumpTo(0);
     if (mounted) {
       setState(() {
         busy = false;
@@ -114,17 +122,28 @@ class _PhotoLessonState extends State<PhotoLesson> {
   Widget build(BuildContext context) {
     final empty = cards.isEmpty;
     final done = !empty && index >= cards.length;
+    final c = empty || done ? null : cards[index];
+    final reduce =
+        MediaQuery.disableAnimationsOf(context) ||
+        widget.store.settings['reduceMotion'] == true;
+    final duration = Duration(milliseconds: reduce ? 0 : 180);
     if (!ready) {
       return Scaffold(
         appBar: AppBar(title: Text(widget.title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
-    final c = empty || done ? null : cards[index];
     return PopScope(
       canPop: !busy,
       child: Scaffold(
         appBar: AppBar(
+          leading: IconButton(
+            tooltip: 'Save and exit',
+            onPressed: busy
+                ? null
+                : () => Navigator.popUntil(context, (route) => route.isFirst),
+            icon: const Icon(Icons.close_rounded),
+          ),
           title: Text(
             empty
                 ? widget.title
@@ -152,299 +171,465 @@ class _PhotoLessonState extends State<PhotoLesson> {
                           );
                         }
                       },
-                icon: const Icon(Icons.mic_none),
+                icon: const Icon(Icons.mic_none_rounded),
               ),
-            IconButton(
-              tooltip: 'Save and exit',
-              onPressed: busy
-                  ? null
-                  : () => Navigator.popUntil(context, (route) => route.isFirst),
-              icon: const Icon(Icons.close),
-            ),
           ],
+          bottom: empty
+              ? null
+              : PreferredSize(
+                  preferredSize: const Size.fromHeight(6),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    child: LinearProgressIndicator(
+                      value: index / cards.length,
+                      minHeight: 3,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                  ),
+                ),
         ),
         bottomNavigationBar: c == null
             ? null
             : SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: busy ? null : () => judge(false),
-                          icon: const Icon(Icons.refresh),
-                          label: const Text('Review again'),
-                        ),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.surface,
+                    border: Border(
+                      top: BorderSide(
+                        color: Theme.of(context).colorScheme.outlineVariant
+                            .withValues(alpha: .5),
                       ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: busy ? null : () => judge(true),
-                          icon: const Icon(Icons.check),
-                          label: Text(c.isSign ? 'I know' : 'I know this'),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton.icon(
+                            onPressed: busy ? null : () => judge(false),
+                            icon: const Icon(Icons.refresh, size: 20),
+                            label: const Text('Review again'),
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: FilledButton.icon(
+                            onPressed: busy ? null : () => judge(true),
+                            icon: const Icon(Icons.check_rounded, size: 20),
+                            label: Text(c.isSign ? 'I know' : 'I know this'),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 620),
-            child: Column(
-              children: [
-                if (!empty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 20),
-                    child: LinearProgressIndicator(
-                      value: index / cards.length,
-                      minHeight: 4,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                  ),
-                if (undoAvailable)
-                  Material(
-                    color: const Color(0xffeaf3fb),
-                    child: ListTile(
-                      dense: true,
-                      title: const Text(
-                        'Judgment saved · undo within 5 seconds',
-                      ),
-                      trailing: TextButton(
-                        onPressed: busy ? null : undo,
-                        child: const Text('Undo'),
-                      ),
-                    ),
-                  ),
-                if (widget.store.warning != null)
-                  Padding(
-                    padding: const EdgeInsets.all(12),
-                    child: Text(widget.store.warning!),
-                  ),
-                Expanded(
-                  child: empty
-                      ? const Center(child: Text('No cards in this lesson.'))
-                      : done
-                      ? ListView(
-                          padding: const EdgeInsets.all(24),
+        body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 680),
+              child: Column(
+                children: [
+                  if (undoAvailable)
+                    Material(
+                      color: Theme.of(context).colorScheme.secondaryContainer
+                          .withValues(alpha: .5),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 16, right: 8),
+                        child: Row(
                           children: [
-                            const Icon(
-                              Icons.task_alt,
-                              size: 72,
-                              color: Color(0xff2c7a55),
-                            ),
-                            const SizedBox(height: 20),
-                            const Text(
-                              'A little win today.',
-                              style: TextStyle(
-                                fontSize: 28,
-                                fontWeight: FontWeight.w800,
+                            const Expanded(
+                              child: Text(
+                                'Judgment saved · 5s to undo',
+                                style: TextStyle(fontSize: 13),
                               ),
-                              textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 12),
-                            Text(
-                              '${cards.length} cards practiced.\n${session!.results.where((r) => r['result'] == 'known').length} marked as known · ${session!.results.where((r) => r['result'] == 'review').length} to review',
-                              textAlign: TextAlign.center,
-                            ),
-                            const SizedBox(height: 24),
-                            FilledButton(
-                              onPressed: () => Navigator.popUntil(
-                                context,
-                                (route) => route.isFirst,
-                              ),
-                              child: const Text('Back to home'),
+                            TextButton(
+                              onPressed: busy ? null : undo,
+                              child: const Text('Undo'),
                             ),
                           ],
-                        )
-                      : ListView(
-                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-                          children: [
-                            Text(
-                              c!.isSign ? c.context : c.category,
-                              style: const TextStyle(
-                                color: Colors.blueGrey,
-                                fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  if (widget.store.warning != null)
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(
+                        widget.store.warning!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                  Expanded(
+                    child: empty
+                        ? const Center(child: Text('No cards in this lesson.'))
+                        : done
+                        ? ListView(
+                            padding: const EdgeInsets.all(24),
+                            children: [
+                              const SizedBox(height: 24),
+                              const Icon(
+                                Icons.task_alt_rounded,
+                                size: 56,
+                                color: Color(0xff2c7a55),
                               ),
-                            ),
-                            const SizedBox(height: 12),
-                            GestureDetector(
-                              key: const ValueKey('learning-card'),
-                              onTap: busy
-                                  ? null
-                                  : () => setState(() => revealed = true),
-                              onHorizontalDragUpdate: busy
-                                  ? null
-                                  : (d) => setState(() => drag += d.delta.dx),
-                              onHorizontalDragCancel: () =>
-                                  setState(() => drag = 0),
-                              onHorizontalDragEnd: busy
-                                  ? null
-                                  : (d) {
-                                      if (drag.abs() > 85 ||
-                                          d.velocity.pixelsPerSecond.dx.abs() >
-                                              650) {
-                                        judge(
-                                          drag == 0
-                                              ? d.velocity.pixelsPerSecond.dx >
-                                                    0
-                                              : drag > 0,
-                                        );
-                                      } else {
-                                        setState(() => drag = 0);
-                                      }
-                                    },
-                              child: AnimatedContainer(
-                                duration: Duration(
-                                  milliseconds:
-                                      widget.store.settings['reduceMotion'] ==
-                                          true
-                                      ? 0
-                                      : 180,
+                              const SizedBox(height: 20),
+                              Text(
+                                'A little win today.',
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall,
+                              ),
+                              const SizedBox(height: 12),
+                              Text(
+                                '${cards.length} cards practiced',
+                                textAlign: TextAlign.center,
+                              ),
+                              const SizedBox(height: 20),
+                              Wrap(
+                                alignment: WrapAlignment.center,
+                                spacing: 16,
+                                runSpacing: 8,
+                                children: [
+                                  Chip(
+                                    avatar: const Icon(Icons.check, size: 18),
+                                    label: Text(
+                                      '${session!.results.where((r) => r['result'] == 'known').length} known',
+                                    ),
+                                  ),
+                                  Chip(
+                                    avatar: const Icon(Icons.refresh, size: 18),
+                                    label: Text(
+                                      '${session!.results.where((r) => r['result'] == 'review').length} to review',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 24),
+                              Center(
+                                child: FilledButton(
+                                  onPressed: () => Navigator.popUntil(
+                                    context,
+                                    (route) => route.isFirst,
+                                  ),
+                                  child: const Text('Done'),
                                 ),
-                                transform: Matrix4.translationValues(drag, 0, 0)
-                                  ..rotateZ(drag / 2400),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(22),
-                                  child: ColoredBox(
-                                    color: Colors.white,
-                                    child: Column(
-                                      children: [
-                                        if (c.isSign)
-                                          Stack(
-                                            children: [
-                                              SignPhoto(
-                                                card: c,
-                                                height: revealed ? 180 : 250,
-                                              ),
-                                              Positioned(
-                                                left: 14,
-                                                top: 14,
-                                                child: Chip(label: Text(c.ko)),
-                                              ),
-                                            ],
-                                          ),
-                                        if (drag.abs() > 20)
-                                          Padding(
-                                            padding: const EdgeInsets.only(
-                                              top: 12,
-                                            ),
-                                            child: Text(
-                                              drag > 0
-                                                  ? 'I KNOW →'
-                                                  : '← REVIEW AGAIN',
-                                              style: TextStyle(
-                                                fontWeight: FontWeight.w800,
-                                                color: drag > 0
-                                                    ? const Color(0xff2c7a55)
-                                                    : const Color(0xffa45e08),
-                                              ),
-                                            ),
-                                          ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(20),
-                                          child: Column(
-                                            children: [
-                                              Text(
-                                                c.ko,
-                                                style: const TextStyle(
-                                                  fontSize: 32,
-                                                  fontWeight: FontWeight.w800,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 8),
-                                              if (revealed) ...[
-                                                if (widget
-                                                        .store
-                                                        .settings['roman'] ==
-                                                    true)
-                                                  Text(
-                                                    c.roman,
-                                                    style: const TextStyle(
-                                                      color: Colors.blueGrey,
-                                                    ),
-                                                  ),
-                                                const SizedBox(height: 12),
-                                                Text(
-                                                  c.en,
-                                                  style: const TextStyle(
-                                                    fontSize: 23,
-                                                    fontWeight: FontWeight.w700,
-                                                  ),
-                                                ),
-                                                if (c.note.isNotEmpty) ...[
-                                                  const SizedBox(height: 12),
-                                                  Text(c.note),
-                                                ],
-                                                const SizedBox(height: 16),
-                                                Text(
-                                                  c.example,
-                                                  style: const TextStyle(
-                                                    fontSize: 20,
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 6),
-                                                Text(c.translation),
-                                                TextButton.icon(
-                                                  onPressed: () => widget.voice
-                                                      .say(c.example),
-                                                  icon: const Icon(
-                                                    Icons.volume_up_outlined,
-                                                  ),
-                                                  label: const Text(
-                                                    'Listen to sentence',
-                                                  ),
-                                                ),
-                                              ] else
-                                                TextButton(
-                                                  onPressed: busy
-                                                      ? null
-                                                      : () => setState(
-                                                          () => revealed = true,
-                                                        ),
-                                                  child: const Text(
-                                                    'Reveal meaning',
-                                                  ),
-                                                ),
-                                            ],
+                              ),
+                            ],
+                          )
+                        : ListView(
+                            controller: cardScroll,
+                            padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                            children: [
+                              Text(
+                                c!.isSign ? c.context : c.category,
+                                style: Theme.of(context).textTheme.bodySmall,
+                              ),
+                              const SizedBox(height: 12),
+                              GestureDetector(
+                                key: const ValueKey('learning-card'),
+                                onTap: busy
+                                    ? null
+                                    : () => setState(() => revealed = true),
+                                onHorizontalDragUpdate: busy
+                                    ? null
+                                    : (details) => setState(
+                                        () => drag += details.delta.dx,
+                                      ),
+                                onHorizontalDragCancel: () =>
+                                    setState(() => drag = 0),
+                                onHorizontalDragEnd: busy
+                                    ? null
+                                    : (details) {
+                                        if (drag.abs() > 85 ||
+                                            details.velocity.pixelsPerSecond.dx
+                                                    .abs() >
+                                                650) {
+                                          judge(
+                                            drag == 0
+                                                ? details
+                                                          .velocity
+                                                          .pixelsPerSecond
+                                                          .dx >
+                                                      0
+                                                : drag > 0,
+                                          );
+                                        } else {
+                                          setState(() => drag = 0);
+                                        }
+                                      },
+                                child: AnimatedContainer(
+                                  duration: duration,
+                                  transform: Matrix4.translationValues(
+                                    drag,
+                                    0,
+                                    0,
+                                  )..rotateZ(drag / 2400),
+                                  child: AnimatedSwitcher(
+                                    duration: duration,
+                                    transitionBuilder: (child, animation) =>
+                                        FadeTransition(
+                                          opacity: animation,
+                                          child: SlideTransition(
+                                            position: Tween(
+                                              begin: const Offset(.035, 0),
+                                              end: Offset.zero,
+                                            ).animate(animation),
+                                            child: child,
                                           ),
                                         ),
-                                      ],
+                                    child: Material(
+                                      key: ValueKey('$sessionId-$index'),
+                                      color: Theme.of(context)
+                                          .colorScheme
+                                          .surfaceContainerLowest,
+                                      borderRadius: BorderRadius.circular(20),
+                                      clipBehavior: Clip.antiAlias,
+                                      child: AnimatedSize(
+                                        duration: duration,
+                                        alignment: Alignment.topCenter,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            if (c.isSign)
+                                              SignPhoto(
+                                                card: c,
+                                                height:
+                                                    (MediaQuery.sizeOf(context)
+                                                                .height *
+                                                            .42)
+                                                        .clamp(230.0, 370.0),
+                                              ),
+                                            if (drag.abs() > 20)
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.fromLTRB(
+                                                      16,
+                                                      12,
+                                                      16,
+                                                      0,
+                                                    ),
+                                                child: Text(
+                                                  drag > 0
+                                                      ? 'I KNOW →'
+                                                      : '← REVIEW AGAIN',
+                                                  style: TextStyle(
+                                                    fontWeight: FontWeight.w700,
+                                                    color: drag > 0
+                                                        ? const Color(
+                                                            0xff2c7a55,
+                                                          )
+                                                        : const Color(
+                                                            0xffa45e08,
+                                                          ),
+                                                  ),
+                                                ),
+                                              ),
+                                            Padding(
+                                              padding: const EdgeInsets.all(16),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  Row(
+                                                    children: [
+                                                      Expanded(
+                                                        child: Text(
+                                                          c.ko,
+                                                          style:
+                                                              Theme.of(context)
+                                                                  .textTheme
+                                                                  .headlineLarge,
+                                                        ),
+                                                      ),
+                                                      IconButton(
+                                                        tooltip:
+                                                            'Listen to word',
+                                                        onPressed: busy
+                                                            ? null
+                                                            : () => widget.voice
+                                                                  .say(c.ko),
+                                                        icon: const Icon(
+                                                          Icons
+                                                              .volume_up_outlined,
+                                                          color: blue,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  if (revealed) ...[
+                                                    if (widget
+                                                            .store
+                                                            .settings['roman'] ==
+                                                        true)
+                                                      Text(
+                                                        c.roman,
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .bodySmall,
+                                                      ),
+                                                    const SizedBox(height: 12),
+                                                    Text(
+                                                      c.en,
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .titleLarge
+                                                          ?.copyWith(
+                                                            color: blue,
+                                                          ),
+                                                    ),
+                                                    if (c.note.isNotEmpty) ...[
+                                                      const SizedBox(
+                                                        height: 12,
+                                                      ),
+                                                      Text(c.note),
+                                                    ],
+                                                    const SizedBox(height: 20),
+                                                    DecoratedBox(
+                                                      decoration: BoxDecoration(
+                                                        color: Theme.of(context)
+                                                            .colorScheme
+                                                            .surfaceContainerLow,
+                                                        borderRadius:
+                                                            BorderRadius.circular(
+                                                              12,
+                                                            ),
+                                                      ),
+                                                      child: Padding(
+                                                        padding:
+                                                            const EdgeInsets.all(
+                                                              14,
+                                                            ),
+                                                        child: Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
+                                                          children: [
+                                                            Text(
+                                                              'Try saying',
+                                                              style:
+                                                                  Theme.of(
+                                                                        context,
+                                                                      )
+                                                                      .textTheme
+                                                                      .labelSmall
+                                                                      ?.copyWith(
+                                                                        color:
+                                                                            blue,
+                                                                      ),
+                                                            ),
+                                                            const SizedBox(
+                                                              height: 8,
+                                                            ),
+                                                            Text(
+                                                              c.example,
+                                                              style:
+                                                                  Theme.of(
+                                                                        context,
+                                                                      )
+                                                                      .textTheme
+                                                                      .titleMedium,
+                                                            ),
+                                                            const SizedBox(
+                                                              height: 6,
+                                                            ),
+                                                            Text(
+                                                              c.translation,
+                                                              style:
+                                                                  Theme.of(
+                                                                        context,
+                                                                      )
+                                                                      .textTheme
+                                                                      .bodySmall,
+                                                            ),
+                                                            TextButton.icon(
+                                                              onPressed: () =>
+                                                                  widget.voice
+                                                                      .say(
+                                                                        c.example,
+                                                                      ),
+                                                              icon: const Icon(
+                                                                Icons
+                                                                    .volume_up_outlined,
+                                                                size: 18,
+                                                              ),
+                                                              label: const Text(
+                                                                'Listen to sentence',
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ] else
+                                                    Center(
+                                                      child: TextButton.icon(
+                                                        onPressed: busy
+                                                            ? null
+                                                            : () => setState(
+                                                                () => revealed =
+                                                                    true,
+                                                              ),
+                                                        icon: const Icon(
+                                                          Icons
+                                                              .touch_app_outlined,
+                                                          size: 20,
+                                                        ),
+                                                        label: const Text(
+                                                          'Reveal meaning',
+                                                        ),
+                                                      ),
+                                                    ),
+                                                ],
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            TextButton.icon(
-                              onPressed: () => widget.voice.say(c.ko),
-                              icon: const Icon(Icons.volume_up_outlined),
-                              label: const Text('Listen'),
-                            ),
-                            ListenableBuilder(
-                              listenable: widget.voice,
-                              builder: (_, _) => Text(
-                                widget.voice.status,
-                                style: const TextStyle(
-                                  color: Colors.blueGrey,
-                                  fontSize: 12,
+                              const SizedBox(height: 12),
+                              if (!revealed)
+                                const Text(
+                                  'Swipe right to remember · left to review',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Color(0xff657382),
+                                  ),
                                 ),
+                              ListenableBuilder(
+                                listenable: widget.voice,
+                                builder: (_, _) =>
+                                    widget.voice.status ==
+                                            'Korean audio uses your device voice.' ||
+                                        widget.voice.status ==
+                                            'Audio and microphone stopped.'
+                                    ? const SizedBox.shrink()
+                                    : Padding(
+                                        padding: const EdgeInsets.only(top: 12),
+                                        child: Text(
+                                          widget.voice.status,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ),
                               ),
-                            ),
-                            const SizedBox(height: 10),
-                            const Text(
-                              'Swipe right: I know · Swipe left: Review again',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.blueGrey,
-                              ),
-                            ),
-                          ],
-                        ),
-                ),
-              ],
+                            ],
+                          ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

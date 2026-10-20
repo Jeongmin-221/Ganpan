@@ -14,3 +14,5 @@ Information architecture before implementation:
 - Checks: analyze, tests, Android device/AVD availability, web preview screenshots; physical-device limitations reported separately.
 
 Checkpoint 1: native shell/dashboard/exploration/review/My/settings and shared theme. Analyze clean; 46 tests passed (40 existing behavioral cases + 6 native navigation/layout cases). Old carousel's seven tests replaced because that UI was explicitly removed. Learning store, models, content/data and voice business logic unchanged.
+
+Checkpoint 2: immersive lesson/photo reveal/compact fixed judgments/short transition/haptic and contextual microphone route. Completion uses Done and retains the originating tab. Travel list and speech/emergency headings tightened to the same design system. Analyze clean; 49 tests passed including 2x text lesson/Undo and Review completion return. adb devices and avdmanager list avd both empty: Android debug execution NOT TESTED; no APK built.

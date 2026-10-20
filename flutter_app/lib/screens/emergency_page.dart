@@ -71,9 +71,9 @@ class EmergencyPage extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             children: [
               const Text(
-                'Help when it matters.',
+                'Emergency numbers in Korea',
                 style: TextStyle(
-                  fontSize: 28,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800,
                   color: ink,
                 ),

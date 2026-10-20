@@ -29,38 +29,37 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           children: [
             const Text(
-              'A little extra for your trip.',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+              'Situations',
+              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Useful words beyond the signs. Your progress is saved separately for each card.',
-            ),
-            const SizedBox(height: 20),
             ...List.generate(categories.length, (i) {
               final category = categories[i];
               final cards = words.where((c) => c.category == category).toList();
-              return Card(
-                child: ListTile(
-                  minVerticalPadding: 16,
-                  leading: Icon(
-                    categoryIcons[i],
-                    color: const Color(0xff2878c8),
-                  ),
-                  title: Text(category),
-                  subtitle: Text('${cards.length} words'),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => Navigator.push(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => LessonPage(
-                        store: store,
-                        voice: voice ?? VoiceService(),
-                        items: cards,
+              return Column(
+                children: [
+                  ListTile(
+                    minVerticalPadding: 16,
+                    leading: Icon(
+                      categoryIcons[i],
+                      color: const Color(0xff2878c8),
+                    ),
+                    title: Text(category),
+                    subtitle: Text('${cards.length} words'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(
+                        builder: (_) => LessonPage(
+                          store: store,
+                          voice: voice ?? VoiceService(),
+                          items: cards,
+                        ),
                       ),
                     ),
                   ),
-                ),
+                  const Divider(height: 1),
+                ],
               );
             }),
             const SizedBox(height: 20),
