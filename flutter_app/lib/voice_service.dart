@@ -5,7 +5,7 @@ import 'package:speech_to_text/speech_to_text.dart';
 class VoiceService extends ChangeNotifier {
   final FlutterTts tts = FlutterTts();
   final SpeechToText stt = SpeechToText();
-  String transcript = '', status = 'Tap the microphone when you are ready.';
+  String transcript = '', status = 'Korean audio uses your device voice.';
   bool listening = false, busy = false;
   int _generation = 0;
   bool _recognitionActive = false;
@@ -71,6 +71,7 @@ class VoiceService extends ChangeNotifier {
         return;
       }
       final locales = await stt.locales();
+      if (generation != _generation) return;
       final matching = locales.where(
         (l) =>
             l.localeId.toLowerCase().replaceAll('_', '-').startsWith(language),

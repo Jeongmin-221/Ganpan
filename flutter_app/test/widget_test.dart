@@ -63,6 +63,40 @@ void main() {
     expect(s.warning, isNotNull);
     expect(s.known, 0);
   });
+  test(
+    'unsupported STT reports an actionable status without fake text',
+    () async {
+      final voice = VoiceService();
+      await voice.listen('ko');
+      expect(voice.listening, false);
+      expect(voice.transcript, isEmpty);
+      expect(voice.status, contains('unavailable'));
+    },
+  );
+  test('TTS requests Korean text and reports missing Korean voices', () async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
+          call,
+        ) async {
+          calls.add(call);
+          return call.method == 'isLanguageAvailable' ? true : 1;
+        });
+    final voice = VoiceService();
+    await voice.say('커피');
+    expect(calls.any((c) => c.method == 'speak'), true);
+    expect(
+      calls.any((c) => c.method == 'setLanguage' && c.arguments == 'ko-KR'),
+      true,
+    );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => false,
+        );
+    await voice.say('커피');
+    expect(voice.status, contains('Korean voice is unavailable'));
+  });
   test('speech comparison ignores spacing and punctuation, not words', () {
     expect(normalizeSpeech('커피 한 잔 주세요.'), normalizeSpeech('커피한잔주세요'));
     expect(normalizeSpeech('물 주세요'), isNot(normalizeSpeech('커피 주세요')));
@@ -161,6 +195,32 @@ void main() {
     }
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();
+  });
+  testWidgets('speech, emergency and progress screens fit 320px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final page in <Widget>[
+      VoicePage(voice: VoiceServiceForTest()),
+      VoicePage(voice: VoiceServiceForTest(), interpreter: true),
+      EmergencyPage(voice: VoiceServiceForTest()),
+    ]) {
+      await tester.pumpWidget(MaterialApp(home: page));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpWidget(GanpanApp(store: await store()));
+    await tester.tap(find.text('Progress'));
+    await tester.pumpAndSettle();
+    expect(find.text('Your little milestones'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Review'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Nothing to review yet'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 }
 

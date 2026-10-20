@@ -890,6 +890,7 @@ class _VoiceState extends State<VoicePage> {
                   gap(),
                   DropdownButtonFormField<String>(
                     initialValue: language,
+                    isExpanded: true,
                     decoration: const InputDecoration(
                       labelText: 'Speech input language',
                     ),
@@ -1196,4 +1197,3 @@ class EmergencyPage extends StatelessWidget {
     ),
   );
 }
-
