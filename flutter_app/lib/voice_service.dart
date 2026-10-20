@@ -13,6 +13,31 @@ class VoiceService extends ChangeNotifier {
       activeText = '';
   bool listening = false, busy = false, speaking = false;
   double rate = .42;
+  double volume = 1.0;
+  bool? volumeControlSupported;
+  static const volumeUnavailable =
+      'Speech volume control is unavailable. Playback paused. Check your device voice engine and retry.';
+  Future<bool> _applyVolume() async {
+    try {
+      final result = await _bounded(tts.setVolume(volume));
+      volumeControlSupported = result == 1 || result == true;
+    } catch (_) {
+      volumeControlSupported = false;
+    }
+    _notify();
+    return volumeControlSupported == true;
+  }
+
+  Future<void> setOutputVolume(double next) async {
+    volume = next.clamp(0.0, 1.0);
+    if (activeText.isNotEmpty && (speaking || busy)) {
+      await _say(activeText, activeLocale, force: true);
+    } else if (!await _applyVolume()) {
+      status = volumeUnavailable;
+      _notify();
+    }
+  }
+
   int _generation = 0;
   bool _recognitionActive = false, _disposed = false, _cancelMicPending = false;
   Future<void> _queue = Future.value();
@@ -38,7 +63,7 @@ class VoiceService extends ChangeNotifier {
   String activeLocale = 'ko-KR';
   Future<void> say(String text) => _say(text, 'ko-KR');
   Future<void> sayEnglish(String text) => _say(text, 'en-US');
-  Future<void> _say(String text, String locale) {
+  Future<void> _say(String text, String locale, {bool force = false}) {
     if (_disposed) return Future.value();
     text = text.trim();
     if (text.isEmpty) {
@@ -51,7 +76,7 @@ class VoiceService extends ChangeNotifier {
         }
       });
     }
-    if (active(text) && activeLocale == locale) return stop();
+    if (!force && active(text) && activeLocale == locale) return stop();
     final id = ++_generation;
     _watchdog?.cancel();
     _cancelMicPending = _cancelMicPending || _recognitionActive || listening;
@@ -117,7 +142,7 @@ class VoiceService extends ChangeNotifier {
               .where(
                 (v) =>
                     v['locale'].toString().replaceAll('_', '-').toLowerCase() ==
-                        'ko-kr' &&
+                        locale.toLowerCase() &&
                     v['name'] is String &&
                     v['name'].toString().isNotEmpty &&
                     !(v['features']?.toString().contains('notInstalled') ??
@@ -151,6 +176,11 @@ class VoiceService extends ChangeNotifier {
       );
       if (_stale(id)) return;
       if (_failed(speed)) throw StateError('Rate rejected');
+      if (!await _applyVolume()) {
+        if (!_stale(id)) _finish(id, volumeUnavailable);
+        return;
+      }
+      if (_stale(id)) return;
       await _bounded(tts.awaitSpeakCompletion(false));
       if (_stale(id)) return;
       if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {

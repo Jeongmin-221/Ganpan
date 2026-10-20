@@ -85,3 +85,18 @@ Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_
 - 보고서: docs/LOCALIZATION.md. 정적 메시지 569개/언어, ARB 키 누락 0개. 미번역 내부/로마자/분해 합성 항목 37개는 tool/localization_exclusions.json에 구분.
 - 이번 요청 구현·테스트 완료. Android/iOS 실기기 음성·마이크·폰트 확대 및 중국어/일본어 원어민 검수는 별도 확인 필요. 최종 APK를 빌드하지 않았고 원격 push 없음.
 - 후속 작업 시: 이 문서·LOCALIZATION.md·git status 확인. 번역 추가/수정은 TSV/생성 도구와 ARB를 함께 유지한 뒤 flutter gen-l10n, analyze, test. 기존 메시지 번호·콘텐츠 ID·학습 키를 바꾸지 말 것.
+
+
+## 新 작업 · 하단 내비게이션과 My 설정 (2026-10-21)
+- 기준 main/e731f20, 시작 시 작업 트리 깨끗함. 원격 push/최종 APK 빌드 없음.
+- 목표: Learn/Collection/Home/Interpreter/My, Home 기본 중앙, Home·Collection Review 경로, My 학습·음성·언어·개인정보/앱 정보.
+- 체크포인트(mixed)가 기존 종합 시험. 일반 단계 80% 유지. 새 시도별 기준 스냅샷으로 이전 합격/해금 보존.
+- 현재: package_info_plus 추가(실제 앱 메타데이터). TTS setVolume 기존 플러그인 구현 확인 중. 개인정보 초안은 실제 로컬 저장/온라인 음성 가능성/ML Kit 진단 정책을 반영할 예정.
+- 다음: 설정·시도 기준·음성 볼륨 모델 및 테스트 → 탭·Review·My UI와 4언어 → 전체 테스트·웹 검증·캡처·로컬 커밋.
+
+### 설정 모델 체크포인트
+- volume 기본 1.0·0~1, examPassPercent 기본80·60/70/80/90/100을 기존 settings에 추가. 이전 키·데이터 보존.
+- 새 mixed 체크포인트 시도에 기준 스냅샷 저장. 이전 시도는80, 진행 중 시도·기존 완료/해금 유지.
+- VoiceService.setOutputVolume: 한국어/영어 공통 setVolume, 재생 중 변경은 처음부터 재요청. 제어 실패 시 재생 중지 안내. 마이크 취소하지 않음. 영어 발화 시 음성 목록도 en-US로 선택하도록 수정.
+- 관련 모델·TTS·PathStore 테스트 48개 통과, flutter analyze 통과.
+- UI 변경은 아직 미커밋: 내비게이션·복습 경로·설정·정책 화면·신규 번역·기존 테스트의 새 경로 갱신. 마지막 신규 IA 표적 테스트18개 통과. 추가 UI 검증·전체 회귀·웹 실행이 남음.

@@ -7,6 +7,7 @@ import 'curriculum.dart';
 
 class StageAttempt {
   final String id, stageId;
+  final int passPercent;
   final Map<String, String> answers;
   int index;
   bool finished;
@@ -17,6 +18,7 @@ class StageAttempt {
     this.id,
     this.stageId, {
     Map<String, String>? answers,
+    this.passPercent = 80,
     this.index = 0,
     this.finished = false,
     this.synced = false,
@@ -32,7 +34,7 @@ class StageAttempt {
       )
       .length;
   bool get passed =>
-      finished && correct * 100 >= stage.questions.length * stage.passPercent;
+      finished && correct * 100 >= stage.questions.length * passPercent;
   List<String> get missed => stage.questions
       .where(
         (q) =>
@@ -44,6 +46,7 @@ class StageAttempt {
   Map<String, dynamic> toJson() => {
     'id': id,
     'stage': stageId,
+    'passPercent': passPercent,
     'answers': answers,
     'answerIds': {
       for (final q in stage.questions)
@@ -60,12 +63,18 @@ class StageAttempt {
       j['id'] as String,
       j['stage'] as String,
       answers: Map<String, String>.from(j['answers'] as Map),
+      passPercent: j['passPercent'] as int? ?? 80,
       index: j['index'] as int,
       finished: j['finished'] as bool,
       synced: j['synced'] == true,
       answerDates: Map<String, String>.from(j['answerDates'] as Map? ?? {}),
       finishedAt: j['finishedAt'] as String?,
     );
+    if (![60, 70, 80, 90, 100].contains(a.passPercent) ||
+        a.stage.type != ExerciseType.mixed &&
+            a.passPercent != a.stage.passPercent) {
+      throw const FormatException('Invalid pass threshold');
+    }
     for (final date in a.answerDates.values) {
       DateTime.parse(date);
     }
@@ -203,6 +212,9 @@ class PathStore extends ChangeNotifier {
     final a = StageAttempt(
       'stage-${DateTime.now().microsecondsSinceEpoch}-${_sequence++}',
       s.id,
+      passPercent: s.type == ExerciseType.mixed
+          ? learning.settings['examPassPercent'] as int
+          : s.passPercent,
     );
     attempts[a.id] = a;
     active[s.id] = a.id;

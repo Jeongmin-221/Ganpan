@@ -20,6 +20,8 @@ class LearningStore extends ChangeNotifier {
   final Map<String, dynamic> settings = {
     'roman': true,
     'speed': .42,
+    'volume': 1.0,
+    'examPassPercent': 80,
     'goal': 10,
     'reduceMotion': false,
     'onboarded': false,
@@ -149,6 +151,12 @@ class LearningStore extends ChangeNotifier {
     }
     if (loaded['speed'] is num) {
       settings['speed'] = (loaded['speed'] as num).toDouble().clamp(.2, .65);
+    }
+    if (loaded['volume'] is num && (loaded['volume'] as num).isFinite) {
+      settings['volume'] = (loaded['volume'] as num).toDouble().clamp(0.0, 1.0);
+    }
+    if ([60, 70, 80, 90, 100].contains(loaded['examPassPercent'])) {
+      settings['examPassPercent'] = loaded['examPassPercent'];
     }
     if (loaded['goal'] is int) {
       settings['goal'] = (loaded['goal'] as int).clamp(1, 30);
@@ -453,6 +461,13 @@ class LearningStore extends ChangeNotifier {
 
   Future<void> setSetting(String name, dynamic value) async {
     if (!settings.containsKey(name)) return;
+    if (name == 'examPassPercent' && ![60, 70, 80, 90, 100].contains(value)) {
+      return;
+    }
+    if (name == 'volume') {
+      if (value is! num || !value.isFinite) return;
+      value = value.toDouble().clamp(0.0, 1.0);
+    }
     settings[name] = value;
     await save();
   }
