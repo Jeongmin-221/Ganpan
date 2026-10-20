@@ -1,18 +1,65 @@
-# Native mobile redesign · 2026-10-20
+# Ganpan 네이티브 모바일 UI 개편
 
-Baseline c00b7f0, clean working tree. Preserve DOCX/design/web prototype and all learning data/model/business logic. No final APK build, no remote push.
+검증일: 2026-10-20 · 기준 커밋: `c00b7f0` · Flutter 3.47.7 / Dart 3.13.5.
+이번 변경은 UI와 화면 구성 개편입니다. 기존 Phase 1–3 보고서는 당시 기능 구현 기록이며, 현재 UI 검증은 이 문서를 기준으로 합니다.
 
-Information architecture before implementation:
-- Home: small current-lesson thumbnail/progress/resume, 2-column sign deck grid, today's review, travel words.
-- Learn: full sign deck grid, saved lessons and quizzes, photo quiz, speech practice, travel words.
-- Review: ready/all learned view, category filter, card preview, review and quiz actions.
-- My: real learning stats/activity/history plus a separate Settings route.
-- Root IndexedStack and PageStorage keys keep tab/filter/scroll state; Android Back from a secondary tab returns to Home, routed screen Back keeps the originating tab.
-- Material 3 compact 48px buttons, consistent surface/spacing/typography, SafeArea, no hero banner/carousel or marketing headings.
-- Shared sign deck and preview screens retain APIs; card learning keeps all store calls/Undo/timing semantics while improving the immersive presentation.
-- Carousel-only implementation/tests are retired by the explicit new request; original learning/data regression cases are retained and navigation assertions adapted.
-- Checks: analyze, tests, Android device/AVD availability, web preview screenshots; physical-device limitations reported separately.
+## 화면 구조
 
-Checkpoint 1: native shell/dashboard/exploration/review/My/settings and shared theme. Analyze clean; 46 tests passed (40 existing behavioral cases + 6 native navigation/layout cases). Old carousel's seven tests replaced because that UI was explicitly removed. Learning store, models, content/data and voice business logic unchanged.
+| 영역 | 변경 전 | 현재 |
+|---|---|---|
+| Home | 큰 Today's Lesson 캐러셀, 세로 기능 안내 | 작은 현재 학습 모듈, 실제 진행률·이어하기, 간판 2열 그리드, 오늘 복습, 여행 단어 진입 |
+| Learn | 홈에 섞여 있던 탐색·연습 | 전체 간판 덱, 미완료 학습·퀴즈, 사진 퀴즈·발음 연습·여행 단어 |
+| Review | 카드 중심 복습 목록 | Ready / All learned 필터, 카테고리, 예정 카드 목록·미리보기·복습·퀴즈 |
+| My | Progress / Settings 별도 탭 | 실제 통계·7일 활동·카테고리 진도·기록과 별도 Settings 화면 |
+| 학습 | 세로 카드와 큰 액션 영역 | 상단 진행률, 큰 사진, 뜻 공개, 예문, 고정 하단 판정, 짧은 카드 전환과 Undo |
 
-Checkpoint 2: immersive lesson/photo reveal/compact fixed judgments/short transition/haptic and contextual microphone route. Completion uses Done and retains the originating tab. Travel list and speech/emergency headings tightened to the same design system. Analyze clean; 49 tests passed including 2x text lesson/Undo and Review completion return. adb devices and avdmanager list avd both empty: Android debug execution NOT TESTED; no APK built.
+Material 3 NavigationBar, 밝은 배경과 기존 네이비/파랑, 통일된 글꼴·버튼·아이콘·터치 영역을 적용했습니다. 리스트와 그리드를 용도에 맞게 사용하고 대형 홍보 배너는 제거했습니다. 학습 사진은 간판 전체를 읽을 수 있도록 기본 contain을 유지하며, 탐색 썸네일은 cover로 표시합니다.
+
+IndexedStack과 PageStorage로 탭별 스크롤·필터를 유지합니다. 보조 탭에서 시스템 뒤로가기는 Home으로, 덱·설정 등 하위 화면의 뒤로가기는 진입한 탭으로 돌아갑니다. 완료 후 Done도 진입 탭으로 복귀합니다. SafeArea, 시스템 상단 UI, 2배 글꼴, 모션 감소를 고려했습니다. 판정 시 가벼운 햅틱은 모션 감소 설정에서 생략합니다.
+
+## 보존한 기능과 데이터
+
+간판 사진·덱 상세·미리보기, 뜻 공개, 좌우 판정·버튼 대체·5초 Undo, 학습/퀴즈 재개, 예정일 복습, 여행 단어, 퀴즈·오답 재도전, 통계, TTS/STT, 긴급 도움, 설정 저장을 유지했습니다. 발음 연습은 현재 카드의 예문으로 진입할 수 있습니다.
+
+`learning_store.dart`, `models/`, `data/`, `content.dart`, `voice_service.dart`는 기준 커밋과 동일합니다. v1/v2 저장 키와 이전·직렬 저장·복습·Undo 정책을 바꾸지 않았습니다. 실제 번역 미연결 안내도 유지하며 가짜 번역은 제공하지 않습니다. 기존 DOCX·HTML·design 원본도 변경하지 않았습니다.
+
+## 검증 결과
+
+| 항목 | 결과와 범위 |
+|---|---|
+| flutter analyze | PASS · 정적 분석 문제 없음 |
+| flutter test | PASS · 49개 (기존 행동 사례 40개 + 새 네이티브 UI 사례 9개) |
+| flutter build web | PASS · JavaScript 웹 빌드 성공. flutter_tts의 Wasm dry-run 경고는 남음 |
+| 작은 화면 | PASS · 위젯 테스트 320/390/428 폭, 2배 글꼴, 시스템 여백에서 4개 탭 검사 |
+| 내비게이션 | PASS · 탭/스크롤/복습 필터 유지, 시스템 Back 시뮬레이션, 덱·설정 복귀 |
+| 학습 회귀 | PASS · 전체 학습, 판정·Undo·시간 만료, 재개·저장 복원·이전, 퀴즈·오답 재도전·복습 정책 자동 테스트 |
+| 새 학습 UI | PASS · 2배 글꼴 고정 버튼, Undo, Review 완료 복귀·저장, 현재 예문 발음 연습 진입 자동 테스트 |
+| 브라우저 실행 | PASS · localhost:5180, 594×884에서 4개 탭·설정·학습 이어하기·뜻 공개·저장 후 복귀 확인 |
+| TTS/STT | 자동 테스트의 서비스 모의 객체·오류/미지원 경로 확인. 실제 기기 음성 출력·마이크·권한은 NOT TESTED |
+| Android 디버그 실행 | NOT TESTED · adb 연결 기기 없음, 설치된 AVD 없음 |
+| 실제 Android/iOS Back·햅틱·음성·전화 연결 | NOT TESTED · 실기기 또는 에뮬레이터 필요 |
+
+삭제한 캐러셀 전용 7개 테스트는 요청에 따라 해당 UI와 함께 제거했고, 기존 학습 행동 테스트는 유지하면서 탭/완료 버튼 명칭만 새 구조에 맞췄습니다. 브라우저에서 사용자 기록은 초기화하지 않았습니다.
+
+최종 APK는 빌드하지 않았습니다. 기존 debug APK는 개편 전 파일이며 SHA256 `8cda639b651ece95bca7979b070e516709c008e8ecf5aca76fffe7be1e2c4028`로 그대로입니다. 새 UI 확인에는 소스 실행이 필요합니다. 원격 push는 하지 않았습니다.
+
+## 화면 증빙
+
+개편 전: [이전 홈 캐러셀](home-carousel.png). 개편 후 브라우저 캡처는 동일한 Flutter Dart UI의 웹 실행 화면이며 Android 스크린샷은 아닙니다.
+
+- [Home](native/home.png)
+- [Learn](native/learn.png)
+- [Review](native/review.png)
+- [My](native/my.png)
+- [Settings](native/settings.png)
+- [학습·뜻 공개](native/lesson.png)
+
+## 로컬 체크포인트
+
+- `b536ea8`: Material 3 디자인 시스템, Home/Learn/Review/My, 덱 탐색·설정 분리. analyze 및 46개 테스트 통과.
+- `2a3425f`: 몰입형 사진 학습·고정 판정·전환·문맥 발음 연습, 여행/음성/긴급 화면 정리. analyze 및 49개 테스트 통과.
+- 후속 문서·실행 검증 커밋: 이 보고서와 실제 실행 캡처.
+
+## 다음 기기 검증
+
+Android 기기를 USB 디버깅으로 연결한 후 `flutter run -d <device-id>`로 실행해 시스템 Back, 저장 후 재실행, TTS 한국어 음성, STT 권한 거부/허용, 다이얼러 번호 확인, 실제 터치 스와이프·햅틱을 확인해야 합니다. iOS는 macOS/Xcode에서 별도 검증이 필요합니다. 이번 작업은 정식 배포 또는 최종 제출 인증 단계로 취급하지 않습니다.
