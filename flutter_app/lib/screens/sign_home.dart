@@ -16,7 +16,8 @@ import 'collection_page.dart';
 import 'native_components.dart';
 import 'settings_panel.dart';
 import 'learning_panels.dart';
-import 'travel_page.dart';
+import 'travel_vocabulary_page.dart';
+import 'interpreter_page.dart';
 import 'voice_page.dart';
 import 'emergency_page.dart';
 import 'quiz_page.dart';
@@ -101,10 +102,16 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     children: [
       SavedLessons(store: store, voice: voice),
       NativeAction(
+        icon: Icons.translate_rounded,
+        title: 'Interpreter',
+        subtitle: 'Korean ↔ English · Android on-device',
+        onTap: () => open(InterpreterPage(voice: voice)),
+      ),
+      NativeAction(
         icon: Icons.menu_book_outlined,
-        title: 'Travel words',
-        subtitle: 'Free practice · 26 useful words',
-        onTap: () => open(HomePage(store: store, voice: voice)),
+        title: 'Travel Vocabulary',
+        subtitle: '30 basics and your saved expressions',
+        onTap: () => open(TravelVocabularyPage(store: store, voice: voice)),
       ),
       NativeAction(
         icon: Icons.quiz_outlined,

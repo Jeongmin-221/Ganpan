@@ -1,0 +1,218 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../content.dart';
+import '../learning_store.dart';
+
+const extraTravelWords = [
+  Word(
+    'travel:help',
+    '도와주세요',
+    'Please help me',
+    'dowajuseyo',
+    'Everyday',
+    '도와주세요.',
+    'Please help me.',
+  ),
+  Word(
+    'travel:slowly',
+    '천천히 말해 주세요',
+    'Please speak slowly',
+    'cheoncheonhi malhae juseyo',
+    'Everyday',
+    '천천히 말해 주세요.',
+    'Please speak slowly.',
+  ),
+  Word(
+    'travel:card',
+    '카드로 결제할게요',
+    'I will pay by card',
+    'kadeuro gyeoljehalgeyo',
+    'Shopping',
+    '카드로 결제할게요.',
+    'I will pay by card.',
+  ),
+  Word(
+    'travel:airport',
+    '공항에 가고 싶어요',
+    'I would like to go to the airport',
+    'gonghange gago sipeoyo',
+    'Transport',
+    '공항에 가고 싶어요.',
+    'I would like to go to the airport.',
+  ),
+];
+final travelBasics = [...words, ...extraTravelWords];
+
+class SavedPhrase {
+  final String id, ko, en;
+  final DateTime savedAt;
+  const SavedPhrase(this.id, this.ko, this.en, this.savedAt);
+  Word get word => Word(id, ko, en, '', 'Saved translations', ko, en);
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'ko': ko,
+    'en': en,
+    'savedAt': savedAt.toIso8601String(),
+  };
+}
+
+enum PhraseSave { saved, duplicate, failed }
+
+class TravelStore extends ChangeNotifier {
+  static const key = 'ganpan.travel.v1';
+  final SharedPreferences prefs;
+  final LearningStore? legacy;
+  final DateTime Function() clock;
+  final saved = <SavedPhrase>[];
+  final states = <String, Map<String, dynamic>>{};
+  bool _disposed = false, _blocked = false;
+  String? warning;
+  Future<void> _writes = Future.value();
+  TravelStore(this.prefs, {this.legacy, DateTime Function()? clock})
+    : clock = clock ?? DateTime.now {
+    final raw = prefs.getString(key);
+    if (raw == null) return;
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      if (j['version'] != 1) throw const FormatException('Unknown version');
+      final loaded = <SavedPhrase>[];
+      for (final value in j['saved'] as List) {
+        final v = Map<String, dynamic>.from(value as Map);
+        final ko = v['ko'] as String,
+            en = v['en'] as String,
+            id = v['id'] as String;
+        if (!id.startsWith('saved:') || ko.trim().isEmpty || en.trim().isEmpty) {
+          throw const FormatException('Invalid phrase');
+        }
+        if (loaded.any((p) => p.id == id || pair(p.ko, p.en) == pair(ko, en))) {
+          throw const FormatException('Duplicate phrase');
+        }
+        loaded.add(
+          SavedPhrase(id, ko, en, DateTime.parse(v['savedAt'] as String)),
+        );
+      }
+      final loadedStates = <String, Map<String, dynamic>>{};
+      for (final item in (j['states'] as Map).entries) {
+        final v = Map<String, dynamic>.from(item.value as Map);
+        if (v['learned'] is! bool ||
+            v['review'] is! bool ||
+            v['attempts'] is! int ||
+            v['correct'] is! int) {
+          throw const FormatException('Invalid state');
+        }
+        loadedStates[item.key as String] = v;
+      }
+      saved.addAll(loaded);
+      states.addAll(loadedStates);
+    } catch (_) {
+      _blocked = true;
+      warning = 'Travel records could not be read. Existing data is preserved; saving is disabled.';
+    }
+  }
+  static String pair(String ko, String en) =>
+      '${ko.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase()}\u0000${en.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase()}';
+  List<Word> get cards => [...saved.map((p) => p.word), ...travelBasics];
+  Map<String, dynamic> state(String id) =>
+      states[id] ??
+      {
+        'learned': legacy?.marks[id] == 'known',
+        'review': legacy?.marks[id] == 'review',
+        'attempts': 0,
+        'correct': 0,
+      };
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  Future<bool> _mutate(void Function() change) {
+    var ok = false;
+    final op = _writes.then((_) async {
+      if (_blocked) return;
+      final oldSaved = List<SavedPhrase>.of(saved),
+          oldStates = {
+            for (final e in states.entries)
+              e.key: Map<String, dynamic>.of(e.value),
+          };
+      change();
+      try {
+        if (!await prefs.setString(
+          key,
+          jsonEncode({
+            'version': 1,
+            'saved': saved.map((p) => p.toJson()).toList(),
+            'states': states,
+          }),
+        )) {
+          throw StateError('Save failed');
+        }
+        warning = null;
+        ok = true;
+      } catch (_) {
+        saved
+          ..clear()
+          ..addAll(oldSaved);
+        states
+          ..clear()
+          ..addAll(oldStates);
+        warning = 'Could not save travel records. Please retry.';
+      }
+      _notify();
+    });
+    _writes = op.catchError((_) {
+      warning = 'Could not save travel records.';
+      _notify();
+    });
+    return _writes.then((_) => ok);
+  }
+
+  Future<PhraseSave> add(String ko, String en) async {
+    ko = ko.trim();
+    en = en.trim();
+    if (ko.isEmpty || en.isEmpty || ko.length > 4000 || en.length > 4000) {
+      return PhraseSave.failed;
+    }
+    var duplicate = false;
+    final ok = await _mutate(() {
+      duplicate = saved.any((p) => pair(p.ko, p.en) == pair(ko, en));
+      if (!duplicate) {
+        final date = clock();
+        saved.insert(
+          0,
+          SavedPhrase(
+            'saved:${date.microsecondsSinceEpoch}:${saved.length}',
+            ko,
+            en,
+            date,
+          ),
+        );
+      }
+    });
+    return !ok
+        ? PhraseSave.failed
+        : duplicate
+        ? PhraseSave.duplicate
+        : PhraseSave.saved;
+  }
+
+  Future<bool> mark(String id, {required bool learned, required bool review}) =>
+      _mutate(() {
+        states[id] = {...state(id), 'learned': learned, 'review': review};
+      });
+  Future<bool> answer(String id, bool correct) => _mutate(() {
+    final before = state(id);
+    states[id] = {
+      ...before,
+      'attempts': (before['attempts'] as int) + 1,
+      'correct': (before['correct'] as int) + (correct ? 1 : 0),
+      'review': correct ? before['review'] : true,
+    };
+  });
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+}

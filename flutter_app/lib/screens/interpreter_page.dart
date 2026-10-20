@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../travel/travel_store.dart';
 
 import '../voice_service.dart';
 import '../voice_navigation.dart';
@@ -17,6 +20,28 @@ class InterpreterPage extends StatefulWidget {
 class _InterpreterState extends State<InterpreterPage> {
   late final translation = TranslationController(engine: widget.engine);
   final input = TextEditingController();
+  bool saving = false;
+  Future<void> save(TranslationResult result) async {
+    if (saving) return;
+    setState(() => saving = true);
+    try {
+      final book = TravelStore(await SharedPreferences.getInstance());
+      final outcome = await book.add(result.ko, result.en);
+      notice(
+        outcome == PhraseSave.saved
+            ? 'Saved in Travel Vocabulary.'
+            : outcome == PhraseSave.duplicate
+            ? 'Already in Travel Vocabulary.'
+            : book.warning ?? 'Could not save. Please retry.',
+      );
+      book.dispose();
+    } catch (_) {
+      notice('Could not save. Please retry.');
+    } finally {
+      if (mounted) setState(() => saving = false);
+    }
+  }
+
   @override
   void dispose() {
     stopVoiceOnExit(widget.voice);
@@ -156,6 +181,11 @@ class _InterpreterState extends State<InterpreterPage> {
                     Wrap(
                       spacing: 8,
                       children: [
+                        OutlinedButton.icon(
+                          onPressed: saving ? null : () => save(result),
+                          icon: const Icon(Icons.bookmark_add_outlined),
+                          label: Text(saving ? 'Saving…' : 'Save expression'),
+                        ),
                         OutlinedButton.icon(
                           onPressed: () => result.fromKorean
                               ? voice.sayEnglish(result.translated)

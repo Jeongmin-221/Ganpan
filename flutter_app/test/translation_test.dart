@@ -142,6 +142,8 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Hello', findRichText: true), findsOneWidget);
       expect(e.requests, ['ko:안녕하세요']);
+      await t.drag(find.byType(ListView), const Offset(0, 650));
+      await t.pumpAndSettle();
       await t.ensureVisible(find.byTooltip('Switch languages'));
       await t.pumpAndSettle();
       await t.tap(find.byTooltip('Switch languages'));
