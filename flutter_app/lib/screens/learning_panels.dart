@@ -143,6 +143,7 @@ class _ReviewState extends State<ReviewPanel> {
                       ? null
                       : () => open(
                           PhotoLesson(
+                            returnToCaller: true,
                             store: store,
                             voice: widget.voice,
                             items: due,

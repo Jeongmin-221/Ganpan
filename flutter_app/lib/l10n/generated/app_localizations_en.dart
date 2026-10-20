@@ -1907,4 +1907,141 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get xd501d3ec02 => 'quiz';
+
+  @override
+  String get myLearning => 'My Learning';
+
+  @override
+  String get learningSettings => 'Learning Settings';
+
+  @override
+  String get audioSettings => 'Audio Settings';
+
+  @override
+  String get privacyAbout => 'Privacy & About';
+
+  @override
+  String get examPass => 'Exam pass threshold';
+
+  @override
+  String get examHint =>
+      'Applies to new field checkpoint attempts only. Regular stages stay at 80%. Existing attempts and unlocked stages keep their original rules.';
+
+  @override
+  String passRequired(String p0) {
+    return '$p0% is needed to pass. Completed stages stay unlocked.';
+  }
+
+  @override
+  String attemptThreshold(String p0) {
+    return 'This attempt: $p0% to pass';
+  }
+
+  @override
+  String get ttsVolume => 'Speech volume';
+
+  @override
+  String get ttsVolumeHint =>
+      'App speech only; device media volume and microphone levels stay unchanged. Changing volume restarts current speech from the beginning.';
+
+  @override
+  String get volumeUnavailable =>
+      'Speech volume control is unavailable. Playback paused. Check your device voice engine and retry.';
+
+  @override
+  String get previewEnglish => 'Preview English voice';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacyDraft => 'Draft · Before public release';
+
+  @override
+  String get privacyIntro =>
+      'This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.';
+
+  @override
+  String get privacyLocalTitle => 'Learning records and settings';
+
+  @override
+  String get privacyLocal =>
+      'Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.';
+
+  @override
+  String get privacyMicTitle => 'Microphone and speech recognition';
+
+  @override
+  String get privacyMic =>
+      'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.';
+
+  @override
+  String get privacyVoiceTitle => 'Device text-to-speech';
+
+  @override
+  String get privacyVoice =>
+      'Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.';
+
+  @override
+  String get privacyTranslationTitle => 'Translation and model downloads';
+
+  @override
+  String get privacyTranslation =>
+      'Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.';
+
+  @override
+  String get privacySavedTitle => 'Saved expressions and clipboard';
+
+  @override
+  String get privacySaved =>
+      'Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.';
+
+  @override
+  String get privacyDeleteTitle => 'Deletion and recovery copies';
+
+  @override
+  String get privacyDelete =>
+      'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.';
+
+  @override
+  String get privacyExternalTitle => 'External services and internet';
+
+  @override
+  String get privacyExternal =>
+      'Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.';
+
+  @override
+  String get privacyReleaseTitle => 'Before release';
+
+  @override
+  String get privacyRelease =>
+      'Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.';
+
+  @override
+  String get dataManagement => 'Learning data management';
+
+  @override
+  String get appInfo => 'App information';
+
+  @override
+  String get appDescription =>
+      'Learn Korean from signs and everyday travel expressions. Learning records stay on this device.';
+
+  @override
+  String get licenses => 'Open-source licenses';
+
+  @override
+  String get versionUnavailable =>
+      'App version could not be read. Please retry.';
+
+  @override
+  String get reviewCollection => 'Words to review';
+
+  @override
+  String get reviewFilters => 'Review list and filters';
+
+  @override
+  String reviewSummary(String p0, String p1) {
+    return '$p0 due · $p1 marked for review';
+  }
 }

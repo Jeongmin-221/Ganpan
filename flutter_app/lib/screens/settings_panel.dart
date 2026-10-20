@@ -9,11 +9,18 @@ import '../widgets/korean_audio_button.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cozy_widgets.dart';
 import 'voice_page.dart';
+import 'privacy_about_page.dart';
 
 class SettingsPage extends StatelessWidget {
   final LearningStore store;
   final VoiceService voice;
-  const SettingsPage({super.key, required this.store, required this.voice});
+  final VoidCallback? onResetStages;
+  const SettingsPage({
+    super.key,
+    required this.store,
+    required this.voice,
+    this.onResetStages,
+  });
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: GanpanAppBar(context: context, title: const LText(UiMessages.m424)),
@@ -27,7 +34,11 @@ class SettingsPage extends StatelessWidget {
             builder: (context, _) => SingleChildScrollView(
               key: const PageStorageKey('settings-scroll'),
               padding: const EdgeInsets.all(16),
-              child: SettingsPanel(store: store, voice: voice),
+              child: SettingsPanel(
+                store: store,
+                voice: voice,
+                onResetStages: onResetStages,
+              ),
             ),
           ),
         ),
@@ -39,7 +50,15 @@ class SettingsPage extends StatelessWidget {
 class SettingsPanel extends StatelessWidget {
   final LearningStore store;
   final VoiceService voice;
-  const SettingsPanel({super.key, required this.store, required this.voice});
+  final VoidCallback? onResetStages;
+  final bool showHeader;
+  const SettingsPanel({
+    super.key,
+    required this.store,
+    required this.voice,
+    this.onResetStages,
+    this.showHeader = true,
+  });
   Future<void> confirmReset(BuildContext context) async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -76,16 +95,37 @@ class SettingsPanel extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      const CozyHeader(
-        title: UiMessages.m428,
-        subtitle: UiMessages.m429,
-        art: 'book',
-      ),
+      if (showHeader)
+        const CozyHeader(
+          title: UiMessages.m428,
+          subtitle: UiMessages.m429,
+          art: 'book',
+        ),
       CozySurface(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, UiMessages.x1016fcb2b4),
+            section(context, UiMessages.learningSettings),
+            DropdownButtonFormField<int>(
+              key: const ValueKey('exam-pass-threshold'),
+              initialValue: store.settings['examPassPercent'] as int,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: ui(context, UiMessages.examPass),
+              ),
+              items: [
+                for (final value in [60, 70, 80, 90, 100])
+                  DropdownMenuItem(
+                    value: value,
+                    child: LText('$value%', raw: true),
+                  ),
+              ],
+              onChanged: (value) {
+                if (value != null) store.setSetting('examPassPercent', value);
+              },
+            ),
+            const SizedBox(height: 8),
+            const LText(UiMessages.examHint),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
               title: const LText(UiMessages.m431),
@@ -119,7 +159,27 @@ class SettingsPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, UiMessages.m434),
+            section(context, UiMessages.audioSettings),
+            const LText(UiMessages.ttsVolume),
+            LText(
+              '${((store.settings['volume'] as num) * 100).round()}%',
+              raw: true,
+            ),
+            Slider(
+              key: const ValueKey('tts-volume'),
+              value: (store.settings['volume'] as num).toDouble(),
+              min: 0,
+              max: 1,
+              divisions: 100,
+              semanticFormatterCallback: (value) => '${(value * 100).round()}%',
+              label: '${((store.settings['volume'] as num) * 100).round()}%',
+              onChanged: (value) {
+                store.setSetting('volume', value);
+                voice.setOutputVolume(value);
+              },
+            ),
+            const LText(UiMessages.ttsVolumeHint),
+            const SizedBox(height: 16),
             LText(
               UiMessages.m435,
               style: Theme.of(context).textTheme.bodyLarge,
@@ -130,6 +190,7 @@ class SettingsPanel extends StatelessWidget {
               style: Theme.of(context).textTheme.bodySmall,
             ),
             Slider(
+              key: const ValueKey('tts-speed'),
               value: (store.settings['speed'] as num).toDouble(),
               min: .2,
               max: .65,
@@ -166,6 +227,11 @@ class SettingsPanel extends StatelessWidget {
               voice: voice,
               text: '안녕하세요. 반갑습니다.',
               label: UiMessages.m440,
+            ),
+            OutlinedButton.icon(
+              onPressed: () => voice.sayEnglish('Hello. Nice to meet you.'),
+              icon: const Icon(Icons.volume_up_outlined),
+              label: const LText(UiMessages.previewEnglish),
             ),
             ListenableBuilder(
               listenable: voice,
@@ -234,12 +300,47 @@ class SettingsPanel extends StatelessWidget {
         ),
       ),
       const SizedBox(height: 12),
-      const Divider(height: 32),
+      const LanguageSettingsSection(),
+      section(context, UiMessages.privacyAbout),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.privacy_tip_outlined),
+        title: const LText(UiMessages.privacyTitle),
+        subtitle: const LText(UiMessages.privacyDraft),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(builder: (_) => const PrivacyPolicyPage()),
+        ),
+      ),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.storage_outlined),
+        title: const LText(UiMessages.dataManagement),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(
+            builder: (_) => DataManagementPage(
+              onResetCards: () => confirmReset(context),
+              onResetStages: onResetStages,
+            ),
+          ),
+        ),
+      ),
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.info_outline),
-        title: const LText(UiMessages.m445),
-        subtitle: const LText(UiMessages.m446),
+        title: const LText(UiMessages.appInfo),
+        onTap: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(builder: (_) => const AppInfoPage()),
+        ),
+      ),
+      ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: const Icon(Icons.description_outlined),
+        title: const LText(UiMessages.licenses),
+        onTap: () =>
+            showLicensePage(context: context, applicationName: 'Ganpan'),
       ),
       ListTile(
         contentPadding: EdgeInsets.zero,
@@ -264,14 +365,58 @@ class SettingsPanel extends StatelessWidget {
         ),
         onTap: () => confirmReset(context),
       ),
+      if (onResetStages != null)
+        TextButton(
+          onPressed: onResetStages,
+          child: const LText(UiMessages.m473),
+        ),
       if (store.warning != null)
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          child: LText(
-            store.warning!,
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
+        LText(
+          store.warning!,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
     ],
   );
+}
+
+class LanguageSettingsSection extends StatelessWidget {
+  const LanguageSettingsSection({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final controller = LocaleScope.of(context);
+    final selected = Localizations.localeOf(context).languageCode;
+    return CozySurface(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          LText('Language', style: Theme.of(context).textTheme.titleSmall),
+          for (final locale in uiLocales)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              selected: selected == locale.languageCode,
+              title: Text(languageNames[locale.languageCode]!),
+              leading: Icon(
+                selected == locale.languageCode
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+              ),
+              onTap: controller == null
+                  ? null
+                  : () async {
+                      final ok = await controller.select(locale);
+                      if (!ok && context.mounted) {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: LText(
+                              'Language could not be saved. Please retry.',
+                            ),
+                          ),
+                        );
+                      }
+                    },
+            ),
+        ],
+      ),
+    );
+  }
 }

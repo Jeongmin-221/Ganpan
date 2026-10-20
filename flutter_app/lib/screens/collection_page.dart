@@ -13,6 +13,7 @@ import '../path/curriculum.dart';
 import '../data/decks.dart';
 import 'card_preview.dart';
 import 'native_components.dart';
+import 'learning_panels.dart';
 
 class CollectionFilter extends ChangeNotifier {
   String field = 'all';
@@ -29,12 +30,14 @@ class CollectionPage extends StatefulWidget {
   final VoiceService voice;
   final CollectionFilter? filter;
   final ValueChanged<String>? onLearnField;
+  final VoidCallback? onReview;
   const CollectionPage({
     super.key,
     required this.store,
     required this.voice,
     this.filter,
     this.onLearnField,
+    this.onReview,
   });
   @override
   State<CollectionPage> createState() => _CollectionPageState();
@@ -125,6 +128,14 @@ class _CollectionPageState extends State<CollectionPage> {
             ),
           ),
         ),
+        if (widget.onReview != null)
+          block(
+            CollectionReviewSection(
+              store: widget.store,
+              voice: widget.voice,
+              onReview: widget.onReview!,
+            ),
+          ),
         block(
           CozyFields(
             selected: filter.field,
@@ -377,6 +388,49 @@ class FreePracticePage extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    ),
+  );
+}
+
+class CollectionReviewSection extends StatelessWidget {
+  final LearningStore store;
+  final VoiceService voice;
+  final VoidCallback onReview;
+  const CollectionReviewSection({
+    super.key,
+    required this.store,
+    required this.voice,
+    required this.onReview,
+  });
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: CozySurface(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const LText(UiMessages.reviewCollection),
+          LText(
+            uiMessage(context, '{p0} due · {p1} marked for review', [
+              '${store.dueCards.length}',
+              '${store.review.length}',
+            ]),
+            raw: true,
+          ),
+          OutlinedButton.icon(
+            key: const ValueKey('collection-open-review'),
+            onPressed: onReview,
+            icon: const Icon(Icons.refresh_rounded),
+            label: const LText(UiMessages.m313),
+          ),
+          ExpansionTile(
+            key: const PageStorageKey('collection-review-filters'),
+            tilePadding: EdgeInsets.zero,
+            title: const LText(UiMessages.reviewFilters),
+            children: [ReviewPanel(store: store, voice: voice)],
+          ),
+        ],
       ),
     ),
   );

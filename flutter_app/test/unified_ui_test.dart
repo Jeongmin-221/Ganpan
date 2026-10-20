@@ -1,3 +1,4 @@
+import 'package:ganpan/screens/review_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -62,7 +63,10 @@ void main() {
       expect(find.text('Your first words are waiting'), findsOneWidget);
       expect(find.byType(VillageStageButton), findsNothing);
       for (var i = 0; i < 5; i++) {
-        await tapTab(t, ['Home', 'Learn', 'Collection', 'Review', 'My'][i]);
+        await tapTab(
+          t,
+          ['Learn', 'Collection', 'Home', 'Interpreter', 'My'][i],
+        );
         expect(
           t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
           i,
@@ -73,7 +77,7 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        0,
+        2,
       );
     },
   );
@@ -96,7 +100,7 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        0,
+        2,
       );
       await tapTab(t, 'Learn');
       final node = t.widget<VillageStageButton>(
@@ -120,11 +124,11 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
+        1,
       );
       expect(t.widget<CozyFields>(find.byType(CozyFields)).selected, 'food');
       expect(t.widget<SwitchListTile>(find.byType(SwitchListTile)).value, true);
-      await t.ensureVisible(find.text('커피'));
+      await t.scrollUntilVisible(find.text('커피'),160,scrollable:find.descendant(of:find.byKey(const PageStorageKey('collection-scroll')),matching:find.byType(Scrollable)).first);
       await t.tap(find.text('커피'));
       await t.pumpAndSettle();
       expect(find.text('One coffee, please.'), findsOneWidget);
@@ -167,7 +171,7 @@ void main() {
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
+        0,
       );
       expect(find.text('Everyday Places'), findsOneWidget);
       expect(PathStore(s).completed, isEmpty);
@@ -175,7 +179,7 @@ void main() {
     },
   );
   testWidgets(
-    'Home review route saves completed review and returns to Review',
+    'Home review route saves completed review and returns through Review to Home',
     (t) async {
       final s = await create();
       await s.mark('sign:coffee', 'review');
@@ -183,10 +187,7 @@ void main() {
       await t.ensureVisible(find.byKey(const ValueKey('home-review')));
       await t.tap(find.byKey(const ValueKey('home-review')));
       await t.pumpAndSettle();
-      expect(
-        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        3,
-      );
+      expect(find.byType(ReviewPage), findsOneWidget);
       await t.ensureVisible(find.widgetWithText(FilledButton, 'Start review'));
       await t.tap(find.widgetWithText(FilledButton, 'Start review'));
       await t.pumpAndSettle();
@@ -194,9 +195,12 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(find.text('Done'));
       await t.pumpAndSettle();
+      expect(find.byType(ReviewPage), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        3,
+        2,
       );
       expect(
         (await create()).progress['sign:coffee']!.status,
@@ -258,7 +262,13 @@ void main() {
               lessThanOrEqualTo(680),
             );
           }
-          for (final tab in ['Home', 'Learn', 'Collection', 'Review', 'My']) {
+          for (final tab in [
+            'Learn',
+            'Collection',
+            'Home',
+            'Interpreter',
+            'My',
+          ]) {
             await tapTab(t, tab);
             expect(t.takeException(), isNull, reason: '$size $scale $tab');
           }

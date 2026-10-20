@@ -1,3 +1,4 @@
+import 'package:ganpan/screens/review_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -35,7 +36,7 @@ void main() {
   ) async {
     await tester.pumpWidget(GanpanApp(store: await store()));
     await tester.pumpAndSettle();
-    for (final label in ['Home', 'Learn', 'Collection', 'Review', 'My']) {
+    for (final label in ['Learn', 'Collection', 'Home', 'Interpreter', 'My']) {
       expect(nav(label), findsOneWidget);
     }
     expect(find.byType(PageView), findsNothing);
@@ -75,7 +76,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        0,
+        2,
       );
       await tester.tap(nav('Learn'));
       await tester.pumpAndSettle();
@@ -113,7 +114,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
+        1,
       );
       expect(
         find.byKey(const PageStorageKey('collection-scroll')),
@@ -151,13 +152,17 @@ void main() {
     await s.mark('sign:coffee', 'review');
     await tester.pumpWidget(GanpanApp(store: s));
     await tester.pumpAndSettle();
-    await tester.tap(nav('Review'));
+    await tester.tap(nav('Collection'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Review list and filters'));
+    await tester.tap(find.text('Review list and filters'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('All learned'));
     await tester.tap(find.text('All learned'));
     await tester.pumpAndSettle();
     await tester.tap(nav('Learn'));
     await tester.pumpAndSettle();
-    await tester.tap(nav('Review'));
+    await tester.tap(nav('Collection'));
     await tester.pumpAndSettle();
     expect(
       tester
@@ -188,7 +193,13 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        for (final label in ['Home', 'Learn', 'Collection', 'Review', 'My']) {
+        for (final label in [
+          'Learn',
+          'Collection',
+          'Home',
+          'Interpreter',
+          'My',
+        ]) {
           await tester.tap(nav(label));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
@@ -248,13 +259,18 @@ void main() {
     },
   );
   testWidgets(
-    'review completion returns to original Review tab and keeps saved state',
+    'review completion returns through Collection Review route and keeps saved state',
     (tester) async {
       final s = await store();
       await s.mark('sign:coffee', 'review');
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      await tester.tap(nav('Review'));
+      await tester.tap(nav('Collection'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(
+        find.byKey(const ValueKey('collection-open-review')),
+      );
+      await tester.tap(find.byKey(const ValueKey('collection-open-review')));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Start review'));
       await tester.pumpAndSettle();
@@ -262,9 +278,12 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
+      expect(find.byType(ReviewPage), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        3,
+        1,
       );
       expect(s.progress['sign:coffee']!.status, LearningStatus.reviewCompleted);
       expect((await store()).marks['sign:coffee'], 'known');

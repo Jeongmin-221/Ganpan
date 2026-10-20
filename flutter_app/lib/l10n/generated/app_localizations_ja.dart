@@ -1859,4 +1859,139 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get xd501d3ec02 => 'クイズ';
+
+  @override
+  String get myLearning => 'マイ学習';
+
+  @override
+  String get learningSettings => '学習設定';
+
+  @override
+  String get audioSettings => '音声設定';
+
+  @override
+  String get privacyAbout => 'プライバシーとアプリ情報';
+
+  @override
+  String get examPass => 'テスト合格基準';
+
+  @override
+  String get examHint =>
+      '新しい分野チェックポイントに適用。通常ステージは80%のまま。開始済みの挑戦や解放済みステージは変わりません。';
+
+  @override
+  String passRequired(String p0) {
+    return '合格には$p0%必要です。完了したステージは開いたままです。';
+  }
+
+  @override
+  String attemptThreshold(String p0) {
+    return '今回の合格基準：$p0%';
+  }
+
+  @override
+  String get ttsVolume => '読み上げ音量';
+
+  @override
+  String get ttsVolumeHint =>
+      'アプリの読み上げだけを調整します。端末の音量やマイクは変わりません。再生中の音声は最初から再開します。';
+
+  @override
+  String get volumeUnavailable =>
+      '音量を調整できないため再生を止めました。端末の音声エンジンを確認して再試行してください。';
+
+  @override
+  String get previewEnglish => '英語音声を試す';
+
+  @override
+  String get privacyTitle => 'プライバシーポリシー';
+
+  @override
+  String get privacyDraft => '草案 · 一般公開前';
+
+  @override
+  String get privacyIntro =>
+      '現在のGanpan試作版に関する草案です。法務確認と公開版の確認が必要です。オフラインで読めます。運営者や連絡先を仮に作ってはいません。';
+
+  @override
+  String get privacyLocalTitle => '学習記録と設定';
+
+  @override
+  String get privacyLocal =>
+      'カード判定、復習予定、回答と結果、学習履歴、設定、表示言語を端末内のSharedPreferencesに保存します。現在はアカウントやアプリ独自のクラウド同期はありません。端末のバックアップや共用端末へのアクセスはプラットフォーム設定に従い、暗号化保管庫としての保証はありません。';
+
+  @override
+  String get privacyMicTitle => 'マイクと音声認識';
+
+  @override
+  String get privacyMic =>
+      '音声入力を開始したときにマイクを使います。端末やブラウザの認識サービスは設定により音声をサーバーへ送信し、通信が必要になる場合があります。Ganpanは認識文字を表示し、録音ファイルの保存機能は実装していません。権限はシステムやブラウザで解除できます。文字の比較は発音精度の測定ではありません。';
+
+  @override
+  String get privacyVoiceTitle => '端末の読み上げ';
+
+  @override
+  String get privacyVoice =>
+      '学習文字や読み上げる訳文を端末・ブラウザのTTSエンジンへ渡します。搭載音声やネットワーク音声はエンジンによって異なります。通信や保存の扱いは提供元によります。音量はアプリ内の指定であり、端末のメディア音量は変更しません。';
+
+  @override
+  String get privacyTranslationTitle => '翻訳とモデル取得';
+
+  @override
+  String get privacyTranslation =>
+      'Androidの韓英翻訳はGoogle ML Kitを使います。モデルはWi-Fiで取得し、取得後の文字は端末内で翻訳します。Webは非対応です。GoogleはSDKの診断で端末・アプリ情報、識別子、性能情報を扱うと説明しています。公開前に使用SDKと開示内容を確認してください。';
+
+  @override
+  String get privacySavedTitle => '保存表現とクリップボード';
+
+  @override
+  String get privacySaved =>
+      '入力と訳文は画面内で保持します。「表現を保存」で韓英の組と日付を旅行単語帳へ保存し、学習・復習状況も端末内で記録します。機械翻訳である点に注意してください。コピーした結果はシステムのクリップボードや履歴、他のソフトから参照できる場合があります。';
+
+  @override
+  String get privacyDeleteTitle => '削除と復旧用コピー';
+
+  @override
+  String get privacyDelete =>
+      '学習データの初期化はカード、セッション、クイズを消し、設定、ステージ、旅行表現、復旧用コピーを残します。ステージ初期化は回答と完了状況を消し、カード、設定、復旧用コピーを残します。完全消去ではありません。表現やコピーを含む全データはOSのアプリストレージかブラウザのサイトデータを消去してください。システムのバックアップやモデルは別途管理が必要な場合があります。';
+
+  @override
+  String get privacyExternalTitle => '外部サービスと通信';
+
+  @override
+  String get privacyExternal =>
+      'モデル取得、一部の音声サービス、外部リンクには通信が必要です。緊急電話は番号確認後に電話アプリを開きます。Googleのリンクは押したときに外部サービスを開きます。提供元の処理には各ポリシーが適用されます。通信やSDKの診断送信が一切ないと証明する監査はしていません。';
+
+  @override
+  String get privacyReleaseTitle => '公開前の確認';
+
+  @override
+  String get privacyRelease =>
+      '運営者と連絡先、法的根拠と対象地域、保存・削除の方針、バックアップ、SDKの版と提供元の規約、ストアへの申告、翻訳を確認してください。確認前にこの草案を正式な法的方針として公開しないでください。';
+
+  @override
+  String get dataManagement => '学習データの管理';
+
+  @override
+  String get appInfo => 'アプリ情報';
+
+  @override
+  String get appDescription => '看板や旅の日常表現から韓国語を学びます。学習記録はこの端末に保存します。';
+
+  @override
+  String get licenses => 'オープンソースライセンス';
+
+  @override
+  String get versionUnavailable => 'アプリのバージョンを取得できません。再試行してください。';
+
+  @override
+  String get reviewCollection => '復習する単語';
+
+  @override
+  String get reviewFilters => '復習リストと絞り込み';
+
+  @override
+  String reviewSummary(String p0, String p1) {
+    return '予定$p0個 · 要復習$p1個';
+  }
 }

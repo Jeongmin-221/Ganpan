@@ -24,6 +24,7 @@ import 'interpreter_page.dart';
 import 'voice_page.dart';
 import 'emergency_page.dart';
 import 'quiz_page.dart';
+import 'review_page.dart';
 import '../data/signs.dart';
 export 'deck_page.dart' show SignDeckPage;
 export 'card_preview.dart' show showCardPreview;
@@ -36,7 +37,7 @@ class SignHome extends StatefulWidget {
 }
 
 class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
-  int tab = 0;
+  int tab = 2;
   bool continuing = false;
   final collectionFilter = CollectionFilter();
   final voice = VoiceService();
@@ -60,7 +61,11 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     }
   }
 
-  void syncVoice() => voice.rate = (store.settings['speed'] as num).toDouble();
+  void syncVoice() {
+    voice.rate = (store.settings['speed'] as num).toDouble();
+    voice.volume = (store.settings['volume'] as num).toDouble();
+  }
+
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) {
@@ -90,6 +95,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   void selectTab(int value) {
     voice.stop();
+    FocusManager.instance.primaryFocus?.unfocus();
     setState(() => tab = value);
   }
 
@@ -108,7 +114,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         icon: Icons.translate_rounded,
         title: UiMessages.m317,
         subtitle: UiMessages.m450,
-        onTap: () => open(InterpreterPage(voice: voice)),
+        onTap: () => selectTab(3),
       ),
       NativeAction(
         icon: Icons.menu_book_outlined,
@@ -132,31 +138,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       ),
     ],
   );
-  Widget review() {
-    final latest = <String, StageAttempt>{};
-    for (final a in path.attempts.values) {
-      if (a.finished) latest[a.stageId] = a;
-    }
-    return scroll(UiMessages.x61e62b213a, [
-      ReviewPanel(store: store, voice: voice),
-      if (latest.values.any((a) => a.missed.isNotEmpty)) ...[
-        const SectionTitle(UiMessages.m456),
-        for (final a in latest.values.where((a) => a.missed.isNotEmpty))
-          NativeAction(
-            icon: Icons.replay_rounded,
-            title: a.stage.name,
-            subtitle:
-                '${a.missed.length} items to revisit · ${learningFields.firstWhere((f) => f.id == a.stage.fieldId).name}',
-            onTap: () async {
-              final retry = await path.start(a.stage, retry: true);
-              if (mounted && retry != null) {
-                open(StageLesson(store: path, attempt: retry, voice: voice));
-              }
-            },
-          ),
-      ],
-    ]);
-  }
+  void openReview() => open(ReviewPage(store: store, path: path, voice: voice));
 
   Future<void> continueLearning() async {
     if (continuing) return;
@@ -182,7 +164,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   Future<void> learnField(String id) async {
     await path.selectField(id);
-    if (mounted) selectTab(1);
+    if (mounted) selectTab(0);
   }
 
   Future<void> resetStages() async {
@@ -232,13 +214,20 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
-            onPressed: () => open(SettingsPage(store: store, voice: voice)),
+            onPressed: () => open(
+              SettingsPage(
+                store: store,
+                voice: voice,
+                onResetStages: resetStages,
+              ),
+            ),
             icon: const Icon(Icons.tune_rounded),
             label: const LText(UiMessages.m424),
           ),
         ],
       ),
     ),
+    const CozySection(UiMessages.myLearning),
     const CozySection(UiMessages.m466),
     CozySurface(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
@@ -312,22 +301,21 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
       child: practice(),
     ),
-    const CozySection(UiMessages.m471),
-    const ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(Icons.info_outline_rounded),
-      title: LText(UiMessages.m445),
-      subtitle: LText(UiMessages.m472),
+    const SizedBox(height: 16),
+    SettingsPanel(
+      store: store,
+      voice: voice,
+      onResetStages: resetStages,
+      showHeader: false,
     ),
-    TextButton(onPressed: resetStages, child: const LText(UiMessages.m473)),
   ]);
   @override
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: Listenable.merge([store, path]),
     builder: (context, _) => PopScope(
-      canPop: tab == 0,
+      canPop: tab == 2,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && tab != 0) selectTab(0);
+        if (!didPop && tab != 2) selectTab(2);
       },
       child: Scaffold(
         backgroundColor: CozyColors.cream,
@@ -336,15 +324,15 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
           backgroundColor: CozyColors.cream,
           title: LText(
             [
-              'ganpan.',
               UiMessages.m474,
               UiMessages.m475,
-              UiMessages.m351,
+              'ganpan.',
+              UiMessages.m317,
               UiMessages.m476,
             ][tab],
           ),
           actions: [
-            if (tab == 0)
+            if (tab == 2)
               IconButton(
                 tooltip: ui(context, UiMessages.m477),
                 onPressed: () => selectTab(4),
@@ -366,24 +354,25 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
               child: IndexedStack(
                 index: tab,
                 children: [
-                  HomeDashboard(
-                    path: path,
-                    voice: voice,
-                    onContinue: continueLearning,
-                    onVocabulary: () {
-                      collectionFilter.select(path.fieldId, onlyLearned: true);
-                      selectTab(2);
-                    },
-                    onReview: () => selectTab(3),
-                  ),
                   LearningPath(store: path, voice: voice),
                   CollectionPage(
                     store: store,
                     voice: voice,
                     filter: collectionFilter,
                     onLearnField: learnField,
+                    onReview: openReview,
                   ),
-                  review(),
+                  HomeDashboard(
+                    path: path,
+                    voice: voice,
+                    onContinue: continueLearning,
+                    onVocabulary: () {
+                      collectionFilter.select(path.fieldId, onlyLearned: true);
+                      selectTab(1);
+                    },
+                    onReview: openReview,
+                  ),
+                  InterpreterPage(voice: voice, embedded: true),
                   my(),
                 ],
               ),
@@ -392,7 +381,9 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         ),
         bottomNavigationBar: LayoutBuilder(
           builder: (c, constraints) {
-            final large = MediaQuery.textScalerOf(c).scale(1) > 1.4;
+            final large =
+                MediaQuery.textScalerOf(c).scale(1) > 1.4 ||
+                constraints.maxWidth < 360;
             return ColoredBox(
               color: CozyColors.cream,
               child: Center(
@@ -405,10 +396,10 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                       if (large)
                         LText(
                           [
-                            UiMessages.m478,
                             UiMessages.m474,
                             UiMessages.m475,
-                            UiMessages.m351,
+                            UiMessages.m478,
+                            UiMessages.m317,
                             UiMessages.m476,
                           ][tab],
                           style: Theme.of(c).textTheme.labelLarge,
@@ -422,30 +413,53 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                         height: large ? 64 : 72,
                         destinations: [
                           NavigationDestination(
-                            icon: Icon(Icons.home_outlined),
-                            selectedIcon: Icon(Icons.home_rounded),
-                            label: ui(context, UiMessages.m478),
-                          ),
-                          NavigationDestination(
-                            icon: Icon(Icons.route_outlined),
-                            selectedIcon: Icon(Icons.route_rounded),
+                            icon: const Icon(Icons.route_outlined),
+                            selectedIcon: const Icon(Icons.route_rounded),
                             label: ui(context, UiMessages.m474),
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.collections_bookmark_outlined),
-                            selectedIcon: Icon(
+                            icon: const Icon(
+                              Icons.collections_bookmark_outlined,
+                            ),
+                            selectedIcon: const Icon(
                               Icons.collections_bookmark_rounded,
                             ),
                             label: ui(context, UiMessages.m475),
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.style_outlined),
-                            selectedIcon: Icon(Icons.style_rounded),
-                            label: ui(context, UiMessages.m351),
+                            icon: AnimatedContainer(
+                              duration: Duration(
+                                milliseconds: MediaQuery.disableAnimationsOf(c)
+                                    ? 0
+                                    : 180,
+                              ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: CozyColors.blue.withValues(
+                                  alpha: tab == 2 ? .2 : .09,
+                                ),
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Icon(
+                                tab == 2
+                                    ? Icons.home_rounded
+                                    : Icons.home_outlined,
+                                color: CozyColors.blue,
+                              ),
+                            ),
+                            label: ui(context, UiMessages.m478),
                           ),
                           NavigationDestination(
-                            icon: Icon(Icons.person_outline_rounded),
-                            selectedIcon: Icon(Icons.person_rounded),
+                            icon: const Icon(Icons.translate_outlined),
+                            selectedIcon: const Icon(Icons.translate_rounded),
+                            label: ui(context, UiMessages.m317),
+                          ),
+                          NavigationDestination(
+                            icon: const Icon(Icons.person_outline_rounded),
+                            selectedIcon: const Icon(Icons.person_rounded),
                             label: ui(context, UiMessages.m476),
                           ),
                         ],

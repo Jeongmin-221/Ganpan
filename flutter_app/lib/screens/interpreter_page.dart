@@ -16,7 +16,13 @@ import '../translation/translation_service.dart';
 class InterpreterPage extends StatefulWidget {
   final VoiceService voice;
   final TranslationEngine? engine;
-  const InterpreterPage({super.key, required this.voice, this.engine});
+  final bool embedded;
+  const InterpreterPage({
+    super.key,
+    required this.voice,
+    this.engine,
+    this.embedded = false,
+  });
   @override
   State<InterpreterPage> createState() => _InterpreterState();
 }
@@ -67,24 +73,37 @@ class _InterpreterState extends State<InterpreterPage> {
     builder: (context, _) {
       final t = translation, voice = widget.voice, result = t.result;
       return Scaffold(
-        appBar: GanpanAppBar(
-          context: context,
-          title: const LText(UiMessages.m317),
-          actions: [
-            IconButton(
-              tooltip: ui(context, UiMessages.m318),
-              onPressed: () => showTranslationInfo(context),
-              icon: const Icon(Icons.info_outline),
-            ),
-          ],
-        ),
+        appBar: widget.embedded
+            ? null
+            : GanpanAppBar(
+                context: context,
+                title: const LText(UiMessages.m317),
+                actions: [
+                  IconButton(
+                    tooltip: ui(context, UiMessages.m318),
+                    onPressed: () => showTranslationInfo(context),
+                    icon: const Icon(Icons.info_outline),
+                  ),
+                ],
+              ),
         body: SafeArea(
+          top: !widget.embedded,
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 680),
               child: ListView(
+                key: const PageStorageKey('interpreter-scroll'),
                 padding: const EdgeInsets.all(20),
                 children: [
+                  if (widget.embedded)
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: IconButton(
+                        tooltip: ui(context, UiMessages.m318),
+                        onPressed: () => showTranslationInfo(context),
+                        icon: const Icon(Icons.info_outline),
+                      ),
+                    ),
                   const CozyHeader(
                     eyebrow: UiMessages.m319,
                     title: UiMessages.m320,
@@ -155,7 +174,11 @@ class _InterpreterState extends State<InterpreterPage> {
                     ],
                   ),
                   if (voice.transcript.isNotEmpty)
-                    SelectableText('Recognized: ${voice.transcript}'),
+                    SelectableText(
+                      uiMessage(context, 'Recognized: {p0}', [
+                        voice.transcript,
+                      ]),
+                    ),
                   LText(
                     voice.status,
                     style: Theme.of(context).textTheme.bodySmall,

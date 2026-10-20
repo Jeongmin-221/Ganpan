@@ -229,7 +229,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Learning overview'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Review'));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'Home',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('home-review')));
+    await tester.tap(find.byKey(const ValueKey('home-review')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Nothing to review yet'), findsOneWidget);
     expect(tester.takeException(), isNull);

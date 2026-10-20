@@ -254,7 +254,27 @@ void main() {
             .first,
       );
       expect(find.text('36 items'), findsOneWidget);
+      await t.scrollUntilVisible(
+        find.text('Little discoveries'),
+        -140,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('collection-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.text('Little discoveries'), findsOneWidget);
+      await t.scrollUntilVisible(
+        find.text('Transportation'),
+        140,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('collection-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       await t.ensureVisible(find.text('Transportation').last);
       await t.tap(find.text('Transportation').last);
       await t.pumpAndSettle();

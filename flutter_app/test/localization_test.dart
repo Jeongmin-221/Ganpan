@@ -180,7 +180,7 @@ void main() {
       expect(
         tester
             .widget<NavigationDestination>(
-              find.byType(NavigationDestination).first,
+              find.byType(NavigationDestination).at(2),
             )
             .label,
         'ホーム',

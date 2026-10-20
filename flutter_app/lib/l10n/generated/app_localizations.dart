@@ -3517,6 +3517,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'quiz'**
   String get xd501d3ec02;
+
+  /// My Learning
+  ///
+  /// In en, this message translates to:
+  /// **'My Learning'**
+  String get myLearning;
+
+  /// Learning Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Learning Settings'**
+  String get learningSettings;
+
+  /// Audio Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Audio Settings'**
+  String get audioSettings;
+
+  /// Privacy & About
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy & About'**
+  String get privacyAbout;
+
+  /// Exam pass threshold
+  ///
+  /// In en, this message translates to:
+  /// **'Exam pass threshold'**
+  String get examPass;
+
+  /// Applies to new field checkpoint attempts only. Regular stages stay at 80%. Existing attempts and unlocked stages keep their original rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Applies to new field checkpoint attempts only. Regular stages stay at 80%. Existing attempts and unlocked stages keep their original rules.'**
+  String get examHint;
+
+  /// {p0}% is needed to pass. Completed stages stay unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0}% is needed to pass. Completed stages stay unlocked.'**
+  String passRequired(String p0);
+
+  /// This attempt: {p0}% to pass
+  ///
+  /// In en, this message translates to:
+  /// **'This attempt: {p0}% to pass'**
+  String attemptThreshold(String p0);
+
+  /// Speech volume
+  ///
+  /// In en, this message translates to:
+  /// **'Speech volume'**
+  String get ttsVolume;
+
+  /// App speech only; device media volume and microphone levels stay unchanged. Changing volume restarts current speech from the beginning.
+  ///
+  /// In en, this message translates to:
+  /// **'App speech only; device media volume and microphone levels stay unchanged. Changing volume restarts current speech from the beginning.'**
+  String get ttsVolumeHint;
+
+  /// Speech volume control is unavailable. Playback paused. Check your device voice engine and retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech volume control is unavailable. Playback paused. Check your device voice engine and retry.'**
+  String get volumeUnavailable;
+
+  /// Preview English voice
+  ///
+  /// In en, this message translates to:
+  /// **'Preview English voice'**
+  String get previewEnglish;
+
+  /// Privacy policy
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
+
+  /// Draft · Before public release
+  ///
+  /// In en, this message translates to:
+  /// **'Draft · Before public release'**
+  String get privacyDraft;
+
+  /// This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.
+  ///
+  /// In en, this message translates to:
+  /// **'This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.'**
+  String get privacyIntro;
+
+  /// Learning records and settings
+  ///
+  /// In en, this message translates to:
+  /// **'Learning records and settings'**
+  String get privacyLocalTitle;
+
+  /// Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.
+  ///
+  /// In en, this message translates to:
+  /// **'Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.'**
+  String get privacyLocal;
+
+  /// Microphone and speech recognition
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone and speech recognition'**
+  String get privacyMicTitle;
+
+  /// The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.'**
+  String get privacyMic;
+
+  /// Device text-to-speech
+  ///
+  /// In en, this message translates to:
+  /// **'Device text-to-speech'**
+  String get privacyVoiceTitle;
+
+  /// Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.'**
+  String get privacyVoice;
+
+  /// Translation and model downloads
+  ///
+  /// In en, this message translates to:
+  /// **'Translation and model downloads'**
+  String get privacyTranslationTitle;
+
+  /// Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.'**
+  String get privacyTranslation;
+
+  /// Saved expressions and clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Saved expressions and clipboard'**
+  String get privacySavedTitle;
+
+  /// Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.
+  ///
+  /// In en, this message translates to:
+  /// **'Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.'**
+  String get privacySaved;
+
+  /// Deletion and recovery copies
+  ///
+  /// In en, this message translates to:
+  /// **'Deletion and recovery copies'**
+  String get privacyDeleteTitle;
+
+  /// Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.'**
+  String get privacyDelete;
+
+  /// External services and internet
+  ///
+  /// In en, this message translates to:
+  /// **'External services and internet'**
+  String get privacyExternalTitle;
+
+  /// Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.'**
+  String get privacyExternal;
+
+  /// Before release
+  ///
+  /// In en, this message translates to:
+  /// **'Before release'**
+  String get privacyReleaseTitle;
+
+  /// Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.'**
+  String get privacyRelease;
+
+  /// Learning data management
+  ///
+  /// In en, this message translates to:
+  /// **'Learning data management'**
+  String get dataManagement;
+
+  /// App information
+  ///
+  /// In en, this message translates to:
+  /// **'App information'**
+  String get appInfo;
+
+  /// Learn Korean from signs and everyday travel expressions. Learning records stay on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Korean from signs and everyday travel expressions. Learning records stay on this device.'**
+  String get appDescription;
+
+  /// Open-source licenses
+  ///
+  /// In en, this message translates to:
+  /// **'Open-source licenses'**
+  String get licenses;
+
+  /// App version could not be read. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'App version could not be read. Please retry.'**
+  String get versionUnavailable;
+
+  /// Words to review
+  ///
+  /// In en, this message translates to:
+  /// **'Words to review'**
+  String get reviewCollection;
+
+  /// Review list and filters
+  ///
+  /// In en, this message translates to:
+  /// **'Review list and filters'**
+  String get reviewFilters;
+
+  /// {p0} due · {p1} marked for review
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} due · {p1} marked for review'**
+  String reviewSummary(String p0, String p1);
 }
 
 class _AppLocalizationsDelegate

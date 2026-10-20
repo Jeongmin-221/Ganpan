@@ -190,6 +190,8 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Reveal meaning'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Reveal meaning'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
@@ -379,6 +381,8 @@ void main() {
         tester.element(find.text('Reveal meaning')),
         alignment: .4,
       );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Reveal meaning'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Reveal meaning'));
       await tester.pumpAndSettle();

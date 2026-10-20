@@ -24,6 +24,7 @@ class PhotoLesson extends StatefulWidget {
   final List<Word> items;
   final String title, mode;
   final String? sessionId;
+  final bool returnToCaller;
   const PhotoLesson({
     super.key,
     required this.store,
@@ -32,6 +33,7 @@ class PhotoLesson extends StatefulWidget {
     this.title = UiMessages.m391,
     this.mode = 'learn',
     this.sessionId,
+    this.returnToCaller = false,
   });
   @override
   State<PhotoLesson> createState() => _PhotoLessonState();
@@ -44,6 +46,14 @@ class _PhotoLessonState extends State<PhotoLesson> {
   Timer? timer;
   final cardScroll = ScrollController();
   StudySession? get session => widget.store.sessions[sessionId];
+  void finishNavigation() {
+    if (widget.returnToCaller) {
+      Navigator.pop(context);
+    } else {
+      Navigator.popUntil(context, (route) => route.isFirst);
+    }
+  }
+
   List<Word> get cards =>
       session?.ids.map((id) => cardFor(id)!).toList() ?? widget.items;
   int get index => session?.index ?? 0;
@@ -93,10 +103,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
       reduce ? Duration.zero : const Duration(milliseconds: 180),
     );
     if (!mounted) return;
-    await widget.store.judgeSession(
-      sessionId!,
-      known ? 'known' : 'review',
-    );
+    await widget.store.judgeSession(sessionId!, known ? 'known' : 'review');
     if (!mounted) return;
     if (!reduce) HapticFeedback.selectionClick();
     if (cardScroll.hasClients) cardScroll.jumpTo(0);
@@ -150,9 +157,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
           context: context,
           leading: IconButton(
             tooltip: ui(context, UiMessages.m392),
-            onPressed: busy
-                ? null
-                : () => Navigator.popUntil(context, (route) => route.isFirst),
+            onPressed: busy ? null : finishNavigation,
             icon: const Icon(Icons.close_rounded),
           ),
           title: LText(
@@ -327,10 +332,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                               const SizedBox(height: 24),
                               Center(
                                 child: FilledButton(
-                                  onPressed: () => Navigator.popUntil(
-                                    context,
-                                    (route) => route.isFirst,
-                                  ),
+                                  onPressed: finishNavigation,
                                   child: const LText(UiMessages.m404),
                                 ),
                               ),

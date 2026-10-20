@@ -172,6 +172,12 @@ class _StageLessonState extends State<StageLesson> {
                   style: Theme.of(context).textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
+                LText(
+                  uiMessage(context, 'This attempt: {p0}% to pass', [
+                    '${a.passPercent}',
+                  ]),
+                  raw: true,
+                ),
                 const SizedBox(height: 16),
                 LText(
                   '${a.correct} / ${stage.questions.length} correct · ${(a.correct / stage.questions.length * 100).round()}%',
@@ -183,7 +189,11 @@ class _StageLessonState extends State<StageLesson> {
                       ? following != null
                             ? 'Unlocked: ${following.name}'
                             : UiMessages.m206
-                      : UiMessages.m207,
+                      : uiMessage(
+                          context,
+                          '{p0}% is needed to pass. Completed stages stay unlocked.',
+                          ['${a.passPercent}'],
+                        ),
                   textAlign: TextAlign.center,
                 ),
                 if (a.missed.isNotEmpty)
@@ -259,6 +269,13 @@ class _StageLessonState extends State<StageLesson> {
                   a.stage.name,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
+                if (a.stage.type == ExerciseType.mixed)
+                  LText(
+                    uiMessage(context, 'This attempt: {p0}% to pass', [
+                      '${a.passPercent}',
+                    ]),
+                    raw: true,
+                  ),
                 const SizedBox(height: 12),
                 LText(
                   q.type == ExerciseType.sentence &&

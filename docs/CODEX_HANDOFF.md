@@ -100,3 +100,11 @@ Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_
 - VoiceService.setOutputVolume: 한국어/영어 공통 setVolume, 재생 중 변경은 처음부터 재요청. 제어 실패 시 재생 중지 안내. 마이크 취소하지 않음. 영어 발화 시 음성 목록도 en-US로 선택하도록 수정.
 - 관련 모델·TTS·PathStore 테스트 48개 통과, flutter analyze 통과.
 - UI 변경은 아직 미커밋: 내비게이션·복습 경로·설정·정책 화면·신규 번역·기존 테스트의 새 경로 갱신. 마지막 신규 IA 표적 테스트18개 통과. 추가 UI 검증·전체 회귀·웹 실행이 남음.
+
+### 내비게이션·My UI 체크포인트
+- Learn/Collection/Home/Interpreter/My, 기본 Home index2. 중앙 Home은 브랜드 파랑의 둥근 배경·선택 애니메이션. 320px/큰 글꼴은 현재 화면 라벨+아이콘 내비게이션.
+- 기존 InterpreterPage를 embedded 형태로 재사용. 입력·번역 방향·스크롤 유지, 공통 언어 메뉴 1개. 학습 음성/통역 대상 언어 독립.
+- Home/Collection → ReviewPage가 기존 ReviewPanel·스테이지 오답 로직 재사용. Collection에는 복습 요약·진입 버튼·펼칠 수 있는 복습 목록/필터. 복습에서 연 PhotoLesson은 호출 화면으로 복귀하고 다른 학습의 기존 완료 동작은 유지.
+- My에 학습·시험 기준·음량/속도·언어·개인정보·데이터관리·실제 앱 버전(package_info_plus)·라이선스. 정책은 4언어 오프라인 초안이며 운영자/연락처를 임의 생성하지 않음.
+- 정적 메시지 608개/언어(신규39). flutter analyze 통과, 전체 flutter test 179개 통과(기존159 유지·새IA경로로 갱신 + 신규20), 테스트 터치 경고 없음.
+- 다음: 최신 Web 빌드·실제 탭5화면/설정/정책/앱버전 캡처·검증 보고서. Android 실기기 음성·ML Kit NOT TESTED. APK 미빌드·push 없음.

@@ -1857,4 +1857,135 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get xd501d3ec02 => '测验';
+
+  @override
+  String get myLearning => '我的学习';
+
+  @override
+  String get learningSettings => '学习设置';
+
+  @override
+  String get audioSettings => '音频设置';
+
+  @override
+  String get privacyAbout => '隐私与关于';
+
+  @override
+  String get examPass => '考试通过标准';
+
+  @override
+  String get examHint => '仅适用于新的领域综合测试。普通关卡仍为80%，已有答题与已解锁关卡保持原规则。';
+
+  @override
+  String passRequired(String p0) {
+    return '需要$p0%通过，已完成关卡保持解锁。';
+  }
+
+  @override
+  String attemptThreshold(String p0) {
+    return '本次通过标准：$p0%';
+  }
+
+  @override
+  String get ttsVolume => '朗读音量';
+
+  @override
+  String get ttsVolumeHint => '仅调整本应用朗读音量，不改变设备媒体音量或麦克风。调整时会从头重新朗读。';
+
+  @override
+  String get volumeUnavailable => '无法控制朗读音量，已暂停播放。请检查设备语音引擎后重试。';
+
+  @override
+  String get previewEnglish => '试听英语语音';
+
+  @override
+  String get privacyTitle => '隐私政策';
+
+  @override
+  String get privacyDraft => '草案 · 正式发布前';
+
+  @override
+  String get privacyIntro => '本草案说明当前Ganpan原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
+
+  @override
+  String get privacyLocalTitle => '学习记录与设置';
+
+  @override
+  String get privacyLocal =>
+      'Ganpan在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
+
+  @override
+  String get privacyMicTitle => '麦克风与语音识别';
+
+  @override
+  String get privacyMic =>
+      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Ganpan显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
+
+  @override
+  String get privacyVoiceTitle => '设备文字朗读';
+
+  @override
+  String get privacyVoice =>
+      '学习文字和请求朗读的译文会交给设备或浏览器TTS引擎。已安装语音与网络语音因引擎而异，网络语音可能需要联网；处理和保留方式由提供者决定。朗读音量为应用级请求，不修改系统媒体音量。';
+
+  @override
+  String get privacyTranslationTitle => '翻译与模型下载';
+
+  @override
+  String get privacyTranslation =>
+      'Android韩英文字翻译使用Google ML Kit，语言模型通过Wi-Fi下载，安装后文本在设备上处理。Web不提供翻译。Google说明SDK诊断涉及设备、应用、标识符和性能信息；发布前须核实所用SDK及其披露。';
+
+  @override
+  String get privacySavedTitle => '保存的表达与剪贴板';
+
+  @override
+  String get privacySaved =>
+      '输入与译文保留在当前界面。保存表达会将韩英文本对和日期写入本地旅行词汇，其学习复习状态也在本地。所存内容为机器翻译。复制会写入系统剪贴板，其他软件或剪贴板历史可能访问。';
+
+  @override
+  String get privacyDeleteTitle => '删除与恢复副本';
+
+  @override
+  String get privacyDelete =>
+      '学习重置清除当前卡片记录、学习会话及测验，但保留设置、关卡、旅行表达和恢复副本。关卡重置清除关卡答题及完成状态，保留卡片、设置和副本。这些不是完全擦除。要清除含表达及备份的全部本地数据，请在系统中清除应用存储或清除此站点浏览器数据。平台备份与下载模型可能需另行管理。';
+
+  @override
+  String get privacyExternalTitle => '外部服务与网络';
+
+  @override
+  String get privacyExternal =>
+      '模型下载、部分语音服务及外部链接可能联网。紧急电话在确认号码后打开拨号器，Google标识链接仅点击后打开外部服务。平台与提供者按其政策处理；本原型未经审计，不能证明无网络流量或SDK遥测。';
+
+  @override
+  String get privacyReleaseTitle => '发布前确认';
+
+  @override
+  String get privacyRelease =>
+      '请确认运营者与联系方式、法律依据及地区、保留删除承诺、平台备份、SDK版本及提供者政策、商店隐私披露和翻译审核。未完成审查前不要将草案作为正式法律政策发布。';
+
+  @override
+  String get dataManagement => '学习数据管理';
+
+  @override
+  String get appInfo => '应用信息';
+
+  @override
+  String get appDescription => '通过招牌与旅行日常表达学习韩语，学习记录保存在本设备。';
+
+  @override
+  String get licenses => '开源许可';
+
+  @override
+  String get versionUnavailable => '无法读取应用版本，请重试。';
+
+  @override
+  String get reviewCollection => '待复习单词';
+
+  @override
+  String get reviewFilters => '复习列表与筛选';
+
+  @override
+  String reviewSummary(String p0, String p1) {
+    return '$p0项到期 · $p1项待复习';
+  }
 }
