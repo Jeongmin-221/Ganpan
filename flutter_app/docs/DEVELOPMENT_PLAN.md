@@ -37,3 +37,11 @@
 - main.dart now contains app bootstrap; screens/widgets/models/data/theme are split. MaterialApp does not rebuild for every learning mark.
 - Photo fit contains the full sign rather than cropping away target text. Category strip adapts to enlarged text; header overflow fixed.
 - 37 automated tests passed; analyze clean. Android debug and web builds succeeded before final UI QA adjustments; final artifacts rebuilt during final QA. Android device and AVD inventories empty: actual Android execution/TTS/STT/dialer NOT TESTED.
+
+## Final QA
+- 4db0aa3: final navigation/Undo timing regression fixes.
+- 40 automated tests passed; flutter analyze reports no issues.
+- Final Android debug APK and JavaScript web builds succeeded. Check BUILD.json for APK SHA-256 and size.
+- Web execution verified: Cafe deck, reveal, judgments, reload/resume, completion, review scheduling, quiz wrong/correct/retry, progress totals, and setting persistence.
+- This browser has no Korean TTS voice: missing-voice message verified; audible playback NOT TESTED. Actual Android execution, microphone recognition/OS denial, dialer and iOS remain NOT TESTED.
+- Original design/HTML/DOCX files unchanged, legacy data keys retained, no remote push.

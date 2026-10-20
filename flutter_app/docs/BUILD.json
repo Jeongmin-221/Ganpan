@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-20 Asia/Seoul",
+  "flutter": "3.47.7 stable",
+  "dart": "3.13.5",
+  "type": "Android debug APK, not production signed",
+  "path": "C:\\Projects\\Ganpan\\flutter_app\\build\\app\\outputs\\flutter-apk\\app-debug.apk",
+  "bytes": 171926064,
+  "sha256": "8cda639b651ece95bca7979b070e516709c008e8ecf5aca76fffe7be1e2c4028",
+  "analyze": "No issues found",
+  "tests": 40,
+  "androidExecution": "NOT TESTED: no connected device or configured AVD",
+  "webBuild": "PASS: JavaScript"
+}
