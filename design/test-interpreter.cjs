@@ -60,4 +60,3 @@ const standalone = fs.readFileSync(path.resolve(__dirname,'../ganpan-design.html
 assert.ok(standalone.includes('function interpreterView()'));
 assert.ok(standalone.includes('data:image/png;base64,'));
 console.log('PASS: four locales, disabled Web translation/mics, safe draft, direction switch, confirmation, settings, preserved learning data, standalone build');
-

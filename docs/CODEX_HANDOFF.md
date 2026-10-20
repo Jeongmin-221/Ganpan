@@ -15,7 +15,7 @@
 - 브라우저: 초기 IAB 연결 실패 탭 접근 차단 후 사용자가 직접 Chrome에서 앱을 열어 검증 재개. 4언어 실제 렌더링/캡처, 입력·방향 전환 후 문장 보존, 자동 읽기 재실행 복원/원래 설정 복구 확인. HTML 4언어/입력/초기화/설정 복원·가로 넘침 없음 확인. HTML 캡처 API 시간 초과는 남음.
 - 최종 자동 검증: flutter analyze No issues, flutter test 210개, Web JS build, npm --prefix design test 통과. Android 실기기 미검증.
 - 다음: Android 실기기 절차를 실행해 실제 관찰만 기록. 이번 코드를 최종 배포/제출 검증 완료로 취급하지 않음.
-- GitHub push 결과는 최종 응답 및 git branch -vv / git log -1로 확인. 강제 push·기존 커밋 재작성 없음.
+- GitHub origin/codex/conversation-interpreter push 완료. 구현 028339f, PRD/HTML/보고서 840d82c. 마지막 인계 정리 커밋도 같은 브랜치로 push한다. main 원격 브랜치는 변경하지 않음. 최종 HEAD는 git log -1 및 git ls-remote로 확인. 강제 push·기존 커밋 재작성 없음.
 
 다른 세션은 이 문서 → git status --short → git log -6 --oneline 순으로 확인한다. 완료/검증 범위와 기기 미검증을 구분한다.
 
