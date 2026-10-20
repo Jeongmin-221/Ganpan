@@ -1,0 +1,44 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+1 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	2 container
+		3 container flt-semantic-node-3
+			4 container flt-semantic-node-37
+				5 heading Review, Value: 2, ID: flt-semantic-node-38
+					49 text Review
+				7 button Emergency help, ID: flt-semantic-node-39
+				9 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+			50 container flt-semantic-node-117
+				51 text A LITTLE REFRESH
+				52 text Time to remember
+				53 text 1 due today · 1 marked for review
+				54 text 1 little discovery to revisit
+				55 text 0 signs · 1 word
+				56 button Start review, ID: flt-semantic-node-123
+				57 text Your review shelf
+				58 container flt-semantic-node-125
+					59 checkbox Description: All fields, Value: 1, ID: flt-semantic-node-126
+					60 checkbox Description: Food & Cafe, Value: 0, ID: flt-semantic-node-127
+					61 checkbox Description: Transportation, Value: 0, ID: flt-semantic-node-128
+					62 checkbox Description: Shopping, Value: 0, ID: flt-semantic-node-129
+					63 checkbox Description: Everyday Places, Value: 0, ID: flt-semantic-node-130
+					64 checkbox Description: Travel & Accommodation, Value: 0, ID: flt-semantic-node-131
+					65 checkbox Description: Daily Expressions, Value: 0, ID: flt-semantic-node-132
+				66 checkbox Description: Ready, Value: 1, ID: flt-semantic-node-133
+				67 checkbox Description: All learned, Value: 0, ID: flt-semantic-node-134
+				68 checkbox Description: All content, Value: 1, ID: flt-semantic-node-135
+				69 checkbox Description: Signs, Value: 0, ID: flt-semantic-node-136
+				70 checkbox Description: Words, Value: 0, ID: flt-semantic-node-137
+				71 button More filters, ID: flt-semantic-node-138
+				72 text Words to remember
+				73 button 커피 Coffee Review needed · due now, ID: flt-semantic-node-140
+				74 button Quiz these words, ID: flt-semantic-node-141
+				75 button How review works, ID: flt-semantic-node-142
+			43 tab group flt-semantic-node-42
+				44 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-43
+				45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-44
+				46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-45
+				47 tab (selected, settable, boolean) Description: Review, Value: 1, ID: flt-semantic-node-46
+					76 text Review
+				48 tab (selectable, settable, boolean) Description: My, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 47 tab (selected, settable, boolean) Description: Review, Value: 1, ID: flt-semantic-node-46

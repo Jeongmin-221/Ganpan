@@ -1,0 +1,52 @@
+Browser tab: 2, Title: "Ganpan · 일상에서 만나는 한국어", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 일상에서 만나는 한국어, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			25 container flt-semantic-node-37
+				26 heading ganpan., Value: 2, ID: flt-semantic-node-38
+					30 text ganpan.
+				28 button 나의 학습, ID: flt-semantic-node-39
+				31 button 긴급 도움, ID: flt-semantic-node-274
+				29 button (collapsed) 표시 언어 한국어, ID: flt-semantic-node-41, Secondary Actions: Expand
+			32 container flt-semantic-node-4
+				33 text 매일 조금씩 한국어
+				34 text 좋은 아침이에요!
+				35 text 새로운 발견을 시작해 볼까요?
+				36 text 지금 배우는 분야
+				37 text 음식과 카페
+				38 text 스테이지 2 / 5 · 단어 익히기
+				39 progress indicator Description: 20, ID: flt-semantic-node-11
+				40 text 1 / 5개 스테이지 완료 · 20%
+				41 button 이어서 학습, ID: flt-semantic-node-13
+				42 text 내 단어장
+				43 button 모두 보기, ID: flt-semantic-node-15
+				44 button Description: 커피 커피 음료, ID: flt-semantic-node-16
+					45 button 커피 듣기, ID: flt-semantic-node-17
+				46 button Description: 포장 음식을 싸서 가져가는 것, ID: flt-semantic-node-18
+					47 button 포장 듣기, ID: flt-semantic-node-19
+				48 button Description: 김밥 김에 밥과 재료를 말아 만든 음식, ID: flt-semantic-node-20
+					49 button 김밥 듣기, ID: flt-semantic-node-21
+				50 button Description: 메뉴 음식 종류와 가격을 적은 목록, ID: flt-semantic-node-22
+					51 button 메뉴 듣기, ID: flt-semantic-node-23
+				52 text 오늘도 나의 속도로
+				53 text 0
+				54 text 0
+				55 text 1
+				56 text 답한 문제
+				57 text 통과한 스테이지
+				58 text 복습할 내용
+				59 text 날짜가 있는 답안만 포함합니다. 예전 기록에는 답변·완료 시각이 없습니다.
+				60 text 오늘은 작은 한 걸음으로 시작해요.
+				61 text 가볍게 복습
+				62 text 기억할 단어 1개
+				63 text 잠깐 돌아보면 더 오래 기억할 수 있어요.
+				64 button 지금 복습, ID: flt-semantic-node-36
+			19 tab group flt-semantic-node-42
+				20 tab (selected, settable, boolean) Description: 홈, Value: 1, ID: flt-semantic-node-43
+					65 text 홈
+				21 tab (selectable, settable, boolean) Description: 배우기, Value: 0, ID: flt-semantic-node-44
+				22 tab (selectable, settable, boolean) Description: 모음, Value: 0, ID: flt-semantic-node-45
+				23 tab (selectable, settable, boolean) Description: 복습, Value: 0, ID: flt-semantic-node-46
+				24 tab (selectable, settable, boolean) Description: 마이, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 20 tab (selected, settable, boolean) Description: 홈, Value: 1, ID: flt-semantic-node-43

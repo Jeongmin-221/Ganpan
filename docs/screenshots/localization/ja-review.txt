@@ -1,0 +1,44 @@
+Browser tab: 2, Title: "Ganpan · 身近な韓国語", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身近な韓国語, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 復習, Value: 2, ID: flt-semantic-node-38
+					77 text 復習
+				6 button 緊急時のヘルプ, ID: flt-semantic-node-39
+				7 button (collapsed) 言語 日本語, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-117
+				79 text 少し振り返ろう
+				80 text 思い出す時間
+				81 text 今日の予定1枚 · 要復習1枚
+				82 text 振り返る発見が1個
+				83 text 看板0個 · 単語1個
+				84 button 復習を始める, ID: flt-semantic-node-123
+				85 text 復習の棚
+				86 container flt-semantic-node-125
+					87 checkbox Description: すべての分野, Value: 1, ID: flt-semantic-node-126
+					88 checkbox Description: 食べ物とカフェ, Value: 0, ID: flt-semantic-node-127
+					89 checkbox Description: 交通と移動, Value: 0, ID: flt-semantic-node-128
+					90 checkbox Description: 買い物, Value: 0, ID: flt-semantic-node-129
+					91 checkbox Description: 身近な場所, Value: 0, ID: flt-semantic-node-130
+					92 checkbox Description: 旅行と宿泊, Value: 0, ID: flt-semantic-node-131
+					93 checkbox Description: 日常の表現, Value: 0, ID: flt-semantic-node-132
+				94 checkbox Description: 準備完了, Value: 1, ID: flt-semantic-node-133
+				95 checkbox Description: 学習済みすべて, Value: 0, ID: flt-semantic-node-134
+				96 checkbox Description: すべての内容, Value: 1, ID: flt-semantic-node-135
+				97 checkbox Description: 看板, Value: 0, ID: flt-semantic-node-136
+				98 checkbox Description: 単語, Value: 0, ID: flt-semantic-node-137
+				99 button その他の絞り込み, ID: flt-semantic-node-138
+				100 text 覚えたい単語
+				101 button 커피 コーヒー 要復習 · 今すぐ, ID: flt-semantic-node-140
+				102 button この単語でクイズ, ID: flt-semantic-node-141
+				103 button 復習のしくみ, ID: flt-semantic-node-142
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: ホーム, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学ぶ, Value: 0, ID: flt-semantic-node-44
+				74 tab (selectable, settable, boolean) Description: コレクション, Value: 0, ID: flt-semantic-node-45
+				75 tab (selected, settable, boolean) Description: 復習, Value: 1, ID: flt-semantic-node-46
+					104 text 復習
+				76 tab (selectable, settable, boolean) Description: マイ, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 75 tab (selected, settable, boolean) Description: 復習, Value: 1, ID: flt-semantic-node-46

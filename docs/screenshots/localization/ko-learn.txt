@@ -1,0 +1,42 @@
+Browser tab: 2, Title: "Ganpan · 일상에서 만나는 한국어", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 일상에서 만나는 한국어, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			25 container flt-semantic-node-37
+				26 heading 배우기, Value: 2, ID: flt-semantic-node-38
+					30 text 배우기
+				28 button 긴급 도움, ID: flt-semantic-node-39
+				29 button (collapsed) 표시 언어 한국어, ID: flt-semantic-node-41, Secondary Actions: Expand
+			31 button (collapsed) 나의 학습 분야 음식과 카페, ID: flt-semantic-node-52, Secondary Actions: Expand
+			32 progress indicator Description: 20, ID: flt-semantic-node-53
+			33 text 스테이지 1 / 5개
+			34 container flt-semantic-node-55
+				35 text 1장 · 발견
+				36 text 카페 거리를 걸어요
+				37 button 스테이지 1. 간판 읽기. 완료, ID: flt-semantic-node-60
+				38 text 간판 읽기
+				39 text 완료 · 다시 연습
+				40 text 이어서
+				41 text 단어 익히기
+				42 text 모험은 계속돼요
+				43 button 스테이지 2. 단어 익히기. 진행 중, ID: flt-semantic-node-63
+				44 text 02
+				45 text 듣고 연결해요
+				46 text 귀 기울여 듣기
+				47 text 눌러서 열기 조건 확인
+				48 button 스테이지 3. 귀 기울여 듣기. 잠김, ID: flt-semantic-node-67
+				49 button 스테이지 4. 표현 완성하기. 잠김, ID: flt-semantic-node-70
+				50 text 표현 완성하기
+				51 text 눌러서 열기 조건 확인
+				52 button 스테이지 5. 분야 확인 문제. 잠김, ID: flt-semantic-node-73
+				53 text 분야 확인 문제
+				54 text 눌러서 열기 조건 확인
+			19 tab group flt-semantic-node-42
+				20 tab (selectable, settable, boolean) Description: 홈, Value: 0, ID: flt-semantic-node-43
+				21 tab (selected, settable, boolean) Description: 배우기, Value: 1, ID: flt-semantic-node-44
+					55 text 배우기
+				22 tab (selectable, settable, boolean) Description: 모음, Value: 0, ID: flt-semantic-node-45
+				23 tab (selectable, settable, boolean) Description: 복습, Value: 0, ID: flt-semantic-node-46
+				24 tab (selectable, settable, boolean) Description: 마이, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 21 tab (selected, settable, boolean) Description: 배우기, Value: 1, ID: flt-semantic-node-44

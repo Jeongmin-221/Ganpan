@@ -77,3 +77,11 @@ Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_
 - 정적 메시지 569개 × 4언어. flutter analyze 경고/오류 없음. flutter test 총 159개 통과(기존 141 + 신규 18).
 - 실제 메뉴 4언어 전환·기기 언어 초기값·저장 복원·진행 중 답안·TTS ko-KR/en-US 호출·전체 ARB 키 일치·보조 9화면 320px 2배 글꼴 검증 포함.
 - 남은 작업: 최신 웹 빌드 및 각 언어 5개 탭 브라우저 캡처, 검증 보고서. Android 실기기 음성 미검증, 최종 APK 미빌드.
+
+### 4개 언어 · 완료 및 이어받기
+- 코드 커밋: `4f45857` (main). 이번 다국어 작업의 코드 변경은 analyze 통과·전체 159 테스트 통과 상태로 커밋됨.
+- 최종 Web JavaScript 빌드 성공. 기존 flutter_tts 패키지의 Wasm dry-run 경고는 남아 있으며 일반 Web 실행은 성공.
+- 4언어 × Home/Learn/Collection/Review/My 실제 브라우저 화면 20장과 AX 텍스트: docs/screenshots/localization/. 언어 재로드 복원 및 기존 기록 유지 확인.
+- 보고서: docs/LOCALIZATION.md. 정적 메시지 569개/언어, ARB 키 누락 0개. 미번역 내부/로마자/분해 합성 항목 37개는 tool/localization_exclusions.json에 구분.
+- 이번 요청 구현·테스트 완료. Android/iOS 실기기 음성·마이크·폰트 확대 및 중국어/일본어 원어민 검수는 별도 확인 필요. 최종 APK를 빌드하지 않았고 원격 push 없음.
+- 후속 작업 시: 이 문서·LOCALIZATION.md·git status 확인. 번역 추가/수정은 TSV/생성 도구와 ARB를 함께 유지한 뒤 flutter gen-l10n, analyze, test. 기존 메시지 번호·콘텐츠 ID·학습 키를 바꾸지 말 것.

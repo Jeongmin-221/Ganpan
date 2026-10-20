@@ -1,0 +1,81 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+1 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	2 container
+		3 container flt-semantic-node-3
+			4 container flt-semantic-node-37
+				5 heading My, Value: 2, ID: flt-semantic-node-38
+					49 text My
+				7 button Emergency help, ID: flt-semantic-node-39
+				9 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+			50 container flt-semantic-node-145
+				51 text MY GANPAN
+				52 text Your Korean journey
+				53 text Little steps. Real discoveries. Saved on this device.
+				54 text 1 / 28 stages complete
+				55 progress indicator Description: 4, ID: flt-semantic-node-150
+				56 text 4 signs · 1 travel words learned
+				57 button Settings, ID: flt-semantic-node-152
+				58 text Your learning path
+				59 text Food & Cafe
+				60 text 1/5
+				61 progress indicator Description: 20, ID: flt-semantic-node-155
+				62 text Transportation
+				63 text 0/5
+				64 progress indicator Description: 0, ID: flt-semantic-node-158
+				65 text Shopping
+				66 text 0/5
+				67 progress indicator Description: 0, ID: flt-semantic-node-161
+				68 text Everyday Places
+				69 text 0/5
+				70 progress indicator Description: 0, ID: flt-semantic-node-164
+				71 text Travel & Accommodation
+				72 text 0/4
+				73 progress indicator Description: 0, ID: flt-semantic-node-167
+				74 text Daily Expressions
+				75 text 0/4
+				76 progress indicator Description: 0, ID: flt-semantic-node-170
+				77 button Completed stages 1 milestones, ID: flt-semantic-node-172
+				78 text Learning overview
+				79 text 5 / 36
+				80 text 1
+				81 text Learned
+				82 text Marked as known
+				83 text 1
+				84 text 0
+				85 text Need review
+				86 text Today
+				87 text Quiz accuracy
+				88 text 86% · 6 / 7 correct
+				89 text Self-assessment and quiz accuracy are separate measures.
+				90 text The last 7 days
+				91 text 10/15: 0 cards
+				92 text 10/16: 0 cards
+				93 text 10/17: 0 cards
+				94 text 10/18: 0 cards
+				95 text 10/19: 0 cards
+				96 text 10/20: 4 cards
+				97 text 10/21: 0 cards
+				98 text Your learning diary
+				99 button Recent learning 8 recorded activities, ID: flt-semantic-node-194
+				100 button Recent quizzes 3 results, ID: flt-semantic-node-195
+				101 button By situation, ID: flt-semantic-node-196
+				102 text Your toolkit
+				103 button Review 0 / 1 complete, ID: flt-semantic-node-198
+				104 button Review 0 / 1 complete, ID: flt-semantic-node-199
+				105 button Neighborhood essentials 0 / 2 complete, ID: flt-semantic-node-200
+				106 button Interpreter Korean ↔ English · Android on-device, ID: flt-semantic-node-201
+				107 button Travel Vocabulary 30 basics and your saved expressions, ID: flt-semantic-node-202
+				108 button Quiz learned signs Free practice outside the learning path, ID: flt-semantic-node-203
+				109 button Recognition comparison Listen, speak and compare the text, ID: flt-semantic-node-204
+				110 text On this device
+				111 text About Ganpan AI sign examples · Local learning records · No account or cloud sync
+				112 button Reset stage progress, ID: flt-semantic-node-207
+			43 tab group flt-semantic-node-42
+				44 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-43
+				45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-44
+				46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-45
+				47 tab (selectable, settable, boolean) Description: Review, Value: 0, ID: flt-semantic-node-46
+				48 tab (selected, settable, boolean) Description: My, Value: 1, ID: flt-semantic-node-47
+					113 text My
+
+The focused UI element is 48 tab (selected, settable, boolean) Description: My, Value: 1, ID: flt-semantic-node-47

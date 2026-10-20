@@ -1,0 +1,44 @@
+Browser tab: 2, Title: "Ganpan · 身边的韩语", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身边的韩语, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 复习, Value: 2, ID: flt-semantic-node-38
+					77 text 复习
+				6 button 紧急帮助, ID: flt-semantic-node-39
+				7 button (collapsed) 语言 简体中文, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-117
+				79 text 轻松回顾
+				80 text 记忆时间
+				81 text 今天到期1张 · 待复习1张
+				82 text 还有1个发现待回顾
+				83 text 0个招牌 · 1个单词
+				84 button 开始复习, ID: flt-semantic-node-123
+				85 text 复习书架
+				86 container flt-semantic-node-125
+					87 checkbox Description: 所有领域, Value: 1, ID: flt-semantic-node-126
+					88 checkbox Description: 美食与咖啡, Value: 0, ID: flt-semantic-node-127
+					89 checkbox Description: 交通出行, Value: 0, ID: flt-semantic-node-128
+					90 checkbox Description: 购物, Value: 0, ID: flt-semantic-node-129
+					91 checkbox Description: 日常场所, Value: 0, ID: flt-semantic-node-130
+					92 checkbox Description: 旅行与住宿, Value: 0, ID: flt-semantic-node-131
+					93 checkbox Description: 日常表达, Value: 0, ID: flt-semantic-node-132
+				94 checkbox Description: 已就绪, Value: 1, ID: flt-semantic-node-133
+				95 checkbox Description: 全部已学, Value: 0, ID: flt-semantic-node-134
+				96 checkbox Description: 全部内容, Value: 1, ID: flt-semantic-node-135
+				97 checkbox Description: 招牌, Value: 0, ID: flt-semantic-node-136
+				98 checkbox Description: 单词, Value: 0, ID: flt-semantic-node-137
+				99 button 更多筛选, ID: flt-semantic-node-138
+				100 text 待记住的单词
+				101 button 커피 咖啡 需要复习 · 现在到期, ID: flt-semantic-node-140
+				102 button 测验这些词, ID: flt-semantic-node-141
+				103 button 复习机制, ID: flt-semantic-node-142
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: 主页, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学习, Value: 0, ID: flt-semantic-node-44
+				74 tab (selectable, settable, boolean) Description: 收藏, Value: 0, ID: flt-semantic-node-45
+				75 tab (selected, settable, boolean) Description: 复习, Value: 1, ID: flt-semantic-node-46
+					104 text 复习
+				76 tab (selectable, settable, boolean) Description: 我的, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 75 tab (selected, settable, boolean) Description: 复习, Value: 1, ID: flt-semantic-node-46

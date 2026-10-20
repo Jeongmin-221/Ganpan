@@ -1,0 +1,53 @@
+Browser tab: 2, Title: "Ganpan · 일상에서 만나는 한국어", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 일상에서 만나는 한국어, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			25 container flt-semantic-node-37
+				26 heading 모음, Value: 2, ID: flt-semantic-node-38
+					30 text 모음
+				28 button 긴급 도움, ID: flt-semantic-node-39
+				29 button (collapsed) 표시 언어 한국어, ID: flt-semantic-node-41, Secondary Actions: Expand
+			31 container flt-semantic-node-114
+				32 text 나의 컬렉션
+				33 text 작은 발견들
+				34 text 간판 4 / 10개 학습 · 단어와 간판 5개 수집
+				35 button 자유 연습 덱, ID: flt-semantic-node-110
+				36 container flt-semantic-node-102
+					37 checkbox Description: 모든 분야, Value: 1, ID: flt-semantic-node-103
+					38 checkbox Description: 음식과 카페, Value: 0, ID: flt-semantic-node-104
+					39 checkbox Description: 이동과 교통, Value: 0, ID: flt-semantic-node-105
+					40 checkbox Description: 쇼핑, Value: 0, ID: flt-semantic-node-106
+					41 checkbox Description: 생활 속 장소, Value: 0, ID: flt-semantic-node-107
+					42 checkbox Description: 여행과 숙박, Value: 0, ID: flt-semantic-node-108
+					43 checkbox Description: 일상 표현, Value: 0, ID: flt-semantic-node-109
+				44 switch Description: 학습한 내용만 항목 36개, Value: 0, ID: flt-semantic-node-100
+				45 text 발견한 간판
+				46 container flt-semantic-node-79
+					47 container Description: 커피 커피 커피 음료 학습함, ID: flt-semantic-node-80
+						48 image Description: AI 간판 예시. 한국어: 커피, ID: flt-semantic-node-81
+					49 container Description: 포장 포장 음식을 싸서 가져가는 것 학습함, ID: flt-semantic-node-82
+						50 image Description: AI 간판 예시. 한국어: 포장, ID: flt-semantic-node-83
+				51 container flt-semantic-node-84
+					52 container Description: 김밥 김밥 김에 밥과 재료를 말아 만든 음식 학습함, ID: flt-semantic-node-85
+						53 image Description: AI 간판 예시. 한국어: 김밥, ID: flt-semantic-node-86
+					54 container Description: 메뉴 메뉴 음식 종류와 가격을 적은 목록 학습함, ID: flt-semantic-node-87
+						55 image Description: AI 간판 예시. 한국어: 메뉴, ID: flt-semantic-node-88
+				56 container flt-semantic-node-89
+					57 container Description: 약국 약국 이 간판 살펴보기 아직 배우지 않음, ID: flt-semantic-node-90
+						58 image Description: AI 간판 예시. 한국어: 약국, ID: flt-semantic-node-91
+					59 container Description: 영업중 영업중 이 간판 살펴보기 아직 배우지 않음, ID: flt-semantic-node-92
+						60 image Description: AI 간판 예시. 한국어: 영업중, ID: flt-semantic-node-93
+				61 container flt-semantic-node-94
+					62 container Description: 편의점 편의점 이 간판 살펴보기 아직 배우지 않음, ID: flt-semantic-node-95
+						63 image Description: AI 간판 예시. 한국어: 편의점, ID: flt-semantic-node-96
+					64 container Description: 계산 계산 이 간판 살펴보기 아직 배우지 않음, ID: flt-semantic-node-97
+						65 image Description: AI 간판 예시. 한국어: 계산, ID: flt-semantic-node-98
+			19 tab group flt-semantic-node-42
+				20 tab (selectable, settable, boolean) Description: 홈, Value: 0, ID: flt-semantic-node-43
+				21 tab (selectable, settable, boolean) Description: 배우기, Value: 0, ID: flt-semantic-node-44
+				22 tab (selected, settable, boolean) Description: 모음, Value: 1, ID: flt-semantic-node-45
+					66 text 모음
+				23 tab (selectable, settable, boolean) Description: 복습, Value: 0, ID: flt-semantic-node-46
+				24 tab (selectable, settable, boolean) Description: 마이, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 22 tab (selected, settable, boolean) Description: 모음, Value: 1, ID: flt-semantic-node-45

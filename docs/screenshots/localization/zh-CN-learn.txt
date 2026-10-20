@@ -1,0 +1,42 @@
+Browser tab: 2, Title: "Ganpan · 身边的韩语", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身边的韩语, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 学习, Value: 2, ID: flt-semantic-node-38
+					77 text 学习
+				6 button 紧急帮助, ID: flt-semantic-node-39
+				7 button (collapsed) 语言 简体中文, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 button (collapsed) 你的学习领域 美食与咖啡, ID: flt-semantic-node-52, Secondary Actions: Expand
+			79 progress indicator Description: 20, ID: flt-semantic-node-53
+			80 text 1 / 5关
+			81 container flt-semantic-node-55
+				82 text 第01章 · 发现
+				83 text 漫步咖啡街
+				84 button 第1关。读招牌。已完成, ID: flt-semantic-node-60
+				85 text 读招牌
+				86 text 已完成 · 再练一次
+				87 text 继续
+				88 text 积累单词
+				89 text 冒险继续
+				90 button 第2关。积累单词。学习中, ID: flt-semantic-node-63
+				91 text 02
+				92 text 听与组合
+				93 text 点击查看解锁条件
+				94 text 仔细听
+				95 button 第3关。仔细听。未解锁, ID: flt-semantic-node-67
+				96 button 第4关。补全表达。未解锁, ID: flt-semantic-node-70
+				97 text 补全表达
+				98 text 点击查看解锁条件
+				99 button 第5关。领域小测。未解锁, ID: flt-semantic-node-73
+				100 text 领域小测
+				101 text 点击查看解锁条件
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: 主页, Value: 0, ID: flt-semantic-node-43
+				73 tab (selected, settable, boolean) Description: 学习, Value: 1, ID: flt-semantic-node-44
+					102 text 学习
+				74 tab (selectable, settable, boolean) Description: 收藏, Value: 0, ID: flt-semantic-node-45
+				75 tab (selectable, settable, boolean) Description: 复习, Value: 0, ID: flt-semantic-node-46
+				76 tab (selectable, settable, boolean) Description: 我的, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 73 tab (selected, settable, boolean) Description: 学习, Value: 1, ID: flt-semantic-node-44

@@ -1,0 +1,53 @@
+Browser tab: 2, Title: "Ganpan · 身边的韩语", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身边的韩语, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 收藏, Value: 2, ID: flt-semantic-node-38
+					77 text 收藏
+				6 button 紧急帮助, ID: flt-semantic-node-39
+				7 button (collapsed) 语言 简体中文, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-114
+				79 text 我的收藏
+				80 text 小小发现
+				81 text 已学4 / 10个招牌 · 收集5个词与招牌
+				82 button 自由练习卡组, ID: flt-semantic-node-110
+				83 container flt-semantic-node-102
+					84 checkbox Description: 所有领域, Value: 1, ID: flt-semantic-node-103
+					85 checkbox Description: 美食与咖啡, Value: 0, ID: flt-semantic-node-104
+					86 checkbox Description: 交通出行, Value: 0, ID: flt-semantic-node-105
+					87 checkbox Description: 购物, Value: 0, ID: flt-semantic-node-106
+					88 checkbox Description: 日常场所, Value: 0, ID: flt-semantic-node-107
+					89 checkbox Description: 旅行与住宿, Value: 0, ID: flt-semantic-node-108
+					90 checkbox Description: 日常表达, Value: 0, ID: flt-semantic-node-109
+				91 switch Description: 仅已学内容 36项, Value: 0, ID: flt-semantic-node-100
+				92 text 招牌发现
+				93 container flt-semantic-node-79
+					94 container Description: 커피 커피 咖啡 已学习, ID: flt-semantic-node-80
+						95 image Description: AI招牌示例。韩语：커피, ID: flt-semantic-node-81
+					96 container Description: 포장 포장 打包 / 外带 已学习, ID: flt-semantic-node-82
+						97 image Description: AI招牌示例。韩语：포장, ID: flt-semantic-node-83
+				98 container flt-semantic-node-84
+					99 container Description: 김밥 김밥 紫菜包饭 已学习, ID: flt-semantic-node-85
+						100 image Description: AI招牌示例。韩语：김밥, ID: flt-semantic-node-86
+					101 container Description: 메뉴 메뉴 菜单 已学习, ID: flt-semantic-node-87
+						102 image Description: AI招牌示例。韩语：메뉴, ID: flt-semantic-node-88
+				103 container flt-semantic-node-89
+					104 container Description: 약국 약국 探索这个招牌 未学习, ID: flt-semantic-node-90
+						105 image Description: AI招牌示例。韩语：약국, ID: flt-semantic-node-91
+					106 container Description: 영업중 영업중 探索这个招牌 未学习, ID: flt-semantic-node-92
+						107 image Description: AI招牌示例。韩语：영업중, ID: flt-semantic-node-93
+				108 container flt-semantic-node-94
+					109 container Description: 편의점 편의점 探索这个招牌 未学习, ID: flt-semantic-node-95
+						110 image Description: AI招牌示例。韩语：편의점, ID: flt-semantic-node-96
+					111 container Description: 계산 계산 探索这个招牌 未学习, ID: flt-semantic-node-97
+						112 image Description: AI招牌示例。韩语：계산, ID: flt-semantic-node-98
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: 主页, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学习, Value: 0, ID: flt-semantic-node-44
+				74 tab (selected, settable, boolean) Description: 收藏, Value: 1, ID: flt-semantic-node-45
+					113 text 收藏
+				75 tab (selectable, settable, boolean) Description: 复习, Value: 0, ID: flt-semantic-node-46
+				76 tab (selectable, settable, boolean) Description: 我的, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 74 tab (selected, settable, boolean) Description: 收藏, Value: 1, ID: flt-semantic-node-45

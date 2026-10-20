@@ -1,0 +1,4 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
++					49 text Home
+The focused UI element is 44 tab (selected, settable, boolean) Description: Home, Value: 1, ID: flt-semantic-node-43

@@ -1,0 +1,81 @@
+Browser tab: 2, Title: "Ganpan · 일상에서 만나는 한국어", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 일상에서 만나는 한국어, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			25 container flt-semantic-node-37
+				26 heading 마이, Value: 2, ID: flt-semantic-node-38
+					30 text 마이
+				28 button 긴급 도움, ID: flt-semantic-node-39
+				29 button (collapsed) 표시 언어 한국어, ID: flt-semantic-node-41, Secondary Actions: Expand
+			31 container flt-semantic-node-145
+				32 text 마이 GANPAN
+				33 text 나의 한국어 여정
+				34 text 작은 걸음, 새로운 발견. 기기에 저장해요.
+				35 text 스테이지 1 / 28개 완료
+				36 progress indicator Description: 4, ID: flt-semantic-node-150
+				37 text 간판 4개 · 여행 단어 1개 학습
+				38 button 설정, ID: flt-semantic-node-152
+				39 text 나의 학습 경로
+				40 text 음식과 카페
+				41 text 1/5
+				42 progress indicator Description: 20, ID: flt-semantic-node-155
+				43 text 이동과 교통
+				44 text 0/5
+				45 progress indicator Description: 0, ID: flt-semantic-node-158
+				46 text 쇼핑
+				47 text 0/5
+				48 progress indicator Description: 0, ID: flt-semantic-node-161
+				49 text 생활 속 장소
+				50 text 0/5
+				51 progress indicator Description: 0, ID: flt-semantic-node-164
+				52 text 여행과 숙박
+				53 text 0/4
+				54 progress indicator Description: 0, ID: flt-semantic-node-167
+				55 text 일상 표현
+				56 text 0/4
+				57 progress indicator Description: 0, ID: flt-semantic-node-170
+				58 button 완료한 스테이지 이정표 1개, ID: flt-semantic-node-172
+				59 text 학습 개요
+				60 text 5 / 36
+				61 text 1
+				62 text 학습함
+				63 text 암기로 표시됨
+				64 text 1
+				65 text 0
+				66 text 복습 필요 항목
+				67 text 오늘
+				68 text 퀴즈 정답률
+				69 text 86% · 6 / 7개 정답
+				70 text 자기 평가와 퀴즈 정답률은 서로 다른 지표입니다.
+				71 text 최근 7일
+				72 text 10/15: 카드 0개
+				73 text 10/16: 카드 0개
+				74 text 10/17: 카드 0개
+				75 text 10/18: 카드 0개
+				76 text 10/19: 카드 0개
+				77 text 10/20: 카드 4개
+				78 text 10/21: 카드 0개
+				79 text 학습 일기
+				80 button 최근 학습 학습 활동 8개 기록, ID: flt-semantic-node-194
+				81 button 최근 퀴즈 결과 3개, ID: flt-semantic-node-195
+				82 button 상황별, ID: flt-semantic-node-196
+				83 text 나의 도구함
+				84 button 복습 0 / 1개 완료, ID: flt-semantic-node-198
+				85 button 복습 0 / 1개 완료, ID: flt-semantic-node-199
+				86 button 동네 필수 표현 0 / 2개 완료, ID: flt-semantic-node-200
+				87 button 통역기 한국어 ↔ 영어 · Android 기기 내, ID: flt-semantic-node-201
+				88 button 여행 단어장 기본 표현 30개와 저장한 표현, ID: flt-semantic-node-202
+				89 button 학습한 간판 퀴즈 학습 경로 밖의 자유 연습, ID: flt-semantic-node-203
+				90 button 인식 글자 비교 듣고 말한 뒤 글자 비교, ID: flt-semantic-node-204
+				91 text 이 기기에서
+				92 text Ganpan 정보 AI 간판 예시 · 기기 학습 기록 · 계정·클라우드 동기화 없음
+				93 button 스테이지 진행 초기화, ID: flt-semantic-node-207
+			19 tab group flt-semantic-node-42
+				20 tab (selectable, settable, boolean) Description: 홈, Value: 0, ID: flt-semantic-node-43
+				21 tab (selectable, settable, boolean) Description: 배우기, Value: 0, ID: flt-semantic-node-44
+				22 tab (selectable, settable, boolean) Description: 모음, Value: 0, ID: flt-semantic-node-45
+				23 tab (selectable, settable, boolean) Description: 복습, Value: 0, ID: flt-semantic-node-46
+				24 tab (selected, settable, boolean) Description: 마이, Value: 1, ID: flt-semantic-node-47
+					94 text 마이
+
+The focused UI element is 24 tab (selected, settable, boolean) Description: 마이, Value: 1, ID: flt-semantic-node-47

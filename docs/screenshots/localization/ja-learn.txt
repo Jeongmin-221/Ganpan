@@ -1,0 +1,42 @@
+Browser tab: 2, Title: "Ganpan · 身近な韓国語", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身近な韓国語, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 学ぶ, Value: 2, ID: flt-semantic-node-38
+					77 text 学ぶ
+				6 button 緊急時のヘルプ, ID: flt-semantic-node-39
+				7 button (collapsed) 言語 日本語, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 button (collapsed) 学習する分野 食べ物とカフェ, ID: flt-semantic-node-52, Secondary Actions: Expand
+			79 progress indicator Description: 20, ID: flt-semantic-node-53
+			80 text 1 / 5ステージ
+			81 container flt-semantic-node-55
+				82 text 第01章 · 発見
+				83 text カフェ通りを散歩
+				84 button ステージ1。看板を読もう。完了, ID: flt-semantic-node-60
+				85 text 看板を読もう
+				86 text 完了 · もう一度
+				87 text 続ける
+				88 text 単語を増やそう
+				89 text 冒険の続きへ
+				90 button ステージ2。単語を増やそう。学習中, ID: flt-semantic-node-63
+				91 text 02
+				92 text 聞いて組み立てよう
+				93 text タップで解放条件を確認
+				94 text よく聞こう
+				95 button ステージ3。よく聞こう。ロック中, ID: flt-semantic-node-67
+				96 button ステージ4。表現を完成させよう。ロック中, ID: flt-semantic-node-70
+				97 text 表現を完成させよう
+				98 text タップで解放条件を確認
+				99 button ステージ5。分野のまとめ。ロック中, ID: flt-semantic-node-73
+				100 text 分野のまとめ
+				101 text タップで解放条件を確認
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: ホーム, Value: 0, ID: flt-semantic-node-43
+				73 tab (selected, settable, boolean) Description: 学ぶ, Value: 1, ID: flt-semantic-node-44
+					102 text 学ぶ
+				74 tab (selectable, settable, boolean) Description: コレクション, Value: 0, ID: flt-semantic-node-45
+				75 tab (selectable, settable, boolean) Description: 復習, Value: 0, ID: flt-semantic-node-46
+				76 tab (selectable, settable, boolean) Description: マイ, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 73 tab (selected, settable, boolean) Description: 学ぶ, Value: 1, ID: flt-semantic-node-44

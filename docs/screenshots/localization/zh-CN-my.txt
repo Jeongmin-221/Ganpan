@@ -1,0 +1,81 @@
+Browser tab: 2, Title: "Ganpan · 身边的韩语", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身边的韩语, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading 我的, Value: 2, ID: flt-semantic-node-38
+					77 text 我的
+				6 button 紧急帮助, ID: flt-semantic-node-39
+				7 button (collapsed) 语言 简体中文, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-145
+				79 text 我的GANPAN
+				80 text 你的韩语之旅
+				81 text 小步前进，真实发现。保存在本设备。
+				82 text 已完成1 / 28关
+				83 progress indicator Description: 4, ID: flt-semantic-node-150
+				84 text 已学4个招牌 · 1个旅行词
+				85 button 设置, ID: flt-semantic-node-152
+				86 text 你的学习路径
+				87 text 美食与咖啡
+				88 text 1/5
+				89 progress indicator Description: 20, ID: flt-semantic-node-155
+				90 text 交通出行
+				91 text 0/5
+				92 progress indicator Description: 0, ID: flt-semantic-node-158
+				93 text 购物
+				94 text 0/5
+				95 progress indicator Description: 0, ID: flt-semantic-node-161
+				96 text 日常场所
+				97 text 0/5
+				98 progress indicator Description: 0, ID: flt-semantic-node-164
+				99 text 旅行与住宿
+				100 text 0/4
+				101 progress indicator Description: 0, ID: flt-semantic-node-167
+				102 text 日常表达
+				103 text 0/4
+				104 progress indicator Description: 0, ID: flt-semantic-node-170
+				105 button 已完成关卡 1个里程碑, ID: flt-semantic-node-172
+				106 text 学习概况
+				107 text 5 / 36
+				108 text 1
+				109 text 已学习
+				110 text 已标记为掌握
+				111 text 1
+				112 text 0
+				113 text 待复习
+				114 text 今天
+				115 text 测验正确率
+				116 text 86% · 答对6 / 7
+				117 text 自评与测验正确率是不同指标。
+				118 text 最近7天
+				119 text 10/15：0张卡片
+				120 text 10/16：0张卡片
+				121 text 10/17：0张卡片
+				122 text 10/18：0张卡片
+				123 text 10/19：0张卡片
+				124 text 10/20：4张卡片
+				125 text 10/21：0张卡片
+				126 text 学习日记
+				127 button 最近学习 已记录8次活动, ID: flt-semantic-node-194
+				128 button 最近测验 3次结果, ID: flt-semantic-node-195
+				129 button 按场景, ID: flt-semantic-node-196
+				130 text 你的工具箱
+				131 button 复习 已完成0 / 1, ID: flt-semantic-node-198
+				132 button 复习 已完成0 / 1, ID: flt-semantic-node-199
+				133 button 街区必备 已完成0 / 2, ID: flt-semantic-node-200
+				134 button 翻译器 韩语 ↔ 英语 · Android端侧, ID: flt-semantic-node-201
+				135 button 旅行词汇 30个基础表达和已保存表达, ID: flt-semantic-node-202
+				136 button 测验已学招牌 学习路径以外的自由练习, ID: flt-semantic-node-203
+				137 button 识别文本比较 听、说并比较文字, ID: flt-semantic-node-204
+				138 text 在此设备上
+				139 text 关于Ganpan AI招牌示例 · 本地学习记录 · 无账号及云同步
+				140 button 重置关卡进度, ID: flt-semantic-node-207
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: 主页, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学习, Value: 0, ID: flt-semantic-node-44
+				74 tab (selectable, settable, boolean) Description: 收藏, Value: 0, ID: flt-semantic-node-45
+				75 tab (selectable, settable, boolean) Description: 复习, Value: 0, ID: flt-semantic-node-46
+				76 tab (selected, settable, boolean) Description: 我的, Value: 1, ID: flt-semantic-node-47
+					141 text 我的
+
+The focused UI element is 76 tab (selected, settable, boolean) Description: 我的, Value: 1, ID: flt-semantic-node-47

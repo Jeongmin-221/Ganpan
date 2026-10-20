@@ -1,0 +1,81 @@
+Browser tab: 2, Title: "Ganpan · 身近な韓国語", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身近な韓国語, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading マイ, Value: 2, ID: flt-semantic-node-38
+					77 text マイ
+				6 button 緊急時のヘルプ, ID: flt-semantic-node-39
+				7 button (collapsed) 言語 日本語, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-145
+				79 text マイGANPAN
+				80 text あなたの韓国語の旅
+				81 text 小さな一歩、身近な発見。この端末に保存。
+				82 text 1 / 28ステージ完了
+				83 progress indicator Description: 4, ID: flt-semantic-node-150
+				84 text 看板4個 · 旅行単語1個を学習
+				85 button 設定, ID: flt-semantic-node-152
+				86 text あなたの学習ルート
+				87 text 食べ物とカフェ
+				88 text 1/5
+				89 progress indicator Description: 20, ID: flt-semantic-node-155
+				90 text 交通と移動
+				91 text 0/5
+				92 progress indicator Description: 0, ID: flt-semantic-node-158
+				93 text 買い物
+				94 text 0/5
+				95 progress indicator Description: 0, ID: flt-semantic-node-161
+				96 text 身近な場所
+				97 text 0/5
+				98 progress indicator Description: 0, ID: flt-semantic-node-164
+				99 text 旅行と宿泊
+				100 text 0/4
+				101 progress indicator Description: 0, ID: flt-semantic-node-167
+				102 text 日常の表現
+				103 text 0/4
+				104 progress indicator Description: 0, ID: flt-semantic-node-170
+				105 button 完了したステージ 達成1件, ID: flt-semantic-node-172
+				106 text 学習の概要
+				107 text 5 / 36
+				108 text 1
+				109 text 学習済み
+				110 text 覚えた項目
+				111 text 1
+				112 text 0
+				113 text 復習が必要
+				114 text 今日
+				115 text クイズ正答率
+				116 text 86% · 6 / 7問正解
+				117 text 自己評価とクイズ正答率は別の指標です。
+				118 text 最近の7日間
+				119 text 10/15：カード0枚
+				120 text 10/16：カード0枚
+				121 text 10/17：カード0枚
+				122 text 10/18：カード0枚
+				123 text 10/19：カード0枚
+				124 text 10/20：カード4枚
+				125 text 10/21：カード0枚
+				126 text 学習日記
+				127 button 最近の学習 8件の活動記録, ID: flt-semantic-node-194
+				128 button 最近のクイズ 結果3件, ID: flt-semantic-node-195
+				129 button 場面別, ID: flt-semantic-node-196
+				130 text 便利なツール
+				131 button 復習 0 / 1完了, ID: flt-semantic-node-198
+				132 button 復習 0 / 1完了, ID: flt-semantic-node-199
+				133 button 街の基本 0 / 2完了, ID: flt-semantic-node-200
+				134 button 通訳 韓国語 ↔ 英語 · Android端末内, ID: flt-semantic-node-201
+				135 button 旅行単語帳 基本の30表現と保存した表現, ID: flt-semantic-node-202
+				136 button 学んだ看板でクイズ 学習ルートとは別の自由練習, ID: flt-semantic-node-203
+				137 button 認識テキストの比較 聞いて話して文字を比較, ID: flt-semantic-node-204
+				138 text この端末で
+				139 text Ganpanについて AI看板例 · 端末内の学習記録 · アカウント・クラウド同期なし
+				140 button ステージの進み具合を初期化, ID: flt-semantic-node-207
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: ホーム, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学ぶ, Value: 0, ID: flt-semantic-node-44
+				74 tab (selectable, settable, boolean) Description: コレクション, Value: 0, ID: flt-semantic-node-45
+				75 tab (selectable, settable, boolean) Description: 復習, Value: 0, ID: flt-semantic-node-46
+				76 tab (selected, settable, boolean) Description: マイ, Value: 1, ID: flt-semantic-node-47
+					141 text マイ
+
+The focused UI element is 76 tab (selected, settable, boolean) Description: マイ, Value: 1, ID: flt-semantic-node-47

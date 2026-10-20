@@ -1,0 +1,53 @@
+Browser tab: 2, Title: "Ganpan · 身近な韓国語", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · 身近な韓国語, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-3
+			3 container flt-semantic-node-37
+				4 heading コレクション, Value: 2, ID: flt-semantic-node-38
+					77 text コレクション
+				6 button 緊急時のヘルプ, ID: flt-semantic-node-39
+				7 button (collapsed) 言語 日本語, ID: flt-semantic-node-41, Secondary Actions: Expand
+			78 container flt-semantic-node-114
+				79 text コレクション
+				80 text 小さな発見
+				81 text 看板4 / 10個を学習 · 単語と看板5個を収集
+				82 button 自由練習デッキ, ID: flt-semantic-node-110
+				83 container flt-semantic-node-102
+					84 checkbox Description: すべての分野, Value: 1, ID: flt-semantic-node-103
+					85 checkbox Description: 食べ物とカフェ, Value: 0, ID: flt-semantic-node-104
+					86 checkbox Description: 交通と移動, Value: 0, ID: flt-semantic-node-105
+					87 checkbox Description: 買い物, Value: 0, ID: flt-semantic-node-106
+					88 checkbox Description: 身近な場所, Value: 0, ID: flt-semantic-node-107
+					89 checkbox Description: 旅行と宿泊, Value: 0, ID: flt-semantic-node-108
+					90 checkbox Description: 日常の表現, Value: 0, ID: flt-semantic-node-109
+				91 switch Description: 学習済みのみ 36項目, Value: 0, ID: flt-semantic-node-100
+				92 text 見つけた看板
+				93 container flt-semantic-node-79
+					94 container Description: 커피 커피 コーヒー 学習済み, ID: flt-semantic-node-80
+						95 image Description: AIの看板例。韓国語：커피, ID: flt-semantic-node-81
+					96 container Description: 포장 포장 持ち帰り 学習済み, ID: flt-semantic-node-82
+						97 image Description: AIの看板例。韓国語：포장, ID: flt-semantic-node-83
+				98 container flt-semantic-node-84
+					99 container Description: 김밥 김밥 キンパ 学習済み, ID: flt-semantic-node-85
+						100 image Description: AIの看板例。韓国語：김밥, ID: flt-semantic-node-86
+					101 container Description: 메뉴 메뉴 メニュー 学習済み, ID: flt-semantic-node-87
+						102 image Description: AIの看板例。韓国語：메뉴, ID: flt-semantic-node-88
+				103 container flt-semantic-node-89
+					104 container Description: 약국 약국 この看板を見る 未学習, ID: flt-semantic-node-90
+						105 image Description: AIの看板例。韓国語：약국, ID: flt-semantic-node-91
+					106 container Description: 영업중 영업중 この看板を見る 未学習, ID: flt-semantic-node-92
+						107 image Description: AIの看板例。韓国語：영업중, ID: flt-semantic-node-93
+				108 container flt-semantic-node-94
+					109 container Description: 편의점 편의점 この看板を見る 未学習, ID: flt-semantic-node-95
+						110 image Description: AIの看板例。韓国語：편의점, ID: flt-semantic-node-96
+					111 container Description: 계산 계산 この看板を見る 未学習, ID: flt-semantic-node-97
+						112 image Description: AIの看板例。韓国語：계산, ID: flt-semantic-node-98
+			71 tab group flt-semantic-node-42
+				72 tab (selectable, settable, boolean) Description: ホーム, Value: 0, ID: flt-semantic-node-43
+				73 tab (selectable, settable, boolean) Description: 学ぶ, Value: 0, ID: flt-semantic-node-44
+				74 tab (selected, settable, boolean) Description: コレクション, Value: 1, ID: flt-semantic-node-45
+					113 text コレクション
+				75 tab (selectable, settable, boolean) Description: 復習, Value: 0, ID: flt-semantic-node-46
+				76 tab (selectable, settable, boolean) Description: マイ, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 74 tab (selected, settable, boolean) Description: コレクション, Value: 1, ID: flt-semantic-node-45
