@@ -108,3 +108,11 @@ Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_
 - My에 학습·시험 기준·음량/속도·언어·개인정보·데이터관리·실제 앱 버전(package_info_plus)·라이선스. 정책은 4언어 오프라인 초안이며 운영자/연락처를 임의 생성하지 않음.
 - 정적 메시지 608개/언어(신규39). flutter analyze 통과, 전체 flutter test 179개 통과(기존159 유지·새IA경로로 갱신 + 신규20), 테스트 터치 경고 없음.
 - 다음: 최신 Web 빌드·실제 탭5화면/설정/정책/앱버전 캡처·검증 보고서. Android 실기기 음성·ML Kit NOT TESTED. APK 미빌드·push 없음.
+
+### 이번 작업 완료 · 내비게이션/설정
+- 모델 커밋 a17a997, UI 커밋 0772e3d. 이후 My 언어 선택과 연속 음량/음소거 검증2개를 더 추가했다.
+- 최종 flutter analyze: No issues found. 전체 flutter test **181개 통과**(기존159+신규22), 터치 경고 없음. 최신 Web 빌드 성공.
+- 브라우저: 중앙 Home·5탭·Home/Collection Review 왕복·Collection 복습 필터·설정/정책/정보/라이선스 확인. 실제 버전1.0.0(1). 주요5장594×884 및 보조7장, 테스트 로그는 docs/screenshots/navigation-settings/.
+- 보고서 docs/NAVIGATION_SETTINGS.md: 변경·정책 출처/배포 전 확인·구현과 미검증 범위·실행법. Android 실기기 TTS/STT/ML Kit는 NOT TESTED, 최종 APK 미빌드, 원격 push 없음.
+- 기존 기획서·웹 프로토타입·학습 콘텐츠6분야28스테이지와 사용자 학습 기록 보존. 실제 브라우저에서 학습 판정/초기화 수행하지 않음.
+- 이어받기: 이 문서/보고서/git status 먼저 확인. 정책은 운영자·연락처·법률·스토어 고지·플랫폼 백업·실기기 삭제 절차·번역 검토 전 초안임. 다음 기능은 사용자가 정한 범위만 진행.

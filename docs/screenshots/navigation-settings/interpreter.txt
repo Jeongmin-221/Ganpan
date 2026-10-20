@@ -1,0 +1,32 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container Interpreter Emergency help Language English
+			3 container flt-semantic-node-1
+				4 container flt-semantic-node-3
+					5 container flt-semantic-node-37
+						6 heading Interpreter, Value: 2, ID: flt-semantic-node-38
+							50 text Interpreter
+						8 button Emergency help, ID: flt-semantic-node-39
+						10 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+					51 container flt-semantic-node-136
+						52 button About translation, ID: flt-semantic-node-120
+						53 text WORDS FOR YOUR JOURNEY A little understanding Korean ↔ English
+						54 text Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.
+						55 container Description: Korean → English, ID: flt-semantic-node-124
+							56 button Switch languages, ID: flt-semantic-node-125
+						57 container flt-semantic-node-126
+							58 text entry area (settable) Korean text
+							59 text 1,000 characters remaining
+						60 button Voice input, ID: flt-semantic-node-129
+						61 text Audio and microphone stopped.
+						62 text Microphone input uses your device speech provider and may require permission and internet.
+						63 button (disabled) Translate with Google, ID: flt-semantic-node-134
+					44 tab group flt-semantic-node-42
+						45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-43
+						46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-44
+						47 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-45
+						48 tab (selected, settable, boolean) Description: Interpreter, Value: 1, ID: flt-semantic-node-46
+						49 tab (selectable, settable, boolean) Description: My, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 2 container Interpreter Emergency help Language English

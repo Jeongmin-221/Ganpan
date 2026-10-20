@@ -1,0 +1,43 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container Learn Emergency help Language English Your learning field Food & Cafe 20 1 / 5 stages
+			3 container flt-semantic-node-1
+				4 container flt-semantic-node-3
+					5 container flt-semantic-node-37
+						6 heading Learn, Value: 2, ID: flt-semantic-node-38
+							50 text Learn
+						8 button Emergency help, ID: flt-semantic-node-39
+						10 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+					51 button (collapsed) Your learning field Food & Cafe, ID: flt-semantic-node-54, Secondary Actions: Expand
+					52 progress indicator Description: 20, ID: flt-semantic-node-55
+					53 text 1 / 5 stages
+					54 container flt-semantic-node-57
+						55 text CHAPTER 01 · DISCOVER
+						56 text A stroll down café lane
+						57 button Stage 1. Read the signs. completed, ID: flt-semantic-node-62
+						58 text Read the signs
+						59 text Complete · play again
+						60 text CONTINUE
+						61 text Build your words
+						62 text Your adventure continues
+						63 button Stage 2. Build your words. inProgress, ID: flt-semantic-node-65
+						64 text 02
+						65 text Listen & put it together
+						66 text Listen closely
+						67 text Tap for unlock info
+						68 button Stage 3. Listen closely. locked, ID: flt-semantic-node-69
+						69 button Stage 4. Complete the phrase. locked, ID: flt-semantic-node-72
+						70 text Complete the phrase
+						71 text Tap for unlock info
+						72 button Stage 5. Field checkpoint. locked, ID: flt-semantic-node-75
+						73 text Field checkpoint
+						74 text Tap for unlock info
+					44 tab group flt-semantic-node-42
+						45 tab (selected, settable, boolean) Description: Learn, Value: 1, ID: flt-semantic-node-43
+						46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-44
+						47 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-45
+						48 tab (selectable, settable, boolean) Description: Interpreter, Value: 0, ID: flt-semantic-node-46
+						49 tab (selectable, settable, boolean) Description: My, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 2 container Learn Emergency help Language English Your learning field Food & Cafe 20 1 / 5 stages

@@ -1,0 +1,183 @@
+00:00 +0: loading C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart
+00:00 +0: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: current field progress and vocabulary use actual learning records
+00:00 +1: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: answer times recorded once and local midnight separates today
+00:00 +2: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: stage result history never double counts dated answers
+00:00 +3: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: old path answers preserved without guessed answer or completion dates
+00:00 +4: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: completed field offers practice and other fields remain independent
+00:00 +5: C:/Projects/Ganpan/flutter_app/test/dashboard_facts_test.dart: regular quiz answer dates restore and old undated sessions stay valid
+00:00 +6: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: all sign phrases reference existing image panels and nonempty context
+00:00 +7: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: legacy migration preserves v1 and copies marks and quiz history
+00:00 +8: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: session order position results survive restart and completed sessions do not resume
+00:00 +9: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: undo restores marks due schedule event and index, and expires after five seconds
+00:00 +10: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: review progression uses 1 3 7 14 30 days and a failure resets it
+00:00 +11: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: review request becomes due on next launch before ten minutes
+00:00 +12: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: quiz answers order feedback and result survive restart without duplicate completion
+00:00 +13: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: correct retry schedules later review without awarding permanent known
+00:00 +14: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: unlearned and empty quizzes fail safely; unique choices with small learned pool
+00:00 +15: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: rapid queued saves retain all judgments and settings
+00:00 +16: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: corrupt v2 is preserved until explicit reset; backup remains available
+00:00 +17: C:/Projects/Ganpan/flutter_app/test/learning_system_test.dart: daily learning counts unique cards and undo does not inflate activity
+00:00 +18: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: device fallback and explicit preference are independent of learning keys
+00:00 +19: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en content choices are unique and grade by IDs
+00:00 +20: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +21: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +22: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +23: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +24: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +25: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +26: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +27: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +28: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +29: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +30: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +31: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +32: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +33: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +34: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +35: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +36: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +37: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +38: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +39: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +40: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +41: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +42: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:00 +43: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +44: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +45: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +46: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +47: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +48: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +49: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +50: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +51: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +52: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +53: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +54: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +55: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +56: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +57: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +58: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +59: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +60: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +61: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:01 +62: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +63: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +64: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +65: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +66: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +67: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +68: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +69: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +70: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +71: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +72: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +73: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +74: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +75: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +76: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +77: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +78: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +79: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +80: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:02 +81: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +82: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +83: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +84: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +85: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +86: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +87: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +88: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +89: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +90: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +91: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +92: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +93: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +94: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +95: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +96: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +97: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +98: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +99: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +100: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +101: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +102: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +103: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +104: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: en five tabs fit 320 at 2x and preserve records
+00:03 +105: C:/Projects/Ganpan/flutter_app/test/path_ui_test.dart: Collection learned photos, words and field filter retain old records at 2x
+00:03 +106: C:/Projects/Ganpan/flutter_app/test/path_ui_test.dart: Collection learned photos, words and field filter retain old records at 2x
+00:04 +107: C:/Projects/Ganpan/flutter_app/test/path_ui_test.dart: Collection learned photos, words and field filter retain old records at 2x
+00:04 +108: C:/Projects/Ganpan/flutter_app/test/path_ui_test.dart: Collection learned photos, words and field filter retain old records at 2x
+00:04 +109: C:/Projects/Ganpan/flutter_app/test/path_ui_test.dart: Collection learned photos, words and field filter retain old records at 2x
+00:04 +110: C:/Projects/Ganpan/flutter_app/test/tts_integration_test.dart: sign and word buttons speak only the problem target
+00:04 +111: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:04 +112: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:04 +113: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:04 +114: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:04 +115: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:04 +116: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +117: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +118: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +119: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +120: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +121: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +122: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +123: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +124: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +125: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +126: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +127: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +128: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +129: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:05 +130: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:06 +131: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:06 +132: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:06 +133: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home is a real dashboard and every destination preserves its role
+00:06 +134: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:06 +135: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:06 +136: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:06 +137: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:06 +138: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +139: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +140: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +141: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +142: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +143: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +144: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +145: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +146: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +147: C:/Projects/Ganpan/flutter_app/test/mobile_test.dart: full ten-card lesson completes and returns to root home
+00:07 +148: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +149: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +150: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +151: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +152: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +153: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +154: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: all root tabs fit 320 390 428px with enlarged text and safe insets
+00:08 +155: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: ko five tabs fit 320 at 2x and preserve records
+00:08 +156: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: ko five tabs fit 320 at 2x and preserve records
+00:08 +157: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: ko five tabs fit 320 at 2x and preserve records
+00:08 +158: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: ko five tabs fit 320 at 2x and preserve records
+00:09 +159: C:/Projects/Ganpan/flutter_app/test/widget_test.dart: speech, emergency and progress screens fit 320px
+00:09 +160: C:/Projects/Ganpan/flutter_app/test/widget_test.dart: speech, emergency and progress screens fit 320px
+00:09 +161: C:/Projects/Ganpan/flutter_app/test/navigation_settings_ui_test.dart: data reset cancellation preserves user data
+00:09 +162: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: review completion returns through Collection Review route and keeps saved state
+00:09 +163: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: review completion returns through Collection Review route and keeps saved state
+00:09 +164: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: review completion returns through Collection Review route and keeps saved state
+00:09 +165: C:/Projects/Ganpan/flutter_app/test/native_ui_test.dart: review completion returns through Collection Review route and keeps saved state
+00:09 +166: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home review route saves completed review and returns through Review to Home
+00:09 +167: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home review route saves completed review and returns through Review to Home
+00:09 +168: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: device locale, all four menu choices, override and tab state survive
+00:09 +169: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: device locale, all four menu choices, override and tab state survive
+00:10 +170: C:/Projects/Ganpan/flutter_app/test/localization_test.dart: device locale, all four menu choices, override and tab state survive
+00:10 +171: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:10 +172: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:10 +173: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:10 +174: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:10 +175: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:11 +176: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:11 +177: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:11 +178: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x
+00:15 +179: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home quick audio gives actionable unavailable feedback
+00:15 +180: C:/Projects/Ganpan/flutter_app/test/unified_ui_test.dart: Home scroll and tab state survive a round trip
+00:15 +181: All tests passed!

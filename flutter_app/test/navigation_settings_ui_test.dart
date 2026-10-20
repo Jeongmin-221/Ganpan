@@ -296,4 +296,23 @@ void main() {
     expect(learningFields.length, 6);
     expect(curriculum.length, 28);
   });
+  testWidgets(
+    'My language setting updates the whole app and persists without leaving My',
+    (t) async {
+      final store = await root(t);
+      await t.tap(nav('My'));
+      await t.pumpAndSettle();
+      final japanese = find.widgetWithText(ListTile, '日本語');
+      await revealMy(t, japanese);
+      await t.tap(japanese);
+      await t.pumpAndSettle();
+      expect(store.prefs.getString(LocaleController.key), 'ja');
+      expect(
+        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        4,
+      );
+      expect(nav('ホーム'), findsOneWidget);
+      expect(find.text('音声設定'), findsOneWidget);
+    },
+  );
 }

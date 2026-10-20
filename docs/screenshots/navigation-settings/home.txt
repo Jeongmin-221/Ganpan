@@ -1,0 +1,53 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container ganpan. My learning Emergency help Language English
+			3 container flt-semantic-node-1
+				4 container flt-semantic-node-3
+					5 container flt-semantic-node-37
+						6 heading ganpan., Value: 2, ID: flt-semantic-node-38
+							7 text ganpan.
+						8 button My learning, ID: flt-semantic-node-39
+						9 button Emergency help, ID: flt-semantic-node-40
+						10 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+					11 container flt-semantic-node-4
+						12 text A LITTLE KOREAN, EVERY DAY
+						13 text Good morning!
+						14 text Ready for another little discovery?
+						15 text YOUR CURRENT FIELD
+						16 text Food & Cafe
+						17 text Stage 2 / 5 · Build your words
+						18 progress indicator Description: 20, ID: flt-semantic-node-11
+						19 text 1 / 5 stages complete · 20%
+						20 button Continue learning, ID: flt-semantic-node-13
+						21 text My Vocabulary
+						22 button See all, ID: flt-semantic-node-15
+						23 button Description: 커피 Coffee, ID: flt-semantic-node-16
+							24 button Listen to 커피, ID: flt-semantic-node-17
+						25 button Description: 포장 Takeaway / to go, ID: flt-semantic-node-18
+							26 button Listen to 포장, ID: flt-semantic-node-19
+						27 button Description: 김밥 Gimbap, ID: flt-semantic-node-20
+							28 button Listen to 김밥, ID: flt-semantic-node-21
+						29 button Description: 메뉴 Menu, ID: flt-semantic-node-22
+							30 button Listen to 메뉴, ID: flt-semantic-node-23
+						31 text Today, at your pace
+						32 text 0
+						33 text 0
+						34 text 1
+						35 text Questions answered
+						36 text Stages passed
+						37 text Ready for review
+						38 text Dated answers only. Older records do not include answer or completion times.
+						39 text A small step is a lovely start today.
+						40 text A little review
+						41 text 1 word to remember
+						42 text A quick revisit helps these discoveries stay with you.
+						43 button Review now, ID: flt-semantic-node-36
+					44 tab group flt-semantic-node-42
+						45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-43
+						46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-44
+						47 tab (selected, settable, boolean) Description: Home, Value: 1, ID: flt-semantic-node-45
+						48 tab (selectable, settable, boolean) Description: Interpreter, Value: 0, ID: flt-semantic-node-46
+						49 tab (selectable, settable, boolean) Description: My, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 2 container ganpan. My learning Emergency help Language English

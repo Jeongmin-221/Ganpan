@@ -1,0 +1,53 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container Collection Emergency help Language English
+			3 container flt-semantic-node-1
+				4 container flt-semantic-node-3
+					5 container flt-semantic-node-37
+						6 heading Collection, Value: 2, ID: flt-semantic-node-38
+							50 text Collection
+						8 button Emergency help, ID: flt-semantic-node-39
+						10 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+					51 container flt-semantic-node-115
+						52 text MY COLLECTION
+						53 text Little discoveries
+						54 text 4 / 10 signs learned · 5 words & signs collected
+						55 button Free practice decks, ID: flt-semantic-node-111
+						56 text Words to review
+						57 text 1 due · 1 marked for review
+						58 button Review now, ID: flt-semantic-node-109
+						59 button Review list and filters, ID: flt-semantic-node-110
+						60 container flt-semantic-node-99
+							61 checkbox Description: All fields, Value: 1, ID: flt-semantic-node-100
+							62 checkbox Description: Food & Cafe, Value: 0, ID: flt-semantic-node-101
+							63 checkbox Description: Transportation, Value: 0, ID: flt-semantic-node-102
+							64 checkbox Description: Shopping, Value: 0, ID: flt-semantic-node-103
+							65 checkbox Description: Everyday Places, Value: 0, ID: flt-semantic-node-104
+							66 checkbox Description: Travel & Accommodation, Value: 0, ID: flt-semantic-node-105
+							67 checkbox Description: Daily Expressions, Value: 0, ID: flt-semantic-node-106
+						68 switch Description: Learned content only 36 items, Value: 0, ID: flt-semantic-node-97
+						69 text Sign discoveries
+						70 container flt-semantic-node-81
+							71 container Description: 커피 커피 Coffee Learned, ID: flt-semantic-node-82
+								72 image Description: AI sign example. Korean text: 커피, ID: flt-semantic-node-83
+							73 container Description: 포장 포장 Takeaway / to go Learned, ID: flt-semantic-node-84
+								74 image Description: AI sign example. Korean text: 포장, ID: flt-semantic-node-85
+						75 container flt-semantic-node-86
+							76 container Description: 김밥 김밥 Gimbap Learned, ID: flt-semantic-node-87
+								77 image Description: AI sign example. Korean text: 김밥, ID: flt-semantic-node-88
+							78 container Description: 메뉴 메뉴 Menu Learned, ID: flt-semantic-node-89
+								79 image Description: AI sign example. Korean text: 메뉴, ID: flt-semantic-node-90
+						80 container flt-semantic-node-91
+							81 container Description: 약국 약국 Explore this sign Not learned, ID: flt-semantic-node-92
+								82 image Description: AI sign example. Korean text: 약국, ID: flt-semantic-node-93
+							83 container Description: 영업중 영업중 Explore this sign Not learned, ID: flt-semantic-node-94
+								84 image Description: AI sign example. Korean text: 영업중, ID: flt-semantic-node-95
+					44 tab group flt-semantic-node-42
+						45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-43
+						46 tab (selected, settable, boolean) Description: Collection, Value: 1, ID: flt-semantic-node-44
+						47 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-45
+						48 tab (selectable, settable, boolean) Description: Interpreter, Value: 0, ID: flt-semantic-node-46
+						49 tab (selectable, settable, boolean) Description: My, Value: 0, ID: flt-semantic-node-47
+
+The focused UI element is 2 container Collection Emergency help Language English

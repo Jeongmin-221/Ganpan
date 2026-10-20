@@ -1,0 +1,16 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container flt-semantic-node-340
+			3 container flt-semantic-node-351
+				4 button Back, ID: flt-semantic-node-352
+				5 heading App information, Value: 2, ID: flt-semantic-node-353
+					6 text App information
+				7 button (collapsed) Language English, ID: flt-semantic-node-354, Secondary Actions: Expand
+			8 container flt-semantic-node-350
+				9 text Ganpan
+				10 text 1.0.0 (1)
+				11 text Learn Korean from signs and everyday travel expressions. Learning records stay on this device.
+				12 button Open-source licenses, ID: flt-semantic-node-349
+
+The focused UI element is 4 button Back, ID: flt-semantic-node-352

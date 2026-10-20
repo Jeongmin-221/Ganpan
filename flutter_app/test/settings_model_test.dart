@@ -207,4 +207,31 @@ void main() {
       v.dispose();
     },
   );
+  test(
+    'rapid active volume changes keep only the latest utterance and allow mute',
+    () async {
+      final calls = <MethodCall>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
+            c,
+          ) async {
+            calls.add(c);
+            if (c.method == 'getVoices') return [];
+            return c.method == 'isLanguageAvailable' ? true : 1;
+          });
+      final voice = VoiceService();
+      await voice.say('커피');
+      calls.clear();
+      await Future.wait([
+        voice.setOutputVolume(.4),
+        voice.setOutputVolume(.2),
+        voice.setOutputVolume(0),
+      ]);
+      expect(voice.volume, 0);
+      expect(calls.where((c) => c.method == 'setVolume').last.arguments, 0);
+      expect(calls.where((c) => c.method == 'speak').length, 1);
+      expect(voice.volumeControlSupported, true);
+      voice.dispose();
+    },
+  );
 }

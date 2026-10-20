@@ -1,0 +1,122 @@
+Browser tab: 2, Title: "Ganpan · Korean, around you", URL: "http://localhost:5180/".
+0 AXWebArea Ganpan · Korean, around you, URL: localhost:5180/
+	1 container
+		2 container My Emergency help Language English
+			3 container flt-semantic-node-1
+				4 container flt-semantic-node-3
+					5 container flt-semantic-node-37
+						6 heading My, Value: 2, ID: flt-semantic-node-38
+							50 text My
+						8 button Emergency help, ID: flt-semantic-node-39
+						10 button (collapsed) Language English, ID: flt-semantic-node-41, Secondary Actions: Expand
+					51 container flt-semantic-node-139
+						52 text MY GANPAN
+						53 text Your Korean journey
+						54 text Little steps. Real discoveries. Saved on this device.
+						55 text 1 / 28 stages complete
+						56 progress indicator Description: 4, ID: flt-semantic-node-144
+						57 text 4 signs · 1 travel words learned
+						58 button Settings, ID: flt-semantic-node-146
+						59 text My Learning
+						60 text Your learning path
+						61 text Food & Cafe
+						62 text 1/5
+						63 progress indicator Description: 20, ID: flt-semantic-node-150
+						64 text Transportation
+						65 text 0/5
+						66 progress indicator Description: 0, ID: flt-semantic-node-153
+						67 text Shopping
+						68 text 0/5
+						69 progress indicator Description: 0, ID: flt-semantic-node-156
+						70 text Everyday Places
+						71 text 0/5
+						72 progress indicator Description: 0, ID: flt-semantic-node-159
+						73 text Travel & Accommodation
+						74 text 0/4
+						75 progress indicator Description: 0, ID: flt-semantic-node-162
+						76 text Daily Expressions
+						77 text 0/4
+						78 progress indicator Description: 0, ID: flt-semantic-node-165
+						79 button Completed stages 1 milestones, ID: flt-semantic-node-167
+						80 text Learning overview
+						81 text 5 / 36
+						82 text 1
+						83 text Learned
+						84 text Marked as known
+						85 text 1
+						86 text 0
+						87 text Need review
+						88 text Today
+						89 text Quiz accuracy
+						90 text 86% · 6 / 7 correct
+						91 text Self-assessment and quiz accuracy are separate measures.
+						92 text The last 7 days
+						93 text 10/15: 0 cards
+						94 text 10/16: 0 cards
+						95 text 10/17: 0 cards
+						96 text 10/18: 0 cards
+						97 text 10/19: 0 cards
+						98 text 10/20: 4 cards
+						99 text 10/21: 0 cards
+						100 text Your learning diary
+						101 button Recent learning 8 recorded activities, ID: flt-semantic-node-189
+						102 button Recent quizzes 3 results, ID: flt-semantic-node-190
+						103 button By situation, ID: flt-semantic-node-191
+						104 text Your toolkit
+						105 button Review 0 / 1 complete, ID: flt-semantic-node-193
+						106 button Review 0 / 1 complete, ID: flt-semantic-node-194
+						107 button Neighborhood essentials 0 / 2 complete, ID: flt-semantic-node-195
+						108 button Interpreter Korean ↔ English · Android on-device, ID: flt-semantic-node-196
+						109 button Travel Vocabulary 30 basics and your saved expressions, ID: flt-semantic-node-197
+						110 button Quiz learned signs Free practice outside the learning path, ID: flt-semantic-node-198
+						111 button Recognition comparison Listen, speak and compare the text, ID: flt-semantic-node-199
+						112 text Learning Settings
+						113 button (collapsed) Exam pass threshold 80%, ID: flt-semantic-node-201, Secondary Actions: Expand
+						114 text Applies to new field checkpoint attempts only. Regular stages stay at 80%. Existing attempts and unlocked stages keep their original rules.
+						115 switch Description: Romanization Reading hints after revealing a meaning, Value: 1, ID: flt-semantic-node-203
+						116 button (collapsed) Daily goal 10 cards, ID: flt-semantic-node-205, Secondary Actions: Expand
+						117 text Audio Settings
+						118 text Speech volume
+						119 text 100%
+						120 container Description: 100%, ID: flt-semantic-node-210
+							121 slider (disabled, settable, integer) 1
+						122 text App speech only; device media volume and microphone levels stay unchanged. Changing volume restarts current speech from the beginning.
+						123 text Korean voice speed
+						124 text 1.0× learning speed
+						125 container Description: 1.0, ID: flt-semantic-node-215
+							126 slider (disabled, settable, integer) 1
+						127 checkbox Description: Slow, Value: 0, ID: flt-semantic-node-216
+						128 checkbox Description: Normal, Value: 1, ID: flt-semantic-node-217
+						129 checkbox Description: Fast, Value: 0, ID: flt-semantic-node-218
+						130 button Preview Korean voice, ID: flt-semantic-node-219
+						131 button Preview English voice, ID: flt-semantic-node-220
+						132 text Audio and microphone stopped.
+						133 text Interests
+						134 checkbox Description: Cafe, Value: 0, ID: flt-semantic-node-223
+						135 checkbox Description: Food, Value: 0, ID: flt-semantic-node-224
+						136 checkbox Description: Shopping, Value: 0, ID: flt-semantic-node-225
+						137 checkbox Description: Convenience, Value: 0, ID: flt-semantic-node-226
+						138 checkbox Description: Transport, Value: 0, ID: flt-semantic-node-227
+						139 text Comfort
+						140 switch Description: Reduce motion Simpler card transitions, Value: 0, ID: flt-semantic-node-229
+						141 text Language
+						142 button English, ID: flt-semantic-node-232
+						143 button 简体中文, ID: flt-semantic-node-233
+						144 button 日本語, ID: flt-semantic-node-234
+						145 button 한국어, ID: flt-semantic-node-235
+						146 text Privacy & About
+						147 button Privacy policy Draft · Before public release, ID: flt-semantic-node-237
+						148 button Learning data management, ID: flt-semantic-node-238
+						149 button App information, ID: flt-semantic-node-239
+						150 button Open-source licenses, ID: flt-semantic-node-240
+						151 button Interpreter Korean ↔ English · On-device translation on Android, ID: flt-semantic-node-241
+						152 button Reset learning data Resets card records only. Stage progress and preferences are retained., ID: flt-semantic-node-242
+						153 button Reset stage progress, ID: flt-semantic-node-243
+					44 tab group flt-semantic-node-42
+						45 tab (selectable, settable, boolean) Description: Learn, Value: 0, ID: flt-semantic-node-43
+						46 tab (selectable, settable, boolean) Description: Collection, Value: 0, ID: flt-semantic-node-44
+						47 tab (selectable, settable, boolean) Description: Home, Value: 0, ID: flt-semantic-node-45
+						48 tab (selectable, settable, boolean) Description: Interpreter, Value: 0, ID: flt-semantic-node-46
+						49 tab (selected, settable, boolean) Description: My, Value: 1, ID: flt-semantic-node-47
+
+The focused UI element is 2 container My Emergency help Language English
