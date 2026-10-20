@@ -2,9 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-const villageCream = Color(0xfffff9ee);
-const villageInk = Color(0xff264451);
-const villageBlue = Color(0xff287dc2);
+import '../theme/cozy_tokens.dart';
+
+const villageCream = CozyColors.cream;
+const villageInk = CozyColors.ink;
+const villageBlue = CozyColors.blue;
 
 class VillageTheme {
   final String fieldId, chapter, subtitle, sign;

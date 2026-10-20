@@ -27,6 +27,7 @@ class LearningPath extends StatefulWidget {
 class _LearningPathState extends State<LearningPath> {
   final scroll = ScrollController();
   bool opening = false, initial = true;
+  String? lastField;
   double rowExtent = 130, chapterExtent = 42, firstChapterExtent = 70;
   double centerY(int i) =>
       firstChapterExtent +
@@ -180,8 +181,9 @@ class _LearningPathState extends State<LearningPath> {
               ) +
               12,
         );
-        if (initial) {
+        if (initial || lastField != field.id) {
           initial = false;
+          lastField = field.id;
           focusStage();
         }
         return ColoredBox(

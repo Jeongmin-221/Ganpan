@@ -1,41 +1,126 @@
 import 'package:flutter/material.dart';
 
 import '../content.dart';
+import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
+import '../widgets/cozy_widgets.dart';
+import '../theme/cozy_tokens.dart';
 
 Future<void> showCardPreview(
   BuildContext context,
   Word card,
-  VoiceService voice,
-) async {
+  VoiceService voice, {
+  LearningStore? store,
+}) async {
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (context) => SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (card.isSign) SignPhoto(card: card),
-            const SizedBox(height: 16),
-            Text(
-              '${card.ko} · ${card.en}',
-              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * .88,
+          maxWidth: 680,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
+          child: ListenableBuilder(
+            listenable: voice,
+            builder: (c, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  card.isSign
+                      ? 'A little sign discovery'
+                      : 'Inside your wordbook',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 12),
+                if (card.isSign) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(20),
+                    child: SignPhoto(card: card, height: 210),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Sign focus · ${card.ko}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: CozyColors.blue,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      card.ko,
+                      style: Theme.of(context).textTheme.headlineLarge,
+                    ),
+                    if (store != null)
+                      CozyStatus(
+                        store.statusLabel(card.id),
+                        learned: store.isLearned(card.id),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Text(card.en, style: Theme.of(context).textTheme.titleLarge),
+                if (store == null || store.settings['roman'] == true)
+                  Text(
+                    card.roman,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                if (card.context.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    card.context,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
+                if (card.note.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(card.note),
+                ],
+                const CozySection('Try it in a sentence'),
+                CozySurface(
+                  tint: CozyColors.mint,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        card.example,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 7),
+                      Text(card.translation),
+                      TextButton.icon(
+                        onPressed: () => voice.say(card.example),
+                        icon: const Icon(Icons.volume_up_outlined),
+                        label: const Text('Listen to sentence'),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton.icon(
+                  onPressed: () => voice.say(card.ko),
+                  icon: const Icon(Icons.volume_up_outlined),
+                  label: const Text('Listen'),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  voice.status,
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
-            Text(card.note),
-            const SizedBox(height: 12),
-            Text(card.example),
-            Text(card.translation),
-            TextButton(
-              onPressed: () => voice.say(card.ko),
-              child: const Text('Listen'),
-            ),
-          ],
+          ),
         ),
       ),
     ),

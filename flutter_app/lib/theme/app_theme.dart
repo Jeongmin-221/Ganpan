@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-const ink = Color(0xff17324d);
-const blue = Color(0xff2878c8);
+import 'cozy_tokens.dart';
+
+const ink = CozyColors.ink;
+const blue = CozyColors.blue;
 ThemeData ganpanTheme() {
   final colors = ColorScheme.fromSeed(
     seedColor: blue,
     primary: blue,
     brightness: Brightness.light,
-    surface: const Color(0xfffafbfc),
+    surface: CozyColors.cream,
+    surfaceContainerLow: CozyColors.paper,
+    surfaceContainerLowest: CozyColors.paper,
+    surfaceContainer: CozyColors.mint,
+    outlineVariant: CozyColors.line,
     onSurface: ink,
   );
   return ThemeData(
@@ -25,21 +31,23 @@ ThemeData ganpanTheme() {
       titleTextStyle: const TextStyle(
         color: ink,
         fontSize: 20,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
       ),
     ),
     cardTheme: CardThemeData(
-      color: colors.surfaceContainerLowest,
+      color: CozyColors.paper,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(CozyColors.radius),
+      ),
     ),
     navigationBarTheme: NavigationBarThemeData(
       backgroundColor: colors.surface,
-      indicatorColor: colors.primaryContainer.withValues(alpha: .65),
+      indicatorColor: CozyColors.sky,
       height: 72,
       labelTextStyle: WidgetStateProperty.all(
-        const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+        const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
       ),
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -84,31 +92,45 @@ ThemeData ganpanTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: colors.surfaceContainerLow,
+      fillColor: CozyColors.paper,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
         borderSide: BorderSide.none,
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: CozyColors.cream,
+      modalBackgroundColor: CozyColors.cream,
+      showDragHandle: true,
+    ),
+    dialogTheme: const DialogThemeData(backgroundColor: CozyColors.cream),
+    progressIndicatorTheme: const ProgressIndicatorThemeData(
+      color: CozyColors.blue,
+      linearTrackColor: CozyColors.line,
+      linearMinHeight: 6,
+      borderRadius: BorderRadius.all(Radius.circular(7)),
+    ),
     chipTheme: ChipThemeData(
+      backgroundColor: CozyColors.paper,
+      selectedColor: CozyColors.sky,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       side: BorderSide(color: colors.outlineVariant),
     ),
     textTheme: const TextTheme(
       headlineLarge: TextStyle(
         fontSize: 28,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         color: ink,
       ),
       headlineSmall: TextStyle(
         fontSize: 24,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         color: ink,
       ),
       titleLarge: TextStyle(
         fontSize: 22,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w800,
         color: ink,
       ),
       titleMedium: TextStyle(

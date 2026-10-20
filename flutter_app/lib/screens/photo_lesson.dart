@@ -9,6 +9,8 @@ import '../content.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
+import '../widgets/cozy_widgets.dart';
+import '../theme/cozy_tokens.dart';
 import 'voice_page.dart';
 
 class PhotoLesson extends StatefulWidget {
@@ -398,6 +400,35 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                           crossAxisAlignment:
                                               CrossAxisAlignment.stretch,
                                           children: [
+                                            if (!c.isSign)
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.fromLTRB(
+                                                      16,
+                                                      16,
+                                                      16,
+                                                      0,
+                                                    ),
+                                                child: Row(
+                                                  children: [
+                                                    const CozyArt(
+                                                      kind: 'book',
+                                                      size: 42,
+                                                    ),
+                                                    const SizedBox(width: 12),
+                                                    Expanded(
+                                                      child: Text(
+                                                        widget.mode == 'review'
+                                                            ? 'A little memory check'
+                                                            : 'A word for your journey',
+                                                        style: Theme.of(context)
+                                                            .textTheme
+                                                            .labelLarge,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
                                             if (c.isSign)
                                               SignPhoto(
                                                 card: c,
@@ -494,9 +525,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                     const SizedBox(height: 20),
                                                     DecoratedBox(
                                                       decoration: BoxDecoration(
-                                                        color: Theme.of(context)
-                                                            .colorScheme
-                                                            .surfaceContainerLow,
+                                                        color: CozyColors.mint,
                                                         borderRadius:
                                                             BorderRadius.circular(
                                                               12,

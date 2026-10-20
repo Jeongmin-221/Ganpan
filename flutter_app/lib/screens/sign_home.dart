@@ -6,6 +6,10 @@ import '../path/curriculum.dart';
 import '../path/path_store.dart';
 import '../path/learning_path.dart';
 import '../path/village_art.dart';
+import '../path/dashboard_facts.dart';
+import '../theme/cozy_tokens.dart';
+import '../widgets/cozy_widgets.dart';
+import 'home_dashboard.dart';
 import '../path/stage_lesson.dart';
 import 'collection_page.dart';
 import 'native_components.dart';
@@ -28,6 +32,8 @@ class SignHome extends StatefulWidget {
 
 class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   int tab = 0;
+  bool continuing = false;
+  final collectionFilter = CollectionFilter();
   final voice = VoiceService();
   late final PathStore path;
   LearningStore get store => widget.store;
@@ -59,6 +65,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     store.removeListener(syncVoice);
     voice.stop();
     path.dispose();
+    collectionFilter.dispose();
     super.dispose();
   }
 
@@ -122,69 +129,172 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     ]);
   }
 
-  Widget my() => scroll('my', [
-    NativeAction(
-      icon: Icons.tune_rounded,
-      title: 'Settings',
-      subtitle: 'Voice, learning preferences & app information',
-      onTap: () => open(SettingsPage(store: store, voice: voice)),
-    ),
-    const SectionTitle('Your learning path'),
-    Text(
-      '${path.completed.length} / ${curriculum.length} stages complete',
-      style: Theme.of(context).textTheme.titleLarge,
-    ),
-    const SizedBox(height: 12),
-    for (final f in learningFields)
-      Padding(
-        padding: const EdgeInsets.only(bottom: 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              '${f.name} · ${stagesFor(f.id).where((s) => path.completed.contains(s.id)).length} / ${stagesFor(f.id).length}',
-            ),
-            const SizedBox(height: 6),
-            LinearProgressIndicator(
-              value:
-                  stagesFor(f.id)
-                      .where((s) => path.completed.contains(s.id))
-                      .length /
-                  stagesFor(f.id).length,
-            ),
-          ],
+  Future<void> continueLearning() async {
+    if (continuing) return;
+    continuing = true;
+    final facts = DashboardFacts(path);
+    final previous = path.attempts[path.active[facts.current.id]];
+    final a = await path.start(
+      facts.current,
+      retry: facts.fieldComplete || previous?.finished == true,
+    );
+    if (!mounted) return;
+    if (a != null) {
+      await Navigator.push(
+        context,
+        MaterialPageRoute<void>(
+          builder: (_) => StageLesson(store: path, attempt: a, voice: voice),
         ),
-      ),
-    Text(
-      '${signCards.where((w) => store.isLearned(w.id)).length} signs · ${allCards.where((w) => !w.isSign && store.isLearned(w.id)).length} travel words learned',
-    ),
-    const Divider(height: 32),
-    ProgressPanel(store: store),
-    const SectionTitle('More practice'),
-    practice(),
-    TextButton(
-      onPressed: () async {
-        final yes = await showDialog<bool>(
-          context: context,
-          builder: (c) => AlertDialog(
-            title: const Text('Reset stage progress?'),
-            content: const Text(
-              'Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.',
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(c, false),
-                child: const Text('Cancel'),
-              ),
-              FilledButton(
-                onPressed: () => Navigator.pop(c, true),
-                child: const Text('Reset stages'),
-              ),
-            ],
+      );
+    }
+    continuing = false;
+  }
+
+  Future<void> learnField(String id) async {
+    await path.selectField(id);
+    if (mounted) setState(() => tab = 1);
+  }
+
+  Future<void> resetStages() async {
+    final yes = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Reset stage progress?'),
+        content: const Text(
+          'Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Cancel'),
           ),
-        );
-        if (yes == true) await path.resetConfirmed();
-      },
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Reset stages'),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) await path.resetConfirmed();
+  }
+
+  Widget my() => scroll('my', [
+    const CozyHeader(
+      eyebrow: 'MY GANPAN',
+      title: 'Your Korean journey',
+      subtitle: 'Little steps. Real discoveries. Saved on this device.',
+      art: 'award',
+    ),
+    CozySurface(
+      tint: CozyColors.mint,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            '${path.completed.length} / ${curriculum.length} stages complete',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: 8),
+          LinearProgressIndicator(
+            value: path.completed.length / curriculum.length,
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '${signCards.where((w) => store.isLearned(w.id)).length} signs · ${allCards.where((w) => !w.isSign && store.isLearned(w.id)).length} travel words learned',
+          ),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: () => open(SettingsPage(store: store, voice: voice)),
+            icon: const Icon(Icons.tune_rounded),
+            label: const Text('Settings'),
+          ),
+        ],
+      ),
+    ),
+    const CozySection('Your learning path'),
+    CozySurface(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+      child: Column(
+        children: [
+          for (final f in learningFields)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              child: Row(
+                children: [
+                  VillageScene(fieldId: f.id, size: 42),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          f.name,
+                          style: Theme.of(context).textTheme.labelLarge,
+                        ),
+                        const SizedBox(height: 5),
+                        LinearProgressIndicator(
+                          value:
+                              stagesFor(f.id)
+                                  .where((s) => path.completed.contains(s.id))
+                                  .length /
+                              stagesFor(f.id).length,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '${stagesFor(f.id).where((s) => path.completed.contains(s.id)).length}/${stagesFor(f.id).length}',
+                    style: Theme.of(context).textTheme.labelMedium,
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    ),
+    const SizedBox(height: 10),
+    ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      title: const Text('Completed stages'),
+      subtitle: Text('${path.completed.length} milestones'),
+      children: [
+        if (path.completed.isEmpty)
+          const CozyEmpty(
+            title: 'Your first milestone is ahead',
+            message: 'Pass a stage to see it in your journey.',
+            art: 'award',
+          ),
+        for (final s in curriculum.where((s) => path.completed.contains(s.id)))
+          ListTile(
+            leading: const Icon(
+              Icons.verified_rounded,
+              color: Color(0xff5d9d84),
+            ),
+            title: Text(s.name),
+            subtitle: Text(
+              learningFields.firstWhere((f) => f.id == s.fieldId).name,
+            ),
+          ),
+      ],
+    ),
+    ProgressPanel(store: store),
+    const CozySection('Your toolkit'),
+    CozySurface(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
+      child: practice(),
+    ),
+    const CozySection('On this device'),
+    const ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(Icons.info_outline_rounded),
+      title: Text('About Ganpan'),
+      subtitle: Text(
+        'AI sign examples · Local learning records · No account or cloud sync',
+      ),
+    ),
+    TextButton(
+      onPressed: resetStages,
       child: const Text('Reset stage progress'),
     ),
   ]);
@@ -197,15 +307,15 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         if (!didPop && tab != 0) setState(() => tab = 0);
       },
       child: Scaffold(
-        backgroundColor: tab == 0 ? villageCream : null,
+        backgroundColor: CozyColors.cream,
         appBar: AppBar(
-          backgroundColor: tab == 0 ? villageCream : null,
-          title: Text(['ganpan.', 'Collection', 'Review', 'My'][tab]),
+          backgroundColor: CozyColors.cream,
+          title: Text(['ganpan.', 'Learn', 'Collection', 'Review', 'My'][tab]),
           actions: [
             if (tab == 0)
               IconButton(
                 tooltip: 'My learning',
-                onPressed: () => setState(() => tab = 3),
+                onPressed: () => setState(() => tab = 4),
                 icon: const Icon(Icons.account_circle_outlined),
               ),
             IconButton(
@@ -224,8 +334,23 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
               child: IndexedStack(
                 index: tab,
                 children: [
+                  HomeDashboard(
+                    path: path,
+                    voice: voice,
+                    onContinue: continueLearning,
+                    onVocabulary: () {
+                      collectionFilter.select(path.fieldId, onlyLearned: true);
+                      setState(() => tab = 2);
+                    },
+                    onReview: () => setState(() => tab = 3),
+                  ),
                   LearningPath(store: path, voice: voice),
-                  CollectionPage(store: store, voice: voice),
+                  CollectionPage(
+                    store: store,
+                    voice: voice,
+                    filter: collectionFilter,
+                    onLearnField: learnField,
+                  ),
                   review(),
                   my(),
                 ],
@@ -233,33 +358,66 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
             ),
           ),
         ),
-        bottomNavigationBar: NavigationBar(
-          backgroundColor: villageCream,
-          indicatorColor: const Color(0xffdcebf2),
-          selectedIndex: tab,
-          onDestinationSelected: (v) => setState(() => tab = v),
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Icons.route_outlined),
-              selectedIcon: Icon(Icons.route_rounded),
-              label: 'Learn',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.collections_bookmark_outlined),
-              selectedIcon: Icon(Icons.collections_bookmark_rounded),
-              label: 'Collection',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.style_outlined),
-              selectedIcon: Icon(Icons.style_rounded),
-              label: 'Review',
-            ),
-            NavigationDestination(
-              icon: Icon(Icons.person_outline_rounded),
-              selectedIcon: Icon(Icons.person_rounded),
-              label: 'My',
-            ),
-          ],
+        bottomNavigationBar: LayoutBuilder(
+          builder: (c, constraints) {
+            final large = MediaQuery.textScalerOf(c).scale(1) > 1.4;
+            return ColoredBox(
+              color: CozyColors.cream,
+              child: Center(
+                heightFactor: 1,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 680),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (large)
+                        Text(
+                          ['Home', 'Learn', 'Collection', 'Review', 'My'][tab],
+                          style: Theme.of(c).textTheme.labelLarge,
+                        ),
+                      NavigationBar(
+                        selectedIndex: tab,
+                        onDestinationSelected: (v) => setState(() => tab = v),
+                        labelBehavior: large
+                            ? NavigationDestinationLabelBehavior.alwaysHide
+                            : NavigationDestinationLabelBehavior.alwaysShow,
+                        height: large ? 64 : 72,
+                        destinations: const [
+                          NavigationDestination(
+                            icon: Icon(Icons.home_outlined),
+                            selectedIcon: Icon(Icons.home_rounded),
+                            label: 'Home',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.route_outlined),
+                            selectedIcon: Icon(Icons.route_rounded),
+                            label: 'Learn',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.collections_bookmark_outlined),
+                            selectedIcon: Icon(
+                              Icons.collections_bookmark_rounded,
+                            ),
+                            label: 'Collection',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.style_outlined),
+                            selectedIcon: Icon(Icons.style_rounded),
+                            label: 'Review',
+                          ),
+                          NavigationDestination(
+                            icon: Icon(Icons.person_outline_rounded),
+                            selectedIcon: Icon(Icons.person_rounded),
+                            label: 'My',
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
         ),
       ),
     ),

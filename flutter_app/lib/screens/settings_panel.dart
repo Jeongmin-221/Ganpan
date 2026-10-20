@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../theme/app_theme.dart';
+import '../widgets/cozy_widgets.dart';
 import 'voice_page.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -73,88 +74,133 @@ class SettingsPanel extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      section(context, 'Learning'),
-      SwitchListTile.adaptive(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Romanization'),
-        subtitle: const Text('Reading hints after revealing a meaning'),
-        value: store.settings['roman'] as bool,
-        onChanged: (value) => store.setSetting('roman', value),
+      const CozyHeader(
+        title: 'Make it yours',
+        subtitle: 'A comfortable pace for your Korean journey.',
+        art: 'book',
       ),
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Daily goal'),
-        trailing: DropdownButton<int>(
-          value: store.settings['goal'] as int,
-          items: List.generate(
-            30,
-            (i) =>
-                DropdownMenuItem(value: i + 1, child: Text('${i + 1} cards')),
-          ),
-          onChanged: (value) {
-            if (value != null) store.setSetting('goal', value);
-          },
+      CozySurface(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            section(context, 'Learning'),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Romanization'),
+              subtitle: const Text('Reading hints after revealing a meaning'),
+              value: store.settings['roman'] as bool,
+              onChanged: (value) => store.setSetting('roman', value),
+            ),
+            const SizedBox(height: 12),
+            DropdownButtonFormField<int>(
+              initialValue: store.settings['goal'] as int,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: 'Daily goal'),
+              items: List.generate(
+                30,
+                (i) => DropdownMenuItem(
+                  value: i + 1,
+                  child: Text('${i + 1} cards'),
+                ),
+              ),
+              onChanged: (v) {
+                if (v != null) store.setSetting('goal', v);
+              },
+            ),
+          ],
         ),
       ),
-      section(context, 'Voice'),
-      Text('Korean voice speed', style: Theme.of(context).textTheme.bodyLarge),
-      const SizedBox(height: 4),
-      Text(
-        '${((store.settings['speed'] as num) / .42).toStringAsFixed(1)}× learning speed',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-      Slider(
-        value: (store.settings['speed'] as num).toDouble(),
-        min: .2,
-        max: .65,
-        divisions: 9,
-        label: ((store.settings['speed'] as num) / .42).toStringAsFixed(1),
-        onChanged: (value) => store.setSetting('speed', value),
-      ),
-      TextButton.icon(
-        onPressed: () => voice.say('안녕하세요.'),
-        icon: const Icon(Icons.volume_up_outlined, size: 20),
-        label: const Text('Preview Korean voice'),
-      ),
-      ListenableBuilder(
-        listenable: voice,
-        builder: (_, _) =>
-            Text(voice.status, style: Theme.of(context).textTheme.bodySmall),
-      ),
-      section(context, 'Interests'),
-      Wrap(
-        spacing: 8,
-        runSpacing: 4,
-        children: ['Cafe', 'Food', 'Shopping', 'Convenience', 'Transport']
-            .map(
-              (category) => FilterChip(
-                label: Text(category),
-                selected: (store.settings['interests'] as List).contains(
-                  category,
-                ),
-                onSelected: (value) {
-                  final interests = List<String>.from(
-                    store.settings['interests'] as List,
-                  );
-                  if (value) {
-                    interests.add(category);
-                  } else {
-                    interests.remove(category);
-                  }
-                  store.setSetting('interests', interests);
-                },
+      const SizedBox(height: 12),
+      CozySurface(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            section(context, 'Voice'),
+            Text(
+              'Korean voice speed',
+              style: Theme.of(context).textTheme.bodyLarge,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              '${((store.settings['speed'] as num) / .42).toStringAsFixed(1)}× learning speed',
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            Slider(
+              value: (store.settings['speed'] as num).toDouble(),
+              min: .2,
+              max: .65,
+              divisions: 9,
+              label: ((store.settings['speed'] as num) / .42).toStringAsFixed(
+                1,
               ),
-            )
-            .toList(),
+              onChanged: (value) => store.setSetting('speed', value),
+            ),
+            TextButton.icon(
+              onPressed: () => voice.say('안녕하세요.'),
+              icon: const Icon(Icons.volume_up_outlined, size: 20),
+              label: const Text('Preview Korean voice'),
+            ),
+            ListenableBuilder(
+              listenable: voice,
+              builder: (_, _) => Text(
+                voice.status,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
       ),
-      section(context, 'Comfort'),
-      SwitchListTile.adaptive(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Reduce motion'),
-        subtitle: const Text('Simpler card transitions'),
-        value: store.settings['reduceMotion'] as bool,
-        onChanged: (value) => store.setSetting('reduceMotion', value),
+      const SizedBox(height: 12),
+      CozySurface(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            section(context, 'Interests'),
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: ['Cafe', 'Food', 'Shopping', 'Convenience', 'Transport']
+                  .map(
+                    (category) => FilterChip(
+                      label: Text(category),
+                      selected: (store.settings['interests'] as List).contains(
+                        category,
+                      ),
+                      onSelected: (value) {
+                        final interests = List<String>.from(
+                          store.settings['interests'] as List,
+                        );
+                        if (value) {
+                          interests.add(category);
+                        } else {
+                          interests.remove(category);
+                        }
+                        store.setSetting('interests', interests);
+                      },
+                    ),
+                  )
+                  .toList(),
+            ),
+          ],
+        ),
       ),
+      const SizedBox(height: 12),
+      CozySurface(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            section(context, 'Comfort'),
+            SwitchListTile.adaptive(
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Reduce motion'),
+              subtitle: const Text('Simpler card transitions'),
+              value: store.settings['reduceMotion'] as bool,
+              onChanged: (value) => store.setSetting('reduceMotion', value),
+            ),
+          ],
+        ),
+      ),
+      const SizedBox(height: 12),
       const Divider(height: 32),
       ListTile(
         contentPadding: EdgeInsets.zero,

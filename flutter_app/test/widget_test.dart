@@ -197,7 +197,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('stage-food:sign')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-continue')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
     tester.view.resetPhysicalSize();
@@ -220,7 +220,11 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(GanpanApp(store: await store()));
-    await tester.tap(find.text('My'));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'My',
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.text('Learning overview'), findsOneWidget);
     expect(tester.takeException(), isNull);

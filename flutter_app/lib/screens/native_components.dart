@@ -5,6 +5,7 @@ import '../learning_store.dart';
 import '../voice_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/sign_photo.dart';
+import '../widgets/cozy_widgets.dart';
 import 'deck_page.dart';
 import 'photo_lesson.dart';
 import 'quiz_page.dart';
@@ -14,21 +15,7 @@ class SectionTitle extends StatelessWidget {
   final Widget? trailing;
   const SectionTitle(this.title, {super.key, this.trailing});
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(top: 24, bottom: 12),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            title,
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(fontWeight: FontWeight.w700),
-          ),
-        ),
-        ?trailing,
-      ],
-    ),
-  );
+  Widget build(BuildContext context) => CozySection(title, action: trailing);
 }
 
 class NativeAction extends StatelessWidget {

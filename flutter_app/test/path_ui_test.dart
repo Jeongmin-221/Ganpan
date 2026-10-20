@@ -237,14 +237,37 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      await t.tap(find.text('Collection'));
+      await t.tap(
+        find.byWidgetPredicate(
+          (w) => w is NavigationDestination && w.label == 'Collection',
+        ),
+      );
       await t.pumpAndSettle();
+      await t.scrollUntilVisible(
+        find.text('36 items'),
+        120,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('collection-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.text('36 items'), findsOneWidget);
-      expect(find.text('Your Korean collection'), findsOneWidget);
-      await t.tap(find.text('All fields'));
-      await t.pumpAndSettle();
+      expect(find.text('Little discoveries'), findsOneWidget);
+      await t.ensureVisible(find.text('Transportation').last);
       await t.tap(find.text('Transportation').last);
       await t.pumpAndSettle();
+      await t.scrollUntilVisible(
+        find.text('6 items'),
+        120,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const PageStorageKey('collection-scroll')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(find.text('6 items'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
@@ -277,6 +300,9 @@ void main() {
           ),
         ),
       );
+      await t.pumpAndSettle();
+      await t.scrollUntilVisible(find.text('Recent learning'), 120);
+      await t.tap(find.text('Recent learning'));
       await t.pumpAndSettle();
       expect(find.text('커피 · Correct answer'), findsOneWidget);
       expect(find.text('커피 · Review again'), findsNothing);

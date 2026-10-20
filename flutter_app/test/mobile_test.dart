@@ -258,7 +258,23 @@ void main() {
     final restored = await store();
     await tester.pumpWidget(GanpanApp(store: restored));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Collection'));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'Collection',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Free practice decks'),
+      150,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('collection-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.tap(find.text('Free practice decks'));
     await tester.pumpAndSettle();
     expect(find.text('Cafe'), findsOneWidget);
     await tester.tap(find.text('Cafe'));
@@ -309,10 +325,20 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'Learn',
+      ),
+    );
+    await tester.pumpAndSettle();
     expect(find.text('Your learning field'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('My'));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'My',
+      ),
+    );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -323,9 +349,22 @@ void main() {
     await s.setSetting('onboarded', true);
     await tester.pumpWidget(GanpanApp(store: s));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Collection'));
+    await tester.tap(
+      find.byWidgetPredicate(
+        (w) => w is NavigationDestination && w.label == 'Collection',
+      ),
+    );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('Free practice decks'), 120);
+    await tester.scrollUntilVisible(
+      find.text('Free practice decks'),
+      120,
+      scrollable: find
+          .descendant(
+            of: find.byKey(const PageStorageKey('collection-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
     await tester.tap(find.text('Free practice decks'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('deck-city')));
