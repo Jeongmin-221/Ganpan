@@ -121,6 +121,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Reveal meaning'));
     await tester.pumpAndSettle();
     expect(find.text('Coffee'), findsOneWidget);
@@ -136,11 +137,13 @@ void main() {
     tester,
   ) async {
     final s = await store();
+    await s.mark('coffee', 'known');
     await tester.pumpWidget(
       MaterialApp(
         home: QuizPage(store: s, items: [words.first]),
       ),
     );
+    await tester.pumpAndSettle();
     final wrong = words
         .firstWhere(
           (w) => w.en != 'Coffee' && find.text(w.en).evaluate().isNotEmpty,
@@ -238,6 +241,7 @@ void main() {
           ),
         ),
       );
+      await tester.pumpAndSettle();
       expect(find.byType(Image), findsOneWidget);
       await tester.tap(find.text('I know'));
       await tester.tap(find.text('I know'));
@@ -268,6 +272,7 @@ void main() {
         ),
       ),
     );
+    await tester.pumpAndSettle();
     expect(find.text('No cards in this lesson.'), findsOneWidget);
   });
 }
@@ -276,4 +281,3 @@ class VoiceServiceForTest extends VoiceService {
   @override
   Future<void> stop() async {}
 }
-

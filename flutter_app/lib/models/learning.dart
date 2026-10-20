@@ -1,0 +1,169 @@
+import '../content.dart';
+import '../data/signs.dart';
+
+List<Word> get allCards => [...signCards, ...words];
+Word? cardFor(String id) {
+  for (final c in allCards) {
+    if (c.id == id) return c;
+  }
+  return null;
+}
+
+enum LearningStatus {
+  unlearned,
+  known,
+  reviewNeeded,
+  scheduled,
+  reviewCompleted,
+}
+
+class CardProgress {
+  final LearningStatus status;
+  final int stage;
+  final DateTime? due;
+  final DateTime updated;
+  final int reviewCount;
+  const CardProgress({
+    required this.status,
+    this.stage = -1,
+    this.due,
+    required this.updated,
+    this.reviewCount = 0,
+  });
+  Map<String, dynamic> toJson() => {
+    'status': status.name,
+    'stage': stage,
+    'due': due?.toIso8601String(),
+    'updated': updated.toIso8601String(),
+    'reviewCount': reviewCount,
+  };
+  factory CardProgress.fromJson(Map<String, dynamic> j) {
+    final stage = j['stage'] as int;
+    if (stage < -1 || stage > 4) throw const FormatException('Invalid stage');
+    return CardProgress(
+      status: LearningStatus.values.byName(j['status'] as String),
+      stage: stage,
+      due: j['due'] == null ? null : DateTime.parse(j['due'] as String),
+      updated: DateTime.parse(j['updated'] as String),
+      reviewCount: j['reviewCount'] as int? ?? 0,
+    );
+  }
+}
+
+class StudySession {
+  final String id, title, mode;
+  final List<String> ids;
+  int index;
+  final List<Map<String, dynamic>> results;
+  bool get completed => index >= ids.length;
+  StudySession({
+    required this.id,
+    required this.title,
+    required this.ids,
+    this.mode = 'learn',
+    this.index = 0,
+    List<Map<String, dynamic>>? results,
+  }) : results = results ?? [];
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'ids': ids,
+    'mode': mode,
+    'index': index,
+    'results': results,
+  };
+  factory StudySession.fromJson(Map<String, dynamic> j) {
+    final ids = List<String>.from(j['ids'] as List);
+    final index = j['index'] as int;
+    if (ids.isEmpty ||
+        ids.toSet().length != ids.length ||
+        ids.any((id) => cardFor(id) == null) ||
+        index < 0 ||
+        index > ids.length) {
+      throw const FormatException('Invalid session');
+    }
+    final results = (j['results'] as List)
+        .map((r) => Map<String, dynamic>.from(r as Map))
+        .toList();
+    if (results.length != index) {
+      throw const FormatException('Session result mismatch');
+    }
+    return StudySession(
+      id: j['id'] as String,
+      title: j['title'] as String,
+      ids: ids,
+      mode: j['mode'] as String,
+      index: index,
+      results: results,
+    );
+  }
+}
+
+class QuizSession {
+  final String id, title;
+  final List<String> ids;
+  final List<List<String>> options;
+  final List<String?> answers;
+  int index;
+  bool completed;
+  QuizSession({
+    required this.id,
+    required this.title,
+    required this.ids,
+    required this.options,
+    List<String?>? answers,
+    this.index = 0,
+    this.completed = false,
+  }) : answers = answers ?? List.filled(ids.length, null);
+  int get correct => List.generate(
+    ids.length,
+    (i) => answers[i] == cardFor(ids[i])!.en ? 1 : 0,
+  ).fold(0, (a, b) => a + b);
+  List<String> get missed => List.generate(ids.length, (i) => i)
+      .where((i) => answers[i] != null && answers[i] != cardFor(ids[i])!.en)
+      .map((i) => ids[i])
+      .toList();
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'title': title,
+    'ids': ids,
+    'options': options,
+    'answers': answers,
+    'index': index,
+    'completed': completed,
+  };
+  factory QuizSession.fromJson(Map<String, dynamic> j) {
+    final ids = List<String>.from(j['ids'] as List);
+    final options = (j['options'] as List)
+        .map((o) => List<String>.from(o as List))
+        .toList();
+    final answers = List<String?>.from(j['answers'] as List);
+    final index = j['index'] as int;
+    if (ids.isEmpty ||
+        ids.toSet().length != ids.length ||
+        ids.any((id) => cardFor(id) == null) ||
+        options.length != ids.length ||
+        answers.length != ids.length ||
+        index < 0 ||
+        index >= ids.length) {
+      throw const FormatException('Invalid quiz');
+    }
+    for (var i = 0; i < ids.length; i++) {
+      if (options[i].length < 2 ||
+          options[i].toSet().length != options[i].length ||
+          !options[i].contains(cardFor(ids[i])!.en) ||
+          (answers[i] != null && !options[i].contains(answers[i]))) {
+        throw const FormatException('Invalid choices');
+      }
+    }
+    return QuizSession(
+      id: j['id'] as String,
+      title: j['title'] as String,
+      ids: ids,
+      options: options,
+      answers: answers,
+      index: index,
+      completed: j['completed'] as bool,
+    );
+  }
+}

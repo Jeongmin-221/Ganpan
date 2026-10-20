@@ -8,6 +8,8 @@ import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
 import '../main.dart' show HomePage;
 import 'photo_lesson.dart';
+import 'quiz_page.dart';
+import 'learning_panels.dart';
 
 const navy = Color(0xff17324d);
 const accent = Color(0xff2878c8);
@@ -105,6 +107,63 @@ class _SignHomeState extends State<SignHome> {
                   ),
                 ),
                 const SizedBox(height: 20),
+                if (store.unfinished.isNotEmpty) ...[
+                  ...store.unfinished
+                      .take(3)
+                      .map(
+                        (s) => Card(
+                          child: ListTile(
+                            leading: const Icon(Icons.play_circle_outline),
+                            title: const Text('Continue learning'),
+                            subtitle: Text(
+                              '${s.title} · ${s.index} / ${s.ids.length} complete',
+                            ),
+                            onTap: () => open(
+                              PhotoLesson(
+                                store: store,
+                                voice: voice,
+                                items: const [],
+                                sessionId: s.id,
+                                title: s.title,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  const SizedBox(height: 12),
+                ],
+                ...store.unfinishedQuizzes
+                    .take(2)
+                    .map(
+                      (q) => Card(
+                        child: ListTile(
+                          leading: const Icon(Icons.quiz_outlined),
+                          title: const Text('Continue quiz'),
+                          subtitle: Text(
+                            '${q.title} · question ${q.index + 1} / ${q.ids.length}',
+                          ),
+                          onTap: () => open(
+                            QuizPage(
+                              store: store,
+                              items: const [],
+                              sessionId: q.id,
+                              title: q.title,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.today_outlined),
+                    title: Text(
+                      '${store.todayCount} / ${store.settings['goal']} cards today',
+                    ),
+                    subtitle: Text(
+                      '${store.dueCards.length} due for review · ${store.known} marked as known',
+                    ),
+                  ),
+                ),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(22),
                   child: ColoredBox(
@@ -257,45 +316,8 @@ class _SignHomeState extends State<SignHome> {
                   ),
                 ),
               ],
-              if (tab == 1) ...[
-                section('A little refresher'),
-                ...signCards
-                    .where((c) => store.marks[c.id] == 'review')
-                    .map(
-                      (c) => ListTile(
-                        leading: SizedBox(
-                          width: 52,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(10),
-                            child: SignPhoto(card: c, height: 52, label: false),
-                          ),
-                        ),
-                        title: Text(c.ko),
-                        subtitle: Text(c.en),
-                        onTap: () => open(
-                          PhotoLesson(store: store, voice: voice, items: [c]),
-                        ),
-                      ),
-                    ),
-                if (!signCards.any((c) => store.marks[c.id] == 'review'))
-                  const Text(
-                    'Nothing to review yet. Mark a sign “Review again”.',
-                  ),
-              ],
-              if (tab == 2) ...[
-                section('Your little milestones'),
-                Text(
-                  '${signCards.where((c) => store.marks[c.id] == 'known').length} / ${signCards.length} signs marked as known',
-                ),
-                const SizedBox(height: 16),
-                LinearProgressIndicator(
-                  value:
-                      signCards
-                          .where((c) => store.marks[c.id] == 'known')
-                          .length /
-                      signCards.length,
-                ),
-              ],
+              if (tab == 1) ReviewPanel(store: store, voice: voice),
+              if (tab == 2) ProgressPanel(store: store),
             ],
           ),
         ),
@@ -315,7 +337,11 @@ class SignDeckPage extends StatelessWidget {
     required this.deck,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: store,
+    builder: (context, _) => buildDeck(context),
+  );
+  Widget buildDeck(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Explore a lesson')),
       bottomNavigationBar: SafeArea(
@@ -397,6 +423,22 @@ class SignDeckPage extends StatelessWidget {
               const Text(
                 'Words you’ll recognize',
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
+              ),
+              OutlinedButton.icon(
+                onPressed: deck.cards.any((c) => store.isLearned(c.id))
+                    ? () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => QuizPage(
+                            store: store,
+                            items: deck.cards,
+                            title: 'Sign quiz',
+                          ),
+                        ),
+                      )
+                    : null,
+                icon: const Icon(Icons.quiz_outlined),
+                label: const Text('Quiz learned signs'),
               ),
               ...deck.cards.map(
                 (c) => ListTile(

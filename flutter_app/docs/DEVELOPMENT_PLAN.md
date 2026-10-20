@@ -22,3 +22,10 @@
 
 ## 자산 부족
 실제 촬영·권리 검수된 사진, 숙박/관광 간판 사진, 사진별 정밀 표적 영역 및 원어민 2인 콘텐츠 검수는 없음. 기존 AI 예시 6장으로 학습을 구성하며 실사진으로 표현하지 않음.
+
+## Phase 2 checkpoint
+- v2 migration preserves v1 and blocks writes on corrupted storage. Explicit reset preserves a recovery copy.
+- Photo and travel cards share the lesson component. Sessions and quiz choices/answers persist.
+- Self-assessment: marked-known; review-needed; next-date schedule; review completion history. Unlearned is absence of a record. Correct quiz retry schedules review without setting known.
+- Review intervals 1/3/7/14/30 days; failed cards 10 minutes or next launch. Review filters and preview, learned-card photo quizzes, real activity totals.
+- Static analysis clean; 26 tests passed (original 12 behavioral cases retained, adapted for asynchronous persistent sessions).
