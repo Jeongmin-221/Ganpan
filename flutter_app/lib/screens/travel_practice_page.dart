@@ -6,6 +6,7 @@ import '../travel/travel_exercise.dart';
 import '../voice_service.dart';
 import '../voice_navigation.dart';
 import '../widgets/cozy_widgets.dart';
+import '../widgets/translation_credit.dart';
 import '../widgets/korean_audio_button.dart';
 
 class TravelPracticePage extends StatefulWidget {
@@ -156,6 +157,8 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                         'Choose the Korean expression',
                     }, style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 16),
+                    if (q?.word.id.startsWith('saved:') == true)
+                      const TranslationCredit(),
                     if (widget.type == TravelExerciseType.listening) ...[
                       OutlinedButton.icon(
                         onPressed: play,

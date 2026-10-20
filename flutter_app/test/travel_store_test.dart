@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:ganpan/travel/travel_store.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/content.dart';
@@ -25,6 +26,13 @@ class TranslationFixture implements TranslationEngine {
 class SilentTravelVoice extends VoiceService {
   @override
   Future<void> stop() async {}
+}
+
+class RejectingPreferences extends InMemorySharedPreferencesStore {
+  RejectingPreferences() : super.empty();
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async =>
+      false;
 }
 
 void main() {
@@ -85,6 +93,10 @@ void main() {
       expect(await s.add('차', 'Tea'), PhraseSave.failed);
       expect(s.warning, isNotNull);
       expect(p.getString(TravelStore.key), original);
+      await p.setBool(TravelStore.key, true);
+      final malformed = TravelStore(p);
+      expect(await malformed.add('차', 'Tea'), PhraseSave.failed);
+      expect(p.getBool(TravelStore.key), true);
     },
   );
   test('blank phrases cannot be saved', () async {
@@ -129,9 +141,9 @@ void main() {
         ),
       );
       await t.enterText(find.byType(TextField), '차 한 잔 주세요.');
-      await t.ensureVisible(find.text('Translate'));
+      await t.ensureVisible(find.text('Translate with Google'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Translate'));
+      await t.tap(find.text('Translate with Google'));
       await t.pumpAndSettle();
       await t.drag(find.byType(ListView), const Offset(0, -350));
       await t.pumpAndSettle();
@@ -146,6 +158,32 @@ void main() {
       expect(TravelStore(await prefs()).saved.length, 1);
       await t.pumpWidget(const SizedBox());
       v.dispose();
+    },
+  );
+  test(
+    'simultaneous screen instances merge phrases instead of overwriting',
+    () async {
+      final p = await prefs(),
+          a = TravelStore(await prefs()),
+          b = TravelStore(await prefs());
+      await Future.wait([a.add('차', 'Tea'), b.add('버스', 'Bus')]);
+      final restored = TravelStore(p);
+      expect(restored.saved.map((p) => p.ko).toSet(), {'차', '버스'});
+      await a.mark('coffee', learned: true, review: false);
+      expect(TravelStore(p).saved.length, 2);
+    },
+  );
+  test(
+    'rejected durable write rolls back both store and preferences cache',
+    () async {
+      final p = await prefs();
+      SharedPreferencesStorePlatform.instance = RejectingPreferences();
+      final s = TravelStore(p);
+      expect(await s.add('차', 'Tea'), PhraseSave.failed);
+      expect(s.saved, isEmpty);
+      expect(s.warning, isNotNull);
+      expect(p.getString(TravelStore.key), isNull);
+      expect(TravelStore(p).saved, isEmpty);
     },
   );
 }

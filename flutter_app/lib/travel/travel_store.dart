@@ -70,12 +70,22 @@ class TravelStore extends ChangeNotifier {
   final states = <String, Map<String, dynamic>>{};
   bool _disposed = false, _blocked = false;
   String? warning;
-  Future<void> _writes = Future.value();
+  static Future<void>? _pendingWrite;
   TravelStore(this.prefs, {this.legacy, DateTime Function()? clock})
     : clock = clock ?? DateTime.now {
-    final raw = prefs.getString(key);
-    if (raw == null) return;
+    _read();
+  }
+  void _read() {
+    final raw = prefs.get(key);
+    if (raw == null) {
+      saved.clear();
+      states.clear();
+      _blocked = false;
+      warning = null;
+      return;
+    }
     try {
+      if (raw is! String) throw const FormatException('Invalid record type');
       final j = jsonDecode(raw) as Map<String, dynamic>;
       if (j['version'] != 1) throw const FormatException('Unknown version');
       final loaded = <SavedPhrase>[];
@@ -84,7 +94,9 @@ class TravelStore extends ChangeNotifier {
         final ko = v['ko'] as String,
             en = v['en'] as String,
             id = v['id'] as String;
-        if (!id.startsWith('saved:') || ko.trim().isEmpty || en.trim().isEmpty) {
+        if (!id.startsWith('saved:') ||
+            ko.trim().isEmpty ||
+            en.trim().isEmpty) {
           throw const FormatException('Invalid phrase');
         }
         if (loaded.any((p) => p.id == id || pair(p.ko, p.en) == pair(ko, en))) {
@@ -105,13 +117,20 @@ class TravelStore extends ChangeNotifier {
         }
         loadedStates[item.key as String] = v;
       }
-      saved.addAll(loaded);
-      states.addAll(loadedStates);
+      saved
+        ..clear()
+        ..addAll(loaded);
+      states
+        ..clear()
+        ..addAll(loadedStates);
+      _blocked = false;
+      warning = null;
     } catch (_) {
       _blocked = true;
       warning = 'Travel records could not be read. Existing data is preserved; saving is disabled.';
     }
   }
+
   static String pair(String ko, String en) =>
       '${ko.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase()}\u0000${en.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase()}';
   List<Word> get cards => [...saved.map((p) => p.word), ...travelBasics];
@@ -129,7 +148,11 @@ class TravelStore extends ChangeNotifier {
 
   Future<bool> _mutate(void Function() change) {
     var ok = false;
-    final op = _writes.then((_) async {
+    final previous = _pendingWrite;
+    Future<void> run() async {
+      // Read the latest shared cache under the queue, preserving other keys.
+      // A late screen save must not overwrite another screen's new phrase.
+      _read();
       if (_blocked) return;
       final oldSaved = List<SavedPhrase>.of(saved),
           oldStates = {
@@ -157,15 +180,30 @@ class TravelStore extends ChangeNotifier {
         states
           ..clear()
           ..addAll(oldStates);
+        // setString also changes the package's in-memory cache before I/O.
+        // Restore that cache from durable storage after a rejected write.
+        try {
+          await prefs.reload();
+        } catch (_) {
+          /* Keep the failure visible. */
+        }
         warning = 'Could not save travel records. Please retry.';
       }
       _notify();
-    });
-    _writes = op.catchError((_) {
-      warning = 'Could not save travel records.';
-      _notify();
-    });
-    return _writes.then((_) => ok);
+    }
+
+    final op = previous == null ? run() : previous.then((_) => run());
+    late Future<void> pending;
+    pending = op
+        .catchError((_) {
+          warning = 'Could not save travel records.';
+          _notify();
+        })
+        .whenComplete(() {
+          if (identical(_pendingWrite, pending)) _pendingWrite = null;
+        });
+    _pendingWrite = pending;
+    return pending.then((_) => ok);
   }
 
   Future<PhraseSave> add(String ko, String en) async {

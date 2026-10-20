@@ -26,12 +26,34 @@ class FakeEngine implements TranslationEngine {
   }
 }
 
+class InterpreterVoiceFixture extends VoiceService {
+  final readings = <String>[];
+  @override
+  Future<void> stop() async {}
+  @override
+  Future<void> listen(String language) async {
+    transcript = language == 'ko' ? '안녕하세요' : 'Hello';
+    notifyListeners();
+  }
+
+  @override
+  Future<void> say(String text) async {
+    readings.add('ko:$text');
+  }
+
+  @override
+  Future<void> sayEnglish(String text) async {
+    readings.add('en:$text');
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'bidirectional results preserve original source and canonical ko/en',
     () async {
-      final e = FakeEngine(); final c = TranslationController(engine: e);
+      final e = FakeEngine();
+      final c = TranslationController(engine: e);
       await c.translate(' 안녕하세요 ');
       expect(c.result!.en, 'Hello');
       expect(c.result!.ko, '안녕하세요');
@@ -46,8 +68,8 @@ void main() {
   test(
     'unsupported and empty input never call engine or generate fake result',
     () async {
-      final e = FakeEngine()..supported = false,
-          c = TranslationController(engine: FakeEngine()..supported = false);
+      final e = FakeEngine()..supported = false;
+      final c = TranslationController(engine: e);
       await c.translate('hello');
       expect(c.result, isNull);
       expect(c.status, contains('unavailable'));
@@ -58,8 +80,7 @@ void main() {
     },
   );
   test('failure clears previous result and provides retry', () async {
-    final e = FakeEngine(); final c = TranslationController(engine: e);
-    c.dispose();
+    final e = FakeEngine();
     final actual = TranslationController(engine: e);
     await actual.translate('안녕');
     e.fail = true;
@@ -134,9 +155,9 @@ void main() {
         ),
       );
       await t.enterText(find.byType(TextField), '안녕하세요');
-      await t.ensureVisible(find.text('Translate'));
+      await t.ensureVisible(find.text('Translate with Google'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Translate'));
+      await t.tap(find.text('Translate with Google'));
       await t.pumpAndSettle();
       await t.drag(find.byType(ListView), const Offset(0, -350));
       await t.pumpAndSettle();
@@ -172,6 +193,103 @@ void main() {
       );
       expect(find.textContaining('Translation unavailable'), findsOneWidget);
       expect(t.takeException(), isNull);
+      await t.pumpWidget(const SizedBox());
+      v.dispose();
+    },
+  );
+  test('native translation error still closes its translator', () async {
+    final calls = <String>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('google_mlkit_on_device_translator'),
+          (c) async {
+            calls.add(c.method);
+            if (c.method.contains('manage')) return true;
+            if (c.method.contains('start')) {
+              throw PlatformException(code: 'translation-failed');
+            }
+            return null;
+          },
+        );
+    await expectLater(
+      DeviceTranslationEngine().translate(
+        'Hello',
+        fromKorean: false,
+        progress: (_) {},
+      ),
+      throwsA(isA<PlatformException>()),
+    );
+    expect(calls.last, contains('close'));
+  });
+  test('failed model download never creates a translator or result', () async {
+    final calls = <MethodCall>[];
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('google_mlkit_on_device_translator'),
+          (c) async {
+            calls.add(c);
+            return c.arguments['task'] == 'check' ? false : 'failed';
+          },
+        );
+    await expectLater(
+      DeviceTranslationEngine().translate(
+        'Hello',
+        fromKorean: false,
+        progress: (_) {},
+      ),
+      throwsA(isA<StateError>()),
+    );
+    expect(calls.any((c) => c.method.contains('start')), false);
+    expect(calls.last.arguments['wifi'], true);
+  });
+  testWidgets(
+    'voice input adoption output language and copy follow the selected direction',
+    (t) async {
+      final v = InterpreterVoiceFixture();
+      String? copied;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied = call.arguments['text'] as String;
+            }
+            return null;
+          });
+      await t.pumpWidget(
+        MaterialApp(
+          home: InterpreterPage(voice: v, engine: FakeEngine()),
+        ),
+      );
+      Future<void> tapLabel(String label) async {
+        await t.scrollUntilVisible(
+          find.text(label),
+          160,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.pumpAndSettle();
+        await t.tap(find.text(label));
+        await t.pumpAndSettle();
+      }
+
+      await tapLabel('Voice input');
+      await tapLabel('Use recognized text');
+      expect(
+        t.widget<TextField>(find.byType(TextField)).controller!.text,
+        '안녕하세요',
+      );
+      await tapLabel('Translate with Google');
+      await tapLabel('Read translation');
+      expect(v.readings, ['en:Hello']);
+      await tapLabel('Copy');
+      expect(copied, 'Hello');
+      await t.drag(find.byType(ListView), const Offset(0, 1000));
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Switch languages'));
+      await t.pumpAndSettle();
+      await tapLabel('Voice input');
+      await tapLabel('Use recognized text');
+      await tapLabel('Translate with Google');
+      await tapLabel('Read translation');
+      expect(v.readings, ['en:Hello', 'ko:안녕하세요']);
       await t.pumpWidget(const SizedBox());
       v.dispose();
     },

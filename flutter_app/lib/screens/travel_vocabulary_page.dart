@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/cozy_widgets.dart';
+import '../widgets/translation_credit.dart';
 import '../widgets/korean_audio_button.dart';
 import '../travel/travel_store.dart';
 import '../travel/travel_exercise.dart';
@@ -139,8 +140,15 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(word.ko),
-                      subtitle: Text(
-                        '${word.en}\n${book.state(word.id)['learned'] == true ? 'Learned' : 'Learning'}${book.state(word.id)['review'] == true ? ' · Needs review' : ''}${word.id.startsWith('saved:') ? '\nSaved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}' : ''}',
+                      subtitle: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${word.en}\n${book.state(word.id)['learned'] == true ? 'Learned' : 'Learning'}${book.state(word.id)['review'] == true ? ' · Needs review' : ''}${word.id.startsWith('saved:') ? '\nSaved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}' : ''}',
+                          ),
+                          if (word.id.startsWith('saved:'))
+                            const TranslationCredit(),
+                        ],
                       ),
                       trailing: KoreanAudioButton(
                         voice: widget.voice,
@@ -164,6 +172,8 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                   style: Theme.of(c).textTheme.headlineSmall,
                                 ),
                                 Text(word.en),
+                                if (word.id.startsWith('saved:'))
+                                  const TranslationCredit(),
                                 KoreanAudioButton(
                                   voice: widget.voice,
                                   text: word.ko,

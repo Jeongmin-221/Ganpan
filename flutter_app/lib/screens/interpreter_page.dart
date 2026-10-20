@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../travel/travel_store.dart';
+import '../widgets/translation_credit.dart';
 
 import '../voice_service.dart';
 import '../voice_navigation.dart';
@@ -62,7 +63,16 @@ class _InterpreterState extends State<InterpreterPage> {
     builder: (context, _) {
       final t = translation, voice = widget.voice, result = t.result;
       return Scaffold(
-        appBar: AppBar(title: const Text('Interpreter')),
+        appBar: AppBar(
+          title: const Text('Interpreter'),
+          actions: [
+            IconButton(
+              tooltip: 'About translation',
+              onPressed: () => showTranslationInfo(context),
+              icon: const Icon(Icons.info_outline),
+            ),
+          ],
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -161,7 +171,9 @@ class _InterpreterState extends State<InterpreterPage> {
                             t.translate(input.text);
                           },
                     child: Text(
-                      t.busy ? 'Preparing / translating…' : 'Translate',
+                      t.busy
+                          ? 'Preparing / translating…'
+                          : 'Translate with Google',
                     ),
                   ),
                   if (t.busy) const LinearProgressIndicator(),
@@ -174,10 +186,7 @@ class _InterpreterState extends State<InterpreterPage> {
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
                     ),
-                    const Text(
-                      'Translated by Google · On-device ML Kit',
-                      style: TextStyle(fontSize: 12),
-                    ),
+                    const TranslationCredit(),
                     Wrap(
                       spacing: 8,
                       children: [
