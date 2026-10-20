@@ -22,3 +22,16 @@
 - My → Travel Vocabulary에서 기본/저장 표현, 저장일, 필터, TTS, 암기·복습 표시 확인. 기존 카테고리 학습은 Original category practice로 유지.
 - 검증: analyze 통과, translation 8 + travel store/UI 7 = 15개 통과. 저장·복원·중복·기존 키 보존·손상 데이터 보호·실제 저장 버튼 흐름(번역 엔진 mock) 검증.
 - 미완료: 전용 문제 학습/오답 재학습, Android 빌드·실기기 번역/음성 검증. 다음 단계에서 진행.
+
+## 진행 중 · 전용 학습 (아직 미검증/미커밋)
+- 새 파일: flutter_app/lib/travel/travel_exercise.dart, lib/screens/travel_practice_page.dart.
+- 수정 중: lib/screens/travel_vocabulary_page.dart (학습 진입·저장 오류 안내).
+- 뜻/듣기/표현 문제, 답변 기록, 명시적 암기, 오답 재시도 구현 후 테스트 준비 중. 현재 단계는 완료로 취급하지 말 것.
+- 다음: 전용 테스트 → analyze → 체크포인트 → 전체 회귀 → Android debug APK. Android SDK 36/JDK21 준비됨, 연결된 Android 기기 없음.
+
+## 체크포인트 3 · 전용 여행 표현 학습
+- 완료: 뜻 맞히기, 한국어 듣기(요청/명시적 텍스트 대안), 영어 뜻→한국어 표현 선택, 정답/오답 피드백, 틀린 항목만 재시도, 명시적 암기 표시.
+- 재사용: 기존 Question 의미 보기 생성기 + 공통 한국어 TTS 버튼·디자인. 저장 번역과 기본 30개 모두 출제 가능. 중복 보기 제거.
+- 별도 상태: 개별 응답 횟수·정답 수·암기·복습필요를 ganpan.travel.v1에 저장. 정답이면 복습필요 해제, 암기는 직접 표시. 새로운 연습의 현재 문제 위치는 재개하지 않으며 개별 결과만 영구 저장. 기존 단계/자유 학습의 세션 재개는 유지.
+- 검증: analyze 통과(학습 구현 후), travel practice 7 + store/UI 7 = 14개 통과. 정답 중복 입력 방지·오답 재시도·복습 해제·암기 복원·듣기 원문 비노출·3모드 320px/2배 글꼴 검증.
+- 다음: 전체 회귀 및 웹 빌드, Android debug APK 빌드 시도, 실기기 테스트 절차/최종 인계 갱신. 실제 번역/음성 청취는 아직 NOT TESTED.

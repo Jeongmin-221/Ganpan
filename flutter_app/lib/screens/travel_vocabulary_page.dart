@@ -5,6 +5,8 @@ import '../voice_service.dart';
 import '../widgets/cozy_widgets.dart';
 import '../widgets/korean_audio_button.dart';
 import '../travel/travel_store.dart';
+import '../travel/travel_exercise.dart';
+import 'travel_practice_page.dart';
 import 'interpreter_page.dart';
 import 'travel_page.dart';
 
@@ -93,6 +95,39 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                       ),
                     ],
                   ),
+                  const CozySection('Practice these expressions'),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final entry in [
+                        (TravelExerciseType.meaning, 'Meaning quiz'),
+                        (TravelExerciseType.listening, 'Korean listening'),
+                        (TravelExerciseType.expression, 'Expression practice'),
+                      ])
+                        OutlinedButton(
+                          onPressed: cards.isEmpty
+                              ? null
+                              : () async {
+                                  await widget.voice.stop();
+                                  if (!context.mounted) return;
+                                  await Navigator.push(
+                                    context,
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => TravelPracticePage(
+                                        book: book,
+                                        voice: widget.voice,
+                                        items: cards,
+                                        type: entry.$1,
+                                      ),
+                                    ),
+                                  );
+                                  if (mounted) setState(() {});
+                                },
+                          child: Text(entry.$2),
+                        ),
+                    ],
+                  ),
                   if (book.warning != null) Text(book.warning!),
                   if (cards.isEmpty)
                     const CozyEmpty(
@@ -151,6 +186,16 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                       review: false,
                                     );
                                     if (c.mounted && ok) Navigator.pop(c);
+                                    if (c.mounted && !ok) {
+                                      ScaffoldMessenger.of(c).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            book.warning ??
+                                                'Could not save. Please retry.',
+                                          ),
+                                        ),
+                                      );
+                                    }
                                   },
                                   child: const Text('Mark memorized'),
                                 ),
@@ -162,6 +207,16 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                       review: true,
                                     );
                                     if (c.mounted && ok) Navigator.pop(c);
+                                    if (c.mounted && !ok) {
+                                      ScaffoldMessenger.of(c).showSnackBar(
+                                        SnackBar(
+                                          content: Text(
+                                            book.warning ??
+                                                'Could not save. Please retry.',
+                                          ),
+                                        ),
+                                      );
+                                    }
                                   },
                                   child: const Text('Review later'),
                                 ),

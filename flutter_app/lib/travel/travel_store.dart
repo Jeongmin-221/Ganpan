@@ -207,7 +207,7 @@ class TravelStore extends ChangeNotifier {
       ...before,
       'attempts': (before['attempts'] as int) + 1,
       'correct': (before['correct'] as int) + (correct ? 1 : 0),
-      'review': correct ? before['review'] : true,
+      'review': !correct,
     };
   });
   @override
