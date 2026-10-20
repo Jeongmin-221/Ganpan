@@ -308,7 +308,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Explore your everyday'),
+      find.text('Browse signs'),
       150,
       scrollable: find.byWidgetPredicate(
         (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
@@ -316,7 +316,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.text('My'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });

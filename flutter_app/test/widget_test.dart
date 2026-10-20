@@ -220,9 +220,9 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(GanpanApp(store: await store()));
-    await tester.tap(find.text('Progress'));
+    await tester.tap(find.text('My'));
     await tester.pumpAndSettle();
-    expect(find.text('Your little milestones'), findsOneWidget);
+    expect(find.text('Learning overview'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('Review'));
     await tester.pumpAndSettle();

@@ -1,66 +1,124 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 const ink = Color(0xff17324d);
 const blue = Color(0xff2878c8);
-ThemeData ganpanTheme() => ThemeData(
-  useMaterial3: true,
-  colorScheme: ColorScheme.fromSeed(
+ThemeData ganpanTheme() {
+  final colors = ColorScheme.fromSeed(
     seedColor: blue,
     primary: blue,
-    surface: const Color(0xfff6f7f9),
-  ),
-  scaffoldBackgroundColor: const Color(0xfff6f7f9),
-  appBarTheme: const AppBarTheme(
-    backgroundColor: Color(0xfff6f7f9),
-    foregroundColor: ink,
-    centerTitle: false,
-    titleTextStyle: TextStyle(
-      color: ink,
-      fontSize: 19,
-      fontWeight: FontWeight.w700,
+    brightness: Brightness.light,
+    surface: const Color(0xfffafbfc),
+    onSurface: ink,
+  );
+  return ThemeData(
+    useMaterial3: true,
+    colorScheme: colors,
+    scaffoldBackgroundColor: colors.surface,
+    appBarTheme: AppBarTheme(
+      backgroundColor: colors.surface,
+      foregroundColor: ink,
+      centerTitle: false,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      systemOverlayStyle: SystemUiOverlayStyle.dark,
+      titleTextStyle: const TextStyle(
+        color: ink,
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      ),
     ),
-  ),
-  cardTheme: CardThemeData(
-    color: Colors.white,
-    elevation: 0,
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-  ),
-  navigationBarTheme: const NavigationBarThemeData(
-    backgroundColor: Colors.white,
-    indicatorColor: Color(0xffeaf3fb),
-    height: 72,
-  ),
-  filledButtonTheme: FilledButtonThemeData(
-    style: FilledButton.styleFrom(
-      minimumSize: const Size(48, 52),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+    cardTheme: CardThemeData(
+      color: colors.surfaceContainerLowest,
+      elevation: 0,
+      margin: EdgeInsets.zero,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
     ),
-  ),
-  outlinedButtonTheme: OutlinedButtonThemeData(
-    style: OutlinedButton.styleFrom(
-      minimumSize: const Size(48, 50),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      side: const BorderSide(color: Color(0xffdce4ec)),
+    navigationBarTheme: NavigationBarThemeData(
+      backgroundColor: colors.surface,
+      indicatorColor: colors.primaryContainer.withValues(alpha: .65),
+      height: 72,
+      labelTextStyle: WidgetStateProperty.all(
+        const TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
+      ),
     ),
-  ),
-  chipTheme: ChipThemeData(
-    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-    side: const BorderSide(color: Color(0xffdce4ec)),
-  ),
-  textTheme: const TextTheme(
-    headlineLarge: TextStyle(
-      fontSize: 32,
-      fontWeight: FontWeight.w800,
-      color: ink,
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+      ),
     ),
-    headlineSmall: TextStyle(
-      fontSize: 24,
-      fontWeight: FontWeight.w700,
-      color: ink,
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        side: BorderSide(color: colors.outlineVariant),
+      ),
     ),
-    titleLarge: TextStyle(fontWeight: FontWeight.w700, color: ink),
-    bodyLarge: TextStyle(color: ink),
-    bodyMedium: TextStyle(color: ink, height: 1.5),
-  ),
-);
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+      ),
+    ),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(minimumSize: const Size(48, 48)),
+    ),
+    listTileTheme: const ListTileThemeData(
+      minLeadingWidth: 24,
+      horizontalTitleGap: 14,
+      minVerticalPadding: 8,
+      titleTextStyle: TextStyle(
+        color: ink,
+        fontSize: 15,
+        fontWeight: FontWeight.w500,
+      ),
+      subtitleTextStyle: TextStyle(
+        color: Color(0xff657382),
+        fontSize: 13,
+        height: 1.4,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: colors.surfaceContainerLow,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: BorderSide.none,
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    ),
+    chipTheme: ChipThemeData(
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      side: BorderSide(color: colors.outlineVariant),
+    ),
+    textTheme: const TextTheme(
+      headlineLarge: TextStyle(
+        fontSize: 28,
+        fontWeight: FontWeight.w700,
+        color: ink,
+      ),
+      headlineSmall: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: ink,
+      ),
+      titleLarge: TextStyle(
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+        color: ink,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
+      bodyLarge: TextStyle(fontSize: 16, color: ink, height: 1.45),
+      bodyMedium: TextStyle(fontSize: 14, color: ink, height: 1.45),
+      bodySmall: TextStyle(fontSize: 12, color: Color(0xff657382), height: 1.4),
+    ),
+  );
+}
