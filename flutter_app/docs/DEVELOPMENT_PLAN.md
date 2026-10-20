@@ -29,3 +29,11 @@
 - Self-assessment: marked-known; review-needed; next-date schedule; review completion history. Unlearned is absence of a record. Correct quiz retry schedules review without setting known.
 - Review intervals 1/3/7/14/30 days; failed cards 10 minutes or next launch. Review filters and preview, learned-card photo quizzes, real activity totals.
 - Static analysis clean; 26 tests passed (original 12 behavioral cases retained, adapted for asynchronous persistent sessions).
+
+## Phase 3 checkpoint
+- Settings: Korean TTS speed, romanization, daily goal, interest ordering, reduced motion, confirmed reset with recovery backup, app info.
+- Shared voice service with same-text play/stop, pending request cancellation, language/error handling, and app lifecycle shutdown.
+- Speech practice includes sign and travel examples and a shortcut from the learning card. Translation is separated into Settings as future functionality.
+- main.dart now contains app bootstrap; screens/widgets/models/data/theme are split. MaterialApp does not rebuild for every learning mark.
+- Photo fit contains the full sign rather than cropping away target text. Category strip adapts to enlarged text; header overflow fixed.
+- 37 automated tests passed; analyze clean. Android debug and web builds succeeded before final UI QA adjustments; final artifacts rebuilt during final QA. Android device and AVD inventories empty: actual Android execution/TTS/STT/dialer NOT TESTED.

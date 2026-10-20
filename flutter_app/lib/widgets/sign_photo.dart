@@ -19,9 +19,10 @@ class SignPhoto extends StatelessWidget {
     child: Stack(
       fit: StackFit.expand,
       children: [
+        const ColoredBox(color: Color(0xffe4ebf2)),
         Image.asset(
           card.image!,
-          fit: BoxFit.cover,
+          fit: BoxFit.contain,
           cacheWidth: 768,
           semanticLabel: 'AI sign example. Korean text: ${card.ko}',
           errorBuilder: (_, error, stack) => ColoredBox(

@@ -97,6 +97,7 @@ void main() {
           const MethodChannel('flutter_tts'),
           (call) async => false,
         );
+    await voice.stop();
     await voice.say('커피');
     expect(voice.status, contains('Korean voice is unavailable'));
   });

@@ -6,7 +6,10 @@ import '../data/signs.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
-import '../main.dart' show HomePage;
+import 'travel_page.dart';
+import 'settings_panel.dart';
+import 'voice_page.dart';
+import 'emergency_page.dart';
 import 'photo_lesson.dart';
 import 'quiz_page.dart';
 import 'learning_panels.dart';
@@ -21,14 +24,38 @@ class SignHome extends StatefulWidget {
   State<SignHome> createState() => _SignHomeState();
 }
 
-class _SignHomeState extends State<SignHome> {
+class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   int tab = 0;
   final voice = VoiceService();
   LearningStore get store => widget.store;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    store.addListener(syncVoice);
+    syncVoice();
+  }
+
+  void syncVoice() {
+    voice.rate = (store.settings['speed'] as num).toDouble();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      voice.stop();
+      store.save();
+    } else if (mounted) {
+      setState(() {});
+    }
+  }
+
   void open(Widget page) =>
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    store.removeListener(syncVoice);
     voice.stop();
     super.dispose();
   }
@@ -49,6 +76,13 @@ class _SignHomeState extends State<SignHome> {
     listenable: store,
     builder: (context, _) => Scaffold(
       appBar: AppBar(
+        actions: [
+          IconButton(
+            tooltip: 'Emergency help',
+            onPressed: () => open(EmergencyPage(voice: voice)),
+            icon: const Icon(Icons.sos_rounded, color: Color(0xffbd4238)),
+          ),
+        ],
         title: const Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -64,7 +98,14 @@ class _SignHomeState extends State<SignHome> {
               ),
             ),
             SizedBox(width: 8),
-            Text('ganpan.', style: TextStyle(fontWeight: FontWeight.w800)),
+            Flexible(
+              child: Text(
+                'ganpan.',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontWeight: FontWeight.w800),
+              ),
+            ),
           ],
         ),
       ),
@@ -78,6 +119,10 @@ class _SignHomeState extends State<SignHome> {
             label: 'Review',
           ),
           NavigationDestination(icon: Icon(Icons.bar_chart), label: 'Progress'),
+          NavigationDestination(
+            icon: Icon(Icons.tune_outlined),
+            label: 'Settings',
+          ),
         ],
       ),
       body: Center(
@@ -88,6 +133,30 @@ class _SignHomeState extends State<SignHome> {
             children: [
               if (store.warning != null) Text(store.warning!),
               if (tab == 0) ...[
+                if (store.settings['onboarded'] != true)
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Welcome, explorer',
+                            style: TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          const SizedBox(height: 8),
+                          const Text(
+                            'Tap a sign to reveal its meaning. Swipe right if you know it, or left to review. Buttons work too. Undo is available for 5 seconds.',
+                          ),
+                          TextButton(
+                            onPressed: () =>
+                                store.setSetting('onboarded', true),
+                            child: const Text('Got it'),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 const Text(
                   'A LITTLE CORNER OF KOREA',
                   style: TextStyle(
@@ -238,13 +307,23 @@ class _SignHomeState extends State<SignHome> {
                 ),
                 section('Explore your everyday'),
                 SizedBox(
-                  height: 224,
+                  height: 224 * MediaQuery.textScalerOf(context).scale(1),
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: signDecks.length - 1,
                     separatorBuilder: (_, _) => const SizedBox(width: 12),
                     itemBuilder: (context, i) {
-                      final d = signDecks[i + 1];
+                      final sorted = signDecks.skip(1).toList()
+                        ..sort((a, b) {
+                          final selected = store.settings['interests'] as List;
+                          return (selected.any((c) => b.categories.contains(c))
+                                  ? 1
+                                  : 0) -
+                              (selected.any((c) => a.categories.contains(c))
+                                  ? 1
+                                  : 0);
+                        });
+                      final d = sorted[i];
                       return SizedBox(
                         width: 172,
                         child: Card(
@@ -302,7 +381,29 @@ class _SignHomeState extends State<SignHome> {
                     },
                   ),
                 ),
-                section('More for your trip'),
+                section('Practice & travel'),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.quiz_outlined, color: accent),
+                    title: const Text('Quiz learned signs'),
+                    subtitle: const Text('Recognize meanings from sign photos'),
+                    onTap: () => open(
+                      QuizPage(
+                        store: store,
+                        items: signCards,
+                        title: 'Sign quiz',
+                      ),
+                    ),
+                  ),
+                ),
+                Card(
+                  child: ListTile(
+                    leading: const Icon(Icons.mic_none, color: accent),
+                    title: const Text('Recognition comparison'),
+                    subtitle: const Text('Listen, speak, compare the text'),
+                    onTap: () => open(VoicePage(voice: voice)),
+                  ),
+                ),
                 Card(
                   child: ListTile(
                     leading: const Icon(
@@ -312,12 +413,13 @@ class _SignHomeState extends State<SignHome> {
                     title: const Text('Travel words & practice'),
                     subtitle: const Text('26 words · quizzes · pronunciation'),
                     trailing: const Icon(Icons.chevron_right),
-                    onTap: () => open(HomePage(store: store)),
+                    onTap: () => open(HomePage(store: store, voice: voice)),
                   ),
                 ),
               ],
               if (tab == 1) ReviewPanel(store: store, voice: voice),
               if (tab == 2) ProgressPanel(store: store),
+              if (tab == 3) SettingsPanel(store: store, voice: voice),
             ],
           ),
         ),

@@ -6,6 +6,7 @@ import '../content.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
+import 'voice_page.dart';
 
 class PhotoLesson extends StatefulWidget {
   final LearningStore store;
@@ -130,6 +131,27 @@ class _PhotoLessonState extends State<PhotoLesson> {
                 : '${index + 1} of ${cards.length}',
           ),
           actions: [
+            if (c != null)
+              IconButton(
+                tooltip: 'Practice this sentence',
+                onPressed: busy
+                    ? null
+                    : () async {
+                        await widget.voice.stop();
+                        if (context.mounted) {
+                          await Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => VoicePage(
+                                voice: widget.voice,
+                                initialCard: c.id,
+                              ),
+                            ),
+                          );
+                        }
+                      },
+                icon: const Icon(Icons.mic_none),
+              ),
             IconButton(
               tooltip: 'Save and exit',
               onPressed: busy ? null : () => Navigator.pop(context),
