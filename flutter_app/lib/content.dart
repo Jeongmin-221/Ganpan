@@ -2,6 +2,9 @@ import 'dart:math';
 
 class Word {
   final String id, ko, en, roman, category, example, translation;
+  final String? image;
+  final String context, note;
+  bool get isSign => image != null;
   const Word(
     this.id,
     this.ko,
@@ -9,8 +12,11 @@ class Word {
     this.roman,
     this.category,
     this.example,
-    this.translation,
-  );
+    this.translation, {
+    this.image,
+    this.context = '',
+    this.note = '',
+  });
 }
 
 const categories = [

@@ -9,6 +9,9 @@ import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/voice_service.dart';
 
+import 'package:ganpan/screens/photo_lesson.dart';
+import 'package:ganpan/data/signs.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
@@ -222,9 +225,55 @@ void main() {
     expect(find.textContaining('Nothing to review yet'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+  testWidgets(
+    'photo lesson buttons, duplicate input and undo restore judgment',
+    (tester) async {
+      final s = await store();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PhotoLesson(
+            store: s,
+            voice: VoiceServiceForTest(),
+            items: signCards.take(2).toList(),
+          ),
+        ),
+      );
+      expect(find.byType(Image), findsOneWidget);
+      await tester.tap(find.text('I know'));
+      await tester.tap(find.text('I know'));
+      await tester.pumpAndSettle();
+      expect(s.marks['sign:coffee'], 'known');
+      expect(s.marks['sign:takeaway'], isNull);
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(s.marks['sign:coffee'], isNull);
+      expect(find.text('1 of 2'), findsOneWidget);
+      await tester.drag(
+        find.byKey(const ValueKey('learning-card')),
+        const Offset(-180, 0),
+      );
+      await tester.pumpAndSettle();
+      expect(s.marks['sign:coffee'], 'review');
+      await tester.pump(const Duration(seconds: 6));
+      expect(find.text('Undo'), findsNothing);
+    },
+  );
+  testWidgets('empty photo deck stays usable', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: PhotoLesson(
+          store: await store(),
+          voice: VoiceServiceForTest(),
+          items: const [],
+        ),
+      ),
+    );
+    expect(find.text('No cards in this lesson.'), findsOneWidget);
+  });
 }
 
 class VoiceServiceForTest extends VoiceService {
   @override
   Future<void> stop() async {}
 }
+

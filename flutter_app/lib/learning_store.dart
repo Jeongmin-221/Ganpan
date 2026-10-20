@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'content.dart';
+import 'data/signs.dart';
 
 class LearningStore extends ChangeNotifier {
   final SharedPreferences prefs;
@@ -19,7 +20,7 @@ class LearningStore extends ChangeNotifier {
       if (json['version'] != 1) throw const FormatException('Unknown version');
       final loaded = Map<String, String>.from(json['marks'] as Map);
       for (final entry in loaded.entries) {
-        if (words.any((w) => w.id == entry.key) &&
+        if ([...words, ...signCards].any((w) => w.id == entry.key) &&
             ['known', 'review'].contains(entry.value)) {
           marks[entry.key] = entry.value;
         }

@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'content.dart';
 import 'learning_store.dart';
 import 'voice_service.dart';
+import 'screens/sign_home.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -36,6 +37,15 @@ class GanpanApp extends StatelessWidget {
     theme: ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: blue),
+      cardTheme: CardThemeData(
+        color: Colors.white,
+        elevation: 0,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      ),
+      navigationBarTheme: const NavigationBarThemeData(
+        backgroundColor: Colors.white,
+        indicatorColor: Color(0xffeaf3fb),
+      ),
       scaffoldBackgroundColor: const Color(0xfff5f7fa),
       appBarTheme: const AppBarTheme(
         backgroundColor: Color(0xfff5f7fa),
@@ -67,7 +77,7 @@ class GanpanApp extends StatelessWidget {
         titleLarge: TextStyle(fontWeight: FontWeight.w700, color: ink),
       ),
     ),
-    home: HomePage(store: store),
+    home: SignHome(store: store),
   );
 }
 
