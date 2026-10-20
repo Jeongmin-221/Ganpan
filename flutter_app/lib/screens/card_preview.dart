@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
+import '../voice_navigation.dart';
+import '../widgets/korean_audio_button.dart';
 import '../widgets/sign_photo.dart';
 import '../widgets/cozy_widgets.dart';
 import '../theme/cozy_tokens.dart';
@@ -13,6 +15,8 @@ Future<void> showCardPreview(
   VoiceService voice, {
   LearningStore? store,
 }) async {
+  await voice.stop();
+  if (!context.mounted) return;
   await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -87,31 +91,34 @@ Future<void> showCardPreview(
                   const SizedBox(height: 8),
                   Text(card.note),
                 ],
-                const CozySection('Try it in a sentence'),
-                CozySurface(
-                  tint: CozyColors.mint,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        card.example,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 7),
-                      Text(card.translation),
-                      TextButton.icon(
-                        onPressed: () => voice.say(card.example),
-                        icon: const Icon(Icons.volume_up_outlined),
-                        label: const Text('Listen to sentence'),
-                      ),
-                    ],
+                if (card.example.trim().isNotEmpty) ...[
+                  const CozySection('Try it in a sentence'),
+                  CozySurface(
+                    tint: CozyColors.mint,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          card.example,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 7),
+                        Text(card.translation),
+                        KoreanAudioButton(
+                          voice: voice,
+                          text: card.example,
+                          label: 'Listen to sentence',
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 16),
-                FilledButton.icon(
-                  onPressed: () => voice.say(card.ko),
-                  icon: const Icon(Icons.volume_up_outlined),
-                  label: const Text('Listen'),
+                KoreanAudioButton(
+                  voice: voice,
+                  text: card.ko,
+                  label: 'Listen',
+                  filled: true,
                 ),
                 const SizedBox(height: 8),
                 Text(
@@ -125,5 +132,5 @@ Future<void> showCardPreview(
       ),
     ),
   );
-  await voice.stop();
+  stopVoiceOnExit(voice);
 }

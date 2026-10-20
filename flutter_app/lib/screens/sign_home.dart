@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
 import '../voice_service.dart';
+import '../voice_navigation.dart';
 import '../path/curriculum.dart';
 import '../path/path_store.dart';
 import '../path/learning_path.dart';
@@ -47,6 +48,14 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     path.reconcile();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (Navigator.of(context).widget.observers.contains(voiceNavigation)) {
+      voiceNavigation.services.add(voice);
+    }
+  }
+
   void syncVoice() => voice.rate = (store.settings['speed'] as num).toDouble();
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -63,14 +72,23 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     store.removeListener(syncVoice);
-    voice.stop();
+    voiceNavigation.services.remove(voice);
+    voice.dispose();
     path.dispose();
     collectionFilter.dispose();
     super.dispose();
   }
 
-  void open(Widget page) =>
-      Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+  void open(Widget page) {
+    voice.stop();
+    Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+  }
+
+  void selectTab(int value) {
+    voice.stop();
+    setState(() => tab = value);
+  }
+
   Widget scroll(String id, List<Widget> children) => SingleChildScrollView(
     key: PageStorageKey('$id-scroll'),
     padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -132,6 +150,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   Future<void> continueLearning() async {
     if (continuing) return;
     continuing = true;
+    await voice.stop();
     final facts = DashboardFacts(path);
     final previous = path.attempts[path.active[facts.current.id]];
     final a = await path.start(
@@ -152,7 +171,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   Future<void> learnField(String id) async {
     await path.selectField(id);
-    if (mounted) setState(() => tab = 1);
+    if (mounted) selectTab(1);
   }
 
   Future<void> resetStages() async {
@@ -304,7 +323,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     builder: (context, _) => PopScope(
       canPop: tab == 0,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && tab != 0) setState(() => tab = 0);
+        if (!didPop && tab != 0) selectTab(0);
       },
       child: Scaffold(
         backgroundColor: CozyColors.cream,
@@ -315,7 +334,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
             if (tab == 0)
               IconButton(
                 tooltip: 'My learning',
-                onPressed: () => setState(() => tab = 4),
+                onPressed: () => selectTab(4),
                 icon: const Icon(Icons.account_circle_outlined),
               ),
             IconButton(
@@ -340,9 +359,9 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     onContinue: continueLearning,
                     onVocabulary: () {
                       collectionFilter.select(path.fieldId, onlyLearned: true);
-                      setState(() => tab = 2);
+                      selectTab(2);
                     },
-                    onReview: () => setState(() => tab = 3),
+                    onReview: () => selectTab(3),
                   ),
                   LearningPath(store: path, voice: voice),
                   CollectionPage(
@@ -377,7 +396,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                         ),
                       NavigationBar(
                         selectedIndex: tab,
-                        onDestinationSelected: (v) => setState(() => tab = v),
+                        onDestinationSelected: selectTab,
                         labelBehavior: large
                             ? NavigationDestinationLabelBehavior.alwaysHide
                             : NavigationDestinationLabelBehavior.alwaysShow,

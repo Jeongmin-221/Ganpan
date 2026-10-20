@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_store.dart';
+import 'voice_navigation.dart';
 import 'screens/sign_home.dart';
 import 'theme/app_theme.dart';
 export 'screens/travel_page.dart' show HomePage, LessonPage;
@@ -57,6 +58,7 @@ class _GanpanAppState extends State<GanpanApp> {
   Widget build(BuildContext context) => MaterialApp(
     title: 'Ganpan · Korean, around you',
     debugShowCheckedModeBanner: false,
+    navigatorObservers: [voiceNavigation],
     theme: ganpanTheme(),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(

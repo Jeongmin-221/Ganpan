@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
 import '../voice_service.dart';
+import '../widgets/korean_audio_button.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cozy_widgets.dart';
 import 'voice_page.dart';
@@ -133,12 +134,35 @@ class SettingsPanel extends StatelessWidget {
               label: ((store.settings['speed'] as num) / .42).toStringAsFixed(
                 1,
               ),
-              onChanged: (value) => store.setSetting('speed', value),
+              onChanged: (value) {
+                store.setSetting('speed', value);
+                voice.rate = value;
+              },
             ),
-            TextButton.icon(
-              onPressed: () => voice.say('안녕하세요.'),
-              icon: const Icon(Icons.volume_up_outlined, size: 20),
-              label: const Text('Preview Korean voice'),
+            Wrap(
+              spacing: 8,
+              children: [
+                for (final option in [
+                  ('Slow', .3),
+                  ('Normal', .42),
+                  ('Fast', .58),
+                ])
+                  ChoiceChip(
+                    label: Text(option.$1),
+                    selected:
+                        ((store.settings['speed'] as num) - option.$2).abs() <
+                        .01,
+                    onSelected: (_) {
+                      store.setSetting('speed', option.$2);
+                      voice.rate = option.$2;
+                    },
+                  ),
+              ],
+            ),
+            KoreanAudioButton(
+              voice: voice,
+              text: '안녕하세요. 반갑습니다.',
+              label: 'Preview Korean voice',
             ),
             ListenableBuilder(
               listenable: voice,

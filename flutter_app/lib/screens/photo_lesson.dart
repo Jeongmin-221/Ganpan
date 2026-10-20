@@ -8,6 +8,8 @@ import '../theme/app_theme.dart';
 import '../content.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
+import '../voice_navigation.dart';
+import '../widgets/korean_audio_button.dart';
 import '../widgets/sign_photo.dart';
 import '../widgets/cozy_widgets.dart';
 import '../theme/cozy_tokens.dart';
@@ -68,7 +70,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
     timer?.cancel();
     cardScroll.dispose();
     widget.store.expireUndo();
-    widget.voice.stop();
+    stopVoiceOnExit(widget.voice);
     super.dispose();
   }
 
@@ -480,18 +482,11 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                                   .headlineLarge,
                                                         ),
                                                       ),
-                                                      IconButton(
-                                                        tooltip:
-                                                            'Listen to word',
-                                                        onPressed: busy
-                                                            ? null
-                                                            : () => widget.voice
-                                                                  .say(c.ko),
-                                                        icon: const Icon(
-                                                          Icons
-                                                              .volume_up_outlined,
-                                                          color: blue,
-                                                        ),
+                                                      KoreanAudioButton(
+                                                        voice: widget.voice,
+                                                        text: c.ko,
+                                                        label: 'Listen to word',
+                                                        iconOnly: true,
                                                       ),
                                                     ],
                                                   ),
@@ -578,20 +573,11 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                                       .textTheme
                                                                       .bodySmall,
                                                             ),
-                                                            TextButton.icon(
-                                                              onPressed: () =>
-                                                                  widget.voice
-                                                                      .say(
-                                                                        c.example,
-                                                                      ),
-                                                              icon: const Icon(
-                                                                Icons
-                                                                    .volume_up_outlined,
-                                                                size: 18,
-                                                              ),
-                                                              label: const Text(
-                                                                'Listen to sentence',
-                                                              ),
+                                                            KoreanAudioButton(
+                                                              voice:
+                                                                  widget.voice,
+                                                              text: c.example,
+                                                              label: 'Listen to sentence',
                                                             ),
                                                           ],
                                                         ),

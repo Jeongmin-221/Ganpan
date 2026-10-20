@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../voice_service.dart';
+import '../voice_navigation.dart';
+import '../widgets/korean_audio_button.dart';
 import '../widgets/sign_photo.dart';
 import 'curriculum.dart';
 import 'path_store.dart';
@@ -22,7 +24,10 @@ class StageLesson extends StatefulWidget {
 
 class _StageLessonState extends State<StageLesson> {
   String? selected;
-  bool busy = false, studied = false, audioRequested = false;
+  bool busy = false,
+      studied = false,
+      audioRequested = false,
+      textRevealed = false;
   final scroll = ScrollController();
   StageAttempt get a => widget.attempt;
   PathStore get store => widget.store;
@@ -58,17 +63,20 @@ class _StageLessonState extends State<StageLesson> {
   void dispose() {
     widget.voice.removeListener(voiceChanged);
     scroll.dispose();
-    widget.voice.stop();
+    stopVoiceOnExit(widget.voice);
     super.dispose();
   }
 
   Future<void> play() async {
-    await widget.voice.say(a.stage.questions[a.index].card.ko);
+    final index = a.index;
+    await widget.voice.say(a.stage.questions[index].card.ko);
+    if (a.index != index) return;
     if (mounted) {
       setState(
         () => audioRequested =
             widget.voice.status.startsWith('Korean voice requested') ||
-            widget.voice.status == 'Audio finished.',
+            widget.voice.status == 'Audio finished.' ||
+            widget.voice.status.startsWith('Playing Korean audio'),
       );
     }
   }
@@ -93,6 +101,7 @@ class _StageLessonState extends State<StageLesson> {
       selected = null;
       studied = false;
       audioRequested = false;
+      textRevealed = false;
     });
     if (scroll.hasClients) scroll.jumpTo(0);
   }
@@ -279,25 +288,64 @@ class _StageLessonState extends State<StageLesson> {
                   ],
                 ],
                 if (q.type == ExerciseType.listening ||
-                    q.type == ExerciseType.word) ...[
-                  OutlinedButton.icon(
-                    onPressed: play,
-                    icon: const Icon(Icons.volume_up_rounded),
-                    label: const Text('Listen in Korean'),
+                    q.type == ExerciseType.word ||
+                    q.type == ExerciseType.sign) ...[
+                  if (q.type == ExerciseType.listening)
+                    ListenableBuilder(
+                      listenable: widget.voice,
+                      builder: (context, _) => OutlinedButton.icon(
+                        onPressed: play,
+                        icon: Icon(
+                          widget.voice.active(q.card.ko)
+                              ? Icons.stop_circle_outlined
+                              : Icons.volume_up_rounded,
+                        ),
+                        label: const Text('Listen in Korean'),
+                      ),
+                    )
+                  else
+                    KoreanAudioButton(voice: widget.voice, text: q.card.ko),
+                  ListenableBuilder(
+                    listenable: widget.voice,
+                    builder: (c, _) => Semantics(
+                      liveRegion: true,
+                      child: Text(
+                        widget.voice.status,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ),
+                  ),
+                  if (q.type == ExerciseType.listening && !submitted) ...[
+                    const Text(
+                      'Listen before answering, or choose the text alternative. Text is never revealed automatically.',
+                    ),
+                    TextButton.icon(
+                      onPressed: () => setState(() => textRevealed = true),
+                      icon: const Icon(Icons.accessibility_new),
+                      label: const Text('Show text instead of audio'),
+                    ),
+                    if (textRevealed) Text('Text alternative: ${q.card.ko}'),
+                  ],
+                ],
+                if (submitted && q.type == ExerciseType.listening)
+                  Text(
+                    '${q.card.ko} · ${q.card.en}',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                if (submitted && q.type == ExerciseType.sentence) ...[
+                  Text(
+                    q.card.example,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  KoreanAudioButton(
+                    voice: widget.voice,
+                    text: q.card.example,
+                    label: 'Listen to completed sentence',
                   ),
                   ListenableBuilder(
                     listenable: widget.voice,
-                    builder: (c, _) => Text(
-                      widget.voice.status,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+                    builder: (_, _) => Text(widget.voice.status),
                   ),
-                  if (q.type == ExerciseType.listening &&
-                      !audioRequested &&
-                      !submitted)
-                    const Text(
-                      'Play the audio before answering. If Korean audio is unavailable, return to the path and try on a supported device.',
-                    ),
                 ],
                 const SizedBox(height: 16),
                 if (canAnswer || submitted)
@@ -382,7 +430,9 @@ class _StageLessonState extends State<StageLesson> {
                     ? next
                     : selected != null &&
                           canAnswer &&
-                          (q.type != ExerciseType.listening || audioRequested)
+                          (q.type != ExerciseType.listening ||
+                              audioRequested ||
+                              textRevealed)
                     ? check
                     : null,
                 child: Text(

@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../models/learning.dart';
 import '../voice_service.dart';
+import '../voice_navigation.dart';
+import '../widgets/korean_audio_button.dart';
 
 class VoicePage extends StatefulWidget {
   final VoiceService voice;
@@ -32,7 +34,7 @@ class _VoiceState extends State<VoicePage> {
 
   @override
   void dispose() {
-    widget.voice.stop();
+    stopVoiceOnExit(widget.voice);
     super.dispose();
   }
 
@@ -158,12 +160,10 @@ class _VoiceState extends State<VoicePage> {
                         gap(),
                         Text(w.translation, textAlign: TextAlign.center),
                         gap(),
-                        OutlinedButton.icon(
-                          onPressed: voice.busy
-                              ? null
-                              : () => voice.say(w.example),
-                          icon: const Icon(Icons.volume_up_outlined),
-                          label: const Text('Listen first'),
+                        KoreanAudioButton(
+                          voice: voice,
+                          text: w.example,
+                          label: 'Listen first',
                         ),
                       ],
                     ),

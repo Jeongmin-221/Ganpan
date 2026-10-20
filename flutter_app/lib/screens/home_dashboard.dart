@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../voice_service.dart';
+import '../widgets/korean_audio_button.dart';
 import '../path/dashboard_facts.dart';
 import '../path/path_store.dart';
 import '../path/village_art.dart';
@@ -133,10 +134,11 @@ class HomeDashboard extends StatelessWidget {
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       subtitle: Text(w.en),
-                      trailing: IconButton(
-                        tooltip: 'Listen to ${w.ko}',
-                        onPressed: () => voice.say(w.ko),
-                        icon: const Icon(Icons.volume_up_outlined),
+                      trailing: KoreanAudioButton(
+                        voice: voice,
+                        text: w.ko,
+                        label: 'Listen to ${w.ko}',
+                        iconOnly: true,
                       ),
                       onTap: () =>
                           showCardPreview(context, w, voice, store: store),

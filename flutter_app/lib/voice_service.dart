@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+/// Shared device engine. Latest request wins; the persisted speed scale is unchanged.
 class VoiceService extends ChangeNotifier {
   final FlutterTts tts = FlutterTts();
   final SpeechToText stt = SpeechToText();
@@ -11,73 +14,204 @@ class VoiceService extends ChangeNotifier {
   bool listening = false, busy = false, speaking = false;
   double rate = .42;
   int _generation = 0;
-  bool _recognitionActive = false;
-  Future<void> say(String text) async {
-    if (speaking && activeText == text) {
-      await stop();
-      return;
+  bool _recognitionActive = false, _disposed = false, _cancelMicPending = false;
+  Future<void> _queue = Future.value();
+  Timer? _watchdog;
+  bool get hasError =>
+      status.contains('unavailable') ||
+      status.contains('failed') ||
+      status.contains('could not');
+  bool active(String text) => (speaking || busy) && activeText == text.trim();
+  void _notify() {
+    if (!_disposed) notifyListeners();
+  }
+
+  bool _stale(int id) => _disposed || id != _generation;
+  bool _failed(dynamic value) => value == false || value == 0 || value == -1;
+  Future<T> _bounded<T>(Future<T> call) =>
+      call.timeout(const Duration(seconds: 8));
+
+  // Plugin maps native 0..1 rates; web forwards to SpeechSynthesis (normal=1).
+  static double engineRate(double saved, {required bool web}) =>
+      web ? (saved / .42).clamp(.5, 1.6) : saved.clamp(.2, .65);
+
+  Future<void> say(String text) {
+    if (_disposed) return Future.value();
+    text = text.trim();
+    if (text.isEmpty) {
+      final stopping = stop();
+      final id = _generation;
+      return stopping.then((_) {
+        if (!_stale(id)) {
+          status = 'Nothing to read. Choose a Korean word or sentence.';
+          _notify();
+        }
+      });
     }
-    if (busy) return;
-    final generation = ++_generation;
+    if (active(text)) return stop();
+    final id = ++_generation;
+    _watchdog?.cancel();
+    _cancelMicPending = _cancelMicPending || _recognitionActive || listening;
     _recognitionActive = false;
-    listening = false;
-    speaking = true;
-    activeText = text;
+    listening = speaking = false;
     busy = true;
+    activeText = text;
     status = 'Preparing Korean audio…';
-    notifyListeners();
-    bool stale() => generation != _generation;
+    _notify();
+    _queue = _queue.then((_) => _play(text, id));
+    return _queue;
+  }
+
+  Future<void> _play(String text, int id) async {
+    if (_stale(id)) return;
     try {
-      await stt.cancel();
-      await tts.stop();
-      if (stale()) return;
-      final available = await tts.isLanguageAvailable('ko-KR');
-      if (stale()) return;
+      if (_cancelMicPending) {
+        await _bounded(stt.cancel());
+        if (_stale(id)) return;
+        _cancelMicPending = false;
+      }
+      if (_stale(id)) return;
+      await _bounded(tts.stop());
+      if (_stale(id)) return;
+      var available = await _bounded(tts.isLanguageAvailable('ko-KR'));
+      // Browser voice lists can arrive after the first user gesture. Retry the
+      // local query briefly; never substitute a different language.
+      if (kIsWeb) {
+        for (
+          var attempt = 0;
+          attempt < 3 && available != true && available != 1;
+          attempt++
+        ) {
+          await Future<void>.delayed(const Duration(milliseconds: 250));
+          if (_stale(id)) return;
+          available = await _bounded(tts.isLanguageAvailable('ko-KR'));
+        }
+      }
+      if (_stale(id)) return;
       if (available != true && available != 1) {
-        speaking = false;
-        status = 'Korean voice is unavailable. Install a Korean TTS voice in device settings.';
+        _finish(
+          id,
+          kIsWeb
+              ? 'Korean voice is unavailable. Add a Korean system voice, reopen the browser and retry. Listening lessons also offer Show text.'
+              : 'Korean voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install Korean voice data, then retry.',
+        );
         return;
       }
-      await tts.setLanguage('ko-KR');
-      if (stale()) return;
-      await tts.setSpeechRate(rate);
-      if (stale()) return;
-      tts.setCompletionHandler(() {
-        if (stale()) return;
-        speaking = false;
-        activeText = '';
-        status = 'Audio finished.';
-        notifyListeners();
+      final language = await _bounded(tts.setLanguage('ko-KR'));
+      if (_stale(id)) return;
+      if (_failed(language)) throw StateError('Korean language rejected');
+      // Prefer an installed offline Korean voice, then quality. Never pin a vendor ID.
+      try {
+        final raw = await _bounded(tts.getVoices);
+        if (_stale(id)) return;
+        if (raw is List) {
+          final voices = raw
+              .whereType<Map>()
+              .where(
+                (v) =>
+                    v['locale'].toString().replaceAll('_', '-').toLowerCase() ==
+                        'ko-kr' &&
+                    v['name'] is String &&
+                    v['name'].toString().isNotEmpty &&
+                    !(v['features']?.toString().contains('notInstalled') ??
+                        false),
+              )
+              .toList();
+          int rank(Map v) =>
+              (v['network_required'].toString() == 'true' ? 0 : 1000) +
+              (int.tryParse(v['quality'].toString()) ?? 0);
+          voices.sort((a, b) => rank(b).compareTo(rank(a)));
+          if (voices.isNotEmpty) {
+            final v = voices.first;
+            final result = await _bounded(
+              tts.setVoice({
+                'name': v['name'].toString(),
+                'locale': v['locale'].toString(),
+              }),
+            );
+            if (_failed(result)) throw StateError('Voice rejected');
+          }
+        }
+      } catch (_) {
+        if (_stale(id)) return;
+        // Engines without enumeration retain the supported language default.
+        final fallback = await _bounded(tts.setLanguage('ko-KR'));
+        if (_failed(fallback)) rethrow;
+      }
+      if (_stale(id)) return;
+      final speed = await _bounded(
+        tts.setSpeechRate(engineRate(rate, web: kIsWeb)),
+      );
+      if (_stale(id)) return;
+      if (_failed(speed)) throw StateError('Rate rejected');
+      await _bounded(tts.awaitSpeakCompletion(false));
+      if (_stale(id)) return;
+      if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+        await _bounded(tts.setQueueMode(0));
+        if (_stale(id)) return;
+      }
+      tts.setStartHandler(() {
+        if (_stale(id)) return;
+        speaking = true;
+        busy = false;
+        status = 'Playing Korean audio. Tap the same Listen button to stop.';
+        _notify();
       });
-      tts.setErrorHandler((message) {
-        if (stale()) return;
-        speaking = false;
-        status = 'Voice playback failed. Check your device voice settings.';
-        notifyListeners();
-      });
-      final result = await tts.speak(text);
-      if (stale()) return;
-      if (result == 0) {
-        speaking = false;
-        status = 'Voice playback could not start.';
+      tts.setCompletionHandler(() => _finish(id, 'Audio finished.'));
+      tts.setCancelHandler(() => _finish(id, 'Audio stopped.'));
+      tts.setErrorHandler(
+        (_) => _finish(
+          id,
+          'Voice playback failed. Check Korean voice data and media volume, then retry.',
+        ),
+      );
+      final result = await _bounded(tts.speak(text));
+      if (_stale(id) || activeText != text) return;
+      if (_failed(result)) {
+        _finish(
+          id,
+          'Voice playback could not start. Check the device TTS engine and Korean voice data, then retry.',
+        );
       } else {
+        speaking = true;
+        busy = false;
         status = 'Korean voice requested. Tap the same Listen button to stop.';
+        _watchdog = Timer(const Duration(seconds: 60), () {
+          if (!_stale(id) && speaking) {
+            unawaited(stop());
+            status = 'Voice playback failed to finish. Please retry.';
+            _notify();
+          }
+        });
       }
     } catch (_) {
-      if (!stale()) {
-        speaking = false;
-        status = 'Text-to-speech is unavailable on this device.';
+      if (!_stale(id)) {
+        unawaited(_stopTts());
+        _finish(
+          id,
+          'Text-to-speech is unavailable on this device. Check the TTS engine and Korean voice data, then retry.',
+        );
       }
     } finally {
-      if (!stale()) {
+      if (!_stale(id)) {
         busy = false;
-        notifyListeners();
+        _notify();
       }
     }
   }
 
+  void _finish(int id, String message) {
+    if (_stale(id)) return;
+    _watchdog?.cancel();
+    speaking = busy = false;
+    activeText = '';
+    status = message;
+    _notify();
+  }
+
   Future<void> listen(String language) async {
-    if (busy || listening) return;
+    if (_disposed || listening || (_recognitionActive && busy)) return;
+    _watchdog?.cancel();
     final generation = ++_generation;
     busy = true;
     speaking = false;
@@ -85,23 +219,23 @@ class VoiceService extends ChangeNotifier {
     _recognitionActive = true;
     transcript = '';
     status = 'Checking microphone and speech recognition…';
-    notifyListeners();
+    _notify();
     try {
-      await tts.stop();
-      if (generation != _generation) return;
+      await _bounded(tts.stop());
+      if (_stale(generation)) return;
       final ready = await stt.initialize(
         onStatus: (s) {
-          if (!_recognitionActive) return;
+          if (!_recognitionActive || _stale(generation)) return;
           listening = s == 'listening';
           if (s == 'done' || s == 'notListening') {
             status = transcript.isEmpty
                 ? 'No speech recognized. Try again in a quiet place.'
                 : 'Recognition complete.';
           }
-          notifyListeners();
+          _notify();
         },
         onError: (e) {
-          if (!_recognitionActive) return;
+          if (!_recognitionActive || _stale(generation)) return;
           listening = false;
           final code = e.errorMsg.toLowerCase();
           status =
@@ -110,16 +244,16 @@ class VoiceService extends ChangeNotifier {
                   code.contains('audio') && code.contains('denied')
               ? 'Microphone permission denied. Enable it in device settings.'
               : 'Speech recognition failed (${e.errorMsg}). Check your connection and try again.';
-          notifyListeners();
+          _notify();
         },
       );
-      if (generation != _generation) return;
+      if (_stale(generation)) return;
       if (!ready) {
         status = 'Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.';
         return;
       }
       final locales = await stt.locales();
-      if (generation != _generation) return;
+      if (_stale(generation)) return;
       final matching = locales.where(
         (l) =>
             l.localeId.toLowerCase().replaceAll('_', '-').startsWith(language),
@@ -130,7 +264,7 @@ class VoiceService extends ChangeNotifier {
       }
       listening = true;
       status = 'Listening… Speak a short phrase.';
-      notifyListeners();
+      _notify();
       await stt.listen(
         listenOptions: SpeechListenOptions(
           localeId: matching.first.localeId,
@@ -138,7 +272,7 @@ class VoiceService extends ChangeNotifier {
           pauseFor: const Duration(seconds: 4),
         ),
         onResult: (r) {
-          if (generation != _generation) return;
+          if (_stale(generation)) return;
           transcript = r.recognizedWords;
           if (r.finalResult) {
             listening = false;
@@ -146,36 +280,51 @@ class VoiceService extends ChangeNotifier {
                 ? 'No speech recognized. Please try again.'
                 : 'Recognition complete.';
           }
-          notifyListeners();
+          _notify();
         },
       );
     } catch (_) {
-      if (generation == _generation) {
+      if (!_stale(generation)) {
         listening = false;
         status = 'Speech recognition could not start. Check permissions, device support and network.';
       }
     } finally {
-      if (generation == _generation) {
+      if (!_stale(generation)) {
         busy = false;
-        notifyListeners();
+        _notify();
       }
     }
   }
 
-  Future<void> stop() async {
-    _generation++;
-    _recognitionActive = false;
-    listening = false;
-    speaking = false;
-    busy = false;
-    activeText = '';
+  Future<void> _stopTts() async {
     try {
-      await stt.cancel();
       await tts.stop();
     } catch (_) {
-      /* Device/plugin unavailable. */
+      /* Engine absent/closed. */
     }
+  }
+
+  Future<void> stop() async {
+    final id = ++_generation;
+    _watchdog?.cancel();
+    final cancelMic = _cancelMicPending || _recognitionActive || listening;
+    _cancelMicPending = false;
+    _recognitionActive = false;
+    listening = speaking = busy = false;
+    activeText = '';
     status = 'Audio and microphone stopped.';
-    notifyListeners();
+    // Failure of one plugin must not prevent the other from stopping.
+    await Future.wait([
+      _stopTts(),
+      if (cancelMic) _bounded(stt.cancel()).catchError((_) {}),
+    ]);
+    if (!_stale(id)) _notify();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    unawaited(stop());
+    super.dispose();
   }
 }
