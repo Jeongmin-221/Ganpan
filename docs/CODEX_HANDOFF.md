@@ -1,14 +1,21 @@
 # CODEX_HANDOFF · Ganpan · 2026-10-21
 
-## 현재 작업 · 양방향 대화 통역기 (진행 중)
+## 현재 작업 · 양방향 대화 통역기와 PRD 및 HTML
 
-- 시작 브랜치 main, HEAD f971b2f, 작업 트리 깨끗함.
-- 기존: ML Kit Android ko↔en, 공유 VoiceService, TravelStore, 4개 UI 언어. 이전 전체 테스트 181개 통과. Android 실기기 번역/음성은 미검증.
-- 목표: Interpreter만 두 마이크·대화 기록·키보드 패널 중심으로 개편. 번역/TTS/STT/저장 재사용, 학습 데이터 보존.
-- 진행: 구조 조사 완료. 최종 STT 이벤트/명시적 중지 → 대화 컨트롤러 → 4언어 UI → 관련/전체 테스트·웹 렌더링 순서.
-- 이번 작업 APK 빌드/원격 push 없음. 아직 새 기능 구현·검증 완료 아님.
-- 음성/대화 코어 체크포인트: 최종 인식 이벤트·stt.stop·세션별 콜백 재연결, 고정 방향 대화/실패 재시도/늦은 결과 취소/자동 TTS 제어 구현. conversation 13 + 기존 번역/음성/저장 관련 총 59개 테스트 통과. 실제 기기 NOT TESTED.
-- UI·4언어 문자열은 작업 트리에 구현 중. 다음: 입력/대화/설정/초기화·320px 큰 글꼴/키보드 테스트, 전체 analyze/test, 웹 화면 확인 후 별도 검증 커밋.
+- 작업 시작 main / f971b2f, 깨끗한 작업 트리. 현재 브랜치 codex/conversation-interpreter.
+- 448aac6: 최종 STT 이벤트와 명시적 종료, 대화 코어 체크포인트.
+- 028339f: 대화형 UI/4언어/설정/비동기·음성 경합 보완, 전체 210개 테스트 통과.
+- 후속 문서 및 HTML 커밋: PRD/구현 보고서/실제 Web 및 위젯 캡처/HTML UI와 회귀 테스트.
+- 구현: 한국어/영어 고정 마이크, 원문/번역 말풍선, 실패 메시지 재시도, 자동 읽기와 중지, 키보드 패널, 복사/표현 저장, 확인 후 초기화. 기존 ML Kit/VoiceService/TravelStore 재사용.
+- 데이터: 대화는 세션 메모리, 자동 읽기는 ganpan.interpreter.autoTts.v1. 기존 학습/단어장 스키마 보존. 4개 UI 언어는 번역 방향과 독립.
+- 최신 사용자 후속 지시가 기존 HTML 보존/원격 push 금지를 이번 변경에 대해 대체함: HTML 통역 UI 추가, PRD 추가, GitHub push 명시 요청. 기존 기획서 원본은 계속 보존. APK 빌드 제외도 유지.
+- PRD: Ganpan_대화통역기_PRD_v1.2.docx 및 docs/PRD_CONVERSATION_INTERPRETER_v1.2.md. Word로 5쪽 렌더링 후 페이지 확인. 기본 LibreOffice 렌더러 미설치 진단 후 설치된 Word로 PDF/PNG 검수.
+- HTML: design/ganpan-source.html → node design/build.cjs → ganpan-design.html. UI 미리보기이며 마이크/번역은 비활성. 별도 설정 키, 기존 학습 기록 보존. 기존 Typecast 음성 0/20 pending 상태도 유지.
+- 검증 상세 및 실행: docs/CONVERSATION_INTERPRETER.md. 기기 번역·STT·음성 청취는 NOT TESTED. adb devices 기기 없음.
+- 브라우저: 초기 IAB 연결 실패 탭 접근 차단 후 사용자가 직접 Chrome에서 앱을 열어 검증 재개. 4언어 실제 렌더링/캡처, 입력·방향 전환 후 문장 보존, 자동 읽기 재실행 복원/원래 설정 복구 확인. HTML 4언어/입력/초기화/설정 복원·가로 넘침 없음 확인. HTML 캡처 API 시간 초과는 남음.
+- 최종 자동 검증: flutter analyze No issues, flutter test 210개, Web JS build, npm --prefix design test 통과. Android 실기기 미검증.
+- 다음: Android 실기기 절차를 실행해 실제 관찰만 기록. 이번 코드를 최종 배포/제출 검증 완료로 취급하지 않음.
+- GitHub push 결과는 최종 응답 및 git branch -vv / git log -1로 확인. 강제 push·기존 커밋 재작성 없음.
 
 다른 세션은 이 문서 → git status --short → git log -6 --oneline 순으로 확인한다. 완료/검증 범위와 기기 미검증을 구분한다.
 

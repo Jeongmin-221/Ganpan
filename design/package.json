@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node build.cjs",
     "audio": "node generate-audio.cjs",
-    "test": "node test-audio.cjs"
+    "test": "node test-audio.cjs && node test-interpreter.cjs"
   },
   "dependencies": {
     "@neosapience/typecast-js": "0.4.15"

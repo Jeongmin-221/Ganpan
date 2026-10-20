@@ -52,3 +52,12 @@ npm.cmd --prefix design test
 `assets/signboard-atlas.png`는 내장 image_gen 도구로 생성한 6개 장면의 단일 사진 에셋입니다. 실제 장소나 사업자의 촬영 사진이 아니며 화면에 AI 예시임을 표시합니다. 단어 텍스트와 설명은 디자인 검토용 샘플입니다. 배포 앱에는 실제 사진과 언어 검수가 필요합니다.
 
 최종 생성 프롬프트는 `assets/prompt.txt`에 보관합니다. 프롬프트 요약은 “서울 동네의 카페·김밥집·약국·편의점·지하철 출구·주차 간판을 정확한 한글과 자연광으로 촬영한 듯한 3×2 동일 크기 사진 격자, 인물·브랜드·전화번호 없음”입니다.
+
+
+## 대화 통역기 UI 미리보기 추가
+
+2026-10-21: 하단 Interpreter 또는 데스크톱 왼쪽 대화 통역기에서 새 화면에 접근합니다. 두 마이크, 언어 방향 전환, 자동 읽기 설정, 접을 수 있는 키보드 입력, 입력 초기화 확인을 제공합니다. 이 화면은 4개 표시 언어를 지원하지만 기존 학습 HTML의 다른 화면은 기존 영어 UI를 유지합니다.
+
+HTML은 Android ML Kit 번역 엔진을 실행할 수 없습니다. 마이크와 번역 버튼은 비활성이며 원문이나 번역 결과를 꾸며내지 않습니다. 앱 표시 언어와 자동 읽기 선택은 ganpan.design.interpreter.settings.v1에 저장하고, 작성 중인 문장은 메모리에만 유지합니다. ganpan-design-v1의 학습 기록과 기존 Typecast 자산은 보존합니다.
+
+`npm.cmd --prefix design test`는 기존 음성 회귀 테스트와 새 test-interpreter.cjs를 함께 실행합니다. 최신 모바일 Flutter 동작과 제한은 ../docs/CONVERSATION_INTERPRETER.md를 참고하세요.
