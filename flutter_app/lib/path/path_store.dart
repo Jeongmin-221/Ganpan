@@ -11,6 +11,8 @@ class StageAttempt {
   int index;
   bool finished;
   bool synced;
+  final Map<String, String> answerDates;
+  String? finishedAt;
   StageAttempt(
     this.id,
     this.stageId, {
@@ -18,7 +20,10 @@ class StageAttempt {
     this.index = 0,
     this.finished = false,
     this.synced = false,
-  }) : answers = answers ?? {};
+    Map<String, String>? answerDates,
+    this.finishedAt,
+  }) : answers = answers ?? {},
+       answerDates = answerDates ?? {};
   LearningStage get stage => stageById(stageId);
   int get correct =>
       stage.questions.where((q) => answers[q.id] == q.answer).length;
@@ -36,6 +41,8 @@ class StageAttempt {
     'index': index,
     'finished': finished,
     'synced': synced,
+    'answerDates': answerDates,
+    'finishedAt': finishedAt,
   };
   static StageAttempt fromJson(Map<String, dynamic> j) {
     final a = StageAttempt(
@@ -45,7 +52,16 @@ class StageAttempt {
       index: j['index'] as int,
       finished: j['finished'] as bool,
       synced: j['synced'] == true,
+      answerDates: Map<String, String>.from(j['answerDates'] as Map? ?? {}),
+      finishedAt: j['finishedAt'] as String?,
     );
+    for (final date in a.answerDates.values) {
+      DateTime.parse(date);
+    }
+    if (a.finishedAt != null) DateTime.parse(a.finishedAt!);
+    if (a.answerDates.keys.any((k) => !a.answers.containsKey(k))) {
+      throw const FormatException('Unmatched answer date');
+    }
     final questions = a.stage.questions;
     if (a.index < 0 ||
         a.index > questions.length ||
@@ -177,6 +193,7 @@ class PathStore extends ChangeNotifier {
     if (a.answers.containsKey(q.id) || !q.options.contains(answer)) {
       return false;
     }
+    a.answerDates[q.id] = learning.clock().toIso8601String();
     a.answers[q.id] = answer; // Synchronous guard before the first await.
     await save();
     return true;
@@ -192,6 +209,7 @@ class PathStore extends ChangeNotifier {
     a.index++;
     if (a.index == a.stage.questions.length) {
       a.finished = true;
+      a.finishedAt = learning.clock().toIso8601String();
       if (a.passed) completed.add(a.stageId);
     }
     await save();

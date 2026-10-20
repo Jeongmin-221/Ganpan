@@ -358,6 +358,7 @@ class LearningStore extends ChangeNotifier {
       return;
     }
     q.answers[q.index] = answer;
+    q.answerDates[q.index] = clock().toIso8601String();
     await save();
   }
 
@@ -406,7 +407,10 @@ class LearningStore extends ChangeNotifier {
     String? attemptId,
     List<String> studied = const [],
   }) async {
-    if (attemptId != null && quizzes.any((q) => q['id'] == attemptId)) { await save(); return; }
+    if (attemptId != null && quizzes.any((q) => q['id'] == attemptId)) {
+      await save();
+      return;
+    }
     quizzes.add({
       'id': ?attemptId,
       'date': clock().toIso8601String(),

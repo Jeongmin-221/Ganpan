@@ -104,6 +104,7 @@ class QuizSession {
   final List<String> ids;
   final List<List<String>> options;
   final List<String?> answers;
+  final List<String?> answerDates;
   int index;
   bool completed;
   QuizSession({
@@ -112,9 +113,11 @@ class QuizSession {
     required this.ids,
     required this.options,
     List<String?>? answers,
+    List<String?>? answerDates,
     this.index = 0,
     this.completed = false,
-  }) : answers = answers ?? List.filled(ids.length, null);
+  }) : answers = answers ?? List.filled(ids.length, null),
+       answerDates = answerDates ?? List.filled(ids.length, null);
   int get correct => List.generate(
     ids.length,
     (i) => answers[i] == cardFor(ids[i])!.en ? 1 : 0,
@@ -129,6 +132,7 @@ class QuizSession {
     'ids': ids,
     'options': options,
     'answers': answers,
+    'answerDates': answerDates,
     'index': index,
     'completed': completed,
   };
@@ -138,6 +142,15 @@ class QuizSession {
         .map((o) => List<String>.from(o as List))
         .toList();
     final answers = List<String?>.from(j['answers'] as List);
+    final dates = j['answerDates'] == null
+        ? List<String?>.filled(ids.length, null)
+        : List<String?>.from(j['answerDates'] as List);
+    if (dates.length != ids.length) {
+      throw const FormatException('Invalid answer dates');
+    }
+    for (final date in dates.whereType<String>()) {
+      DateTime.parse(date);
+    }
     final index = j['index'] as int;
     if (ids.isEmpty ||
         ids.toSet().length != ids.length ||
@@ -162,6 +175,7 @@ class QuizSession {
       ids: ids,
       options: options,
       answers: answers,
+      answerDates: dates,
       index: index,
       completed: j['completed'] as bool,
     );
