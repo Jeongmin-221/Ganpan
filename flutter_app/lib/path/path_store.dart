@@ -10,12 +10,14 @@ class StageAttempt {
   final Map<String, String> answers;
   int index;
   bool finished;
+  bool synced;
   StageAttempt(
     this.id,
     this.stageId, {
     Map<String, String>? answers,
     this.index = 0,
     this.finished = false,
+    this.synced = false,
   }) : answers = answers ?? {};
   LearningStage get stage => stageById(stageId);
   int get correct =>
@@ -33,6 +35,7 @@ class StageAttempt {
     'answers': answers,
     'index': index,
     'finished': finished,
+    'synced': synced,
   };
   static StageAttempt fromJson(Map<String, dynamic> j) {
     final a = StageAttempt(
@@ -41,10 +44,12 @@ class StageAttempt {
       answers: Map<String, String>.from(j['answers'] as Map),
       index: j['index'] as int,
       finished: j['finished'] as bool,
+      synced: j['synced'] == true,
     );
     final questions = a.stage.questions;
     if (a.index < 0 ||
         a.index > questions.length ||
+        a.finished != (a.index == questions.length) ||
         a.answers.length > questions.length ||
         a.finished && a.answers.length != questions.length) {
       throw const FormatException('Invalid attempt');
@@ -74,6 +79,18 @@ class PathStore extends ChangeNotifier {
   bool recoveryRequired = false;
   Future<void> _writes = Future.value();
   int _sequence = 0;
+  bool _disposed = false;
+  @override
+  void notifyListeners() {
+    if (!_disposed) super.notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
   PathStore(this.learning) {
     try {
       final raw = learning.prefs.getString(key);
@@ -136,8 +153,12 @@ class PathStore extends ChangeNotifier {
 
   Future<StageAttempt?> start(LearningStage s, {bool retry = false}) async {
     if (recoveryRequired || status(s) == StageStatus.locked) return null;
+    fieldId = s.fieldId;
     final previous = attempts[active[s.id]];
-    if (previous != null && !retry) return previous;
+    if (previous != null && !retry) {
+      await save();
+      return previous;
+    }
     final a = StageAttempt(
       'stage-${DateTime.now().microsecondsSinceEpoch}-${_sequence++}',
       s.id,
@@ -178,7 +199,7 @@ class PathStore extends ChangeNotifier {
   }
 
   Future<void> syncResult(StageAttempt a) async {
-    if (a.finished) {
+    if (a.finished && !a.synced) {
       await learning.recordQuiz(
         a.correct,
         a.stage.questions.length,
@@ -186,6 +207,10 @@ class PathStore extends ChangeNotifier {
         attemptId: a.id,
         studied: a.stage.questions.map((q) => q.cardId).toSet().toList(),
       );
+      if (learning.warning == null && !learning.recoveryRequired) {
+        a.synced = true;
+        await save();
+      }
     }
   }
 

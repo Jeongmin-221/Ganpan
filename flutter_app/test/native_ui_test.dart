@@ -29,34 +29,34 @@ void main() {
   });
   Future<LearningStore> store() async =>
       LearningStore(await SharedPreferences.getInstance());
+  testWidgets('path has four destinations and locked future stages', (
+    tester,
+  ) async {
+    await tester.pumpWidget(GanpanApp(store: await store()));
+    await tester.pumpAndSettle();
+    for (final label in ['Learn', 'Collection', 'Review', 'My']) {
+      expect(nav(label), findsOneWidget);
+    }
+    expect(find.byType(PageView), findsNothing);
+    expect(find.text('TODAY’S LESSON'), findsNothing);
+    expect(find.byKey(const ValueKey('stage-food:sign')), findsOneWidget);
+    expect(find.byKey(const ValueKey('stage-food:word')), findsOneWidget);
+    expect(
+      tester
+          .widget<FilledButton>(find.byKey(const ValueKey('stage-food:word')))
+          .onPressed,
+      isNull,
+    );
+    expect(find.byType(GridView), findsNothing);
+  });
   testWidgets(
-    'dashboard has four destinations compact lesson and two-column deck grid',
-    (tester) async {
-      await tester.pumpWidget(GanpanApp(store: await store()));
-      await tester.pumpAndSettle();
-      for (final label in ['Home', 'Learn', 'Review', 'My']) {
-        expect(nav(label), findsOneWidget);
-      }
-      expect(find.byType(PageView), findsNothing);
-      expect(find.text('TODAY’S LESSON'), findsNothing);
-      expect(
-        find.byKey(const ValueKey('current-lesson-action')),
-        findsOneWidget,
-      );
-      final cafe = tester.getRect(find.byKey(const ValueKey('deck-cafe')));
-      final food = tester.getRect(find.byKey(const ValueKey('deck-food')));
-      expect(cafe.top, food.top);
-      expect(food.left, greaterThan(cafe.right));
-    },
-  );
-  testWidgets(
-    'tab changes retain home scroll and Android Back returns to Home',
+    'tab changes retain path scroll and Android Back returns to Learn',
     (tester) async {
       await tester.pumpWidget(GanpanApp(store: await store()));
       await tester.pumpAndSettle();
       final scroll = find
           .descendant(
-            of: find.byKey(const PageStorageKey('home-scroll')),
+            of: find.byKey(const PageStorageKey('learn-scroll')),
             matching: find.byType(Scrollable),
           )
           .first;
@@ -64,7 +64,7 @@ void main() {
       await tester.pumpAndSettle();
       final position = tester.state<ScrollableState>(scroll).position.pixels;
       expect(position, greaterThan(0));
-      await tester.tap(nav('Learn'));
+      await tester.tap(nav('Collection'));
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -75,25 +75,34 @@ void main() {
       expect(tester.state<ScrollableState>(scroll).position.pixels, position);
     },
   );
-  testWidgets('Learn routes to deck preview and Back keeps selected tab', (
-    tester,
-  ) async {
-    await tester.pumpWidget(GanpanApp(store: await store()));
-    await tester.pumpAndSettle();
-    await tester.tap(nav('Learn'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('deck-cafe')));
-    await tester.pumpAndSettle();
-    expect(find.text('Start 2-card lesson'), findsOneWidget);
-    expect(find.byType(SignPhoto), findsWidgets);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      1,
-    );
-    expect(find.byKey(const PageStorageKey('learn-scroll')), findsOneWidget);
-  });
+  testWidgets(
+    'Collection routes to free deck preview and Back keeps selected tab',
+    (tester) async {
+      await tester.pumpWidget(GanpanApp(store: await store()));
+      await tester.pumpAndSettle();
+      await tester.tap(nav('Collection'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(find.text('Free practice decks'), 150);
+      await tester.tap(find.text('Free practice decks'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byKey(const ValueKey('deck-cafe')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('deck-cafe')));
+      await tester.pumpAndSettle();
+      expect(find.text('Start 2-card lesson'), findsOneWidget);
+      expect(find.byType(SignPhoto), findsWidgets);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        1,
+      );
+      expect(
+        find.byKey(const PageStorageKey('collection-scroll')),
+        findsOneWidget,
+      );
+    },
+  );
   testWidgets(
     'My opens settings without losing learning data or My selection',
     (tester) async {
@@ -128,7 +137,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('All learned'));
     await tester.pumpAndSettle();
-    await tester.tap(nav('Home'));
+    await tester.tap(nav('Learn'));
     await tester.pumpAndSettle();
     await tester.tap(nav('Review'));
     await tester.pumpAndSettle();
@@ -161,7 +170,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        for (final label in ['Home', 'Learn', 'Review', 'My']) {
+        for (final label in ['Learn', 'Collection', 'Review', 'My']) {
           await tester.tap(nav(label));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);

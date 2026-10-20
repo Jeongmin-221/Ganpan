@@ -197,7 +197,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      expect(find.text('Start learning'), findsOneWidget);
+      expect(find.byKey(const ValueKey('stage-food:sign')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
     tester.view.resetPhysicalSize();

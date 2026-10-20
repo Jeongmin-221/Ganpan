@@ -258,8 +258,10 @@ void main() {
     final restored = await store();
     await tester.pumpWidget(GanpanApp(store: restored));
     await tester.pumpAndSettle();
-    expect(find.text('Continue learning'), findsOneWidget);
-    await tester.tap(find.text('Continue learning'));
+    await tester.tap(find.text('Collection'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cafe'), findsOneWidget);
+    await tester.tap(find.text('Cafe'));
     await tester.pumpAndSettle();
     expect(find.text('2 of 2'), findsOneWidget);
     expect(find.text('ポ장'), findsNothing);
@@ -307,13 +309,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Browse signs'),
-      150,
-      scrollable: find.byWidgetPredicate(
-        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-      ),
-    );
+    expect(find.text('Your learning field'), findsOneWidget);
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.tap(find.text('My'));
@@ -327,19 +323,16 @@ void main() {
     await s.setSetting('onboarded', true);
     await tester.pumpWidget(GanpanApp(store: s));
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(
-      find.text('Start learning'),
-      120,
-      scrollable: find.byWidgetPredicate(
-        (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
-      ),
-    );
-    await Scrollable.ensureVisible(
-      tester.element(find.text('Start learning')),
-      alignment: .4,
-    );
+    await tester.tap(find.text('Collection'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Start learning'));
+    await tester.scrollUntilVisible(find.text('Free practice decks'), 120);
+    await tester.tap(find.text('Free practice decks'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('deck-city')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('deck-city')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start 10-card lesson'));
     await tester.pumpAndSettle();
     for (var i = 0; i < 10; i++) {
       await tester.scrollUntilVisible(find.text('Reveal meaning'), 100);
@@ -361,7 +354,7 @@ void main() {
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(find.byType(SignHome), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Collection'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
   testWidgets('save and exit from nested deck returns home and offers resume', (

@@ -166,8 +166,7 @@ List<LearningStage> stagesFor(String fieldId) {
             cardId: w.id,
             type: type,
             prompt: switch (type) {
-              ExerciseType.sign =>
-                'What does the highlighted word mean? → ${w.ko}',
+              ExerciseType.sign => 'What does this sign word mean? → ${w.ko}',
               ExerciseType.word => 'Learn this word, then check its meaning.',
               ExerciseType.listening =>
                 'Listen. Which English meaning matches?',

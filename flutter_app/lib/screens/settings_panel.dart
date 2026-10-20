@@ -187,7 +187,7 @@ class SettingsPanel extends StatelessWidget {
         subtitle: Text(
           store.recoveryRequired
               ? 'Stored data needs recovery. Confirm a fresh start to enable saving.'
-              : 'Requires confirmation. Preferences are retained.',
+              : 'Resets card records only. Stage progress and preferences are retained.',
         ),
         onTap: () => confirmReset(context),
       ),

@@ -406,7 +406,7 @@ class LearningStore extends ChangeNotifier {
     String? attemptId,
     List<String> studied = const [],
   }) async {
-    if (attemptId != null && quizzes.any((q) => q['id'] == attemptId)) return;
+    if (attemptId != null && quizzes.any((q) => q['id'] == attemptId)) { await save(); return; }
     quizzes.add({
       'id': ?attemptId,
       'date': clock().toIso8601String(),
