@@ -35,7 +35,10 @@ class VoiceService extends ChangeNotifier {
   static double engineRate(double saved, {required bool web}) =>
       web ? (saved / .42).clamp(.5, 1.6) : saved.clamp(.2, .65);
 
-  Future<void> say(String text) {
+  String activeLocale = 'ko-KR';
+  Future<void> say(String text) => _say(text, 'ko-KR');
+  Future<void> sayEnglish(String text) => _say(text, 'en-US');
+  Future<void> _say(String text, String locale) {
     if (_disposed) return Future.value();
     text = text.trim();
     if (text.isEmpty) {
@@ -48,7 +51,7 @@ class VoiceService extends ChangeNotifier {
         }
       });
     }
-    if (active(text)) return stop();
+    if (active(text) && activeLocale == locale) return stop();
     final id = ++_generation;
     _watchdog?.cancel();
     _cancelMicPending = _cancelMicPending || _recognitionActive || listening;
@@ -56,13 +59,17 @@ class VoiceService extends ChangeNotifier {
     listening = speaking = false;
     busy = true;
     activeText = text;
-    status = 'Preparing Korean audio…';
+    activeLocale = locale;
+    status = locale == 'ko-KR'
+        ? 'Preparing Korean audio…'
+        : 'Preparing English audio…';
     _notify();
-    _queue = _queue.then((_) => _play(text, id));
+    _queue = _queue.then((_) => _play(text, id, locale));
     return _queue;
   }
 
-  Future<void> _play(String text, int id) async {
+  Future<void> _play(String text, int id, String locale) async {
+    final label = locale == 'ko-KR' ? 'Korean' : 'English';
     if (_stale(id)) return;
     try {
       if (_cancelMicPending) {
@@ -73,7 +80,7 @@ class VoiceService extends ChangeNotifier {
       if (_stale(id)) return;
       await _bounded(tts.stop());
       if (_stale(id)) return;
-      var available = await _bounded(tts.isLanguageAvailable('ko-KR'));
+      var available = await _bounded(tts.isLanguageAvailable(locale));
       // Browser voice lists can arrive after the first user gesture. Retry the
       // local query briefly; never substitute a different language.
       if (kIsWeb) {
@@ -84,7 +91,7 @@ class VoiceService extends ChangeNotifier {
         ) {
           await Future<void>.delayed(const Duration(milliseconds: 250));
           if (_stale(id)) return;
-          available = await _bounded(tts.isLanguageAvailable('ko-KR'));
+          available = await _bounded(tts.isLanguageAvailable(locale));
         }
       }
       if (_stale(id)) return;
@@ -92,12 +99,12 @@ class VoiceService extends ChangeNotifier {
         _finish(
           id,
           kIsWeb
-              ? 'Korean voice is unavailable. Add a Korean system voice, reopen the browser and retry. Listening lessons also offer Show text.'
-              : 'Korean voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install Korean voice data, then retry.',
+              ? '$label voice is unavailable. Add a $label system voice, reopen the browser and retry. Listening lessons also offer Show text.'
+              : '$label voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install $label voice data, then retry.',
         );
         return;
       }
-      final language = await _bounded(tts.setLanguage('ko-KR'));
+      final language = await _bounded(tts.setLanguage(locale));
       if (_stale(id)) return;
       if (_failed(language)) throw StateError('Korean language rejected');
       // Prefer an installed offline Korean voice, then quality. Never pin a vendor ID.
@@ -135,7 +142,7 @@ class VoiceService extends ChangeNotifier {
       } catch (_) {
         if (_stale(id)) return;
         // Engines without enumeration retain the supported language default.
-        final fallback = await _bounded(tts.setLanguage('ko-KR'));
+        final fallback = await _bounded(tts.setLanguage(locale));
         if (_failed(fallback)) rethrow;
       }
       if (_stale(id)) return;
@@ -154,7 +161,7 @@ class VoiceService extends ChangeNotifier {
         if (_stale(id)) return;
         speaking = true;
         busy = false;
-        status = 'Playing Korean audio. Tap the same Listen button to stop.';
+        status = 'Playing $label audio. Tap the same Listen button to stop.';
         _notify();
       });
       tts.setCompletionHandler(() => _finish(id, 'Audio finished.'));
@@ -162,7 +169,7 @@ class VoiceService extends ChangeNotifier {
       tts.setErrorHandler(
         (_) => _finish(
           id,
-          'Voice playback failed. Check Korean voice data and media volume, then retry.',
+          'Voice playback failed. Check $label voice data and media volume, then retry.',
         ),
       );
       final result = await _bounded(tts.speak(text));
@@ -170,12 +177,12 @@ class VoiceService extends ChangeNotifier {
       if (_failed(result)) {
         _finish(
           id,
-          'Voice playback could not start. Check the device TTS engine and Korean voice data, then retry.',
+          'Voice playback could not start. Check the device TTS engine and $label voice data, then retry.',
         );
       } else {
         speaking = true;
         busy = false;
-        status = 'Korean voice requested. Tap the same Listen button to stop.';
+        status = '$label voice requested. Tap the same Listen button to stop.';
         _watchdog = Timer(const Duration(seconds: 60), () {
           if (!_stale(id) && speaking) {
             unawaited(stop());
@@ -189,7 +196,7 @@ class VoiceService extends ChangeNotifier {
         unawaited(_stopTts());
         _finish(
           id,
-          'Text-to-speech is unavailable on this device. Check the TTS engine and Korean voice data, then retry.',
+          'Text-to-speech is unavailable on this device. Check the TTS engine and $label voice data, then retry.',
         );
       }
     } finally {

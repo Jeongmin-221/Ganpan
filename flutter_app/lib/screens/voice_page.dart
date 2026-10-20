@@ -1,4 +1,5 @@
 import '../widgets/common.dart';
+import 'interpreter_page.dart';
 
 import 'package:flutter/material.dart';
 
@@ -42,6 +43,7 @@ class _VoiceState extends State<VoicePage> {
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.voice,
     builder: (context, _) {
+      if (widget.interpreter) return InterpreterPage(voice: widget.voice);
       final voice = widget.voice;
       final w = cardFor(selected)!;
       return Scaffold(

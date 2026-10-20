@@ -237,9 +237,9 @@ class SettingsPanel extends StatelessWidget {
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.translate_outlined),
-        title: const Text('Future: voice translation'),
+        title: const Text('Interpreter'),
         subtitle: const Text(
-          'Speech input only. Translation is not connected.',
+          'Korean ↔ English · On-device translation on Android',
         ),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.push(

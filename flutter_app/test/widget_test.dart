@@ -179,7 +179,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsNothing);
   });
-  testWidgets('interpreter clearly indicates translation is unavailable', (
+  testWidgets('interpreter opens input without fabricating a translation', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -187,8 +187,9 @@ void main() {
         home: VoicePage(voice: VoiceServiceForTest(), interpreter: true),
       ),
     );
-    expect(find.text('Translation unavailable'), findsOneWidget);
-    expect(find.textContaining('No translated result'), findsOneWidget);
+    expect(find.text('Interpreter'), findsOneWidget);
+    expect(find.text('Korean text'), findsOneWidget);
+    expect(find.text('Read translation'), findsNothing);
   });
   testWidgets('home and review fit mobile widths', (tester) async {
     final s = await store();
