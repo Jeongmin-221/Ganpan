@@ -1,0 +1,170 @@
+import 'dart:math';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ganpan/content.dart';
+import 'package:ganpan/learning_store.dart';
+import 'package:ganpan/main.dart';
+import 'package:ganpan/voice_service.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('flutter_tts'),
+          (call) async => 1,
+        );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugin.csdcorp.com/speech_to_text'),
+          (call) async => false,
+        );
+  });
+  Future<LearningStore> store() async =>
+      LearningStore(await SharedPreferences.getInstance());
+  test(
+    'all six situations contain words with unique ids and valid quiz choices',
+    () {
+      expect(words.map((w) => w.id).toSet().length, words.length);
+      for (final c in categories) {
+        expect(words.where((w) => w.category == c), isNotEmpty);
+      }
+      for (final w in words) {
+        final q = Question(w, Random(42));
+        expect(q.options.length, 4);
+        expect(q.options.toSet().length, 4);
+        expect(q.isCorrect(w.en), true);
+        expect(q.isCorrect(q.options.firstWhere((o) => o != w.en)), false);
+      }
+    },
+  );
+  test(
+    'marks, quiz results, and missed words survive store recreation',
+    () async {
+      final s = await store();
+      await s.mark('coffee', 'known');
+      await s.mark('exit', 'review');
+      await s.recordQuiz(1, 2, ['menu']);
+      final restored = await store();
+      expect(restored.known, 1);
+      expect(restored.review.map((w) => w.id), containsAll(['exit', 'menu']));
+      expect(restored.quizzes.single['correct'], 1);
+      await restored.mark('exit', 'known');
+      expect(restored.review.map((w) => w.id), isNot(contains('exit')));
+    },
+  );
+  test('corrupt storage is handled without crashing', () async {
+    SharedPreferences.setMockInitialValues({LearningStore.key: 'broken json'});
+    final s = await store();
+    expect(s.warning, isNotNull);
+    expect(s.known, 0);
+  });
+  test('speech comparison ignores spacing and punctuation, not words', () {
+    expect(normalizeSpeech('커피 한 잔 주세요.'), normalizeSpeech('커피한잔주세요'));
+    expect(normalizeSpeech('물 주세요'), isNot(normalizeSpeech('커피 주세요')));
+  });
+  testWidgets('320px lesson flow saves a review mark and completes', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final s = await store();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LessonPage(
+          store: s,
+          voice: VoiceServiceForTest(),
+          items: [words.first],
+        ),
+      ),
+    );
+    await tester.tap(find.text('Reveal meaning'));
+    await tester.pumpAndSettle();
+    expect(find.text('Coffee'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('Review again'), 150);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Review again'));
+    await tester.pumpAndSettle();
+    expect(find.text('A little win today.'), findsOneWidget);
+    expect(s.review.single.id, 'coffee');
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('quiz wrong answer, result persistence, retry, correct answer', (
+    tester,
+  ) async {
+    final s = await store();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: QuizPage(store: s, items: [words.first]),
+      ),
+    );
+    final wrong = words
+        .firstWhere(
+          (w) => w.en != 'Coffee' && find.text(w.en).evaluate().isNotEmpty,
+        )
+        .en;
+    await tester.tap(find.text(wrong));
+    await tester.pumpAndSettle();
+    expect(find.text('Not quite. Correct answer: Coffee'), findsOneWidget);
+    await tester.scrollUntilVisible(find.text('See results'), 150);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('See results'));
+    await tester.pumpAndSettle();
+    expect(s.quizzes.single['correct'], 0);
+    expect(s.review.single.id, 'coffee');
+    await tester.tap(find.text('Retry missed questions'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Coffee'));
+    await tester.pumpAndSettle();
+    expect(find.text('Correct!'), findsOneWidget);
+  });
+  testWidgets('emergency confirmation shows number and cancel does not dial', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(home: EmergencyPage(voice: VoiceServiceForTest())),
+    );
+    await tester.tap(find.text('112 · Police'));
+    await tester.pumpAndSettle();
+    expect(find.text('Police · 112'), findsOneWidget);
+    expect(find.text('Open dialer · 112'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(find.byType(AlertDialog), findsNothing);
+  });
+  testWidgets('interpreter clearly indicates translation is unavailable', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: VoicePage(voice: VoiceServiceForTest(), interpreter: true),
+      ),
+    );
+    expect(find.text('Translation unavailable'), findsOneWidget);
+    expect(find.textContaining('No translated result'), findsOneWidget);
+  });
+  testWidgets('home and review fit mobile widths', (tester) async {
+    final s = await store();
+    for (final width in [320.0, 390.0, 428.0]) {
+      tester.view.physicalSize = Size(width, 844);
+      tester.view.devicePixelRatio = 1;
+      await tester.pumpWidget(GanpanApp(store: s));
+      await tester.pumpAndSettle();
+      expect(find.text('Start learning'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    }
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+  });
+}
+
+class VoiceServiceForTest extends VoiceService {
+  @override
+  Future<void> stop() async {}
+}
