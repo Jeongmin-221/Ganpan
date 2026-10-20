@@ -1,44 +1,59 @@
-# Codex 작업 인계 · 2026-10-21
+# CODEX_HANDOFF · Ganpan · 2026-10-21
+
+다른 세션은 이 문서 → git status --short → git log -6 --oneline 순으로 확인한다. 완료/검증 범위와 기기 미검증을 구분한다.
+
+## 1. 브랜치와 체크포인트
 
 - 브랜치: main
-- 시작 HEAD: defd05bc481833bcc2340e5a91ba078075fbe001
-- 시작 작업 트리: 깨끗함
-- 기존 상태: 6분야/28단계, 사진·여행 단어·복습·퀴즈·한국어 TTS. 이전 114개 테스트 통과 기록. 실제 Android 음성은 미검증. 통역은 미지원 안내만 구현됨.
-- 목표 순서: 1) ML Kit 한국어/영어 통역 및 STT/TTS/복사 2) 저장 통역 단어장·기본 30개 3) 전용 학습·오답/암기 저장 4) Android 호환성·가능하면 debug APK와 실기기 절차.
-- 진행 중: 번역 패키지/Android 요구사항 조사. 아직 새 기능 구현·검증 없음.
-- 다음: 플랫폼 어댑터와 오류/모델 다운로드 상태 → 통역 화면·테스트 → 체크포인트 → 별도 저장소/Travel Vocabulary → 학습 → 회귀/Android debug 빌드.
-- 안전: 기존 저장/기획/웹 보존. reset/clean/stash/rebase/push 금지. 각 기능 검증 후 로컬 커밋. 중단 시 git status와 이 문서부터 확인.
+- 작업 시작 HEAD: defd05bc481833bcc2340e5a91ba078075fbe001 (시작 작업 트리 깨끗함)
+- 문서 작성 시 HEAD / 마지막 검증 구현: d1df018958d82856d449f6a00756e78337c02010
+- 최종 HEAD는 이 문서·보고서·화면을 기록하는 후속 문서 커밋일 수 있으므로 git log -1로 확인한다.
+- e5fc322: 작업 시작 인계 문서
+- c0b4a97: ML Kit Android 통역, 양방향 입력/STT/복사/영어 TTS (저장은 다음 단계)
+- e983dda: 저장 통역 단어장, 기존 26개 재사용 + 4개, Travel Vocabulary
+- efa4be2: 전용 뜻/듣기/표현 학습, 오답/암기 상태
+- d1df018: 화면 간 저장 병합·실패 캐시 복구, 출처 표시, 의존 플랫폼 정렬과 추가 테스트
 
-## 체크포인트 1 · 통역 구현
-- 추가: ML Kit 0.15.1 Android 어댑터, 모델 Wi-Fi 다운로드/자원 해제, 양방향 입력·전환·STT 입력 채택·결과 복사·오류 안내. Web/기타 플랫폼은 번역 결과를 생성하지 않음.
-- TTS: sayEnglish(en-US) 추가. 기존 say는 계속 ko-KR, 요청별 언어 설정. 실제 음성/Android 번역은 아직 미검증.
-- 검증: flutter analyze 통과. translation_test 8개 통과. 관련 TTS/기존 화면 테스트는 변경 중 실행하여 통역 테스트 2건 수정 후 재검증; 최종 전체 회귀는 뒤 단계에서 실행 예정.
-- 미완료: 번역 결과 저장(다음 우선순위), 통역 단어장/학습, APK. 기존 저장·교육과정 변경 없음.
-- 다음: 독립 키로 저장 단어장 및 기본 30개 → 통역 저장 버튼 → Travel Vocabulary → 저장/복원/중복 테스트.
+## 2. 이번 목표와 현재 구현
 
-## 체크포인트 2 · 통역 단어장
-- 저장 버튼: 사용자가 선택한 실제 번역 결과만 한국어/영어 정규 방향으로 저장. 저장 날짜, 학습/복습 상태, 정규화 중복 방지, 저장 실패·손상/미래 버전 데이터 보존.
-- 별도 키: ganpan.travel.v1. 기존 LearningStore 및 PathStore 저장 형식 변경 없음. 기존 26개 단어 객체와 추가 4개로 30개 기본 표현 제공.
-- My → Travel Vocabulary에서 기본/저장 표현, 저장일, 필터, TTS, 암기·복습 표시 확인. 기존 카테고리 학습은 Original category practice로 유지.
-- 검증: analyze 통과, translation 8 + travel store/UI 7 = 15개 통과. 저장·복원·중복·기존 키 보존·손상 데이터 보호·실제 저장 버튼 흐름(번역 엔진 mock) 검증.
-- 미완료: 전용 문제 학습/오답 재학습, Android 빌드·실기기 번역/음성 검증. 다음 단계에서 진행.
+우선순위 1~4의 코드 구현과 가능한 PC 검증을 진행했다. 기획/웹 프로토타입·기존 6분야/28단계·80% 기준·기존 저장/복습 시스템을 보존했다.
 
-## 진행 중 · 전용 학습 (아직 미검증/미커밋)
-- 새 파일: flutter_app/lib/travel/travel_exercise.dart, lib/screens/travel_practice_page.dart.
-- 수정 중: lib/screens/travel_vocabulary_page.dart (학습 진입·저장 오류 안내).
-- 뜻/듣기/표현 문제, 답변 기록, 명시적 암기, 오답 재시도 구현 후 테스트 준비 중. 현재 단계는 완료로 취급하지 말 것.
-- 다음: 전용 테스트 → analyze → 체크포인트 → 전체 회귀 → Android debug APK. Android SDK 36/JDK21 준비됨, 연결된 Android 기기 없음.
+- 통역: Google ML Kit 온디바이스 Android 번역. 한국어↔영어, 텍스트/기존 STT 입력, 전환, 결과 읽기/복사/직접 저장. 최초 Wi-Fi 모델 다운로드. Web/기타 플랫폼은 미지원이며 가짜 결과를 만들지 않음.
+- TTS: 기존 VoiceService.say는 ko-KR 유지. sayEnglish는 en-US, 요청마다 언어 설정. 기존 한국어 회귀 테스트 통과. 실제 기기 음성 청취는 미검증.
+- 단어장: ganpan.travel.v1 새 키. 한국어/영어·날짜·암기/복습 상태, 중복 방지. 저장 거부/손상/미래 버전 보호. 앱 내 여러 인스턴스 저장을 직렬화하고 최신 캐시를 병합. 기존 LearningStore 키는 변경하지 않음.
+- 기본 30개: words의 기존 26개 객체/ID + travel_store.dart의 4개. 기존 교육과정에는 새 항목을 넣지 않음.
+- 전용 학습: 뜻, 한국어 듣기와 명시적 텍스트 대안, 표현 선택, 피드백, 틀린 항목만 재시도, 암기 표시·개별 결과 저장. 새 여행 연습의 중간 문항 위치 재개는 구현 범위 밖. 기존 단계/사진/퀴즈 재개는 유지.
+- 진입: My → Your toolkit → Interpreter / Travel Vocabulary. Settings와 단어장에서도 통역 진입. 이전 여행 카테고리 학습은 Original category practice에 보존.
+- 출처: 공식 Google 배지와 About 설명/링크. iOS 의존성 최소 타깃 15.5만 정렬했으며 iOS 번역은 활성화하지 않았고 빌드 미검증.
 
-## 체크포인트 3 · 전용 여행 표현 학습
-- 완료: 뜻 맞히기, 한국어 듣기(요청/명시적 텍스트 대안), 영어 뜻→한국어 표현 선택, 정답/오답 피드백, 틀린 항목만 재시도, 명시적 암기 표시.
-- 재사용: 기존 Question 의미 보기 생성기 + 공통 한국어 TTS 버튼·디자인. 저장 번역과 기본 30개 모두 출제 가능. 중복 보기 제거.
-- 별도 상태: 개별 응답 횟수·정답 수·암기·복습필요를 ganpan.travel.v1에 저장. 정답이면 복습필요 해제, 암기는 직접 표시. 새로운 연습의 현재 문제 위치는 재개하지 않으며 개별 결과만 영구 저장. 기존 단계/자유 학습의 세션 재개는 유지.
-- 검증: analyze 통과(학습 구현 후), travel practice 7 + store/UI 7 = 14개 통과. 정답 중복 입력 방지·오답 재시도·복습 해제·암기 복원·듣기 원문 비노출·3모드 320px/2배 글꼴 검증.
-- 다음: 전체 회귀 및 웹 빌드, Android debug APK 빌드 시도, 실기기 테스트 절차/최종 인계 갱신. 실제 번역/음성 청취는 아직 NOT TESTED.
+## 3. 실제 검증
 
-## 체크포인트 4 · 플랫폼/저장 안정성 검증
-- 최신 전체 테스트 141개 통과, flutter analyze No issues. 기존 114개 + 통역 11/저장 9/전용 학습 7.
-- Android debug APK 최신 소스 빌드 성공. 실제 기기/AVD 없음으로 설치·번역 모델 다운로드·오프라인 번역·한국어/영어 청취는 NOT TESTED.
-- 출처 표시: Google 공식 배지 원본, 결과/저장 표현/학습에 표시, About 안내와 링크. ML Kit 의존성의 iOS 최소 요구와 맞추기 위해 배포 타깃 15.5로 정렬했으나 iOS 빌드/통역 지원은 검증하지 않았고 통역 기능은 Android만 활성화.
-- 저장 보강: 앱 내 여러 화면 인스턴스가 공유 쓰기 큐/최신 캐시로 병합. 저장 거부 시 메모리·캐시 복구. 잘못된 타입/미래 버전은 덮어쓰지 않음. 관련 동시성·실패 테스트 통과.
-- 현재 최신 웹 빌드 확인/문서·실기기 테스트 절차 정리 중. 최종 상태는 아래 최종 인계 또는 docs/INTERPRETER.md 확인.
+- flutter analyze: No issues.
+- flutter test: 141개 통과. 기존 114 + translation 11 + travel store/UI 9 + travel practice 7.
+- Web JS build 성공. 기존 flutter_tts Wasm dry-run 경고는 남음.
+- Android assembleDebug 성공. APK 패키지 확인: com.ganpan.ganpan, min SDK 24, target/compile 36, 세 ABI 포함.
+- APK: C:\Projects\Ganpan\flutter_app\build\app\outputs\flutter-apk\app-debug.apk
+- APK SHA-256: 43b8e62cdeca2a114a2db99430b152d6ab415bc9fd47d27babd199dd3ef0fe8a
+- 이전 APK 보존: flutter_app/build/checkpoints/app-debug-before-20261021.apk
+- 브라우저 최소 QA: Web 미지원/결과 미생성, My 진입점, 30개 목록/뜻 문제 진입. 사용자 데이터를 임의로 저장·채점하지 않음.
+- adb devices 및 AVD 목록: Android 기기/에뮬레이터 없음.
+- NOT TESTED: 실제 Android 설치/실행, 모델 다운로드·번역 정확도·오프라인 동작, 한국어/영어 음성 청취, STT/권한·기기 백그라운드/뒤로가기. mock 성공 및 APK 빌드를 런타임 성공으로 간주하지 말 것.
+
+## 4. 진행 중인 변경과 제한
+
+- 미완성 소스 작업 없음. 최종 문서/화면을 문서 체크포인트로 보존한다. 다음 세션은 반드시 Git 상태를 다시 확인한다.
+- build 파일과 빌드/테스트 로그는 ignored이므로 다른 체크아웃에서는 다시 생성해야 한다.
+- 새 여행 학습 상태는 Travel Vocabulary에 독립 표시되며 기존 My/단계 통계에 합산하지 않음. 새 여행 복습은 필요 여부 관리이며 기존 예정일 SRS와 별도.
+- 현재 Flutter에서 flutter_tts의 KGP 미래 호환성 경고가 있지만 Android 빌드 성공. 무관한 패키지 업그레이드/포크는 하지 않았음.
+- Windows에서 iOS/Xcode 검증 불가. 통역을 iOS에 열기 전 별도 플랫폼 검증 필요.
+
+## 5. 다음 작업 순서
+
+1. docs/INTERPRETER.md에서 구현·파일·검증 확인.
+2. Android 기기가 연결되면 docs/ANDROID_DEVICE_TEST.md를 실행하고 실제 관찰만 기록. 기존 데이터 제거/초기화 금지.
+3. 특히 최초 Wi-Fi 다운로드 후 오프라인 **텍스트** 번역, 양방향 TTS 청취, 영어 재생 뒤 한국어 학습 복귀, STT 충돌/권한, 저장/중복/재실행을 확인.
+4. 기기 결과와 사용자의 기능/디자인 검토에 맞춰 다음 범위 결정. 아직 최종 제출/release 단계 아님.
+
+Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_app에서 실행. Android SDK 36/JDK21이 준비되어 있음.
+
+안전 규칙: 원격 push 없음. reset/clean/stash/rebase/force push 금지. 기획서·웹·기존 데이터 보존. 기능별 관련 테스트 후 로컬 체크포인트, 불가피한 미검증은 명시.

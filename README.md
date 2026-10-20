@@ -2,7 +2,9 @@
 
 ## Flutter 앱 · Phase 1–3
 
-현재 개발 앱은 [`flutter_app/`](flutter_app/README.md)입니다. 간판 사진 학습을 메인으로 덱·스와이프·5초 Undo·학습 재개·예정 복습·퀴즈·진도·설정을 제공합니다. 기존 여행 단어 26개는 보조 기능입니다. 사진은 기존 AI 예시 자산이며, 실제 번역과 계정 동기화는 연결하지 않았습니다. Android 실기기 실행·음성 검증은 NOT TESTED입니다. 실행·설치 방법과 구체적인 검증 범위는 [앱 README](flutter_app/README.md)와 [검증 보고서](flutter_app/docs/VERIFICATION.md)를 참고하세요. 현재 UI는 Home/ Learn/Collection/Review/My와 6개 분야·28개 스테이지의 단계형 학습으로 개편했습니다. 최신 화면과 88개 테스트·검증 범위는 [통합 UI 보고서](flutter_app/docs/UNIFIED_UI.md)를 참고하세요. 아래는 보존한 기존 기획/웹 프로토타입 설명입니다.
+현재 개발 앱은 [`flutter_app/`](flutter_app/README.md)입니다. 간판 사진 학습을 메인으로 덱·스와이프·5초 Undo·학습 재개·예정 복습·퀴즈·진도·설정을 제공합니다. 기존 여행 단어 26개를 재사용한 30개 기본 표현과 저장 통역 단어장은 보조 기능입니다. 사진은 기존 AI 예시 자산이며, 번역은 Android ML Kit 온디바이스 방식이며 계정 동기화는 연결하지 않았습니다. Android 실기기 실행·음성 검증은 NOT TESTED입니다. 실행·설치 방법과 구체적인 검증 범위는 [앱 README](flutter_app/README.md)와 [검증 보고서](flutter_app/docs/VERIFICATION.md)를 참고하세요. 현재 UI는 Home/ Learn/Collection/Review/My와 6개 분야·28개 스테이지의 단계형 학습으로 개편했습니다. 최신 화면과 88개 테스트·검증 범위는 [통합 UI 보고서](flutter_app/docs/UNIFIED_UI.md)를 참고하세요. 아래는 보존한 기존 기획/웹 프로토타입 설명입니다.
+
+2026-10-21: 통역·단어장·전용 여행 학습과 최신 Android debug APK를 추가했습니다. 141개 자동 테스트 통과, 실제 Android 번역/음성은 미검증입니다. [구현 보고서](docs/INTERPRETER.md)와 [Codex 인계 문서](docs/CODEX_HANDOFF.md)를 참고하세요.
 
 한국을 방문했거나 방문할 외국인이 실제 간판 사진으로 생활 한국어를 익히는 모바일 앱 기획 프로젝트입니다. 사용자는 간판 카드를 보고 오른쪽으로 넘겨 이해함을, 왼쪽으로 넘겨 복습 필요를 표시합니다.
 
