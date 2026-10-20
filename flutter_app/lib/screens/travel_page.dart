@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -21,15 +24,15 @@ class HomePage extends StatelessWidget {
   const HomePage({super.key, required this.store, this.voice});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Travel words')),
+    appBar: GanpanAppBar(context: context, title: const LText(UiMessages.m479)),
     body: Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 620),
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
-            const Text(
-              'Situations',
+            const LText(
+              UiMessages.m480,
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 12),
@@ -44,8 +47,8 @@ class HomePage extends StatelessWidget {
                       categoryIcons[i],
                       color: const Color(0xff2878c8),
                     ),
-                    title: Text(category),
-                    subtitle: Text('${cards.length} words'),
+                    title: LText(category),
+                    subtitle: LText('${cards.length} words'),
                     trailing: const Icon(Icons.chevron_right),
                     onTap: () => Navigator.push(
                       context,
@@ -71,7 +74,7 @@ class HomePage extends StatelessWidget {
                 ),
               ),
               icon: const Icon(Icons.quiz_outlined),
-              label: const Text('Quiz learned travel words'),
+              label: const LText(UiMessages.m481),
             ),
           ],
         ),
@@ -95,6 +98,6 @@ class LessonPage extends StatelessWidget {
     store: store,
     voice: voice,
     items: items,
-    title: items.isEmpty ? 'Travel words' : items.first.category,
+    title: items.isEmpty ? UiMessages.m479 : items.first.category,
   );
 }

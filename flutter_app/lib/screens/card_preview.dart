@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -35,10 +38,8 @@ Future<void> showCardPreview(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  card.isSign
-                      ? 'A little sign discovery'
-                      : 'Inside your wordbook',
+                LText(
+                  card.isSign ? UiMessages.m238 : UiMessages.m239,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: 12),
@@ -48,7 +49,7 @@ Future<void> showCardPreview(
                     child: SignPhoto(card: card, height: 210),
                   ),
                   const SizedBox(height: 8),
-                  Text(
+                  LText(
                     'Sign focus · ${card.ko}',
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
@@ -62,7 +63,7 @@ Future<void> showCardPreview(
                   runSpacing: 8,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    Text(
+                    LText(
                       card.ko,
                       style: Theme.of(context).textTheme.headlineLarge,
                     ),
@@ -74,40 +75,40 @@ Future<void> showCardPreview(
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text(card.en, style: Theme.of(context).textTheme.titleLarge),
+                LText(card.en, style: Theme.of(context).textTheme.titleLarge),
                 if (store == null || store.settings['roman'] == true)
-                  Text(
+                  LText(
                     card.roman,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 if (card.context.isNotEmpty) ...[
                   const SizedBox(height: 16),
-                  Text(
+                  LText(
                     card.context,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                 ],
                 if (card.note.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  Text(card.note),
+                  LText(card.note),
                 ],
                 if (card.example.trim().isNotEmpty) ...[
-                  const CozySection('Try it in a sentence'),
+                  const CozySection(UiMessages.m241),
                   CozySurface(
                     tint: CozyColors.mint,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        LText(
                           card.example,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 7),
-                        Text(card.translation),
+                        LText(card.translation),
                         KoreanAudioButton(
                           voice: voice,
                           text: card.example,
-                          label: 'Listen to sentence',
+                          label: UiMessages.m242,
                         ),
                       ],
                     ),
@@ -117,11 +118,11 @@ Future<void> showCardPreview(
                 KoreanAudioButton(
                   voice: voice,
                   text: card.ko,
-                  label: 'Listen',
+                  label: UiMessages.m243,
                   filled: true,
                 ),
                 const SizedBox(height: 8),
-                Text(
+                LText(
                   voice.status,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),

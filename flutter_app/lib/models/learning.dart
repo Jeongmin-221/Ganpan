@@ -118,12 +118,19 @@ class QuizSession {
     this.completed = false,
   }) : answers = answers ?? List.filled(ids.length, null),
        answerDates = answerDates ?? List.filled(ids.length, null);
+  String optionId(int i, String source) => choiceId(cardFor(ids[i])!, source);
+  bool isCorrectAt(int i) =>
+      answers[i] != null && optionId(i, answers[i]!) == ids[i];
+  List<String?> get answerIds => List.generate(
+    ids.length,
+    (i) => answers[i] == null ? null : optionId(i, answers[i]!),
+  );
   int get correct => List.generate(
     ids.length,
-    (i) => answers[i] == cardFor(ids[i])!.en ? 1 : 0,
+    (i) => isCorrectAt(i) ? 1 : 0,
   ).fold(0, (a, b) => a + b);
   List<String> get missed => List.generate(ids.length, (i) => i)
-      .where((i) => answers[i] != null && answers[i] != cardFor(ids[i])!.en)
+      .where((i) => answers[i] != null && !isCorrectAt(i))
       .map((i) => ids[i])
       .toList();
   Map<String, dynamic> toJson() => {
@@ -133,6 +140,7 @@ class QuizSession {
     'options': options,
     'answers': answers,
     'answerDates': answerDates,
+    'answerIds': answerIds,
     'index': index,
     'completed': completed,
   };
@@ -169,7 +177,7 @@ class QuizSession {
         throw const FormatException('Invalid choices');
       }
     }
-    return QuizSession(
+    final result = QuizSession(
       id: j['id'] as String,
       title: j['title'] as String,
       ids: ids,
@@ -179,5 +187,36 @@ class QuizSession {
       index: index,
       completed: j['completed'] as bool,
     );
+    if (j['answerIds'] != null) {
+      final stored = List<String?>.from(j['answerIds'] as List);
+      final derived = result.answerIds;
+      if (stored.length != derived.length ||
+          List.generate(
+            derived.length,
+            (i) => i,
+          ).any((i) => stored[i] != derived[i])) {
+        throw const FormatException('Invalid answer IDs');
+      }
+    }
+    return result;
   }
+}
+
+// Canonical legacy labels are decoded only at the storage boundary. Judgments use
+// stable content IDs; localized labels are never accepted as answer identifiers.
+String choiceId(
+  Word target,
+  String source, {
+  bool korean = false,
+  List<Word>? pool,
+}) {
+  if (source == (korean ? target.ko : target.en) || source == target.id) {
+    return target.id;
+  }
+  for (final word in pool ?? allCards) {
+    if ((korean ? word.ko : word.en) == source || word.id == source) {
+      return word.id;
+    }
+  }
+  throw ArgumentError.value(source, 'source', 'Unknown content choice');
 }

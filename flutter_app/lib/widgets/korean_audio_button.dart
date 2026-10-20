@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../voice_service.dart';
@@ -11,7 +14,7 @@ class KoreanAudioButton extends StatelessWidget {
     super.key,
     required this.voice,
     required this.text,
-    this.label = 'Listen in Korean',
+    this.label = UiMessages.m214,
     this.iconOnly = false,
     this.filled = false,
   });
@@ -27,13 +30,13 @@ class KoreanAudioButton extends StatelessWidget {
           active ? Icons.stop_circle_outlined : Icons.volume_up_outlined,
         );
         final caption = preparing
-            ? 'Preparing Korean audio'
+            ? UiMessages.m560
             : active
-            ? 'Stop Korean audio'
+            ? UiMessages.m561
             : label;
         if (iconOnly) {
           return IconButton(
-            tooltip: caption,
+            tooltip: ui(context, caption),
             onPressed: () => voice.say(text),
             color: active ? Theme.of(context).colorScheme.primary : null,
             icon: icon,
@@ -43,13 +46,13 @@ class KoreanAudioButton extends StatelessWidget {
           return FilledButton.icon(
             onPressed: () => voice.say(text),
             icon: icon,
-            label: Text(caption),
+            label: LText(caption),
           );
         }
         return OutlinedButton.icon(
           onPressed: () => voice.say(text),
           icon: icon,
-          label: Text(caption),
+          label: LText(caption),
         );
       },
     );

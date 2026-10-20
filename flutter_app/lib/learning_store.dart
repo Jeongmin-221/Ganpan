@@ -351,6 +351,12 @@ class LearningStore extends ChangeNotifier {
 
   Future<void> answerQuiz(String id, String answer) async {
     final q = quizSessions[id];
+    if (q != null) {
+      answer = q.options[q.index].firstWhere(
+        (o) => q.optionId(q.index, o) == answer,
+        orElse: () => answer,
+      );
+    }
     if (q == null ||
         q.completed ||
         q.answers[q.index] != null ||
@@ -381,7 +387,7 @@ class LearningStore extends ChangeNotifier {
       });
       for (var i = 0; i < q.ids.length; i++) {
         final card = q.ids[i];
-        final correct = q.answers[i] == cardFor(card)!.en;
+        final correct = q.isCorrectAt(i);
         if (!correct) {
           _apply(card, 'review', mode: 'quiz');
         } else if (marks[card] == 'review') {

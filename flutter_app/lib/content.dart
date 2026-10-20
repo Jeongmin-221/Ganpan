@@ -271,5 +271,13 @@ class Question {
     options.add(word.en);
     options.shuffle(random);
   }
-  bool isCorrect(String answer) => answer == word.en;
+  String? optionId(String source) {
+    if (source == word.id || source == word.en) return word.id;
+    for (final item in words) {
+      if (item.id == source || item.en == source) return item.id;
+    }
+    return null;
+  }
+
+  bool isCorrect(String answer) => optionId(answer) == word.id;
 }

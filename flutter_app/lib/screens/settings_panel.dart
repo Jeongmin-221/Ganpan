@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
@@ -13,7 +16,7 @@ class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key, required this.store, required this.voice});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Settings')),
+    appBar: GanpanAppBar(context: context, title: const LText(UiMessages.m424)),
     body: SafeArea(
       top: false,
       child: Center(
@@ -41,18 +44,16 @@ class SettingsPanel extends StatelessWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Reset learning data?'),
-        content: const Text(
-          'This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.',
-        ),
+        title: const LText(UiMessages.m425),
+        content: const LText(UiMessages.m426),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: const LText(UiMessages.m269),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Reset learning data'),
+            child: const LText(UiMessages.m427),
           ),
         ],
       ),
@@ -65,7 +66,7 @@ class SettingsPanel extends StatelessWidget {
 
   Widget section(BuildContext context, String title) => Padding(
     padding: const EdgeInsets.only(top: 20, bottom: 8),
-    child: Text(
+    child: LText(
       title,
       style: Theme.of(context).textTheme.titleSmall
           ?.copyWith(color: blue, fontWeight: FontWeight.w700),
@@ -76,19 +77,19 @@ class SettingsPanel extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       const CozyHeader(
-        title: 'Make it yours',
-        subtitle: 'A comfortable pace for your Korean journey.',
+        title: UiMessages.m428,
+        subtitle: UiMessages.m429,
         art: 'book',
       ),
       CozySurface(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, 'Learning'),
+            section(context, UiMessages.x1016fcb2b4),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Romanization'),
-              subtitle: const Text('Reading hints after revealing a meaning'),
+              title: const LText(UiMessages.m431),
+              subtitle: const LText(UiMessages.m432),
               value: store.settings['roman'] as bool,
               onChanged: (value) => store.setSetting('roman', value),
             ),
@@ -96,12 +97,14 @@ class SettingsPanel extends StatelessWidget {
             DropdownButtonFormField<int>(
               initialValue: store.settings['goal'] as int,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Daily goal'),
+              decoration: InputDecoration(
+                labelText: ui(context, UiMessages.m433),
+              ),
               items: List.generate(
                 30,
                 (i) => DropdownMenuItem(
                   value: i + 1,
-                  child: Text('${i + 1} cards'),
+                  child: LText('${i + 1} cards'),
                 ),
               ),
               onChanged: (v) {
@@ -116,13 +119,13 @@ class SettingsPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, 'Voice'),
-            Text(
-              'Korean voice speed',
+            section(context, UiMessages.m434),
+            LText(
+              UiMessages.m435,
               style: Theme.of(context).textTheme.bodyLarge,
             ),
             const SizedBox(height: 4),
-            Text(
+            LText(
               '${((store.settings['speed'] as num) / .42).toStringAsFixed(1)}× learning speed',
               style: Theme.of(context).textTheme.bodySmall,
             ),
@@ -143,12 +146,12 @@ class SettingsPanel extends StatelessWidget {
               spacing: 8,
               children: [
                 for (final option in [
-                  ('Slow', .3),
-                  ('Normal', .42),
-                  ('Fast', .58),
+                  (UiMessages.m437, .3),
+                  (UiMessages.m438, .42),
+                  (UiMessages.m439, .58),
                 ])
                   ChoiceChip(
-                    label: Text(option.$1),
+                    label: LText(option.$1),
                     selected:
                         ((store.settings['speed'] as num) - option.$2).abs() <
                         .01,
@@ -162,11 +165,11 @@ class SettingsPanel extends StatelessWidget {
             KoreanAudioButton(
               voice: voice,
               text: '안녕하세요. 반갑습니다.',
-              label: 'Preview Korean voice',
+              label: UiMessages.m440,
             ),
             ListenableBuilder(
               listenable: voice,
-              builder: (_, _) => Text(
+              builder: (_, _) => LText(
                 voice.status,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
@@ -179,31 +182,37 @@ class SettingsPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, 'Interests'),
+            section(context, UiMessages.m441),
             Wrap(
               spacing: 8,
               runSpacing: 4,
-              children: ['Cafe', 'Food', 'Shopping', 'Convenience', 'Transport']
-                  .map(
-                    (category) => FilterChip(
-                      label: Text(category),
-                      selected: (store.settings['interests'] as List).contains(
-                        category,
-                      ),
-                      onSelected: (value) {
-                        final interests = List<String>.from(
-                          store.settings['interests'] as List,
-                        );
-                        if (value) {
-                          interests.add(category);
-                        } else {
-                          interests.remove(category);
-                        }
-                        store.setSetting('interests', interests);
-                      },
-                    ),
-                  )
-                  .toList(),
+              children:
+                  [
+                        UiMessages.m112,
+                        UiMessages.m116,
+                        UiMessages.m003,
+                        UiMessages.m123,
+                        UiMessages.m001,
+                      ]
+                      .map(
+                        (category) => FilterChip(
+                          label: LText(category),
+                          selected: (store.settings['interests'] as List)
+                              .contains(category),
+                          onSelected: (value) {
+                            final interests = List<String>.from(
+                              store.settings['interests'] as List,
+                            );
+                            if (value) {
+                              interests.add(category);
+                            } else {
+                              interests.remove(category);
+                            }
+                            store.setSetting('interests', interests);
+                          },
+                        ),
+                      )
+                      .toList(),
             ),
           ],
         ),
@@ -213,11 +222,11 @@ class SettingsPanel extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            section(context, 'Comfort'),
+            section(context, UiMessages.m442),
             SwitchListTile.adaptive(
               contentPadding: EdgeInsets.zero,
-              title: const Text('Reduce motion'),
-              subtitle: const Text('Simpler card transitions'),
+              title: const LText(UiMessages.m443),
+              subtitle: const LText(UiMessages.m444),
               value: store.settings['reduceMotion'] as bool,
               onChanged: (value) => store.setSetting('reduceMotion', value),
             ),
@@ -229,18 +238,14 @@ class SettingsPanel extends StatelessWidget {
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.info_outline),
-        title: const Text('About Ganpan'),
-        subtitle: const Text(
-          'Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.',
-        ),
+        title: const LText(UiMessages.m445),
+        subtitle: const LText(UiMessages.m446),
       ),
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.translate_outlined),
-        title: const Text('Interpreter'),
-        subtitle: const Text(
-          'Korean ↔ English · On-device translation on Android',
-        ),
+        title: const LText(UiMessages.m317),
+        subtitle: const LText(UiMessages.m447),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => Navigator.push(
           context,
@@ -253,18 +258,16 @@ class SettingsPanel extends StatelessWidget {
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.restart_alt, color: Color(0xffb74036)),
-        title: const Text('Reset learning data'),
-        subtitle: Text(
-          store.recoveryRequired
-              ? 'Stored data needs recovery. Confirm a fresh start to enable saving.'
-              : 'Resets card records only. Stage progress and preferences are retained.',
+        title: const LText(UiMessages.m427),
+        subtitle: LText(
+          store.recoveryRequired ? UiMessages.m448 : UiMessages.m449,
         ),
         onTap: () => confirmReset(context),
       ),
       if (store.warning != null)
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 12),
-          child: Text(
+          child: LText(
             store.warning!,
             style: TextStyle(color: Theme.of(context).colorScheme.error),
           ),

@@ -1,0 +1,1846 @@
+{
+  "Restaurant": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart"
+  ],
+  "Transport": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/data/decks.dart",
+    "lib/data/signs.dart",
+    "lib/screens/settings_panel.dart",
+    "lib/travel/travel_store.dart"
+  ],
+  "Stay": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart"
+  ],
+  "Shopping": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/data/decks.dart",
+    "lib/data/signs.dart",
+    "lib/data/signs.dart",
+    "lib/path/curriculum.dart",
+    "lib/screens/settings_panel.dart",
+    "lib/travel/travel_store.dart"
+  ],
+  "Sightseeing": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart"
+  ],
+  "Everyday": [
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/content.dart",
+    "lib/travel/travel_store.dart",
+    "lib/travel/travel_store.dart"
+  ],
+  "Coffee": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "One coffee, please.": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Takeaway / to go": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "To go, please.": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Gimbap": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "One gimbap, please.": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Menu": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Could I see the menu?": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Water": [
+    "lib/content.dart"
+  ],
+  "Some water, please.": [
+    "lib/content.dart"
+  ],
+  "Exit": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Where is the exit?": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Parking": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Can I park here?": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Subway": [
+    "lib/content.dart"
+  ],
+  "Where is the subway station?": [
+    "lib/content.dart"
+  ],
+  "Ticket": [
+    "lib/content.dart"
+  ],
+  "One ticket, please.": [
+    "lib/content.dart"
+  ],
+  "Reservation": [
+    "lib/content.dart"
+  ],
+  "I have a reservation.": [
+    "lib/content.dart"
+  ],
+  "Room": [
+    "lib/content.dart"
+  ],
+  "Do you have a room available?": [
+    "lib/content.dart"
+  ],
+  "Luggage": [
+    "lib/content.dart"
+  ],
+  "Could I leave my luggage here?": [
+    "lib/content.dart"
+  ],
+  "Key": [
+    "lib/content.dart"
+  ],
+  "I lost my key.": [
+    "lib/content.dart"
+  ],
+  "Pharmacy": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Is there a pharmacy nearby?": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Open for business": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "We are open now.": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "Convenience store": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "I am going to the convenience store.": [
+    "lib/content.dart"
+  ],
+  "Payment / checkout": [
+    "lib/content.dart",
+    "lib/data/signs.dart"
+  ],
+  "I would like to pay, please.": [
+    "lib/content.dart"
+  ],
+  "Price": [
+    "lib/content.dart"
+  ],
+  "How much is it?": [
+    "lib/content.dart"
+  ],
+  "Entrance": [
+    "lib/content.dart"
+  ],
+  "Where is the entrance?": [
+    "lib/content.dart"
+  ],
+  "Photo": [
+    "lib/content.dart"
+  ],
+  "May I take a photo?": [
+    "lib/content.dart"
+  ],
+  "Museum": [
+    "lib/content.dart"
+  ],
+  "I would like to go to the museum.": [
+    "lib/content.dart"
+  ],
+  "Map": [
+    "lib/content.dart"
+  ],
+  "Could I see a map?": [
+    "lib/content.dart"
+  ],
+  "Hello": [
+    "lib/content.dart"
+  ],
+  "Hello.": [
+    "lib/content.dart"
+  ],
+  "Thank you": [
+    "lib/content.dart"
+  ],
+  "Thank you.": [
+    "lib/content.dart"
+  ],
+  "I am sorry": [
+    "lib/content.dart"
+  ],
+  "I am sorry.": [
+    "lib/content.dart"
+  ],
+  "Restroom": [
+    "lib/content.dart"
+  ],
+  "Where is the restroom?": [
+    "lib/content.dart"
+  ],
+  "Unknown legacy version": [
+    "lib/learning_store.dart"
+  ],
+  "Saved data could not be read. Original data is preserved. Saving is paused; use Settings to confirm a fresh start.": [
+    "lib/learning_store.dart"
+  ],
+  "Invalid quiz history": [
+    "lib/learning_store.dart"
+  ],
+  "Unknown data version": [
+    "lib/learning_store.dart"
+  ],
+  "Not learned": [
+    "lib/learning_store.dart",
+    "lib/screens/collection_page.dart"
+  ],
+  "Review needed · due now": [
+    "lib/learning_store.dart"
+  ],
+  "Review due": [
+    "lib/learning_store.dart"
+  ],
+  "Review needed · due in 10 min": [
+    "lib/learning_store.dart"
+  ],
+  "Review completed": [
+    "lib/learning_store.dart"
+  ],
+  "Review scheduled": [
+    "lib/learning_store.dart"
+  ],
+  "Marked as known": [
+    "lib/learning_store.dart",
+    "lib/screens/learning_panels.dart"
+  ],
+  "Invalid judgment": [
+    "lib/learning_store.dart"
+  ],
+  "Empty lesson": [
+    "lib/learning_store.dart"
+  ],
+  "Learn a card first": [
+    "lib/learning_store.dart"
+  ],
+  "Not enough meanings": [
+    "lib/learning_store.dart"
+  ],
+  "Could not save. Keep the app open and try again.": [
+    "lib/learning_store.dart",
+    "lib/learning_store.dart"
+  ],
+  "Ganpan · Korean, around you": [
+    "lib/main.dart"
+  ],
+  "Korean audio uses your device voice.": [
+    "lib/voice_service.dart",
+    "lib/screens/photo_lesson.dart"
+  ],
+  "could not": [
+    "lib/voice_service.dart",
+    "lib/path/stage_lesson.dart",
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Nothing to read. Choose a Korean word or sentence.": [
+    "lib/voice_service.dart"
+  ],
+  "Preparing Korean audio…": [
+    "lib/voice_service.dart"
+  ],
+  "Preparing English audio…": [
+    "lib/voice_service.dart"
+  ],
+  "Korean": [
+    "lib/voice_service.dart"
+  ],
+  "English": [
+    "lib/voice_service.dart"
+  ],
+  "$label voice is unavailable. Add a $label system voice, reopen the browser and retry. Listening lessons also offer Show text.": [
+    "lib/voice_service.dart"
+  ],
+  "$label voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install $label voice data, then retry.": [
+    "lib/voice_service.dart"
+  ],
+  "Korean language rejected": [
+    "lib/voice_service.dart"
+  ],
+  "Voice rejected": [
+    "lib/voice_service.dart"
+  ],
+  "Rate rejected": [
+    "lib/voice_service.dart"
+  ],
+  "Playing $label audio. Tap the same Listen button to stop.": [
+    "lib/voice_service.dart"
+  ],
+  "Audio finished.": [
+    "lib/voice_service.dart",
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Audio stopped.": [
+    "lib/voice_service.dart"
+  ],
+  "Voice playback failed. Check $label voice data and media volume, then retry.": [
+    "lib/voice_service.dart"
+  ],
+  "Voice playback could not start. Check the device TTS engine and $label voice data, then retry.": [
+    "lib/voice_service.dart"
+  ],
+  "$label voice requested. Tap the same Listen button to stop.": [
+    "lib/voice_service.dart"
+  ],
+  "Voice playback failed to finish. Please retry.": [
+    "lib/voice_service.dart"
+  ],
+  "Text-to-speech is unavailable on this device. Check the TTS engine and $label voice data, then retry.": [
+    "lib/voice_service.dart"
+  ],
+  "Checking microphone and speech recognition…": [
+    "lib/voice_service.dart"
+  ],
+  "No speech recognized. Try again in a quiet place.": [
+    "lib/voice_service.dart"
+  ],
+  "Recognition complete.": [
+    "lib/voice_service.dart",
+    "lib/voice_service.dart"
+  ],
+  "Microphone permission denied. Enable it in device settings.": [
+    "lib/voice_service.dart"
+  ],
+  "Speech recognition failed (${e.errorMsg}). Check your connection and try again.": [
+    "lib/voice_service.dart"
+  ],
+  "Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.": [
+    "lib/voice_service.dart"
+  ],
+  "The selected recognition language is not installed on this device.": [
+    "lib/voice_service.dart"
+  ],
+  "Listening… Speak a short phrase.": [
+    "lib/voice_service.dart"
+  ],
+  "No speech recognized. Please try again.": [
+    "lib/voice_service.dart"
+  ],
+  "Speech recognition could not start. Check permissions, device support and network.": [
+    "lib/voice_service.dart"
+  ],
+  "Audio and microphone stopped.": [
+    "lib/voice_service.dart",
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Your first day in Korea": [
+    "lib/data/decks.dart"
+  ],
+  "Small signs. Big discoveries.": [
+    "lib/data/decks.dart"
+  ],
+  "From morning coffee to the subway exit. Ten words you will see around Korea.": [
+    "lib/data/decks.dart"
+  ],
+  "Coffee, to go": [
+    "lib/data/decks.dart"
+  ],
+  "Cafe essentials": [
+    "lib/data/decks.dart"
+  ],
+  "Find your coffee and ask for your order to go.": [
+    "lib/data/decks.dart"
+  ],
+  "Cafe": [
+    "lib/data/decks.dart",
+    "lib/data/signs.dart",
+    "lib/data/signs.dart",
+    "lib/screens/settings_panel.dart"
+  ],
+  "A taste of Korea": [
+    "lib/data/decks.dart"
+  ],
+  "Food & restaurants": [
+    "lib/data/decks.dart"
+  ],
+  "Recognize a gimbap shop and find the menu.": [
+    "lib/data/decks.dart"
+  ],
+  "Food": [
+    "lib/data/decks.dart",
+    "lib/data/signs.dart",
+    "lib/data/signs.dart",
+    "lib/screens/settings_panel.dart"
+  ],
+  "Neighborhood essentials": [
+    "lib/data/decks.dart"
+  ],
+  "Shopping & pharmacies": [
+    "lib/data/decks.dart"
+  ],
+  "Spot a pharmacy and know whether a shop is open.": [
+    "lib/data/decks.dart"
+  ],
+  "Everyday essentials": [
+    "lib/data/decks.dart"
+  ],
+  "Convenience stores": [
+    "lib/data/decks.dart"
+  ],
+  "Find a convenience store and recognize where to pay.": [
+    "lib/data/decks.dart"
+  ],
+  "Convenience": [
+    "lib/data/decks.dart",
+    "lib/data/signs.dart",
+    "lib/data/signs.dart",
+    "lib/screens/settings_panel.dart"
+  ],
+  "Find your way": [
+    "lib/data/decks.dart"
+  ],
+  "Transport & street": [
+    "lib/data/decks.dart"
+  ],
+  "Recognize exits and parking signs.": [
+    "lib/data/decks.dart"
+  ],
+  "Street": [
+    "lib/data/decks.dart",
+    "lib/data/signs.dart"
+  ],
+  "A neighborhood café": [
+    "lib/data/signs.dart"
+  ],
+  "Look for this word when you need a coffee stop. Often paired with the name of the café.": [
+    "lib/data/signs.dart"
+  ],
+  "On the café window": [
+    "lib/data/signs.dart"
+  ],
+  "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.": [
+    "lib/data/signs.dart"
+  ],
+  "A small food shop": [
+    "lib/data/signs.dart"
+  ],
+  "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.": [
+    "lib/data/signs.dart"
+  ],
+  "Outside a restaurant": [
+    "lib/data/signs.dart"
+  ],
+  "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.": [
+    "lib/data/signs.dart"
+  ],
+  "A green pharmacy sign": [
+    "lib/data/signs.dart"
+  ],
+  "약 means medicine. The green cross is a common visual clue for a pharmacy.": [
+    "lib/data/signs.dart"
+  ],
+  "A shop window": [
+    "lib/data/signs.dart"
+  ],
+  "The business is currently open. 중 means an activity is in progress.": [
+    "lib/data/signs.dart"
+  ],
+  "I’m going to the convenience store.": [
+    "lib/data/signs.dart"
+  ],
+  "An everyday convenience store": [
+    "lib/data/signs.dart"
+  ],
+  "A small store for snacks, drinks and daily essentials. Many are open late or around the clock.": [
+    "lib/data/signs.dart"
+  ],
+  "I’d like to pay, please.": [
+    "lib/data/signs.dart"
+  ],
+  "At the checkout counter": [
+    "lib/data/signs.dart"
+  ],
+  "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.": [
+    "lib/data/signs.dart"
+  ],
+  "In a subway station": [
+    "lib/data/signs.dart"
+  ],
+  "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.": [
+    "lib/data/signs.dart"
+  ],
+  "At a parking entrance": [
+    "lib/data/signs.dart"
+  ],
+  "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.": [
+    "lib/data/signs.dart"
+  ],
+  "Invalid stage": [
+    "lib/models/learning.dart"
+  ],
+  "Invalid session": [
+    "lib/models/learning.dart"
+  ],
+  "Session result mismatch": [
+    "lib/models/learning.dart"
+  ],
+  "Invalid answer dates": [
+    "lib/models/learning.dart"
+  ],
+  "Invalid quiz": [
+    "lib/models/learning.dart"
+  ],
+  "Invalid choices": [
+    "lib/models/learning.dart"
+  ],
+  "Food & Cafe": [
+    "lib/path/curriculum.dart"
+  ],
+  "Order a little Korean, every day.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Transportation": [
+    "lib/path/curriculum.dart"
+  ],
+  "Find your way around Korea.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Read the signs and pay with confidence.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Everyday Places": [
+    "lib/path/curriculum.dart"
+  ],
+  "Recognize useful places nearby.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Travel & Accommodation": [
+    "lib/path/curriculum.dart"
+  ],
+  "Explore, check in and settle in.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Daily Expressions": [
+    "lib/path/curriculum.dart"
+  ],
+  "Small phrases for everyday connections.": [
+    "lib/path/curriculum.dart"
+  ],
+  "What does this sign word mean? → ${w.ko}": [
+    "lib/path/curriculum.dart"
+  ],
+  "Learn this word, then check its meaning.": [
+    "lib/path/curriculum.dart"
+  ],
+  "Listen. Which English meaning matches?": [
+    "lib/path/curriculum.dart"
+  ],
+  "Read the signs": [
+    "lib/path/curriculum.dart"
+  ],
+  "Build your words": [
+    "lib/path/curriculum.dart"
+  ],
+  "Listen closely": [
+    "lib/path/curriculum.dart"
+  ],
+  "Complete the phrase": [
+    "lib/path/curriculum.dart"
+  ],
+  "Field checkpoint": [
+    "lib/path/curriculum.dart"
+  ],
+  "${q.length} questions · 80% to pass": [
+    "lib/path/curriculum.dart"
+  ],
+  "Good morning!": [
+    "lib/path/dashboard_facts.dart"
+  ],
+  "Good afternoon!": [
+    "lib/path/dashboard_facts.dart"
+  ],
+  "Good evening!": [
+    "lib/path/dashboard_facts.dart"
+  ],
+  "Complete “${previous.name}” with at least 80% to unlock this stage.": [
+    "lib/path/learning_path.dart"
+  ],
+  "Your adventure continues": [
+    "lib/path/learning_path.dart",
+    "lib/path/learning_path.dart"
+  ],
+  "CHAPTER 01 · DISCOVER": [
+    "lib/path/learning_path.dart",
+    "lib/path/learning_path.dart"
+  ],
+  "Listen & put it together": [
+    "lib/path/learning_path.dart",
+    "lib/path/learning_path.dart"
+  ],
+  "Your learning field": [
+    "lib/path/learning_path.dart"
+  ],
+  "Complete · play again": [
+    "lib/path/learning_path.dart"
+  ],
+  "Tap for unlock info": [
+    "lib/path/learning_path.dart"
+  ],
+  "${stages[i].questions.length} little challenges": [
+    "lib/path/learning_path.dart"
+  ],
+  "Stage ${widget.stage.order}. ${widget.stage.name}. ${widget.status.name}": [
+    "lib/path/learning_path.dart"
+  ],
+  "Tap for the unlock condition": [
+    "lib/path/learning_path.dart"
+  ],
+  "Practice this stage again": [
+    "lib/path/learning_path.dart",
+    "lib/path/stage_lesson.dart"
+  ],
+  "Open stage": [
+    "lib/path/learning_path.dart"
+  ],
+  "Unmatched answer date": [
+    "lib/path/path_store.dart"
+  ],
+  "Invalid attempt": [
+    "lib/path/path_store.dart"
+  ],
+  "Unknown answer": [
+    "lib/path/path_store.dart"
+  ],
+  "Missing prior answer": [
+    "lib/path/path_store.dart"
+  ],
+  "Unknown path version": [
+    "lib/path/path_store.dart"
+  ],
+  "Unknown field": [
+    "lib/path/path_store.dart"
+  ],
+  "Unknown active attempt": [
+    "lib/path/path_store.dart"
+  ],
+  "Stage data could not be read. Original data is preserved; stage saving is paused. Your existing learning records are unaffected.": [
+    "lib/path/path_store.dart"
+  ],
+  "Could not save stage progress. Keep the app open and try again.": [
+    "lib/path/path_store.dart",
+    "lib/path/path_store.dart"
+  ],
+  "Korean voice requested": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Playing Korean audio": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Stage result": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Stage complete!": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Keep going — try again": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Unlocked: ${following.name}": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "You completed this field. Revisit any stage to practice.": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "80% is needed to pass. Your completed stages stay unlocked.": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Missed content is also available in Review.": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Next stage": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Practice again": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Try again": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Back to path": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Ready to check": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Listen in Korean": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart",
+    "lib/widgets/korean_audio_button.dart"
+  ],
+  "Listen before answering, or choose the text alternative. Text is never revealed automatically.": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Show text instead of audio": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Text alternative: ${q.card.ko}": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Listen to completed sentence": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Correct!": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/quiz_page.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Not quite. Correct answer: ${q.answer}": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Saving…": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Continue": [
+    "lib/path/stage_lesson.dart",
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Check answer": [
+    "lib/path/stage_lesson.dart"
+  ],
+  "Around the station": [
+    "lib/path/village_art.dart"
+  ],
+  "A little trip through the city": [
+    "lib/path/village_art.dart"
+  ],
+  "Market-day discoveries": [
+    "lib/path/village_art.dart"
+  ],
+  "Small shops, useful words": [
+    "lib/path/village_art.dart"
+  ],
+  "Our little neighborhood": [
+    "lib/path/village_art.dart"
+  ],
+  "Find the places you need": [
+    "lib/path/village_art.dart"
+  ],
+  "A new corner of Korea": [
+    "lib/path/village_art.dart"
+  ],
+  "Check in, then explore": [
+    "lib/path/village_art.dart"
+  ],
+  "Hello, neighbor!": [
+    "lib/path/village_art.dart"
+  ],
+  "Every conversation starts small": [
+    "lib/path/village_art.dart"
+  ],
+  "A stroll down café lane": [
+    "lib/path/village_art.dart"
+  ],
+  "Good food. A few new words.": [
+    "lib/path/village_art.dart"
+  ],
+  "Hi!": [
+    "lib/path/village_art.dart"
+  ],
+  "Hi": [
+    "lib/path/village_art.dart"
+  ],
+  "A little sign discovery": [
+    "lib/screens/card_preview.dart"
+  ],
+  "Inside your wordbook": [
+    "lib/screens/card_preview.dart"
+  ],
+  "Sign focus · ${card.ko}": [
+    "lib/screens/card_preview.dart"
+  ],
+  "Try it in a sentence": [
+    "lib/screens/card_preview.dart"
+  ],
+  "Listen to sentence": [
+    "lib/screens/card_preview.dart",
+    "lib/screens/photo_lesson.dart",
+    "lib/screens/travel_practice_page.dart",
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Listen": [
+    "lib/screens/card_preview.dart"
+  ],
+  "MY COLLECTION": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Little discoveries": [
+    "lib/screens/collection_page.dart"
+  ],
+  "$learned / ${signPool.length} signs learned · ${pool.where((w) => widget.store.isLearned(w.id)).length} words & signs collected": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Free practice decks": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Learned content only": [
+    "lib/screens/collection_page.dart"
+  ],
+  "A page waiting for discoveries": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Finish a lesson to collect your first Korean words.": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Explore all content": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Sign discoveries": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Your wordbook": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Not learned · explore this field": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Explore this sign": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Needs review": [
+    "lib/screens/collection_page.dart",
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Learned": [
+    "lib/screens/collection_page.dart",
+    "lib/screens/learning_panels.dart"
+  ],
+  "Free practice": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Practice your way": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Photo cards, swipe judgments and five-second Undo.": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Continue free practice": [
+    "lib/screens/collection_page.dart"
+  ],
+  "Start ${deck.cards.length}-card lesson": [
+    "lib/screens/deck_page.dart"
+  ],
+  "${deck.cards.length} signs · offline examples": [
+    "lib/screens/deck_page.dart"
+  ],
+  "$count / ${deck.cards.length} marked as known": [
+    "lib/screens/deck_page.dart"
+  ],
+  "Words you’ll recognize": [
+    "lib/screens/deck_page.dart"
+  ],
+  "Sign quiz": [
+    "lib/screens/deck_page.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Quiz learned signs": [
+    "lib/screens/deck_page.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "You are about to open the phone dialer for $number in Korea. Confirm the number before calling.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Cancel": [
+    "lib/screens/emergency_page.dart",
+    "lib/screens/settings_panel.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Open dialer · $number": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "No phone dialer available. Dial $number manually in Korea.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Cannot open a phone dialer. Dial $number manually in Korea.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Emergency help": [
+    "lib/screens/emergency_page.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Emergency numbers in Korea": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Emergency numbers in South Korea. When connected, say “English please” or “Interpreter please”.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Police": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Fire & ambulance": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Show or speak these phrases": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Please help me.": [
+    "lib/screens/emergency_page.dart",
+    "lib/travel/travel_store.dart"
+  ],
+  "Please call the police.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Please call an ambulance.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "I am hurt / sick.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "I cannot speak Korean.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "I need an English interpreter.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Play Korean": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "Source: Korea Tourism Organization · VISITKOREA. Phone calls require a supported device and service.": [
+    "lib/screens/emergency_page.dart"
+  ],
+  "A LITTLE KOREAN, EVERY DAY": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Ready for another little discovery?": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "YOUR CURRENT FIELD": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "All stages complete": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Stage ${facts.current.order} / ${facts.stages.length} · ${facts.current.name}": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "${facts.completed} / ${facts.stages.length} stages complete · ${(facts.progress * 100).round()}%": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Continue learning": [
+    "lib/screens/home_dashboard.dart",
+    "lib/screens/native_components.dart"
+  ],
+  "My Vocabulary": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "See all": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Your first words are waiting": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Finish a lesson in ${facts.field.name} to start your own little wordbook.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Start your first lesson": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Listen to ${w.ko}": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Today, at your pace": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Questions answered": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Stages passed": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Ready for review": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Dated answers only. Older records do not include answer or completion times.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Based on dated answers and stage results, using your device’s local date.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "A small step is a lovely start today.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "A little review": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "All caught up!": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "${facts.review.length} ${facts.review.length == 1 ? 'word' : 'words'} to remember": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Your next review will be here when it is time.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "A quick revisit helps these discoveries stay with you.": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "View review": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Review now": [
+    "lib/screens/home_dashboard.dart"
+  ],
+  "Saved in Travel Vocabulary.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Already in Travel Vocabulary.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Could not save. Please retry.": [
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/travel_vocabulary_page.dart",
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Interpreter": [
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/settings_panel.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "About translation": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "WORDS FOR YOUR JOURNEY": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "A little understanding": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Korean ↔ English": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Korean → English": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "English → Korean": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Switch languages": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Korean text": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "English text": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Stop microphone": [
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/voice_page.dart"
+  ],
+  "Voice input": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Use recognized text": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Recognized: ${voice.transcript}": [
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/voice_page.dart"
+  ],
+  "Microphone input uses your device speech provider and may require permission and internet.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Preparing / translating…": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Translate with Google": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Translation": [
+    "lib/screens/interpreter_page.dart",
+    "lib/screens/voice_page.dart"
+  ],
+  "Save expression": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Read translation": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Translation copied.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Copy failed. Select the translation to copy manually.": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "Copy": [
+    "lib/screens/interpreter_page.dart"
+  ],
+  "All": [
+    "lib/screens/learning_panels.dart",
+    "lib/screens/learning_panels.dart",
+    "lib/screens/learning_panels.dart"
+  ],
+  "A LITTLE REFRESH": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Time to remember": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${store.dueCards.length} due today · ${store.review.length} marked for review": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Your next review will find you": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Nothing to review yet. Learn a sign to start your review schedule.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "You’re caught up!": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${due.length} little ${due.length == 1 ? 'discovery' : 'discoveries'} to revisit": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Browse your upcoming reviews, or enjoy a new lesson.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Review": [
+    "lib/screens/learning_panels.dart",
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Start review": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Your review shelf": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Ready": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "All learned": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "All content": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Signs": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Words": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "More filters": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Category": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "A clear little shelf": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "No cards match these filters. Try All learned for your upcoming reviews.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Signs to revisit": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Words to remember": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Review quiz": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Quiz these words": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "How review works": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Known cards return after 1, 3, 7, 14 and 30 days. Review again schedules a card within 10 minutes or at your next launch. Quiz results stay separate from your self-assessment.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Learning overview": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Need review": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Today": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Quiz accuracy": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "No quiz results yet": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${(correct / total * 100).round()}% · $correct / $total correct": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Self-assessment and quiz accuracy are separate measures.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "The last 7 days": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${d.month}/${d.day}: $count cards": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Your learning diary": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Recent learning": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${store.events.length} recorded activities": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Your first learning activity will appear here.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${cardFor(e['card'] as String)!.ko} · ${e['result'] == 'known'\n                            ? 'I know'\n                            : e['result'] == 'correct'\n                            ? 'Correct answer'\n                            : 'Review again'}": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${e['mode']} · ${LearningStore.dayOf(DateTime.parse(e['at'] as String).toLocal())}": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Recent quizzes": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "Your quiz results will appear here.": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "By situation": [
+    "lib/screens/learning_panels.dart"
+  ],
+  "${deck.cards.length} signs · $known known": [
+    "lib/screens/native_components.dart"
+  ],
+  "$position of ${cards.length} completed": [
+    "lib/screens/native_components.dart"
+  ],
+  "Start learning": [
+    "lib/screens/native_components.dart"
+  ],
+  "Question ${q.index + 1} / ${q.ids.length}": [
+    "lib/screens/native_components.dart"
+  ],
+  "Sign lesson": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Save and exit": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Lesson complete": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Practice this sentence": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Review again": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "I know": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "I know this": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Judgment saved · 5s to undo": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Undo": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "No cards in this lesson.": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "A little win today.": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "${cards.length} cards practiced": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "${session!.results.where((r) => r['result'] == 'review').length} to review": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Done": [
+    "lib/screens/photo_lesson.dart",
+    "lib/screens/quiz_page.dart"
+  ],
+  "A little memory check": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "A word for your journey": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "I KNOW →": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "← REVIEW AGAIN": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Listen to word": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Try saying": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Reveal meaning": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Swipe right to remember · left to review": [
+    "lib/screens/photo_lesson.dart"
+  ],
+  "Word quiz": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Learn a card first, then return to quiz the meanings you have practiced.": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Retry missed questions": [
+    "lib/screens/quiz_page.dart",
+    "lib/screens/quiz_page.dart"
+  ],
+  "This saved quiz is unavailable.": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Quiz result saved separately from self-assessment. Missed cards need review. A correct retry schedules a later review; it does not permanently mark a card as known.": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "QUESTION ${q.index + 1} / ${q.ids.length}": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "What does this sign or word mean?": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Not quite. Correct answer: ${c.en}": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "See results": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Next question": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Your question order and answers are saved. You can continue from Home.": [
+    "lib/screens/quiz_page.dart"
+  ],
+  "Settings": [
+    "lib/screens/settings_panel.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Reset learning data?": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Reset learning data": [
+    "lib/screens/settings_panel.dart",
+    "lib/screens/settings_panel.dart"
+  ],
+  "Make it yours": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "A comfortable pace for your Korean journey.": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Learning": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Romanization": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Reading hints after revealing a meaning": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Daily goal": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Voice": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Korean voice speed": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "${((store.settings['speed'] as num) / .42).toStringAsFixed(1)}× learning speed": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Slow": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Normal": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Fast": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Preview Korean voice": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Interests": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Comfort": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Reduce motion": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Simpler card transitions": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "About Ganpan": [
+    "lib/screens/settings_panel.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Photo-based Korean learning · v1.0\\nAI-generated sign examples.\\nRecords stay on this device. No account or cloud sync.": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Korean ↔ English · On-device translation on Android": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Stored data needs recovery. Confirm a fresh start to enable saving.": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Resets card records only. Stage progress and preferences are retained.": [
+    "lib/screens/settings_panel.dart"
+  ],
+  "Korean ↔ English · Android on-device": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Travel Vocabulary": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "30 basics and your saved expressions": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Free practice outside the learning path": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Recognition comparison": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/voice_page.dart",
+    "lib/screens/voice_page.dart"
+  ],
+  "Listen, speak and compare the text": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Retry missed stage questions": [
+    "lib/screens/sign_home.dart"
+  ],
+  "${a.missed.length} items to revisit · ${learningFields.firstWhere((f) => f.id == a.stage.fieldId).name}": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Reset stage progress?": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Reset stages": [
+    "lib/screens/sign_home.dart"
+  ],
+  "MY GANPAN": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Your Korean journey": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Little steps. Real discoveries. Saved on this device.": [
+    "lib/screens/sign_home.dart"
+  ],
+  "${path.completed.length} / ${curriculum.length} stages complete": [
+    "lib/screens/sign_home.dart"
+  ],
+  "${signCards.where((w) => store.isLearned(w.id)).length} signs · ${allCards.where((w) => !w.isSign && store.isLearned(w.id)).length} travel words learned": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Your learning path": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Completed stages": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Your first milestone is ahead": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Pass a stage to see it in your journey.": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Your toolkit": [
+    "lib/screens/sign_home.dart"
+  ],
+  "On this device": [
+    "lib/screens/sign_home.dart"
+  ],
+  "AI sign examples · Local learning records · No account or cloud sync": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Reset stage progress": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Learn": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Collection": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "My": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "My learning": [
+    "lib/screens/sign_home.dart"
+  ],
+  "Home": [
+    "lib/screens/sign_home.dart",
+    "lib/screens/sign_home.dart"
+  ],
+  "Travel words": [
+    "lib/screens/travel_page.dart",
+    "lib/screens/travel_page.dart"
+  ],
+  "Situations": [
+    "lib/screens/travel_page.dart"
+  ],
+  "Quiz learned travel words": [
+    "lib/screens/travel_page.dart"
+  ],
+  "Travel practice": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "No expressions to practice": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "A little progress!": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Each answer is saved. Wrong answers enter your review list. Memorized is your own assessment, separate from quiz results.": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Retry missed expressions": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Back to vocabulary": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Choose the English meaning": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Listen and choose the meaning": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Choose the Korean expression": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Marked memorized": [
+    "lib/screens/travel_practice_page.dart"
+  ],
+  "Mark memorized": [
+    "lib/screens/travel_practice_page.dart",
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Your travel wordbook": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "${travelBasics.length} basics · ${book.saved.length} saved translations": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Open interpreter": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Saved expressions are machine translations you chose to keep. Verify important wording. Learning here is separate from the 28-stage path.": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Saved only": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Practice these expressions": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Meaning quiz": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Korean listening": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Expression practice": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "No expressions here yet": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Save a translation or choose another filter.": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "${word.en}\\n${book.state(word.id)['learned'] == true ? 'Learned' : 'Learning'}${book.state(word.id)['review'] == true ? ' · Needs review' : ''}${word.id.startsWith('saved:') ? '\\nSaved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}' : ''}": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Listen to ${word.ko}": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Review later": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Original category practice": [
+    "lib/screens/travel_vocabulary_page.dart"
+  ],
+  "Tap the microphone when you are ready.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Voice interpreter": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Translation unavailable": [
+    "lib/screens/voice_page.dart"
+  ],
+  "A translation API and secure backend are not configured. You can transcribe Korean or English below. No translated result will be generated.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Speech input language": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Korean → English (unavailable)": [
+    "lib/screens/voice_page.dart"
+  ],
+  "English → Korean (unavailable)": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Listen and repeat": [
+    "lib/screens/voice_page.dart"
+  ],
+  "This compares recognized text with the sentence. It does not measure pronunciation accuracy. Spacing and punctuation are ignored.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Practice word": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Listen first": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Microphone audio may be processed by your device’s speech provider. Internet and permission may be required.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Preparing…": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Start microphone": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Recognized text": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Your speech will appear here.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "The recognized text matches the target sentence.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "The recognized text differs. Listen again and try once more.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Target: ${w.example}": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Unavailable — no translation service connected.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "For essential phrases, use a lesson or the emergency phrasebook.": [
+    "lib/screens/voice_page.dart"
+  ],
+  "Android only": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Downloading ${language == TranslateLanguage.korean ? 'Korean' : 'English'} model over Wi-Fi…": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Model download failed": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Translating on this device…": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Empty translation": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Enter 1–1000 characters.": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Translation unavailable — requires the Android app. Web and other platforms are not supported.": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Checking language models…": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Translated on device. Machine translation may contain mistakes.": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.": [
+    "lib/translation/translation_service.dart"
+  ],
+  "Please help me": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Please speak slowly": [
+    "lib/travel/travel_store.dart"
+  ],
+  "cheoncheonhi malhae juseyo": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Please speak slowly.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "I will pay by card": [
+    "lib/travel/travel_store.dart"
+  ],
+  "kadeuro gyeoljehalgeyo": [
+    "lib/travel/travel_store.dart"
+  ],
+  "I will pay by card.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "I would like to go to the airport": [
+    "lib/travel/travel_store.dart"
+  ],
+  "gonghange gago sipeoyo": [
+    "lib/travel/travel_store.dart"
+  ],
+  "I would like to go to the airport.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Saved translations": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Invalid record type": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Unknown version": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Invalid phrase": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Duplicate phrase": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Invalid state": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Travel records could not be read. Existing data is preserved; saving is disabled.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Save failed": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Could not save travel records. Please retry.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "Could not save travel records.": [
+    "lib/travel/travel_store.dart"
+  ],
+  "All fields": [
+    "lib/widgets/cozy_widgets.dart"
+  ],
+  "Preparing Korean audio": [
+    "lib/widgets/korean_audio_button.dart"
+  ],
+  "Stop Korean audio": [
+    "lib/widgets/korean_audio_button.dart"
+  ],
+  "AI sign example. Korean text: ${card.ko}": [
+    "lib/widgets/sign_photo.dart"
+  ],
+  "Photo unavailable": [
+    "lib/widgets/sign_photo.dart"
+  ],
+  "AI SIGN EXAMPLE": [
+    "lib/widgets/sign_photo.dart"
+  ],
+  "Powered by Google Translate": [
+    "lib/widgets/translation_credit.dart"
+  ],
+  "Ganpan Interpreter": [
+    "lib/widgets/translation_credit.dart"
+  ],
+  "On-device translation": [
+    "lib/widgets/translation_credit.dart"
+  ],
+  "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.": [
+    "lib/widgets/translation_credit.dart"
+  ],
+  "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.": [
+    "lib/widgets/translation_credit.dart"
+  ]
+}

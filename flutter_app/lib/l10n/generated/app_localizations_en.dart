@@ -1,0 +1,1910 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get m000 => 'Restaurant';
+
+  @override
+  String get m001 => 'Transport';
+
+  @override
+  String get m002 => 'Stay';
+
+  @override
+  String get m003 => 'Shopping';
+
+  @override
+  String get m004 => 'Sightseeing';
+
+  @override
+  String get m005 => 'Everyday';
+
+  @override
+  String get m006 => 'Coffee';
+
+  @override
+  String get m007 => 'One coffee, please.';
+
+  @override
+  String get m008 => 'Takeaway / to go';
+
+  @override
+  String get m009 => 'To go, please.';
+
+  @override
+  String get m010 => 'Gimbap';
+
+  @override
+  String get m011 => 'One gimbap, please.';
+
+  @override
+  String get m012 => 'Menu';
+
+  @override
+  String get m013 => 'Could I see the menu?';
+
+  @override
+  String get m014 => 'Water';
+
+  @override
+  String get m015 => 'Some water, please.';
+
+  @override
+  String get m016 => 'Exit';
+
+  @override
+  String get m017 => 'Where is the exit?';
+
+  @override
+  String get m018 => 'Parking';
+
+  @override
+  String get m019 => 'Can I park here?';
+
+  @override
+  String get m020 => 'Subway';
+
+  @override
+  String get m021 => 'Where is the subway station?';
+
+  @override
+  String get m022 => 'Ticket';
+
+  @override
+  String get m023 => 'One ticket, please.';
+
+  @override
+  String get m024 => 'Reservation';
+
+  @override
+  String get m025 => 'I have a reservation.';
+
+  @override
+  String get m026 => 'Room';
+
+  @override
+  String get m027 => 'Do you have a room available?';
+
+  @override
+  String get m028 => 'Luggage';
+
+  @override
+  String get m029 => 'Could I leave my luggage here?';
+
+  @override
+  String get m030 => 'Key';
+
+  @override
+  String get m031 => 'I lost my key.';
+
+  @override
+  String get m032 => 'Pharmacy';
+
+  @override
+  String get m033 => 'Is there a pharmacy nearby?';
+
+  @override
+  String get m034 => 'Open for business';
+
+  @override
+  String get m035 => 'We are open now.';
+
+  @override
+  String get m036 => 'Convenience store';
+
+  @override
+  String get m037 => 'I am going to the convenience store.';
+
+  @override
+  String get m038 => 'Payment / checkout';
+
+  @override
+  String get m039 => 'I would like to pay, please.';
+
+  @override
+  String get m040 => 'Price';
+
+  @override
+  String get m041 => 'How much is it?';
+
+  @override
+  String get m042 => 'Entrance';
+
+  @override
+  String get m043 => 'Where is the entrance?';
+
+  @override
+  String get m044 => 'Photo';
+
+  @override
+  String get m045 => 'May I take a photo?';
+
+  @override
+  String get m046 => 'Museum';
+
+  @override
+  String get m047 => 'I would like to go to the museum.';
+
+  @override
+  String get m048 => 'Map';
+
+  @override
+  String get m049 => 'Could I see a map?';
+
+  @override
+  String get m050 => 'Hello';
+
+  @override
+  String get m051 => 'Hello.';
+
+  @override
+  String get m052 => 'Thank you';
+
+  @override
+  String get m053 => 'Thank you.';
+
+  @override
+  String get m054 => 'I am sorry';
+
+  @override
+  String get m055 => 'I am sorry.';
+
+  @override
+  String get m056 => 'Restroom';
+
+  @override
+  String get m057 => 'Where is the restroom?';
+
+  @override
+  String get m059 =>
+      'Saved data could not be read. Original data is preserved. Saving is paused; use Settings to confirm a fresh start.';
+
+  @override
+  String get m062 => 'Not learned';
+
+  @override
+  String get m063 => 'Review needed · due now';
+
+  @override
+  String get m064 => 'Review due';
+
+  @override
+  String get m065 => 'Review needed · due in 10 min';
+
+  @override
+  String get m066 => 'Review completed';
+
+  @override
+  String get m067 => 'Review scheduled';
+
+  @override
+  String get m068 => 'Marked as known';
+
+  @override
+  String get m071 => 'Learn a card first';
+
+  @override
+  String get m073 => 'Could not save. Keep the app open and try again.';
+
+  @override
+  String get m074 => 'Ganpan · Korean, around you';
+
+  @override
+  String get m075 => 'Korean audio uses your device voice.';
+
+  @override
+  String get m077 => 'Nothing to read. Choose a Korean word or sentence.';
+
+  @override
+  String get m078 => 'Preparing Korean audio…';
+
+  @override
+  String get m079 => 'Preparing English audio…';
+
+  @override
+  String get m080 => 'Korean';
+
+  @override
+  String get m081 => 'English';
+
+  @override
+  String m082(String p0) {
+    return '$p0 voice is unavailable. Add a $p0 system voice, reopen the browser and retry. Listening lessons also offer Show text.';
+  }
+
+  @override
+  String m083(String p0) {
+    return '$p0 voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install $p0 voice data, then retry.';
+  }
+
+  @override
+  String m087(String p0) {
+    return 'Playing $p0 audio. Tap the same Listen button to stop.';
+  }
+
+  @override
+  String get m088 => 'Audio finished.';
+
+  @override
+  String get m089 => 'Audio stopped.';
+
+  @override
+  String m090(String p0) {
+    return 'Voice playback failed. Check $p0 voice data and media volume, then retry.';
+  }
+
+  @override
+  String m091(String p0) {
+    return 'Voice playback could not start. Check the device TTS engine and $p0 voice data, then retry.';
+  }
+
+  @override
+  String m092(String p0) {
+    return '$p0 voice requested. Tap the same Listen button to stop.';
+  }
+
+  @override
+  String get m093 => 'Voice playback failed to finish. Please retry.';
+
+  @override
+  String m094(String p0) {
+    return 'Text-to-speech is unavailable on this device. Check the TTS engine and $p0 voice data, then retry.';
+  }
+
+  @override
+  String get m095 => 'Checking microphone and speech recognition…';
+
+  @override
+  String get m096 => 'No speech recognized. Try again in a quiet place.';
+
+  @override
+  String get m097 => 'Recognition complete.';
+
+  @override
+  String get m098 =>
+      'Microphone permission denied. Enable it in device settings.';
+
+  @override
+  String m099(String p0) {
+    return 'Speech recognition failed ($p0). Check your connection and try again.';
+  }
+
+  @override
+  String get m100 =>
+      'Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.';
+
+  @override
+  String get m101 =>
+      'The selected recognition language is not installed on this device.';
+
+  @override
+  String get m102 => 'Listening… Speak a short phrase.';
+
+  @override
+  String get m103 => 'No speech recognized. Please try again.';
+
+  @override
+  String get m104 =>
+      'Speech recognition could not start. Check permissions, device support and network.';
+
+  @override
+  String get m105 => 'Audio and microphone stopped.';
+
+  @override
+  String get m106 => 'Your first day in Korea';
+
+  @override
+  String get m107 => 'Small signs. Big discoveries.';
+
+  @override
+  String get m108 =>
+      'From morning coffee to the subway exit. Ten words you will see around Korea.';
+
+  @override
+  String get m109 => 'Coffee, to go';
+
+  @override
+  String get m110 => 'Cafe essentials';
+
+  @override
+  String get m111 => 'Find your coffee and ask for your order to go.';
+
+  @override
+  String get m112 => 'Cafe';
+
+  @override
+  String get m113 => 'A taste of Korea';
+
+  @override
+  String get m114 => 'Food & restaurants';
+
+  @override
+  String get m115 => 'Recognize a gimbap shop and find the menu.';
+
+  @override
+  String get m116 => 'Food';
+
+  @override
+  String get m117 => 'Neighborhood essentials';
+
+  @override
+  String get m118 => 'Shopping & pharmacies';
+
+  @override
+  String get m119 => 'Spot a pharmacy and know whether a shop is open.';
+
+  @override
+  String get m120 => 'Everyday essentials';
+
+  @override
+  String get m121 => 'Convenience stores';
+
+  @override
+  String get m122 => 'Find a convenience store and recognize where to pay.';
+
+  @override
+  String get m123 => 'Convenience';
+
+  @override
+  String get m124 => 'Find your way';
+
+  @override
+  String get m125 => 'Transport & street';
+
+  @override
+  String get m126 => 'Recognize exits and parking signs.';
+
+  @override
+  String get m128 => 'A neighborhood café';
+
+  @override
+  String get m129 =>
+      'Look for this word when you need a coffee stop. Often paired with the name of the café.';
+
+  @override
+  String get m130 => 'On the café window';
+
+  @override
+  String get m131 =>
+      'On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.';
+
+  @override
+  String get m132 => 'A small food shop';
+
+  @override
+  String get m133 =>
+      'A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.';
+
+  @override
+  String get m134 => 'Outside a restaurant';
+
+  @override
+  String get m135 =>
+      'A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.';
+
+  @override
+  String get m136 => 'A green pharmacy sign';
+
+  @override
+  String get m137 =>
+      '약 means medicine. The green cross is a common visual clue for a pharmacy.';
+
+  @override
+  String get m138 => 'A shop window';
+
+  @override
+  String get m139 =>
+      'The business is currently open. 중 means an activity is in progress.';
+
+  @override
+  String get m140 => 'I’m going to the convenience store.';
+
+  @override
+  String get m141 => 'An everyday convenience store';
+
+  @override
+  String get m142 =>
+      'A small store for snacks, drinks and daily essentials. Many are open late or around the clock.';
+
+  @override
+  String get m143 => 'I’d like to pay, please.';
+
+  @override
+  String get m144 => 'At the checkout counter';
+
+  @override
+  String get m145 =>
+      'In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.';
+
+  @override
+  String get m146 => 'In a subway station';
+
+  @override
+  String get m147 =>
+      'Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.';
+
+  @override
+  String get m148 => 'At a parking entrance';
+
+  @override
+  String get m149 =>
+      '주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.';
+
+  @override
+  String get m156 => 'Food & Cafe';
+
+  @override
+  String get m157 => 'Order a little Korean, every day.';
+
+  @override
+  String get m158 => 'Transportation';
+
+  @override
+  String get m159 => 'Find your way around Korea.';
+
+  @override
+  String get m160 => 'Read the signs and pay with confidence.';
+
+  @override
+  String get m161 => 'Everyday Places';
+
+  @override
+  String get m162 => 'Recognize useful places nearby.';
+
+  @override
+  String get m163 => 'Travel & Accommodation';
+
+  @override
+  String get m164 => 'Explore, check in and settle in.';
+
+  @override
+  String get m165 => 'Daily Expressions';
+
+  @override
+  String get m166 => 'Small phrases for everyday connections.';
+
+  @override
+  String m167(String p0) {
+    return 'What does this sign word mean? → $p0';
+  }
+
+  @override
+  String get m168 => 'Learn this word, then check its meaning.';
+
+  @override
+  String get m169 => 'Listen. Which English meaning matches?';
+
+  @override
+  String get m170 => 'Read the signs';
+
+  @override
+  String get m171 => 'Build your words';
+
+  @override
+  String get m172 => 'Listen closely';
+
+  @override
+  String get m173 => 'Complete the phrase';
+
+  @override
+  String get m174 => 'Field checkpoint';
+
+  @override
+  String m175(String p0) {
+    return '$p0 questions · 80% to pass';
+  }
+
+  @override
+  String get m176 => 'Good morning!';
+
+  @override
+  String get m177 => 'Good afternoon!';
+
+  @override
+  String get m178 => 'Good evening!';
+
+  @override
+  String m179(String p0) {
+    return 'Complete “$p0” with at least 80% to unlock this stage.';
+  }
+
+  @override
+  String get m180 => 'Your adventure continues';
+
+  @override
+  String get m181 => 'CHAPTER 01 · DISCOVER';
+
+  @override
+  String get m182 => 'Listen & put it together';
+
+  @override
+  String get m183 => 'Your learning field';
+
+  @override
+  String get m184 => 'Complete · play again';
+
+  @override
+  String get m185 => 'Tap for unlock info';
+
+  @override
+  String m186(String p0) {
+    return '$p0 little challenges';
+  }
+
+  @override
+  String m187(String p0, String p1, String p2) {
+    return 'Stage $p0. $p1. $p2';
+  }
+
+  @override
+  String get m188 => 'Tap for the unlock condition';
+
+  @override
+  String get m189 => 'Practice this stage again';
+
+  @override
+  String get m190 => 'Open stage';
+
+  @override
+  String get m198 =>
+      'Stage data could not be read. Original data is preserved; stage saving is paused. Your existing learning records are unaffected.';
+
+  @override
+  String get m199 =>
+      'Could not save stage progress. Keep the app open and try again.';
+
+  @override
+  String get m200 => 'Korean voice requested';
+
+  @override
+  String get m201 => 'Playing Korean audio';
+
+  @override
+  String get m202 => 'Stage result';
+
+  @override
+  String get m203 => 'Stage complete!';
+
+  @override
+  String get m204 => 'Keep going — try again';
+
+  @override
+  String m205(String p0) {
+    return 'Unlocked: $p0';
+  }
+
+  @override
+  String get m206 => 'You completed this field. Revisit any stage to practice.';
+
+  @override
+  String get m207 =>
+      '80% is needed to pass. Your completed stages stay unlocked.';
+
+  @override
+  String get m208 => 'Missed content is also available in Review.';
+
+  @override
+  String get m209 => 'Next stage';
+
+  @override
+  String get m210 => 'Practice again';
+
+  @override
+  String get m211 => 'Try again';
+
+  @override
+  String get m212 => 'Back to path';
+
+  @override
+  String get m213 => 'Ready to check';
+
+  @override
+  String get m214 => 'Listen in Korean';
+
+  @override
+  String get m215 =>
+      'Listen before answering, or choose the text alternative. Text is never revealed automatically.';
+
+  @override
+  String get m216 => 'Show text instead of audio';
+
+  @override
+  String m217(String p0) {
+    return 'Text alternative: $p0';
+  }
+
+  @override
+  String get m218 => 'Listen to completed sentence';
+
+  @override
+  String get m219 => 'Correct!';
+
+  @override
+  String m220(String p0) {
+    return 'Not quite. Correct answer: $p0';
+  }
+
+  @override
+  String get m221 => 'Saving…';
+
+  @override
+  String get m222 => 'Continue';
+
+  @override
+  String get m223 => 'Check answer';
+
+  @override
+  String get m224 => 'Around the station';
+
+  @override
+  String get m225 => 'A little trip through the city';
+
+  @override
+  String get m226 => 'Market-day discoveries';
+
+  @override
+  String get m227 => 'Small shops, useful words';
+
+  @override
+  String get m228 => 'Our little neighborhood';
+
+  @override
+  String get m229 => 'Find the places you need';
+
+  @override
+  String get m230 => 'A new corner of Korea';
+
+  @override
+  String get m231 => 'Check in, then explore';
+
+  @override
+  String get m232 => 'Hello, neighbor!';
+
+  @override
+  String get m233 => 'Every conversation starts small';
+
+  @override
+  String get m234 => 'A stroll down café lane';
+
+  @override
+  String get m235 => 'Good food. A few new words.';
+
+  @override
+  String get m236 => 'Hi!';
+
+  @override
+  String get m237 => 'Hi';
+
+  @override
+  String get m238 => 'A little sign discovery';
+
+  @override
+  String get m239 => 'Inside your wordbook';
+
+  @override
+  String m240(String p0) {
+    return 'Sign focus · $p0';
+  }
+
+  @override
+  String get m241 => 'Try it in a sentence';
+
+  @override
+  String get m242 => 'Listen to sentence';
+
+  @override
+  String get m243 => 'Listen';
+
+  @override
+  String get m244 => 'MY COLLECTION';
+
+  @override
+  String get m245 => 'Little discoveries';
+
+  @override
+  String m246(String p0, String p1, String p2) {
+    return '$p0 / $p1 signs learned · $p2 words & signs collected';
+  }
+
+  @override
+  String get m247 => 'Free practice decks';
+
+  @override
+  String get m248 => 'Learned content only';
+
+  @override
+  String get m249 => 'A page waiting for discoveries';
+
+  @override
+  String get m250 => 'Finish a lesson to collect your first Korean words.';
+
+  @override
+  String get m251 => 'Explore all content';
+
+  @override
+  String get m252 => 'Sign discoveries';
+
+  @override
+  String get m253 => 'Your wordbook';
+
+  @override
+  String get m254 => 'Not learned · explore this field';
+
+  @override
+  String get m255 => 'Explore this sign';
+
+  @override
+  String get m256 => 'Needs review';
+
+  @override
+  String get m257 => 'Learned';
+
+  @override
+  String get m258 => 'Free practice';
+
+  @override
+  String get m259 => 'Practice your way';
+
+  @override
+  String get m260 => 'Photo cards, swipe judgments and five-second Undo.';
+
+  @override
+  String get m261 => 'Continue free practice';
+
+  @override
+  String m262(String p0) {
+    return 'Start $p0-card lesson';
+  }
+
+  @override
+  String m263(String p0) {
+    return '$p0 signs · offline examples';
+  }
+
+  @override
+  String m264(String p0, String p1) {
+    return '$p0 / $p1 marked as known';
+  }
+
+  @override
+  String get m265 => 'Words you’ll recognize';
+
+  @override
+  String get m266 => 'Sign quiz';
+
+  @override
+  String get m267 => 'Quiz learned signs';
+
+  @override
+  String m268(String p0) {
+    return 'You are about to open the phone dialer for $p0 in Korea. Confirm the number before calling.';
+  }
+
+  @override
+  String get m269 => 'Cancel';
+
+  @override
+  String m270(String p0) {
+    return 'Open dialer · $p0';
+  }
+
+  @override
+  String m271(String p0) {
+    return 'No phone dialer available. Dial $p0 manually in Korea.';
+  }
+
+  @override
+  String m272(String p0) {
+    return 'Cannot open a phone dialer. Dial $p0 manually in Korea.';
+  }
+
+  @override
+  String get m273 => 'Emergency help';
+
+  @override
+  String get m274 => 'Emergency numbers in Korea';
+
+  @override
+  String get m275 =>
+      'Emergency numbers in South Korea. When connected, say “English please” or “Interpreter please”.';
+
+  @override
+  String get m276 => 'Police';
+
+  @override
+  String get m277 => 'Fire & ambulance';
+
+  @override
+  String get m278 => 'Show or speak these phrases';
+
+  @override
+  String get m279 => 'Please help me.';
+
+  @override
+  String get m280 => 'Please call the police.';
+
+  @override
+  String get m281 => 'Please call an ambulance.';
+
+  @override
+  String get m282 => 'I am hurt / sick.';
+
+  @override
+  String get m283 => 'I cannot speak Korean.';
+
+  @override
+  String get m284 => 'I need an English interpreter.';
+
+  @override
+  String get m285 => 'Play Korean';
+
+  @override
+  String get m286 =>
+      'Source: Korea Tourism Organization · VISITKOREA. Phone calls require a supported device and service.';
+
+  @override
+  String get m287 => 'A LITTLE KOREAN, EVERY DAY';
+
+  @override
+  String get m288 => 'Ready for another little discovery?';
+
+  @override
+  String get m289 => 'YOUR CURRENT FIELD';
+
+  @override
+  String get m290 => 'All stages complete';
+
+  @override
+  String m291(String p0, String p1, String p2) {
+    return 'Stage $p0 / $p1 · $p2';
+  }
+
+  @override
+  String m292(String p0, String p1, String p2) {
+    return '$p0 / $p1 stages complete · $p2%';
+  }
+
+  @override
+  String get m293 => 'Continue learning';
+
+  @override
+  String get m294 => 'My Vocabulary';
+
+  @override
+  String get m295 => 'See all';
+
+  @override
+  String get m296 => 'Your first words are waiting';
+
+  @override
+  String m297(String p0) {
+    return 'Finish a lesson in $p0 to start your own little wordbook.';
+  }
+
+  @override
+  String get m298 => 'Start your first lesson';
+
+  @override
+  String m299(String p0) {
+    return 'Listen to $p0';
+  }
+
+  @override
+  String get m300 => 'Today, at your pace';
+
+  @override
+  String get m301 => 'Questions answered';
+
+  @override
+  String get m302 => 'Stages passed';
+
+  @override
+  String get m303 => 'Ready for review';
+
+  @override
+  String get m304 =>
+      'Dated answers only. Older records do not include answer or completion times.';
+
+  @override
+  String get m305 =>
+      'Based on dated answers and stage results, using your device’s local date.';
+
+  @override
+  String get m306 => 'A small step is a lovely start today.';
+
+  @override
+  String get m307 => 'A little review';
+
+  @override
+  String get m308 => 'All caught up!';
+
+  @override
+  String m309(String p0, String p1) {
+    return '$p0 $p1 to remember';
+  }
+
+  @override
+  String get m310 => 'Your next review will be here when it is time.';
+
+  @override
+  String get m311 => 'A quick revisit helps these discoveries stay with you.';
+
+  @override
+  String get m312 => 'View review';
+
+  @override
+  String get m313 => 'Review now';
+
+  @override
+  String get m314 => 'Saved in Travel Vocabulary.';
+
+  @override
+  String get m315 => 'Already in Travel Vocabulary.';
+
+  @override
+  String get m316 => 'Could not save. Please retry.';
+
+  @override
+  String get m317 => 'Interpreter';
+
+  @override
+  String get m318 => 'About translation';
+
+  @override
+  String get m319 => 'WORDS FOR YOUR JOURNEY';
+
+  @override
+  String get m320 => 'A little understanding';
+
+  @override
+  String get m321 => 'Korean ↔ English';
+
+  @override
+  String get m322 =>
+      'First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.';
+
+  @override
+  String get m323 =>
+      'Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.';
+
+  @override
+  String get m324 => 'Korean → English';
+
+  @override
+  String get m325 => 'English → Korean';
+
+  @override
+  String get m326 => 'Switch languages';
+
+  @override
+  String get m327 => 'Korean text';
+
+  @override
+  String get m328 => 'English text';
+
+  @override
+  String get m329 => 'Stop microphone';
+
+  @override
+  String get m330 => 'Voice input';
+
+  @override
+  String get m331 => 'Use recognized text';
+
+  @override
+  String m332(String p0) {
+    return 'Recognized: $p0';
+  }
+
+  @override
+  String get m333 =>
+      'Microphone input uses your device speech provider and may require permission and internet.';
+
+  @override
+  String get m334 => 'Preparing / translating…';
+
+  @override
+  String get m335 => 'Translate with Google';
+
+  @override
+  String get m336 => 'Translation';
+
+  @override
+  String get m337 => 'Save expression';
+
+  @override
+  String get m338 => 'Read translation';
+
+  @override
+  String get m339 => 'Translation copied.';
+
+  @override
+  String get m340 => 'Copy failed. Select the translation to copy manually.';
+
+  @override
+  String get m341 => 'Copy';
+
+  @override
+  String get m342 => 'All';
+
+  @override
+  String get m343 => 'A LITTLE REFRESH';
+
+  @override
+  String get m344 => 'Time to remember';
+
+  @override
+  String m345(String p0, String p1) {
+    return '$p0 due today · $p1 marked for review';
+  }
+
+  @override
+  String get m346 => 'Your next review will find you';
+
+  @override
+  String get m347 =>
+      'Nothing to review yet. Learn a sign to start your review schedule.';
+
+  @override
+  String get m348 => 'You’re caught up!';
+
+  @override
+  String m349(String p0, String p1) {
+    return '$p0 little $p1 to revisit';
+  }
+
+  @override
+  String get m350 => 'Browse your upcoming reviews, or enjoy a new lesson.';
+
+  @override
+  String get m351 => 'Review';
+
+  @override
+  String get m352 => 'Start review';
+
+  @override
+  String get m353 => 'Your review shelf';
+
+  @override
+  String get m354 => 'Ready';
+
+  @override
+  String get m355 => 'All learned';
+
+  @override
+  String get m356 => 'All content';
+
+  @override
+  String get m357 => 'Signs';
+
+  @override
+  String get m358 => 'Words';
+
+  @override
+  String get m359 => 'More filters';
+
+  @override
+  String get m360 => 'Category';
+
+  @override
+  String get m361 => 'A clear little shelf';
+
+  @override
+  String get m362 =>
+      'No cards match these filters. Try All learned for your upcoming reviews.';
+
+  @override
+  String get m363 => 'Signs to revisit';
+
+  @override
+  String get m364 => 'Words to remember';
+
+  @override
+  String get m365 => 'Review quiz';
+
+  @override
+  String get m366 => 'Quiz these words';
+
+  @override
+  String get m367 => 'How review works';
+
+  @override
+  String get m368 =>
+      'Known cards return after 1, 3, 7, 14 and 30 days. Review again schedules a card within 10 minutes or at your next launch. Quiz results stay separate from your self-assessment.';
+
+  @override
+  String get m369 => 'Learning overview';
+
+  @override
+  String get m370 => 'Need review';
+
+  @override
+  String get m371 => 'Today';
+
+  @override
+  String get m372 => 'Quiz accuracy';
+
+  @override
+  String get m373 => 'No quiz results yet';
+
+  @override
+  String m374(String p0, String p1, String p2) {
+    return '$p0% · $p1 / $p2 correct';
+  }
+
+  @override
+  String get m375 => 'Self-assessment and quiz accuracy are separate measures.';
+
+  @override
+  String get m376 => 'The last 7 days';
+
+  @override
+  String m377(String p0, String p1, String p2) {
+    return '$p0/$p1: $p2 cards';
+  }
+
+  @override
+  String get m378 => 'Your learning diary';
+
+  @override
+  String get m379 => 'Recent learning';
+
+  @override
+  String m380(String p0) {
+    return '$p0 recorded activities';
+  }
+
+  @override
+  String get m381 => 'Your first learning activity will appear here.';
+
+  @override
+  String get m384 => 'Recent quizzes';
+
+  @override
+  String get m385 => 'Your quiz results will appear here.';
+
+  @override
+  String get m386 => 'By situation';
+
+  @override
+  String m387(String p0, String p1) {
+    return '$p0 signs · $p1 known';
+  }
+
+  @override
+  String m388(String p0, String p1) {
+    return '$p0 of $p1 completed';
+  }
+
+  @override
+  String get m389 => 'Start learning';
+
+  @override
+  String m390(String p0, String p1) {
+    return 'Question $p0 / $p1';
+  }
+
+  @override
+  String get m391 => 'Sign lesson';
+
+  @override
+  String get m392 => 'Save and exit';
+
+  @override
+  String get m393 => 'Lesson complete';
+
+  @override
+  String get m394 => 'Practice this sentence';
+
+  @override
+  String get m395 => 'Review again';
+
+  @override
+  String get m396 => 'I know';
+
+  @override
+  String get m397 => 'I know this';
+
+  @override
+  String get m398 => 'Judgment saved · 5s to undo';
+
+  @override
+  String get m399 => 'Undo';
+
+  @override
+  String get m400 => 'No cards in this lesson.';
+
+  @override
+  String get m401 => 'A little win today.';
+
+  @override
+  String m402(String p0) {
+    return '$p0 cards practiced';
+  }
+
+  @override
+  String m403(String p0) {
+    return '$p0 to review';
+  }
+
+  @override
+  String get m404 => 'Done';
+
+  @override
+  String get m405 => 'A little memory check';
+
+  @override
+  String get m406 => 'A word for your journey';
+
+  @override
+  String get m407 => 'I KNOW →';
+
+  @override
+  String get m408 => '← REVIEW AGAIN';
+
+  @override
+  String get m409 => 'Listen to word';
+
+  @override
+  String get m410 => 'Try saying';
+
+  @override
+  String get m411 => 'Reveal meaning';
+
+  @override
+  String get m412 => 'Swipe right to remember · left to review';
+
+  @override
+  String get m413 => 'Word quiz';
+
+  @override
+  String get m414 =>
+      'Learn a card first, then return to quiz the meanings you have practiced.';
+
+  @override
+  String get m415 => 'Retry missed questions';
+
+  @override
+  String get m416 => 'This saved quiz is unavailable.';
+
+  @override
+  String get m417 =>
+      'Quiz result saved separately from self-assessment. Missed cards need review. A correct retry schedules a later review; it does not permanently mark a card as known.';
+
+  @override
+  String m418(String p0, String p1) {
+    return 'QUESTION $p0 / $p1';
+  }
+
+  @override
+  String get m419 => 'What does this sign or word mean?';
+
+  @override
+  String m420(String p0) {
+    return 'Not quite. Correct answer: $p0';
+  }
+
+  @override
+  String get m421 => 'See results';
+
+  @override
+  String get m422 => 'Next question';
+
+  @override
+  String get m423 =>
+      'Your question order and answers are saved. You can continue from Home.';
+
+  @override
+  String get m424 => 'Settings';
+
+  @override
+  String get m425 => 'Reset learning data?';
+
+  @override
+  String get m426 =>
+      'This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.';
+
+  @override
+  String get m427 => 'Reset learning data';
+
+  @override
+  String get m428 => 'Make it yours';
+
+  @override
+  String get m429 => 'A comfortable pace for your Korean journey.';
+
+  @override
+  String get m430 => 'Learning';
+
+  @override
+  String get m431 => 'Romanization';
+
+  @override
+  String get m432 => 'Reading hints after revealing a meaning';
+
+  @override
+  String get m433 => 'Daily goal';
+
+  @override
+  String get m434 => 'Voice';
+
+  @override
+  String get m435 => 'Korean voice speed';
+
+  @override
+  String m436(String p0) {
+    return '$p0× learning speed';
+  }
+
+  @override
+  String get m437 => 'Slow';
+
+  @override
+  String get m438 => 'Normal';
+
+  @override
+  String get m439 => 'Fast';
+
+  @override
+  String get m440 => 'Preview Korean voice';
+
+  @override
+  String get m441 => 'Interests';
+
+  @override
+  String get m442 => 'Comfort';
+
+  @override
+  String get m443 => 'Reduce motion';
+
+  @override
+  String get m444 => 'Simpler card transitions';
+
+  @override
+  String get m445 => 'About Ganpan';
+
+  @override
+  String get m446 =>
+      'Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.';
+
+  @override
+  String get m447 => 'Korean ↔ English · On-device translation on Android';
+
+  @override
+  String get m448 =>
+      'Stored data needs recovery. Confirm a fresh start to enable saving.';
+
+  @override
+  String get m449 =>
+      'Resets card records only. Stage progress and preferences are retained.';
+
+  @override
+  String get m450 => 'Korean ↔ English · Android on-device';
+
+  @override
+  String get m451 => 'Travel Vocabulary';
+
+  @override
+  String get m452 => '30 basics and your saved expressions';
+
+  @override
+  String get m453 => 'Free practice outside the learning path';
+
+  @override
+  String get m454 => 'Recognition comparison';
+
+  @override
+  String get m455 => 'Listen, speak and compare the text';
+
+  @override
+  String get m456 => 'Retry missed stage questions';
+
+  @override
+  String m457(String p0, String p1) {
+    return '$p0 items to revisit · $p1';
+  }
+
+  @override
+  String get m458 => 'Reset stage progress?';
+
+  @override
+  String get m459 =>
+      'Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.';
+
+  @override
+  String get m460 => 'Reset stages';
+
+  @override
+  String get m461 => 'MY GANPAN';
+
+  @override
+  String get m462 => 'Your Korean journey';
+
+  @override
+  String get m463 => 'Little steps. Real discoveries. Saved on this device.';
+
+  @override
+  String m464(String p0, String p1) {
+    return '$p0 / $p1 stages complete';
+  }
+
+  @override
+  String m465(String p0, String p1) {
+    return '$p0 signs · $p1 travel words learned';
+  }
+
+  @override
+  String get m466 => 'Your learning path';
+
+  @override
+  String get m467 => 'Completed stages';
+
+  @override
+  String get m468 => 'Your first milestone is ahead';
+
+  @override
+  String get m469 => 'Pass a stage to see it in your journey.';
+
+  @override
+  String get m470 => 'Your toolkit';
+
+  @override
+  String get m471 => 'On this device';
+
+  @override
+  String get m472 =>
+      'AI sign examples · Local learning records · No account or cloud sync';
+
+  @override
+  String get m473 => 'Reset stage progress';
+
+  @override
+  String get m474 => 'Learn';
+
+  @override
+  String get m475 => 'Collection';
+
+  @override
+  String get m476 => 'My';
+
+  @override
+  String get m477 => 'My learning';
+
+  @override
+  String get m478 => 'Home';
+
+  @override
+  String get m479 => 'Travel words';
+
+  @override
+  String get m480 => 'Situations';
+
+  @override
+  String get m481 => 'Quiz learned travel words';
+
+  @override
+  String get m482 => 'Travel practice';
+
+  @override
+  String get m483 => 'No expressions to practice';
+
+  @override
+  String get m484 => 'A little progress!';
+
+  @override
+  String get m485 =>
+      'Each answer is saved. Wrong answers enter your review list. Memorized is your own assessment, separate from quiz results.';
+
+  @override
+  String get m486 => 'Retry missed expressions';
+
+  @override
+  String get m487 => 'Back to vocabulary';
+
+  @override
+  String get m488 => 'Choose the English meaning';
+
+  @override
+  String get m489 => 'Listen and choose the meaning';
+
+  @override
+  String get m490 => 'Choose the Korean expression';
+
+  @override
+  String get m491 => 'Marked memorized';
+
+  @override
+  String get m492 => 'Mark memorized';
+
+  @override
+  String get m493 => 'Your travel wordbook';
+
+  @override
+  String m494(String p0, String p1) {
+    return '$p0 basics · $p1 saved translations';
+  }
+
+  @override
+  String get m495 => 'Open interpreter';
+
+  @override
+  String get m496 =>
+      'Saved expressions are machine translations you chose to keep. Verify important wording. Learning here is separate from the 28-stage path.';
+
+  @override
+  String get m497 => 'Saved only';
+
+  @override
+  String get m498 => 'Practice these expressions';
+
+  @override
+  String get m499 => 'Meaning quiz';
+
+  @override
+  String get m500 => 'Korean listening';
+
+  @override
+  String get m501 => 'Expression practice';
+
+  @override
+  String get m502 => 'No expressions here yet';
+
+  @override
+  String get m503 => 'Save a translation or choose another filter.';
+
+  @override
+  String m505(String p0) {
+    return 'Listen to $p0';
+  }
+
+  @override
+  String get m506 => 'Review later';
+
+  @override
+  String get m507 => 'Original category practice';
+
+  @override
+  String get m508 => 'Tap the microphone when you are ready.';
+
+  @override
+  String get m509 => 'Voice interpreter';
+
+  @override
+  String get m510 => 'Translation unavailable';
+
+  @override
+  String get m511 =>
+      'A translation API and secure backend are not configured. You can transcribe Korean or English below. No translated result will be generated.';
+
+  @override
+  String get m512 => 'Speech input language';
+
+  @override
+  String get m513 => 'Korean → English (unavailable)';
+
+  @override
+  String get m514 => 'English → Korean (unavailable)';
+
+  @override
+  String get m515 => 'Listen and repeat';
+
+  @override
+  String get m516 =>
+      'This compares recognized text with the sentence. It does not measure pronunciation accuracy. Spacing and punctuation are ignored.';
+
+  @override
+  String get m517 => 'Practice word';
+
+  @override
+  String get m518 => 'Listen first';
+
+  @override
+  String get m519 =>
+      'Microphone audio may be processed by your device’s speech provider. Internet and permission may be required.';
+
+  @override
+  String get m520 => 'Preparing…';
+
+  @override
+  String get m521 => 'Start microphone';
+
+  @override
+  String get m522 => 'Recognized text';
+
+  @override
+  String get m523 => 'Your speech will appear here.';
+
+  @override
+  String get m524 => 'The recognized text matches the target sentence.';
+
+  @override
+  String get m525 =>
+      'The recognized text differs. Listen again and try once more.';
+
+  @override
+  String m526(String p0) {
+    return 'Target: $p0';
+  }
+
+  @override
+  String get m527 => 'Unavailable — no translation service connected.';
+
+  @override
+  String get m528 =>
+      'For essential phrases, use a lesson or the emergency phrasebook.';
+
+  @override
+  String get m529 => 'Android only';
+
+  @override
+  String m530(String p0) {
+    return 'Downloading $p0 model over Wi-Fi…';
+  }
+
+  @override
+  String get m532 => 'Translating on this device…';
+
+  @override
+  String get m534 => 'Enter 1–1000 characters.';
+
+  @override
+  String get m535 =>
+      'Translation unavailable — requires the Android app. Web and other platforms are not supported.';
+
+  @override
+  String get m536 => 'Checking language models…';
+
+  @override
+  String get m537 =>
+      'Translated on device. Machine translation may contain mistakes.';
+
+  @override
+  String get m538 =>
+      'Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.';
+
+  @override
+  String get m539 => 'Please help me';
+
+  @override
+  String get m540 => 'Please speak slowly';
+
+  @override
+  String get m542 => 'Please speak slowly.';
+
+  @override
+  String get m543 => 'I will pay by card';
+
+  @override
+  String get m545 => 'I will pay by card.';
+
+  @override
+  String get m546 => 'I would like to go to the airport';
+
+  @override
+  String get m548 => 'I would like to go to the airport.';
+
+  @override
+  String get m549 => 'Saved translations';
+
+  @override
+  String get m555 =>
+      'Travel records could not be read. Existing data is preserved; saving is disabled.';
+
+  @override
+  String get m557 => 'Could not save travel records. Please retry.';
+
+  @override
+  String get m558 => 'Could not save travel records.';
+
+  @override
+  String get m559 => 'All fields';
+
+  @override
+  String get m560 => 'Preparing Korean audio';
+
+  @override
+  String get m561 => 'Stop Korean audio';
+
+  @override
+  String m562(String p0) {
+    return 'AI sign example. Korean text: $p0';
+  }
+
+  @override
+  String get m563 => 'Photo unavailable';
+
+  @override
+  String get m564 => 'AI SIGN EXAMPLE';
+
+  @override
+  String get m565 => 'Powered by Google Translate';
+
+  @override
+  String get m566 => 'Ganpan Interpreter';
+
+  @override
+  String get m567 => 'On-device translation';
+
+  @override
+  String get m568 =>
+      'Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.';
+
+  @override
+  String get m569 =>
+      'Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.';
+
+  @override
+  String get m127 => 'Street';
+
+  @override
+  String get xa308a9a7de => 'BUS';
+
+  @override
+  String xa4baf2fca0(String p0) {
+    return 'next $p0';
+  }
+
+  @override
+  String get x1eccdd18dd => 'REVISIT';
+
+  @override
+  String get xff3dbb4248 => 'CONTINUE';
+
+  @override
+  String get x7196e7c29d => 'START';
+
+  @override
+  String xf31d169d42(String p0, String p1) {
+    return '$p0 / $p1 stages';
+  }
+
+  @override
+  String xcbc27cf12e(String p0) {
+    return '$p0 milestones';
+  }
+
+  @override
+  String xaed5f348ff(String p0) {
+    return '$p0 cards';
+  }
+
+  @override
+  String xd7d8262b09(String p0) {
+    return '$p0 items';
+  }
+
+  @override
+  String xe7fb629260(String p0) {
+    return '$p0 words';
+  }
+
+  @override
+  String x8d63c8636f(String p0) {
+    return '$p0 known';
+  }
+
+  @override
+  String x4cc68c3d94(String p0, String p1) {
+    return '$p0 signs · about $p1 min';
+  }
+
+  @override
+  String x0b68704153(String p0, String p1) {
+    return '$p0 sign · $p1 word';
+  }
+
+  @override
+  String x82bd422d6f(String p0, String p1) {
+    return '$p0 sign · $p1 words';
+  }
+
+  @override
+  String x035216cb98(String p0, String p1) {
+    return '$p0 signs · $p1 word';
+  }
+
+  @override
+  String xe22a963a5c(String p0, String p1) {
+    return '$p0 signs · $p1 words';
+  }
+
+  @override
+  String get x08c0455146 => '112 · Police';
+
+  @override
+  String get x9457b51248 => '119 · Fire & ambulance';
+
+  @override
+  String x13fde597a4(String p0) {
+    return '$p0 results';
+  }
+
+  @override
+  String x148785e164(String p0, String p1) {
+    return '$p0 / $p1 correct';
+  }
+
+  @override
+  String get x89b86ab0e6 => 'Language';
+
+  @override
+  String get x44fae7aa9e => 'Language could not be saved. Please retry.';
+
+  @override
+  String get x6f840f9af7 => 'Complete the Korean phrase.';
+
+  @override
+  String get xd670c2f759 => 'Correct answer';
+
+  @override
+  String get x1016fcb2b4 => 'Learning';
+
+  @override
+  String xee3995e4e5(String p0) {
+    return 'Saved $p0';
+  }
+
+  @override
+  String x0fc1616dd1(String p0, String p1) {
+    return '$p0 of $p1';
+  }
+
+  @override
+  String x3d348238cf(String p0, String p1) {
+    return '$p0 / $p1 complete';
+  }
+
+  @override
+  String x6207decc7c(String p0, String p1, String p2) {
+    return '$p0% · $p1 / $p2 correct';
+  }
+
+  @override
+  String get xadec79fd87 => 'locked';
+
+  @override
+  String get x7b231a50a4 => 'available';
+
+  @override
+  String get xa6cff91303 => 'inProgress';
+
+  @override
+  String get x231e564db4 => 'completed';
+
+  @override
+  String get x7dca5d4cdd => 'learn';
+
+  @override
+  String get x61e62b213a => 'review';
+
+  @override
+  String get xd501d3ec02 => 'quiz';
+}

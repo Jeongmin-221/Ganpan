@@ -1,3 +1,5 @@
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
@@ -15,7 +17,7 @@ Widget panel(Widget child, {Color color = Colors.white}) => Container(
 );
 Widget heading(String text) => Padding(
   padding: const EdgeInsets.only(top: 24, bottom: 12),
-  child: Text(
+  child: LText(
     text,
     style: const TextStyle(
       fontSize: 19,

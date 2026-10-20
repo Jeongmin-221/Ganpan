@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -13,7 +16,7 @@ class QuizPage extends StatefulWidget {
     super.key,
     required this.store,
     required this.items,
-    this.title = 'Word quiz',
+    this.title = UiMessages.m413,
     this.sessionId,
   });
   @override
@@ -38,7 +41,7 @@ class _QuizState extends State<QuizPage> {
       try {
         id = (await widget.store.beginQuiz(widget.items, widget.title)).id;
       } on ArgumentError {
-        error = 'Learn a card first, then return to quiz the meanings you have practiced.';
+        error = UiMessages.m414;
       }
     }
     if (mounted) setState(() => loading = false);
@@ -62,7 +65,7 @@ class _QuizState extends State<QuizPage> {
     if (busy) return;
     setState(() => busy = true);
     final missed = quiz!.missed.map((id) => cardFor(id)!).toList();
-    id = (await widget.store.beginQuiz(missed, 'Retry missed questions')).id;
+    id = (await widget.store.beginQuiz(missed, UiMessages.m415)).id;
     if (mounted) setState(() => busy = false);
   }
 
@@ -71,16 +74,16 @@ class _QuizState extends State<QuizPage> {
     final q = quiz;
     if (loading) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: GanpanAppBar(context: context, title: LText(widget.title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     if (q == null) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: GanpanAppBar(context: context, title: LText(widget.title)),
         body: Padding(
           padding: const EdgeInsets.all(24),
-          child: Text(error ?? 'This saved quiz is unavailable.'),
+          child: LText(error ?? UiMessages.m416),
         ),
       );
     }
@@ -89,14 +92,14 @@ class _QuizState extends State<QuizPage> {
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: GanpanAppBar(context: context, title: LText(widget.title)),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                if (widget.store.warning != null) Text(widget.store.warning!),
+                if (widget.store.warning != null) LText(widget.store.warning!),
                 if (q.completed) ...[
                   const Icon(
                     Icons.emoji_events_outlined,
@@ -104,7 +107,7 @@ class _QuizState extends State<QuizPage> {
                     color: Color(0xff2878c8),
                   ),
                   const SizedBox(height: 16),
-                  Text(
+                  LText(
                     '${q.correct} / ${q.ids.length} correct',
                     textAlign: TextAlign.center,
                     style: const TextStyle(
@@ -113,23 +116,21 @@ class _QuizState extends State<QuizPage> {
                     ),
                   ),
                   const SizedBox(height: 16),
-                  const Text(
-                    'Quiz result saved separately from self-assessment. Missed cards need review. A correct retry schedules a later review; it does not permanently mark a card as known.',
-                  ),
+                  const LText(UiMessages.m417),
                   const SizedBox(height: 20),
                   if (q.missed.isNotEmpty)
                     FilledButton(
                       onPressed: busy ? null : retry,
-                      child: const Text('Retry missed questions'),
+                      child: const LText(UiMessages.m415),
                     ),
                   const SizedBox(height: 12),
                   OutlinedButton(
                     onPressed: () =>
                         Navigator.popUntil(context, (route) => route.isFirst),
-                    child: const Text('Done'),
+                    child: const LText(UiMessages.m404),
                   ),
                 ] else ...[
-                  Text(
+                  LText(
                     'QUESTION ${q.index + 1} / ${q.ids.length}',
                     style: const TextStyle(
                       color: Color(0xff2878c8),
@@ -145,9 +146,9 @@ class _QuizState extends State<QuizPage> {
                       child: SignPhoto(card: c, height: 200),
                     ),
                   const SizedBox(height: 16),
-                  const Text('What does this sign or word mean?'),
+                  const LText(UiMessages.m419),
                   const SizedBox(height: 16),
-                  Text(
+                  LText(
                     c.ko,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
@@ -162,7 +163,8 @@ class _QuizState extends State<QuizPage> {
                       child: OutlinedButton(
                         style: OutlinedButton.styleFrom(
                           alignment: Alignment.centerLeft,
-                          backgroundColor: selected != null && o == c.en
+                          backgroundColor:
+                              selected != null && q.optionId(q.index, o) == c.id
                               ? const Color(0xffddf3e8)
                               : selected == o
                               ? const Color(0xffffe4df)
@@ -170,10 +172,10 @@ class _QuizState extends State<QuizPage> {
                         ),
                         onPressed: selected != null || busy
                             ? null
-                            : () => answer(o),
+                            : () => answer(q.optionId(q.index, o)),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: Text(
+                          child: LText(
                             o,
                             style: const TextStyle(color: Color(0xff17324d)),
                           ),
@@ -185,9 +187,9 @@ class _QuizState extends State<QuizPage> {
                     const SizedBox(height: 12),
                     Semantics(
                       liveRegion: true,
-                      child: Text(
-                        selected == c.en
-                            ? 'Correct!'
+                      child: LText(
+                        q.isCorrectAt(q.index)
+                            ? UiMessages.m219
                             : 'Not quite. Correct answer: ${c.en}',
                         style: const TextStyle(
                           fontSize: 18,
@@ -198,16 +200,16 @@ class _QuizState extends State<QuizPage> {
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: busy ? null : next,
-                      child: Text(
+                      child: LText(
                         q.index == q.ids.length - 1
-                            ? 'See results'
-                            : 'Next question',
+                            ? UiMessages.m421
+                            : UiMessages.m422,
                       ),
                     ),
                   ],
                   const SizedBox(height: 16),
-                  const Text(
-                    'Your question order and answers are saved. You can continue from Home.',
+                  const LText(
+                    UiMessages.m423,
                     style: TextStyle(fontSize: 12, color: Colors.blueGrey),
                   ),
                 ],

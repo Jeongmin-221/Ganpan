@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
@@ -40,11 +43,15 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
           .where(
             (w) =>
                 (!savedOnly || w.id.startsWith('saved:')) &&
-                (!reviewOnly || book.state(w.id)['review'] == true),
+                (!reviewOnly ||
+                    book.state(w.id)[UiMessages.x61e62b213a] == true),
           )
           .toList();
       return Scaffold(
-        appBar: AppBar(title: const Text('Travel Vocabulary')),
+        appBar: GanpanAppBar(
+          context: context,
+          title: const LText(UiMessages.m451),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -53,7 +60,7 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                 padding: const EdgeInsets.all(20),
                 children: [
                   CozyHeader(
-                    title: 'Your travel wordbook',
+                    title: UiMessages.m493,
                     subtitle:
                         '${travelBasics.length} basics · ${book.saved.length} saved translations',
                     art: 'book',
@@ -76,35 +83,33 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                       }
                     },
                     icon: const Icon(Icons.translate),
-                    label: const Text('Open interpreter'),
+                    label: const LText(UiMessages.m495),
                   ),
-                  const Text(
-                    'Saved expressions are machine translations you chose to keep. Verify important wording. Learning here is separate from the 28-stage path.',
-                  ),
+                  const LText(UiMessages.m496),
                   Wrap(
                     spacing: 8,
                     children: [
                       FilterChip(
-                        label: const Text('Saved only'),
+                        label: const LText(UiMessages.m497),
                         selected: savedOnly,
                         onSelected: (v) => setState(() => savedOnly = v),
                       ),
                       FilterChip(
-                        label: const Text('Needs review'),
+                        label: const LText(UiMessages.m256),
                         selected: reviewOnly,
                         onSelected: (v) => setState(() => reviewOnly = v),
                       ),
                     ],
                   ),
-                  const CozySection('Practice these expressions'),
+                  const CozySection(UiMessages.m498),
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: [
                       for (final entry in [
-                        (TravelExerciseType.meaning, 'Meaning quiz'),
-                        (TravelExerciseType.listening, 'Korean listening'),
-                        (TravelExerciseType.expression, 'Expression practice'),
+                        (TravelExerciseType.meaning, UiMessages.m499),
+                        (TravelExerciseType.listening, UiMessages.m500),
+                        (TravelExerciseType.expression, UiMessages.m501),
                       ])
                         OutlinedButton(
                           onPressed: cards.isEmpty
@@ -125,27 +130,37 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                   );
                                   if (mounted) setState(() {});
                                 },
-                          child: Text(entry.$2),
+                          child: LText(entry.$2),
                         ),
                     ],
                   ),
-                  if (book.warning != null) Text(book.warning!),
+                  if (book.warning != null) LText(book.warning!),
                   if (cards.isEmpty)
                     const CozyEmpty(
-                      title: 'No expressions here yet',
-                      message: 'Save a translation or choose another filter.',
+                      title: UiMessages.m502,
+                      message: UiMessages.m503,
                       art: 'book',
                     ),
                   for (final word in cards)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(word.ko),
+                      title: LText(word.ko),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            '${word.en}\n${book.state(word.id)['learned'] == true ? 'Learned' : 'Learning'}${book.state(word.id)['review'] == true ? ' · Needs review' : ''}${word.id.startsWith('saved:') ? '\nSaved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}' : ''}',
+                          LText(word.en, raw: word.id.startsWith('saved:')),
+                          LText(
+                            book.state(word.id)['learned'] == true
+                                ? UiMessages.m257
+                                : UiMessages.x1016fcb2b4,
                           ),
+                          if (book.state(word.id)[UiMessages.x61e62b213a] ==
+                              true)
+                            const LText(UiMessages.m256),
+                          if (word.id.startsWith('saved:'))
+                            LText(
+                              'Saved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}',
+                            ),
                           if (word.id.startsWith('saved:'))
                             const TranslationCredit(),
                         ],
@@ -167,11 +182,14 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Text(
+                                LText(
                                   word.ko,
                                   style: Theme.of(c).textTheme.headlineSmall,
                                 ),
-                                Text(word.en),
+                                LText(
+                                  word.en,
+                                  raw: word.id.startsWith('saved:'),
+                                ),
                                 if (word.id.startsWith('saved:'))
                                   const TranslationCredit(),
                                 KoreanAudioButton(
@@ -180,12 +198,15 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                 ),
                                 if (word.example.isNotEmpty &&
                                     word.example != word.ko) ...[
-                                  Text(word.example),
-                                  Text(word.translation),
+                                  LText(word.example),
+                                  LText(
+                                    word.translation,
+                                    raw: word.id.startsWith('saved:'),
+                                  ),
                                   KoreanAudioButton(
                                     voice: widget.voice,
                                     text: word.example,
-                                    label: 'Listen to sentence',
+                                    label: UiMessages.m242,
                                   ),
                                 ],
                                 FilledButton(
@@ -199,15 +220,14 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                     if (c.mounted && !ok) {
                                       ScaffoldMessenger.of(c).showSnackBar(
                                         SnackBar(
-                                          content: Text(
-                                            book.warning ??
-                                                'Could not save. Please retry.',
+                                          content: LText(
+                                            book.warning ?? UiMessages.m316,
                                           ),
                                         ),
                                       );
                                     }
                                   },
-                                  child: const Text('Mark memorized'),
+                                  child: const LText(UiMessages.m492),
                                 ),
                                 OutlinedButton(
                                   onPressed: () async {
@@ -220,17 +240,16 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                     if (c.mounted && !ok) {
                                       ScaffoldMessenger.of(c).showSnackBar(
                                         SnackBar(
-                                          content: Text(
-                                            book.warning ??
-                                                'Could not save. Please retry.',
+                                          content: LText(
+                                            book.warning ?? UiMessages.m316,
                                           ),
                                         ),
                                       );
                                     }
                                   },
-                                  child: const Text('Review later'),
+                                  child: const LText(UiMessages.m506),
                                 ),
-                                if (book.warning != null) Text(book.warning!),
+                                if (book.warning != null) LText(book.warning!),
                               ],
                             ),
                           ),
@@ -246,7 +265,7 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                             HomePage(store: widget.store, voice: widget.voice),
                       ),
                     ),
-                    child: const Text('Original category practice'),
+                    child: const LText(UiMessages.m507),
                   ),
                 ],
               ),

@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -26,7 +29,7 @@ class PhotoLesson extends StatefulWidget {
     required this.store,
     required this.voice,
     required this.items,
-    this.title = 'Sign lesson',
+    this.title = UiMessages.m391,
     this.mode = 'learn',
     this.sessionId,
   });
@@ -90,7 +93,10 @@ class _PhotoLessonState extends State<PhotoLesson> {
       reduce ? Duration.zero : const Duration(milliseconds: 180),
     );
     if (!mounted) return;
-    await widget.store.judgeSession(sessionId!, known ? 'known' : 'review');
+    await widget.store.judgeSession(
+      sessionId!,
+      known ? 'known' : 'review',
+    );
     if (!mounted) return;
     if (!reduce) HapticFeedback.selectionClick();
     if (cardScroll.hasClients) cardScroll.jumpTo(0);
@@ -133,32 +139,33 @@ class _PhotoLessonState extends State<PhotoLesson> {
     final duration = Duration(milliseconds: reduce ? 0 : 180);
     if (!ready) {
       return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
+        appBar: GanpanAppBar(context: context, title: LText(widget.title)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
     return PopScope(
       canPop: !busy,
       child: Scaffold(
-        appBar: AppBar(
+        appBar: GanpanAppBar(
+          context: context,
           leading: IconButton(
-            tooltip: 'Save and exit',
+            tooltip: ui(context, UiMessages.m392),
             onPressed: busy
                 ? null
                 : () => Navigator.popUntil(context, (route) => route.isFirst),
             icon: const Icon(Icons.close_rounded),
           ),
-          title: Text(
+          title: LText(
             empty
                 ? widget.title
                 : done
-                ? 'Lesson complete'
+                ? UiMessages.m393
                 : '${index + 1} of ${cards.length}',
           ),
           actions: [
             if (c != null)
               IconButton(
-                tooltip: 'Practice this sentence',
+                tooltip: ui(context, UiMessages.m394),
                 onPressed: busy
                     ? null
                     : () async {
@@ -213,7 +220,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                           child: OutlinedButton.icon(
                             onPressed: busy ? null : () => judge(false),
                             icon: const Icon(Icons.refresh, size: 20),
-                            label: const Text('Review again'),
+                            label: const LText(UiMessages.m395),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -221,7 +228,9 @@ class _PhotoLessonState extends State<PhotoLesson> {
                           child: FilledButton.icon(
                             onPressed: busy ? null : () => judge(true),
                             icon: const Icon(Icons.check_rounded, size: 20),
-                            label: Text(c.isSign ? 'I know' : 'I know this'),
+                            label: LText(
+                              c.isSign ? UiMessages.m396 : UiMessages.m397,
+                            ),
                           ),
                         ),
                       ],
@@ -246,14 +255,14 @@ class _PhotoLessonState extends State<PhotoLesson> {
                         child: Row(
                           children: [
                             const Expanded(
-                              child: Text(
-                                'Judgment saved · 5s to undo',
+                              child: LText(
+                                UiMessages.m398,
                                 style: TextStyle(fontSize: 13),
                               ),
                             ),
                             TextButton(
                               onPressed: busy ? null : undo,
-                              child: const Text('Undo'),
+                              child: const LText(UiMessages.m399),
                             ),
                           ],
                         ),
@@ -262,7 +271,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                   if (widget.store.warning != null)
                     Padding(
                       padding: const EdgeInsets.all(12),
-                      child: Text(
+                      child: LText(
                         widget.store.warning!,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
@@ -271,7 +280,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                     ),
                   Expanded(
                     child: empty
-                        ? const Center(child: Text('No cards in this lesson.'))
+                        ? const Center(child: LText(UiMessages.m400))
                         : done
                         ? ListView(
                             padding: const EdgeInsets.all(24),
@@ -283,15 +292,15 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                 color: Color(0xff2c7a55),
                               ),
                               const SizedBox(height: 20),
-                              Text(
-                                'A little win today.',
+                              LText(
+                                UiMessages.m401,
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context)
                                     .textTheme
                                     .headlineSmall,
                               ),
                               const SizedBox(height: 12),
-                              Text(
+                              LText(
                                 '${cards.length} cards practiced',
                                 textAlign: TextAlign.center,
                               ),
@@ -303,13 +312,13 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                 children: [
                                   Chip(
                                     avatar: const Icon(Icons.check, size: 18),
-                                    label: Text(
+                                    label: LText(
                                       '${session!.results.where((r) => r['result'] == 'known').length} known',
                                     ),
                                   ),
                                   Chip(
                                     avatar: const Icon(Icons.refresh, size: 18),
-                                    label: Text(
+                                    label: LText(
                                       '${session!.results.where((r) => r['result'] == 'review').length} to review',
                                     ),
                                   ),
@@ -322,7 +331,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                     context,
                                     (route) => route.isFirst,
                                   ),
-                                  child: const Text('Done'),
+                                  child: const LText(UiMessages.m404),
                                 ),
                               ),
                             ],
@@ -331,7 +340,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                             controller: cardScroll,
                             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
                             children: [
-                              Text(
+                              LText(
                                 c!.isSign ? c.context : c.category,
                                 style: Theme.of(context).textTheme.bodySmall,
                               ),
@@ -419,10 +428,12 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                     ),
                                                     const SizedBox(width: 12),
                                                     Expanded(
-                                                      child: Text(
-                                                        widget.mode == 'review'
-                                                            ? 'A little memory check'
-                                                            : 'A word for your journey',
+                                                      child: LText(
+                                                        widget.mode ==
+                                                                UiMessages
+                                                                    .x61e62b213a
+                                                            ? UiMessages.m405
+                                                            : UiMessages.m406,
                                                         style: Theme.of(context)
                                                             .textTheme
                                                             .labelLarge,
@@ -449,10 +460,10 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                       16,
                                                       0,
                                                     ),
-                                                child: Text(
+                                                child: LText(
                                                   drag > 0
-                                                      ? 'I KNOW →'
-                                                      : '← REVIEW AGAIN',
+                                                      ? UiMessages.m407
+                                                      : UiMessages.m408,
                                                   style: TextStyle(
                                                     fontWeight: FontWeight.w700,
                                                     color: drag > 0
@@ -474,7 +485,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                   Row(
                                                     children: [
                                                       Expanded(
-                                                        child: Text(
+                                                        child: LText(
                                                           c.ko,
                                                           style:
                                                               Theme.of(context)
@@ -485,7 +496,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                       KoreanAudioButton(
                                                         voice: widget.voice,
                                                         text: c.ko,
-                                                        label: 'Listen to word',
+                                                        label: UiMessages.m409,
                                                         iconOnly: true,
                                                       ),
                                                     ],
@@ -495,14 +506,14 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                             .store
                                                             .settings['roman'] ==
                                                         true)
-                                                      Text(
+                                                      LText(
                                                         c.roman,
                                                         style: Theme.of(context)
                                                             .textTheme
                                                             .bodySmall,
                                                       ),
                                                     const SizedBox(height: 12),
-                                                    Text(
+                                                    LText(
                                                       c.en,
                                                       style: Theme.of(context)
                                                           .textTheme
@@ -515,7 +526,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                       const SizedBox(
                                                         height: 12,
                                                       ),
-                                                      Text(c.note),
+                                                      LText(c.note),
                                                     ],
                                                     const SizedBox(height: 20),
                                                     DecoratedBox(
@@ -536,8 +547,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                               CrossAxisAlignment
                                                                   .start,
                                                           children: [
-                                                            Text(
-                                                              'Try saying',
+                                                            LText(
+                                                              UiMessages.m410,
                                                               style:
                                                                   Theme.of(
                                                                         context,
@@ -552,7 +563,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                             const SizedBox(
                                                               height: 8,
                                                             ),
-                                                            Text(
+                                                            LText(
                                                               c.example,
                                                               style:
                                                                   Theme.of(
@@ -564,7 +575,7 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                             const SizedBox(
                                                               height: 6,
                                                             ),
-                                                            Text(
+                                                            LText(
                                                               c.translation,
                                                               style:
                                                                   Theme.of(
@@ -577,7 +588,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                               voice:
                                                                   widget.voice,
                                                               text: c.example,
-                                                              label: 'Listen to sentence',
+                                                              label: UiMessages
+                                                                  .m242,
                                                             ),
                                                           ],
                                                         ),
@@ -597,8 +609,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                               .touch_app_outlined,
                                                           size: 20,
                                                         ),
-                                                        label: const Text(
-                                                          'Reveal meaning',
+                                                        label: const LText(
+                                                          UiMessages.m411,
                                                         ),
                                                       ),
                                                     ),
@@ -614,8 +626,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
                               ),
                               const SizedBox(height: 12),
                               if (!revealed)
-                                const Text(
-                                  'Swipe right to remember · left to review',
+                                const LText(
+                                  UiMessages.m412,
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
                                     fontSize: 12,
@@ -625,14 +637,12 @@ class _PhotoLessonState extends State<PhotoLesson> {
                               ListenableBuilder(
                                 listenable: widget.voice,
                                 builder: (_, _) =>
-                                    widget.voice.status ==
-                                            'Korean audio uses your device voice.' ||
-                                        widget.voice.status ==
-                                            'Audio and microphone stopped.'
+                                    widget.voice.status == UiMessages.m075 ||
+                                        widget.voice.status == UiMessages.m105
                                     ? const SizedBox.shrink()
                                     : Padding(
                                         padding: const EdgeInsets.only(top: 12),
-                                        child: Text(
+                                        child: LText(
                                           widget.voice.status,
                                           style: Theme.of(context)
                                               .textTheme

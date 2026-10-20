@@ -25,12 +25,19 @@ class StageAttempt {
   }) : answers = answers ?? {},
        answerDates = answerDates ?? {};
   LearningStage get stage => stageById(stageId);
-  int get correct =>
-      stage.questions.where((q) => answers[q.id] == q.answer).length;
+  int get correct => stage.questions
+      .where(
+        (q) =>
+            answers[q.id] != null && q.optionId(answers[q.id]!) == q.answerId,
+      )
+      .length;
   bool get passed =>
       finished && correct * 100 >= stage.questions.length * stage.passPercent;
   List<String> get missed => stage.questions
-      .where((q) => answers[q.id] != q.answer)
+      .where(
+        (q) =>
+            answers[q.id] == null || q.optionId(answers[q.id]!) != q.answerId,
+      )
       .map((q) => q.cardId)
       .toSet()
       .toList();
@@ -38,6 +45,10 @@ class StageAttempt {
     'id': id,
     'stage': stageId,
     'answers': answers,
+    'answerIds': {
+      for (final q in stage.questions)
+        if (answers[q.id] != null) q.id: q.optionId(answers[q.id]!),
+    },
     'index': index,
     'finished': finished,
     'synced': synced,
@@ -78,6 +89,20 @@ class StageAttempt {
     for (var i = 0; i < a.index; i++) {
       if (!a.answers.containsKey(questions[i].id)) {
         throw const FormatException('Missing prior answer');
+      }
+    }
+    if (j['answerIds'] != null) {
+      final ids = Map<String, String>.from(j['answerIds'] as Map);
+      if (ids.length != a.answers.length ||
+          ids.entries.any(
+            (e) => !questions.any(
+              (q) =>
+                  q.id == e.key &&
+                  a.answers[q.id] != null &&
+                  q.optionId(a.answers[q.id]!) == e.value,
+            ),
+          )) {
+        throw const FormatException('Invalid answer IDs');
       }
     }
     return a;
@@ -190,6 +215,10 @@ class PathStore extends ChangeNotifier {
       return false;
     }
     final q = a.stage.questions[a.index];
+    answer = q.options.firstWhere(
+      (o) => q.optionId(o) == answer,
+      orElse: () => answer,
+    );
     if (a.answers.containsKey(q.id) || !q.options.contains(answer)) {
       return false;
     }

@@ -1,3 +1,5 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
 import '../widgets/common.dart';
 import 'interpreter_page.dart';
 
@@ -30,7 +32,7 @@ class _VoiceState extends State<VoicePage> {
     super.initState();
     selected = widget.initialCard ?? allCards.first.id;
     widget.voice.transcript = '';
-    widget.voice.status = 'Tap the microphone when you are ready.';
+    widget.voice.status = UiMessages.m508;
   }
 
   @override
@@ -47,10 +49,9 @@ class _VoiceState extends State<VoicePage> {
       final voice = widget.voice;
       final w = cardFor(selected)!;
       return Scaffold(
-        appBar: AppBar(
-          title: Text(
-            widget.interpreter ? 'Voice interpreter' : 'Recognition comparison',
-          ),
+        appBar: GanpanAppBar(
+          context: context,
+          title: LText(widget.interpreter ? UiMessages.m509 : UiMessages.m454),
         ),
         body: Center(
           child: ConstrainedBox(
@@ -65,17 +66,15 @@ class _VoiceState extends State<VoicePage> {
                       children: [
                         Icon(Icons.info_outline, color: blue),
                         SizedBox(height: 12),
-                        Text(
-                          'Translation unavailable',
+                        LText(
+                          UiMessages.m510,
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                         SizedBox(height: 8),
-                        Text(
-                          'A translation API and secure backend are not configured. You can transcribe Korean or English below. No translated result will be generated.',
-                        ),
+                        LText(UiMessages.m511),
                       ],
                     ),
                   ),
@@ -83,17 +82,17 @@ class _VoiceState extends State<VoicePage> {
                   DropdownButtonFormField<String>(
                     initialValue: language,
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Speech input language',
+                    decoration: InputDecoration(
+                      labelText: ui(context, UiMessages.m512),
                     ),
                     items: const [
                       DropdownMenuItem(
                         value: 'ko',
-                        child: Text('Korean → English (unavailable)'),
+                        child: LText(UiMessages.m513),
                       ),
                       DropdownMenuItem(
                         value: 'en',
-                        child: Text('English → Korean (unavailable)'),
+                        child: LText(UiMessages.m514),
                       ),
                     ],
                     onChanged: voice.listening || voice.busy
@@ -107,8 +106,8 @@ class _VoiceState extends State<VoicePage> {
                           },
                   ),
                 ] else ...[
-                  const Text(
-                    'Listen and repeat',
+                  const LText(
+                    UiMessages.m515,
                     style: TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.w800,
@@ -116,21 +115,19 @@ class _VoiceState extends State<VoicePage> {
                     ),
                   ),
                   gap(),
-                  const Text(
-                    'This compares recognized text with the sentence. It does not measure pronunciation accuracy. Spacing and punctuation are ignored.',
-                  ),
+                  const LText(UiMessages.m516),
                   gap(),
                   DropdownButtonFormField<String>(
                     initialValue: selected,
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                      labelText: 'Practice word',
+                    decoration: InputDecoration(
+                      labelText: ui(context, UiMessages.m517),
                     ),
                     items: allCards
                         .map(
                           (w) => DropdownMenuItem(
                             value: w.id,
-                            child: Text(
+                            child: LText(
                               '${w.ko} · ${w.en}',
                               overflow: TextOverflow.ellipsis,
                             ),
@@ -151,7 +148,7 @@ class _VoiceState extends State<VoicePage> {
                   panel(
                     Column(
                       children: [
-                        Text(
+                        LText(
                           w.example,
                           style: const TextStyle(
                             fontSize: 26,
@@ -160,20 +157,20 @@ class _VoiceState extends State<VoicePage> {
                           textAlign: TextAlign.center,
                         ),
                         gap(),
-                        Text(w.translation, textAlign: TextAlign.center),
+                        LText(w.translation, textAlign: TextAlign.center),
                         gap(),
                         KoreanAudioButton(
                           voice: voice,
                           text: w.example,
-                          label: 'Listen first',
+                          label: UiMessages.m518,
                         ),
                       ],
                     ),
                   ),
                 ],
                 gap(20),
-                const Text(
-                  'Microphone audio may be processed by your device’s speech provider. Internet and permission may be required.',
+                const LText(
+                  UiMessages.m519,
                   style: TextStyle(color: Colors.blueGrey, fontSize: 12),
                 ),
                 gap(),
@@ -185,48 +182,42 @@ class _VoiceState extends State<VoicePage> {
                       : () =>
                             voice.listen(widget.interpreter ? language : 'ko'),
                   icon: Icon(voice.listening ? Icons.stop : Icons.mic_none),
-                  label: Text(
+                  label: LText(
                     voice.busy
-                        ? 'Preparing…'
+                        ? UiMessages.m520
                         : voice.listening
-                        ? 'Stop microphone'
-                        : 'Start microphone',
+                        ? UiMessages.m329
+                        : UiMessages.m521,
                   ),
                 ),
                 gap(),
-                Semantics(liveRegion: true, child: Text(voice.status)),
-                heading('Recognized text'),
+                Semantics(liveRegion: true, child: LText(voice.status)),
+                heading(UiMessages.m522),
                 panel(
-                  Text(
+                  LText(
                     voice.transcript.isEmpty
-                        ? 'Your speech will appear here.'
+                        ? UiMessages.m523
                         : voice.transcript,
                     style: const TextStyle(fontSize: 22),
                   ),
                 ),
                 if (!widget.interpreter && voice.transcript.isNotEmpty) ...[
-                  heading('Recognition comparison'),
-                  Text(
+                  heading(UiMessages.m454),
+                  LText(
                     normalizeSpeech(voice.transcript) ==
                             normalizeSpeech(w.example)
-                        ? 'The recognized text matches the target sentence.'
-                        : 'The recognized text differs. Listen again and try once more.',
+                        ? UiMessages.m524
+                        : UiMessages.m525,
                   ),
                   gap(),
-                  Text('Target: ${w.example}'),
-                  Text('Recognized: ${voice.transcript}'),
+                  LText('Target: ${w.example}'),
+                  LText('Recognized: ${voice.transcript}'),
                 ],
                 if (widget.interpreter) ...[
-                  heading('Translation'),
-                  panel(
-                    const Text(
-                      'Unavailable — no translation service connected.',
-                    ),
-                  ),
+                  heading(UiMessages.m336),
+                  panel(const LText(UiMessages.m527)),
                   gap(),
-                  const Text(
-                    'For essential phrases, use a lesson or the emergency phrasebook.',
-                  ),
+                  const LText(UiMessages.m528),
                 ],
               ],
             ),

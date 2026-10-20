@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../theme/cozy_tokens.dart';
@@ -48,7 +51,7 @@ class CozyHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (eyebrow != null) ...[
-                Text(
+                LText(
                   eyebrow!,
                   style: const TextStyle(
                     fontSize: 11,
@@ -59,9 +62,9 @@ class CozyHeader extends StatelessWidget {
                 ),
                 const SizedBox(height: 5),
               ],
-              Text(title, style: Theme.of(context).textTheme.headlineSmall),
+              LText(title, style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 5),
-              Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+              LText(subtitle, style: Theme.of(context).textTheme.bodySmall),
             ],
           ),
         ),
@@ -85,7 +88,7 @@ class CozySection extends StatelessWidget {
     child: Row(
       children: [
         Expanded(
-          child: Text(
+          child: LText(
             title,
             style: Theme.of(context).textTheme.titleMedium
                 ?.copyWith(fontWeight: FontWeight.w800),
@@ -127,7 +130,7 @@ class CozyStatus extends StatelessWidget {
                 ),
               ),
             ),
-            TextSpan(text: label),
+            TextSpan(text: ui(context, label)),
           ],
         ),
         style: TextStyle(
@@ -162,7 +165,7 @@ class CozyEmpty extends StatelessWidget {
             CozyArt(kind: art, size: 54),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(
+              child: LText(
                 title,
                 style: Theme.of(context).textTheme.titleMedium,
               ),
@@ -170,7 +173,7 @@ class CozyEmpty extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Text(message),
+        LText(message),
         if (action != null) ...[const SizedBox(height: 8), action!],
       ],
     ),
@@ -192,13 +195,13 @@ class CozyFields extends StatelessWidget {
     child: Row(
       children: [
         for (final f in [
-          ('all', 'All fields'),
+          ('all', UiMessages.m559),
           ...learningFields.map((f) => (f.id, f.name)),
         ])
           Padding(
             padding: const EdgeInsets.only(right: 8),
             child: ChoiceChip(
-              label: Text(f.$2),
+              label: LText(f.$2),
               selected: selected == f.$1,
               onSelected: (_) => onChanged(f.$1),
             ),
@@ -223,8 +226,8 @@ class CozyMetric extends StatelessWidget {
     children: [
       Icon(icon, size: 20, color: CozyColors.blue),
       const SizedBox(height: 7),
-      Text(value, style: Theme.of(context).textTheme.titleLarge),
-      Text(label, style: Theme.of(context).textTheme.bodySmall),
+      LText(value, style: Theme.of(context).textTheme.titleLarge),
+      LText(label, style: Theme.of(context).textTheme.bodySmall),
     ],
   );
 }

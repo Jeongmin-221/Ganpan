@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
@@ -19,7 +22,7 @@ class ReviewPanel extends StatefulWidget {
 }
 
 class _ReviewState extends State<ReviewPanel> {
-  String category = 'All', field = 'all', kind = 'all';
+  String category = UiMessages.m342, field = 'all', kind = 'all';
   bool readyOnly = true;
   @override
   Widget build(BuildContext context) {
@@ -27,14 +30,15 @@ class _ReviewState extends State<ReviewPanel> {
     final candidates = allCards
         .where((c) => store.progress.containsKey(c.id))
         .toList();
-    bool ready(String id) => store.isDue(id) || store.marks[id] == 'review';
+    bool ready(String id) =>
+        store.isDue(id) || store.marks[id] == UiMessages.x61e62b213a;
     final fieldIds = field == 'all'
         ? null
         : learningFields.firstWhere((f) => f.id == field).cardIds;
     final cards = candidates
         .where(
           (c) =>
-              (category == 'All' || category == c.category) &&
+              (category == UiMessages.m342 || category == c.category) &&
               (fieldIds == null || fieldIds.contains(c.id)) &&
               (kind == 'all' || (kind == 'signs') == c.isSign) &&
               (!readyOnly || ready(c.id)),
@@ -78,14 +82,14 @@ class _ReviewState extends State<ReviewPanel> {
                           color: CozyColors.blue,
                         ),
                       ),
-                title: Text(
+                title: LText(
                   c.ko,
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(c.en),
+                    LText(c.en),
                     const SizedBox(height: 5),
                     CozyStatus(
                       store.statusLabel(c.id),
@@ -107,33 +111,30 @@ class _ReviewState extends State<ReviewPanel> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CozyHeader(
-          eyebrow: 'A LITTLE REFRESH',
-          title: 'Time to remember',
+          eyebrow: UiMessages.m343,
+          title: UiMessages.m344,
           subtitle:
               '${store.dueCards.length} due today · ${store.review.length} marked for review',
           art: 'book',
         ),
         if (candidates.isEmpty)
-          const CozyEmpty(
-            title: 'Your next review will find you',
-            message: 'Nothing to review yet. Learn a sign to start your review schedule.',
-          ),
+          const CozyEmpty(title: UiMessages.m346, message: UiMessages.m347),
         if (candidates.isNotEmpty)
           CozySurface(
             tint: due.isEmpty ? CozyColors.mint : CozyColors.peach,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
+                LText(
                   due.isEmpty
-                      ? 'You’re caught up!'
+                      ? UiMessages.m348
                       : '${due.length} little ${due.length == 1 ? 'discovery' : 'discoveries'} to revisit',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 5),
-                Text(
+                LText(
                   due.isEmpty
-                      ? 'Browse your upcoming reviews, or enjoy a new lesson.'
+                      ? UiMessages.m350
                       : '${due.where((c) => c.isSign).length} ${due.where((c) => c.isSign).length == 1 ? 'sign' : 'signs'} · ${due.where((c) => !c.isSign).length} ${due.where((c) => !c.isSign).length == 1 ? 'word' : 'words'}',
                 ),
                 const SizedBox(height: 12),
@@ -145,17 +146,17 @@ class _ReviewState extends State<ReviewPanel> {
                             store: store,
                             voice: widget.voice,
                             items: due,
-                            title: 'Review',
-                            mode: 'review',
+                            title: UiMessages.m351,
+                            mode: UiMessages.x61e62b213a,
                           ),
                         ),
                   icon: const Icon(Icons.refresh_rounded),
-                  label: const Text('Start review'),
+                  label: const LText(UiMessages.m352),
                 ),
               ],
             ),
           ),
-        const CozySection('Your review shelf'),
+        const CozySection(UiMessages.m353),
         CozyFields(
           selected: field,
           onChanged: (v) => setState(() => field = v),
@@ -166,12 +167,12 @@ class _ReviewState extends State<ReviewPanel> {
           runSpacing: 6,
           children: [
             ChoiceChip(
-              label: const Text('Ready'),
+              label: const LText(UiMessages.m354),
               selected: readyOnly,
               onSelected: (_) => setState(() => readyOnly = true),
             ),
             ChoiceChip(
-              label: const Text('All learned'),
+              label: const LText(UiMessages.m355),
               selected: !readyOnly,
               onSelected: (_) => setState(() => readyOnly = false),
             ),
@@ -183,12 +184,12 @@ class _ReviewState extends State<ReviewPanel> {
           runSpacing: 6,
           children: [
             for (final option in [
-              ('all', 'All content'),
-              ('signs', 'Signs'),
-              ('words', 'Words'),
+              ('all', UiMessages.m356),
+              ('signs', UiMessages.m357),
+              ('words', UiMessages.m358),
             ])
               FilterChip(
-                label: Text(option.$2),
+                label: LText(option.$2),
                 selected: kind == option.$1,
                 onSelected: (_) => setState(() => kind = option.$1),
               ),
@@ -196,53 +197,50 @@ class _ReviewState extends State<ReviewPanel> {
         ),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          title: const Text('More filters'),
+          title: const LText(UiMessages.m359),
           children: [
             DropdownButtonFormField<String>(
               key: const ValueKey('review-category'),
               initialValue: category,
               isExpanded: true,
-              decoration: const InputDecoration(labelText: 'Category'),
-              items: [
-                'All',
-                ...allCards.map((c) => c.category).toSet(),
-              ].map((c) => DropdownMenuItem(value: c, child: Text(c))).toList(),
+              decoration: InputDecoration(
+                labelText: ui(context, UiMessages.m360),
+              ),
+              items:
+                  [UiMessages.m342, ...allCards.map((c) => c.category).toSet()]
+                      .map((c) => DropdownMenuItem(value: c, child: LText(c)))
+                      .toList(),
               onChanged: (v) => setState(() => category = v!),
             ),
             const SizedBox(height: 12),
           ],
         ),
         if (candidates.isNotEmpty && cards.isEmpty)
-          const CozyEmpty(
-            title: 'A clear little shelf',
-            message: 'No cards match these filters. Try All learned for your upcoming reviews.',
-          ),
+          const CozyEmpty(title: UiMessages.m361, message: UiMessages.m362),
         if (cards.any((c) => c.isSign)) ...[
-          const CozySection('Signs to revisit'),
+          const CozySection(UiMessages.m363),
           rows(true),
         ],
         if (cards.any((c) => !c.isSign)) ...[
-          const CozySection('Words to remember'),
+          const CozySection(UiMessages.m364),
           rows(false),
         ],
         if (cards.isNotEmpty)
           OutlinedButton.icon(
             onPressed: () => open(
-              QuizPage(store: store, items: cards, title: 'Review quiz'),
+              QuizPage(store: store, items: cards, title: UiMessages.m365),
             ),
             icon: const Icon(Icons.quiz_outlined),
-            label: const Text('Quiz these words'),
+            label: const LText(UiMessages.m366),
           ),
         const SizedBox(height: 12),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          title: const Text('How review works'),
+          title: const LText(UiMessages.m367),
           children: const [
             Padding(
               padding: EdgeInsets.only(bottom: 12),
-              child: Text(
-                'Known cards return after 1, 3, 7, 14 and 30 days. Review again schedules a card within 10 minutes or at your next launch. Quiz results stay separate from your self-assessment.',
-              ),
+              child: LText(UiMessages.m368),
             ),
           ],
         ),
@@ -269,7 +267,7 @@ class ProgressPanel extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const CozySection('Learning overview'),
+        const CozySection(UiMessages.m369),
         CozySurface(
           child: LayoutBuilder(
             builder: (c, box) => Wrap(
@@ -278,21 +276,25 @@ class ProgressPanel extends StatelessWidget {
               children: [
                 for (final e in [
                   (
-                    'Learned',
+                    UiMessages.m257,
                     '$learned / ${allCards.length}',
                     Icons.auto_stories_rounded,
                   ),
                   (
-                    'Marked as known',
+                    UiMessages.m068,
                     '${store.known}',
                     Icons.check_circle_outline,
                   ),
                   (
-                    'Need review',
+                    UiMessages.m370,
                     '${store.review.length}',
                     Icons.refresh_rounded,
                   ),
-                  ('Today', '${store.todayCount}', Icons.wb_sunny_outlined),
+                  (
+                    UiMessages.m371,
+                    '${store.todayCount}',
+                    Icons.wb_sunny_outlined,
+                  ),
                 ])
                   SizedBox(
                     width: (box.maxWidth - 14) / 2,
@@ -302,7 +304,7 @@ class ProgressPanel extends StatelessWidget {
             ),
           ),
         ),
-        const CozySection('Quiz accuracy'),
+        const CozySection(UiMessages.m372),
         CozySurface(
           tint: CozyColors.mint,
           child: Row(
@@ -313,15 +315,15 @@ class ProgressPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    LText(
                       total == 0
-                          ? 'No quiz results yet'
+                          ? UiMessages.m373
                           : '${(correct / total * 100).round()}% · $correct / $total correct',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                     const SizedBox(height: 4),
-                    const Text(
-                      'Self-assessment and quiz accuracy are separate measures.',
+                    const LText(
+                      UiMessages.m375,
                       style: TextStyle(fontSize: 12, color: CozyColors.muted),
                     ),
                   ],
@@ -330,7 +332,7 @@ class ProgressPanel extends StatelessWidget {
             ],
           ),
         ),
-        const CozySection('The last 7 days'),
+        const CozySection(UiMessages.m376),
         CozySurface(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -348,11 +350,11 @@ class ProgressPanel extends StatelessWidget {
                   .length;
               return Expanded(
                 child: Semantics(
-                  label: '${d.month}/${d.day}: $count cards',
+                  label: ui(context, '${d.month}/${d.day}: $count cards'),
                   child: ExcludeSemantics(
                     child: Column(
                       children: [
-                        Text('$count', style: const TextStyle(fontSize: 11)),
+                        LText('$count', style: const TextStyle(fontSize: 11)),
                         const SizedBox(height: 7),
                         Container(
                           height: 7 + count.clamp(0, 12) * 4.0,
@@ -366,7 +368,7 @@ class ProgressPanel extends StatelessWidget {
                         ),
                         const SizedBox(height: 7),
                         FittedBox(
-                          child: Text(
+                          child: LText(
                             '${d.month}/${d.day}',
                             style: const TextStyle(fontSize: 10),
                           ),
@@ -379,35 +381,34 @@ class ProgressPanel extends StatelessWidget {
             }).toList(),
           ),
         ),
-        const CozySection('Your learning diary'),
+        const CozySection(UiMessages.m378),
         CozySurface(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
           child: ExpansionTile(
             tilePadding: EdgeInsets.zero,
-            title: const Text('Recent learning'),
-            subtitle: Text('${store.events.length} recorded activities'),
+            title: const LText(UiMessages.m379),
+            subtitle: LText('${store.events.length} recorded activities'),
             children: [
-              if (store.events.isEmpty)
-                const Text('Your first learning activity will appear here.'),
+              if (store.events.isEmpty) const LText(UiMessages.m381),
               ...store.events.reversed
                   .take(10)
                   .map(
                     (e) => ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: Icon(
-                        e['result'] == 'review'
+                        e['result'] == UiMessages.x61e62b213a
                             ? Icons.refresh_rounded
                             : Icons.check_circle_outline,
                         color: CozyColors.blue,
                       ),
-                      title: Text(
+                      title: LText(
                         '${cardFor(e['card'] as String)!.ko} · ${e['result'] == 'known'
                             ? 'I know'
                             : e['result'] == 'correct'
                             ? 'Correct answer'
                             : 'Review again'}',
                       ),
-                      subtitle: Text(
+                      subtitle: LText(
                         '${e['mode']} · ${LearningStore.dayOf(DateTime.parse(e['at'] as String).toLocal())}',
                       ),
                     ),
@@ -420,19 +421,18 @@ class ProgressPanel extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
           child: ExpansionTile(
             tilePadding: EdgeInsets.zero,
-            title: const Text('Recent quizzes'),
-            subtitle: Text('${store.quizzes.length} results'),
+            title: const LText(UiMessages.m384),
+            subtitle: LText('${store.quizzes.length} results'),
             children: [
-              if (store.quizzes.isEmpty)
-                const Text('Your quiz results will appear here.'),
+              if (store.quizzes.isEmpty) const LText(UiMessages.m385),
               ...store.quizzes.reversed
                   .take(10)
                   .map(
                     (q) => ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.quiz_outlined),
-                      title: Text('${q['correct']} / ${q['total']} correct'),
-                      subtitle: Text((q['date'] as String).split('T').first),
+                      title: LText('${q['correct']} / ${q['total']} correct'),
+                      subtitle: LText((q['date'] as String).split('T').first),
                     ),
                   ),
             ],
@@ -441,7 +441,7 @@ class ProgressPanel extends StatelessWidget {
         const SizedBox(height: 10),
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
-          title: const Text('By situation'),
+          title: const LText(UiMessages.m386),
           children: [
             for (final category in allCards.map((c) => c.category).toSet())
               Padding(
@@ -449,7 +449,7 @@ class ProgressPanel extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Text(
+                    LText(
                       '$category · ${allCards.where((c) => c.category == category && store.isLearned(c.id)).length} / ${allCards.where((c) => c.category == category).length}',
                     ),
                     const SizedBox(height: 6),

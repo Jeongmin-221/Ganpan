@@ -1,3 +1,5 @@
+import '../l10n/localization.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -90,7 +92,13 @@ class VillageScene extends StatelessWidget {
           width: size,
           height: size,
           child: CustomPaint(
-            painter: _ScenePainter(VillageTheme.forField(fieldId), variant),
+            painter: _ScenePainter(
+              VillageTheme.forField(fieldId),
+              variant,
+              ui(context, 'Hi!'),
+              ui(context, 'Hi'),
+              ui(context, 'BUS'),
+            ),
           ),
         ),
       ),
@@ -101,7 +109,14 @@ class VillageScene extends StatelessWidget {
 class _ScenePainter extends CustomPainter {
   final VillageTheme theme;
   final int variant;
-  _ScenePainter(this.theme, this.variant);
+  final String greeting, shortGreeting, bus;
+  _ScenePainter(
+    this.theme,
+    this.variant,
+    this.greeting,
+    this.shortGreeting,
+    this.bus,
+  );
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
@@ -178,7 +193,7 @@ class _ScenePainter extends CustomPainter {
         case 'transport':
           box(44, 23, 7, 65, outline, 2);
           box(19, 19, 57, 28, theme.accent, 8);
-          label('BUS', 25, 25, 50, font: 15, color: Colors.white);
+          label(bus, 25, 25, 50, font: 15, color: Colors.white);
           box(64, 68, 22, 16, const Color(0xffd3b58f), 2);
           break;
         case 'shopping':
@@ -221,7 +236,7 @@ class _ScenePainter extends CustomPainter {
           );
           label('안녕', 20, 32, 49, font: 17);
           box(51, 62, 34, 22, const Color(0xffd9e9df), 8);
-          label('Hi!', 57, 64, 29, font: 12);
+          label(greeting, 57, 64, 29, font: 12);
       }
     } else if (theme.fieldId == 'transport') {
       // A friendly city bus with a station sign.
@@ -247,7 +262,7 @@ class _ScenePainter extends CustomPainter {
       );
       label(variant.isEven ? '가 나' : '안 녕', 18, 33, 50, font: 17);
       box(57, 57, 30, 26, const Color(0xffc6e0d9), 10);
-      label('Hi', 63, 61, 24, font: 12);
+      label(shortGreeting, 63, 61, 24, font: 12);
       oval(7, 81, 8, 8, theme.accent);
     } else {
       final isHotel = theme.fieldId == 'travel';
@@ -298,7 +313,11 @@ class _ScenePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ScenePainter old) =>
-      old.theme.fieldId != theme.fieldId || old.variant != variant;
+      old.theme.fieldId != theme.fieldId ||
+      old.variant != variant ||
+      old.greeting != greeting ||
+      old.shortGreeting != shortGreeting ||
+      old.bus != bus;
 }
 
 void paintVillageStar(

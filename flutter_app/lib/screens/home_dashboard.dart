@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../voice_service.dart';
@@ -32,15 +35,15 @@ class HomeDashboard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           CozyHeader(
-            eyebrow: 'A LITTLE KOREAN, EVERY DAY',
+            eyebrow: UiMessages.m287,
             title: facts.greeting,
-            subtitle: 'Ready for another little discovery?',
+            subtitle: UiMessages.m288,
             art: 'welcome',
           ),
           if (path.warning != null || store.warning != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
+              child: LText(
                 path.warning ?? store.warning!,
                 style: TextStyle(color: Theme.of(context).colorScheme.error),
               ),
@@ -58,18 +61,18 @@ class HomeDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            'YOUR CURRENT FIELD',
+                          LText(
+                            UiMessages.m289,
                             style: Theme.of(context).textTheme.labelSmall,
                           ),
                           const SizedBox(height: 4),
-                          Text(
+                          LText(
                             facts.field.name,
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
-                          Text(
+                          LText(
                             facts.fieldComplete
-                                ? 'All stages complete'
+                                ? UiMessages.m290
                                 : 'Stage ${facts.current.order} / ${facts.stages.length} · ${facts.current.name}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
@@ -81,7 +84,7 @@ class HomeDashboard extends StatelessWidget {
                 const SizedBox(height: 14),
                 LinearProgressIndicator(value: facts.progress),
                 const SizedBox(height: 7),
-                Text(
+                LText(
                   '${facts.completed} / ${facts.stages.length} stages complete · ${(facts.progress * 100).round()}%',
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
@@ -94,31 +97,29 @@ class HomeDashboard extends StatelessWidget {
                         ? Icons.replay_rounded
                         : Icons.play_arrow_rounded,
                   ),
-                  label: Text(
-                    facts.fieldComplete
-                        ? 'Practice again'
-                        : 'Continue learning',
+                  label: LText(
+                    facts.fieldComplete ? UiMessages.m210 : UiMessages.m293,
                   ),
                 ),
               ],
             ),
           ),
           CozySection(
-            'My Vocabulary',
+            UiMessages.m294,
             action: TextButton(
               key: const ValueKey('home-vocabulary-all'),
               onPressed: onVocabulary,
-              child: const Text('See all'),
+              child: const LText(UiMessages.m295),
             ),
           ),
           if (facts.vocabulary.isEmpty)
             CozyEmpty(
-              title: 'Your first words are waiting',
+              title: UiMessages.m296,
               message:
                   'Finish a lesson in ${facts.field.name} to start your own little wordbook.',
               action: TextButton(
                 onPressed: onContinue,
-                child: const Text('Start your first lesson'),
+                child: const LText(UiMessages.m298),
               ),
             )
           else
@@ -129,11 +130,11 @@ class HomeDashboard extends StatelessWidget {
                   for (final w in facts.vocabulary.take(4))
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text(
+                      title: LText(
                         w.ko,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      subtitle: Text(w.en),
+                      subtitle: LText(w.en),
                       trailing: KoreanAudioButton(
                         voice: voice,
                         text: w.ko,
@@ -154,14 +155,14 @@ class HomeDashboard extends StatelessWidget {
                     voice.status.contains('could not')
                 ? Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: Text(
+                    child: LText(
                       voice.status,
                       style: Theme.of(c).textTheme.bodySmall,
                     ),
                   )
                 : const SizedBox(),
           ),
-          const CozySection('Today, at your pace'),
+          const CozySection(UiMessages.m300),
           CozySurface(
             child: LayoutBuilder(
               builder: (c, box) => Wrap(
@@ -171,17 +172,17 @@ class HomeDashboard extends StatelessWidget {
                   for (final metric in [
                     (
                       '${facts.todayQuestions}',
-                      'Questions answered',
+                      UiMessages.m301,
                       Icons.edit_note_rounded,
                     ),
                     (
                       '${facts.todayStages}',
-                      'Stages passed',
+                      UiMessages.m302,
                       Icons.flag_outlined,
                     ),
                     (
                       '${facts.review.length}',
-                      'Ready for review',
+                      UiMessages.m303,
                       Icons.refresh_rounded,
                     ),
                   ])
@@ -201,22 +202,20 @@ class HomeDashboard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              facts.hasUndatedHistory
-                  ? 'Dated answers only. Older records do not include answer or completion times.'
-                  : 'Based on dated answers and stage results, using your device’s local date.',
+            child: LText(
+              facts.hasUndatedHistory ? UiMessages.m304 : UiMessages.m305,
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
           if (facts.todayQuestions == 0)
             const Padding(
               padding: EdgeInsets.only(top: 4),
-              child: Text(
-                'A small step is a lovely start today.',
+              child: LText(
+                UiMessages.m306,
                 style: TextStyle(color: CozyColors.muted),
               ),
             ),
-          const CozySection('A little review'),
+          const CozySection(UiMessages.m307),
           CozySurface(
             tint: facts.review.isEmpty ? CozyColors.mint : CozyColors.peach,
             child: Column(
@@ -227,9 +226,9 @@ class HomeDashboard extends StatelessWidget {
                     const CozyArt(kind: 'book', size: 48),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
+                      child: LText(
                         facts.review.isEmpty
-                            ? 'All caught up!'
+                            ? UiMessages.m308
                             : '${facts.review.length} ${facts.review.length == 1 ? 'word' : 'words'} to remember',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
@@ -237,17 +236,13 @@ class HomeDashboard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  facts.review.isEmpty
-                      ? 'Your next review will be here when it is time.'
-                      : 'A quick revisit helps these discoveries stay with you.',
-                ),
+                LText(facts.review.isEmpty ? UiMessages.m310 : UiMessages.m311),
                 TextButton.icon(
                   key: const ValueKey('home-review'),
                   onPressed: onReview,
                   icon: const Icon(Icons.refresh_rounded),
-                  label: Text(
-                    facts.review.isEmpty ? 'View review' : 'Review now',
+                  label: LText(
+                    facts.review.isEmpty ? UiMessages.m312 : UiMessages.m313,
                   ),
                 ),
               ],

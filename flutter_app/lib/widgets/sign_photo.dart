@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -29,7 +32,10 @@ class SignPhoto extends StatelessWidget {
           fit: fit,
           alignment: alignment,
           cacheWidth: 768,
-          semanticLabel: 'AI sign example. Korean text: ${card.ko}',
+          semanticLabel: ui(
+            context,
+            'AI sign example. Korean text: ${card.ko}',
+          ),
           errorBuilder: (_, error, stack) => ColoredBox(
             color: const Color(0xffeaf3fb),
             child: Center(
@@ -37,8 +43,8 @@ class SignPhoto extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(Icons.broken_image_outlined),
-                  const Text('Photo unavailable'),
-                  Text(card.ko, style: const TextStyle(fontSize: 30)),
+                  const LText(UiMessages.m563),
+                  LText(card.ko, style: const TextStyle(fontSize: 30)),
                 ],
               ),
             ),
@@ -55,8 +61,8 @@ class SignPhoto extends StatelessWidget {
               ),
               child: const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                child: Text(
-                  'AI SIGN EXAMPLE',
+                child: LText(
+                  UiMessages.m564,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 9,

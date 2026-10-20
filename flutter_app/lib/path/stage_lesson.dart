@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -74,9 +77,9 @@ class _StageLessonState extends State<StageLesson> {
     if (mounted) {
       setState(
         () => audioRequested =
-            widget.voice.status.startsWith('Korean voice requested') ||
-            widget.voice.status == 'Audio finished.' ||
-            widget.voice.status.startsWith('Playing Korean audio'),
+            widget.voice.status.startsWith(UiMessages.m200) ||
+            widget.voice.status == UiMessages.m088 ||
+            widget.voice.status.startsWith(UiMessages.m201),
       );
     }
   }
@@ -84,7 +87,10 @@ class _StageLessonState extends State<StageLesson> {
   Future<void> check() async {
     if (busy || selected == null) return;
     setState(() => busy = true);
-    final accepted = await store.submit(a, selected!);
+    final accepted = await store.submit(
+      a,
+      a.stage.questions[a.index].optionId(selected!),
+    );
     if (!mounted) return;
     if (accepted && !reduce) HapticFeedback.selectionClick();
     setState(() => busy = false);
@@ -129,9 +135,10 @@ class _StageLessonState extends State<StageLesson> {
     final list = stagesFor(stage.fieldId);
     final following = stage.order < list.length ? list[stage.order] : null;
     return Scaffold(
-      appBar: AppBar(
+      appBar: GanpanAppBar(
+        context: context,
         leading: CloseButton(onPressed: () => Navigator.pop(context)),
-        title: const Text('Stage result'),
+        title: const LText(UiMessages.m202),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -154,35 +161,35 @@ class _StageLessonState extends State<StageLesson> {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text(
-                  a.passed ? 'Stage complete!' : 'Keep going — try again',
+                LText(
+                  a.passed ? UiMessages.m203 : UiMessages.m204,
                   style: Theme.of(context).textTheme.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 12),
-                Text(
+                LText(
                   stage.name,
                   style: Theme.of(context).textTheme.titleLarge,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 16),
-                Text(
+                LText(
                   '${a.correct} / ${stage.questions.length} correct · ${(a.correct / stage.questions.length * 100).round()}%',
                   style: Theme.of(context).textTheme.titleMedium,
                 ),
                 const SizedBox(height: 12),
-                Text(
+                LText(
                   a.passed
                       ? following != null
                             ? 'Unlocked: ${following.name}'
-                            : 'You completed this field. Revisit any stage to practice.'
-                      : '80% is needed to pass. Your completed stages stay unlocked.',
+                            : UiMessages.m206
+                      : UiMessages.m207,
                   textAlign: TextAlign.center,
                 ),
                 if (a.missed.isNotEmpty)
                   const Padding(
                     padding: EdgeInsets.only(top: 12),
-                    child: Text('Missed content is also available in Review.'),
+                    child: LText(UiMessages.m208),
                   ),
                 const SizedBox(height: 24),
                 FilledButton(
@@ -192,24 +199,24 @@ class _StageLessonState extends State<StageLesson> {
                           a.passed && following != null ? following : stage,
                           retry: !(a.passed && following != null),
                         ),
-                  child: Text(
+                  child: LText(
                     a.passed && following != null
-                        ? 'Next stage'
+                        ? UiMessages.m209
                         : a.passed
-                        ? 'Practice again'
-                        : 'Try again',
+                        ? UiMessages.m210
+                        : UiMessages.m211,
                   ),
                 ),
                 if (a.passed && following != null)
                   TextButton(
                     onPressed: busy ? null : () => launch(stage, retry: true),
-                    child: const Text('Practice this stage again'),
+                    child: const LText(UiMessages.m189),
                   ),
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Back to path'),
+                  child: const LText(UiMessages.m212),
                 ),
-                if (store.warning != null) Text(store.warning!),
+                if (store.warning != null) LText(store.warning!),
               ],
             ),
           ),
@@ -224,12 +231,13 @@ class _StageLessonState extends State<StageLesson> {
     final q = a.stage.questions[a.index];
     final answer = a.answers[q.id];
     final submitted = answer != null;
-    final correct = answer == q.answer;
+    final correct = answer != null && q.optionId(answer) == q.answerId;
     final canAnswer = q.type != ExerciseType.word || studied;
     return Scaffold(
-      appBar: AppBar(
+      appBar: GanpanAppBar(
+        context: context,
         leading: CloseButton(onPressed: () => Navigator.pop(context)),
-        title: Text('${a.index + 1} of ${a.stage.questions.length}'),
+        title: LText('${a.index + 1} of ${a.stage.questions.length}'),
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(4),
           child: LinearProgressIndicator(
@@ -247,12 +255,18 @@ class _StageLessonState extends State<StageLesson> {
               key: ValueKey('${a.id}:${a.index}'),
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
+                LText(
                   a.stage.name,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
                 const SizedBox(height: 12),
-                Text(q.prompt, style: Theme.of(context).textTheme.titleLarge),
+                LText(
+                  q.type == ExerciseType.sentence &&
+                          Localizations.localeOf(context).languageCode == 'ko'
+                      ? 'Complete the Korean phrase.\n${q.prompt.split('\n').last}'
+                      : q.prompt,
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 const SizedBox(height: 20),
                 if (q.type == ExerciseType.sign)
                   ClipRRect(
@@ -266,24 +280,24 @@ class _StageLessonState extends State<StageLesson> {
                     ),
                   ),
                 if (q.type == ExerciseType.word) ...[
-                  Text(
+                  LText(
                     q.card.ko,
                     style: Theme.of(context).textTheme.headlineLarge,
                     textAlign: TextAlign.center,
                   ),
                   if (!studied && !submitted) ...[
                     const SizedBox(height: 12),
-                    Text(
+                    LText(
                       q.card.en,
                       style: Theme.of(context).textTheme.titleLarge,
                       textAlign: TextAlign.center,
                     ),
-                    Text(q.card.example, textAlign: TextAlign.center),
-                    Text(q.card.translation, textAlign: TextAlign.center),
+                    LText(q.card.example, textAlign: TextAlign.center),
+                    LText(q.card.translation, textAlign: TextAlign.center),
                     TextButton.icon(
                       onPressed: () => setState(() => studied = true),
                       icon: const Icon(Icons.check),
-                      label: const Text('Ready to check'),
+                      label: const LText(UiMessages.m213),
                     ),
                   ],
                 ],
@@ -300,7 +314,7 @@ class _StageLessonState extends State<StageLesson> {
                               ? Icons.stop_circle_outlined
                               : Icons.volume_up_rounded,
                         ),
-                        label: const Text('Listen in Korean'),
+                        label: const LText(UiMessages.m214),
                       ),
                     )
                   else
@@ -309,42 +323,40 @@ class _StageLessonState extends State<StageLesson> {
                     listenable: widget.voice,
                     builder: (c, _) => Semantics(
                       liveRegion: true,
-                      child: Text(
+                      child: LText(
                         widget.voice.status,
                         style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ),
                   ),
                   if (q.type == ExerciseType.listening && !submitted) ...[
-                    const Text(
-                      'Listen before answering, or choose the text alternative. Text is never revealed automatically.',
-                    ),
+                    const LText(UiMessages.m215),
                     TextButton.icon(
                       onPressed: () => setState(() => textRevealed = true),
                       icon: const Icon(Icons.accessibility_new),
-                      label: const Text('Show text instead of audio'),
+                      label: const LText(UiMessages.m216),
                     ),
-                    if (textRevealed) Text('Text alternative: ${q.card.ko}'),
+                    if (textRevealed) LText('Text alternative: ${q.card.ko}'),
                   ],
                 ],
                 if (submitted && q.type == ExerciseType.listening)
-                  Text(
+                  LText(
                     '${q.card.ko} · ${q.card.en}',
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                 if (submitted && q.type == ExerciseType.sentence) ...[
-                  Text(
+                  LText(
                     q.card.example,
                     style: Theme.of(context).textTheme.titleLarge,
                   ),
                   KoreanAudioButton(
                     voice: widget.voice,
                     text: q.card.example,
-                    label: 'Listen to completed sentence',
+                    label: UiMessages.m218,
                   ),
                   ListenableBuilder(
                     listenable: widget.voice,
-                    builder: (_, _) => Text(widget.voice.status),
+                    builder: (_, _) => LText(widget.voice.status),
                   ),
                 ],
                 const SizedBox(height: 16),
@@ -370,7 +382,8 @@ class _StageLessonState extends State<StageLesson> {
                             disabledForegroundColor: Theme.of(context)
                                 .colorScheme
                                 .onSurface,
-                            backgroundColor: submitted && option == q.answer
+                            backgroundColor:
+                                submitted && q.optionId(option) == q.answerId
                                 ? const Color(0xffdff3e7)
                                 : submitted && option == answer
                                 ? const Color(0xffffe5e2)
@@ -384,11 +397,11 @@ class _StageLessonState extends State<StageLesson> {
                               width: selected == option ? 2 : 1,
                             ),
                           ),
-                          child: Text(option),
+                          child: LText(option),
                         ),
                       ),
                     ),
-                if (store.warning != null) Text(store.warning!),
+                if (store.warning != null) LText(store.warning!),
               ],
             ),
           ),
@@ -415,9 +428,9 @@ class _StageLessonState extends State<StageLesson> {
                   ),
                   child: Semantics(
                     liveRegion: true,
-                    child: Text(
+                    child: LText(
                       correct
-                          ? 'Correct!'
+                          ? UiMessages.m219
                           : 'Not quite. Correct answer: ${q.answer}',
                       style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
@@ -435,12 +448,12 @@ class _StageLessonState extends State<StageLesson> {
                               textRevealed)
                     ? check
                     : null,
-                child: Text(
+                child: LText(
                   busy
-                      ? 'Saving…'
+                      ? UiMessages.m221
                       : submitted
-                      ? 'Continue'
-                      : 'Check answer',
+                      ? UiMessages.m222
+                      : UiMessages.m223,
                 ),
               ),
             ],

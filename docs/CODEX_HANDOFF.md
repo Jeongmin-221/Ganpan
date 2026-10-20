@@ -57,3 +57,23 @@
 Flutter: C:\Users\aruu1\.codex\tools\flutter\bin\flutter.bat. 명령은 flutter_app에서 실행. Android SDK 36/JDK21이 준비되어 있음.
 
 안전 규칙: 원격 push 없음. reset/clean/stash/rebase/force push 금지. 기획서·웹·기존 데이터 보존. 기능별 관련 테스트 후 로컬 체크포인트, 불가피한 미검증은 명시.
+
+## 새 작업 시작 · 4개 언어 UI (2026-10-21)
+- 기준 HEAD 548313e. 기존 기능 및 저장 데이터 보존. 최종 APK 빌드 없음.
+- 진행: UI/콘텐츠 문자열 목록 조사. English, zh-CN, ja, ko 공식 gen_l10n/ARB 및 별도 언어 설정 키 구현 예정.
+- 중요: 기존 답안 원문을 호환용으로 유지하고 콘텐츠 ID 판정을 추가해야 함. 한국어 뜻은 설명형, 한국어 문장 문제 정답 노출 방지.
+- 다음: ID 호환 테스트 → 공식 Localization/공통 선택기 → 전체 UI·정적 콘텐츠 번역 → 언어/저장/레이아웃 테스트·화면 캡처.
+- 현재 미검증 변경: flutter_app/tool/localization_inventory.py 및 조사 산출물. 아직 다국어 기능 구현 완료 아님.
+
+### 4개 언어 · 구현 체크포인트
+- 공식 flutter_localizations/intl/gen_l10n + 4개 ARB, 공통 언어 메뉴, 별도 ganpan.ui.locale.v1 설정 키 구현.
+- 561개 정적 메시지(템플릿 포함). 한국어 학습 원문·로마자·사용자 통역 결과는 보존. 한국어 뜻은 설명형.
+- 스테이지/일반 퀴즈/여행 퀴즈는 콘텐츠 ID로 채점. 기존 canonical 답안은 호환 목적으로 유지하며 새 JSON에는 answerIds도 기록.
+- flutter analyze 통과, 기존 flutter test 141개 통과, 다국어 신규 10개 통과(4언어 선택지 중복/6분야28스테이지/320px 2배 글꼴/기록 호환).
+- 진행 중: 실제 언어 메뉴 전환 및 진행 중 스테이지·음성 locale 테스트, 브라우저 화면 검증. 최종 APK 빌드하지 않음.
+- 누락/제한 검토 중: 동적 합성 문구와 접근성 안내, 실제 중국어·일본어 화면 캡처. 기기 음성 출력 및 Android 실기기 미검증.
+
+### 4개 언어 · 코드 검증 완료 체크포인트
+- 정적 메시지 569개 × 4언어. flutter analyze 경고/오류 없음. flutter test 총 159개 통과(기존 141 + 신규 18).
+- 실제 메뉴 4언어 전환·기기 언어 초기값·저장 복원·진행 중 답안·TTS ko-KR/en-US 호출·전체 ARB 키 일치·보조 9화면 320px 2배 글꼴 검증 포함.
+- 남은 작업: 최신 웹 빌드 및 각 언어 5개 탭 브라우저 캡처, 검증 보고서. Android 실기기 음성 미검증, 최종 APK 미빌드.

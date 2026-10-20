@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -30,14 +33,14 @@ class _InterpreterState extends State<InterpreterPage> {
       final outcome = await book.add(result.ko, result.en);
       notice(
         outcome == PhraseSave.saved
-            ? 'Saved in Travel Vocabulary.'
+            ? UiMessages.m314
             : outcome == PhraseSave.duplicate
-            ? 'Already in Travel Vocabulary.'
-            : book.warning ?? 'Could not save. Please retry.',
+            ? UiMessages.m315
+            : book.warning ?? UiMessages.m316,
       );
       book.dispose();
     } catch (_) {
-      notice('Could not save. Please retry.');
+      notice(UiMessages.m316);
     } finally {
       if (mounted) setState(() => saving = false);
     }
@@ -53,7 +56,8 @@ class _InterpreterState extends State<InterpreterPage> {
 
   void notice(String text) {
     if (mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: LText(text)));
     }
   }
 
@@ -63,11 +67,12 @@ class _InterpreterState extends State<InterpreterPage> {
     builder: (context, _) {
       final t = translation, voice = widget.voice, result = t.result;
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Interpreter'),
+        appBar: GanpanAppBar(
+          context: context,
+          title: const LText(UiMessages.m317),
           actions: [
             IconButton(
-              tooltip: 'About translation',
+              tooltip: ui(context, UiMessages.m318),
               onPressed: () => showTranslationInfo(context),
               icon: const Icon(Icons.info_outline),
             ),
@@ -81,29 +86,23 @@ class _InterpreterState extends State<InterpreterPage> {
                 padding: const EdgeInsets.all(20),
                 children: [
                   const CozyHeader(
-                    eyebrow: 'WORDS FOR YOUR JOURNEY',
-                    title: 'A little understanding',
-                    subtitle: 'Korean ↔ English',
+                    eyebrow: UiMessages.m319,
+                    title: UiMessages.m320,
+                    subtitle: UiMessages.m321,
                     art: 'book',
                   ),
-                  Text(
-                    t.engine.supported
-                        ? 'First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.'
-                        : 'Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.',
-                  ),
+                  LText(t.engine.supported ? UiMessages.m322 : UiMessages.m323),
                   const SizedBox(height: 16),
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          t.fromKorean
-                              ? 'Korean → English'
-                              : 'English → Korean',
+                        child: LText(
+                          t.fromKorean ? UiMessages.m324 : UiMessages.m325,
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
                       IconButton(
-                        tooltip: 'Switch languages',
+                        tooltip: ui(context, UiMessages.m326),
                         onPressed: () {
                           voice.stop();
                           t.swap();
@@ -120,7 +119,10 @@ class _InterpreterState extends State<InterpreterPage> {
                     minLines: 3,
                     maxLines: 6,
                     decoration: InputDecoration(
-                      labelText: t.fromKorean ? 'Korean text' : 'English text',
+                      labelText: ui(
+                        context,
+                        t.fromKorean ? UiMessages.m327 : UiMessages.m328,
+                      ),
                       border: const OutlineInputBorder(),
                     ),
                     onChanged: (_) => t.invalidate(),
@@ -138,8 +140,8 @@ class _InterpreterState extends State<InterpreterPage> {
                         icon: Icon(
                           voice.listening ? Icons.stop : Icons.mic_none,
                         ),
-                        label: Text(
-                          voice.listening ? 'Stop microphone' : 'Voice input',
+                        label: LText(
+                          voice.listening ? UiMessages.m329 : UiMessages.m330,
                         ),
                       ),
                       if (voice.transcript.isNotEmpty)
@@ -148,20 +150,17 @@ class _InterpreterState extends State<InterpreterPage> {
                             input.text = voice.transcript.take(1000);
                             t.invalidate();
                           },
-                          child: const Text('Use recognized text'),
+                          child: const LText(UiMessages.m331),
                         ),
                     ],
                   ),
                   if (voice.transcript.isNotEmpty)
                     SelectableText('Recognized: ${voice.transcript}'),
-                  Text(
+                  LText(
                     voice.status,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
-                  const Text(
-                    'Microphone input uses your device speech provider and may require permission and internet.',
-                    style: TextStyle(fontSize: 12),
-                  ),
+                  const LText(UiMessages.m333, style: TextStyle(fontSize: 12)),
                   const SizedBox(height: 12),
                   FilledButton(
                     onPressed: t.busy || !t.engine.supported
@@ -170,16 +169,12 @@ class _InterpreterState extends State<InterpreterPage> {
                             voice.stop();
                             t.translate(input.text);
                           },
-                    child: Text(
-                      t.busy
-                          ? 'Preparing / translating…'
-                          : 'Translate with Google',
-                    ),
+                    child: LText(t.busy ? UiMessages.m334 : UiMessages.m335),
                   ),
                   if (t.busy) const LinearProgressIndicator(),
-                  Semantics(liveRegion: true, child: Text(t.status)),
+                  Semantics(liveRegion: true, child: LText(t.status)),
                   if (result != null) ...[
-                    const CozySection('Translation'),
+                    const CozySection(UiMessages.m336),
                     CozySurface(
                       child: SelectableText(
                         result.translated,
@@ -193,7 +188,9 @@ class _InterpreterState extends State<InterpreterPage> {
                         OutlinedButton.icon(
                           onPressed: saving ? null : () => save(result),
                           icon: const Icon(Icons.bookmark_add_outlined),
-                          label: Text(saving ? 'Saving…' : 'Save expression'),
+                          label: LText(
+                            saving ? UiMessages.m221 : UiMessages.m337,
+                          ),
                         ),
                         OutlinedButton.icon(
                           onPressed: () => result.fromKorean
@@ -204,7 +201,7 @@ class _InterpreterState extends State<InterpreterPage> {
                                 ? Icons.stop_circle_outlined
                                 : Icons.volume_up_outlined,
                           ),
-                          label: const Text('Read translation'),
+                          label: const LText(UiMessages.m338),
                         ),
                         OutlinedButton.icon(
                           onPressed: () async {
@@ -212,15 +209,13 @@ class _InterpreterState extends State<InterpreterPage> {
                               await Clipboard.setData(
                                 ClipboardData(text: result.translated),
                               );
-                              notice('Translation copied.');
+                              notice(UiMessages.m339);
                             } catch (_) {
-                              notice(
-                                'Copy failed. Select the translation to copy manually.',
-                              );
+                              notice(UiMessages.m340);
                             }
                           },
                           icon: const Icon(Icons.copy),
-                          label: const Text('Copy'),
+                          label: const LText(UiMessages.m341),
                         ),
                       ],
                     ),

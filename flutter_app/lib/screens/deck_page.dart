@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/decks.dart';
@@ -26,7 +29,7 @@ class SignDeckPage extends StatelessWidget {
   );
   Widget buildDeck(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(deck.subtitle)),
+      appBar: GanpanAppBar(context: context, title: LText(deck.subtitle)),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(20),
@@ -44,7 +47,7 @@ class SignDeckPage extends StatelessWidget {
                       ),
                     ),
                   ),
-            child: Text('Start ${deck.cards.length}-card lesson'),
+            child: LText('Start ${deck.cards.length}-card lesson'),
           ),
         ),
       ),
@@ -60,8 +63,8 @@ class SignDeckPage extends StatelessWidget {
                   child: SignPhoto(card: deck.cards.first, height: 190),
                 ),
               const SizedBox(height: 20),
-              Text(
-                deck.subtitle.toUpperCase(),
+              LText(
+                ui(context, deck.subtitle).toUpperCase(),
                 style: const TextStyle(
                   color: blue,
                   fontSize: 11,
@@ -69,7 +72,7 @@ class SignDeckPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              Text(
+              LText(
                 deck.name,
                 style: const TextStyle(
                   fontSize: 24,
@@ -78,9 +81,9 @@ class SignDeckPage extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-              Text(deck.description),
+              LText(deck.description),
               const SizedBox(height: 16),
-              Text('${deck.cards.length} signs · offline examples'),
+              LText('${deck.cards.length} signs · offline examples'),
               const SizedBox(height: 12),
               ListenableBuilder(
                 listenable: store,
@@ -91,7 +94,7 @@ class SignDeckPage extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('$count / ${deck.cards.length} marked as known'),
+                      LText('$count / ${deck.cards.length} marked as known'),
                       const SizedBox(height: 8),
                       LinearProgressIndicator(
                         value: deck.cards.isEmpty
@@ -103,8 +106,8 @@ class SignDeckPage extends StatelessWidget {
                 },
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Words you’ll recognize',
+              const LText(
+                UiMessages.m265,
                 style: TextStyle(fontWeight: FontWeight.w700, fontSize: 18),
               ),
               OutlinedButton.icon(
@@ -115,13 +118,13 @@ class SignDeckPage extends StatelessWidget {
                           builder: (_) => QuizPage(
                             store: store,
                             items: deck.cards,
-                            title: 'Sign quiz',
+                            title: UiMessages.m266,
                           ),
                         ),
                       )
                     : null,
                 icon: const Icon(Icons.quiz_outlined),
-                label: const Text('Quiz learned signs'),
+                label: const LText(UiMessages.m267),
               ),
               ...deck.cards.map(
                 (c) => ListTile(
@@ -133,8 +136,8 @@ class SignDeckPage extends StatelessWidget {
                       child: SignPhoto(card: c, height: 52, label: false),
                     ),
                   ),
-                  title: Text(c.ko),
-                  subtitle: Text(c.en),
+                  title: LText(c.ko),
+                  subtitle: LText(c.en),
                   onTap: () => showCardPreview(context, c, voice),
                 ),
               ),

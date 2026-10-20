@@ -1,3 +1,4 @@
+import '../models/learning.dart' show choiceId;
 import '../content.dart';
 import '../data/signs.dart';
 
@@ -81,6 +82,13 @@ class Exercise {
     required this.answer,
     required this.options,
   });
+  String get answerId => cardId;
+  String optionId(String source) => choiceId(
+    card,
+    source,
+    korean: type == ExerciseType.sentence,
+    pool: allContent,
+  );
   Word get card => allContent.firstWhere((w) => w.id == cardId);
 }
 

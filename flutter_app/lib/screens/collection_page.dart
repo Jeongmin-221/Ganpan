@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -97,8 +100,8 @@ class _CollectionPageState extends State<CollectionPage> {
       slivers: [
         block(
           CozyHeader(
-            eyebrow: 'MY COLLECTION',
-            title: 'Little discoveries',
+            eyebrow: UiMessages.m244,
+            title: UiMessages.m245,
             subtitle:
                 '$learned / ${signPool.length} signs learned · ${pool.where((w) => widget.store.isLearned(w.id)).length} words & signs collected',
             art: 'collection',
@@ -118,7 +121,7 @@ class _CollectionPageState extends State<CollectionPage> {
                 ),
               ),
               icon: const Icon(Icons.style_outlined),
-              label: const Text('Free practice decks'),
+              label: const LText(UiMessages.m247),
             ),
           ),
         ),
@@ -131,8 +134,8 @@ class _CollectionPageState extends State<CollectionPage> {
         block(
           SwitchListTile.adaptive(
             contentPadding: EdgeInsets.zero,
-            title: const Text('Learned content only'),
-            subtitle: Text('${cards.length} items'),
+            title: const LText(UiMessages.m248),
+            subtitle: LText('${cards.length} items'),
             value: filter.learnedOnly,
             onChanged: (v) => filter.select(filter.field, onlyLearned: v),
           ),
@@ -140,17 +143,17 @@ class _CollectionPageState extends State<CollectionPage> {
         if (cards.isEmpty)
           block(
             CozyEmpty(
-              title: 'A page waiting for discoveries',
-              message: 'Finish a lesson to collect your first Korean words.',
+              title: UiMessages.m249,
+              message: UiMessages.m250,
               art: 'collection',
               action: TextButton(
                 onPressed: () =>
                     filter.select(filter.field, onlyLearned: false),
-                child: const Text('Explore all content'),
+                child: const LText(UiMessages.m251),
               ),
             ),
           ),
-        if (signs.isNotEmpty) block(const CozySection('Sign discoveries')),
+        if (signs.isNotEmpty) block(const CozySection(UiMessages.m252)),
         if (signs.isNotEmpty)
           SliverPadding(
             padding: const EdgeInsets.symmetric(horizontal: 18),
@@ -187,7 +190,7 @@ class _CollectionPageState extends State<CollectionPage> {
                                                           columns +
                                                       j]
                                                   .id] ==
-                                              'review',
+                                              UiMessages.x61e62b213a,
                                       onTap: () =>
                                           openCard(signs[row * columns + j]),
                                     ),
@@ -201,7 +204,7 @@ class _CollectionPageState extends State<CollectionPage> {
               },
             ),
           ),
-        if (words.isNotEmpty) block(const CozySection('Your wordbook')),
+        if (words.isNotEmpty) block(const CozySection(UiMessages.m253)),
         for (final w in words)
           block(
             Padding(
@@ -221,14 +224,12 @@ class _CollectionPageState extends State<CollectionPage> {
                         ? CozyColors.blue
                         : CozyColors.muted,
                   ),
-                  title: Text(
+                  title: LText(
                     w.ko,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
-                  subtitle: Text(
-                    widget.store.isLearned(w.id)
-                        ? w.en
-                        : 'Not learned · explore this field',
+                  subtitle: LText(
+                    widget.store.isLearned(w.id) ? w.en : UiMessages.m254,
                   ),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => openCard(w),
@@ -290,7 +291,7 @@ class _DiscoveryTile extends StatelessWidget {
                     color: CozyColors.paper,
                     borderRadius: BorderRadius.circular(8),
                   ),
-                  child: Text(
+                  child: LText(
                     card.ko,
                     style: const TextStyle(
                       fontWeight: FontWeight.w800,
@@ -306,15 +307,17 @@ class _DiscoveryTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(card.ko, style: Theme.of(context).textTheme.titleMedium),
+                LText(card.ko, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 3),
-                Text(
-                  learned ? card.en : 'Explore this sign',
+                LText(
+                  learned ? card.en : UiMessages.m255,
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),
                 CozyStatus(
-                  learned ? (due ? 'Needs review' : 'Learned') : 'Not learned',
+                  learned
+                      ? (due ? UiMessages.m256 : UiMessages.m257)
+                      : UiMessages.m062,
                   learned: learned,
                   icon: learned && due ? Icons.refresh_rounded : null,
                 ),
@@ -333,7 +336,7 @@ class FreePracticePage extends StatelessWidget {
   const FreePracticePage({super.key, required this.store, required this.voice});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Free practice')),
+    appBar: GanpanAppBar(context: context, title: const LText(UiMessages.m258)),
     body: SafeArea(
       top: false,
       child: Center(
@@ -346,9 +349,8 @@ class FreePracticePage extends StatelessWidget {
                 padding: EdgeInsets.fromLTRB(18, 6, 18, 0),
                 sliver: SliverToBoxAdapter(
                   child: CozyHeader(
-                    title: 'Practice your way',
-                    subtitle:
-                        'Photo cards, swipe judgments and five-second Undo.',
+                    title: UiMessages.m259,
+                    subtitle: UiMessages.m260,
                     art: 'book',
                   ),
                 ),
@@ -361,7 +363,7 @@ class FreePracticePage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const CozySection('Continue free practice'),
+                        const CozySection(UiMessages.m261),
                         SavedLessons(store: store, voice: voice),
                         const SizedBox(height: 14),
                       ],

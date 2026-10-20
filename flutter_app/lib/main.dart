@@ -1,3 +1,6 @@
+import 'l10n/localization.dart';
+import 'l10n/generated/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,11 +29,18 @@ class GanpanApp extends StatefulWidget {
 
 class _GanpanAppState extends State<GanpanApp> {
   late bool reduce;
+  late LocaleController locale;
   @override
   void initState() {
     super.initState();
+    locale = LocaleController(widget.store.prefs);
+    locale.addListener(localeChanged);
     reduce = widget.store.settings['reduceMotion'] == true;
     widget.store.addListener(changed);
+  }
+
+  void localeChanged() {
+    if (mounted) setState(() {});
   }
 
   void changed() {
@@ -42,6 +52,9 @@ class _GanpanAppState extends State<GanpanApp> {
   void didUpdateWidget(covariant GanpanApp old) {
     super.didUpdateWidget(old);
     if (old.store != widget.store) {
+      locale.removeListener(localeChanged);
+      locale.dispose();
+      locale = LocaleController(widget.store.prefs)..addListener(localeChanged);
       old.store.removeListener(changed);
       widget.store.addListener(changed);
       reduce = widget.store.settings['reduceMotion'] == true;
@@ -50,22 +63,32 @@ class _GanpanAppState extends State<GanpanApp> {
 
   @override
   void dispose() {
+    locale.removeListener(localeChanged);
+    locale.dispose();
     widget.store.removeListener(changed);
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'Ganpan · Korean, around you',
-    debugShowCheckedModeBanner: false,
-    navigatorObservers: [voiceNavigation],
-    theme: ganpanTheme(),
-    builder: (context, child) => MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        disableAnimations: reduce || MediaQuery.disableAnimationsOf(context),
+  Widget build(BuildContext context) => LocaleScope(
+    controller: locale,
+    child: MaterialApp(
+      locale: locale.selected,
+      supportedLocales: uiLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localeListResolutionCallback: (locales, supported) =>
+          supportedLocale(locales?.firstOrNull),
+      onGenerateTitle: (context) => ui(context, 'Ganpan · Korean, around you'),
+      debugShowCheckedModeBanner: false,
+      navigatorObservers: [voiceNavigation],
+      theme: ganpanTheme(),
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          disableAnimations: reduce || MediaQuery.disableAnimationsOf(context),
+        ),
+        child: child!,
       ),
-      child: child!,
+      home: SignHome(store: widget.store),
     ),
-    home: SignHome(store: widget.store),
   );
 }

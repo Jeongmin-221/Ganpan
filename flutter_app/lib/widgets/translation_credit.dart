@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -15,7 +18,7 @@ class TranslationCredit extends StatelessWidget {
         if (!opened && context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Google Translate: https://translate.google.com'),
+              content: LText('Google Translate: https://translate.google.com'),
             ),
           );
         }
@@ -24,7 +27,7 @@ class TranslationCredit extends StatelessWidget {
         'assets/translation/google-translate.png',
         height: 24,
         fit: BoxFit.contain,
-        semanticLabel: 'Powered by Google Translate',
+        semanticLabel: ui(context, UiMessages.m565),
       ),
     ),
   );
@@ -32,16 +35,12 @@ class TranslationCredit extends StatelessWidget {
 
 void showTranslationInfo(BuildContext context) => showAboutDialog(
   context: context,
-  applicationName: 'Ganpan Interpreter',
-  applicationVersion: 'On-device translation',
+  applicationName: ui(context, UiMessages.m566),
+  applicationVersion: ui(context, UiMessages.m567),
   children: const [
-    Text(
-      'Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.',
-    ),
+    LText(UiMessages.m568),
     SizedBox(height: 12),
-    Text(
-      'Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.',
-    ),
+    LText(UiMessages.m569),
     TranslationCredit(),
   ],
 );

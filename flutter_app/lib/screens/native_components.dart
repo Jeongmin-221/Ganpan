@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/decks.dart';
@@ -44,8 +47,8 @@ class NativeAction extends StatelessWidget {
         child: Icon(icon, color: blue, size: 22),
       ),
     ),
-    title: Text(title),
-    subtitle: subtitle.isEmpty ? null : Text(subtitle),
+    title: LText(title),
+    subtitle: subtitle.isEmpty ? null : LText(subtitle),
     trailing: const Icon(Icons.chevron_right, size: 20),
     onTap: onTap,
   );
@@ -108,7 +111,7 @@ class DeckGrid extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        LText(
                           deck.name,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -116,7 +119,7 @@ class DeckGrid extends StatelessWidget {
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
                         const SizedBox(height: 6),
-                        Text(
+                        LText(
                           '${deck.cards.length} signs · $known known',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -191,13 +194,13 @@ class CurrentLesson extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      LText(
                         title,
                         style: Theme.of(context).textTheme.titleSmall
                             ?.copyWith(fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(height: 6),
-                      Text(
+                      LText(
                         saved == null
                             ? '${cards.length} signs · about ${(cards.length / 3).ceil()} min'
                             : '$position of ${cards.length} completed',
@@ -232,9 +235,7 @@ class CurrentLesson extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.play_arrow_rounded, size: 20),
-                label: Text(
-                  saved == null ? 'Start learning' : 'Continue learning',
-                ),
+                label: LText(saved == null ? UiMessages.m389 : UiMessages.m293),
               ),
             ),
           ],
@@ -255,8 +256,8 @@ class SavedLessons extends StatelessWidget {
         (s) => ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.play_circle_outline, color: blue),
-          title: Text(s.title),
-          subtitle: Text('${s.index} / ${s.ids.length} complete'),
+          title: LText(s.title),
+          subtitle: LText('${s.index} / ${s.ids.length} complete'),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => Navigator.push(
             context,
@@ -276,8 +277,8 @@ class SavedLessons extends StatelessWidget {
         (q) => ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.quiz_outlined, color: blue),
-          title: Text(q.title),
-          subtitle: Text('Question ${q.index + 1} / ${q.ids.length}'),
+          title: LText(q.title),
+          subtitle: LText('Question ${q.index + 1} / ${q.ids.length}'),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => Navigator.push(
             context,

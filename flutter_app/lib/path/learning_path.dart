@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -62,7 +65,7 @@ class _LearningPathState extends State<LearningPath> {
         ..hideCurrentSnackBar()
         ..showSnackBar(
           SnackBar(
-            content: Text(
+            content: LText(
               'Complete “${previous.name}” with at least 80% to unlock this stage.',
             ),
             behavior: SnackBarBehavior.floating,
@@ -72,7 +75,7 @@ class _LearningPathState extends State<LearningPath> {
     }
     if (widget.store.recoveryRequired) {
       ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(widget.store.warning!)));
+          .showSnackBar(SnackBar(content: LText(widget.store.warning!)));
       return;
     }
     if (opening) return;
@@ -116,7 +119,7 @@ class _LearningPathState extends State<LearningPath> {
         double heightOf(String text, TextStyle style, double width) {
           final tp = TextPainter(
             text: TextSpan(
-              text: text,
+              text: ui(context, text),
               style: DefaultTextStyle.of(context).style.merge(style),
             ),
             textDirection: TextDirection.ltr,
@@ -143,7 +146,7 @@ class _LearningPathState extends State<LearningPath> {
                 labelWidths[i],
               ) +
               heightOf(
-                'Your adventure continues',
+                UiMessages.m180,
                 const TextStyle(fontSize: 11, height: 1.25),
                 labelWidths[i],
               ) +
@@ -153,7 +156,7 @@ class _LearningPathState extends State<LearningPath> {
         firstChapterExtent = math.max(
           firstChapterExtent,
           heightOf(
-                'CHAPTER 01 · DISCOVER',
+                UiMessages.m181,
                 const TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w900,
@@ -175,7 +178,7 @@ class _LearningPathState extends State<LearningPath> {
         chapterExtent = math.max(
           chapterExtent,
           heightOf(
-                'Listen & put it together',
+                UiMessages.m182,
                 const TextStyle(fontSize: 12, fontWeight: FontWeight.w800),
                 availableWidth - 110,
               ) +
@@ -200,7 +203,7 @@ class _LearningPathState extends State<LearningPath> {
                       initialValue: field.id,
                       isExpanded: true,
                       decoration: InputDecoration(
-                        labelText: 'Your learning field',
+                        labelText: ui(context, UiMessages.m183),
                         fillColor: Colors.white.withValues(alpha: .8),
                         contentPadding: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -215,7 +218,7 @@ class _LearningPathState extends State<LearningPath> {
                           .map(
                             (f) => DropdownMenuItem(
                               value: f.id,
-                              child: Text(
+                              child: LText(
                                 f.name,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -248,7 +251,7 @@ class _LearningPathState extends State<LearningPath> {
                         ),
                         const SizedBox(width: 12),
                         Flexible(
-                          child: Text(
+                          child: LText(
                             '$count / ${stages.length} stages',
                             style: const TextStyle(
                               fontSize: 12,
@@ -260,7 +263,7 @@ class _LearningPathState extends State<LearningPath> {
                       ],
                     ),
                     if (store.warning != null)
-                      Text(
+                      LText(
                         store.warning!,
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
@@ -320,7 +323,7 @@ class _LearningPathState extends State<LearningPath> {
                                         color: theme.soft,
                                         borderRadius: BorderRadius.circular(8),
                                       ),
-                                      child: Text(
+                                      child: LText(
                                         '02',
                                         style: TextStyle(
                                           fontSize: 12,
@@ -331,8 +334,8 @@ class _LearningPathState extends State<LearningPath> {
                                     ),
                                     const SizedBox(width: 9),
                                     Expanded(
-                                      child: Text(
-                                        'Listen & put it together',
+                                      child: LText(
+                                        UiMessages.m182,
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w800,
@@ -419,7 +422,7 @@ class _LearningPathState extends State<LearningPath> {
                                               ? CrossAxisAlignment.start
                                               : CrossAxisAlignment.end,
                                           children: [
-                                            Text(
+                                            LText(
                                               stages[i].name,
                                               textAlign:
                                                   centers[i].dx < width * .5
@@ -433,14 +436,14 @@ class _LearningPathState extends State<LearningPath> {
                                               ),
                                             ),
                                             const SizedBox(height: 4),
-                                            Text(
+                                            LText(
                                               switch (store.status(stages[i])) {
                                                 StageStatus.completed =>
-                                                  'Complete · play again',
+                                                  UiMessages.m184,
                                                 StageStatus.locked =>
-                                                  'Tap for unlock info',
+                                                  UiMessages.m185,
                                                 StageStatus.inProgress =>
-                                                  'Your adventure continues',
+                                                  UiMessages.m180,
                                                 StageStatus.available =>
                                                   '${stages[i].questions.length} little challenges',
                                               },
@@ -494,8 +497,8 @@ class _ChapterHeader extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'CHAPTER 01 · DISCOVER',
+            LText(
+              UiMessages.m181,
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.w900,
@@ -504,7 +507,7 @@ class _ChapterHeader extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
+            LText(
               theme.chapter,
               style: const TextStyle(
                 fontSize: 17,
@@ -535,7 +538,7 @@ class _StartBubble extends StatelessWidget {
           color: villageBlue,
           borderRadius: BorderRadius.circular(10),
         ),
-        child: Text(
+        child: LText(
           label,
           style: const TextStyle(
             color: Colors.white,
@@ -600,13 +603,18 @@ class _VillageStageButtonState extends State<VillageStageButton> {
         : const Color(0xff1c63a2);
     final reduce = MediaQuery.disableAnimationsOf(context);
     return Semantics(
-      label:
-          'Stage ${widget.stage.order}. ${widget.stage.name}. ${widget.status.name}',
-      hint: locked
-          ? 'Tap for the unlock condition'
-          : done
-          ? 'Practice this stage again'
-          : 'Open stage',
+      label: ui(
+        context,
+        'Stage ${widget.stage.order}. ${widget.stage.name}. ${widget.status.name}',
+      ),
+      hint: ui(
+        context,
+        locked
+            ? UiMessages.m188
+            : done
+            ? UiMessages.m189
+            : UiMessages.m190,
+      ),
       button: true,
       onTap: widget.onTap,
       excludeSemantics: true,

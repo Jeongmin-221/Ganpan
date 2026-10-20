@@ -1,3 +1,5 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
 import '../widgets/common.dart';
 
 import 'package:flutter/material.dart';
@@ -16,18 +18,18 @@ class EmergencyPage extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('$label · $number'),
-        content: Text(
+        title: LText('$label · $number'),
+        content: LText(
           'You are about to open the phone dialer for $number in Korea. Confirm the number before calling.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: const LText(UiMessages.m269),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: Text('Open dialer · $number'),
+            child: LText('Open dialer · $number'),
           ),
         ],
       ),
@@ -38,7 +40,7 @@ class EmergencyPage extends StatelessWidget {
       if (!opened && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: LText(
               'No phone dialer available. Dial $number manually in Korea.',
             ),
           ),
@@ -48,7 +50,7 @@ class EmergencyPage extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
+            content: LText(
               'Cannot open a phone dialer. Dial $number manually in Korea.',
             ),
           ),
@@ -63,15 +65,18 @@ class EmergencyPage extends StatelessWidget {
       if (didPop) voice.stop();
     },
     child: Scaffold(
-      appBar: AppBar(title: const Text('Emergency help')),
+      appBar: GanpanAppBar(
+        context: context,
+        title: const LText(UiMessages.m273),
+      ),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),
           child: ListView(
             padding: const EdgeInsets.all(20),
             children: [
-              const Text(
-                'Emergency numbers in Korea',
+              const LText(
+                UiMessages.m274,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -79,35 +84,33 @@ class EmergencyPage extends StatelessWidget {
                 ),
               ),
               gap(),
-              const Text(
-                'Emergency numbers in South Korea. When connected, say “English please” or “Interpreter please”.',
-              ),
+              const LText(UiMessages.m275),
               gap(24),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xffbd4238),
                 ),
-                onPressed: () => confirm(context, '112', 'Police'),
+                onPressed: () => confirm(context, '112', UiMessages.m276),
                 icon: const Icon(Icons.local_police_outlined),
-                label: const Text('112 · Police'),
+                label: const LText(UiMessages.x08c0455146),
               ),
               gap(),
               FilledButton.icon(
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xffbd4238),
                 ),
-                onPressed: () => confirm(context, '119', 'Fire & ambulance'),
+                onPressed: () => confirm(context, '119', UiMessages.m277),
                 icon: const Icon(Icons.emergency_outlined),
-                label: const Text('119 · Fire & ambulance'),
+                label: const LText(UiMessages.x9457b51248),
               ),
-              heading('Show or speak these phrases'),
+              heading(UiMessages.m278),
               ...const [
-                ('도와주세요.', 'Please help me.'),
-                ('경찰을 불러 주세요.', 'Please call the police.'),
-                ('구급차를 불러 주세요.', 'Please call an ambulance.'),
-                ('아파요.', 'I am hurt / sick.'),
-                ('한국어를 못해요.', 'I cannot speak Korean.'),
-                ('영어 통역이 필요해요.', 'I need an English interpreter.'),
+                ('도와주세요.', UiMessages.m279),
+                ('경찰을 불러 주세요.', UiMessages.m280),
+                ('구급차를 불러 주세요.', UiMessages.m281),
+                ('아파요.', UiMessages.m282),
+                ('한국어를 못해요.', UiMessages.m283),
+                ('영어 통역이 필요해요.', UiMessages.m284),
               ].map(
                 (p) => Card(
                   elevation: 0,
@@ -117,7 +120,7 @@ class EmergencyPage extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        LText(
                           p.$1,
                           style: const TextStyle(
                             fontSize: 23,
@@ -125,11 +128,11 @@ class EmergencyPage extends StatelessWidget {
                           ),
                         ),
                         gap(8),
-                        Text(p.$2),
+                        LText(p.$2),
                         TextButton.icon(
                           onPressed: () => voice.say(p.$1),
                           icon: const Icon(Icons.volume_up_outlined),
-                          label: const Text('Play Korean'),
+                          label: const LText(UiMessages.m285),
                         ),
                       ],
                     ),
@@ -138,14 +141,14 @@ class EmergencyPage extends StatelessWidget {
               ),
               ListenableBuilder(
                 listenable: voice,
-                builder: (_, _) => Text(
+                builder: (_, _) => LText(
                   voice.status,
                   style: const TextStyle(color: Colors.blueGrey),
                 ),
               ),
               gap(),
-              const Text(
-                'Source: Korea Tourism Organization · VISITKOREA. Phone calls require a supported device and service.',
+              const LText(
+                UiMessages.m286,
                 style: TextStyle(fontSize: 12, color: Colors.blueGrey),
               ),
             ],

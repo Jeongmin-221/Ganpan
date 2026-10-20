@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../content.dart';
@@ -49,9 +52,9 @@ class _TravelPracticeState extends State<TravelPracticePage> {
       setState(
         () => heard =
             heard ||
-            widget.voice.status.startsWith('Korean voice requested') ||
-            widget.voice.status.startsWith('Playing Korean audio') ||
-            widget.voice.status == 'Audio finished.',
+            widget.voice.status.startsWith(UiMessages.m200) ||
+            widget.voice.status.startsWith(UiMessages.m201) ||
+            widget.voice.status == UiMessages.m088,
       );
     }
   }
@@ -62,14 +65,14 @@ class _TravelPracticeState extends State<TravelPracticePage> {
     final q = question,
         ok = await widget.book.answer(
           question.word.id,
-          value == question.answer,
+          question.optionId(value) == question.answerId,
         );
     if (!mounted) return;
     setState(() {
       busy = false;
       if (ok) {
         selected = value;
-        if (value == q.answer) {
+        if (q.optionId(value) == q.answerId) {
           correct++;
         } else {
           missed.add(q.word);
@@ -115,7 +118,10 @@ class _TravelPracticeState extends State<TravelPracticePage> {
           heard ||
           textAlternative;
       return Scaffold(
-        appBar: AppBar(title: const Text('Travel practice')),
+        appBar: GanpanAppBar(
+          context: context,
+          title: const LText(UiMessages.m482),
+        ),
         body: SafeArea(
           child: Center(
             child: ConstrainedBox(
@@ -126,35 +132,28 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                 children: [
                   if (done) ...[
                     CozyHeader(
-                      title: items.isEmpty
-                          ? 'No expressions to practice'
-                          : 'A little progress!',
+                      title: items.isEmpty ? UiMessages.m483 : UiMessages.m484,
                       subtitle: '$correct / ${items.length} correct',
                       art: 'award',
                     ),
-                    const Text(
-                      'Each answer is saved. Wrong answers enter your review list. Memorized is your own assessment, separate from quiz results.',
-                    ),
+                    const LText(UiMessages.m485),
                     if (missed.isNotEmpty)
                       FilledButton(
                         onPressed: retry,
-                        child: const Text('Retry missed expressions'),
+                        child: const LText(UiMessages.m486),
                       ),
                     OutlinedButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Back to vocabulary'),
+                      child: const LText(UiMessages.m487),
                     ),
                   ] else ...[
-                    Text('${index + 1} of ${items.length}'),
+                    LText('${index + 1} of ${items.length}'),
                     LinearProgressIndicator(value: index / items.length),
                     const SizedBox(height: 20),
-                    Text(switch (widget.type) {
-                      TravelExerciseType.meaning =>
-                        'Choose the English meaning',
-                      TravelExerciseType.listening =>
-                        'Listen and choose the meaning',
-                      TravelExerciseType.expression =>
-                        'Choose the Korean expression',
+                    LText(switch (widget.type) {
+                      TravelExerciseType.meaning => UiMessages.m488,
+                      TravelExerciseType.listening => UiMessages.m489,
+                      TravelExerciseType.expression => UiMessages.m490,
                     }, style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 16),
                     if (q?.word.id.startsWith('saved:') == true)
@@ -167,19 +166,19 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                               ? Icons.stop_circle_outlined
                               : Icons.volume_up_outlined,
                         ),
-                        label: const Text('Listen in Korean'),
+                        label: const LText(UiMessages.m214),
                       ),
                       TextButton(
                         onPressed: () => setState(() => textAlternative = true),
-                        child: const Text('Show text instead of audio'),
+                        child: const LText(UiMessages.m216),
                       ),
                       if (textAlternative || selected != null)
-                        Text(
+                        LText(
                           q.word.ko,
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                     ] else
-                      Text(
+                      LText(
                         widget.type == TravelExerciseType.expression
                             ? q!.word.translation
                             : q!.word.ko,
@@ -189,7 +188,7 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                       KoreanAudioButton(voice: widget.voice, text: q.word.ko),
                     Semantics(
                       liveRegion: true,
-                      child: Text(widget.voice.status),
+                      child: LText(widget.voice.status),
                     ),
                     for (final option in q.options)
                       Padding(
@@ -203,39 +202,54 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                             padding: const EdgeInsets.all(16),
                             backgroundColor: selected == null
                                 ? null
-                                : option == q.answer
+                                : q.optionId(option) == q.answerId
                                 ? const Color(0xffdff3e7)
                                 : option == selected
                                 ? const Color(0xffffe5e2)
                                 : null,
                           ),
-                          child: Text(option),
+                          child: LText(
+                            option,
+                            raw:
+                                q.word.id.startsWith('saved:') &&
+                                option == q.answer,
+                          ),
                         ),
                       ),
-                    if (widget.book.warning != null) Text(widget.book.warning!),
+                    if (widget.book.warning != null)
+                      LText(widget.book.warning!),
                     if (selected != null) ...[
                       const SizedBox(height: 16),
                       Semantics(
                         liveRegion: true,
-                        child: Text(
-                          selected == q.answer
-                              ? 'Correct!'
-                              : 'Not quite. Correct answer: ${q.answer}',
+                        child: LText(
+                          q.optionId(selected!) == q.answerId
+                              ? UiMessages.m219
+                              : uiMessage(
+                                  context,
+                                  'Not quite. Correct answer: {p0}',
+                                  [
+                                    q.word.id.startsWith('saved:')
+                                        ? q.answer
+                                        : ui(context, q.answer),
+                                  ],
+                                ),
+                          raw: true,
                         ),
                       ),
                       CozySurface(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            Text(q.word.ko),
-                            Text(q.word.en),
+                            LText(q.word.ko),
+                            LText(q.word.en),
                             if (q.word.example.isNotEmpty) ...[
-                              Text(q.word.example),
-                              Text(q.word.translation),
+                              LText(q.word.example),
+                              LText(q.word.translation),
                               KoreanAudioButton(
                                 voice: widget.voice,
                                 text: q.word.example,
-                                label: 'Listen to sentence',
+                                label: UiMessages.m242,
                               ),
                             ],
                             OutlinedButton(
@@ -250,10 +264,10 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                                       );
                                       if (mounted) setState(() => busy = false);
                                     },
-                              child: Text(
+                              child: LText(
                                 widget.book.state(q.word.id)['learned'] == true
-                                    ? 'Marked memorized'
-                                    : 'Mark memorized',
+                                    ? UiMessages.m491
+                                    : UiMessages.m492,
                               ),
                             ),
                           ],
@@ -262,7 +276,7 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                       const SizedBox(height: 12),
                       FilledButton(
                         onPressed: busy ? null : next,
-                        child: const Text('Continue'),
+                        child: const LText(UiMessages.m222),
                       ),
                     ],
                   ],

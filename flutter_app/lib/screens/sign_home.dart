@@ -1,3 +1,6 @@
+import '../l10n/ui_messages.dart';
+import '../l10n/localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
@@ -103,27 +106,28 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       SavedLessons(store: store, voice: voice),
       NativeAction(
         icon: Icons.translate_rounded,
-        title: 'Interpreter',
-        subtitle: 'Korean ↔ English · Android on-device',
+        title: UiMessages.m317,
+        subtitle: UiMessages.m450,
         onTap: () => open(InterpreterPage(voice: voice)),
       ),
       NativeAction(
         icon: Icons.menu_book_outlined,
-        title: 'Travel Vocabulary',
-        subtitle: '30 basics and your saved expressions',
+        title: UiMessages.m451,
+        subtitle: UiMessages.m452,
         onTap: () => open(TravelVocabularyPage(store: store, voice: voice)),
       ),
       NativeAction(
         icon: Icons.quiz_outlined,
-        title: 'Quiz learned signs',
-        subtitle: 'Free practice outside the learning path',
-        onTap: () =>
-            open(QuizPage(store: store, items: signCards, title: 'Sign quiz')),
+        title: UiMessages.m267,
+        subtitle: UiMessages.m453,
+        onTap: () => open(
+          QuizPage(store: store, items: signCards, title: UiMessages.m266),
+        ),
       ),
       NativeAction(
         icon: Icons.mic_none_rounded,
-        title: 'Recognition comparison',
-        subtitle: 'Listen, speak and compare the text',
+        title: UiMessages.m454,
+        subtitle: UiMessages.m455,
         onTap: () => open(VoicePage(voice: voice)),
       ),
     ],
@@ -133,10 +137,10 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     for (final a in path.attempts.values) {
       if (a.finished) latest[a.stageId] = a;
     }
-    return scroll('review', [
+    return scroll(UiMessages.x61e62b213a, [
       ReviewPanel(store: store, voice: voice),
       if (latest.values.any((a) => a.missed.isNotEmpty)) ...[
-        const SectionTitle('Retry missed stage questions'),
+        const SectionTitle(UiMessages.m456),
         for (final a in latest.values.where((a) => a.missed.isNotEmpty))
           NativeAction(
             icon: Icons.replay_rounded,
@@ -185,18 +189,16 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     final yes = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('Reset stage progress?'),
-        content: const Text(
-          'Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.',
-        ),
+        title: const LText(UiMessages.m458),
+        content: const LText(UiMessages.m459),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: const Text('Cancel'),
+            child: const LText(UiMessages.m269),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(c, true),
-            child: const Text('Reset stages'),
+            child: const LText(UiMessages.m460),
           ),
         ],
       ),
@@ -206,9 +208,9 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   Widget my() => scroll('my', [
     const CozyHeader(
-      eyebrow: 'MY GANPAN',
-      title: 'Your Korean journey',
-      subtitle: 'Little steps. Real discoveries. Saved on this device.',
+      eyebrow: UiMessages.m461,
+      title: UiMessages.m462,
+      subtitle: UiMessages.m463,
       art: 'award',
     ),
     CozySurface(
@@ -216,7 +218,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          LText(
             '${path.completed.length} / ${curriculum.length} stages complete',
             style: Theme.of(context).textTheme.titleLarge,
           ),
@@ -225,19 +227,19 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
             value: path.completed.length / curriculum.length,
           ),
           const SizedBox(height: 10),
-          Text(
+          LText(
             '${signCards.where((w) => store.isLearned(w.id)).length} signs · ${allCards.where((w) => !w.isSign && store.isLearned(w.id)).length} travel words learned',
           ),
           const SizedBox(height: 10),
           OutlinedButton.icon(
             onPressed: () => open(SettingsPage(store: store, voice: voice)),
             icon: const Icon(Icons.tune_rounded),
-            label: const Text('Settings'),
+            label: const LText(UiMessages.m424),
           ),
         ],
       ),
     ),
-    const CozySection('Your learning path'),
+    const CozySection(UiMessages.m466),
     CozySurface(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
       child: Column(
@@ -253,7 +255,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
+                        LText(
                           f.name,
                           style: Theme.of(context).textTheme.labelLarge,
                         ),
@@ -269,7 +271,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(
+                  LText(
                     '${stagesFor(f.id).where((s) => path.completed.contains(s.id)).length}/${stagesFor(f.id).length}',
                     style: Theme.of(context).textTheme.labelMedium,
                   ),
@@ -282,13 +284,13 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     const SizedBox(height: 10),
     ExpansionTile(
       tilePadding: EdgeInsets.zero,
-      title: const Text('Completed stages'),
-      subtitle: Text('${path.completed.length} milestones'),
+      title: const LText(UiMessages.m467),
+      subtitle: LText('${path.completed.length} milestones'),
       children: [
         if (path.completed.isEmpty)
           const CozyEmpty(
-            title: 'Your first milestone is ahead',
-            message: 'Pass a stage to see it in your journey.',
+            title: UiMessages.m468,
+            message: UiMessages.m469,
             art: 'award',
           ),
         for (final s in curriculum.where((s) => path.completed.contains(s.id)))
@@ -297,32 +299,27 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
               Icons.verified_rounded,
               color: Color(0xff5d9d84),
             ),
-            title: Text(s.name),
-            subtitle: Text(
+            title: LText(s.name),
+            subtitle: LText(
               learningFields.firstWhere((f) => f.id == s.fieldId).name,
             ),
           ),
       ],
     ),
     ProgressPanel(store: store),
-    const CozySection('Your toolkit'),
+    const CozySection(UiMessages.m470),
     CozySurface(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 3),
       child: practice(),
     ),
-    const CozySection('On this device'),
+    const CozySection(UiMessages.m471),
     const ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(Icons.info_outline_rounded),
-      title: Text('About Ganpan'),
-      subtitle: Text(
-        'AI sign examples · Local learning records · No account or cloud sync',
-      ),
+      title: LText(UiMessages.m445),
+      subtitle: LText(UiMessages.m472),
     ),
-    TextButton(
-      onPressed: resetStages,
-      child: const Text('Reset stage progress'),
-    ),
+    TextButton(onPressed: resetStages, child: const LText(UiMessages.m473)),
   ]);
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -334,18 +331,27 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       },
       child: Scaffold(
         backgroundColor: CozyColors.cream,
-        appBar: AppBar(
+        appBar: GanpanAppBar(
+          context: context,
           backgroundColor: CozyColors.cream,
-          title: Text(['ganpan.', 'Learn', 'Collection', 'Review', 'My'][tab]),
+          title: LText(
+            [
+              'ganpan.',
+              UiMessages.m474,
+              UiMessages.m475,
+              UiMessages.m351,
+              UiMessages.m476,
+            ][tab],
+          ),
           actions: [
             if (tab == 0)
               IconButton(
-                tooltip: 'My learning',
+                tooltip: ui(context, UiMessages.m477),
                 onPressed: () => selectTab(4),
                 icon: const Icon(Icons.account_circle_outlined),
               ),
             IconButton(
-              tooltip: 'Emergency help',
+              tooltip: ui(context, UiMessages.m273),
               onPressed: () => open(EmergencyPage(voice: voice)),
               icon: const Icon(Icons.sos_rounded, color: Color(0xffb74036)),
             ),
@@ -397,8 +403,14 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (large)
-                        Text(
-                          ['Home', 'Learn', 'Collection', 'Review', 'My'][tab],
+                        LText(
+                          [
+                            UiMessages.m478,
+                            UiMessages.m474,
+                            UiMessages.m475,
+                            UiMessages.m351,
+                            UiMessages.m476,
+                          ][tab],
                           style: Theme.of(c).textTheme.labelLarge,
                         ),
                       NavigationBar(
@@ -408,33 +420,33 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                             ? NavigationDestinationLabelBehavior.alwaysHide
                             : NavigationDestinationLabelBehavior.alwaysShow,
                         height: large ? 64 : 72,
-                        destinations: const [
+                        destinations: [
                           NavigationDestination(
                             icon: Icon(Icons.home_outlined),
                             selectedIcon: Icon(Icons.home_rounded),
-                            label: 'Home',
+                            label: ui(context, UiMessages.m478),
                           ),
                           NavigationDestination(
                             icon: Icon(Icons.route_outlined),
                             selectedIcon: Icon(Icons.route_rounded),
-                            label: 'Learn',
+                            label: ui(context, UiMessages.m474),
                           ),
                           NavigationDestination(
                             icon: Icon(Icons.collections_bookmark_outlined),
                             selectedIcon: Icon(
                               Icons.collections_bookmark_rounded,
                             ),
-                            label: 'Collection',
+                            label: ui(context, UiMessages.m475),
                           ),
                           NavigationDestination(
                             icon: Icon(Icons.style_outlined),
                             selectedIcon: Icon(Icons.style_rounded),
-                            label: 'Review',
+                            label: ui(context, UiMessages.m351),
                           ),
                           NavigationDestination(
                             icon: Icon(Icons.person_outline_rounded),
                             selectedIcon: Icon(Icons.person_rounded),
-                            label: 'My',
+                            label: ui(context, UiMessages.m476),
                           ),
                         ],
                       ),

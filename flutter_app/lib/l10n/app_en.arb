@@ -1,0 +1,3233 @@
+{
+  "@@locale": "en",
+  "m000": "Restaurant",
+  "@m000": {
+    "description": "Restaurant",
+    "placeholders": {}
+  },
+  "m001": "Transport",
+  "@m001": {
+    "description": "Transport",
+    "placeholders": {}
+  },
+  "m002": "Stay",
+  "@m002": {
+    "description": "Stay",
+    "placeholders": {}
+  },
+  "m003": "Shopping",
+  "@m003": {
+    "description": "Shopping",
+    "placeholders": {}
+  },
+  "m004": "Sightseeing",
+  "@m004": {
+    "description": "Sightseeing",
+    "placeholders": {}
+  },
+  "m005": "Everyday",
+  "@m005": {
+    "description": "Everyday",
+    "placeholders": {}
+  },
+  "m006": "Coffee",
+  "@m006": {
+    "description": "Coffee",
+    "placeholders": {}
+  },
+  "m007": "One coffee, please.",
+  "@m007": {
+    "description": "One coffee, please.",
+    "placeholders": {}
+  },
+  "m008": "Takeaway / to go",
+  "@m008": {
+    "description": "Takeaway / to go",
+    "placeholders": {}
+  },
+  "m009": "To go, please.",
+  "@m009": {
+    "description": "To go, please.",
+    "placeholders": {}
+  },
+  "m010": "Gimbap",
+  "@m010": {
+    "description": "Gimbap",
+    "placeholders": {}
+  },
+  "m011": "One gimbap, please.",
+  "@m011": {
+    "description": "One gimbap, please.",
+    "placeholders": {}
+  },
+  "m012": "Menu",
+  "@m012": {
+    "description": "Menu",
+    "placeholders": {}
+  },
+  "m013": "Could I see the menu?",
+  "@m013": {
+    "description": "Could I see the menu?",
+    "placeholders": {}
+  },
+  "m014": "Water",
+  "@m014": {
+    "description": "Water",
+    "placeholders": {}
+  },
+  "m015": "Some water, please.",
+  "@m015": {
+    "description": "Some water, please.",
+    "placeholders": {}
+  },
+  "m016": "Exit",
+  "@m016": {
+    "description": "Exit",
+    "placeholders": {}
+  },
+  "m017": "Where is the exit?",
+  "@m017": {
+    "description": "Where is the exit?",
+    "placeholders": {}
+  },
+  "m018": "Parking",
+  "@m018": {
+    "description": "Parking",
+    "placeholders": {}
+  },
+  "m019": "Can I park here?",
+  "@m019": {
+    "description": "Can I park here?",
+    "placeholders": {}
+  },
+  "m020": "Subway",
+  "@m020": {
+    "description": "Subway",
+    "placeholders": {}
+  },
+  "m021": "Where is the subway station?",
+  "@m021": {
+    "description": "Where is the subway station?",
+    "placeholders": {}
+  },
+  "m022": "Ticket",
+  "@m022": {
+    "description": "Ticket",
+    "placeholders": {}
+  },
+  "m023": "One ticket, please.",
+  "@m023": {
+    "description": "One ticket, please.",
+    "placeholders": {}
+  },
+  "m024": "Reservation",
+  "@m024": {
+    "description": "Reservation",
+    "placeholders": {}
+  },
+  "m025": "I have a reservation.",
+  "@m025": {
+    "description": "I have a reservation.",
+    "placeholders": {}
+  },
+  "m026": "Room",
+  "@m026": {
+    "description": "Room",
+    "placeholders": {}
+  },
+  "m027": "Do you have a room available?",
+  "@m027": {
+    "description": "Do you have a room available?",
+    "placeholders": {}
+  },
+  "m028": "Luggage",
+  "@m028": {
+    "description": "Luggage",
+    "placeholders": {}
+  },
+  "m029": "Could I leave my luggage here?",
+  "@m029": {
+    "description": "Could I leave my luggage here?",
+    "placeholders": {}
+  },
+  "m030": "Key",
+  "@m030": {
+    "description": "Key",
+    "placeholders": {}
+  },
+  "m031": "I lost my key.",
+  "@m031": {
+    "description": "I lost my key.",
+    "placeholders": {}
+  },
+  "m032": "Pharmacy",
+  "@m032": {
+    "description": "Pharmacy",
+    "placeholders": {}
+  },
+  "m033": "Is there a pharmacy nearby?",
+  "@m033": {
+    "description": "Is there a pharmacy nearby?",
+    "placeholders": {}
+  },
+  "m034": "Open for business",
+  "@m034": {
+    "description": "Open for business",
+    "placeholders": {}
+  },
+  "m035": "We are open now.",
+  "@m035": {
+    "description": "We are open now.",
+    "placeholders": {}
+  },
+  "m036": "Convenience store",
+  "@m036": {
+    "description": "Convenience store",
+    "placeholders": {}
+  },
+  "m037": "I am going to the convenience store.",
+  "@m037": {
+    "description": "I am going to the convenience store.",
+    "placeholders": {}
+  },
+  "m038": "Payment / checkout",
+  "@m038": {
+    "description": "Payment / checkout",
+    "placeholders": {}
+  },
+  "m039": "I would like to pay, please.",
+  "@m039": {
+    "description": "I would like to pay, please.",
+    "placeholders": {}
+  },
+  "m040": "Price",
+  "@m040": {
+    "description": "Price",
+    "placeholders": {}
+  },
+  "m041": "How much is it?",
+  "@m041": {
+    "description": "How much is it?",
+    "placeholders": {}
+  },
+  "m042": "Entrance",
+  "@m042": {
+    "description": "Entrance",
+    "placeholders": {}
+  },
+  "m043": "Where is the entrance?",
+  "@m043": {
+    "description": "Where is the entrance?",
+    "placeholders": {}
+  },
+  "m044": "Photo",
+  "@m044": {
+    "description": "Photo",
+    "placeholders": {}
+  },
+  "m045": "May I take a photo?",
+  "@m045": {
+    "description": "May I take a photo?",
+    "placeholders": {}
+  },
+  "m046": "Museum",
+  "@m046": {
+    "description": "Museum",
+    "placeholders": {}
+  },
+  "m047": "I would like to go to the museum.",
+  "@m047": {
+    "description": "I would like to go to the museum.",
+    "placeholders": {}
+  },
+  "m048": "Map",
+  "@m048": {
+    "description": "Map",
+    "placeholders": {}
+  },
+  "m049": "Could I see a map?",
+  "@m049": {
+    "description": "Could I see a map?",
+    "placeholders": {}
+  },
+  "m050": "Hello",
+  "@m050": {
+    "description": "Hello",
+    "placeholders": {}
+  },
+  "m051": "Hello.",
+  "@m051": {
+    "description": "Hello.",
+    "placeholders": {}
+  },
+  "m052": "Thank you",
+  "@m052": {
+    "description": "Thank you",
+    "placeholders": {}
+  },
+  "m053": "Thank you.",
+  "@m053": {
+    "description": "Thank you.",
+    "placeholders": {}
+  },
+  "m054": "I am sorry",
+  "@m054": {
+    "description": "I am sorry",
+    "placeholders": {}
+  },
+  "m055": "I am sorry.",
+  "@m055": {
+    "description": "I am sorry.",
+    "placeholders": {}
+  },
+  "m056": "Restroom",
+  "@m056": {
+    "description": "Restroom",
+    "placeholders": {}
+  },
+  "m057": "Where is the restroom?",
+  "@m057": {
+    "description": "Where is the restroom?",
+    "placeholders": {}
+  },
+  "m059": "Saved data could not be read. Original data is preserved. Saving is paused; use Settings to confirm a fresh start.",
+  "@m059": {
+    "description": "Saved data could not be read. Original data is preserved. Saving is paused; use Settings to confirm a fresh start.",
+    "placeholders": {}
+  },
+  "m062": "Not learned",
+  "@m062": {
+    "description": "Not learned",
+    "placeholders": {}
+  },
+  "m063": "Review needed · due now",
+  "@m063": {
+    "description": "Review needed · due now",
+    "placeholders": {}
+  },
+  "m064": "Review due",
+  "@m064": {
+    "description": "Review due",
+    "placeholders": {}
+  },
+  "m065": "Review needed · due in 10 min",
+  "@m065": {
+    "description": "Review needed · due in 10 min",
+    "placeholders": {}
+  },
+  "m066": "Review completed",
+  "@m066": {
+    "description": "Review completed",
+    "placeholders": {}
+  },
+  "m067": "Review scheduled",
+  "@m067": {
+    "description": "Review scheduled",
+    "placeholders": {}
+  },
+  "m068": "Marked as known",
+  "@m068": {
+    "description": "Marked as known",
+    "placeholders": {}
+  },
+  "m071": "Learn a card first",
+  "@m071": {
+    "description": "Learn a card first",
+    "placeholders": {}
+  },
+  "m073": "Could not save. Keep the app open and try again.",
+  "@m073": {
+    "description": "Could not save. Keep the app open and try again.",
+    "placeholders": {}
+  },
+  "m074": "Ganpan · Korean, around you",
+  "@m074": {
+    "description": "Ganpan · Korean, around you",
+    "placeholders": {}
+  },
+  "m075": "Korean audio uses your device voice.",
+  "@m075": {
+    "description": "Korean audio uses your device voice.",
+    "placeholders": {}
+  },
+  "m077": "Nothing to read. Choose a Korean word or sentence.",
+  "@m077": {
+    "description": "Nothing to read. Choose a Korean word or sentence.",
+    "placeholders": {}
+  },
+  "m078": "Preparing Korean audio…",
+  "@m078": {
+    "description": "Preparing Korean audio…",
+    "placeholders": {}
+  },
+  "m079": "Preparing English audio…",
+  "@m079": {
+    "description": "Preparing English audio…",
+    "placeholders": {}
+  },
+  "m080": "Korean",
+  "@m080": {
+    "description": "Korean",
+    "placeholders": {}
+  },
+  "m081": "English",
+  "@m081": {
+    "description": "English",
+    "placeholders": {}
+  },
+  "m082": "{p0} voice is unavailable. Add a {p0} system voice, reopen the browser and retry. Listening lessons also offer Show text.",
+  "@m082": {
+    "description": "{p0} voice is unavailable. Add a {p0} system voice, reopen the browser and retry. Listening lessons also offer Show text.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m083": "{p0} voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install {p0} voice data, then retry.",
+  "@m083": {
+    "description": "{p0} voice is unavailable. In device Settings, open Text-to-speech output, enable an engine and install {p0} voice data, then retry.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m087": "Playing {p0} audio. Tap the same Listen button to stop.",
+  "@m087": {
+    "description": "Playing {p0} audio. Tap the same Listen button to stop.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m088": "Audio finished.",
+  "@m088": {
+    "description": "Audio finished.",
+    "placeholders": {}
+  },
+  "m089": "Audio stopped.",
+  "@m089": {
+    "description": "Audio stopped.",
+    "placeholders": {}
+  },
+  "m090": "Voice playback failed. Check {p0} voice data and media volume, then retry.",
+  "@m090": {
+    "description": "Voice playback failed. Check {p0} voice data and media volume, then retry.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m091": "Voice playback could not start. Check the device TTS engine and {p0} voice data, then retry.",
+  "@m091": {
+    "description": "Voice playback could not start. Check the device TTS engine and {p0} voice data, then retry.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m092": "{p0} voice requested. Tap the same Listen button to stop.",
+  "@m092": {
+    "description": "{p0} voice requested. Tap the same Listen button to stop.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m093": "Voice playback failed to finish. Please retry.",
+  "@m093": {
+    "description": "Voice playback failed to finish. Please retry.",
+    "placeholders": {}
+  },
+  "m094": "Text-to-speech is unavailable on this device. Check the TTS engine and {p0} voice data, then retry.",
+  "@m094": {
+    "description": "Text-to-speech is unavailable on this device. Check the TTS engine and {p0} voice data, then retry.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m095": "Checking microphone and speech recognition…",
+  "@m095": {
+    "description": "Checking microphone and speech recognition…",
+    "placeholders": {}
+  },
+  "m096": "No speech recognized. Try again in a quiet place.",
+  "@m096": {
+    "description": "No speech recognized. Try again in a quiet place.",
+    "placeholders": {}
+  },
+  "m097": "Recognition complete.",
+  "@m097": {
+    "description": "Recognition complete.",
+    "placeholders": {}
+  },
+  "m098": "Microphone permission denied. Enable it in device settings.",
+  "@m098": {
+    "description": "Microphone permission denied. Enable it in device settings.",
+    "placeholders": {}
+  },
+  "m099": "Speech recognition failed ({p0}). Check your connection and try again.",
+  "@m099": {
+    "description": "Speech recognition failed ({p0}). Check your connection and try again.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m100": "Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.",
+  "@m100": {
+    "description": "Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.",
+    "placeholders": {}
+  },
+  "m101": "The selected recognition language is not installed on this device.",
+  "@m101": {
+    "description": "The selected recognition language is not installed on this device.",
+    "placeholders": {}
+  },
+  "m102": "Listening… Speak a short phrase.",
+  "@m102": {
+    "description": "Listening… Speak a short phrase.",
+    "placeholders": {}
+  },
+  "m103": "No speech recognized. Please try again.",
+  "@m103": {
+    "description": "No speech recognized. Please try again.",
+    "placeholders": {}
+  },
+  "m104": "Speech recognition could not start. Check permissions, device support and network.",
+  "@m104": {
+    "description": "Speech recognition could not start. Check permissions, device support and network.",
+    "placeholders": {}
+  },
+  "m105": "Audio and microphone stopped.",
+  "@m105": {
+    "description": "Audio and microphone stopped.",
+    "placeholders": {}
+  },
+  "m106": "Your first day in Korea",
+  "@m106": {
+    "description": "Your first day in Korea",
+    "placeholders": {}
+  },
+  "m107": "Small signs. Big discoveries.",
+  "@m107": {
+    "description": "Small signs. Big discoveries.",
+    "placeholders": {}
+  },
+  "m108": "From morning coffee to the subway exit. Ten words you will see around Korea.",
+  "@m108": {
+    "description": "From morning coffee to the subway exit. Ten words you will see around Korea.",
+    "placeholders": {}
+  },
+  "m109": "Coffee, to go",
+  "@m109": {
+    "description": "Coffee, to go",
+    "placeholders": {}
+  },
+  "m110": "Cafe essentials",
+  "@m110": {
+    "description": "Cafe essentials",
+    "placeholders": {}
+  },
+  "m111": "Find your coffee and ask for your order to go.",
+  "@m111": {
+    "description": "Find your coffee and ask for your order to go.",
+    "placeholders": {}
+  },
+  "m112": "Cafe",
+  "@m112": {
+    "description": "Cafe",
+    "placeholders": {}
+  },
+  "m113": "A taste of Korea",
+  "@m113": {
+    "description": "A taste of Korea",
+    "placeholders": {}
+  },
+  "m114": "Food & restaurants",
+  "@m114": {
+    "description": "Food & restaurants",
+    "placeholders": {}
+  },
+  "m115": "Recognize a gimbap shop and find the menu.",
+  "@m115": {
+    "description": "Recognize a gimbap shop and find the menu.",
+    "placeholders": {}
+  },
+  "m116": "Food",
+  "@m116": {
+    "description": "Food",
+    "placeholders": {}
+  },
+  "m117": "Neighborhood essentials",
+  "@m117": {
+    "description": "Neighborhood essentials",
+    "placeholders": {}
+  },
+  "m118": "Shopping & pharmacies",
+  "@m118": {
+    "description": "Shopping & pharmacies",
+    "placeholders": {}
+  },
+  "m119": "Spot a pharmacy and know whether a shop is open.",
+  "@m119": {
+    "description": "Spot a pharmacy and know whether a shop is open.",
+    "placeholders": {}
+  },
+  "m120": "Everyday essentials",
+  "@m120": {
+    "description": "Everyday essentials",
+    "placeholders": {}
+  },
+  "m121": "Convenience stores",
+  "@m121": {
+    "description": "Convenience stores",
+    "placeholders": {}
+  },
+  "m122": "Find a convenience store and recognize where to pay.",
+  "@m122": {
+    "description": "Find a convenience store and recognize where to pay.",
+    "placeholders": {}
+  },
+  "m123": "Convenience",
+  "@m123": {
+    "description": "Convenience",
+    "placeholders": {}
+  },
+  "m124": "Find your way",
+  "@m124": {
+    "description": "Find your way",
+    "placeholders": {}
+  },
+  "m125": "Transport & street",
+  "@m125": {
+    "description": "Transport & street",
+    "placeholders": {}
+  },
+  "m126": "Recognize exits and parking signs.",
+  "@m126": {
+    "description": "Recognize exits and parking signs.",
+    "placeholders": {}
+  },
+  "m128": "A neighborhood café",
+  "@m128": {
+    "description": "A neighborhood café",
+    "placeholders": {}
+  },
+  "m129": "Look for this word when you need a coffee stop. Often paired with the name of the café.",
+  "@m129": {
+    "description": "Look for this word when you need a coffee stop. Often paired with the name of the café.",
+    "placeholders": {}
+  },
+  "m130": "On the café window",
+  "@m130": {
+    "description": "On the café window",
+    "placeholders": {}
+  },
+  "m131": "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.",
+  "@m131": {
+    "description": "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.",
+    "placeholders": {}
+  },
+  "m132": "A small food shop",
+  "@m132": {
+    "description": "A small food shop",
+    "placeholders": {}
+  },
+  "m133": "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.",
+  "@m133": {
+    "description": "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.",
+    "placeholders": {}
+  },
+  "m134": "Outside a restaurant",
+  "@m134": {
+    "description": "Outside a restaurant",
+    "placeholders": {}
+  },
+  "m135": "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.",
+  "@m135": {
+    "description": "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.",
+    "placeholders": {}
+  },
+  "m136": "A green pharmacy sign",
+  "@m136": {
+    "description": "A green pharmacy sign",
+    "placeholders": {}
+  },
+  "m137": "약 means medicine. The green cross is a common visual clue for a pharmacy.",
+  "@m137": {
+    "description": "약 means medicine. The green cross is a common visual clue for a pharmacy.",
+    "placeholders": {}
+  },
+  "m138": "A shop window",
+  "@m138": {
+    "description": "A shop window",
+    "placeholders": {}
+  },
+  "m139": "The business is currently open. 중 means an activity is in progress.",
+  "@m139": {
+    "description": "The business is currently open. 중 means an activity is in progress.",
+    "placeholders": {}
+  },
+  "m140": "I’m going to the convenience store.",
+  "@m140": {
+    "description": "I’m going to the convenience store.",
+    "placeholders": {}
+  },
+  "m141": "An everyday convenience store",
+  "@m141": {
+    "description": "An everyday convenience store",
+    "placeholders": {}
+  },
+  "m142": "A small store for snacks, drinks and daily essentials. Many are open late or around the clock.",
+  "@m142": {
+    "description": "A small store for snacks, drinks and daily essentials. Many are open late or around the clock.",
+    "placeholders": {}
+  },
+  "m143": "I’d like to pay, please.",
+  "@m143": {
+    "description": "I’d like to pay, please.",
+    "placeholders": {}
+  },
+  "m144": "At the checkout counter",
+  "@m144": {
+    "description": "At the checkout counter",
+    "placeholders": {}
+  },
+  "m145": "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.",
+  "@m145": {
+    "description": "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.",
+    "placeholders": {}
+  },
+  "m146": "In a subway station",
+  "@m146": {
+    "description": "In a subway station",
+    "placeholders": {}
+  },
+  "m147": "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.",
+  "@m147": {
+    "description": "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.",
+    "placeholders": {}
+  },
+  "m148": "At a parking entrance",
+  "@m148": {
+    "description": "At a parking entrance",
+    "placeholders": {}
+  },
+  "m149": "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.",
+  "@m149": {
+    "description": "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.",
+    "placeholders": {}
+  },
+  "m156": "Food & Cafe",
+  "@m156": {
+    "description": "Food & Cafe",
+    "placeholders": {}
+  },
+  "m157": "Order a little Korean, every day.",
+  "@m157": {
+    "description": "Order a little Korean, every day.",
+    "placeholders": {}
+  },
+  "m158": "Transportation",
+  "@m158": {
+    "description": "Transportation",
+    "placeholders": {}
+  },
+  "m159": "Find your way around Korea.",
+  "@m159": {
+    "description": "Find your way around Korea.",
+    "placeholders": {}
+  },
+  "m160": "Read the signs and pay with confidence.",
+  "@m160": {
+    "description": "Read the signs and pay with confidence.",
+    "placeholders": {}
+  },
+  "m161": "Everyday Places",
+  "@m161": {
+    "description": "Everyday Places",
+    "placeholders": {}
+  },
+  "m162": "Recognize useful places nearby.",
+  "@m162": {
+    "description": "Recognize useful places nearby.",
+    "placeholders": {}
+  },
+  "m163": "Travel & Accommodation",
+  "@m163": {
+    "description": "Travel & Accommodation",
+    "placeholders": {}
+  },
+  "m164": "Explore, check in and settle in.",
+  "@m164": {
+    "description": "Explore, check in and settle in.",
+    "placeholders": {}
+  },
+  "m165": "Daily Expressions",
+  "@m165": {
+    "description": "Daily Expressions",
+    "placeholders": {}
+  },
+  "m166": "Small phrases for everyday connections.",
+  "@m166": {
+    "description": "Small phrases for everyday connections.",
+    "placeholders": {}
+  },
+  "m167": "What does this sign word mean? → {p0}",
+  "@m167": {
+    "description": "What does this sign word mean? → {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m168": "Learn this word, then check its meaning.",
+  "@m168": {
+    "description": "Learn this word, then check its meaning.",
+    "placeholders": {}
+  },
+  "m169": "Listen. Which English meaning matches?",
+  "@m169": {
+    "description": "Listen. Which English meaning matches?",
+    "placeholders": {}
+  },
+  "m170": "Read the signs",
+  "@m170": {
+    "description": "Read the signs",
+    "placeholders": {}
+  },
+  "m171": "Build your words",
+  "@m171": {
+    "description": "Build your words",
+    "placeholders": {}
+  },
+  "m172": "Listen closely",
+  "@m172": {
+    "description": "Listen closely",
+    "placeholders": {}
+  },
+  "m173": "Complete the phrase",
+  "@m173": {
+    "description": "Complete the phrase",
+    "placeholders": {}
+  },
+  "m174": "Field checkpoint",
+  "@m174": {
+    "description": "Field checkpoint",
+    "placeholders": {}
+  },
+  "m175": "{p0} questions · 80% to pass",
+  "@m175": {
+    "description": "{p0} questions · 80% to pass",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m176": "Good morning!",
+  "@m176": {
+    "description": "Good morning!",
+    "placeholders": {}
+  },
+  "m177": "Good afternoon!",
+  "@m177": {
+    "description": "Good afternoon!",
+    "placeholders": {}
+  },
+  "m178": "Good evening!",
+  "@m178": {
+    "description": "Good evening!",
+    "placeholders": {}
+  },
+  "m179": "Complete “{p0}” with at least 80% to unlock this stage.",
+  "@m179": {
+    "description": "Complete “{p0}” with at least 80% to unlock this stage.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m180": "Your adventure continues",
+  "@m180": {
+    "description": "Your adventure continues",
+    "placeholders": {}
+  },
+  "m181": "CHAPTER 01 · DISCOVER",
+  "@m181": {
+    "description": "CHAPTER 01 · DISCOVER",
+    "placeholders": {}
+  },
+  "m182": "Listen & put it together",
+  "@m182": {
+    "description": "Listen & put it together",
+    "placeholders": {}
+  },
+  "m183": "Your learning field",
+  "@m183": {
+    "description": "Your learning field",
+    "placeholders": {}
+  },
+  "m184": "Complete · play again",
+  "@m184": {
+    "description": "Complete · play again",
+    "placeholders": {}
+  },
+  "m185": "Tap for unlock info",
+  "@m185": {
+    "description": "Tap for unlock info",
+    "placeholders": {}
+  },
+  "m186": "{p0} little challenges",
+  "@m186": {
+    "description": "{p0} little challenges",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m187": "Stage {p0}. {p1}. {p2}",
+  "@m187": {
+    "description": "Stage {p0}. {p1}. {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m188": "Tap for the unlock condition",
+  "@m188": {
+    "description": "Tap for the unlock condition",
+    "placeholders": {}
+  },
+  "m189": "Practice this stage again",
+  "@m189": {
+    "description": "Practice this stage again",
+    "placeholders": {}
+  },
+  "m190": "Open stage",
+  "@m190": {
+    "description": "Open stage",
+    "placeholders": {}
+  },
+  "m198": "Stage data could not be read. Original data is preserved; stage saving is paused. Your existing learning records are unaffected.",
+  "@m198": {
+    "description": "Stage data could not be read. Original data is preserved; stage saving is paused. Your existing learning records are unaffected.",
+    "placeholders": {}
+  },
+  "m199": "Could not save stage progress. Keep the app open and try again.",
+  "@m199": {
+    "description": "Could not save stage progress. Keep the app open and try again.",
+    "placeholders": {}
+  },
+  "m200": "Korean voice requested",
+  "@m200": {
+    "description": "Korean voice requested",
+    "placeholders": {}
+  },
+  "m201": "Playing Korean audio",
+  "@m201": {
+    "description": "Playing Korean audio",
+    "placeholders": {}
+  },
+  "m202": "Stage result",
+  "@m202": {
+    "description": "Stage result",
+    "placeholders": {}
+  },
+  "m203": "Stage complete!",
+  "@m203": {
+    "description": "Stage complete!",
+    "placeholders": {}
+  },
+  "m204": "Keep going — try again",
+  "@m204": {
+    "description": "Keep going — try again",
+    "placeholders": {}
+  },
+  "m205": "Unlocked: {p0}",
+  "@m205": {
+    "description": "Unlocked: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m206": "You completed this field. Revisit any stage to practice.",
+  "@m206": {
+    "description": "You completed this field. Revisit any stage to practice.",
+    "placeholders": {}
+  },
+  "m207": "80% is needed to pass. Your completed stages stay unlocked.",
+  "@m207": {
+    "description": "80% is needed to pass. Your completed stages stay unlocked.",
+    "placeholders": {}
+  },
+  "m208": "Missed content is also available in Review.",
+  "@m208": {
+    "description": "Missed content is also available in Review.",
+    "placeholders": {}
+  },
+  "m209": "Next stage",
+  "@m209": {
+    "description": "Next stage",
+    "placeholders": {}
+  },
+  "m210": "Practice again",
+  "@m210": {
+    "description": "Practice again",
+    "placeholders": {}
+  },
+  "m211": "Try again",
+  "@m211": {
+    "description": "Try again",
+    "placeholders": {}
+  },
+  "m212": "Back to path",
+  "@m212": {
+    "description": "Back to path",
+    "placeholders": {}
+  },
+  "m213": "Ready to check",
+  "@m213": {
+    "description": "Ready to check",
+    "placeholders": {}
+  },
+  "m214": "Listen in Korean",
+  "@m214": {
+    "description": "Listen in Korean",
+    "placeholders": {}
+  },
+  "m215": "Listen before answering, or choose the text alternative. Text is never revealed automatically.",
+  "@m215": {
+    "description": "Listen before answering, or choose the text alternative. Text is never revealed automatically.",
+    "placeholders": {}
+  },
+  "m216": "Show text instead of audio",
+  "@m216": {
+    "description": "Show text instead of audio",
+    "placeholders": {}
+  },
+  "m217": "Text alternative: {p0}",
+  "@m217": {
+    "description": "Text alternative: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m218": "Listen to completed sentence",
+  "@m218": {
+    "description": "Listen to completed sentence",
+    "placeholders": {}
+  },
+  "m219": "Correct!",
+  "@m219": {
+    "description": "Correct!",
+    "placeholders": {}
+  },
+  "m220": "Not quite. Correct answer: {p0}",
+  "@m220": {
+    "description": "Not quite. Correct answer: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m221": "Saving…",
+  "@m221": {
+    "description": "Saving…",
+    "placeholders": {}
+  },
+  "m222": "Continue",
+  "@m222": {
+    "description": "Continue",
+    "placeholders": {}
+  },
+  "m223": "Check answer",
+  "@m223": {
+    "description": "Check answer",
+    "placeholders": {}
+  },
+  "m224": "Around the station",
+  "@m224": {
+    "description": "Around the station",
+    "placeholders": {}
+  },
+  "m225": "A little trip through the city",
+  "@m225": {
+    "description": "A little trip through the city",
+    "placeholders": {}
+  },
+  "m226": "Market-day discoveries",
+  "@m226": {
+    "description": "Market-day discoveries",
+    "placeholders": {}
+  },
+  "m227": "Small shops, useful words",
+  "@m227": {
+    "description": "Small shops, useful words",
+    "placeholders": {}
+  },
+  "m228": "Our little neighborhood",
+  "@m228": {
+    "description": "Our little neighborhood",
+    "placeholders": {}
+  },
+  "m229": "Find the places you need",
+  "@m229": {
+    "description": "Find the places you need",
+    "placeholders": {}
+  },
+  "m230": "A new corner of Korea",
+  "@m230": {
+    "description": "A new corner of Korea",
+    "placeholders": {}
+  },
+  "m231": "Check in, then explore",
+  "@m231": {
+    "description": "Check in, then explore",
+    "placeholders": {}
+  },
+  "m232": "Hello, neighbor!",
+  "@m232": {
+    "description": "Hello, neighbor!",
+    "placeholders": {}
+  },
+  "m233": "Every conversation starts small",
+  "@m233": {
+    "description": "Every conversation starts small",
+    "placeholders": {}
+  },
+  "m234": "A stroll down café lane",
+  "@m234": {
+    "description": "A stroll down café lane",
+    "placeholders": {}
+  },
+  "m235": "Good food. A few new words.",
+  "@m235": {
+    "description": "Good food. A few new words.",
+    "placeholders": {}
+  },
+  "m236": "Hi!",
+  "@m236": {
+    "description": "Hi!",
+    "placeholders": {}
+  },
+  "m237": "Hi",
+  "@m237": {
+    "description": "Hi",
+    "placeholders": {}
+  },
+  "m238": "A little sign discovery",
+  "@m238": {
+    "description": "A little sign discovery",
+    "placeholders": {}
+  },
+  "m239": "Inside your wordbook",
+  "@m239": {
+    "description": "Inside your wordbook",
+    "placeholders": {}
+  },
+  "m240": "Sign focus · {p0}",
+  "@m240": {
+    "description": "Sign focus · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m241": "Try it in a sentence",
+  "@m241": {
+    "description": "Try it in a sentence",
+    "placeholders": {}
+  },
+  "m242": "Listen to sentence",
+  "@m242": {
+    "description": "Listen to sentence",
+    "placeholders": {}
+  },
+  "m243": "Listen",
+  "@m243": {
+    "description": "Listen",
+    "placeholders": {}
+  },
+  "m244": "MY COLLECTION",
+  "@m244": {
+    "description": "MY COLLECTION",
+    "placeholders": {}
+  },
+  "m245": "Little discoveries",
+  "@m245": {
+    "description": "Little discoveries",
+    "placeholders": {}
+  },
+  "m246": "{p0} / {p1} signs learned · {p2} words & signs collected",
+  "@m246": {
+    "description": "{p0} / {p1} signs learned · {p2} words & signs collected",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m247": "Free practice decks",
+  "@m247": {
+    "description": "Free practice decks",
+    "placeholders": {}
+  },
+  "m248": "Learned content only",
+  "@m248": {
+    "description": "Learned content only",
+    "placeholders": {}
+  },
+  "m249": "A page waiting for discoveries",
+  "@m249": {
+    "description": "A page waiting for discoveries",
+    "placeholders": {}
+  },
+  "m250": "Finish a lesson to collect your first Korean words.",
+  "@m250": {
+    "description": "Finish a lesson to collect your first Korean words.",
+    "placeholders": {}
+  },
+  "m251": "Explore all content",
+  "@m251": {
+    "description": "Explore all content",
+    "placeholders": {}
+  },
+  "m252": "Sign discoveries",
+  "@m252": {
+    "description": "Sign discoveries",
+    "placeholders": {}
+  },
+  "m253": "Your wordbook",
+  "@m253": {
+    "description": "Your wordbook",
+    "placeholders": {}
+  },
+  "m254": "Not learned · explore this field",
+  "@m254": {
+    "description": "Not learned · explore this field",
+    "placeholders": {}
+  },
+  "m255": "Explore this sign",
+  "@m255": {
+    "description": "Explore this sign",
+    "placeholders": {}
+  },
+  "m256": "Needs review",
+  "@m256": {
+    "description": "Needs review",
+    "placeholders": {}
+  },
+  "m257": "Learned",
+  "@m257": {
+    "description": "Learned",
+    "placeholders": {}
+  },
+  "m258": "Free practice",
+  "@m258": {
+    "description": "Free practice",
+    "placeholders": {}
+  },
+  "m259": "Practice your way",
+  "@m259": {
+    "description": "Practice your way",
+    "placeholders": {}
+  },
+  "m260": "Photo cards, swipe judgments and five-second Undo.",
+  "@m260": {
+    "description": "Photo cards, swipe judgments and five-second Undo.",
+    "placeholders": {}
+  },
+  "m261": "Continue free practice",
+  "@m261": {
+    "description": "Continue free practice",
+    "placeholders": {}
+  },
+  "m262": "Start {p0}-card lesson",
+  "@m262": {
+    "description": "Start {p0}-card lesson",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m263": "{p0} signs · offline examples",
+  "@m263": {
+    "description": "{p0} signs · offline examples",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m264": "{p0} / {p1} marked as known",
+  "@m264": {
+    "description": "{p0} / {p1} marked as known",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m265": "Words you’ll recognize",
+  "@m265": {
+    "description": "Words you’ll recognize",
+    "placeholders": {}
+  },
+  "m266": "Sign quiz",
+  "@m266": {
+    "description": "Sign quiz",
+    "placeholders": {}
+  },
+  "m267": "Quiz learned signs",
+  "@m267": {
+    "description": "Quiz learned signs",
+    "placeholders": {}
+  },
+  "m268": "You are about to open the phone dialer for {p0} in Korea. Confirm the number before calling.",
+  "@m268": {
+    "description": "You are about to open the phone dialer for {p0} in Korea. Confirm the number before calling.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m269": "Cancel",
+  "@m269": {
+    "description": "Cancel",
+    "placeholders": {}
+  },
+  "m270": "Open dialer · {p0}",
+  "@m270": {
+    "description": "Open dialer · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m271": "No phone dialer available. Dial {p0} manually in Korea.",
+  "@m271": {
+    "description": "No phone dialer available. Dial {p0} manually in Korea.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m272": "Cannot open a phone dialer. Dial {p0} manually in Korea.",
+  "@m272": {
+    "description": "Cannot open a phone dialer. Dial {p0} manually in Korea.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m273": "Emergency help",
+  "@m273": {
+    "description": "Emergency help",
+    "placeholders": {}
+  },
+  "m274": "Emergency numbers in Korea",
+  "@m274": {
+    "description": "Emergency numbers in Korea",
+    "placeholders": {}
+  },
+  "m275": "Emergency numbers in South Korea. When connected, say “English please” or “Interpreter please”.",
+  "@m275": {
+    "description": "Emergency numbers in South Korea. When connected, say “English please” or “Interpreter please”.",
+    "placeholders": {}
+  },
+  "m276": "Police",
+  "@m276": {
+    "description": "Police",
+    "placeholders": {}
+  },
+  "m277": "Fire & ambulance",
+  "@m277": {
+    "description": "Fire & ambulance",
+    "placeholders": {}
+  },
+  "m278": "Show or speak these phrases",
+  "@m278": {
+    "description": "Show or speak these phrases",
+    "placeholders": {}
+  },
+  "m279": "Please help me.",
+  "@m279": {
+    "description": "Please help me.",
+    "placeholders": {}
+  },
+  "m280": "Please call the police.",
+  "@m280": {
+    "description": "Please call the police.",
+    "placeholders": {}
+  },
+  "m281": "Please call an ambulance.",
+  "@m281": {
+    "description": "Please call an ambulance.",
+    "placeholders": {}
+  },
+  "m282": "I am hurt / sick.",
+  "@m282": {
+    "description": "I am hurt / sick.",
+    "placeholders": {}
+  },
+  "m283": "I cannot speak Korean.",
+  "@m283": {
+    "description": "I cannot speak Korean.",
+    "placeholders": {}
+  },
+  "m284": "I need an English interpreter.",
+  "@m284": {
+    "description": "I need an English interpreter.",
+    "placeholders": {}
+  },
+  "m285": "Play Korean",
+  "@m285": {
+    "description": "Play Korean",
+    "placeholders": {}
+  },
+  "m286": "Source: Korea Tourism Organization · VISITKOREA. Phone calls require a supported device and service.",
+  "@m286": {
+    "description": "Source: Korea Tourism Organization · VISITKOREA. Phone calls require a supported device and service.",
+    "placeholders": {}
+  },
+  "m287": "A LITTLE KOREAN, EVERY DAY",
+  "@m287": {
+    "description": "A LITTLE KOREAN, EVERY DAY",
+    "placeholders": {}
+  },
+  "m288": "Ready for another little discovery?",
+  "@m288": {
+    "description": "Ready for another little discovery?",
+    "placeholders": {}
+  },
+  "m289": "YOUR CURRENT FIELD",
+  "@m289": {
+    "description": "YOUR CURRENT FIELD",
+    "placeholders": {}
+  },
+  "m290": "All stages complete",
+  "@m290": {
+    "description": "All stages complete",
+    "placeholders": {}
+  },
+  "m291": "Stage {p0} / {p1} · {p2}",
+  "@m291": {
+    "description": "Stage {p0} / {p1} · {p2}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m292": "{p0} / {p1} stages complete · {p2}%",
+  "@m292": {
+    "description": "{p0} / {p1} stages complete · {p2}%",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m293": "Continue learning",
+  "@m293": {
+    "description": "Continue learning",
+    "placeholders": {}
+  },
+  "m294": "My Vocabulary",
+  "@m294": {
+    "description": "My Vocabulary",
+    "placeholders": {}
+  },
+  "m295": "See all",
+  "@m295": {
+    "description": "See all",
+    "placeholders": {}
+  },
+  "m296": "Your first words are waiting",
+  "@m296": {
+    "description": "Your first words are waiting",
+    "placeholders": {}
+  },
+  "m297": "Finish a lesson in {p0} to start your own little wordbook.",
+  "@m297": {
+    "description": "Finish a lesson in {p0} to start your own little wordbook.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m298": "Start your first lesson",
+  "@m298": {
+    "description": "Start your first lesson",
+    "placeholders": {}
+  },
+  "m299": "Listen to {p0}",
+  "@m299": {
+    "description": "Listen to {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m300": "Today, at your pace",
+  "@m300": {
+    "description": "Today, at your pace",
+    "placeholders": {}
+  },
+  "m301": "Questions answered",
+  "@m301": {
+    "description": "Questions answered",
+    "placeholders": {}
+  },
+  "m302": "Stages passed",
+  "@m302": {
+    "description": "Stages passed",
+    "placeholders": {}
+  },
+  "m303": "Ready for review",
+  "@m303": {
+    "description": "Ready for review",
+    "placeholders": {}
+  },
+  "m304": "Dated answers only. Older records do not include answer or completion times.",
+  "@m304": {
+    "description": "Dated answers only. Older records do not include answer or completion times.",
+    "placeholders": {}
+  },
+  "m305": "Based on dated answers and stage results, using your device’s local date.",
+  "@m305": {
+    "description": "Based on dated answers and stage results, using your device’s local date.",
+    "placeholders": {}
+  },
+  "m306": "A small step is a lovely start today.",
+  "@m306": {
+    "description": "A small step is a lovely start today.",
+    "placeholders": {}
+  },
+  "m307": "A little review",
+  "@m307": {
+    "description": "A little review",
+    "placeholders": {}
+  },
+  "m308": "All caught up!",
+  "@m308": {
+    "description": "All caught up!",
+    "placeholders": {}
+  },
+  "m309": "{p0} {p1} to remember",
+  "@m309": {
+    "description": "{p0} {p1} to remember",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m310": "Your next review will be here when it is time.",
+  "@m310": {
+    "description": "Your next review will be here when it is time.",
+    "placeholders": {}
+  },
+  "m311": "A quick revisit helps these discoveries stay with you.",
+  "@m311": {
+    "description": "A quick revisit helps these discoveries stay with you.",
+    "placeholders": {}
+  },
+  "m312": "View review",
+  "@m312": {
+    "description": "View review",
+    "placeholders": {}
+  },
+  "m313": "Review now",
+  "@m313": {
+    "description": "Review now",
+    "placeholders": {}
+  },
+  "m314": "Saved in Travel Vocabulary.",
+  "@m314": {
+    "description": "Saved in Travel Vocabulary.",
+    "placeholders": {}
+  },
+  "m315": "Already in Travel Vocabulary.",
+  "@m315": {
+    "description": "Already in Travel Vocabulary.",
+    "placeholders": {}
+  },
+  "m316": "Could not save. Please retry.",
+  "@m316": {
+    "description": "Could not save. Please retry.",
+    "placeholders": {}
+  },
+  "m317": "Interpreter",
+  "@m317": {
+    "description": "Interpreter",
+    "placeholders": {}
+  },
+  "m318": "About translation",
+  "@m318": {
+    "description": "About translation",
+    "placeholders": {}
+  },
+  "m319": "WORDS FOR YOUR JOURNEY",
+  "@m319": {
+    "description": "WORDS FOR YOUR JOURNEY",
+    "placeholders": {}
+  },
+  "m320": "A little understanding",
+  "@m320": {
+    "description": "A little understanding",
+    "placeholders": {}
+  },
+  "m321": "Korean ↔ English",
+  "@m321": {
+    "description": "Korean ↔ English",
+    "placeholders": {}
+  },
+  "m322": "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.",
+  "@m322": {
+    "description": "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.",
+    "placeholders": {}
+  },
+  "m323": "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.",
+  "@m323": {
+    "description": "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.",
+    "placeholders": {}
+  },
+  "m324": "Korean → English",
+  "@m324": {
+    "description": "Korean → English",
+    "placeholders": {}
+  },
+  "m325": "English → Korean",
+  "@m325": {
+    "description": "English → Korean",
+    "placeholders": {}
+  },
+  "m326": "Switch languages",
+  "@m326": {
+    "description": "Switch languages",
+    "placeholders": {}
+  },
+  "m327": "Korean text",
+  "@m327": {
+    "description": "Korean text",
+    "placeholders": {}
+  },
+  "m328": "English text",
+  "@m328": {
+    "description": "English text",
+    "placeholders": {}
+  },
+  "m329": "Stop microphone",
+  "@m329": {
+    "description": "Stop microphone",
+    "placeholders": {}
+  },
+  "m330": "Voice input",
+  "@m330": {
+    "description": "Voice input",
+    "placeholders": {}
+  },
+  "m331": "Use recognized text",
+  "@m331": {
+    "description": "Use recognized text",
+    "placeholders": {}
+  },
+  "m332": "Recognized: {p0}",
+  "@m332": {
+    "description": "Recognized: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m333": "Microphone input uses your device speech provider and may require permission and internet.",
+  "@m333": {
+    "description": "Microphone input uses your device speech provider and may require permission and internet.",
+    "placeholders": {}
+  },
+  "m334": "Preparing / translating…",
+  "@m334": {
+    "description": "Preparing / translating…",
+    "placeholders": {}
+  },
+  "m335": "Translate with Google",
+  "@m335": {
+    "description": "Translate with Google",
+    "placeholders": {}
+  },
+  "m336": "Translation",
+  "@m336": {
+    "description": "Translation",
+    "placeholders": {}
+  },
+  "m337": "Save expression",
+  "@m337": {
+    "description": "Save expression",
+    "placeholders": {}
+  },
+  "m338": "Read translation",
+  "@m338": {
+    "description": "Read translation",
+    "placeholders": {}
+  },
+  "m339": "Translation copied.",
+  "@m339": {
+    "description": "Translation copied.",
+    "placeholders": {}
+  },
+  "m340": "Copy failed. Select the translation to copy manually.",
+  "@m340": {
+    "description": "Copy failed. Select the translation to copy manually.",
+    "placeholders": {}
+  },
+  "m341": "Copy",
+  "@m341": {
+    "description": "Copy",
+    "placeholders": {}
+  },
+  "m342": "All",
+  "@m342": {
+    "description": "All",
+    "placeholders": {}
+  },
+  "m343": "A LITTLE REFRESH",
+  "@m343": {
+    "description": "A LITTLE REFRESH",
+    "placeholders": {}
+  },
+  "m344": "Time to remember",
+  "@m344": {
+    "description": "Time to remember",
+    "placeholders": {}
+  },
+  "m345": "{p0} due today · {p1} marked for review",
+  "@m345": {
+    "description": "{p0} due today · {p1} marked for review",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m346": "Your next review will find you",
+  "@m346": {
+    "description": "Your next review will find you",
+    "placeholders": {}
+  },
+  "m347": "Nothing to review yet. Learn a sign to start your review schedule.",
+  "@m347": {
+    "description": "Nothing to review yet. Learn a sign to start your review schedule.",
+    "placeholders": {}
+  },
+  "m348": "You’re caught up!",
+  "@m348": {
+    "description": "You’re caught up!",
+    "placeholders": {}
+  },
+  "m349": "{p0} little {p1} to revisit",
+  "@m349": {
+    "description": "{p0} little {p1} to revisit",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m350": "Browse your upcoming reviews, or enjoy a new lesson.",
+  "@m350": {
+    "description": "Browse your upcoming reviews, or enjoy a new lesson.",
+    "placeholders": {}
+  },
+  "m351": "Review",
+  "@m351": {
+    "description": "Review",
+    "placeholders": {}
+  },
+  "m352": "Start review",
+  "@m352": {
+    "description": "Start review",
+    "placeholders": {}
+  },
+  "m353": "Your review shelf",
+  "@m353": {
+    "description": "Your review shelf",
+    "placeholders": {}
+  },
+  "m354": "Ready",
+  "@m354": {
+    "description": "Ready",
+    "placeholders": {}
+  },
+  "m355": "All learned",
+  "@m355": {
+    "description": "All learned",
+    "placeholders": {}
+  },
+  "m356": "All content",
+  "@m356": {
+    "description": "All content",
+    "placeholders": {}
+  },
+  "m357": "Signs",
+  "@m357": {
+    "description": "Signs",
+    "placeholders": {}
+  },
+  "m358": "Words",
+  "@m358": {
+    "description": "Words",
+    "placeholders": {}
+  },
+  "m359": "More filters",
+  "@m359": {
+    "description": "More filters",
+    "placeholders": {}
+  },
+  "m360": "Category",
+  "@m360": {
+    "description": "Category",
+    "placeholders": {}
+  },
+  "m361": "A clear little shelf",
+  "@m361": {
+    "description": "A clear little shelf",
+    "placeholders": {}
+  },
+  "m362": "No cards match these filters. Try All learned for your upcoming reviews.",
+  "@m362": {
+    "description": "No cards match these filters. Try All learned for your upcoming reviews.",
+    "placeholders": {}
+  },
+  "m363": "Signs to revisit",
+  "@m363": {
+    "description": "Signs to revisit",
+    "placeholders": {}
+  },
+  "m364": "Words to remember",
+  "@m364": {
+    "description": "Words to remember",
+    "placeholders": {}
+  },
+  "m365": "Review quiz",
+  "@m365": {
+    "description": "Review quiz",
+    "placeholders": {}
+  },
+  "m366": "Quiz these words",
+  "@m366": {
+    "description": "Quiz these words",
+    "placeholders": {}
+  },
+  "m367": "How review works",
+  "@m367": {
+    "description": "How review works",
+    "placeholders": {}
+  },
+  "m368": "Known cards return after 1, 3, 7, 14 and 30 days. Review again schedules a card within 10 minutes or at your next launch. Quiz results stay separate from your self-assessment.",
+  "@m368": {
+    "description": "Known cards return after 1, 3, 7, 14 and 30 days. Review again schedules a card within 10 minutes or at your next launch. Quiz results stay separate from your self-assessment.",
+    "placeholders": {}
+  },
+  "m369": "Learning overview",
+  "@m369": {
+    "description": "Learning overview",
+    "placeholders": {}
+  },
+  "m370": "Need review",
+  "@m370": {
+    "description": "Need review",
+    "placeholders": {}
+  },
+  "m371": "Today",
+  "@m371": {
+    "description": "Today",
+    "placeholders": {}
+  },
+  "m372": "Quiz accuracy",
+  "@m372": {
+    "description": "Quiz accuracy",
+    "placeholders": {}
+  },
+  "m373": "No quiz results yet",
+  "@m373": {
+    "description": "No quiz results yet",
+    "placeholders": {}
+  },
+  "m374": "{p0}% · {p1} / {p2} correct",
+  "@m374": {
+    "description": "{p0}% · {p1} / {p2} correct",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m375": "Self-assessment and quiz accuracy are separate measures.",
+  "@m375": {
+    "description": "Self-assessment and quiz accuracy are separate measures.",
+    "placeholders": {}
+  },
+  "m376": "The last 7 days",
+  "@m376": {
+    "description": "The last 7 days",
+    "placeholders": {}
+  },
+  "m377": "{p0}/{p1}: {p2} cards",
+  "@m377": {
+    "description": "{p0}/{p1}: {p2} cards",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "m378": "Your learning diary",
+  "@m378": {
+    "description": "Your learning diary",
+    "placeholders": {}
+  },
+  "m379": "Recent learning",
+  "@m379": {
+    "description": "Recent learning",
+    "placeholders": {}
+  },
+  "m380": "{p0} recorded activities",
+  "@m380": {
+    "description": "{p0} recorded activities",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m381": "Your first learning activity will appear here.",
+  "@m381": {
+    "description": "Your first learning activity will appear here.",
+    "placeholders": {}
+  },
+  "m384": "Recent quizzes",
+  "@m384": {
+    "description": "Recent quizzes",
+    "placeholders": {}
+  },
+  "m385": "Your quiz results will appear here.",
+  "@m385": {
+    "description": "Your quiz results will appear here.",
+    "placeholders": {}
+  },
+  "m386": "By situation",
+  "@m386": {
+    "description": "By situation",
+    "placeholders": {}
+  },
+  "m387": "{p0} signs · {p1} known",
+  "@m387": {
+    "description": "{p0} signs · {p1} known",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m388": "{p0} of {p1} completed",
+  "@m388": {
+    "description": "{p0} of {p1} completed",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m389": "Start learning",
+  "@m389": {
+    "description": "Start learning",
+    "placeholders": {}
+  },
+  "m390": "Question {p0} / {p1}",
+  "@m390": {
+    "description": "Question {p0} / {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m391": "Sign lesson",
+  "@m391": {
+    "description": "Sign lesson",
+    "placeholders": {}
+  },
+  "m392": "Save and exit",
+  "@m392": {
+    "description": "Save and exit",
+    "placeholders": {}
+  },
+  "m393": "Lesson complete",
+  "@m393": {
+    "description": "Lesson complete",
+    "placeholders": {}
+  },
+  "m394": "Practice this sentence",
+  "@m394": {
+    "description": "Practice this sentence",
+    "placeholders": {}
+  },
+  "m395": "Review again",
+  "@m395": {
+    "description": "Review again",
+    "placeholders": {}
+  },
+  "m396": "I know",
+  "@m396": {
+    "description": "I know",
+    "placeholders": {}
+  },
+  "m397": "I know this",
+  "@m397": {
+    "description": "I know this",
+    "placeholders": {}
+  },
+  "m398": "Judgment saved · 5s to undo",
+  "@m398": {
+    "description": "Judgment saved · 5s to undo",
+    "placeholders": {}
+  },
+  "m399": "Undo",
+  "@m399": {
+    "description": "Undo",
+    "placeholders": {}
+  },
+  "m400": "No cards in this lesson.",
+  "@m400": {
+    "description": "No cards in this lesson.",
+    "placeholders": {}
+  },
+  "m401": "A little win today.",
+  "@m401": {
+    "description": "A little win today.",
+    "placeholders": {}
+  },
+  "m402": "{p0} cards practiced",
+  "@m402": {
+    "description": "{p0} cards practiced",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m403": "{p0} to review",
+  "@m403": {
+    "description": "{p0} to review",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m404": "Done",
+  "@m404": {
+    "description": "Done",
+    "placeholders": {}
+  },
+  "m405": "A little memory check",
+  "@m405": {
+    "description": "A little memory check",
+    "placeholders": {}
+  },
+  "m406": "A word for your journey",
+  "@m406": {
+    "description": "A word for your journey",
+    "placeholders": {}
+  },
+  "m407": "I KNOW →",
+  "@m407": {
+    "description": "I KNOW →",
+    "placeholders": {}
+  },
+  "m408": "← REVIEW AGAIN",
+  "@m408": {
+    "description": "← REVIEW AGAIN",
+    "placeholders": {}
+  },
+  "m409": "Listen to word",
+  "@m409": {
+    "description": "Listen to word",
+    "placeholders": {}
+  },
+  "m410": "Try saying",
+  "@m410": {
+    "description": "Try saying",
+    "placeholders": {}
+  },
+  "m411": "Reveal meaning",
+  "@m411": {
+    "description": "Reveal meaning",
+    "placeholders": {}
+  },
+  "m412": "Swipe right to remember · left to review",
+  "@m412": {
+    "description": "Swipe right to remember · left to review",
+    "placeholders": {}
+  },
+  "m413": "Word quiz",
+  "@m413": {
+    "description": "Word quiz",
+    "placeholders": {}
+  },
+  "m414": "Learn a card first, then return to quiz the meanings you have practiced.",
+  "@m414": {
+    "description": "Learn a card first, then return to quiz the meanings you have practiced.",
+    "placeholders": {}
+  },
+  "m415": "Retry missed questions",
+  "@m415": {
+    "description": "Retry missed questions",
+    "placeholders": {}
+  },
+  "m416": "This saved quiz is unavailable.",
+  "@m416": {
+    "description": "This saved quiz is unavailable.",
+    "placeholders": {}
+  },
+  "m417": "Quiz result saved separately from self-assessment. Missed cards need review. A correct retry schedules a later review; it does not permanently mark a card as known.",
+  "@m417": {
+    "description": "Quiz result saved separately from self-assessment. Missed cards need review. A correct retry schedules a later review; it does not permanently mark a card as known.",
+    "placeholders": {}
+  },
+  "m418": "QUESTION {p0} / {p1}",
+  "@m418": {
+    "description": "QUESTION {p0} / {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m419": "What does this sign or word mean?",
+  "@m419": {
+    "description": "What does this sign or word mean?",
+    "placeholders": {}
+  },
+  "m420": "Not quite. Correct answer: {p0}",
+  "@m420": {
+    "description": "Not quite. Correct answer: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m421": "See results",
+  "@m421": {
+    "description": "See results",
+    "placeholders": {}
+  },
+  "m422": "Next question",
+  "@m422": {
+    "description": "Next question",
+    "placeholders": {}
+  },
+  "m423": "Your question order and answers are saved. You can continue from Home.",
+  "@m423": {
+    "description": "Your question order and answers are saved. You can continue from Home.",
+    "placeholders": {}
+  },
+  "m424": "Settings",
+  "@m424": {
+    "description": "Settings",
+    "placeholders": {}
+  },
+  "m425": "Reset learning data?",
+  "@m425": {
+    "description": "Reset learning data?",
+    "placeholders": {}
+  },
+  "m426": "This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.",
+  "@m426": {
+    "description": "This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.",
+    "placeholders": {}
+  },
+  "m427": "Reset learning data",
+  "@m427": {
+    "description": "Reset learning data",
+    "placeholders": {}
+  },
+  "m428": "Make it yours",
+  "@m428": {
+    "description": "Make it yours",
+    "placeholders": {}
+  },
+  "m429": "A comfortable pace for your Korean journey.",
+  "@m429": {
+    "description": "A comfortable pace for your Korean journey.",
+    "placeholders": {}
+  },
+  "m430": "Learning",
+  "@m430": {
+    "description": "Learning",
+    "placeholders": {}
+  },
+  "m431": "Romanization",
+  "@m431": {
+    "description": "Romanization",
+    "placeholders": {}
+  },
+  "m432": "Reading hints after revealing a meaning",
+  "@m432": {
+    "description": "Reading hints after revealing a meaning",
+    "placeholders": {}
+  },
+  "m433": "Daily goal",
+  "@m433": {
+    "description": "Daily goal",
+    "placeholders": {}
+  },
+  "m434": "Voice",
+  "@m434": {
+    "description": "Voice",
+    "placeholders": {}
+  },
+  "m435": "Korean voice speed",
+  "@m435": {
+    "description": "Korean voice speed",
+    "placeholders": {}
+  },
+  "m436": "{p0}× learning speed",
+  "@m436": {
+    "description": "{p0}× learning speed",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m437": "Slow",
+  "@m437": {
+    "description": "Slow",
+    "placeholders": {}
+  },
+  "m438": "Normal",
+  "@m438": {
+    "description": "Normal",
+    "placeholders": {}
+  },
+  "m439": "Fast",
+  "@m439": {
+    "description": "Fast",
+    "placeholders": {}
+  },
+  "m440": "Preview Korean voice",
+  "@m440": {
+    "description": "Preview Korean voice",
+    "placeholders": {}
+  },
+  "m441": "Interests",
+  "@m441": {
+    "description": "Interests",
+    "placeholders": {}
+  },
+  "m442": "Comfort",
+  "@m442": {
+    "description": "Comfort",
+    "placeholders": {}
+  },
+  "m443": "Reduce motion",
+  "@m443": {
+    "description": "Reduce motion",
+    "placeholders": {}
+  },
+  "m444": "Simpler card transitions",
+  "@m444": {
+    "description": "Simpler card transitions",
+    "placeholders": {}
+  },
+  "m445": "About Ganpan",
+  "@m445": {
+    "description": "About Ganpan",
+    "placeholders": {}
+  },
+  "m446": "Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.",
+  "@m446": {
+    "description": "Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.",
+    "placeholders": {}
+  },
+  "m447": "Korean ↔ English · On-device translation on Android",
+  "@m447": {
+    "description": "Korean ↔ English · On-device translation on Android",
+    "placeholders": {}
+  },
+  "m448": "Stored data needs recovery. Confirm a fresh start to enable saving.",
+  "@m448": {
+    "description": "Stored data needs recovery. Confirm a fresh start to enable saving.",
+    "placeholders": {}
+  },
+  "m449": "Resets card records only. Stage progress and preferences are retained.",
+  "@m449": {
+    "description": "Resets card records only. Stage progress and preferences are retained.",
+    "placeholders": {}
+  },
+  "m450": "Korean ↔ English · Android on-device",
+  "@m450": {
+    "description": "Korean ↔ English · Android on-device",
+    "placeholders": {}
+  },
+  "m451": "Travel Vocabulary",
+  "@m451": {
+    "description": "Travel Vocabulary",
+    "placeholders": {}
+  },
+  "m452": "30 basics and your saved expressions",
+  "@m452": {
+    "description": "30 basics and your saved expressions",
+    "placeholders": {}
+  },
+  "m453": "Free practice outside the learning path",
+  "@m453": {
+    "description": "Free practice outside the learning path",
+    "placeholders": {}
+  },
+  "m454": "Recognition comparison",
+  "@m454": {
+    "description": "Recognition comparison",
+    "placeholders": {}
+  },
+  "m455": "Listen, speak and compare the text",
+  "@m455": {
+    "description": "Listen, speak and compare the text",
+    "placeholders": {}
+  },
+  "m456": "Retry missed stage questions",
+  "@m456": {
+    "description": "Retry missed stage questions",
+    "placeholders": {}
+  },
+  "m457": "{p0} items to revisit · {p1}",
+  "@m457": {
+    "description": "{p0} items to revisit · {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m458": "Reset stage progress?",
+  "@m458": {
+    "description": "Reset stage progress?",
+    "placeholders": {}
+  },
+  "m459": "Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.",
+  "@m459": {
+    "description": "Stages and attempts will be reset. Card learning, review records and preferences are retained. A local backup is kept.",
+    "placeholders": {}
+  },
+  "m460": "Reset stages",
+  "@m460": {
+    "description": "Reset stages",
+    "placeholders": {}
+  },
+  "m461": "MY GANPAN",
+  "@m461": {
+    "description": "MY GANPAN",
+    "placeholders": {}
+  },
+  "m462": "Your Korean journey",
+  "@m462": {
+    "description": "Your Korean journey",
+    "placeholders": {}
+  },
+  "m463": "Little steps. Real discoveries. Saved on this device.",
+  "@m463": {
+    "description": "Little steps. Real discoveries. Saved on this device.",
+    "placeholders": {}
+  },
+  "m464": "{p0} / {p1} stages complete",
+  "@m464": {
+    "description": "{p0} / {p1} stages complete",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m465": "{p0} signs · {p1} travel words learned",
+  "@m465": {
+    "description": "{p0} signs · {p1} travel words learned",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m466": "Your learning path",
+  "@m466": {
+    "description": "Your learning path",
+    "placeholders": {}
+  },
+  "m467": "Completed stages",
+  "@m467": {
+    "description": "Completed stages",
+    "placeholders": {}
+  },
+  "m468": "Your first milestone is ahead",
+  "@m468": {
+    "description": "Your first milestone is ahead",
+    "placeholders": {}
+  },
+  "m469": "Pass a stage to see it in your journey.",
+  "@m469": {
+    "description": "Pass a stage to see it in your journey.",
+    "placeholders": {}
+  },
+  "m470": "Your toolkit",
+  "@m470": {
+    "description": "Your toolkit",
+    "placeholders": {}
+  },
+  "m471": "On this device",
+  "@m471": {
+    "description": "On this device",
+    "placeholders": {}
+  },
+  "m472": "AI sign examples · Local learning records · No account or cloud sync",
+  "@m472": {
+    "description": "AI sign examples · Local learning records · No account or cloud sync",
+    "placeholders": {}
+  },
+  "m473": "Reset stage progress",
+  "@m473": {
+    "description": "Reset stage progress",
+    "placeholders": {}
+  },
+  "m474": "Learn",
+  "@m474": {
+    "description": "Learn",
+    "placeholders": {}
+  },
+  "m475": "Collection",
+  "@m475": {
+    "description": "Collection",
+    "placeholders": {}
+  },
+  "m476": "My",
+  "@m476": {
+    "description": "My",
+    "placeholders": {}
+  },
+  "m477": "My learning",
+  "@m477": {
+    "description": "My learning",
+    "placeholders": {}
+  },
+  "m478": "Home",
+  "@m478": {
+    "description": "Home",
+    "placeholders": {}
+  },
+  "m479": "Travel words",
+  "@m479": {
+    "description": "Travel words",
+    "placeholders": {}
+  },
+  "m480": "Situations",
+  "@m480": {
+    "description": "Situations",
+    "placeholders": {}
+  },
+  "m481": "Quiz learned travel words",
+  "@m481": {
+    "description": "Quiz learned travel words",
+    "placeholders": {}
+  },
+  "m482": "Travel practice",
+  "@m482": {
+    "description": "Travel practice",
+    "placeholders": {}
+  },
+  "m483": "No expressions to practice",
+  "@m483": {
+    "description": "No expressions to practice",
+    "placeholders": {}
+  },
+  "m484": "A little progress!",
+  "@m484": {
+    "description": "A little progress!",
+    "placeholders": {}
+  },
+  "m485": "Each answer is saved. Wrong answers enter your review list. Memorized is your own assessment, separate from quiz results.",
+  "@m485": {
+    "description": "Each answer is saved. Wrong answers enter your review list. Memorized is your own assessment, separate from quiz results.",
+    "placeholders": {}
+  },
+  "m486": "Retry missed expressions",
+  "@m486": {
+    "description": "Retry missed expressions",
+    "placeholders": {}
+  },
+  "m487": "Back to vocabulary",
+  "@m487": {
+    "description": "Back to vocabulary",
+    "placeholders": {}
+  },
+  "m488": "Choose the English meaning",
+  "@m488": {
+    "description": "Choose the English meaning",
+    "placeholders": {}
+  },
+  "m489": "Listen and choose the meaning",
+  "@m489": {
+    "description": "Listen and choose the meaning",
+    "placeholders": {}
+  },
+  "m490": "Choose the Korean expression",
+  "@m490": {
+    "description": "Choose the Korean expression",
+    "placeholders": {}
+  },
+  "m491": "Marked memorized",
+  "@m491": {
+    "description": "Marked memorized",
+    "placeholders": {}
+  },
+  "m492": "Mark memorized",
+  "@m492": {
+    "description": "Mark memorized",
+    "placeholders": {}
+  },
+  "m493": "Your travel wordbook",
+  "@m493": {
+    "description": "Your travel wordbook",
+    "placeholders": {}
+  },
+  "m494": "{p0} basics · {p1} saved translations",
+  "@m494": {
+    "description": "{p0} basics · {p1} saved translations",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "m495": "Open interpreter",
+  "@m495": {
+    "description": "Open interpreter",
+    "placeholders": {}
+  },
+  "m496": "Saved expressions are machine translations you chose to keep. Verify important wording. Learning here is separate from the 28-stage path.",
+  "@m496": {
+    "description": "Saved expressions are machine translations you chose to keep. Verify important wording. Learning here is separate from the 28-stage path.",
+    "placeholders": {}
+  },
+  "m497": "Saved only",
+  "@m497": {
+    "description": "Saved only",
+    "placeholders": {}
+  },
+  "m498": "Practice these expressions",
+  "@m498": {
+    "description": "Practice these expressions",
+    "placeholders": {}
+  },
+  "m499": "Meaning quiz",
+  "@m499": {
+    "description": "Meaning quiz",
+    "placeholders": {}
+  },
+  "m500": "Korean listening",
+  "@m500": {
+    "description": "Korean listening",
+    "placeholders": {}
+  },
+  "m501": "Expression practice",
+  "@m501": {
+    "description": "Expression practice",
+    "placeholders": {}
+  },
+  "m502": "No expressions here yet",
+  "@m502": {
+    "description": "No expressions here yet",
+    "placeholders": {}
+  },
+  "m503": "Save a translation or choose another filter.",
+  "@m503": {
+    "description": "Save a translation or choose another filter.",
+    "placeholders": {}
+  },
+  "m505": "Listen to {p0}",
+  "@m505": {
+    "description": "Listen to {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m506": "Review later",
+  "@m506": {
+    "description": "Review later",
+    "placeholders": {}
+  },
+  "m507": "Original category practice",
+  "@m507": {
+    "description": "Original category practice",
+    "placeholders": {}
+  },
+  "m508": "Tap the microphone when you are ready.",
+  "@m508": {
+    "description": "Tap the microphone when you are ready.",
+    "placeholders": {}
+  },
+  "m509": "Voice interpreter",
+  "@m509": {
+    "description": "Voice interpreter",
+    "placeholders": {}
+  },
+  "m510": "Translation unavailable",
+  "@m510": {
+    "description": "Translation unavailable",
+    "placeholders": {}
+  },
+  "m511": "A translation API and secure backend are not configured. You can transcribe Korean or English below. No translated result will be generated.",
+  "@m511": {
+    "description": "A translation API and secure backend are not configured. You can transcribe Korean or English below. No translated result will be generated.",
+    "placeholders": {}
+  },
+  "m512": "Speech input language",
+  "@m512": {
+    "description": "Speech input language",
+    "placeholders": {}
+  },
+  "m513": "Korean → English (unavailable)",
+  "@m513": {
+    "description": "Korean → English (unavailable)",
+    "placeholders": {}
+  },
+  "m514": "English → Korean (unavailable)",
+  "@m514": {
+    "description": "English → Korean (unavailable)",
+    "placeholders": {}
+  },
+  "m515": "Listen and repeat",
+  "@m515": {
+    "description": "Listen and repeat",
+    "placeholders": {}
+  },
+  "m516": "This compares recognized text with the sentence. It does not measure pronunciation accuracy. Spacing and punctuation are ignored.",
+  "@m516": {
+    "description": "This compares recognized text with the sentence. It does not measure pronunciation accuracy. Spacing and punctuation are ignored.",
+    "placeholders": {}
+  },
+  "m517": "Practice word",
+  "@m517": {
+    "description": "Practice word",
+    "placeholders": {}
+  },
+  "m518": "Listen first",
+  "@m518": {
+    "description": "Listen first",
+    "placeholders": {}
+  },
+  "m519": "Microphone audio may be processed by your device’s speech provider. Internet and permission may be required.",
+  "@m519": {
+    "description": "Microphone audio may be processed by your device’s speech provider. Internet and permission may be required.",
+    "placeholders": {}
+  },
+  "m520": "Preparing…",
+  "@m520": {
+    "description": "Preparing…",
+    "placeholders": {}
+  },
+  "m521": "Start microphone",
+  "@m521": {
+    "description": "Start microphone",
+    "placeholders": {}
+  },
+  "m522": "Recognized text",
+  "@m522": {
+    "description": "Recognized text",
+    "placeholders": {}
+  },
+  "m523": "Your speech will appear here.",
+  "@m523": {
+    "description": "Your speech will appear here.",
+    "placeholders": {}
+  },
+  "m524": "The recognized text matches the target sentence.",
+  "@m524": {
+    "description": "The recognized text matches the target sentence.",
+    "placeholders": {}
+  },
+  "m525": "The recognized text differs. Listen again and try once more.",
+  "@m525": {
+    "description": "The recognized text differs. Listen again and try once more.",
+    "placeholders": {}
+  },
+  "m526": "Target: {p0}",
+  "@m526": {
+    "description": "Target: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m527": "Unavailable — no translation service connected.",
+  "@m527": {
+    "description": "Unavailable — no translation service connected.",
+    "placeholders": {}
+  },
+  "m528": "For essential phrases, use a lesson or the emergency phrasebook.",
+  "@m528": {
+    "description": "For essential phrases, use a lesson or the emergency phrasebook.",
+    "placeholders": {}
+  },
+  "m529": "Android only",
+  "@m529": {
+    "description": "Android only",
+    "placeholders": {}
+  },
+  "m530": "Downloading {p0} model over Wi-Fi…",
+  "@m530": {
+    "description": "Downloading {p0} model over Wi-Fi…",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m532": "Translating on this device…",
+  "@m532": {
+    "description": "Translating on this device…",
+    "placeholders": {}
+  },
+  "m534": "Enter 1–1000 characters.",
+  "@m534": {
+    "description": "Enter 1–1000 characters.",
+    "placeholders": {}
+  },
+  "m535": "Translation unavailable — requires the Android app. Web and other platforms are not supported.",
+  "@m535": {
+    "description": "Translation unavailable — requires the Android app. Web and other platforms are not supported.",
+    "placeholders": {}
+  },
+  "m536": "Checking language models…",
+  "@m536": {
+    "description": "Checking language models…",
+    "placeholders": {}
+  },
+  "m537": "Translated on device. Machine translation may contain mistakes.",
+  "@m537": {
+    "description": "Translated on device. Machine translation may contain mistakes.",
+    "placeholders": {}
+  },
+  "m538": "Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.",
+  "@m538": {
+    "description": "Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.",
+    "placeholders": {}
+  },
+  "m539": "Please help me",
+  "@m539": {
+    "description": "Please help me",
+    "placeholders": {}
+  },
+  "m540": "Please speak slowly",
+  "@m540": {
+    "description": "Please speak slowly",
+    "placeholders": {}
+  },
+  "m542": "Please speak slowly.",
+  "@m542": {
+    "description": "Please speak slowly.",
+    "placeholders": {}
+  },
+  "m543": "I will pay by card",
+  "@m543": {
+    "description": "I will pay by card",
+    "placeholders": {}
+  },
+  "m545": "I will pay by card.",
+  "@m545": {
+    "description": "I will pay by card.",
+    "placeholders": {}
+  },
+  "m546": "I would like to go to the airport",
+  "@m546": {
+    "description": "I would like to go to the airport",
+    "placeholders": {}
+  },
+  "m548": "I would like to go to the airport.",
+  "@m548": {
+    "description": "I would like to go to the airport.",
+    "placeholders": {}
+  },
+  "m549": "Saved translations",
+  "@m549": {
+    "description": "Saved translations",
+    "placeholders": {}
+  },
+  "m555": "Travel records could not be read. Existing data is preserved; saving is disabled.",
+  "@m555": {
+    "description": "Travel records could not be read. Existing data is preserved; saving is disabled.",
+    "placeholders": {}
+  },
+  "m557": "Could not save travel records. Please retry.",
+  "@m557": {
+    "description": "Could not save travel records. Please retry.",
+    "placeholders": {}
+  },
+  "m558": "Could not save travel records.",
+  "@m558": {
+    "description": "Could not save travel records.",
+    "placeholders": {}
+  },
+  "m559": "All fields",
+  "@m559": {
+    "description": "All fields",
+    "placeholders": {}
+  },
+  "m560": "Preparing Korean audio",
+  "@m560": {
+    "description": "Preparing Korean audio",
+    "placeholders": {}
+  },
+  "m561": "Stop Korean audio",
+  "@m561": {
+    "description": "Stop Korean audio",
+    "placeholders": {}
+  },
+  "m562": "AI sign example. Korean text: {p0}",
+  "@m562": {
+    "description": "AI sign example. Korean text: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "m563": "Photo unavailable",
+  "@m563": {
+    "description": "Photo unavailable",
+    "placeholders": {}
+  },
+  "m564": "AI SIGN EXAMPLE",
+  "@m564": {
+    "description": "AI SIGN EXAMPLE",
+    "placeholders": {}
+  },
+  "m565": "Powered by Google Translate",
+  "@m565": {
+    "description": "Powered by Google Translate",
+    "placeholders": {}
+  },
+  "m566": "Ganpan Interpreter",
+  "@m566": {
+    "description": "Ganpan Interpreter",
+    "placeholders": {}
+  },
+  "m567": "On-device translation",
+  "@m567": {
+    "description": "On-device translation",
+    "placeholders": {}
+  },
+  "m568": "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.",
+  "@m568": {
+    "description": "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.",
+    "placeholders": {}
+  },
+  "m569": "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.",
+  "@m569": {
+    "description": "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.",
+    "placeholders": {}
+  },
+  "m127": "Street",
+  "@m127": {
+    "description": "Street",
+    "placeholders": {}
+  },
+  "xa308a9a7de": "BUS",
+  "@xa308a9a7de": {
+    "description": "BUS",
+    "placeholders": {}
+  },
+  "xa4baf2fca0": "next {p0}",
+  "@xa4baf2fca0": {
+    "description": "next {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "x1eccdd18dd": "REVISIT",
+  "@x1eccdd18dd": {
+    "description": "REVISIT",
+    "placeholders": {}
+  },
+  "xff3dbb4248": "CONTINUE",
+  "@xff3dbb4248": {
+    "description": "CONTINUE",
+    "placeholders": {}
+  },
+  "x7196e7c29d": "START",
+  "@x7196e7c29d": {
+    "description": "START",
+    "placeholders": {}
+  },
+  "xf31d169d42": "{p0} / {p1} stages",
+  "@xf31d169d42": {
+    "description": "{p0} / {p1} stages",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "xcbc27cf12e": "{p0} milestones",
+  "@xcbc27cf12e": {
+    "description": "{p0} milestones",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "xaed5f348ff": "{p0} cards",
+  "@xaed5f348ff": {
+    "description": "{p0} cards",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "xd7d8262b09": "{p0} items",
+  "@xd7d8262b09": {
+    "description": "{p0} items",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "xe7fb629260": "{p0} words",
+  "@xe7fb629260": {
+    "description": "{p0} words",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "x8d63c8636f": "{p0} known",
+  "@x8d63c8636f": {
+    "description": "{p0} known",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "x4cc68c3d94": "{p0} signs · about {p1} min",
+  "@x4cc68c3d94": {
+    "description": "{p0} signs · about {p1} min",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x0b68704153": "{p0} sign · {p1} word",
+  "@x0b68704153": {
+    "description": "{p0} sign · {p1} word",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x82bd422d6f": "{p0} sign · {p1} words",
+  "@x82bd422d6f": {
+    "description": "{p0} sign · {p1} words",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x035216cb98": "{p0} signs · {p1} word",
+  "@x035216cb98": {
+    "description": "{p0} signs · {p1} word",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "xe22a963a5c": "{p0} signs · {p1} words",
+  "@xe22a963a5c": {
+    "description": "{p0} signs · {p1} words",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x08c0455146": "112 · Police",
+  "@x08c0455146": {
+    "description": "112 · Police",
+    "placeholders": {}
+  },
+  "x9457b51248": "119 · Fire & ambulance",
+  "@x9457b51248": {
+    "description": "119 · Fire & ambulance",
+    "placeholders": {}
+  },
+  "x13fde597a4": "{p0} results",
+  "@x13fde597a4": {
+    "description": "{p0} results",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "x148785e164": "{p0} / {p1} correct",
+  "@x148785e164": {
+    "description": "{p0} / {p1} correct",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x89b86ab0e6": "Language",
+  "@x89b86ab0e6": {
+    "description": "Language",
+    "placeholders": {}
+  },
+  "x44fae7aa9e": "Language could not be saved. Please retry.",
+  "@x44fae7aa9e": {
+    "description": "Language could not be saved. Please retry.",
+    "placeholders": {}
+  },
+  "x6f840f9af7": "Complete the Korean phrase.",
+  "@x6f840f9af7": {
+    "description": "Complete the Korean phrase.",
+    "placeholders": {}
+  },
+  "xd670c2f759": "Correct answer",
+  "@xd670c2f759": {
+    "description": "Correct answer",
+    "placeholders": {}
+  },
+  "x1016fcb2b4": "Learning",
+  "@x1016fcb2b4": {
+    "description": "Learning",
+    "placeholders": {}
+  },
+  "xee3995e4e5": "Saved {p0}",
+  "@xee3995e4e5": {
+    "description": "Saved {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "x0fc1616dd1": "{p0} of {p1}",
+  "@x0fc1616dd1": {
+    "description": "{p0} of {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x3d348238cf": "{p0} / {p1} complete",
+  "@x3d348238cf": {
+    "description": "{p0} / {p1} complete",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "x6207decc7c": "{p0}% · {p1} / {p2} correct",
+  "@x6207decc7c": {
+    "description": "{p0}% · {p1} / {p2} correct",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "xadec79fd87": "locked",
+  "@xadec79fd87": {
+    "description": "locked",
+    "placeholders": {}
+  },
+  "x7b231a50a4": "available",
+  "@x7b231a50a4": {
+    "description": "available",
+    "placeholders": {}
+  },
+  "xa6cff91303": "inProgress",
+  "@xa6cff91303": {
+    "description": "inProgress",
+    "placeholders": {}
+  },
+  "x231e564db4": "completed",
+  "@x231e564db4": {
+    "description": "completed",
+    "placeholders": {}
+  },
+  "x7dca5d4cdd": "learn",
+  "@x7dca5d4cdd": {
+    "description": "learn",
+    "placeholders": {}
+  },
+  "x61e62b213a": "review",
+  "@x61e62b213a": {
+    "description": "review",
+    "placeholders": {}
+  },
+  "xd501d3ec02": "quiz",
+  "@xd501d3ec02": {
+    "description": "quiz",
+    "placeholders": {}
+  }
+}
