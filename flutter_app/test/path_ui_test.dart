@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/screens/sign_home.dart';
+import 'package:ganpan/screens/learning_panels.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/path/curriculum.dart';
 import 'package:ganpan/path/path_store.dart';
@@ -246,6 +247,39 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('6 items'), findsOneWidget);
       expect(t.takeException(), isNull);
+    },
+  );
+  testWidgets(
+    'completed stage can be replayed without removing successor unlock',
+    (t) async {
+      final s = await create();
+      final stage = curriculum.first;
+      final a = (await s.start(stage))!;
+      for (final q in stage.questions) {
+        await s.submit(a, q.answer);
+        await s.advance(a);
+      }
+      await mount(t, s, a);
+      await t.tap(find.text('Practice this stage again'));
+      await t.pumpAndSettle();
+      expect(find.text('1 of 4'), findsOneWidget);
+      expect(find.text('Read the signs'), findsOneWidget);
+      expect(s.attempts.length, 2);
+      expect(s.completed, contains(stage.id));
+      expect(s.status(stagesFor('food')[1]), StageStatus.available);
+      await t.pumpWidget(const SizedBox());
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: ProgressPanel(store: s.learning),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(find.text('커피 · Correct answer'), findsOneWidget);
+      expect(find.text('커피 · Review again'), findsNothing);
     },
   );
 }

@@ -193,7 +193,13 @@ class _CollectedSign extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          SignPhoto(card: card, height: 110, fit: BoxFit.cover, label: false),
+          SignPhoto(
+            card: card,
+            height: 110,
+            fit: BoxFit.cover,
+            alignment: Alignment.topCenter,
+            label: false,
+          ),
           Padding(
             padding: const EdgeInsets.all(12),
             child: Column(

@@ -333,13 +333,17 @@ class ProgressPanel extends StatelessWidget {
               (e) => ListTile(
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
-                  e['result'] == 'known'
+                  (e['result'] == 'known' || e['result'] == 'correct')
                       ? Icons.check_circle_outline
                       : Icons.refresh,
                   color: blue,
                 ),
                 title: Text(
-                  '${cardFor(e['card'] as String)!.ko} · ${e['result'] == 'known' ? 'I know' : 'Review again'}',
+                  '${cardFor(e['card'] as String)!.ko} · ${e['result'] == 'known'
+                      ? 'I know'
+                      : e['result'] == 'correct'
+                      ? 'Correct answer'
+                      : 'Review again'}',
                 ),
                 subtitle: Text(
                   '${e['mode']} · ${LearningStore.dayOf(DateTime.parse(e['at'] as String).toLocal())}',

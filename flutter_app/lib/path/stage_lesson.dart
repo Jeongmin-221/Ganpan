@@ -97,6 +97,24 @@ class _StageLessonState extends State<StageLesson> {
     if (scroll.hasClients) scroll.jumpTo(0);
   }
 
+  Future<void> launch(LearningStage target, {required bool retry}) async {
+    if (busy) return;
+    setState(() => busy = true);
+    final attempt = await store.start(target, retry: retry);
+    if (!mounted) return;
+    if (attempt == null) {
+      setState(() => busy = false);
+      return;
+    }
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            StageLesson(store: store, attempt: attempt, voice: widget.voice),
+      ),
+    );
+  }
+
   Widget result() {
     final stage = a.stage;
     final list = stagesFor(stage.fieldId);
@@ -161,31 +179,10 @@ class _StageLessonState extends State<StageLesson> {
                 FilledButton(
                   onPressed: busy
                       ? null
-                      : () async {
-                          setState(() => busy = true);
-                          final target = a.passed && following != null
-                              ? following
-                              : stage;
-                          final attempt = await store.start(
-                            target,
-                            retry: target.id == stage.id,
-                          );
-                          if (!mounted) return;
-                          if (attempt == null) {
-                            setState(() => busy = false);
-                            return;
-                          }
-                          Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (_) => StageLesson(
-                                store: store,
-                                attempt: attempt,
-                                voice: widget.voice,
-                              ),
-                            ),
-                          );
-                        },
+                      : () => launch(
+                          a.passed && following != null ? following : stage,
+                          retry: !(a.passed && following != null),
+                        ),
                   child: Text(
                     a.passed && following != null
                         ? 'Next stage'
@@ -194,6 +191,11 @@ class _StageLessonState extends State<StageLesson> {
                         : 'Try again',
                   ),
                 ),
+                if (a.passed && following != null)
+                  TextButton(
+                    onPressed: busy ? null : () => launch(stage, retry: true),
+                    child: const Text('Practice this stage again'),
+                  ),
                 TextButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text('Back to path'),
