@@ -314,4 +314,104 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+  testWidgets('full ten-card lesson completes and returns to root home', (
+    tester,
+  ) async {
+    final s = await store();
+    await s.setSetting('onboarded', true);
+    await tester.pumpWidget(GanpanApp(store: s));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Start learning'), 120);
+    await Scrollable.ensureVisible(
+      tester.element(find.text('Start learning')),
+      alignment: .4,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start learning'));
+    await tester.pumpAndSettle();
+    for (var i = 0; i < 10; i++) {
+      await tester.scrollUntilVisible(find.text('Reveal meaning'), 100);
+      await Scrollable.ensureVisible(
+        tester.element(find.text('Reveal meaning')),
+        alignment: .4,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Reveal meaning'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(i.isEven ? 'I know' : 'Review again'));
+      await tester.pumpAndSettle();
+    }
+    expect(find.text('Lesson complete'), findsOneWidget);
+    expect(s.events.length, 10);
+    expect(s.known, 5);
+    expect(s.review.length, 5);
+    expect(s.unfinished, isEmpty);
+    await tester.tap(find.text('Back to home'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SignHome), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+  testWidgets('save and exit from nested deck returns home and offers resume', (
+    tester,
+  ) async {
+    final s = await store();
+    await s.setSetting('onboarded', true);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => SignDeckPage(
+                    store: s,
+                    voice: QuietVoice(),
+                    deck: signDecks[1],
+                  ),
+                ),
+              ),
+              child: const Text('Root home'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Root home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Start 2-card lesson'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Save and exit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Root home'), findsOneWidget);
+    expect(s.unfinished.length, 1);
+  });
+  testWidgets(
+    'a new judgment near old Undo expiry gets a fresh five-second window',
+    (tester) async {
+      final s = await store();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: PhotoLesson(
+            store: s,
+            voice: QuietVoice(),
+            items: signCards.take(3).toList(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('I know'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 4500));
+      await tester.tap(find.text('I know'));
+      await tester.pumpAndSettle();
+      expect(find.text('Undo'), findsOneWidget);
+      await tester.tap(find.text('Undo'));
+      await tester.pumpAndSettle();
+      expect(find.text('2 of 3'), findsOneWidget);
+      expect(s.events.length, 1);
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
 }

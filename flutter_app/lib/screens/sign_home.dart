@@ -297,7 +297,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     leading: const Icon(Icons.refresh, color: accent),
                     title: const Text('A little refresher?'),
                     subtitle: Text(
-                      '${signCards.where((c) => store.marks[c.id] == 'review').length} signs to revisit',
+                      '${signCards.where((c) => store.marks[c.id] == 'review' || store.isDue(c.id)).length} signs to revisit',
                     ),
                     trailing: TextButton(
                       onPressed: () => setState(() => tab = 1),
@@ -307,7 +307,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                 ),
                 section('Explore your everyday'),
                 SizedBox(
-                  height: 224 * MediaQuery.textScalerOf(context).scale(1),
+                  height: 268 * MediaQuery.textScalerOf(context).scale(1),
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: signDecks.length - 1,
@@ -349,6 +349,8 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                                     children: [
                                       Text(
                                         d.subtitle,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           fontSize: 10,
                                           color: accent,
@@ -357,6 +359,8 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                                       const SizedBox(height: 4),
                                       Text(
                                         d.name,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
                                         style: const TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,

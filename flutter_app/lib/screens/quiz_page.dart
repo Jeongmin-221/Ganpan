@@ -124,7 +124,8 @@ class _QuizState extends State<QuizPage> {
                     ),
                   const SizedBox(height: 12),
                   OutlinedButton(
-                    onPressed: () => Navigator.pop(context),
+                    onPressed: () =>
+                        Navigator.popUntil(context, (route) => route.isFirst),
                     child: const Text('Back to home'),
                   ),
                 ] else ...[

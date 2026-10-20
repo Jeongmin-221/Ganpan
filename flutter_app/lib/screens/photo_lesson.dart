@@ -67,6 +67,8 @@ class _PhotoLessonState extends State<PhotoLesson> {
 
   Future<void> judge(bool known) async {
     if (busy || session == null || session!.completed) return;
+    timer?.cancel();
+    widget.store.expireUndo();
     final reduce =
         MediaQuery.disableAnimationsOf(context) ||
         widget.store.settings['reduceMotion'] == true;
@@ -154,7 +156,9 @@ class _PhotoLessonState extends State<PhotoLesson> {
               ),
             IconButton(
               tooltip: 'Save and exit',
-              onPressed: busy ? null : () => Navigator.pop(context),
+              onPressed: busy
+                  ? null
+                  : () => Navigator.popUntil(context, (route) => route.isFirst),
               icon: const Icon(Icons.close),
             ),
           ],
@@ -246,7 +250,10 @@ class _PhotoLessonState extends State<PhotoLesson> {
                             ),
                             const SizedBox(height: 24),
                             FilledButton(
-                              onPressed: () => Navigator.pop(context),
+                              onPressed: () => Navigator.popUntil(
+                                context,
+                                (route) => route.isFirst,
+                              ),
                               child: const Text('Back to home'),
                             ),
                           ],
