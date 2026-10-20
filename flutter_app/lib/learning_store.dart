@@ -399,13 +399,42 @@ class LearningStore extends ChangeNotifier {
     await save();
   }
 
-  Future<void> recordQuiz(int correct, int total, List<String> missed) async {
+  Future<void> recordQuiz(
+    int correct,
+    int total,
+    List<String> missed, {
+    String? attemptId,
+    List<String> studied = const [],
+  }) async {
+    if (attemptId != null && quizzes.any((q) => q['id'] == attemptId)) return;
     quizzes.add({
+      'id': ?attemptId,
       'date': clock().toIso8601String(),
       'correct': correct,
       'total': total,
       'missed': missed,
     });
+    for (final id in studied.toSet().where((id) => !missed.contains(id))) {
+      if (cardFor(id) == null) continue;
+      final old = progress[id];
+      if (old == null || marks[id] == 'review') {
+        marks.remove(id);
+        progress[id] = CardProgress(
+          status: LearningStatus.scheduled,
+          stage: -1,
+          due: clock().add(const Duration(days: 1)),
+          updated: clock(),
+          reviewCount: old?.reviewCount ?? 0,
+        );
+      }
+      events.add({
+        'id': '${clock().microsecondsSinceEpoch}-${_sequence++}',
+        'card': id,
+        'result': 'correct',
+        'mode': 'stage',
+        'at': clock().toIso8601String(),
+      });
+    }
     for (final id in missed) {
       if (cardFor(id) != null) _apply(id, 'review', mode: 'quiz');
     }
