@@ -12,6 +12,13 @@ import 'translation_test.dart' show FakeEngine;
 class ConversationVoice extends VoiceService {
   final readings = <String>[], microphones = <String>[];
   int generation = 0;
+  bool closed = false;
+  @override
+  void dispose() {
+    closed = true;
+    super.dispose();
+  }
+
   @override
   int get activityGeneration => generation;
   @override
@@ -20,7 +27,7 @@ class ConversationVoice extends VoiceService {
     listening = speaking = busy = false;
     recognitionPhase = RecognitionPhase.idle;
     activeText = '';
-    notifyListeners();
+    if (!closed) notifyListeners();
   }
 
   @override
@@ -53,7 +60,7 @@ class ConversationVoice extends VoiceService {
   @override
   Future<void> sayEnglish(String text) => play('en', text);
   Future<void> play(String language, String text) async {
-    expect(listening, false);
+    if (listening) throw StateError('TTS overlapped microphone');
     generation++;
     readings.add('$language:$text');
     speaking = true;
@@ -212,6 +219,18 @@ void main() {
     await c.speak(c.messages.single);
     expect(v.speaking, false);
   });
+  test('turning auto-play off while listening keeps the microphone and never speaks the result', () async {
+    await c.startMic(true);
+    c.setAutoTts(false);
+    expect(v.listening, true);
+    expect(c.recording, true);
+    v.complete('안녕');
+    await tick();
+    expect(c.messages.single.result!.translated, 'Hello');
+    expect(v.readings, isEmpty);
+    c.setAutoTts(true);
+    expect(v.readings, isEmpty);
+  });
   test(
     'rapid mic changes use final selected direction and discard canceled input',
     () async {
@@ -311,6 +330,18 @@ void main() {
       expect(actual.recognitionPhase, RecognitionPhase.error);
       expect(actual.status, contains('permission denied'));
       expect(actual.recognitionSerial, 0);
+    });
+    test('final words arriving before native microphone shutdown still cancel STT before TTS', () async {
+      await actual.listen('ko');
+      await event('notifyStatus', 'listening');
+      await words('안녕', true);
+      expect(actual.recognitionPhase, RecognitionPhase.completed);
+      expect(actual.stt.isListening, true);
+      calls.clear();
+      await actual.sayEnglish('Hello');
+      expect(calls, contains('cancel'));
+      expect(actual.stt.isListening, false);
+      expect(actual.activeLocale, 'en-US');
     });
     test('cancel discards late recognition callback', () async {
       await actual.listen('ko');

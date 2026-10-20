@@ -2044,4 +2044,86 @@ class AppLocalizationsEn extends AppLocalizations {
   String reviewSummary(String p0, String p1) {
     return '$p0 due · $p1 marked for review';
   }
+
+  @override
+  String get cAutoSpeak => 'Auto-play translation';
+
+  @override
+  String get cClear => 'Clear conversation';
+
+  @override
+  String get cClearTitle => 'Clear this conversation?';
+
+  @override
+  String get cClearBody =>
+      'Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.';
+
+  @override
+  String get cEmptyTitle => 'Ready for a conversation';
+
+  @override
+  String get cEmptyBody => 'Tap either microphone, or type a message.';
+
+  @override
+  String get cTransient =>
+      'Conversation stays here until you leave this session. Save expressions to keep them.';
+
+  @override
+  String get cUnavailable => 'Translation unavailable · Android app required.';
+
+  @override
+  String get cSpeakKo => 'Speak Korean';
+
+  @override
+  String get cSpeakEn => 'Speak English';
+
+  @override
+  String get cKeyboard => 'Keyboard input';
+
+  @override
+  String get cCloseKeyboard => 'Close text input';
+
+  @override
+  String get cInputLanguage => 'Input language';
+
+  @override
+  String get cListening => 'Listening…';
+
+  @override
+  String get cRecognizing => 'Recognizing…';
+
+  @override
+  String get cTranslating => 'Translating…';
+
+  @override
+  String get cSpeaking => 'Speaking…';
+
+  @override
+  String get cError => 'Error';
+
+  @override
+  String get cFinish => 'Stop recording';
+
+  @override
+  String get cStop => 'Stop audio and microphone';
+
+  @override
+  String get cRetry => 'Retry translation';
+
+  @override
+  String get cFailed =>
+      'Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.';
+
+  @override
+  String get cAutoSaveFailed =>
+      'Could not save auto-play setting. Please retry.';
+
+  @override
+  String get cReadSource => 'Read original';
+
+  @override
+  String get cTextHint => 'Type a short message';
+
+  @override
+  String get cMachineNote => 'Machine translation may contain mistakes.';
 }

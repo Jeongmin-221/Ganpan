@@ -1,0 +1,26 @@
+cAutoSpeak|Auto-play translation|自动朗读译文|訳文を自動再生|번역 자동 읽기
+cClear|Clear conversation|清空对话|会話を消去|대화 초기화
+cClearTitle|Clear this conversation?|清空此对话？|この会話を消去しますか？|대화를 초기화할까요?
+cClearBody|Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.|此屏幕的消息将被清除。已保存的表达仍保留在旅行词汇中。|この画面のメッセージを消去します。保存した表現は旅行単語帳に残ります。|이 화면의 대화가 지워집니다. 저장한 표현은 여행 단어장에 남습니다.
+cEmptyTitle|Ready for a conversation|开始对话吧|会話を始めましょう|대화를 시작해 보세요
+cEmptyBody|Tap either microphone, or type a message.|点按任一麦克风，或输入文字。|どちらかのマイクを押すか、文字を入力してください。|마이크를 누르거나 글로 입력하세요.
+cTransient|Conversation stays here until you leave this session. Save expressions to keep them.|对话仅在本次会话中保留。请保存想保留的表达。|会話はこのセッション中のみ保持されます。残したい表現は保存してください。|대화는 이번 세션에만 보관됩니다. 남길 표현은 저장해 주세요.
+cUnavailable|Translation unavailable · Android app required.|翻译不可用 · 请使用 Android 应用。|翻訳は利用できません · Android アプリが必要です。|번역 미지원 · Android 앱에서 사용할 수 있습니다.
+cSpeakKo|Speak Korean|说韩语|韓国語で話す|한국어로 말하기
+cSpeakEn|Speak English|说英语|英語で話す|영어로 말하기
+cKeyboard|Keyboard input|键盘输入|キーボード入力|키보드 입력
+cCloseKeyboard|Close text input|关闭文字输入|文字入力を閉じる|텍스트 입력 닫기
+cInputLanguage|Input language|输入语言|入力言語|입력 언어
+cListening|Listening…|正在聆听…|聞き取り中…|듣는 중…
+cRecognizing|Recognizing…|正在识别…|認識中…|인식 중…
+cTranslating|Translating…|正在翻译…|翻訳中…|번역 중…
+cSpeaking|Speaking…|正在朗读…|再生中…|읽는 중…
+cError|Error|出错了|エラー|오류
+cFinish|Stop recording|停止录音|録音を停止|녹음 중지
+cStop|Stop audio and microphone|停止语音和麦克风|音声とマイクを停止|음성과 마이크 중지
+cRetry|Retry translation|重试翻译|翻訳を再試行|번역 다시 시도
+cFailed|Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.|翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。|翻訳できませんでした。原文は保持されています。Wi-Fi と空き容量を確認して再試行してください。|번역하지 못했습니다. 원문은 보관됩니다. Wi-Fi와 저장 공간을 확인한 뒤 다시 시도해 주세요.
+cAutoSaveFailed|Could not save auto-play setting. Please retry.|无法保存自动朗读设置。请重试。|自動再生の設定を保存できません。再試行してください。|자동 읽기 설정을 저장하지 못했습니다. 다시 시도해 주세요.
+cReadSource|Read original|朗读原文|原文を読む|원문 읽기
+cTextHint|Type a short message|输入简短消息|短いメッセージを入力|짧은 문장을 입력하세요
+cMachineNote|Machine translation may contain mistakes.|机器翻译可能有误。|機械翻訳には誤りが含まれる場合があります。|기계 번역에는 오류가 있을 수 있습니다.

@@ -3439,5 +3439,135 @@
         "type": "String"
       }
     }
+  },
+  "cAutoSpeak": "Auto-play translation",
+  "@cAutoSpeak": {
+    "description": "Auto-play translation",
+    "placeholders": {}
+  },
+  "cClear": "Clear conversation",
+  "@cClear": {
+    "description": "Clear conversation",
+    "placeholders": {}
+  },
+  "cClearTitle": "Clear this conversation?",
+  "@cClearTitle": {
+    "description": "Clear this conversation?",
+    "placeholders": {}
+  },
+  "cClearBody": "Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.",
+  "@cClearBody": {
+    "description": "Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.",
+    "placeholders": {}
+  },
+  "cEmptyTitle": "Ready for a conversation",
+  "@cEmptyTitle": {
+    "description": "Ready for a conversation",
+    "placeholders": {}
+  },
+  "cEmptyBody": "Tap either microphone, or type a message.",
+  "@cEmptyBody": {
+    "description": "Tap either microphone, or type a message.",
+    "placeholders": {}
+  },
+  "cTransient": "Conversation stays here until you leave this session. Save expressions to keep them.",
+  "@cTransient": {
+    "description": "Conversation stays here until you leave this session. Save expressions to keep them.",
+    "placeholders": {}
+  },
+  "cUnavailable": "Translation unavailable · Android app required.",
+  "@cUnavailable": {
+    "description": "Translation unavailable · Android app required.",
+    "placeholders": {}
+  },
+  "cSpeakKo": "Speak Korean",
+  "@cSpeakKo": {
+    "description": "Speak Korean",
+    "placeholders": {}
+  },
+  "cSpeakEn": "Speak English",
+  "@cSpeakEn": {
+    "description": "Speak English",
+    "placeholders": {}
+  },
+  "cKeyboard": "Keyboard input",
+  "@cKeyboard": {
+    "description": "Keyboard input",
+    "placeholders": {}
+  },
+  "cCloseKeyboard": "Close text input",
+  "@cCloseKeyboard": {
+    "description": "Close text input",
+    "placeholders": {}
+  },
+  "cInputLanguage": "Input language",
+  "@cInputLanguage": {
+    "description": "Input language",
+    "placeholders": {}
+  },
+  "cListening": "Listening…",
+  "@cListening": {
+    "description": "Listening…",
+    "placeholders": {}
+  },
+  "cRecognizing": "Recognizing…",
+  "@cRecognizing": {
+    "description": "Recognizing…",
+    "placeholders": {}
+  },
+  "cTranslating": "Translating…",
+  "@cTranslating": {
+    "description": "Translating…",
+    "placeholders": {}
+  },
+  "cSpeaking": "Speaking…",
+  "@cSpeaking": {
+    "description": "Speaking…",
+    "placeholders": {}
+  },
+  "cError": "Error",
+  "@cError": {
+    "description": "Error",
+    "placeholders": {}
+  },
+  "cFinish": "Stop recording",
+  "@cFinish": {
+    "description": "Stop recording",
+    "placeholders": {}
+  },
+  "cStop": "Stop audio and microphone",
+  "@cStop": {
+    "description": "Stop audio and microphone",
+    "placeholders": {}
+  },
+  "cRetry": "Retry translation",
+  "@cRetry": {
+    "description": "Retry translation",
+    "placeholders": {}
+  },
+  "cFailed": "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.",
+  "@cFailed": {
+    "description": "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.",
+    "placeholders": {}
+  },
+  "cAutoSaveFailed": "Could not save auto-play setting. Please retry.",
+  "@cAutoSaveFailed": {
+    "description": "Could not save auto-play setting. Please retry.",
+    "placeholders": {}
+  },
+  "cReadSource": "Read original",
+  "@cReadSource": {
+    "description": "Read original",
+    "placeholders": {}
+  },
+  "cTextHint": "Type a short message",
+  "@cTextHint": {
+    "description": "Type a short message",
+    "placeholders": {}
+  },
+  "cMachineNote": "Machine translation may contain mistakes.",
+  "@cMachineNote": {
+    "description": "Machine translation may contain mistakes.",
+    "placeholders": {}
   }
 }

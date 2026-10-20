@@ -2004,4 +2004,83 @@ class AppLocalizationsKo extends AppLocalizations {
   String reviewSummary(String p0, String p1) {
     return '예정 $p0개 · 복습 표시 $p1개';
   }
+
+  @override
+  String get cAutoSpeak => '번역 자동 읽기';
+
+  @override
+  String get cClear => '대화 초기화';
+
+  @override
+  String get cClearTitle => '대화를 초기화할까요?';
+
+  @override
+  String get cClearBody => '이 화면의 대화가 지워집니다. 저장한 표현은 여행 단어장에 남습니다.';
+
+  @override
+  String get cEmptyTitle => '대화를 시작해 보세요';
+
+  @override
+  String get cEmptyBody => '마이크를 누르거나 글로 입력하세요.';
+
+  @override
+  String get cTransient => '대화는 이번 세션에만 보관됩니다. 남길 표현은 저장해 주세요.';
+
+  @override
+  String get cUnavailable => '번역 미지원 · Android 앱에서 사용할 수 있습니다.';
+
+  @override
+  String get cSpeakKo => '한국어로 말하기';
+
+  @override
+  String get cSpeakEn => '영어로 말하기';
+
+  @override
+  String get cKeyboard => '키보드 입력';
+
+  @override
+  String get cCloseKeyboard => '텍스트 입력 닫기';
+
+  @override
+  String get cInputLanguage => '입력 언어';
+
+  @override
+  String get cListening => '듣는 중…';
+
+  @override
+  String get cRecognizing => '인식 중…';
+
+  @override
+  String get cTranslating => '번역 중…';
+
+  @override
+  String get cSpeaking => '읽는 중…';
+
+  @override
+  String get cError => '오류';
+
+  @override
+  String get cFinish => '녹음 중지';
+
+  @override
+  String get cStop => '음성과 마이크 중지';
+
+  @override
+  String get cRetry => '번역 다시 시도';
+
+  @override
+  String get cFailed =>
+      '번역하지 못했습니다. 원문은 보관됩니다. Wi-Fi와 저장 공간을 확인한 뒤 다시 시도해 주세요.';
+
+  @override
+  String get cAutoSaveFailed => '자동 읽기 설정을 저장하지 못했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get cReadSource => '원문 읽기';
+
+  @override
+  String get cTextHint => '짧은 문장을 입력하세요';
+
+  @override
+  String get cMachineNote => '기계 번역에는 오류가 있을 수 있습니다.';
 }

@@ -80,6 +80,8 @@ void main() {
       await t.pumpAndSettle();
       expect(find.byType(GanpanAppBar), findsOneWidget);
       expect(find.byKey(const ValueKey('ui-language-menu')), findsOneWidget);
+      await t.tap(find.byTooltip('Keyboard input'));
+      await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '커피 주세요');
       await t.tap(find.byTooltip('Switch languages'));
       await t.pumpAndSettle();

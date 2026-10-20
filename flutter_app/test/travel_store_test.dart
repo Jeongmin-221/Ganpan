@@ -25,6 +25,10 @@ class TranslationFixture implements TranslationEngine {
 
 class SilentTravelVoice extends VoiceService {
   @override
+  Future<void> sayEnglish(String text) async {}
+  @override
+  Future<void> say(String text) async {}
+  @override
   Future<void> stop() async {}
 }
 
@@ -140,6 +144,8 @@ void main() {
           home: InterpreterPage(voice: v, engine: TranslationFixture()),
         ),
       );
+      await t.tap(find.byTooltip('Keyboard input'));
+      await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '차 한 잔 주세요.');
       await t.ensureVisible(find.text('Translate with Google'));
       await t.pumpAndSettle();

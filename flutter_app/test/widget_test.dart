@@ -188,6 +188,8 @@ void main() {
       ),
     );
     expect(find.text('Interpreter'), findsOneWidget);
+    await tester.tap(find.byTooltip('Keyboard input'));
+    await tester.pumpAndSettle();
     expect(find.text('Korean text'), findsOneWidget);
     expect(find.text('Read translation'), findsNothing);
   });

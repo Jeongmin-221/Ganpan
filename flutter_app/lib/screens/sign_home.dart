@@ -372,7 +372,11 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                     },
                     onReview: openReview,
                   ),
-                  InterpreterPage(voice: voice, embedded: true),
+                  InterpreterPage(
+                    voice: voice,
+                    embedded: true,
+                    active: tab == 3,
+                  ),
                   my(),
                 ],
               ),

@@ -97,7 +97,8 @@ class VoiceService extends ChangeNotifier {
     _recognitionDeadline?.cancel();
     recognitionPhase = RecognitionPhase.idle;
     _watchdog?.cancel();
-    _cancelMicPending = _cancelMicPending || _recognitionActive || listening;
+    _cancelMicPending =
+        _cancelMicPending || _recognitionActive || listening || stt.isListening;
     _recognitionActive = false;
     listening = speaking = false;
     busy = true;
@@ -434,7 +435,8 @@ class VoiceService extends ChangeNotifier {
     _recognitionDeadline = null;
     recognitionPhase = RecognitionPhase.idle;
     _watchdog?.cancel();
-    final cancelMic = _cancelMicPending || _recognitionActive || listening;
+    final cancelMic =
+        _cancelMicPending || _recognitionActive || listening || stt.isListening;
     _cancelMicPending = false;
     _recognitionActive = false;
     listening = speaking = busy = false;

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/translation/translation_service.dart';
 import 'package:ganpan/screens/interpreter_page.dart';
 import 'package:ganpan/voice_service.dart';
@@ -29,10 +30,17 @@ class FakeEngine implements TranslationEngine {
 class InterpreterVoiceFixture extends VoiceService {
   final readings = <String>[];
   @override
-  Future<void> stop() async {}
+  Future<void> stop() async {
+    listening = speaking = busy = false;
+    recognitionPhase = RecognitionPhase.idle;
+    notifyListeners();
+  }
+
   @override
   Future<void> listen(String language) async {
-    transcript = language == 'ko' ? '안녕하세요' : 'Hello';
+    transcript = finalTranscript = language == 'ko' ? '안녕하세요' : 'Hello';
+    recognitionPhase = RecognitionPhase.completed;
+    recognitionSerial++;
     notifyListeners();
   }
 
@@ -49,6 +57,7 @@ class InterpreterVoiceFixture extends VoiceService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   test(
     'bidirectional results preserve original source and canonical ko/en',
     () async {
@@ -146,30 +155,25 @@ void main() {
     v.dispose();
   });
   testWidgets(
-    'translator shows real engine result and invalidates it when switching',
+    'typed translation joins conversation and survives direction switching',
     (t) async {
-      final v = VoiceService(), e = FakeEngine();
+      final v = InterpreterVoiceFixture(), e = FakeEngine();
       await t.pumpWidget(
         MaterialApp(
           home: InterpreterPage(voice: v, engine: e),
         ),
       );
+      await t.pumpAndSettle();
+      await t.tap(find.byTooltip('Keyboard input'));
+      await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '안녕하세요');
-      await t.ensureVisible(find.text('Translate with Google'));
-      await t.pumpAndSettle();
       await t.tap(find.text('Translate with Google'));
-      await t.pumpAndSettle();
-      await t.drag(find.byType(ListView), const Offset(0, -350));
       await t.pumpAndSettle();
       expect(find.text('Hello', findRichText: true), findsOneWidget);
       expect(e.requests, ['ko:안녕하세요']);
-      await t.drag(find.byType(ListView), const Offset(0, 650));
-      await t.pumpAndSettle();
-      await t.ensureVisible(find.byTooltip('Switch languages'));
-      await t.pumpAndSettle();
       await t.tap(find.byTooltip('Switch languages'));
       await t.pumpAndSettle();
-      expect(find.text('Hello'), findsNothing);
+      expect(find.text('Hello', findRichText: true), findsOneWidget);
       expect(find.text('English → Korean'), findsOneWidget);
       await t.pumpWidget(const SizedBox());
       v.dispose();
@@ -243,7 +247,7 @@ void main() {
     expect(calls.last.arguments['wifi'], true);
   });
   testWidgets(
-    'voice input adoption output language and copy follow the selected direction',
+    'both microphone buttons translate directly and copy the actual output',
     (t) async {
       final v = InterpreterVoiceFixture();
       String? copied;
@@ -259,37 +263,18 @@ void main() {
           home: InterpreterPage(voice: v, engine: FakeEngine()),
         ),
       );
-      Future<void> tapLabel(String label) async {
-        await t.scrollUntilVisible(
-          find.text(label),
-          160,
-          scrollable: find.byType(Scrollable).first,
-        );
-        await t.pumpAndSettle();
-        await t.tap(find.text(label));
-        await t.pumpAndSettle();
-      }
-
-      await tapLabel('Voice input');
-      await tapLabel('Use recognized text');
-      expect(
-        t.widget<TextField>(find.byType(TextField)).controller!.text,
-        '안녕하세요',
-      );
-      await tapLabel('Translate with Google');
-      await tapLabel('Read translation');
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('mic-ko')));
+      await t.pumpAndSettle();
       expect(v.readings, ['en:Hello']);
-      await tapLabel('Copy');
+      await t.ensureVisible(find.text('Copy'));
+      await t.tap(find.text('Copy'));
+      await t.pumpAndSettle();
       expect(copied, 'Hello');
-      await t.drag(find.byType(ListView), const Offset(0, 1000));
+      await t.tap(find.byKey(const ValueKey('mic-en')));
       await t.pumpAndSettle();
-      await t.tap(find.byTooltip('Switch languages'));
-      await t.pumpAndSettle();
-      await tapLabel('Voice input');
-      await tapLabel('Use recognized text');
-      await tapLabel('Translate with Google');
-      await tapLabel('Read translation');
       expect(v.readings, ['en:Hello', 'ko:안녕하세요']);
+      expect(find.byKey(const ValueKey('message-2')), findsOneWidget);
       await t.pumpWidget(const SizedBox());
       v.dispose();
     },

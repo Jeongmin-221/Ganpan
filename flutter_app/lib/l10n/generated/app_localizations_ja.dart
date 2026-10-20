@@ -1994,4 +1994,82 @@ class AppLocalizationsJa extends AppLocalizations {
   String reviewSummary(String p0, String p1) {
     return '予定$p0個 · 要復習$p1個';
   }
+
+  @override
+  String get cAutoSpeak => '訳文を自動再生';
+
+  @override
+  String get cClear => '会話を消去';
+
+  @override
+  String get cClearTitle => 'この会話を消去しますか？';
+
+  @override
+  String get cClearBody => 'この画面のメッセージを消去します。保存した表現は旅行単語帳に残ります。';
+
+  @override
+  String get cEmptyTitle => '会話を始めましょう';
+
+  @override
+  String get cEmptyBody => 'どちらかのマイクを押すか、文字を入力してください。';
+
+  @override
+  String get cTransient => '会話はこのセッション中のみ保持されます。残したい表現は保存してください。';
+
+  @override
+  String get cUnavailable => '翻訳は利用できません · Android アプリが必要です。';
+
+  @override
+  String get cSpeakKo => '韓国語で話す';
+
+  @override
+  String get cSpeakEn => '英語で話す';
+
+  @override
+  String get cKeyboard => 'キーボード入力';
+
+  @override
+  String get cCloseKeyboard => '文字入力を閉じる';
+
+  @override
+  String get cInputLanguage => '入力言語';
+
+  @override
+  String get cListening => '聞き取り中…';
+
+  @override
+  String get cRecognizing => '認識中…';
+
+  @override
+  String get cTranslating => '翻訳中…';
+
+  @override
+  String get cSpeaking => '再生中…';
+
+  @override
+  String get cError => 'エラー';
+
+  @override
+  String get cFinish => '録音を停止';
+
+  @override
+  String get cStop => '音声とマイクを停止';
+
+  @override
+  String get cRetry => '翻訳を再試行';
+
+  @override
+  String get cFailed => '翻訳できませんでした。原文は保持されています。Wi-Fi と空き容量を確認して再試行してください。';
+
+  @override
+  String get cAutoSaveFailed => '自動再生の設定を保存できません。再試行してください。';
+
+  @override
+  String get cReadSource => '原文を読む';
+
+  @override
+  String get cTextHint => '短いメッセージを入力';
+
+  @override
+  String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
 }

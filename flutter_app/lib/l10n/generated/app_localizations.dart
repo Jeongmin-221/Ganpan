@@ -3751,6 +3751,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{p0} due · {p1} marked for review'**
   String reviewSummary(String p0, String p1);
+
+  /// Auto-play translation
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-play translation'**
+  String get cAutoSpeak;
+
+  /// Clear conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get cClear;
+
+  /// Clear this conversation?
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this conversation?'**
+  String get cClearTitle;
+
+  /// Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.'**
+  String get cClearBody;
+
+  /// Ready for a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Ready for a conversation'**
+  String get cEmptyTitle;
+
+  /// Tap either microphone, or type a message.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap either microphone, or type a message.'**
+  String get cEmptyBody;
+
+  /// Conversation stays here until you leave this session. Save expressions to keep them.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation stays here until you leave this session. Save expressions to keep them.'**
+  String get cTransient;
+
+  /// Translation unavailable · Android app required.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation unavailable · Android app required.'**
+  String get cUnavailable;
+
+  /// Speak Korean
+  ///
+  /// In en, this message translates to:
+  /// **'Speak Korean'**
+  String get cSpeakKo;
+
+  /// Speak English
+  ///
+  /// In en, this message translates to:
+  /// **'Speak English'**
+  String get cSpeakEn;
+
+  /// Keyboard input
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard input'**
+  String get cKeyboard;
+
+  /// Close text input
+  ///
+  /// In en, this message translates to:
+  /// **'Close text input'**
+  String get cCloseKeyboard;
+
+  /// Input language
+  ///
+  /// In en, this message translates to:
+  /// **'Input language'**
+  String get cInputLanguage;
+
+  /// Listening…
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get cListening;
+
+  /// Recognizing…
+  ///
+  /// In en, this message translates to:
+  /// **'Recognizing…'**
+  String get cRecognizing;
+
+  /// Translating…
+  ///
+  /// In en, this message translates to:
+  /// **'Translating…'**
+  String get cTranslating;
+
+  /// Speaking…
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking…'**
+  String get cSpeaking;
+
+  /// Error
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get cError;
+
+  /// Stop recording
+  ///
+  /// In en, this message translates to:
+  /// **'Stop recording'**
+  String get cFinish;
+
+  /// Stop audio and microphone
+  ///
+  /// In en, this message translates to:
+  /// **'Stop audio and microphone'**
+  String get cStop;
+
+  /// Retry translation
+  ///
+  /// In en, this message translates to:
+  /// **'Retry translation'**
+  String get cRetry;
+
+  /// Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.'**
+  String get cFailed;
+
+  /// Could not save auto-play setting. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save auto-play setting. Please retry.'**
+  String get cAutoSaveFailed;
+
+  /// Read original
+  ///
+  /// In en, this message translates to:
+  /// **'Read original'**
+  String get cReadSource;
+
+  /// Type a short message
+  ///
+  /// In en, this message translates to:
+  /// **'Type a short message'**
+  String get cTextHint;
+
+  /// Machine translation may contain mistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine translation may contain mistakes.'**
+  String get cMachineNote;
 }
 
 class _AppLocalizationsDelegate

@@ -1988,4 +1988,82 @@ class AppLocalizationsZh extends AppLocalizations {
   String reviewSummary(String p0, String p1) {
     return '$p0项到期 · $p1项待复习';
   }
+
+  @override
+  String get cAutoSpeak => '自动朗读译文';
+
+  @override
+  String get cClear => '清空对话';
+
+  @override
+  String get cClearTitle => '清空此对话？';
+
+  @override
+  String get cClearBody => '此屏幕的消息将被清除。已保存的表达仍保留在旅行词汇中。';
+
+  @override
+  String get cEmptyTitle => '开始对话吧';
+
+  @override
+  String get cEmptyBody => '点按任一麦克风，或输入文字。';
+
+  @override
+  String get cTransient => '对话仅在本次会话中保留。请保存想保留的表达。';
+
+  @override
+  String get cUnavailable => '翻译不可用 · 请使用 Android 应用。';
+
+  @override
+  String get cSpeakKo => '说韩语';
+
+  @override
+  String get cSpeakEn => '说英语';
+
+  @override
+  String get cKeyboard => '键盘输入';
+
+  @override
+  String get cCloseKeyboard => '关闭文字输入';
+
+  @override
+  String get cInputLanguage => '输入语言';
+
+  @override
+  String get cListening => '正在聆听…';
+
+  @override
+  String get cRecognizing => '正在识别…';
+
+  @override
+  String get cTranslating => '正在翻译…';
+
+  @override
+  String get cSpeaking => '正在朗读…';
+
+  @override
+  String get cError => '出错了';
+
+  @override
+  String get cFinish => '停止录音';
+
+  @override
+  String get cStop => '停止语音和麦克风';
+
+  @override
+  String get cRetry => '重试翻译';
+
+  @override
+  String get cFailed => '翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。';
+
+  @override
+  String get cAutoSaveFailed => '无法保存自动朗读设置。请重试。';
+
+  @override
+  String get cReadSource => '朗读原文';
+
+  @override
+  String get cTextHint => '输入简短消息';
+
+  @override
+  String get cMachineNote => '机器翻译可能有误。';
 }

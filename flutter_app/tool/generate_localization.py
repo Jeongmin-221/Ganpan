@@ -72,7 +72,7 @@ entries=[]
 for i,values in translations.items():
  en,args=template(inv[i]);entries.append((f'm{i:03}',en,values,len(args)))
 for i,(en,*values) in enumerate(extra):entries.append(('x'+hashlib.sha1(en.encode()).hexdigest()[:10],en,values,len(set(re.findall(r'\{p\d+\}',en)))))
-for row in (root/'tool/settings_messages.tsv').read_text(encoding='utf-8-sig').splitlines():
+for row in ((root/'tool/settings_messages.tsv').read_text(encoding='utf-8-sig')+'\n'+(root/'tool/conversation_messages.tsv').read_text(encoding='utf-8-sig')).splitlines():
  if not row.strip():continue
  key,en,*values=row.split('|');assert len(values)==3,key
  entries.append((key,en,values,len(set(re.findall(r'\{p\d+\}',en)))))

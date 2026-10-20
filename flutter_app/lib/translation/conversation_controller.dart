@@ -56,7 +56,7 @@ class ConversationController extends ChangeNotifier {
 
   void setAutoTts(bool value) {
     autoTts = value;
-    if (!value) unawaited(stopAudio());
+    if (!value && playingId != null) unawaited(stopAudio());
     _notify();
   }
 
@@ -71,6 +71,7 @@ class ConversationController extends ChangeNotifier {
     _audioEpoch++;
     _capture = false;
     playingId = null;
+    _notify();
     await voice.stop();
     if (_disposed || ticket != _micTicket || !enabled) return;
     captureFromKorean = korean;
@@ -113,6 +114,7 @@ class ConversationController extends ChangeNotifier {
     ++_audioEpoch;
     _capture = false;
     playingId = null;
+    _notify();
     await voice.stop();
     _notify();
   }
