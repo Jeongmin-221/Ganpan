@@ -45,7 +45,7 @@ void main() {
       tester
           .widget<FilledButton>(find.byKey(const ValueKey('stage-food:word')))
           .onPressed,
-      isNull,
+      isNotNull,
     );
     expect(find.byType(GridView), findsNothing);
   });

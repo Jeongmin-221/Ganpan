@@ -5,6 +5,7 @@ import '../voice_service.dart';
 import '../path/curriculum.dart';
 import '../path/path_store.dart';
 import '../path/learning_path.dart';
+import '../path/village_art.dart';
 import '../path/stage_lesson.dart';
 import 'collection_page.dart';
 import 'native_components.dart';
@@ -196,7 +197,9 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         if (!didPop && tab != 0) setState(() => tab = 0);
       },
       child: Scaffold(
+        backgroundColor: tab == 0 ? villageCream : null,
         appBar: AppBar(
+          backgroundColor: tab == 0 ? villageCream : null,
           title: Text(['ganpan.', 'Collection', 'Review', 'My'][tab]),
           actions: [
             if (tab == 0)
@@ -231,6 +234,8 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
           ),
         ),
         bottomNavigationBar: NavigationBar(
+          backgroundColor: villageCream,
+          indicatorColor: const Color(0xffdcebf2),
           selectedIndex: tab,
           onDestinationSelected: (v) => setState(() => tab = v),
           destinations: const [
