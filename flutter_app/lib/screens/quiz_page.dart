@@ -93,127 +93,132 @@ class _QuizState extends State<QuizPage> {
       canPop: !busy,
       child: Scaffold(
         appBar: GanpanAppBar(context: context, title: LText(widget.title)),
-        body: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 620),
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                if (widget.store.warning != null) LText(widget.store.warning!),
-                if (q.completed) ...[
-                  const Icon(
-                    Icons.emoji_events_outlined,
-                    size: 72,
-                    color: Color(0xff2878c8),
-                  ),
-                  const SizedBox(height: 16),
-                  LText(
-                    '${q.correct} / ${q.ids.length} correct',
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  const SizedBox(height: 16),
-                  const LText(UiMessages.m417),
-                  const SizedBox(height: 20),
-                  if (q.missed.isNotEmpty)
-                    FilledButton(
-                      onPressed: busy ? null : retry,
-                      child: const LText(UiMessages.m415),
-                    ),
-                  const SizedBox(height: 12),
-                  OutlinedButton(
-                    onPressed: () =>
-                        Navigator.popUntil(context, (route) => route.isFirst),
-                    child: const LText(UiMessages.m404),
-                  ),
-                ] else ...[
-                  LText(
-                    'QUESTION ${q.index + 1} / ${q.ids.length}',
-                    style: const TextStyle(
+        body: SafeArea(
+          top: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 620),
+              child: ListView(
+                padding: const EdgeInsets.all(20),
+                children: [
+                  if (widget.store.warning != null)
+                    LText(widget.store.warning!),
+                  if (q.completed) ...[
+                    const Icon(
+                      Icons.emoji_events_outlined,
+                      size: 72,
                       color: Color(0xff2878c8),
-                      letterSpacing: 1.3,
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  LinearProgressIndicator(value: q.index / q.ids.length),
-                  const SizedBox(height: 20),
-                  if (c.isSign)
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: SignPhoto(card: c, height: 200),
+                    const SizedBox(height: 16),
+                    LText(
+                      '${q.correct} / ${q.ids.length} correct',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.w800,
+                      ),
                     ),
-                  const SizedBox(height: 16),
-                  const LText(UiMessages.m419),
-                  const SizedBox(height: 16),
-                  LText(
-                    c.ko,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 36,
-                      fontWeight: FontWeight.w800,
+                    const SizedBox(height: 16),
+                    const LText(UiMessages.m417),
+                    const SizedBox(height: 20),
+                    if (q.missed.isNotEmpty)
+                      FilledButton(
+                        onPressed: busy ? null : retry,
+                        child: const LText(UiMessages.m415),
+                      ),
+                    const SizedBox(height: 12),
+                    OutlinedButton(
+                      onPressed: () =>
+                          Navigator.popUntil(context, (route) => route.isFirst),
+                      child: const LText(UiMessages.m404),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  ...q.options[q.index].map(
-                    (o) => Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: OutlinedButton(
-                        style: OutlinedButton.styleFrom(
-                          alignment: Alignment.centerLeft,
-                          backgroundColor:
-                              selected != null && q.optionId(q.index, o) == c.id
-                              ? const Color(0xffddf3e8)
-                              : selected == o
-                              ? const Color(0xffffe4df)
-                              : Colors.white,
-                        ),
-                        onPressed: selected != null || busy
-                            ? null
-                            : () => answer(q.optionId(q.index, o)),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                          child: LText(
-                            o,
-                            style: const TextStyle(color: Color(0xff17324d)),
+                  ] else ...[
+                    LText(
+                      'QUESTION ${q.index + 1} / ${q.ids.length}',
+                      style: const TextStyle(
+                        color: Color(0xff2878c8),
+                        letterSpacing: 1.3,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    LinearProgressIndicator(value: q.index / q.ids.length),
+                    const SizedBox(height: 20),
+                    if (c.isSign)
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: SignPhoto(card: c, height: 200),
+                      ),
+                    const SizedBox(height: 16),
+                    const LText(UiMessages.m419),
+                    const SizedBox(height: 16),
+                    LText(
+                      c.ko,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    ...q.options[q.index].map(
+                      (o) => Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: OutlinedButton(
+                          style: OutlinedButton.styleFrom(
+                            alignment: Alignment.centerLeft,
+                            backgroundColor:
+                                selected != null &&
+                                    q.optionId(q.index, o) == c.id
+                                ? const Color(0xffddf3e8)
+                                : selected == o
+                                ? const Color(0xffffe4df)
+                                : Colors.white,
+                          ),
+                          onPressed: selected != null || busy
+                              ? null
+                              : () => answer(q.optionId(q.index, o)),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 12),
+                            child: LText(
+                              o,
+                              style: const TextStyle(color: Color(0xff17324d)),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                  if (selected != null) ...[
-                    const SizedBox(height: 12),
-                    Semantics(
-                      liveRegion: true,
-                      child: LText(
-                        q.isCorrectAt(q.index)
-                            ? UiMessages.m219
-                            : 'Not quite. Correct answer: ${c.en}',
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
+                    if (selected != null) ...[
+                      const SizedBox(height: 12),
+                      Semantics(
+                        liveRegion: true,
+                        child: LText(
+                          q.isCorrectAt(q.index)
+                              ? UiMessages.m219
+                              : 'Not quite. Correct answer: ${c.en}',
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w700,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    FilledButton(
-                      onPressed: busy ? null : next,
-                      child: LText(
-                        q.index == q.ids.length - 1
-                            ? UiMessages.m421
-                            : UiMessages.m422,
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: busy ? null : next,
+                        child: LText(
+                          q.index == q.ids.length - 1
+                              ? UiMessages.m421
+                              : UiMessages.m422,
+                        ),
                       ),
+                    ],
+                    const SizedBox(height: 16),
+                    const LText(
+                      UiMessages.m423,
+                      style: TextStyle(fontSize: 12, color: Colors.blueGrey),
                     ),
                   ],
-                  const SizedBox(height: 16),
-                  const LText(
-                    UiMessages.m423,
-                    style: TextStyle(fontSize: 12, color: Colors.blueGrey),
-                  ),
                 ],
-              ],
+              ),
             ),
           ),
         ),

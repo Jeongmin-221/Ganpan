@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -305,7 +304,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m102 => '正在聆听…请说一句简短的话。';
 
   @override
-  String get m103 => '未识别到语音，请重试。';
+  String get m103 => '未检测到语音，请重试。';
 
   @override
   String get m104 => '无法启动语音识别。请检查权限、设备支持情况和网络。';
@@ -834,7 +833,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m281 => '请叫救护车。';
 
   @override
-  String get m282 => '我受伤了 / 不舒服。';
+  String get m282 => '我感到疼痛／身体不舒服。';
 
   @override
   String get m283 => '我不会说韩语。';
@@ -1288,7 +1287,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m422 => '下一题';
 
   @override
-  String get m423 => '题目顺序与答案已保存，可从主页继续。';
+  String get m423 => '题目顺序与答案已保存。要继续，请打开「收藏」→「自由练习卡组」→「继续自由练习」，然后选择此测验。';
 
   @override
   String get m424 => '设置';
@@ -1991,6 +1990,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cAutoSpeak => '自动朗读译文';
+
+  @override
+  String get speechNetwork => '语音识别网络出错。请检查网络连接后重试。';
+
+  @override
+  String get speechUnavailable => '语音识别服务不可用。请检查设备的语音服务后重试。';
+
+  @override
+  String get speechFailed => '语音识别失败，请重试。';
 
   @override
   String get cClear => '清空对话';

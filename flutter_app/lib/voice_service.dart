@@ -1,8 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+import 'speech_failure.dart';
 
 enum RecognitionPhase {
   idle,
@@ -56,9 +58,11 @@ class VoiceService extends ChangeNotifier {
   String finalTranscript = '';
   Timer? _recognitionDeadline;
   bool _recognitionActive = false, _disposed = false, _cancelMicPending = false;
+  int? _initializingRecognition;
   Future<void> _queue = Future.value();
   Timer? _watchdog;
   bool get hasError =>
+      recognitionPhase == RecognitionPhase.error ||
       status.contains('unavailable') ||
       status.contains('failed') ||
       status.contains('could not');
@@ -265,8 +269,20 @@ class VoiceService extends ChangeNotifier {
     _notify();
   }
 
+  Future<void> handleAppLifecycleState(AppLifecycleState state) async {
+    // Android's permission sheet can produce inactive, not a user cancellation.
+    // A real background/hidden/detached transition must still cancel the request.
+    if (state == AppLifecycleState.resumed) return;
+    if (state == AppLifecycleState.inactive &&
+        _initializingRecognition == _generation &&
+        _recognitionActive) {
+      return;
+    }
+    await stop();
+  }
+
   Future<void> listen(String language) async {
-    if (_disposed || listening || (_recognitionActive && busy)) return;
+    if (_disposed || listening || _recognitionActive) return;
     _watchdog?.cancel();
     final generation = ++_generation;
     _recognitionDeadline?.cancel();
@@ -298,21 +314,23 @@ class VoiceService extends ChangeNotifier {
 
       void onError(dynamic e) {
         if (!_recognitionActive || _stale(generation)) return;
-        listening = false;
+        listening = busy = false;
         _recognitionDeadline?.cancel();
         _recognitionActive = false;
         recognitionPhase = RecognitionPhase.error;
-        final code = e.errorMsg.toLowerCase();
-        status =
-            code.contains('permission') ||
-                code.contains('not_allowed') ||
-                code.contains('audio') && code.contains('denied')
-            ? 'Microphone permission denied. Enable it in device settings.'
-            : 'Speech recognition failed (${e.errorMsg}). Check your connection and try again.';
+        status = speechFailureMessage(classifySpeechFailure(e.errorMsg));
         _notify();
       }
 
-      final ready = await stt.initialize(onStatus: onStatus, onError: onError);
+      _initializingRecognition = generation;
+      bool ready;
+      try {
+        ready = await stt.initialize(onStatus: onStatus, onError: onError);
+      } finally {
+        if (_initializingRecognition == generation) {
+          _initializingRecognition = null;
+        }
+      }
       if (_stale(generation)) return;
       stt.statusListener = onStatus;
       stt.errorListener = onError;
@@ -321,11 +339,22 @@ class VoiceService extends ChangeNotifier {
       if (!ready) {
         recognitionPhase = RecognitionPhase.error;
         _recognitionActive = false;
-        status = 'Speech recognition is unavailable or permission was denied. Enable microphone access in settings or use a supported device.';
+        // Preserve a specific permission error already reported by initialize.
+        if (status == 'Checking microphone and speech recognition…') {
+          var failure = SpeechFailure.unavailable;
+          try {
+            if (!await stt.hasPermission) failure = SpeechFailure.permission;
+          } catch (_) {
+            // A missing permission-query API does not prove a permission denial.
+          }
+          if (_stale(generation)) return;
+          status = speechFailureMessage(failure);
+        }
         return;
       }
+      if (!_recognitionActive) return;
       final locales = await stt.locales();
-      if (_stale(generation)) return;
+      if (_stale(generation) || !_recognitionActive) return;
       final matching = locales.where(
         (l) =>
             l.localeId.toLowerCase().replaceAll('_', '-').startsWith(language),
@@ -371,7 +400,7 @@ class VoiceService extends ChangeNotifier {
         listening = false;
         _recognitionActive = false;
         recognitionPhase = RecognitionPhase.error;
-        status = 'Speech recognition could not start. Check permissions, device support and network.';
+        status = speechFailureMessage(SpeechFailure.other);
       }
     } finally {
       if (!_stale(generation)) {
@@ -416,7 +445,7 @@ class VoiceService extends ChangeNotifier {
       _recognitionActive = false;
       _recognitionDeadline?.cancel();
       recognitionPhase = RecognitionPhase.error;
-      status = 'Speech recognition could not start. Check permissions, device support and network.';
+      status = speechFailureMessage(SpeechFailure.other);
       _notify();
     }
   }

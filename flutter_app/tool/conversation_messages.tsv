@@ -1,4 +1,7 @@
 cAutoSpeak|Auto-play translation|自动朗读译文|訳文を自動再生|번역 자동 읽기
+speechNetwork|Speech recognition network error. Check your connection and try again.|语音识别网络出错。请检查网络连接后重试。|音声認識の通信エラーです。接続を確認して再試行してください。|음성 인식 중 네트워크 오류가 발생했습니다. 연결을 확인하고 다시 시도해 주세요.
+speechUnavailable|Speech recognition service is unavailable. Check your device speech service and try again.|语音识别服务不可用。请检查设备的语音服务后重试。|音声認識サービスを利用できません。端末の音声サービスを確認して再試行してください。|음성 인식 서비스를 사용할 수 없습니다. 기기의 음성 서비스를 확인하고 다시 시도해 주세요.
+speechFailed|Speech recognition failed. Please try again.|语音识别失败，请重试。|音声認識に失敗しました。もう一度お試しください。|음성 인식에 실패했습니다. 다시 시도해 주세요.
 cClear|Clear conversation|清空对话|会話を消去|대화 초기화
 cClearTitle|Clear this conversation?|清空此对话？|この会話を消去しますか？|대화를 초기화할까요?
 cClearBody|Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.|此屏幕的消息将被清除。已保存的表达仍保留在旅行词汇中。|この画面のメッセージを消去します。保存した表現は旅行単語帳に残ります。|이 화면의 대화가 지워집니다. 저장한 표현은 여행 단어장에 남습니다.

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:ganpan/voice_service.dart';
@@ -298,6 +299,77 @@ void main() {
       await actual.stop();
       actual.dispose();
     });
+    test(
+      'F04 permission inactive preserves first request without duplicates',
+      () async {
+        final permission = Completer<bool>();
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'initialize') return permission.future;
+          if (call.method == 'locales') return ['ko_KR:Korean'];
+          return true;
+        });
+        final pending = actual.listen('ko');
+        await tick();
+        expect(calls, contains('initialize'));
+        final generation = actual.activityGeneration;
+        await actual.handleAppLifecycleState(AppLifecycleState.inactive);
+        expect(actual.activityGeneration, generation);
+        await actual.listen(
+          'ko',
+        ); // Double tap during permission sheet is ignored.
+        await actual.handleAppLifecycleState(AppLifecycleState.resumed);
+        permission.complete(true);
+        await pending;
+        expect(calls.where((c) => c == 'listen').length, 1);
+        expect(actual.recognitionPhase, RecognitionPhase.listening);
+      },
+    );
+    test(
+      'F04 cancellation/background during permission never starts a microphone',
+      () async {
+        final permission = Completer<bool>();
+        messenger.setMockMethodCallHandler(channel, (call) async {
+          calls.add(call.method);
+          if (call.method == 'initialize') return permission.future;
+          return true;
+        });
+        final pending = actual.listen('ko');
+        await tick();
+        await actual.handleAppLifecycleState(AppLifecycleState.paused);
+        permission.complete(true);
+        await pending;
+        expect(calls, isNot(contains('listen')));
+        expect(actual.recognitionPhase, RecognitionPhase.idle);
+      },
+    );
+    test('F04 denied permission does not listen or fabricate speech', () async {
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        if (call.method == 'initialize' || call.method == 'has_permission') {
+          return false;
+        }
+        return true;
+      });
+      await actual.listen('ko');
+      expect(calls, isNot(contains('listen')));
+      expect(actual.recognitionPhase, RecognitionPhase.error);
+      expect(actual.finalTranscript, isEmpty);
+    });
+    test(
+      'F05 native no-speech error is not a network error or raw code',
+      () async {
+        await actual.listen('ko');
+        await event(
+          'notifyError',
+          jsonEncode({'errorMsg': 'error_speech_timeout', 'permanent': true}),
+        );
+        expect(actual.status, 'No speech recognized. Please try again.');
+        expect(actual.hasError, isTrue);
+        expect(actual.busy, isFalse);
+        expect(actual.recognitionSerial, 0);
+      },
+    );
     test(
       'notListening waits for final words; stop finishes rather than cancels',
       () async {

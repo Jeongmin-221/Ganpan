@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -855,7 +854,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m281 => 'Please call an ambulance.';
 
   @override
-  String get m282 => 'I am hurt / sick.';
+  String get m282 => 'I am in pain / feel unwell.';
 
   @override
   String get m283 => 'I cannot speak Korean.';
@@ -1320,7 +1319,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m423 =>
-      'Your question order and answers are saved. You can continue from Home.';
+      'Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.';
 
   @override
   String get m424 => 'Settings';
@@ -2047,6 +2046,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cAutoSpeak => 'Auto-play translation';
+
+  @override
+  String get speechNetwork =>
+      'Speech recognition network error. Check your connection and try again.';
+
+  @override
+  String get speechUnavailable =>
+      'Speech recognition service is unavailable. Check your device speech service and try again.';
+
+  @override
+  String get speechFailed => 'Speech recognition failed. Please try again.';
 
   @override
   String get cClear => 'Clear conversation';

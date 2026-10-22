@@ -233,7 +233,7 @@ abstract final class UiMessages {
   static const m279 = "Please help me.";
   static const m280 = "Please call the police.";
   static const m281 = "Please call an ambulance.";
-  static const m282 = "I am hurt / sick.";
+  static const m282 = "I am in pain / feel unwell.";
   static const m283 = "I cannot speak Korean.";
   static const m284 = "I need an English interpreter.";
   static const m285 = "Play Korean";
@@ -354,7 +354,7 @@ abstract final class UiMessages {
   static const m419 = "What does this sign or word mean?";
   static const m421 = "See results";
   static const m422 = "Next question";
-  static const m423 = "Your question order and answers are saved. You can continue from Home.";
+  static const m423 = "Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.";
   static const m424 = "Settings";
   static const m425 = "Reset learning data?";
   static const m426 = "This starts a fresh learning record on this device. Your preferences stay unchanged. Existing stored data is kept as a recovery backup.";
@@ -535,6 +535,9 @@ abstract final class UiMessages {
   static const reviewCollection = "Words to review";
   static const reviewFilters = "Review list and filters";
   static const cAutoSpeak = "Auto-play translation";
+  static const speechNetwork = "Speech recognition network error. Check your connection and try again.";
+  static const speechUnavailable = "Speech recognition service is unavailable. Check your device speech service and try again.";
+  static const speechFailed = "Speech recognition failed. Please try again.";
   static const cClear = "Clear conversation";
   static const cClearTitle = "Clear this conversation?";
   static const cClearBody = "Messages will be removed from this screen. Saved expressions will stay in Travel Vocabulary.";

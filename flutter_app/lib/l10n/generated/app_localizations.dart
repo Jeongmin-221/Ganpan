@@ -1650,10 +1650,10 @@ abstract class AppLocalizations {
   /// **'Please call an ambulance.'**
   String get m281;
 
-  /// I am hurt / sick.
+  /// I am in pain / feel unwell.
   ///
   /// In en, this message translates to:
-  /// **'I am hurt / sick.'**
+  /// **'I am in pain / feel unwell.'**
   String get m282;
 
   /// I cannot speak Korean.
@@ -2484,10 +2484,10 @@ abstract class AppLocalizations {
   /// **'Next question'**
   String get m422;
 
-  /// Your question order and answers are saved. You can continue from Home.
+  /// Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.
   ///
   /// In en, this message translates to:
-  /// **'Your question order and answers are saved. You can continue from Home.'**
+  /// **'Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.'**
   String get m423;
 
   /// Settings
@@ -3757,6 +3757,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Auto-play translation'**
   String get cAutoSpeak;
+
+  /// Speech recognition network error. Check your connection and try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition network error. Check your connection and try again.'**
+  String get speechNetwork;
+
+  /// Speech recognition service is unavailable. Check your device speech service and try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition service is unavailable. Check your device speech service and try again.'**
+  String get speechUnavailable;
+
+  /// Speech recognition failed. Please try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition failed. Please try again.'**
+  String get speechFailed;
 
   /// Clear conversation
   ///

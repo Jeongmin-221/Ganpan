@@ -948,7 +948,7 @@
   "Please call an ambulance.": [
     "lib/screens/emergency_page.dart"
   ],
-  "I am hurt / sick.": [
+  "I am in pain / feel unwell.": [
     "lib/screens/emergency_page.dart"
   ],
   "I cannot speak Korean.": [
@@ -1387,7 +1387,7 @@
   "Next question": [
     "lib/screens/quiz_page.dart"
   ],
-  "Your question order and answers are saved. You can continue from Home.": [
+  "Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.": [
     "lib/screens/quiz_page.dart"
   ],
   "Settings": [

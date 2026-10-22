@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -307,7 +306,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m102 => '듣는 중… 짧은 표현을 말해 주세요.';
 
   @override
-  String get m103 => '음성이 인식되지 않았습니다. 다시 시도해 주세요.';
+  String get m103 => '말소리가 감지되지 않았습니다. 다시 시도해 주세요.';
 
   @override
   String get m104 => '음성 인식을 시작하지 못했습니다. 권한, 기기 지원 및 네트워크를 확인해 주세요.';
@@ -839,7 +838,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m281 => '구급차를 요청하는 표현';
 
   @override
-  String get m282 => '다치거나 몸이 아프다고 알리는 표현';
+  String get m282 => '통증이 있거나 몸이 불편하다고 알리는 표현';
 
   @override
   String get m283 => '한국어를 하지 못한다고 알리는 표현';
@@ -1295,7 +1294,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m422 => '다음 문제';
 
   @override
-  String get m423 => '문제 순서와 답안은 저장됩니다. 홈에서 이어갈 수 있어요.';
+  String get m423 =>
+      '문제 순서와 답안은 저장됩니다. 모음 → 자유 연습 덱 → 자유 연습 이어가기에서 이 퀴즈를 선택하면 재개할 수 있어요.';
 
   @override
   String get m424 => '설정';
@@ -2007,6 +2007,16 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cAutoSpeak => '번역 자동 읽기';
+
+  @override
+  String get speechNetwork => '음성 인식 중 네트워크 오류가 발생했습니다. 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get speechUnavailable =>
+      '음성 인식 서비스를 사용할 수 없습니다. 기기의 음성 서비스를 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get speechFailed => '음성 인식에 실패했습니다. 다시 시도해 주세요.';
 
   @override
   String get cClear => '대화 초기화';

@@ -1405,9 +1405,9 @@
     "description": "Please call an ambulance.",
     "placeholders": {}
   },
-  "m282": "I am hurt / sick.",
+  "m282": "I am in pain / feel unwell.",
   "@m282": {
-    "description": "I am hurt / sick.",
+    "description": "I am in pain / feel unwell.",
     "placeholders": {}
   },
   "m283": "I cannot speak Korean.",
@@ -2217,9 +2217,9 @@
     "description": "Next question",
     "placeholders": {}
   },
-  "m423": "Your question order and answers are saved. You can continue from Home.",
+  "m423": "Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.",
   "@m423": {
-    "description": "Your question order and answers are saved. You can continue from Home.",
+    "description": "Your question order and answers are saved. To resume, open Collection → Free practice decks → Continue free practice, then select this quiz.",
     "placeholders": {}
   },
   "m424": "Settings",
@@ -3443,6 +3443,21 @@
   "cAutoSpeak": "Auto-play translation",
   "@cAutoSpeak": {
     "description": "Auto-play translation",
+    "placeholders": {}
+  },
+  "speechNetwork": "Speech recognition network error. Check your connection and try again.",
+  "@speechNetwork": {
+    "description": "Speech recognition network error. Check your connection and try again.",
+    "placeholders": {}
+  },
+  "speechUnavailable": "Speech recognition service is unavailable. Check your device speech service and try again.",
+  "@speechUnavailable": {
+    "description": "Speech recognition service is unavailable. Check your device speech service and try again.",
+    "placeholders": {}
+  },
+  "speechFailed": "Speech recognition failed. Please try again.",
+  "@speechFailed": {
+    "description": "Speech recognition failed. Please try again.",
     "placeholders": {}
   },
   "cClear": "Clear conversation",

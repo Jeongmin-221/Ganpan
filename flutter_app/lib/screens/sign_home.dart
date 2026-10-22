@@ -69,7 +69,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) {
-      voice.stop();
+      voice.handleAppLifecycleState(state);
       store.save();
       path.save();
     } else if (mounted) {

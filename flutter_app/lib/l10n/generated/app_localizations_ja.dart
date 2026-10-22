@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -305,7 +304,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m102 => '聞き取り中…短い言葉を話してください。';
 
   @override
-  String get m103 => '音声を認識できませんでした。もう一度どうぞ。';
+  String get m103 => '音声が検出されませんでした。もう一度お試しください。';
 
   @override
   String get m104 => '音声認識を開始できません。権限、対応状況、通信を確認してください。';
@@ -835,7 +834,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m281 => '救急車を呼んでください。';
 
   @override
-  String get m282 => 'けがをしました／具合が悪いです。';
+  String get m282 => '痛いです／具合が悪いです。';
 
   @override
   String get m283 => '韓国語を話せません。';
@@ -1289,7 +1288,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m422 => '次の問題';
 
   @override
-  String get m423 => '問題の順番と回答は保存されます。ホームから再開できます。';
+  String get m423 =>
+      '問題の順番と回答は保存されます。「コレクション」→「自由練習デッキ」→「自由練習を続ける」で、このクイズを選ぶと再開できます。';
 
   @override
   String get m424 => '設定';
@@ -1997,6 +1997,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cAutoSpeak => '訳文を自動再生';
+
+  @override
+  String get speechNetwork => '音声認識の通信エラーです。接続を確認して再試行してください。';
+
+  @override
+  String get speechUnavailable => '音声認識サービスを利用できません。端末の音声サービスを確認して再試行してください。';
+
+  @override
+  String get speechFailed => '音声認識に失敗しました。もう一度お試しください。';
 
   @override
   String get cClear => '会話を消去';
