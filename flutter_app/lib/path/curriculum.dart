@@ -1,4 +1,5 @@
 import '../models/learning.dart' show choiceId;
+import '../models/learning_identity.dart';
 import '../content.dart';
 import '../data/signs.dart';
 
@@ -132,7 +133,7 @@ const cloze = <String, String>{
 };
 List<Word> uniqueWords(Iterable<Word> source) {
   final seen = <String>{};
-  return source.where((w) => seen.add(w.ko)).toList();
+  return source.where((w) => seen.add(learningIdentity(w.id))).toList();
 }
 
 List<String> choices(Word word, {bool korean = false}) {

@@ -28,7 +28,7 @@ class _ReviewState extends State<ReviewPanel> {
   Widget build(BuildContext context) {
     final store = widget.store;
     final candidates = allCards
-        .where((c) => store.progress.containsKey(c.id))
+        .where((c) => store.progressFor(c.id) != null)
         .toList();
     bool ready(String id) =>
         store.isDue(id) || store.marks[id] == UiMessages.x61e62b213a;

@@ -586,14 +586,18 @@ class _InterpreterState extends State<InterpreterPage> {
               final iconOnly = constraints.maxHeight < 240;
               return Column(
                 children: [
-                  if (!compact) header(),
+                  // Keep sibling positions stable when the IME changes height.
+                  // Otherwise the editor's EditableText is replaced mid-input.
+                  compact ? const SizedBox.shrink() : header(),
                   Expanded(
                     child: keyboard
                         ? SingleChildScrollView(
                             child: Column(
                               children: [
-                                if (compact) header(),
-                                if (compact) stateIndicator(),
+                                compact ? header() : const SizedBox.shrink(),
+                                compact
+                                    ? stateIndicator()
+                                    : const SizedBox.shrink(),
                                 editor(),
                               ],
                             ),
@@ -624,7 +628,7 @@ class _InterpreterState extends State<InterpreterPage> {
                             ],
                           ),
                   ),
-                  if (!compact) stateIndicator(),
+                  compact ? const SizedBox.shrink() : stateIndicator(),
                   Material(
                     color: CozyColors.paper,
                     child: Padding(

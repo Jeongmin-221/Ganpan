@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'content.dart';
 import 'models/learning.dart';
+import 'models/learning_identity.dart';
 export 'models/learning.dart';
 
 class LearningStore extends ChangeNotifier {
@@ -170,10 +171,16 @@ class LearningStore extends ChangeNotifier {
   List<Word> get review =>
       allCards.where((c) => marks[c.id] == 'review').toList();
   List<Word> get dueCards => allCards.where((c) => isDue(c.id)).toList();
-  bool isDue(String id) =>
-      progress[id]?.due != null && !progress[id]!.due!.isAfter(clock());
-  bool isLearned(String id) =>
-      progress.containsKey(id) || marks.containsKey(id);
+  CardProgress? progressFor(String id) => sharedLearningValue(id, progress);
+  bool isDue(String id) {
+    final due = progressFor(id)?.due;
+    return due != null && !due.isAfter(clock());
+  }
+
+  bool isLearned(String id) => sharedLearningIds(id).any(
+    (candidate) =>
+        progress.containsKey(candidate) || marks.containsKey(candidate),
+  );
   List<StudySession> get unfinished =>
       sessions.values.where((s) => !s.completed).toList().reversed.toList();
   List<QuizSession> get unfinishedQuizzes =>
@@ -187,7 +194,7 @@ class LearningStore extends ChangeNotifier {
       .toSet()
       .length;
   String statusLabel(String id) {
-    final p = progress[id];
+    final p = progressFor(id);
     if (p == null) return 'Not learned';
     if (isDue(id)) {
       return p.status == LearningStatus.reviewNeeded

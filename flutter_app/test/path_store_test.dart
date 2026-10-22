@@ -225,4 +225,40 @@ void main() {
     expect(restored.learning.quizzes, isEmpty);
     expect(restored.learning.progress, isEmpty);
   });
+  test(
+    'F03 path alone learns all 36 presentations and reload preserves IDs',
+    () async {
+      final s = await create();
+      for (final stage in curriculum) {
+        await finish(s, stage);
+      }
+      expect(s.completed.length, 28);
+      expect(
+        s.learning.progress.length,
+        26,
+      ); // No duplicated persisted records.
+      expect(allContent.where((w) => s.learning.isLearned(w.id)).length, 36);
+      final before = s.learning.prefs.getString(LearningStore.currentKey);
+      final restored = await create();
+      expect(
+        allContent.every((w) => restored.learning.isLearned(w.id)),
+        isTrue,
+      );
+      expect(
+        restored.learning.prefs.getString(LearningStore.currentKey),
+        before,
+      );
+      final signProgress = restored.learning.progress['sign:coffee'];
+      await restored.learning.mark('coffee', 'review');
+      expect(
+        restored.learning.progressFor('coffee')!.status,
+        LearningStatus.reviewNeeded,
+      );
+      expect(restored.learning.progress['sign:coffee'], same(signProgress));
+      expect(
+        restored.learning.progressFor('coffee'),
+        isNot(same(signProgress)),
+      );
+    },
+  );
 }
