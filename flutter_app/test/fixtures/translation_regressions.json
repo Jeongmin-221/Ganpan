@@ -1,0 +1,62 @@
+[
+  {
+    "id": "TR01",
+    "source": "Could I get this to go please?",
+    "fromKorean": false,
+    "reference": "이거 포장해 주실 수 있을까요?",
+    "intent": "Request takeaway food, not permission to leave.",
+    "polarity": "affirmative polite request",
+    "properNouns": [],
+    "politeness": "preserve polite request",
+    "qaObserved": "제발 가려고 할 수 있을까요?",
+    "deviceStatus": "ANDROID DEVICE QA PENDING"
+  },
+  {
+    "id": "TR02",
+    "source": "I have a reservation under Kim.",
+    "fromKorean": false,
+    "reference": "Kim이라는 이름으로 예약했어요.",
+    "intent": "Identify the reservation holder, not spatial position under Kim.",
+    "polarity": "affirmative existing reservation",
+    "properNouns": ["Kim (김 is acceptable)"],
+    "politeness": "natural polite statement",
+    "qaObserved": "나는 kim 밑에서 예약이있다.",
+    "deviceStatus": "ANDROID DEVICE QA PENDING"
+  },
+  {
+    "id": "TR03",
+    "source": "포장해 주세요",
+    "fromKorean": true,
+    "reference": "To go, please.",
+    "intent": "Request takeaway, not a description of something already packed.",
+    "polarity": "affirmative request",
+    "properNouns": [],
+    "politeness": "preserve please/request",
+    "qaObserved": "Packed",
+    "deviceStatus": "ANDROID DEVICE QA PENDING"
+  },
+  {
+    "id": "TR04",
+    "source": "Does this train stop at Seoul Station?",
+    "fromKorean": false,
+    "reference": "이 열차는 서울역에 정차하나요?",
+    "intent": "Ask whether this train calls at Seoul Station; do not assert a stop.",
+    "polarity": "yes/no question without negation",
+    "properNouns": ["Seoul Station / 서울역"],
+    "politeness": "natural polite question",
+    "qaObserved": "서울 역 에서이 기차가 멈 춥니 다?",
+    "deviceStatus": "ANDROID DEVICE QA PENDING"
+  },
+  {
+    "id": "TR05",
+    "source": "Could I get a receipt please?",
+    "fromKorean": false,
+    "reference": "영수증을 받을 수 있을까요?",
+    "intent": "Request a receipt.",
+    "polarity": "affirmative polite request",
+    "properNouns": [],
+    "politeness": "preserve polite request",
+    "qaObserved": "영수증을받을 수 있을까요?",
+    "deviceStatus": "ANDROID DEVICE QA PENDING"
+  }
+]

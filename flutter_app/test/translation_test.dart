@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -58,6 +60,45 @@ class InterpreterVoiceFixture extends VoiceService {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
+  test(
+    'F02 corpus reaches native adapter unchanged; mock is not a quality verdict',
+    () async {
+      final corpus =
+          jsonDecode(
+                File(
+                  'test/fixtures/translation_regressions.json',
+                ).readAsStringSync(),
+              )
+              as List;
+      const channel = MethodChannel('google_mlkit_on_device_translator');
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final starts = <MethodCall>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method.contains('manage')) return true;
+        if (call.method.contains('start')) {
+          starts.add(call);
+          return 'SYNTHETIC MODEL OUTPUT';
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+      for (final row in corpus) {
+        final result = await DeviceTranslationEngine().translate(
+          row['source'] as String,
+          fromKorean: row['fromKorean'] as bool,
+          progress: (_) {},
+        );
+        expect(result, 'SYNTHETIC MODEL OUTPUT');
+        expect(starts.last.arguments['text'], row['source']);
+        expect(
+          starts.last.arguments['source'],
+          row['fromKorean'] == true ? 'ko' : 'en',
+        );
+        expect(row['deviceStatus'], 'ANDROID DEVICE QA PENDING');
+      }
+    },
+  );
   test(
     'bidirectional results preserve original source and canonical ko/en',
     () async {
