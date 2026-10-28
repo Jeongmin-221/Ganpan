@@ -1,0 +1,72 @@
+tVocabulary|Vocabulary|单词本|単語帳|단어장
+tDirections|Directions|问路|道案内|길찾기
+tRestaurantDescription|Order food and understand the menu.|点餐并看懂菜单。|注文してメニューを理解しましょう。|음식을 주문하고 메뉴를 이해해요.
+tCafeDescription|Take a coffee break.|喝杯咖啡休息一下。|カフェで一息つきましょう。|카페에서 잠깐 쉬어 가요.
+tTransportDescription|Use public transport and find an exit.|乘坐公共交通并找到出口。|公共交通を利用し、出口を探しましょう。|대중교통을 이용하고 출구를 찾아요.
+tShoppingDescription|Find shops and pay for essentials.|找到商店并购买必需品。|お店を探して買い物をしましょう。|가게를 찾고 필요한 물건을 사요.
+tStayDescription|Check in and ask about your room.|办理入住并询问房间情况。|チェックインして部屋について聞きましょう。|체크인하고 객실에 대해 물어봐요.
+tDirectionsDescription|Find entrances, exits and nearby places.|寻找入口、出口和附近的地点。|入口、出口、近くの場所を探しましょう。|입구와 출구, 주변 장소를 찾아요.
+tSightseeingDescription|Explore and ask before taking photos.|游览并在拍照前征求同意。|観光や写真撮影の表現を学びましょう。|관광하고 사진 촬영 전에 물어봐요.
+tEverydayDescription|Greet people and ask for help.|打招呼并寻求帮助。|あいさつや助けを求める表現を学びましょう。|인사하고 도움을 요청해요.
+tLearnIntro|Choose a situation. Read, listen and understand.|选择场景，阅读、聆听并理解。|場面を選んで、読んで、聞いて理解しましょう。|상황을 고르고 읽고 들으며 이해해요.
+tVocabularyIntro|Find the words you need for your trip.|查找旅途中需要的单词。|旅行で必要な単語を探しましょう。|여행에 필요한 단어를 빠르게 찾아요.
+tSignsIntro|Explore signs by travel situation.|按旅行场景浏览招牌。|旅行の場面ごとに看板を見ましょう。|여행 상황별로 간판을 살펴봐요.
+tKoreanForTrip|Korean for your trip|旅行韩语|旅の韓国語|여행에서 만나는 한국어
+tCategoryCounts|{p0} words · {p1} signs|{p0}个单词 · {p1}个招牌|単語{p0}個 · 看板{p1}個|단어 {p0}개 · 간판 {p1}개
+tSignCount|{p0} signs|{p0}个招牌|看板{p0}個|간판 {p0}개
+tEmptyTitle|Nothing here yet|暂无内容|まだコンテンツがありません|아직 콘텐츠가 없어요
+tCategoryMissing|This category could not be found.|找不到此分类。|このカテゴリーが見つかりません。|카테고리를 찾을 수 없어요.
+tContentMissing|Content unavailable|内容不可用|コンテンツを表示できません|콘텐츠를 찾을 수 없어요
+tSearchSigns|Search signs|搜索招牌|看板を検索|간판 검색
+tSearchWords|Search words|搜索单词|単語を検索|단어 검색
+tSearchEmpty|Try another search in this category.|请在此分类中尝试其他关键词。|このカテゴリーで別の言葉を検索してください。|이 카테고리에서 다른 검색어를 입력해 보세요.
+tSignsEmpty|No sign images in this category yet. You can still explore its words and sentences.|此分类暂无招牌图片，仍可学习单词和句子。|このカテゴリーの看板画像はまだありません。単語や文は学べます。|이 카테고리에는 아직 간판 이미지가 없어요. 단어와 문장은 계속 살펴볼 수 있어요.
+tWordsEmpty|No words in this category yet.|此分类暂无单词。|このカテゴリーの単語はまだありません。|이 카테고리에는 아직 단어가 없어요.
+tSentencesEmpty|No sentences in this category yet.|此分类暂无句子。|このカテゴリーの文はまだありません。|이 카테고리에는 아직 문장이 없어요.
+tConversationEmpty|No conversations in this category yet.|此分类暂无对话。|このカテゴリーの会話はまだありません。|이 카테고리에는 아직 대화가 없어요.
+tWordDetails|Word details|单词详情|単語の詳細|단어 상세
+tWordMissing|This word could not be found.|找不到此单词。|この単語が見つかりません。|단어를 찾을 수 없어요.
+tExampleSentence|Example sentence|例句|例文|예문
+tMarkedLearned|Marked as learned|已标记为掌握|学習済みにしました|암기로 표시했어요
+tMarkLearned|Mark as learned|标记为掌握|学習済みにする|암기로 표시
+tSignDetails|Sign details|招牌详情|看板の詳細|간판 상세
+tSignMissing|This sign is not available in this category.|此分类中没有这个招牌。|このカテゴリーにはこの看板がありません。|이 카테고리에서 해당 간판을 찾을 수 없어요.
+tLearnSign|Learn this sign|学习此招牌|この看板を学ぶ|해당 간판 학습으로 이동
+tSentences|Sentences|句子|短い文|간단한 문장
+tConversation|Conversation|对话|会話|상황별 대화
+tSampleDialogue|Learning example dialogue|学习示例对话|学習用の会話例|학습용 예시 대화
+tPreviousStep|Previous step|上一步|前のステップ|이전 단계
+tStaff|Staff|店员|スタッフ|직원
+tTraveler|Traveler|旅客|旅行者|여행자
+tLocal|Local|当地人|地元の人|현지인
+tOrderingToGo|Ordering to go|打包点餐|持ち帰りの注文|포장 주문하기
+tEatHere|Will you eat here?|您在这里用餐吗？|店内でお召し上がりですか？|여기서 드시나요?
+tOrderingCoffee|Ordering a coffee|点咖啡|コーヒーの注文|커피 주문하기
+tWhatWouldYouLike|What would you like?|您需要什么？|何になさいますか？|무엇을 드릴까요?
+tFindingExit|Finding an exit|寻找出口|出口を探す|출구 찾기
+tOverThere|It is over there.|在那边。|あちらです。|저쪽이에요.
+tPayingShop|Paying in a shop|在商店结账|お店での支払い|가게에서 계산하기
+tWouldPayCard|Would you like to pay by card?|您要刷卡吗？|カードでお支払いですか？|카드로 결제하시겠어요?
+tCheckingIn|Checking in|办理入住|チェックイン|체크인하기
+tHaveReservation|Do you have a reservation?|您有预约吗？|ご予約はありますか？|예약하셨나요?
+tAskingDirections|Asking for directions|问路|道を尋ねる|길 물어보기
+tAskingPhoto|Asking to take a photo|询问是否可以拍照|写真撮影の許可を尋ねる|사진 촬영 허락 구하기
+tYesFine|Yes, that is fine.|好的，可以。|はい、大丈夫です。|네, 괜찮아요.
+tSimpleGreeting|A simple greeting|简单问候|簡単なあいさつ|간단한 인사
+tTravelHero|Ready to explore Korea?|准备好探索韩国了吗？|韓国を旅する準備はできましたか？|한국 여행, 함께 시작해요
+tTravelHeroBody|Travel tools and useful Korean, close at hand.|旅行工具和实用韩语，随手可用。|旅のツールと役立つ韓国語を、すぐ手元に。|여행 도구와 실용 한국어를 한곳에서 만나요.
+tInterpreterSubtitle|Korean ↔ English · voice and text|韩语 ↔ 英语 · 语音与文字|韓国語 ↔ 英語 · 音声と文字|한국어 ↔ 영어 · 음성과 텍스트
+tCameraComing|Camera · coming soon|相机 · 敬请期待|カメラ · 準備中|카메라 · 준비 중
+tCameraUnavailable|Photo capture and sign recognition are not available yet.|拍照和招牌识别功能尚未开放。|撮影と看板認識はまだ利用できません。|사진 촬영과 간판 인식은 아직 지원하지 않아요.
+tEmergencyHint|View contacts and phrases. Confirm before opening the dialer.|查看号码和紧急用语。打开拨号器前需确认。|連絡先と緊急表現を確認。ダイヤル画面を開く前に確認します。|연락처와 긴급 표현을 확인해요. 전화 앱을 열기 전에 확인을 거쳐요.
+tLearnShortcutTitle|A little Korean for your trip|旅途中的一点韩语|旅に役立つ韓国語|여행에 필요한 한국어 한마디
+tExploreCategories|Explore learning categories|浏览学习分类|学習カテゴリーを見る|카테고리별 한국어 학습
+tCamera|Camera|相机|カメラ|카메라
+tCameraAlternative|Browse the included sign examples, or type the Korean text into the interpreter.|浏览内置招牌示例，或在翻译器中输入韩语。|収録された看板の例を見るか、通訳に韓国語を入力してください。|앱에 있는 간판 예시를 둘러보거나 번역기에 한국어를 직접 입력해 보세요.
+tBrowseSigns|Browse signs|浏览招牌|看板を見る|간판 둘러보기
+tStagePractice|Stage practice|关卡练习|ステージ練習|기존 단계 학습
+tCollection|Learning collection|学习收藏|学習コレクション|기존 학습 모음
+tSavedPractice|Saved translations & practice|已存翻译与练习|保存した翻訳と練習|저장한 번역·기존 단어 연습
+tSettingsHint|Make Ganpan feel right for your trip.|按您的旅行需求设置Ganpan。|旅に合わせてGanpanを設定しましょう。|여행에 맞게 학습과 음성을 설정해요.
+tHistory|Learning history|学习记录|学習履歴|학습 기록
+tDashboard|Learning dashboard|学习概览|学習ダッシュボード|기존 학습 대시보드

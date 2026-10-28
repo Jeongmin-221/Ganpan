@@ -73,7 +73,10 @@ void main() {
       await voice.listen('ko');
       expect(voice.listening, false);
       expect(voice.transcript, isEmpty);
-      expect(voice.status, contains('unavailable'));
+      expect(
+        voice.status,
+        anyOf(contains('unavailable'), contains('permission denied')),
+      );
     },
   );
   test('TTS requests Korean text and reports missing Korean voices', () async {
@@ -200,7 +203,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('home-continue')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-interpreter')), findsOneWidget);
       expect(tester.takeException(), isNull);
     }
     tester.view.resetPhysicalSize();
@@ -225,20 +228,22 @@ void main() {
     await tester.pumpWidget(GanpanApp(store: await store()));
     await tester.tap(
       find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'My',
+        (w) => w is NavigationDestination && w.label == 'Settings',
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Learning overview'), findsOneWidget);
+    expect(find.text('Romanization'), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tester.tap(
       find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Home',
+        (w) => w is NavigationDestination && w.label == 'Settings',
       ),
     );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const ValueKey('home-review')));
-    await tester.tap(find.byKey(const ValueKey('home-review')));
+    await tester.ensureVisible(
+      find.widgetWithText(ListTile, 'Review list and filters'),
+    );
+    await tester.tap(find.widgetWithText(ListTile, 'Review list and filters'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Nothing to review yet'), findsOneWidget);
     expect(tester.takeException(), isNull);

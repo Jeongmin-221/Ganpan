@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/learning_store.dart';
@@ -237,12 +240,7 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
-      await t.tap(
-        find.byWidgetPredicate(
-          (w) => w is NavigationDestination && w.label == 'Collection',
-        ),
-      );
-      await t.pumpAndSettle();
+      await openLegacyCollection(t);
       await t.scrollUntilVisible(
         find.text('36 items'),
         120,

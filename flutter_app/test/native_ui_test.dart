@@ -1,5 +1,8 @@
 import 'package:ganpan/screens/review_page.dart';
 import 'package:flutter/material.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -12,7 +15,16 @@ import 'package:ganpan/data/signs.dart';
 import 'package:ganpan/voice_service.dart';
 
 Finder nav(String label) => find.byWidgetPredicate(
-  (w) => w is NavigationDestination && w.label == label,
+  (w) =>
+      w is NavigationDestination &&
+      w.label ==
+          (label == 'My'
+              ? 'Settings'
+              : label == 'Collection'
+              ? 'Vocabulary'
+              : label == 'Interpreter'
+              ? 'Signs'
+              : label),
 );
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -36,12 +48,17 @@ void main() {
   ) async {
     await tester.pumpWidget(GanpanApp(store: await store()));
     await tester.pumpAndSettle();
-    for (final label in ['Learn', 'Collection', 'Home', 'Interpreter', 'My']) {
+    for (final label in ['Learn', 'Vocabulary', 'Home', 'Signs', 'Settings']) {
       expect(nav(label), findsOneWidget);
     }
     expect(find.byType(PageView), findsNothing);
     expect(find.text('TODAY’S LESSON'), findsNothing);
     await tester.tap(nav('Learn'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('open-stage-practice')),
+    );
+    await tester.tap(find.byKey(const ValueKey('open-stage-practice')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('stage-food:sign')), findsOneWidget);
     expect(find.byKey(const ValueKey('stage-food:word')), findsOneWidget);
@@ -62,7 +79,7 @@ void main() {
       await tester.pumpAndSettle();
       final scroll = find
           .descendant(
-            of: find.byKey(const PageStorageKey('learn-scroll')),
+            of: find.byKey(const PageStorageKey('learn-categories-scroll')),
             matching: find.byType(Scrollable),
           )
           .first;
@@ -88,8 +105,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(GanpanApp(store: await store()));
       await tester.pumpAndSettle();
-      await tester.tap(nav('Collection'));
-      await tester.pumpAndSettle();
+      await openLegacyCollection(tester);
       await tester.scrollUntilVisible(
         find.text('Free practice decks'),
         150,
@@ -112,12 +128,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.pageBack();
       await tester.pumpAndSettle();
+      if (find.byType(NavigationBar).evaluate().isEmpty) {
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         1,
       );
       expect(
-        find.byKey(const PageStorageKey('collection-scroll')),
+        find.byKey(const ValueKey('vocabulary-category-cafe')),
         findsOneWidget,
       );
     },
@@ -131,12 +151,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nav('My'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Settings'));
-      await tester.pumpAndSettle();
       expect(find.text('Romanization'), findsOneWidget);
       await tester.tap(find.byType(SwitchListTile).first);
-      await tester.pumpAndSettle();
-      await tester.pageBack();
       await tester.pumpAndSettle();
       expect(s.settings['roman'], false);
       expect(s.known, 1);
@@ -147,29 +163,26 @@ void main() {
       expect((await store()).settings['roman'], false);
     },
   );
-  testWidgets('Review filter stays selected across navigation', (tester) async {
-    final s = await store();
-    await s.mark('sign:coffee', 'review');
-    await tester.pumpWidget(GanpanApp(store: s));
+  testWidgets('category search stays selected across tab navigation', (
+    tester,
+  ) async {
+    await tester.pumpWidget(GanpanApp(store: await store()));
     await tester.pumpAndSettle();
     await tester.tap(nav('Collection'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Review list and filters'));
-    await tester.tap(find.text('Review list and filters'));
+    await tester.tap(find.byKey(const ValueKey('vocabulary-category-cafe')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('All learned'));
-    await tester.tap(find.text('All learned'));
+    await tester.enterText(
+      find.byKey(const ValueKey('category-search')),
+      'coffee',
+    );
     await tester.pumpAndSettle();
     await tester.tap(nav('Learn'));
     await tester.pumpAndSettle();
     await tester.tap(nav('Collection'));
     await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'All learned'))
-          .selected,
-      true,
-    );
+    expect(find.byKey(const ValueKey('browse-coffee')), findsOneWidget);
+    expect(find.byKey(const ValueKey('browse-menu')), findsNothing);
   });
   testWidgets(
     'all root tabs fit 320 390 428px with enlarged text and safe insets',
@@ -265,12 +278,14 @@ void main() {
       await s.mark('sign:coffee', 'review');
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      await tester.tap(nav('Collection'));
+      await tester.tap(nav('My'));
       await tester.pumpAndSettle();
       await tester.ensureVisible(
-        find.byKey(const ValueKey('collection-open-review')),
+        find.widgetWithText(ListTile, 'Review list and filters'),
       );
-      await tester.tap(find.byKey(const ValueKey('collection-open-review')));
+      await tester.tap(
+        find.widgetWithText(ListTile, 'Review list and filters'),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Start review'));
       await tester.pumpAndSettle();
@@ -281,9 +296,13 @@ void main() {
       expect(find.byType(ReviewPage), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
+      if (find.byType(NavigationBar).evaluate().isEmpty) {
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
+        4,
       );
       expect(s.progress['sign:coffee']!.status, LearningStatus.reviewCompleted);
       expect((await store()).marks['sign:coffee'], 'known');

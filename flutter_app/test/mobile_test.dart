@@ -262,8 +262,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(
       find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Collection',
+        (w) => w is NavigationDestination && w.label == 'Signs',
       ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.widgetWithText(OutlinedButton, 'Free practice decks'),
+    );
+    await tester.tap(
+      find.widgetWithText(OutlinedButton, 'Free practice decks'),
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -333,12 +340,15 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Your learning field'), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('learn-category-restaurant')),
+      findsOneWidget,
+    );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.tap(
       find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'My',
+        (w) => w is NavigationDestination && w.label == 'Settings',
       ),
     );
     await tester.pumpAndSettle();
@@ -353,8 +363,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(
       find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Collection',
+        (w) => w is NavigationDestination && w.label == 'Signs',
       ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.widgetWithText(OutlinedButton, 'Free practice decks'),
+    );
+    await tester.tap(
+      find.widgetWithText(OutlinedButton, 'Free practice decks'),
     );
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
@@ -397,7 +414,7 @@ void main() {
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     expect(find.byType(SignHome), findsOneWidget);
-    expect(find.text('Collection'), findsWidgets);
+    expect(find.text('Signs'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
   testWidgets('save and exit from nested deck returns home and offers resume', (

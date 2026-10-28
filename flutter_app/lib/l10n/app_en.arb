@@ -3584,5 +3584,376 @@
   "@cMachineNote": {
     "description": "Machine translation may contain mistakes.",
     "placeholders": {}
+  },
+  "tVocabulary": "Vocabulary",
+  "@tVocabulary": {
+    "description": "Vocabulary",
+    "placeholders": {}
+  },
+  "tDirections": "Directions",
+  "@tDirections": {
+    "description": "Directions",
+    "placeholders": {}
+  },
+  "tRestaurantDescription": "Order food and understand the menu.",
+  "@tRestaurantDescription": {
+    "description": "Order food and understand the menu.",
+    "placeholders": {}
+  },
+  "tCafeDescription": "Take a coffee break.",
+  "@tCafeDescription": {
+    "description": "Take a coffee break.",
+    "placeholders": {}
+  },
+  "tTransportDescription": "Use public transport and find an exit.",
+  "@tTransportDescription": {
+    "description": "Use public transport and find an exit.",
+    "placeholders": {}
+  },
+  "tShoppingDescription": "Find shops and pay for essentials.",
+  "@tShoppingDescription": {
+    "description": "Find shops and pay for essentials.",
+    "placeholders": {}
+  },
+  "tStayDescription": "Check in and ask about your room.",
+  "@tStayDescription": {
+    "description": "Check in and ask about your room.",
+    "placeholders": {}
+  },
+  "tDirectionsDescription": "Find entrances, exits and nearby places.",
+  "@tDirectionsDescription": {
+    "description": "Find entrances, exits and nearby places.",
+    "placeholders": {}
+  },
+  "tSightseeingDescription": "Explore and ask before taking photos.",
+  "@tSightseeingDescription": {
+    "description": "Explore and ask before taking photos.",
+    "placeholders": {}
+  },
+  "tEverydayDescription": "Greet people and ask for help.",
+  "@tEverydayDescription": {
+    "description": "Greet people and ask for help.",
+    "placeholders": {}
+  },
+  "tLearnIntro": "Choose a situation. Read, listen and understand.",
+  "@tLearnIntro": {
+    "description": "Choose a situation. Read, listen and understand.",
+    "placeholders": {}
+  },
+  "tVocabularyIntro": "Find the words you need for your trip.",
+  "@tVocabularyIntro": {
+    "description": "Find the words you need for your trip.",
+    "placeholders": {}
+  },
+  "tSignsIntro": "Explore signs by travel situation.",
+  "@tSignsIntro": {
+    "description": "Explore signs by travel situation.",
+    "placeholders": {}
+  },
+  "tKoreanForTrip": "Korean for your trip",
+  "@tKoreanForTrip": {
+    "description": "Korean for your trip",
+    "placeholders": {}
+  },
+  "tCategoryCounts": "{p0} words · {p1} signs",
+  "@tCategoryCounts": {
+    "description": "{p0} words · {p1} signs",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "tSignCount": "{p0} signs",
+  "@tSignCount": {
+    "description": "{p0} signs",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "tEmptyTitle": "Nothing here yet",
+  "@tEmptyTitle": {
+    "description": "Nothing here yet",
+    "placeholders": {}
+  },
+  "tCategoryMissing": "This category could not be found.",
+  "@tCategoryMissing": {
+    "description": "This category could not be found.",
+    "placeholders": {}
+  },
+  "tContentMissing": "Content unavailable",
+  "@tContentMissing": {
+    "description": "Content unavailable",
+    "placeholders": {}
+  },
+  "tSearchSigns": "Search signs",
+  "@tSearchSigns": {
+    "description": "Search signs",
+    "placeholders": {}
+  },
+  "tSearchWords": "Search words",
+  "@tSearchWords": {
+    "description": "Search words",
+    "placeholders": {}
+  },
+  "tSearchEmpty": "Try another search in this category.",
+  "@tSearchEmpty": {
+    "description": "Try another search in this category.",
+    "placeholders": {}
+  },
+  "tSignsEmpty": "No sign images in this category yet. You can still explore its words and sentences.",
+  "@tSignsEmpty": {
+    "description": "No sign images in this category yet. You can still explore its words and sentences.",
+    "placeholders": {}
+  },
+  "tWordsEmpty": "No words in this category yet.",
+  "@tWordsEmpty": {
+    "description": "No words in this category yet.",
+    "placeholders": {}
+  },
+  "tSentencesEmpty": "No sentences in this category yet.",
+  "@tSentencesEmpty": {
+    "description": "No sentences in this category yet.",
+    "placeholders": {}
+  },
+  "tConversationEmpty": "No conversations in this category yet.",
+  "@tConversationEmpty": {
+    "description": "No conversations in this category yet.",
+    "placeholders": {}
+  },
+  "tWordDetails": "Word details",
+  "@tWordDetails": {
+    "description": "Word details",
+    "placeholders": {}
+  },
+  "tWordMissing": "This word could not be found.",
+  "@tWordMissing": {
+    "description": "This word could not be found.",
+    "placeholders": {}
+  },
+  "tExampleSentence": "Example sentence",
+  "@tExampleSentence": {
+    "description": "Example sentence",
+    "placeholders": {}
+  },
+  "tMarkedLearned": "Marked as learned",
+  "@tMarkedLearned": {
+    "description": "Marked as learned",
+    "placeholders": {}
+  },
+  "tMarkLearned": "Mark as learned",
+  "@tMarkLearned": {
+    "description": "Mark as learned",
+    "placeholders": {}
+  },
+  "tSignDetails": "Sign details",
+  "@tSignDetails": {
+    "description": "Sign details",
+    "placeholders": {}
+  },
+  "tSignMissing": "This sign is not available in this category.",
+  "@tSignMissing": {
+    "description": "This sign is not available in this category.",
+    "placeholders": {}
+  },
+  "tLearnSign": "Learn this sign",
+  "@tLearnSign": {
+    "description": "Learn this sign",
+    "placeholders": {}
+  },
+  "tSentences": "Sentences",
+  "@tSentences": {
+    "description": "Sentences",
+    "placeholders": {}
+  },
+  "tConversation": "Conversation",
+  "@tConversation": {
+    "description": "Conversation",
+    "placeholders": {}
+  },
+  "tSampleDialogue": "Learning example dialogue",
+  "@tSampleDialogue": {
+    "description": "Learning example dialogue",
+    "placeholders": {}
+  },
+  "tPreviousStep": "Previous step",
+  "@tPreviousStep": {
+    "description": "Previous step",
+    "placeholders": {}
+  },
+  "tStaff": "Staff",
+  "@tStaff": {
+    "description": "Staff",
+    "placeholders": {}
+  },
+  "tTraveler": "Traveler",
+  "@tTraveler": {
+    "description": "Traveler",
+    "placeholders": {}
+  },
+  "tLocal": "Local",
+  "@tLocal": {
+    "description": "Local",
+    "placeholders": {}
+  },
+  "tOrderingToGo": "Ordering to go",
+  "@tOrderingToGo": {
+    "description": "Ordering to go",
+    "placeholders": {}
+  },
+  "tEatHere": "Will you eat here?",
+  "@tEatHere": {
+    "description": "Will you eat here?",
+    "placeholders": {}
+  },
+  "tOrderingCoffee": "Ordering a coffee",
+  "@tOrderingCoffee": {
+    "description": "Ordering a coffee",
+    "placeholders": {}
+  },
+  "tWhatWouldYouLike": "What would you like?",
+  "@tWhatWouldYouLike": {
+    "description": "What would you like?",
+    "placeholders": {}
+  },
+  "tFindingExit": "Finding an exit",
+  "@tFindingExit": {
+    "description": "Finding an exit",
+    "placeholders": {}
+  },
+  "tOverThere": "It is over there.",
+  "@tOverThere": {
+    "description": "It is over there.",
+    "placeholders": {}
+  },
+  "tPayingShop": "Paying in a shop",
+  "@tPayingShop": {
+    "description": "Paying in a shop",
+    "placeholders": {}
+  },
+  "tWouldPayCard": "Would you like to pay by card?",
+  "@tWouldPayCard": {
+    "description": "Would you like to pay by card?",
+    "placeholders": {}
+  },
+  "tCheckingIn": "Checking in",
+  "@tCheckingIn": {
+    "description": "Checking in",
+    "placeholders": {}
+  },
+  "tHaveReservation": "Do you have a reservation?",
+  "@tHaveReservation": {
+    "description": "Do you have a reservation?",
+    "placeholders": {}
+  },
+  "tAskingDirections": "Asking for directions",
+  "@tAskingDirections": {
+    "description": "Asking for directions",
+    "placeholders": {}
+  },
+  "tAskingPhoto": "Asking to take a photo",
+  "@tAskingPhoto": {
+    "description": "Asking to take a photo",
+    "placeholders": {}
+  },
+  "tYesFine": "Yes, that is fine.",
+  "@tYesFine": {
+    "description": "Yes, that is fine.",
+    "placeholders": {}
+  },
+  "tSimpleGreeting": "A simple greeting",
+  "@tSimpleGreeting": {
+    "description": "A simple greeting",
+    "placeholders": {}
+  },
+  "tTravelHero": "Ready to explore Korea?",
+  "@tTravelHero": {
+    "description": "Ready to explore Korea?",
+    "placeholders": {}
+  },
+  "tTravelHeroBody": "Travel tools and useful Korean, close at hand.",
+  "@tTravelHeroBody": {
+    "description": "Travel tools and useful Korean, close at hand.",
+    "placeholders": {}
+  },
+  "tInterpreterSubtitle": "Korean ↔ English · voice and text",
+  "@tInterpreterSubtitle": {
+    "description": "Korean ↔ English · voice and text",
+    "placeholders": {}
+  },
+  "tCameraComing": "Camera · coming soon",
+  "@tCameraComing": {
+    "description": "Camera · coming soon",
+    "placeholders": {}
+  },
+  "tCameraUnavailable": "Photo capture and sign recognition are not available yet.",
+  "@tCameraUnavailable": {
+    "description": "Photo capture and sign recognition are not available yet.",
+    "placeholders": {}
+  },
+  "tEmergencyHint": "View contacts and phrases. Confirm before opening the dialer.",
+  "@tEmergencyHint": {
+    "description": "View contacts and phrases. Confirm before opening the dialer.",
+    "placeholders": {}
+  },
+  "tLearnShortcutTitle": "A little Korean for your trip",
+  "@tLearnShortcutTitle": {
+    "description": "A little Korean for your trip",
+    "placeholders": {}
+  },
+  "tExploreCategories": "Explore learning categories",
+  "@tExploreCategories": {
+    "description": "Explore learning categories",
+    "placeholders": {}
+  },
+  "tCamera": "Camera",
+  "@tCamera": {
+    "description": "Camera",
+    "placeholders": {}
+  },
+  "tCameraAlternative": "Browse the included sign examples, or type the Korean text into the interpreter.",
+  "@tCameraAlternative": {
+    "description": "Browse the included sign examples, or type the Korean text into the interpreter.",
+    "placeholders": {}
+  },
+  "tBrowseSigns": "Browse signs",
+  "@tBrowseSigns": {
+    "description": "Browse signs",
+    "placeholders": {}
+  },
+  "tStagePractice": "Stage practice",
+  "@tStagePractice": {
+    "description": "Stage practice",
+    "placeholders": {}
+  },
+  "tCollection": "Learning collection",
+  "@tCollection": {
+    "description": "Learning collection",
+    "placeholders": {}
+  },
+  "tSavedPractice": "Saved translations & practice",
+  "@tSavedPractice": {
+    "description": "Saved translations & practice",
+    "placeholders": {}
+  },
+  "tSettingsHint": "Make Ganpan feel right for your trip.",
+  "@tSettingsHint": {
+    "description": "Make Ganpan feel right for your trip.",
+    "placeholders": {}
+  },
+  "tHistory": "Learning history",
+  "@tHistory": {
+    "description": "Learning history",
+    "placeholders": {}
+  },
+  "tDashboard": "Learning dashboard",
+  "@tDashboard": {
+    "description": "Learning dashboard",
+    "placeholders": {}
   }
 }

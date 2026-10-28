@@ -4,17 +4,27 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/main.dart';
+import 'package:ganpan/screens/settings_panel.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/path/path_store.dart';
 import 'package:ganpan/path/curriculum.dart';
-import 'package:ganpan/screens/interpreter_page.dart';
 import 'package:ganpan/screens/review_page.dart';
 import 'package:ganpan/screens/privacy_about_page.dart';
 import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
 
 Finder nav(String label) => find.byWidgetPredicate(
-  (w) => w is NavigationDestination && w.label == label,
+  (w) =>
+      w is NavigationDestination &&
+      w.label ==
+          (label == 'My'
+              ? 'Settings'
+              : label == 'Collection'
+              ? 'Vocabulary'
+              : label),
 );
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -66,17 +76,17 @@ void main() {
   }
 
   testWidgets(
-    'new five tab order starts in center Home; Interpreter draft and direction survive',
+    'travel hub opens the existing interpreter; draft and direction survive UI updates',
     (t) async {
       await root(t);
       final bar = t.widget<NavigationBar>(find.byType(NavigationBar));
       expect(bar.selectedIndex, 2);
       expect(
         bar.destinations.cast<NavigationDestination>().map((w) => w.label),
-        ['Learn', 'Collection', 'Home', 'Interpreter', 'My'],
+        ['Learn', 'Vocabulary', 'Home', 'Signs', 'Settings'],
       );
       expect(nav('Review'), findsNothing);
-      await t.tap(nav('Interpreter'));
+      await t.tap(find.byKey(const ValueKey('home-interpreter')));
       await t.pumpAndSettle();
       expect(find.byType(GanpanAppBar), findsOneWidget);
       expect(find.byKey(const ValueKey('ui-language-menu')), findsOneWidget);
@@ -86,9 +96,15 @@ void main() {
       await t.tap(find.byTooltip('Switch languages'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), 'One coffee please');
-      await t.tap(nav('Home'));
+      await t.tap(find.byKey(const ValueKey('ui-language-menu')));
       await t.pumpAndSettle();
-      await t.tap(nav('Interpreter'));
+      await t.tap(
+        find.byWidgetPredicate(
+          (w) =>
+              w is CheckedPopupMenuItem<Locale> &&
+              w.value == const Locale('en'),
+        ),
+      );
       await t.pumpAndSettle();
       expect(
         t.widget<TextField>(find.byType(TextField)).controller!.text,
@@ -110,24 +126,29 @@ void main() {
       await s.mark('coffee', 'review');
       await t.pumpAndSettle();
       final before = Map.of(s.marks);
-      await t.ensureVisible(find.byKey(const ValueKey('home-review')));
-      await t.tap(find.byKey(const ValueKey('home-review')));
+      await t.tap(nav('My'));
+      await t.pumpAndSettle();
+      await t.ensureVisible(
+        find.widgetWithText(ListTile, 'Review list and filters'),
+      );
+      await t.tap(find.widgetWithText(ListTile, 'Review list and filters'));
       await t.pumpAndSettle();
       expect(find.byType(ReviewPage), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
+        4,
       );
-      await t.tap(nav('Collection'));
-      await t.pumpAndSettle();
+      await openLegacyCollection(t);
       await t.ensureVisible(
         find.byKey(const ValueKey('collection-open-review')),
       );
       await t.tap(find.byKey(const ValueKey('collection-open-review')));
       await t.pumpAndSettle();
       expect(find.byType(ReviewPage), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await t.pageBack();
       await t.pumpAndSettle();
       expect(
@@ -171,11 +192,7 @@ void main() {
         calls.where((c) => c.method == 'setLanguage').last.arguments,
         'en-US',
       );
-      final voice = t
-          .widget<InterpreterPage>(
-            find.byType(InterpreterPage, skipOffstage: false),
-          )
-          .voice;
+      final voice = t.widget<SettingsPanel>(find.byType(SettingsPanel)).voice;
       expect(voice.volume, .25);
       expect(voice.rate, .3);
       await t.tap(nav('Home'));

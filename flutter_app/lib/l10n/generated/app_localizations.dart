@@ -3925,6 +3925,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Machine translation may contain mistakes.'**
   String get cMachineNote;
+
+  /// Vocabulary
+  ///
+  /// In en, this message translates to:
+  /// **'Vocabulary'**
+  String get tVocabulary;
+
+  /// Directions
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get tDirections;
+
+  /// Order food and understand the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Order food and understand the menu.'**
+  String get tRestaurantDescription;
+
+  /// Take a coffee break.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a coffee break.'**
+  String get tCafeDescription;
+
+  /// Use public transport and find an exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Use public transport and find an exit.'**
+  String get tTransportDescription;
+
+  /// Find shops and pay for essentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Find shops and pay for essentials.'**
+  String get tShoppingDescription;
+
+  /// Check in and ask about your room.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in and ask about your room.'**
+  String get tStayDescription;
+
+  /// Find entrances, exits and nearby places.
+  ///
+  /// In en, this message translates to:
+  /// **'Find entrances, exits and nearby places.'**
+  String get tDirectionsDescription;
+
+  /// Explore and ask before taking photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore and ask before taking photos.'**
+  String get tSightseeingDescription;
+
+  /// Greet people and ask for help.
+  ///
+  /// In en, this message translates to:
+  /// **'Greet people and ask for help.'**
+  String get tEverydayDescription;
+
+  /// Choose a situation. Read, listen and understand.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a situation. Read, listen and understand.'**
+  String get tLearnIntro;
+
+  /// Find the words you need for your trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the words you need for your trip.'**
+  String get tVocabularyIntro;
+
+  /// Explore signs by travel situation.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore signs by travel situation.'**
+  String get tSignsIntro;
+
+  /// Korean for your trip
+  ///
+  /// In en, this message translates to:
+  /// **'Korean for your trip'**
+  String get tKoreanForTrip;
+
+  /// {p0} words · {p1} signs
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} words · {p1} signs'**
+  String tCategoryCounts(String p0, String p1);
+
+  /// {p0} signs
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} signs'**
+  String tSignCount(String p0);
+
+  /// Nothing here yet
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here yet'**
+  String get tEmptyTitle;
+
+  /// This category could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'This category could not be found.'**
+  String get tCategoryMissing;
+
+  /// Content unavailable
+  ///
+  /// In en, this message translates to:
+  /// **'Content unavailable'**
+  String get tContentMissing;
+
+  /// Search signs
+  ///
+  /// In en, this message translates to:
+  /// **'Search signs'**
+  String get tSearchSigns;
+
+  /// Search words
+  ///
+  /// In en, this message translates to:
+  /// **'Search words'**
+  String get tSearchWords;
+
+  /// Try another search in this category.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another search in this category.'**
+  String get tSearchEmpty;
+
+  /// No sign images in this category yet. You can still explore its words and sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'No sign images in this category yet. You can still explore its words and sentences.'**
+  String get tSignsEmpty;
+
+  /// No words in this category yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No words in this category yet.'**
+  String get tWordsEmpty;
+
+  /// No sentences in this category yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No sentences in this category yet.'**
+  String get tSentencesEmpty;
+
+  /// No conversations in this category yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations in this category yet.'**
+  String get tConversationEmpty;
+
+  /// Word details
+  ///
+  /// In en, this message translates to:
+  /// **'Word details'**
+  String get tWordDetails;
+
+  /// This word could not be found.
+  ///
+  /// In en, this message translates to:
+  /// **'This word could not be found.'**
+  String get tWordMissing;
+
+  /// Example sentence
+  ///
+  /// In en, this message translates to:
+  /// **'Example sentence'**
+  String get tExampleSentence;
+
+  /// Marked as learned
+  ///
+  /// In en, this message translates to:
+  /// **'Marked as learned'**
+  String get tMarkedLearned;
+
+  /// Mark as learned
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as learned'**
+  String get tMarkLearned;
+
+  /// Sign details
+  ///
+  /// In en, this message translates to:
+  /// **'Sign details'**
+  String get tSignDetails;
+
+  /// This sign is not available in this category.
+  ///
+  /// In en, this message translates to:
+  /// **'This sign is not available in this category.'**
+  String get tSignMissing;
+
+  /// Learn this sign
+  ///
+  /// In en, this message translates to:
+  /// **'Learn this sign'**
+  String get tLearnSign;
+
+  /// Sentences
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences'**
+  String get tSentences;
+
+  /// Conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get tConversation;
+
+  /// Learning example dialogue
+  ///
+  /// In en, this message translates to:
+  /// **'Learning example dialogue'**
+  String get tSampleDialogue;
+
+  /// Previous step
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get tPreviousStep;
+
+  /// Staff
+  ///
+  /// In en, this message translates to:
+  /// **'Staff'**
+  String get tStaff;
+
+  /// Traveler
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get tTraveler;
+
+  /// Local
+  ///
+  /// In en, this message translates to:
+  /// **'Local'**
+  String get tLocal;
+
+  /// Ordering to go
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering to go'**
+  String get tOrderingToGo;
+
+  /// Will you eat here?
+  ///
+  /// In en, this message translates to:
+  /// **'Will you eat here?'**
+  String get tEatHere;
+
+  /// Ordering a coffee
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering a coffee'**
+  String get tOrderingCoffee;
+
+  /// What would you like?
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like?'**
+  String get tWhatWouldYouLike;
+
+  /// Finding an exit
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an exit'**
+  String get tFindingExit;
+
+  /// It is over there.
+  ///
+  /// In en, this message translates to:
+  /// **'It is over there.'**
+  String get tOverThere;
+
+  /// Paying in a shop
+  ///
+  /// In en, this message translates to:
+  /// **'Paying in a shop'**
+  String get tPayingShop;
+
+  /// Would you like to pay by card?
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to pay by card?'**
+  String get tWouldPayCard;
+
+  /// Checking in
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in'**
+  String get tCheckingIn;
+
+  /// Do you have a reservation?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have a reservation?'**
+  String get tHaveReservation;
+
+  /// Asking for directions
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for directions'**
+  String get tAskingDirections;
+
+  /// Asking to take a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to take a photo'**
+  String get tAskingPhoto;
+
+  /// Yes, that is fine.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, that is fine.'**
+  String get tYesFine;
+
+  /// A simple greeting
+  ///
+  /// In en, this message translates to:
+  /// **'A simple greeting'**
+  String get tSimpleGreeting;
+
+  /// Ready to explore Korea?
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to explore Korea?'**
+  String get tTravelHero;
+
+  /// Travel tools and useful Korean, close at hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel tools and useful Korean, close at hand.'**
+  String get tTravelHeroBody;
+
+  /// Korean ↔ English · voice and text
+  ///
+  /// In en, this message translates to:
+  /// **'Korean ↔ English · voice and text'**
+  String get tInterpreterSubtitle;
+
+  /// Camera · coming soon
+  ///
+  /// In en, this message translates to:
+  /// **'Camera · coming soon'**
+  String get tCameraComing;
+
+  /// Photo capture and sign recognition are not available yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo capture and sign recognition are not available yet.'**
+  String get tCameraUnavailable;
+
+  /// View contacts and phrases. Confirm before opening the dialer.
+  ///
+  /// In en, this message translates to:
+  /// **'View contacts and phrases. Confirm before opening the dialer.'**
+  String get tEmergencyHint;
+
+  /// A little Korean for your trip
+  ///
+  /// In en, this message translates to:
+  /// **'A little Korean for your trip'**
+  String get tLearnShortcutTitle;
+
+  /// Explore learning categories
+  ///
+  /// In en, this message translates to:
+  /// **'Explore learning categories'**
+  String get tExploreCategories;
+
+  /// Camera
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get tCamera;
+
+  /// Browse the included sign examples, or type the Korean text into the interpreter.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse the included sign examples, or type the Korean text into the interpreter.'**
+  String get tCameraAlternative;
+
+  /// Browse signs
+  ///
+  /// In en, this message translates to:
+  /// **'Browse signs'**
+  String get tBrowseSigns;
+
+  /// Stage practice
+  ///
+  /// In en, this message translates to:
+  /// **'Stage practice'**
+  String get tStagePractice;
+
+  /// Learning collection
+  ///
+  /// In en, this message translates to:
+  /// **'Learning collection'**
+  String get tCollection;
+
+  /// Saved translations & practice
+  ///
+  /// In en, this message translates to:
+  /// **'Saved translations & practice'**
+  String get tSavedPractice;
+
+  /// Make Ganpan feel right for your trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Ganpan feel right for your trip.'**
+  String get tSettingsHint;
+
+  /// Learning history
+  ///
+  /// In en, this message translates to:
+  /// **'Learning history'**
+  String get tHistory;
+
+  /// Learning dashboard
+  ///
+  /// In en, this message translates to:
+  /// **'Learning dashboard'**
+  String get tDashboard;
 }
 
 class _AppLocalizationsDelegate

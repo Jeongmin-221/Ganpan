@@ -6,6 +6,10 @@ import 'package:flutter/material.dart';
 import '../learning_store.dart';
 import '../voice_service.dart';
 import '../voice_navigation.dart';
+import '../data/travel_catalog.dart';
+import '../widgets/travel_content.dart';
+import 'category_pages.dart';
+import 'travel_tools_home.dart';
 import '../path/curriculum.dart';
 import '../path/path_store.dart';
 import '../path/learning_path.dart';
@@ -41,6 +45,15 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   bool continuing = false;
   final collectionFilter = CollectionFilter();
   final voice = VoiceService();
+  final categoryNavigators = <int, GlobalKey<NavigatorState>>{
+    0: GlobalKey<NavigatorState>(),
+    1: GlobalKey<NavigatorState>(),
+    3: GlobalKey<NavigatorState>(),
+  };
+  late final categoryObservers = {
+    for (final index in categoryNavigators.keys)
+      index: VoiceNavigationObserver()..services.add(voice),
+  };
   late final PathStore path;
   LearningStore get store => widget.store;
   @override
@@ -114,7 +127,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
         icon: Icons.translate_rounded,
         title: UiMessages.m317,
         subtitle: UiMessages.m450,
-        onTap: () => selectTab(3),
+        onTap: () => open(InterpreterPage(voice: voice)),
       ),
       NativeAction(
         icon: Icons.menu_book_outlined,
@@ -164,8 +177,167 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   Future<void> learnField(String id) async {
     await path.selectField(id);
-    if (mounted) selectTab(0);
+    if (mounted) openStagePractice();
   }
+
+  void openStagePractice() => open(
+    TravelPageFrame(
+      title: 'Stage practice',
+      child: LearningPath(store: path, voice: voice),
+    ),
+  );
+
+  void openCollection() => open(
+    TravelPageFrame(
+      title: 'Learning collection',
+      child: CollectionPage(
+        store: store,
+        voice: voice,
+        filter: collectionFilter,
+        onLearnField: learnField,
+        onReview: openReview,
+      ),
+    ),
+  );
+
+  void openDashboard() => open(
+    TravelPageFrame(
+      title: 'Learning history',
+      child: HomeDashboard(
+        path: path,
+        voice: voice,
+        onContinue: continueLearning,
+        onVocabulary: openCollection,
+        onReview: openReview,
+      ),
+    ),
+  );
+
+  void learnCategory(TravelCategory category) {
+    selectTab(0);
+    final navigator = categoryNavigators[0]!.currentState!;
+    navigator.popUntil((route) => route.isFirst);
+    navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryLessonPage(
+          categoryId: category.id,
+          store: store,
+          voice: voice,
+        ),
+      ),
+    );
+  }
+
+  Widget categoryTab(int index, ContentArea area) => Navigator(
+    key: categoryNavigators[index],
+    observers: [categoryObservers[index]!],
+    onGenerateRoute: (_) => MaterialPageRoute<void>(
+      builder: (_) => CategoryIndexPage(
+        area: area,
+        store: store,
+        voice: voice,
+        extras: [
+          if (area == ContentArea.learn)
+            OutlinedButton.icon(
+              key: const ValueKey('open-stage-practice'),
+              onPressed: openStagePractice,
+              icon: const Icon(Icons.route_outlined),
+              label: const LText('Stage practice'),
+            ),
+          if (area == ContentArea.vocabulary) ...[
+            OutlinedButton.icon(
+              onPressed: () =>
+                  open(TravelVocabularyPage(store: store, voice: voice)),
+              icon: const Icon(Icons.bookmarks_outlined),
+              label: const LText('Saved translations & practice'),
+            ),
+            TextButton(
+              key: const ValueKey('open-learning-collection'),
+              onPressed: openCollection,
+              child: const LText('Learning collection'),
+            ),
+          ],
+          if (area == ContentArea.signs)
+            OutlinedButton.icon(
+              onPressed: openCollection,
+              icon: const Icon(Icons.style_outlined),
+              label: const LText('Free practice decks'),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  Widget rootPage(int index, Widget child) => Scaffold(
+    appBar: GanpanAppBar(
+      context: context,
+      backgroundColor: CozyColors.cream,
+      title: LText(
+        [UiMessages.m474, 'Vocabulary', 'ganpan.', 'Signs', 'Settings'][index],
+      ),
+      actions: [
+        if (index == 2)
+          IconButton(
+            tooltip: ui(context, 'Settings'),
+            onPressed: () => selectTab(4),
+            icon: const Icon(Icons.settings_outlined),
+          ),
+        IconButton(
+          tooltip: ui(context, UiMessages.m273),
+          onPressed: () => open(EmergencyPage(voice: voice)),
+          icon: const Icon(Icons.sos_rounded, color: Color(0xffb74036)),
+        ),
+      ],
+    ),
+    body: child,
+  );
+
+  Widget settings() => scroll('my', [
+    const CozyHeader(
+      title: 'Settings',
+      subtitle: 'Make Ganpan feel right for your trip.',
+      art: 'book',
+    ),
+    SettingsPanel(
+      store: store,
+      voice: voice,
+      onResetStages: resetStages,
+      showHeader: false,
+    ),
+    const CozySection('My Learning'),
+    NativeAction(
+      icon: Icons.history,
+      title: 'Learning history',
+      subtitle: '',
+      onTap: () =>
+          open(TravelPageFrame(title: 'Learning history', child: my())),
+    ),
+    NativeAction(
+      icon: Icons.dashboard_outlined,
+      title: 'Learning dashboard',
+      subtitle: '',
+      onTap: openDashboard,
+    ),
+    NativeAction(
+      icon: Icons.route_outlined,
+      title: 'Stage practice',
+      subtitle: '',
+      onTap: openStagePractice,
+    ),
+    NativeAction(
+      icon: Icons.collections_bookmark_outlined,
+      title: 'Learning collection',
+      subtitle: '',
+      onTap: openCollection,
+    ),
+    NativeAction(
+      icon: Icons.replay,
+      title: 'Review list and filters',
+      subtitle: '',
+      onTap: openReview,
+    ),
+    SavedLessons(store: store, voice: voice),
+  ]);
 
   Future<void> resetStages() async {
     final yes = await showDialog<bool>(
@@ -315,36 +487,17 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     builder: (context, _) => PopScope(
       canPop: tab == 2,
       onPopInvokedWithResult: (didPop, result) {
-        if (!didPop && tab != 2) selectTab(2);
+        if (!didPop && tab != 2) {
+          final navigator = categoryNavigators[tab]?.currentState;
+          if (navigator?.canPop() ?? false) {
+            navigator!.pop();
+          } else {
+            selectTab(2);
+          }
+        }
       },
       child: Scaffold(
         backgroundColor: CozyColors.cream,
-        appBar: GanpanAppBar(
-          context: context,
-          backgroundColor: CozyColors.cream,
-          title: LText(
-            [
-              UiMessages.m474,
-              UiMessages.m475,
-              'ganpan.',
-              UiMessages.m317,
-              UiMessages.m476,
-            ][tab],
-          ),
-          actions: [
-            if (tab == 2)
-              IconButton(
-                tooltip: ui(context, UiMessages.m477),
-                onPressed: () => selectTab(4),
-                icon: const Icon(Icons.account_circle_outlined),
-              ),
-            IconButton(
-              tooltip: ui(context, UiMessages.m273),
-              onPressed: () => open(EmergencyPage(voice: voice)),
-              icon: const Icon(Icons.sos_rounded, color: Color(0xffb74036)),
-            ),
-          ],
-        ),
         body: SafeArea(
           top: false,
           bottom: false,
@@ -354,30 +507,20 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
               child: IndexedStack(
                 index: tab,
                 children: [
-                  LearningPath(store: path, voice: voice),
-                  CollectionPage(
-                    store: store,
-                    voice: voice,
-                    filter: collectionFilter,
-                    onLearnField: learnField,
-                    onReview: openReview,
+                  categoryTab(0, ContentArea.learn),
+                  categoryTab(1, ContentArea.vocabulary),
+                  rootPage(
+                    2,
+                    TravelToolsHome(
+                      onInterpreter: () => open(InterpreterPage(voice: voice)),
+                      onEmergency: () => open(EmergencyPage(voice: voice)),
+                      onSigns: () => selectTab(3),
+                      onLearn: () => selectTab(0),
+                      onCategory: learnCategory,
+                    ),
                   ),
-                  HomeDashboard(
-                    path: path,
-                    voice: voice,
-                    onContinue: continueLearning,
-                    onVocabulary: () {
-                      collectionFilter.select(path.fieldId, onlyLearned: true);
-                      selectTab(1);
-                    },
-                    onReview: openReview,
-                  ),
-                  InterpreterPage(
-                    voice: voice,
-                    embedded: true,
-                    active: tab == 3,
-                  ),
-                  my(),
+                  categoryTab(3, ContentArea.signs),
+                  rootPage(4, settings()),
                 ],
               ),
             ),
@@ -401,10 +544,10 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                         LText(
                           [
                             UiMessages.m474,
-                            UiMessages.m475,
+                            'Vocabulary',
                             UiMessages.m478,
-                            UiMessages.m317,
-                            UiMessages.m476,
+                            'Signs',
+                            'Settings',
                           ][tab],
                           style: Theme.of(c).textTheme.labelLarge,
                         ),
@@ -428,7 +571,7 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                             selectedIcon: const Icon(
                               Icons.collections_bookmark_rounded,
                             ),
-                            label: ui(context, UiMessages.m475),
+                            label: ui(context, 'Vocabulary'),
                           ),
                           NavigationDestination(
                             icon: AnimatedContainer(
@@ -457,14 +600,16 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
                             label: ui(context, UiMessages.m478),
                           ),
                           NavigationDestination(
-                            icon: const Icon(Icons.translate_outlined),
-                            selectedIcon: const Icon(Icons.translate_rounded),
-                            label: ui(context, UiMessages.m317),
+                            icon: const Icon(Icons.photo_library_outlined),
+                            selectedIcon: const Icon(
+                              Icons.photo_library_rounded,
+                            ),
+                            label: ui(context, 'Signs'),
                           ),
                           NavigationDestination(
-                            icon: const Icon(Icons.person_outline_rounded),
-                            selectedIcon: const Icon(Icons.person_rounded),
-                            label: ui(context, UiMessages.m476),
+                            icon: const Icon(Icons.settings_outlined),
+                            selectedIcon: const Icon(Icons.settings_rounded),
+                            label: ui(context, 'Settings'),
                           ),
                         ],
                       ),

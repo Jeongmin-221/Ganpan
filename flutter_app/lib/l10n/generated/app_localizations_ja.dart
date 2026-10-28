@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2081,4 +2082,224 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
+
+  @override
+  String get tVocabulary => '単語帳';
+
+  @override
+  String get tDirections => '道案内';
+
+  @override
+  String get tRestaurantDescription => '注文してメニューを理解しましょう。';
+
+  @override
+  String get tCafeDescription => 'カフェで一息つきましょう。';
+
+  @override
+  String get tTransportDescription => '公共交通を利用し、出口を探しましょう。';
+
+  @override
+  String get tShoppingDescription => 'お店を探して買い物をしましょう。';
+
+  @override
+  String get tStayDescription => 'チェックインして部屋について聞きましょう。';
+
+  @override
+  String get tDirectionsDescription => '入口、出口、近くの場所を探しましょう。';
+
+  @override
+  String get tSightseeingDescription => '観光や写真撮影の表現を学びましょう。';
+
+  @override
+  String get tEverydayDescription => 'あいさつや助けを求める表現を学びましょう。';
+
+  @override
+  String get tLearnIntro => '場面を選んで、読んで、聞いて理解しましょう。';
+
+  @override
+  String get tVocabularyIntro => '旅行で必要な単語を探しましょう。';
+
+  @override
+  String get tSignsIntro => '旅行の場面ごとに看板を見ましょう。';
+
+  @override
+  String get tKoreanForTrip => '旅の韓国語';
+
+  @override
+  String tCategoryCounts(String p0, String p1) {
+    return '単語$p0個 · 看板$p1個';
+  }
+
+  @override
+  String tSignCount(String p0) {
+    return '看板$p0個';
+  }
+
+  @override
+  String get tEmptyTitle => 'まだコンテンツがありません';
+
+  @override
+  String get tCategoryMissing => 'このカテゴリーが見つかりません。';
+
+  @override
+  String get tContentMissing => 'コンテンツを表示できません';
+
+  @override
+  String get tSearchSigns => '看板を検索';
+
+  @override
+  String get tSearchWords => '単語を検索';
+
+  @override
+  String get tSearchEmpty => 'このカテゴリーで別の言葉を検索してください。';
+
+  @override
+  String get tSignsEmpty => 'このカテゴリーの看板画像はまだありません。単語や文は学べます。';
+
+  @override
+  String get tWordsEmpty => 'このカテゴリーの単語はまだありません。';
+
+  @override
+  String get tSentencesEmpty => 'このカテゴリーの文はまだありません。';
+
+  @override
+  String get tConversationEmpty => 'このカテゴリーの会話はまだありません。';
+
+  @override
+  String get tWordDetails => '単語の詳細';
+
+  @override
+  String get tWordMissing => 'この単語が見つかりません。';
+
+  @override
+  String get tExampleSentence => '例文';
+
+  @override
+  String get tMarkedLearned => '学習済みにしました';
+
+  @override
+  String get tMarkLearned => '学習済みにする';
+
+  @override
+  String get tSignDetails => '看板の詳細';
+
+  @override
+  String get tSignMissing => 'このカテゴリーにはこの看板がありません。';
+
+  @override
+  String get tLearnSign => 'この看板を学ぶ';
+
+  @override
+  String get tSentences => '短い文';
+
+  @override
+  String get tConversation => '会話';
+
+  @override
+  String get tSampleDialogue => '学習用の会話例';
+
+  @override
+  String get tPreviousStep => '前のステップ';
+
+  @override
+  String get tStaff => 'スタッフ';
+
+  @override
+  String get tTraveler => '旅行者';
+
+  @override
+  String get tLocal => '地元の人';
+
+  @override
+  String get tOrderingToGo => '持ち帰りの注文';
+
+  @override
+  String get tEatHere => '店内でお召し上がりですか？';
+
+  @override
+  String get tOrderingCoffee => 'コーヒーの注文';
+
+  @override
+  String get tWhatWouldYouLike => '何になさいますか？';
+
+  @override
+  String get tFindingExit => '出口を探す';
+
+  @override
+  String get tOverThere => 'あちらです。';
+
+  @override
+  String get tPayingShop => 'お店での支払い';
+
+  @override
+  String get tWouldPayCard => 'カードでお支払いですか？';
+
+  @override
+  String get tCheckingIn => 'チェックイン';
+
+  @override
+  String get tHaveReservation => 'ご予約はありますか？';
+
+  @override
+  String get tAskingDirections => '道を尋ねる';
+
+  @override
+  String get tAskingPhoto => '写真撮影の許可を尋ねる';
+
+  @override
+  String get tYesFine => 'はい、大丈夫です。';
+
+  @override
+  String get tSimpleGreeting => '簡単なあいさつ';
+
+  @override
+  String get tTravelHero => '韓国を旅する準備はできましたか？';
+
+  @override
+  String get tTravelHeroBody => '旅のツールと役立つ韓国語を、すぐ手元に。';
+
+  @override
+  String get tInterpreterSubtitle => '韓国語 ↔ 英語 · 音声と文字';
+
+  @override
+  String get tCameraComing => 'カメラ · 準備中';
+
+  @override
+  String get tCameraUnavailable => '撮影と看板認識はまだ利用できません。';
+
+  @override
+  String get tEmergencyHint => '連絡先と緊急表現を確認。ダイヤル画面を開く前に確認します。';
+
+  @override
+  String get tLearnShortcutTitle => '旅に役立つ韓国語';
+
+  @override
+  String get tExploreCategories => '学習カテゴリーを見る';
+
+  @override
+  String get tCamera => 'カメラ';
+
+  @override
+  String get tCameraAlternative => '収録された看板の例を見るか、通訳に韓国語を入力してください。';
+
+  @override
+  String get tBrowseSigns => '看板を見る';
+
+  @override
+  String get tStagePractice => 'ステージ練習';
+
+  @override
+  String get tCollection => '学習コレクション';
+
+  @override
+  String get tSavedPractice => '保存した翻訳と練習';
+
+  @override
+  String get tSettingsHint => '旅に合わせてGanpanを設定しましょう。';
+
+  @override
+  String get tHistory => '学習履歴';
+
+  @override
+  String get tDashboard => '学習ダッシュボード';
 }

@@ -33,13 +33,13 @@ void main() {
       expect(DashboardFacts(s).vocabulary, isEmpty);
       await s.learning.mark('coffee', 'known');
       await s.learning.mark('exit', 'known');
-      expect(DashboardFacts(s).vocabulary.single.id, 'coffee');
+      expect(DashboardFacts(s).vocabulary.single.ko, '커피');
       await pass(s);
       expect(DashboardFacts(s).progress, .2);
       expect(DashboardFacts(s).current.id, 'food:word');
       await s.selectField('transport');
       expect(DashboardFacts(s).completed, 0);
-      expect(DashboardFacts(s).vocabulary.single.id, 'exit');
+      expect(DashboardFacts(s).vocabulary.single.ko, '출구');
     },
   );
   test(

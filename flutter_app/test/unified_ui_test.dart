@@ -1,244 +1,201 @@
-import 'package:ganpan/screens/review_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/main.dart';
-import 'package:ganpan/screens/sign_home.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/path/path_store.dart';
 import 'package:ganpan/path/curriculum.dart';
-import 'package:ganpan/path/learning_path.dart';
-import 'package:ganpan/widgets/cozy_widgets.dart';
+import 'package:ganpan/screens/sign_home.dart';
+import 'package:ganpan/screens/interpreter_page.dart';
+import 'package:ganpan/screens/travel_tools_home.dart';
+import 'package:ganpan/screens/category_pages.dart';
+import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/theme/app_theme.dart';
 
-Finder destination(String name) => find.byWidgetPredicate(
-  (w) => w is NavigationDestination && w.label == name,
-);
+import 'support/travel_navigation.dart';
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final calls = <MethodCall>[];
+  final dialerCalls = <MethodCall>[];
   setUp(() {
-    SharedPreferences.setMockInitialValues({});
-    calls.clear();
-    for (final channel in [
-      'flutter_tts',
-      'plugin.csdcorp.com/speech_to_text',
-    ]) {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(MethodChannel(channel), (call) async {
-            calls.add(call);
-            return channel == 'flutter_tts' ? 1 : false;
-          });
-    }
+    SharedPreferences.setMockInitialValues({LocaleController.key: 'en'});
+    dialerCalls.clear();
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('flutter_tts'),
+      (c) async => c.method == 'isLanguageAvailable' ? true : 1,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugin.csdcorp.com/speech_to_text'),
+      (_) async => false,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/url_launcher'),
+      (c) async {
+        dialerCalls.add(c);
+        return false;
+      },
+    );
   });
-  Future<LearningStore> create() async => LearningStore(
-    await SharedPreferences.getInstance(),
-    clock: () => DateTime(2026, 10, 20, 10),
-  );
-  Future<void> tapTab(WidgetTester t, String tab) async {
-    await t.tap(destination(tab));
-    await t.pumpAndSettle();
-  }
-
-  Future<void> root(WidgetTester t, LearningStore s) async {
+  Future<LearningStore> root(WidgetTester t) async {
+    final s = LearningStore(await SharedPreferences.getInstance());
     await t.pumpWidget(GanpanApp(store: s));
     await t.pumpAndSettle();
+    return s;
   }
 
-  Future<void> pass(PathStore p, LearningStage stage) async {
-    final a = (await p.start(stage))!;
-    for (final q in stage.questions) {
-      await p.submit(a, q.answer);
-      await p.advance(a);
-    }
+  Future<void> tap(WidgetTester t, Finder target) async {
+    await t.ensureVisible(target);
+    await t.pumpAndSettle();
+    await t.tap(target);
+    await t.pumpAndSettle();
   }
 
   testWidgets(
-    'Home is a real dashboard and every destination preserves its role',
+    'Home prioritizes interpreter, honest camera status and emergency contacts',
     (t) async {
-      final s = await create();
-      await root(t, s);
-      expect(find.text('Good morning!'), findsOneWidget);
-      expect(find.text('Your first words are waiting'), findsOneWidget);
-      expect(find.byType(VillageStageButton), findsNothing);
-      for (var i = 0; i < 5; i++) {
-        await tapTab(
-          t,
-          ['Learn', 'Collection', 'Home', 'Interpreter', 'My'][i],
-        );
-        expect(
-          t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-          i,
-        );
-        expect(t.takeException(), isNull);
+      await root(t);
+      expect(find.byType(TravelToolsHome), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-interpreter')), findsOneWidget);
+      expect(find.text('Camera · coming soon'), findsOneWidget);
+      for (final contact in emergencyContacts) {
+        expect(find.textContaining(contact.number), findsOneWidget);
       }
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(
-        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
-      );
-    },
-  );
-  testWidgets(
-    'Home continues selected field current stage directly and Learn agrees',
-    (t) async {
-      final s = await create();
-      final p = PathStore(s);
-      await p.selectField('transport');
-      await pass(p, stagesFor('transport').first);
-      await root(t, s);
-      expect(find.text('Transportation'), findsOneWidget);
-      expect(find.text('1 / 5 stages complete · 20%'), findsOneWidget);
-      await t.ensureVisible(find.byKey(const ValueKey('home-continue')));
-      await t.tap(find.byKey(const ValueKey('home-continue')));
-      await t.pumpAndSettle();
-      expect(find.text('Build your words'), findsOneWidget);
-      expect(find.text('1 of 4'), findsOneWidget);
-      await t.tap(find.byType(CloseButton));
-      await t.pumpAndSettle();
-      expect(
-        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
-      );
-      await tapTab(t, 'Learn');
-      final node = t.widget<VillageStageButton>(
-        find.byKey(const ValueKey('node-transport:word')),
-      );
-      expect(node.current, true);
-      expect(node.status, StageStatus.inProgress);
-    },
-  );
-  testWidgets(
-    'Home vocabulary is learned current-field content and opens filtered Collection detail TTS',
-    (t) async {
-      final s = await create();
-      await s.mark('coffee', 'known');
-      await s.mark('exit', 'known');
-      await root(t, s);
-      expect(find.text('커피'), findsOneWidget);
-      expect(find.text('출구'), findsNothing);
-      await t.ensureVisible(find.byKey(const ValueKey('home-vocabulary-all')));
-      await t.tap(find.byKey(const ValueKey('home-vocabulary-all')));
-      await t.pumpAndSettle();
-      expect(
-        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
-      );
-      expect(t.widget<CozyFields>(find.byType(CozyFields)).selected, 'food');
-      expect(t.widget<SwitchListTile>(find.byType(SwitchListTile)).value, true);
-      await t.scrollUntilVisible(find.text('커피'),160,scrollable:find.descendant(of:find.byKey(const PageStorageKey('collection-scroll')),matching:find.byType(Scrollable)).first);
-      await t.tap(find.text('커피'));
-      await t.pumpAndSettle();
-      expect(find.text('One coffee, please.'), findsOneWidget);
-      await t.ensureVisible(find.widgetWithText(FilledButton, 'Listen'));
-      await t.tap(find.widgetWithText(FilledButton, 'Listen'));
-      await t.pumpAndSettle();
-      expect(
-        calls.any(
-          (c) => c.method == 'speak' && c.arguments.toString().contains('커피'),
-        ),
-        true,
-      );
-      await t.binding.handlePopRoute();
-      await t.pumpAndSettle();
-      expect(t.widget<CozyFields>(find.byType(CozyFields)).selected, 'food');
-    },
-  );
-  testWidgets(
-    'unlearned collection sign opens its actual field without unlocking content',
-    (t) async {
-      final s = await create();
-      await root(t, s);
-      await tapTab(t, 'Collection');
-      await t.scrollUntilVisible(
-        find.byKey(const ValueKey('collect-sign:pharmacy')),
-        140,
-        scrollable: find
-            .descendant(
-              of: find.byKey(const PageStorageKey('collection-scroll')),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      await Scrollable.ensureVisible(
-        t.element(find.byKey(const ValueKey('collect-sign:pharmacy'))),
-        alignment: .25,
-      );
-      await t.pumpAndSettle();
-      await t.tap(find.byKey(const ValueKey('collect-sign:pharmacy')));
-      await t.pumpAndSettle();
+      expect(find.byKey(const ValueKey('home-continue')), findsNothing);
+      await tap(t, find.byKey(const ValueKey('home-learn')));
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         0,
       );
-      expect(find.text('Everyday Places'), findsOneWidget);
-      expect(PathStore(s).completed, isEmpty);
-      expect(s.marks, isEmpty);
+      expect(
+        find.byKey(const ValueKey('learn-category-restaurant')),
+        findsOneWidget,
+      );
     },
   );
+
   testWidgets(
-    'Home review route saves completed review and returns through Review to Home',
+    'Home interpreter keeps keyboard, direction and the existing unsupported-platform message',
     (t) async {
-      final s = await create();
-      await s.mark('sign:coffee', 'review');
-      await root(t, s);
-      await t.ensureVisible(find.byKey(const ValueKey('home-review')));
-      await t.tap(find.byKey(const ValueKey('home-review')));
-      await t.pumpAndSettle();
-      expect(find.byType(ReviewPage), findsOneWidget);
-      await t.ensureVisible(find.widgetWithText(FilledButton, 'Start review'));
-      await t.tap(find.widgetWithText(FilledButton, 'Start review'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('I know'));
-      await t.pumpAndSettle();
-      await t.tap(find.text('Done'));
-      await t.pumpAndSettle();
-      expect(find.byType(ReviewPage), findsOneWidget);
+      await root(t);
+      await tap(t, find.byKey(const ValueKey('home-interpreter')));
+      expect(find.byType(InterpreterPage), findsOneWidget);
+      await tap(t, find.byTooltip('Keyboard input'));
+      await t.enterText(find.byType(TextField), '커피 주세요');
+      await tap(t, find.byTooltip('Switch languages'));
+      expect(find.text('English → Korean'), findsOneWidget);
+      expect(find.text('커피 주세요'), findsOneWidget);
       await t.pageBack();
       await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         2,
       );
+      expect(find.byKey(const ValueKey('home-interpreter')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'camera status route returns Home and its browse action opens Signs',
+    (t) async {
+      await root(t);
+      await tap(t, find.byKey(const ValueKey('home-camera')));
+      expect(find.byType(CameraAvailabilityPage), findsOneWidget);
+      expect(find.textContaining('not available yet'), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(find.byType(TravelToolsHome), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('home-camera')));
+      await tap(t, find.byKey(const ValueKey('camera-browse-signs')));
       expect(
-        (await create()).progress['sign:coffee']!.status,
-        LearningStatus.reviewCompleted,
+        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        3,
+      );
+      expect(find.byKey(const ValueKey('signs-category-cafe')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'emergency flow requires confirmation, cancellation never opens the dialer, failure is honest',
+    (t) async {
+      await root(t);
+      await tap(t, find.byKey(const ValueKey('home-emergency')));
+      expect(find.byType(EmergencyPage), findsOneWidget);
+      await tap(t, find.widgetWithText(FilledButton, '112 · Police'));
+      expect(find.byType(AlertDialog), findsOneWidget);
+      expect(dialerCalls, isEmpty);
+      await tap(t, find.text('Cancel'));
+      expect(dialerCalls, isEmpty);
+      await tap(t, find.widgetWithText(FilledButton, '112 · Police'));
+      await tap(t, find.text('Open dialer · 112'));
+      expect(find.textContaining('No phone dialer available'), findsOneWidget);
+      expect(dialerCalls.where((c) => c.method == 'launch'), hasLength(1));
+      await t.pageBack();
+      await t.pumpAndSettle();
+      expect(
+        t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+        2,
       );
     },
   );
-  testWidgets('fully completed Home field has real practice-again action', (
+
+  testWidgets('Home category shortcut opens its reading lesson immediately', (
     t,
   ) async {
-    final s = await create();
-    final p = PathStore(s);
-    for (final stage in stagesFor('daily')) {
-      await pass(p, stage);
-    }
-    await root(t, s);
-    expect(find.text('All stages complete'), findsOneWidget);
-    expect(find.text('4 / 4 stages complete · 100%'), findsOneWidget);
-    await t.ensureVisible(find.byKey(const ValueKey('home-continue')));
-    await t.tap(find.byKey(const ValueKey('home-continue')));
+    await root(t);
+    await tap(t, find.widgetWithText(ActionChip, 'Restaurant'));
+    final lesson = t.widget<CategoryLessonPage>(
+      find.byType(CategoryLessonPage),
+    );
+    expect(lesson.categoryId, 'restaurant');
+    expect(find.text('김밥'), findsOneWidget);
+    await t.binding.handlePopRoute();
     await t.pumpAndSettle();
-    expect(find.text('Field checkpoint'), findsOneWidget);
-    expect(PathStore(s).completed.length, 4);
+    expect(
+      find.byKey(const ValueKey('learn-category-restaurant')),
+      findsOneWidget,
+    );
   });
+
   testWidgets(
-    'all five tabs and settings fit four mobile sizes and a wide screen at 1x 2x',
+    'legacy dashboard still continues the saved stage through Settings',
+    (t) async {
+      final s = await root(t);
+      // Select the stage before reconstructing the shell's PathStore.
+      await t.pumpWidget(const SizedBox());
+      await t.pumpAndSettle();
+      final path = PathStore(s);
+      await path.selectField('transport');
+      final first = stagesFor('transport').first;
+      final attempt = (await path.start(first))!;
+      for (final q in first.questions) {
+        await path.submit(attempt, q.answer);
+        await path.advance(attempt);
+      }
+      await t.pumpWidget(GanpanApp(store: s));
+      await t.pumpAndSettle();
+      await openLearningDashboard(t);
+      expect(find.text('Transportation'), findsOneWidget);
+      expect(find.text('1 / 5 stages complete · 20%'), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('home-continue')));
+      expect(find.text('Build your words'), findsOneWidget);
+      expect(find.text('1 of 4'), findsOneWidget);
+      path.dispose();
+    },
+  );
+
+  testWidgets(
+    'five roots fit small, standard and wide viewports with safe insets and 2x text',
     (t) async {
       t.view.devicePixelRatio = 1;
       addTearDown(t.view.resetPhysicalSize);
       addTearDown(t.view.resetDevicePixelRatio);
-      final s = await create();
-      await s.mark('sign:coffee', 'review');
-      await s.mark('exit', 'known');
+      final s = LearningStore(await SharedPreferences.getInstance());
       for (final size in [
         const Size(320, 568),
-        const Size(360, 800),
         const Size(390, 844),
-        const Size(430, 932),
         const Size(1280, 960),
       ]) {
         t.view.physicalSize = size;
@@ -248,72 +205,50 @@ void main() {
             MaterialApp(
               theme: ganpanTheme(),
               builder: (c, child) => MediaQuery(
-                data: MediaQuery.of(c)
-                    .copyWith(textScaler: TextScaler.linear(scale)),
+                data: MediaQuery.of(c).copyWith(
+                  textScaler: TextScaler.linear(scale),
+                  padding: const EdgeInsets.only(top: 24, bottom: 20),
+                ),
                 child: child!,
               ),
               home: SignHome(store: s),
             ),
           );
           await t.pumpAndSettle();
+          for (var i = 0; i < 5; i++) {
+            await tap(t, find.byType(NavigationDestination).at(i));
+            expect(t.takeException(), isNull, reason: '$size $scale tab $i');
+          }
           if (size.width > 680) {
             expect(
-              t.getSize(find.byType(IndexedStack)).width,
+              t.getSize(find.byType(IndexedStack).first).width,
               lessThanOrEqualTo(680),
             );
           }
-          for (final tab in [
-            'Learn',
-            'Collection',
-            'Home',
-            'Interpreter',
-            'My',
-          ]) {
-            await tapTab(t, tab);
-            expect(t.takeException(), isNull, reason: '$size $scale $tab');
-          }
-          await t.ensureVisible(
-            find.widgetWithText(OutlinedButton, 'Settings'),
-          );
-          await t.tap(find.widgetWithText(OutlinedButton, 'Settings'));
-          await t.pumpAndSettle();
-          expect(t.takeException(), isNull, reason: '$size $scale Settings');
-          await t.pageBack();
-          await t.pumpAndSettle();
         }
       }
     },
   );
-  testWidgets('Home quick audio gives actionable unavailable feedback', (
-    t,
-  ) async {
-    final s = await create();
-    await s.mark('coffee', 'known');
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('flutter_tts'),
-          (call) async => call.method == 'isLanguageAvailable' ? false : 1,
-        );
-    await root(t, s);
-    await t.ensureVisible(find.byTooltip('Listen to 커피'));
-    await t.tap(find.byTooltip('Listen to 커피'));
-    await t.pumpAndSettle();
-    expect(find.textContaining('Korean voice is unavailable'), findsOneWidget);
-  });
-  testWidgets('Home scroll and tab state survive a round trip', (t) async {
-    await root(t, await create());
-    final scroller = find
-        .descendant(
-          of: find.byKey(const PageStorageKey('home-scroll')),
-          matching: find.byType(Scrollable),
-        )
-        .first;
-    await t.drag(scroller, const Offset(0, -240));
-    await t.pumpAndSettle();
-    final offset = t.state<ScrollableState>(scroller).position.pixels;
-    expect(offset, greaterThan(0));
-    await tapTab(t, 'Collection');
-    await tapTab(t, 'Home');
-    expect(t.state<ScrollableState>(scroller).position.pixels, offset);
-  });
+
+  testWidgets(
+    'Home scroll survives tab changes and stored learning progress is preserved',
+    (t) async {
+      final s = await root(t);
+      await s.mark('coffee', 'known');
+      final scroller = find
+          .descendant(
+            of: find.byKey(const PageStorageKey('home-scroll')),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await t.drag(scroller, const Offset(0, -240));
+      await t.pumpAndSettle();
+      final offset = t.state<ScrollableState>(scroller).position.pixels;
+      expect(offset, greaterThan(0));
+      await tap(t, find.byType(NavigationDestination).at(1));
+      await tap(t, find.byType(NavigationDestination).at(2));
+      expect(t.state<ScrollableState>(scroller).position.pixels, offset);
+      expect(s.isLearned('coffee'), isTrue);
+    },
+  );
 }

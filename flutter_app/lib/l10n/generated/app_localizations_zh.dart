@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2074,4 +2075,224 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cMachineNote => '机器翻译可能有误。';
+
+  @override
+  String get tVocabulary => '单词本';
+
+  @override
+  String get tDirections => '问路';
+
+  @override
+  String get tRestaurantDescription => '点餐并看懂菜单。';
+
+  @override
+  String get tCafeDescription => '喝杯咖啡休息一下。';
+
+  @override
+  String get tTransportDescription => '乘坐公共交通并找到出口。';
+
+  @override
+  String get tShoppingDescription => '找到商店并购买必需品。';
+
+  @override
+  String get tStayDescription => '办理入住并询问房间情况。';
+
+  @override
+  String get tDirectionsDescription => '寻找入口、出口和附近的地点。';
+
+  @override
+  String get tSightseeingDescription => '游览并在拍照前征求同意。';
+
+  @override
+  String get tEverydayDescription => '打招呼并寻求帮助。';
+
+  @override
+  String get tLearnIntro => '选择场景，阅读、聆听并理解。';
+
+  @override
+  String get tVocabularyIntro => '查找旅途中需要的单词。';
+
+  @override
+  String get tSignsIntro => '按旅行场景浏览招牌。';
+
+  @override
+  String get tKoreanForTrip => '旅行韩语';
+
+  @override
+  String tCategoryCounts(String p0, String p1) {
+    return '$p0个单词 · $p1个招牌';
+  }
+
+  @override
+  String tSignCount(String p0) {
+    return '$p0个招牌';
+  }
+
+  @override
+  String get tEmptyTitle => '暂无内容';
+
+  @override
+  String get tCategoryMissing => '找不到此分类。';
+
+  @override
+  String get tContentMissing => '内容不可用';
+
+  @override
+  String get tSearchSigns => '搜索招牌';
+
+  @override
+  String get tSearchWords => '搜索单词';
+
+  @override
+  String get tSearchEmpty => '请在此分类中尝试其他关键词。';
+
+  @override
+  String get tSignsEmpty => '此分类暂无招牌图片，仍可学习单词和句子。';
+
+  @override
+  String get tWordsEmpty => '此分类暂无单词。';
+
+  @override
+  String get tSentencesEmpty => '此分类暂无句子。';
+
+  @override
+  String get tConversationEmpty => '此分类暂无对话。';
+
+  @override
+  String get tWordDetails => '单词详情';
+
+  @override
+  String get tWordMissing => '找不到此单词。';
+
+  @override
+  String get tExampleSentence => '例句';
+
+  @override
+  String get tMarkedLearned => '已标记为掌握';
+
+  @override
+  String get tMarkLearned => '标记为掌握';
+
+  @override
+  String get tSignDetails => '招牌详情';
+
+  @override
+  String get tSignMissing => '此分类中没有这个招牌。';
+
+  @override
+  String get tLearnSign => '学习此招牌';
+
+  @override
+  String get tSentences => '句子';
+
+  @override
+  String get tConversation => '对话';
+
+  @override
+  String get tSampleDialogue => '学习示例对话';
+
+  @override
+  String get tPreviousStep => '上一步';
+
+  @override
+  String get tStaff => '店员';
+
+  @override
+  String get tTraveler => '旅客';
+
+  @override
+  String get tLocal => '当地人';
+
+  @override
+  String get tOrderingToGo => '打包点餐';
+
+  @override
+  String get tEatHere => '您在这里用餐吗？';
+
+  @override
+  String get tOrderingCoffee => '点咖啡';
+
+  @override
+  String get tWhatWouldYouLike => '您需要什么？';
+
+  @override
+  String get tFindingExit => '寻找出口';
+
+  @override
+  String get tOverThere => '在那边。';
+
+  @override
+  String get tPayingShop => '在商店结账';
+
+  @override
+  String get tWouldPayCard => '您要刷卡吗？';
+
+  @override
+  String get tCheckingIn => '办理入住';
+
+  @override
+  String get tHaveReservation => '您有预约吗？';
+
+  @override
+  String get tAskingDirections => '问路';
+
+  @override
+  String get tAskingPhoto => '询问是否可以拍照';
+
+  @override
+  String get tYesFine => '好的，可以。';
+
+  @override
+  String get tSimpleGreeting => '简单问候';
+
+  @override
+  String get tTravelHero => '准备好探索韩国了吗？';
+
+  @override
+  String get tTravelHeroBody => '旅行工具和实用韩语，随手可用。';
+
+  @override
+  String get tInterpreterSubtitle => '韩语 ↔ 英语 · 语音与文字';
+
+  @override
+  String get tCameraComing => '相机 · 敬请期待';
+
+  @override
+  String get tCameraUnavailable => '拍照和招牌识别功能尚未开放。';
+
+  @override
+  String get tEmergencyHint => '查看号码和紧急用语。打开拨号器前需确认。';
+
+  @override
+  String get tLearnShortcutTitle => '旅途中的一点韩语';
+
+  @override
+  String get tExploreCategories => '浏览学习分类';
+
+  @override
+  String get tCamera => '相机';
+
+  @override
+  String get tCameraAlternative => '浏览内置招牌示例，或在翻译器中输入韩语。';
+
+  @override
+  String get tBrowseSigns => '浏览招牌';
+
+  @override
+  String get tStagePractice => '关卡练习';
+
+  @override
+  String get tCollection => '学习收藏';
+
+  @override
+  String get tSavedPractice => '已存翻译与练习';
+
+  @override
+  String get tSettingsHint => '按您的旅行需求设置Ganpan。';
+
+  @override
+  String get tHistory => '学习记录';
+
+  @override
+  String get tDashboard => '学习概览';
 }

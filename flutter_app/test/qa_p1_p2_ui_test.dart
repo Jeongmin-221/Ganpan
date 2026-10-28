@@ -101,9 +101,12 @@ void main() {
       addTearDown(t.view.resetViewPadding);
       final store = LearningStore(await SharedPreferences.getInstance());
       final voice = ConversationVoice();
+      for (final card in signCards.take(3)) {
+        await store.mark(card.id, 'known');
+      }
       final quiz = await store.beginQuiz(
         signCards.take(3).toList(),
-        'Saved QA quiz',
+        'QA session',
       );
       await store.answerQuiz(quiz.id, quiz.ids.first);
       await store.nextQuiz(quiz.id);
@@ -115,9 +118,8 @@ void main() {
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           builder: (context, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(textScaler: TextScaler.linear(1.8)),
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: TextScaler.linear(1.8)),
             child: child!,
           ),
           home: Scaffold(
@@ -130,8 +132,12 @@ void main() {
       await t.tap(find.text(l.m247));
       await t.pumpAndSettle();
       for (var visit = 0; visit < 2; visit++) {
-        await t.ensureVisible(find.text('Saved QA quiz'));
-        await t.tap(find.text('Saved QA quiz'));
+        await t.scrollUntilVisible(
+          find.text('QA session'),
+          120,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await t.tap(find.text('QA session'));
         await t.pumpAndSettle();
         expect(t.widget<QuizPage>(find.byType(QuizPage)).sessionId, quiz.id);
         expect(quiz.index, 1);
@@ -141,7 +147,7 @@ void main() {
         final footer = find.text(l.m423);
         expect(t.getRect(footer).bottom, lessThanOrEqualTo(844 - 48));
         expect(t.takeException(), isNull);
-        await t.pageBack();
+        await t.tap(find.byType(BackButton));
         await t.pumpAndSettle();
       }
       await t.pumpWidget(const SizedBox());

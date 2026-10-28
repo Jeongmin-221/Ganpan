@@ -447,6 +447,10 @@ void main() {
     await s.mark('coffee', 'known');
     await t.pumpWidget(GanpanApp(store: s));
     await t.pumpAndSettle();
+    await t.tap(find.byType(NavigationDestination).at(1));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const ValueKey('vocabulary-category-cafe')));
+    await t.pumpAndSettle();
     await t.ensureVisible(find.byTooltip('Listen to 커피'));
     await t.tap(find.byTooltip('Listen to 커피'));
     await t.pumpAndSettle();

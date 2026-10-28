@@ -7,6 +7,22 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../voice_service.dart';
 
+// Shared with the travel hub; the confirmation and dialer flow stay here.
+const emergencyContacts = [
+  (
+    number: '112',
+    label: UiMessages.m276,
+    caption: UiMessages.x08c0455146,
+    icon: Icons.local_police_outlined,
+  ),
+  (
+    number: '119',
+    label: UiMessages.m277,
+    caption: UiMessages.x9457b51248,
+    icon: Icons.emergency_outlined,
+  ),
+];
+
 class EmergencyPage extends StatelessWidget {
   final VoiceService voice;
   const EmergencyPage({super.key, required this.voice});
@@ -86,23 +102,18 @@ class EmergencyPage extends StatelessWidget {
               gap(),
               const LText(UiMessages.m275),
               gap(24),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xffbd4238),
+              for (final contact in emergencyContacts) ...[
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: const Color(0xffbd4238),
+                  ),
+                  onPressed: () =>
+                      confirm(context, contact.number, contact.label),
+                  icon: Icon(contact.icon),
+                  label: LText(contact.caption),
                 ),
-                onPressed: () => confirm(context, '112', UiMessages.m276),
-                icon: const Icon(Icons.local_police_outlined),
-                label: const LText(UiMessages.x08c0455146),
-              ),
-              gap(),
-              FilledButton.icon(
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xffbd4238),
-                ),
-                onPressed: () => confirm(context, '119', UiMessages.m277),
-                icon: const Icon(Icons.emergency_outlined),
-                label: const LText(UiMessages.x9457b51248),
-              ),
+                gap(),
+              ],
               heading(UiMessages.m278),
               ...const [
                 ('도와주세요.', UiMessages.m279),

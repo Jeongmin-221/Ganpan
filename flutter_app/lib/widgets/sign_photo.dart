@@ -19,6 +19,19 @@ class SignPhoto extends StatelessWidget {
     this.fit = BoxFit.contain,
     this.alignment = Alignment.center,
   });
+  Widget fallback() => ColoredBox(
+    color: const Color(0xffeaf3fb),
+    child: Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.broken_image_outlined),
+          const LText(UiMessages.m563),
+          LText(card.ko, style: const TextStyle(fontSize: 30)),
+        ],
+      ),
+    ),
+  );
   @override
   Widget build(BuildContext context) => SizedBox(
     height: height,
@@ -27,29 +40,20 @@ class SignPhoto extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         const ColoredBox(color: Color(0xffe4ebf2)),
-        Image.asset(
-          card.image!,
-          fit: fit,
-          alignment: alignment,
-          cacheWidth: 768,
-          semanticLabel: ui(
-            context,
-            'AI sign example. Korean text: ${card.ko}',
-          ),
-          errorBuilder: (_, error, stack) => ColoredBox(
-            color: const Color(0xffeaf3fb),
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Icon(Icons.broken_image_outlined),
-                  const LText(UiMessages.m563),
-                  LText(card.ko, style: const TextStyle(fontSize: 30)),
-                ],
-              ),
+        if (card.image == null || card.image!.isEmpty)
+          fallback()
+        else
+          Image.asset(
+            card.image!,
+            fit: fit,
+            alignment: alignment,
+            cacheWidth: 768,
+            semanticLabel: ui(
+              context,
+              'AI sign example. Korean text: ${card.ko}',
             ),
+            errorBuilder: (_, error, stack) => fallback(),
           ),
-        ),
         if (label)
           Positioned(
             right: 10,

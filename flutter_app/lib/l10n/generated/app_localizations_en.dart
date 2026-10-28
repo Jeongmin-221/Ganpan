@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -2136,4 +2137,230 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cMachineNote => 'Machine translation may contain mistakes.';
+
+  @override
+  String get tVocabulary => 'Vocabulary';
+
+  @override
+  String get tDirections => 'Directions';
+
+  @override
+  String get tRestaurantDescription => 'Order food and understand the menu.';
+
+  @override
+  String get tCafeDescription => 'Take a coffee break.';
+
+  @override
+  String get tTransportDescription => 'Use public transport and find an exit.';
+
+  @override
+  String get tShoppingDescription => 'Find shops and pay for essentials.';
+
+  @override
+  String get tStayDescription => 'Check in and ask about your room.';
+
+  @override
+  String get tDirectionsDescription =>
+      'Find entrances, exits and nearby places.';
+
+  @override
+  String get tSightseeingDescription => 'Explore and ask before taking photos.';
+
+  @override
+  String get tEverydayDescription => 'Greet people and ask for help.';
+
+  @override
+  String get tLearnIntro => 'Choose a situation. Read, listen and understand.';
+
+  @override
+  String get tVocabularyIntro => 'Find the words you need for your trip.';
+
+  @override
+  String get tSignsIntro => 'Explore signs by travel situation.';
+
+  @override
+  String get tKoreanForTrip => 'Korean for your trip';
+
+  @override
+  String tCategoryCounts(String p0, String p1) {
+    return '$p0 words · $p1 signs';
+  }
+
+  @override
+  String tSignCount(String p0) {
+    return '$p0 signs';
+  }
+
+  @override
+  String get tEmptyTitle => 'Nothing here yet';
+
+  @override
+  String get tCategoryMissing => 'This category could not be found.';
+
+  @override
+  String get tContentMissing => 'Content unavailable';
+
+  @override
+  String get tSearchSigns => 'Search signs';
+
+  @override
+  String get tSearchWords => 'Search words';
+
+  @override
+  String get tSearchEmpty => 'Try another search in this category.';
+
+  @override
+  String get tSignsEmpty =>
+      'No sign images in this category yet. You can still explore its words and sentences.';
+
+  @override
+  String get tWordsEmpty => 'No words in this category yet.';
+
+  @override
+  String get tSentencesEmpty => 'No sentences in this category yet.';
+
+  @override
+  String get tConversationEmpty => 'No conversations in this category yet.';
+
+  @override
+  String get tWordDetails => 'Word details';
+
+  @override
+  String get tWordMissing => 'This word could not be found.';
+
+  @override
+  String get tExampleSentence => 'Example sentence';
+
+  @override
+  String get tMarkedLearned => 'Marked as learned';
+
+  @override
+  String get tMarkLearned => 'Mark as learned';
+
+  @override
+  String get tSignDetails => 'Sign details';
+
+  @override
+  String get tSignMissing => 'This sign is not available in this category.';
+
+  @override
+  String get tLearnSign => 'Learn this sign';
+
+  @override
+  String get tSentences => 'Sentences';
+
+  @override
+  String get tConversation => 'Conversation';
+
+  @override
+  String get tSampleDialogue => 'Learning example dialogue';
+
+  @override
+  String get tPreviousStep => 'Previous step';
+
+  @override
+  String get tStaff => 'Staff';
+
+  @override
+  String get tTraveler => 'Traveler';
+
+  @override
+  String get tLocal => 'Local';
+
+  @override
+  String get tOrderingToGo => 'Ordering to go';
+
+  @override
+  String get tEatHere => 'Will you eat here?';
+
+  @override
+  String get tOrderingCoffee => 'Ordering a coffee';
+
+  @override
+  String get tWhatWouldYouLike => 'What would you like?';
+
+  @override
+  String get tFindingExit => 'Finding an exit';
+
+  @override
+  String get tOverThere => 'It is over there.';
+
+  @override
+  String get tPayingShop => 'Paying in a shop';
+
+  @override
+  String get tWouldPayCard => 'Would you like to pay by card?';
+
+  @override
+  String get tCheckingIn => 'Checking in';
+
+  @override
+  String get tHaveReservation => 'Do you have a reservation?';
+
+  @override
+  String get tAskingDirections => 'Asking for directions';
+
+  @override
+  String get tAskingPhoto => 'Asking to take a photo';
+
+  @override
+  String get tYesFine => 'Yes, that is fine.';
+
+  @override
+  String get tSimpleGreeting => 'A simple greeting';
+
+  @override
+  String get tTravelHero => 'Ready to explore Korea?';
+
+  @override
+  String get tTravelHeroBody =>
+      'Travel tools and useful Korean, close at hand.';
+
+  @override
+  String get tInterpreterSubtitle => 'Korean ↔ English · voice and text';
+
+  @override
+  String get tCameraComing => 'Camera · coming soon';
+
+  @override
+  String get tCameraUnavailable =>
+      'Photo capture and sign recognition are not available yet.';
+
+  @override
+  String get tEmergencyHint =>
+      'View contacts and phrases. Confirm before opening the dialer.';
+
+  @override
+  String get tLearnShortcutTitle => 'A little Korean for your trip';
+
+  @override
+  String get tExploreCategories => 'Explore learning categories';
+
+  @override
+  String get tCamera => 'Camera';
+
+  @override
+  String get tCameraAlternative =>
+      'Browse the included sign examples, or type the Korean text into the interpreter.';
+
+  @override
+  String get tBrowseSigns => 'Browse signs';
+
+  @override
+  String get tStagePractice => 'Stage practice';
+
+  @override
+  String get tCollection => 'Learning collection';
+
+  @override
+  String get tSavedPractice => 'Saved translations & practice';
+
+  @override
+  String get tSettingsHint => 'Make Ganpan feel right for your trip.';
+
+  @override
+  String get tHistory => 'Learning history';
+
+  @override
+  String get tDashboard => 'Learning dashboard';
 }
