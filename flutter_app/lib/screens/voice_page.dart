@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 import '../widgets/common.dart';
 import 'interpreter_page.dart';
 
@@ -157,7 +158,10 @@ class _VoiceState extends State<VoicePage> {
                           textAlign: TextAlign.center,
                         ),
                         gap(),
-                        LText(w.translation, textAlign: TextAlign.center),
+                        Text(
+                          exampleMeaning(context, w),
+                          textAlign: TextAlign.center,
+                        ),
                         gap(),
                         KoreanAudioButton(
                           voice: voice,

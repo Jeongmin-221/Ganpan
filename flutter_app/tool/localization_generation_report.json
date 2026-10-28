@@ -1,0 +1,13 @@
+{
+  "englishKeys": 843,
+  "fallbacks": [],
+  "selectableLocales": [
+    "en",
+    "ko-KR",
+    "zh-CN",
+    "ja-JP",
+    "zh-TW",
+    "zh-HK"
+  ],
+  "regionalReview": "Traditional Chinese seed conversion plus edited regional terminology; native speaker review pending."
+}

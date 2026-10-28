@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 import '../theme/cozy_tokens.dart';
 import '../widgets/cozy_widgets.dart';
 import '../widgets/travel_content.dart';
@@ -108,7 +109,7 @@ class TravelToolsHome extends StatelessWidget {
             for (final category in travelCategories.take(3))
               ActionChip(
                 avatar: Icon(categoryAppearance(category.id).$1, size: 18),
-                label: LText(category.name),
+                label: Text(categoryName(context, category)),
                 onPressed: () => onCategory(category),
               ),
           ],

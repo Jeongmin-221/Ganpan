@@ -98,8 +98,27 @@ abstract class AppLocalizations {
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('ja'),
+    Locale('ja', 'JP'),
     Locale('ko'),
+    Locale('ko', 'KR'),
     Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans'),
+    Locale.fromSubtags(
+      languageCode: 'zh',
+      countryCode: 'CN',
+      scriptCode: 'Hans',
+    ),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
+    Locale.fromSubtags(
+      languageCode: 'zh',
+      countryCode: 'HK',
+      scriptCode: 'Hant',
+    ),
+    Locale.fromSubtags(
+      languageCode: 'zh',
+      countryCode: 'TW',
+      scriptCode: 'Hant',
+    ),
   ];
 
   /// Restaurant
@@ -4357,6 +4376,810 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Learning dashboard'**
   String get tDashboard;
+
+  /// Translation supports Korean ↔ English. Display language does not change translation languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation supports Korean ↔ English. Display language does not change translation languages.'**
+  String get tTranslationLanguages;
+
+  /// Step {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Step {p0}'**
+  String tStep(String p0);
+
+  /// Meaning
+  ///
+  /// In en, this message translates to:
+  /// **'Meaning'**
+  String get tMeaning;
+
+  /// Coffee
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get content_coffee_meaning;
+
+  /// One coffee, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One coffee, please.'**
+  String get content_coffee_exampleMeaning;
+
+  /// Takeaway / to go
+  ///
+  /// In en, this message translates to:
+  /// **'Takeaway / to go'**
+  String get content_takeaway_meaning;
+
+  /// To go, please.
+  ///
+  /// In en, this message translates to:
+  /// **'To go, please.'**
+  String get content_takeaway_exampleMeaning;
+
+  /// Gimbap
+  ///
+  /// In en, this message translates to:
+  /// **'Gimbap'**
+  String get content_gimbap_meaning;
+
+  /// One gimbap, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One gimbap, please.'**
+  String get content_gimbap_exampleMeaning;
+
+  /// Menu
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get content_menu_meaning;
+
+  /// Could I see the menu?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I see the menu?'**
+  String get content_menu_exampleMeaning;
+
+  /// Water
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get content_water_meaning;
+
+  /// Some water, please.
+  ///
+  /// In en, this message translates to:
+  /// **'Some water, please.'**
+  String get content_water_exampleMeaning;
+
+  /// Exit
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get content_exit_meaning;
+
+  /// Where is the exit?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the exit?'**
+  String get content_exit_exampleMeaning;
+
+  /// Parking
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get content_parking_meaning;
+
+  /// Can I park here?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I park here?'**
+  String get content_parking_exampleMeaning;
+
+  /// Subway
+  ///
+  /// In en, this message translates to:
+  /// **'Subway'**
+  String get content_subway_meaning;
+
+  /// Where is the subway station?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the subway station?'**
+  String get content_subway_exampleMeaning;
+
+  /// Ticket
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket'**
+  String get content_ticket_meaning;
+
+  /// One ticket, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One ticket, please.'**
+  String get content_ticket_exampleMeaning;
+
+  /// Reservation
+  ///
+  /// In en, this message translates to:
+  /// **'Reservation'**
+  String get content_reservation_meaning;
+
+  /// I have a reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a reservation.'**
+  String get content_reservation_exampleMeaning;
+
+  /// Room
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get content_room_meaning;
+
+  /// Do you have a room available?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have a room available?'**
+  String get content_room_exampleMeaning;
+
+  /// Luggage
+  ///
+  /// In en, this message translates to:
+  /// **'Luggage'**
+  String get content_luggage_meaning;
+
+  /// Could I leave my luggage here?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I leave my luggage here?'**
+  String get content_luggage_exampleMeaning;
+
+  /// Key
+  ///
+  /// In en, this message translates to:
+  /// **'Key'**
+  String get content_key_meaning;
+
+  /// I lost my key.
+  ///
+  /// In en, this message translates to:
+  /// **'I lost my key.'**
+  String get content_key_exampleMeaning;
+
+  /// Pharmacy
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get content_pharmacy_meaning;
+
+  /// Is there a pharmacy nearby?
+  ///
+  /// In en, this message translates to:
+  /// **'Is there a pharmacy nearby?'**
+  String get content_pharmacy_exampleMeaning;
+
+  /// Open for business
+  ///
+  /// In en, this message translates to:
+  /// **'Open for business'**
+  String get content_open_meaning;
+
+  /// We are open now.
+  ///
+  /// In en, this message translates to:
+  /// **'We are open now.'**
+  String get content_open_exampleMeaning;
+
+  /// Convenience store
+  ///
+  /// In en, this message translates to:
+  /// **'Convenience store'**
+  String get content_store_meaning;
+
+  /// I am going to the convenience store.
+  ///
+  /// In en, this message translates to:
+  /// **'I am going to the convenience store.'**
+  String get content_store_exampleMeaning;
+
+  /// Payment / checkout
+  ///
+  /// In en, this message translates to:
+  /// **'Payment / checkout'**
+  String get content_checkout_meaning;
+
+  /// I would like to pay, please.
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to pay, please.'**
+  String get content_checkout_exampleMeaning;
+
+  /// Price
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get content_price_meaning;
+
+  /// How much is it?
+  ///
+  /// In en, this message translates to:
+  /// **'How much is it?'**
+  String get content_price_exampleMeaning;
+
+  /// Entrance
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance'**
+  String get content_entrance_meaning;
+
+  /// Where is the entrance?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the entrance?'**
+  String get content_entrance_exampleMeaning;
+
+  /// Photo
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get content_photo_meaning;
+
+  /// May I take a photo?
+  ///
+  /// In en, this message translates to:
+  /// **'May I take a photo?'**
+  String get content_photo_exampleMeaning;
+
+  /// Museum
+  ///
+  /// In en, this message translates to:
+  /// **'Museum'**
+  String get content_museum_meaning;
+
+  /// I would like to go to the museum.
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to go to the museum.'**
+  String get content_museum_exampleMeaning;
+
+  /// Map
+  ///
+  /// In en, this message translates to:
+  /// **'Map'**
+  String get content_map_meaning;
+
+  /// Could I see a map?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I see a map?'**
+  String get content_map_exampleMeaning;
+
+  /// Hello
+  ///
+  /// In en, this message translates to:
+  /// **'Hello'**
+  String get content_hello_meaning;
+
+  /// Hello.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello.'**
+  String get content_hello_exampleMeaning;
+
+  /// Thank you
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you'**
+  String get content_thanks_meaning;
+
+  /// Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you.'**
+  String get content_thanks_exampleMeaning;
+
+  /// I am sorry
+  ///
+  /// In en, this message translates to:
+  /// **'I am sorry'**
+  String get content_sorry_meaning;
+
+  /// I am sorry.
+  ///
+  /// In en, this message translates to:
+  /// **'I am sorry.'**
+  String get content_sorry_exampleMeaning;
+
+  /// Restroom
+  ///
+  /// In en, this message translates to:
+  /// **'Restroom'**
+  String get content_restroom_meaning;
+
+  /// Where is the restroom?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the restroom?'**
+  String get content_restroom_exampleMeaning;
+
+  /// Coffee
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get content_sign_coffee_meaning;
+
+  /// One coffee, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One coffee, please.'**
+  String get content_sign_coffee_exampleMeaning;
+
+  /// A neighborhood café
+  ///
+  /// In en, this message translates to:
+  /// **'A neighborhood café'**
+  String get content_sign_coffee_context;
+
+  /// Look for this word when you need a coffee stop. Often paired with the name of the café.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for this word when you need a coffee stop. Often paired with the name of the café.'**
+  String get content_sign_coffee_note;
+
+  /// Takeaway / to go
+  ///
+  /// In en, this message translates to:
+  /// **'Takeaway / to go'**
+  String get content_sign_takeaway_meaning;
+
+  /// To go, please.
+  ///
+  /// In en, this message translates to:
+  /// **'To go, please.'**
+  String get content_sign_takeaway_exampleMeaning;
+
+  /// On the café window
+  ///
+  /// In en, this message translates to:
+  /// **'On the café window'**
+  String get content_sign_takeaway_context;
+
+  /// On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.
+  ///
+  /// In en, this message translates to:
+  /// **'On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.'**
+  String get content_sign_takeaway_note;
+
+  /// Gimbap
+  ///
+  /// In en, this message translates to:
+  /// **'Gimbap'**
+  String get content_sign_gimbap_meaning;
+
+  /// One gimbap, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One gimbap, please.'**
+  String get content_sign_gimbap_exampleMeaning;
+
+  /// A small food shop
+  ///
+  /// In en, this message translates to:
+  /// **'A small food shop'**
+  String get content_sign_gimbap_context;
+
+  /// A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.
+  ///
+  /// In en, this message translates to:
+  /// **'A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.'**
+  String get content_sign_gimbap_note;
+
+  /// Menu
+  ///
+  /// In en, this message translates to:
+  /// **'Menu'**
+  String get content_sign_menu_meaning;
+
+  /// Could I see the menu?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I see the menu?'**
+  String get content_sign_menu_exampleMeaning;
+
+  /// Outside a restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Outside a restaurant'**
+  String get content_sign_menu_context;
+
+  /// A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.
+  ///
+  /// In en, this message translates to:
+  /// **'A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.'**
+  String get content_sign_menu_note;
+
+  /// Pharmacy
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacy'**
+  String get content_sign_pharmacy_meaning;
+
+  /// Is there a pharmacy nearby?
+  ///
+  /// In en, this message translates to:
+  /// **'Is there a pharmacy nearby?'**
+  String get content_sign_pharmacy_exampleMeaning;
+
+  /// A green pharmacy sign
+  ///
+  /// In en, this message translates to:
+  /// **'A green pharmacy sign'**
+  String get content_sign_pharmacy_context;
+
+  /// 약 means medicine. The green cross is a common visual clue for a pharmacy.
+  ///
+  /// In en, this message translates to:
+  /// **'약 means medicine. The green cross is a common visual clue for a pharmacy.'**
+  String get content_sign_pharmacy_note;
+
+  /// Open for business
+  ///
+  /// In en, this message translates to:
+  /// **'Open for business'**
+  String get content_sign_open_meaning;
+
+  /// We are open now.
+  ///
+  /// In en, this message translates to:
+  /// **'We are open now.'**
+  String get content_sign_open_exampleMeaning;
+
+  /// A shop window
+  ///
+  /// In en, this message translates to:
+  /// **'A shop window'**
+  String get content_sign_open_context;
+
+  /// The business is currently open. 중 means an activity is in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'The business is currently open. 중 means an activity is in progress.'**
+  String get content_sign_open_note;
+
+  /// Convenience store
+  ///
+  /// In en, this message translates to:
+  /// **'Convenience store'**
+  String get content_sign_store_meaning;
+
+  /// I’m going to the convenience store.
+  ///
+  /// In en, this message translates to:
+  /// **'I’m going to the convenience store.'**
+  String get content_sign_store_exampleMeaning;
+
+  /// An everyday convenience store
+  ///
+  /// In en, this message translates to:
+  /// **'An everyday convenience store'**
+  String get content_sign_store_context;
+
+  /// A small store for snacks, drinks and daily essentials. Many are open late or around the clock.
+  ///
+  /// In en, this message translates to:
+  /// **'A small store for snacks, drinks and daily essentials. Many are open late or around the clock.'**
+  String get content_sign_store_note;
+
+  /// Payment / checkout
+  ///
+  /// In en, this message translates to:
+  /// **'Payment / checkout'**
+  String get content_sign_checkout_meaning;
+
+  /// I’d like to pay, please.
+  ///
+  /// In en, this message translates to:
+  /// **'I’d like to pay, please.'**
+  String get content_sign_checkout_exampleMeaning;
+
+  /// At the checkout counter
+  ///
+  /// In en, this message translates to:
+  /// **'At the checkout counter'**
+  String get content_sign_checkout_context;
+
+  /// In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.
+  ///
+  /// In en, this message translates to:
+  /// **'In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.'**
+  String get content_sign_checkout_note;
+
+  /// Exit
+  ///
+  /// In en, this message translates to:
+  /// **'Exit'**
+  String get content_sign_exit_meaning;
+
+  /// Where is the exit?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the exit?'**
+  String get content_sign_exit_exampleMeaning;
+
+  /// In a subway station
+  ///
+  /// In en, this message translates to:
+  /// **'In a subway station'**
+  String get content_sign_exit_context;
+
+  /// Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.'**
+  String get content_sign_exit_note;
+
+  /// Parking
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get content_sign_parking_meaning;
+
+  /// Can I park here?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I park here?'**
+  String get content_sign_parking_exampleMeaning;
+
+  /// At a parking entrance
+  ///
+  /// In en, this message translates to:
+  /// **'At a parking entrance'**
+  String get content_sign_parking_context;
+
+  /// 주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.
+  ///
+  /// In en, this message translates to:
+  /// **'주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.'**
+  String get content_sign_parking_note;
+
+  /// Please help me
+  ///
+  /// In en, this message translates to:
+  /// **'Please help me'**
+  String get content_travel_help_meaning;
+
+  /// Please help me.
+  ///
+  /// In en, this message translates to:
+  /// **'Please help me.'**
+  String get content_travel_help_exampleMeaning;
+
+  /// Please speak slowly
+  ///
+  /// In en, this message translates to:
+  /// **'Please speak slowly'**
+  String get content_travel_slowly_meaning;
+
+  /// Please speak slowly.
+  ///
+  /// In en, this message translates to:
+  /// **'Please speak slowly.'**
+  String get content_travel_slowly_exampleMeaning;
+
+  /// I will pay by card
+  ///
+  /// In en, this message translates to:
+  /// **'I will pay by card'**
+  String get content_travel_card_meaning;
+
+  /// I will pay by card.
+  ///
+  /// In en, this message translates to:
+  /// **'I will pay by card.'**
+  String get content_travel_card_exampleMeaning;
+
+  /// I would like to go to the airport
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to go to the airport'**
+  String get content_travel_airport_meaning;
+
+  /// I would like to go to the airport.
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to go to the airport.'**
+  String get content_travel_airport_exampleMeaning;
+
+  /// Restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get content_category_restaurant_name;
+
+  /// Order food and understand the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Order food and understand the menu.'**
+  String get content_category_restaurant_description;
+
+  /// Cafe
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get content_category_cafe_name;
+
+  /// Take a coffee break.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a coffee break.'**
+  String get content_category_cafe_description;
+
+  /// Transport
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get content_category_transport_name;
+
+  /// Use public transport and find an exit.
+  ///
+  /// In en, this message translates to:
+  /// **'Use public transport and find an exit.'**
+  String get content_category_transport_description;
+
+  /// Shopping
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get content_category_shopping_name;
+
+  /// Find shops and pay for essentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Find shops and pay for essentials.'**
+  String get content_category_shopping_description;
+
+  /// Stay
+  ///
+  /// In en, this message translates to:
+  /// **'Stay'**
+  String get content_category_stay_name;
+
+  /// Check in and ask about your room.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in and ask about your room.'**
+  String get content_category_stay_description;
+
+  /// Directions
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get content_category_directions_name;
+
+  /// Find entrances, exits and nearby places.
+  ///
+  /// In en, this message translates to:
+  /// **'Find entrances, exits and nearby places.'**
+  String get content_category_directions_description;
+
+  /// Sightseeing
+  ///
+  /// In en, this message translates to:
+  /// **'Sightseeing'**
+  String get content_category_sightseeing_name;
+
+  /// Explore and ask before taking photos.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore and ask before taking photos.'**
+  String get content_category_sightseeing_description;
+
+  /// Everyday
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get content_category_everyday_name;
+
+  /// Greet people and ask for help.
+  ///
+  /// In en, this message translates to:
+  /// **'Greet people and ask for help.'**
+  String get content_category_everyday_description;
+
+  /// Ordering to go
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering to go'**
+  String get content_dialogue_takeaway_title;
+
+  /// Ordering a coffee
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering a coffee'**
+  String get content_dialogue_coffee_title;
+
+  /// Finding an exit
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an exit'**
+  String get content_dialogue_transport_title;
+
+  /// Paying in a shop
+  ///
+  /// In en, this message translates to:
+  /// **'Paying in a shop'**
+  String get content_dialogue_shopping_title;
+
+  /// Checking in
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in'**
+  String get content_dialogue_stay_title;
+
+  /// Asking for directions
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for directions'**
+  String get content_dialogue_directions_title;
+
+  /// Asking to take a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Asking to take a photo'**
+  String get content_dialogue_photo_title;
+
+  /// A simple greeting
+  ///
+  /// In en, this message translates to:
+  /// **'A simple greeting'**
+  String get content_dialogue_greeting_title;
+
+  /// Will you eat here?
+  ///
+  /// In en, this message translates to:
+  /// **'Will you eat here?'**
+  String get content_dialogue_takeaway_prompt_meaning;
+
+  /// What would you like?
+  ///
+  /// In en, this message translates to:
+  /// **'What would you like?'**
+  String get content_dialogue_coffee_prompt_meaning;
+
+  /// It is over there.
+  ///
+  /// In en, this message translates to:
+  /// **'It is over there.'**
+  String get content_dialogue_transport_reply_meaning;
+
+  /// Would you like to pay by card?
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to pay by card?'**
+  String get content_dialogue_shopping_prompt_meaning;
+
+  /// Do you have a reservation?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have a reservation?'**
+  String get content_dialogue_stay_prompt_meaning;
+
+  /// It is over there.
+  ///
+  /// In en, this message translates to:
+  /// **'It is over there.'**
+  String get content_dialogue_directions_reply_meaning;
+
+  /// Yes, that is fine.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, that is fine.'**
+  String get content_dialogue_photo_reply_meaning;
 }
 
 class _AppLocalizationsDelegate
@@ -4377,6 +5200,50 @@ class _AppLocalizationsDelegate
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script+country codes are specified.
+  switch (locale.toString()) {
+    case 'zh_Hans_CN':
+      return AppLocalizationsZhHansCn();
+    case 'zh_Hant_HK':
+      return AppLocalizationsZhHantHk();
+    case 'zh_Hant_TW':
+      return AppLocalizationsZhHantTw();
+  }
+
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hans':
+            return AppLocalizationsZhHans();
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
+  // Lookup logic when language+country codes are specified.
+  switch (locale.languageCode) {
+    case 'ja':
+      {
+        switch (locale.countryCode) {
+          case 'JP':
+            return AppLocalizationsJaJp();
+        }
+        break;
+      }
+    case 'ko':
+      {
+        switch (locale.countryCode) {
+          case 'KR':
+            return AppLocalizationsKoKr();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'en':

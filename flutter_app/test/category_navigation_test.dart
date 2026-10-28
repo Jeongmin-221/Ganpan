@@ -300,7 +300,7 @@ void main() {
 
   for (final locale in uiLocales) {
     testWidgets(
-      '${locale.languageCode} reading and detail routes fit 320px at 2x',
+      '${localeId(locale)} reading and detail routes fit 320px at 2x',
       (t) async {
         t.view.physicalSize = const Size(320, 740);
         t.view.devicePixelRatio = 1;
@@ -309,7 +309,7 @@ void main() {
         addTearDown(t.view.resetDevicePixelRatio);
         addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
         SharedPreferences.setMockInitialValues({
-          LocaleController.key: locale.languageCode,
+          LocaleController.key: localeId(locale),
         });
         await root(t);
         await tab(t, 0);

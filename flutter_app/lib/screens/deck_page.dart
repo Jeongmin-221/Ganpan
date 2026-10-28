@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -137,7 +138,7 @@ class SignDeckPage extends StatelessWidget {
                     ),
                   ),
                   title: LText(c.ko),
-                  subtitle: LText(c.en),
+                  subtitle: Text(wordMeaning(context, c)),
                   onTap: () => showCardPreview(context, c, voice),
                 ),
               ),

@@ -82,11 +82,14 @@ const travelMemberships = <String, List<String>>{
 
 class DialogueLine {
   final String speaker, ko, meaning;
+  final String? id;
   // Existing example text can be referenced by ID instead of copied.
   final String? wordId;
-  const DialogueLine(this.speaker, this.ko, this.meaning) : wordId = null;
+  const DialogueLine(this.speaker, this.ko, this.meaning, {this.id})
+    : wordId = null;
   const DialogueLine.example(this.speaker, String id)
     : wordId = id,
+      id = null,
       ko = '',
       meaning = '';
 }
@@ -101,33 +104,68 @@ class TravelDialogue {
 // Responses reuse existing sentences; only short contextual prompts are added.
 const travelDialogues = [
   TravelDialogue('dialogue:takeaway', 'restaurant', 'Ordering to go', [
-    DialogueLine('Staff', '드시고 가세요?', 'Will you eat here?'),
+    DialogueLine(
+      'Staff',
+      '드시고 가세요?',
+      'Will you eat here?',
+      id: 'dialogue:takeaway:prompt',
+    ),
     DialogueLine.example('Traveler', 'takeaway'),
   ]),
   TravelDialogue('dialogue:coffee', 'cafe', 'Ordering a coffee', [
-    DialogueLine('Staff', '무엇을 드릴까요?', 'What would you like?'),
+    DialogueLine(
+      'Staff',
+      '무엇을 드릴까요?',
+      'What would you like?',
+      id: 'dialogue:coffee:prompt',
+    ),
     DialogueLine.example('Traveler', 'coffee'),
   ]),
   TravelDialogue('dialogue:transport', 'transport', 'Finding an exit', [
     DialogueLine.example('Traveler', 'exit'),
-    DialogueLine('Staff', '저쪽이에요.', 'It is over there.'),
+    DialogueLine(
+      'Staff',
+      '저쪽이에요.',
+      'It is over there.',
+      id: 'dialogue:transport:reply',
+    ),
   ]),
   TravelDialogue('dialogue:shopping', 'shopping', 'Paying in a shop', [
     DialogueLine.example('Traveler', 'checkout'),
-    DialogueLine('Staff', '카드로 결제하시겠어요?', 'Would you like to pay by card?'),
+    DialogueLine(
+      'Staff',
+      '카드로 결제하시겠어요?',
+      'Would you like to pay by card?',
+      id: 'dialogue:shopping:prompt',
+    ),
     DialogueLine.example('Traveler', 'travel:card'),
   ]),
   TravelDialogue('dialogue:stay', 'stay', 'Checking in', [
-    DialogueLine('Staff', '예약하셨어요?', 'Do you have a reservation?'),
+    DialogueLine(
+      'Staff',
+      '예약하셨어요?',
+      'Do you have a reservation?',
+      id: 'dialogue:stay:prompt',
+    ),
     DialogueLine.example('Traveler', 'reservation'),
   ]),
   TravelDialogue('dialogue:directions', 'directions', 'Asking for directions', [
     DialogueLine.example('Traveler', 'entrance'),
-    DialogueLine('Staff', '저쪽이에요.', 'It is over there.'),
+    DialogueLine(
+      'Staff',
+      '저쪽이에요.',
+      'It is over there.',
+      id: 'dialogue:directions:reply',
+    ),
   ]),
   TravelDialogue('dialogue:photo', 'sightseeing', 'Asking to take a photo', [
     DialogueLine.example('Traveler', 'photo'),
-    DialogueLine('Staff', '네, 괜찮아요.', 'Yes, that is fine.'),
+    DialogueLine(
+      'Staff',
+      '네, 괜찮아요.',
+      'Yes, that is fine.',
+      id: 'dialogue:photo:reply',
+    ),
   ]),
   TravelDialogue('dialogue:greeting', 'everyday', 'A simple greeting', [
     DialogueLine.example('Traveler', 'hello'),

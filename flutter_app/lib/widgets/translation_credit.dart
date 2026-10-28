@@ -38,6 +38,8 @@ void showTranslationInfo(BuildContext context) => showAboutDialog(
   applicationName: ui(context, UiMessages.m566),
   applicationVersion: ui(context, UiMessages.m567),
   children: const [
+    LText(UiMessages.tTranslationLanguages),
+    SizedBox(height: 12),
     LText(UiMessages.m568),
     SizedBox(height: 12),
     LText(UiMessages.m569),

@@ -2363,4 +2363,434 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tDashboard => 'Learning dashboard';
+
+  @override
+  String get tTranslationLanguages =>
+      'Translation supports Korean ↔ English. Display language does not change translation languages.';
+
+  @override
+  String tStep(String p0) {
+    return 'Step $p0';
+  }
+
+  @override
+  String get tMeaning => 'Meaning';
+
+  @override
+  String get content_coffee_meaning => 'Coffee';
+
+  @override
+  String get content_coffee_exampleMeaning => 'One coffee, please.';
+
+  @override
+  String get content_takeaway_meaning => 'Takeaway / to go';
+
+  @override
+  String get content_takeaway_exampleMeaning => 'To go, please.';
+
+  @override
+  String get content_gimbap_meaning => 'Gimbap';
+
+  @override
+  String get content_gimbap_exampleMeaning => 'One gimbap, please.';
+
+  @override
+  String get content_menu_meaning => 'Menu';
+
+  @override
+  String get content_menu_exampleMeaning => 'Could I see the menu?';
+
+  @override
+  String get content_water_meaning => 'Water';
+
+  @override
+  String get content_water_exampleMeaning => 'Some water, please.';
+
+  @override
+  String get content_exit_meaning => 'Exit';
+
+  @override
+  String get content_exit_exampleMeaning => 'Where is the exit?';
+
+  @override
+  String get content_parking_meaning => 'Parking';
+
+  @override
+  String get content_parking_exampleMeaning => 'Can I park here?';
+
+  @override
+  String get content_subway_meaning => 'Subway';
+
+  @override
+  String get content_subway_exampleMeaning => 'Where is the subway station?';
+
+  @override
+  String get content_ticket_meaning => 'Ticket';
+
+  @override
+  String get content_ticket_exampleMeaning => 'One ticket, please.';
+
+  @override
+  String get content_reservation_meaning => 'Reservation';
+
+  @override
+  String get content_reservation_exampleMeaning => 'I have a reservation.';
+
+  @override
+  String get content_room_meaning => 'Room';
+
+  @override
+  String get content_room_exampleMeaning => 'Do you have a room available?';
+
+  @override
+  String get content_luggage_meaning => 'Luggage';
+
+  @override
+  String get content_luggage_exampleMeaning => 'Could I leave my luggage here?';
+
+  @override
+  String get content_key_meaning => 'Key';
+
+  @override
+  String get content_key_exampleMeaning => 'I lost my key.';
+
+  @override
+  String get content_pharmacy_meaning => 'Pharmacy';
+
+  @override
+  String get content_pharmacy_exampleMeaning => 'Is there a pharmacy nearby?';
+
+  @override
+  String get content_open_meaning => 'Open for business';
+
+  @override
+  String get content_open_exampleMeaning => 'We are open now.';
+
+  @override
+  String get content_store_meaning => 'Convenience store';
+
+  @override
+  String get content_store_exampleMeaning =>
+      'I am going to the convenience store.';
+
+  @override
+  String get content_checkout_meaning => 'Payment / checkout';
+
+  @override
+  String get content_checkout_exampleMeaning => 'I would like to pay, please.';
+
+  @override
+  String get content_price_meaning => 'Price';
+
+  @override
+  String get content_price_exampleMeaning => 'How much is it?';
+
+  @override
+  String get content_entrance_meaning => 'Entrance';
+
+  @override
+  String get content_entrance_exampleMeaning => 'Where is the entrance?';
+
+  @override
+  String get content_photo_meaning => 'Photo';
+
+  @override
+  String get content_photo_exampleMeaning => 'May I take a photo?';
+
+  @override
+  String get content_museum_meaning => 'Museum';
+
+  @override
+  String get content_museum_exampleMeaning =>
+      'I would like to go to the museum.';
+
+  @override
+  String get content_map_meaning => 'Map';
+
+  @override
+  String get content_map_exampleMeaning => 'Could I see a map?';
+
+  @override
+  String get content_hello_meaning => 'Hello';
+
+  @override
+  String get content_hello_exampleMeaning => 'Hello.';
+
+  @override
+  String get content_thanks_meaning => 'Thank you';
+
+  @override
+  String get content_thanks_exampleMeaning => 'Thank you.';
+
+  @override
+  String get content_sorry_meaning => 'I am sorry';
+
+  @override
+  String get content_sorry_exampleMeaning => 'I am sorry.';
+
+  @override
+  String get content_restroom_meaning => 'Restroom';
+
+  @override
+  String get content_restroom_exampleMeaning => 'Where is the restroom?';
+
+  @override
+  String get content_sign_coffee_meaning => 'Coffee';
+
+  @override
+  String get content_sign_coffee_exampleMeaning => 'One coffee, please.';
+
+  @override
+  String get content_sign_coffee_context => 'A neighborhood café';
+
+  @override
+  String get content_sign_coffee_note =>
+      'Look for this word when you need a coffee stop. Often paired with the name of the café.';
+
+  @override
+  String get content_sign_takeaway_meaning => 'Takeaway / to go';
+
+  @override
+  String get content_sign_takeaway_exampleMeaning => 'To go, please.';
+
+  @override
+  String get content_sign_takeaway_context => 'On the café window';
+
+  @override
+  String get content_sign_takeaway_note =>
+      'On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.';
+
+  @override
+  String get content_sign_gimbap_meaning => 'Gimbap';
+
+  @override
+  String get content_sign_gimbap_exampleMeaning => 'One gimbap, please.';
+
+  @override
+  String get content_sign_gimbap_context => 'A small food shop';
+
+  @override
+  String get content_sign_gimbap_note =>
+      'A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.';
+
+  @override
+  String get content_sign_menu_meaning => 'Menu';
+
+  @override
+  String get content_sign_menu_exampleMeaning => 'Could I see the menu?';
+
+  @override
+  String get content_sign_menu_context => 'Outside a restaurant';
+
+  @override
+  String get content_sign_menu_note =>
+      'A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.';
+
+  @override
+  String get content_sign_pharmacy_meaning => 'Pharmacy';
+
+  @override
+  String get content_sign_pharmacy_exampleMeaning =>
+      'Is there a pharmacy nearby?';
+
+  @override
+  String get content_sign_pharmacy_context => 'A green pharmacy sign';
+
+  @override
+  String get content_sign_pharmacy_note =>
+      '약 means medicine. The green cross is a common visual clue for a pharmacy.';
+
+  @override
+  String get content_sign_open_meaning => 'Open for business';
+
+  @override
+  String get content_sign_open_exampleMeaning => 'We are open now.';
+
+  @override
+  String get content_sign_open_context => 'A shop window';
+
+  @override
+  String get content_sign_open_note =>
+      'The business is currently open. 중 means an activity is in progress.';
+
+  @override
+  String get content_sign_store_meaning => 'Convenience store';
+
+  @override
+  String get content_sign_store_exampleMeaning =>
+      'I’m going to the convenience store.';
+
+  @override
+  String get content_sign_store_context => 'An everyday convenience store';
+
+  @override
+  String get content_sign_store_note =>
+      'A small store for snacks, drinks and daily essentials. Many are open late or around the clock.';
+
+  @override
+  String get content_sign_checkout_meaning => 'Payment / checkout';
+
+  @override
+  String get content_sign_checkout_exampleMeaning => 'I’d like to pay, please.';
+
+  @override
+  String get content_sign_checkout_context => 'At the checkout counter';
+
+  @override
+  String get content_sign_checkout_note =>
+      'In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.';
+
+  @override
+  String get content_sign_exit_meaning => 'Exit';
+
+  @override
+  String get content_sign_exit_exampleMeaning => 'Where is the exit?';
+
+  @override
+  String get content_sign_exit_context => 'In a subway station';
+
+  @override
+  String get content_sign_exit_note =>
+      'Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.';
+
+  @override
+  String get content_sign_parking_meaning => 'Parking';
+
+  @override
+  String get content_sign_parking_exampleMeaning => 'Can I park here?';
+
+  @override
+  String get content_sign_parking_context => 'At a parking entrance';
+
+  @override
+  String get content_sign_parking_note =>
+      '주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.';
+
+  @override
+  String get content_travel_help_meaning => 'Please help me';
+
+  @override
+  String get content_travel_help_exampleMeaning => 'Please help me.';
+
+  @override
+  String get content_travel_slowly_meaning => 'Please speak slowly';
+
+  @override
+  String get content_travel_slowly_exampleMeaning => 'Please speak slowly.';
+
+  @override
+  String get content_travel_card_meaning => 'I will pay by card';
+
+  @override
+  String get content_travel_card_exampleMeaning => 'I will pay by card.';
+
+  @override
+  String get content_travel_airport_meaning =>
+      'I would like to go to the airport';
+
+  @override
+  String get content_travel_airport_exampleMeaning =>
+      'I would like to go to the airport.';
+
+  @override
+  String get content_category_restaurant_name => 'Restaurant';
+
+  @override
+  String get content_category_restaurant_description =>
+      'Order food and understand the menu.';
+
+  @override
+  String get content_category_cafe_name => 'Cafe';
+
+  @override
+  String get content_category_cafe_description => 'Take a coffee break.';
+
+  @override
+  String get content_category_transport_name => 'Transport';
+
+  @override
+  String get content_category_transport_description =>
+      'Use public transport and find an exit.';
+
+  @override
+  String get content_category_shopping_name => 'Shopping';
+
+  @override
+  String get content_category_shopping_description =>
+      'Find shops and pay for essentials.';
+
+  @override
+  String get content_category_stay_name => 'Stay';
+
+  @override
+  String get content_category_stay_description =>
+      'Check in and ask about your room.';
+
+  @override
+  String get content_category_directions_name => 'Directions';
+
+  @override
+  String get content_category_directions_description =>
+      'Find entrances, exits and nearby places.';
+
+  @override
+  String get content_category_sightseeing_name => 'Sightseeing';
+
+  @override
+  String get content_category_sightseeing_description =>
+      'Explore and ask before taking photos.';
+
+  @override
+  String get content_category_everyday_name => 'Everyday';
+
+  @override
+  String get content_category_everyday_description =>
+      'Greet people and ask for help.';
+
+  @override
+  String get content_dialogue_takeaway_title => 'Ordering to go';
+
+  @override
+  String get content_dialogue_coffee_title => 'Ordering a coffee';
+
+  @override
+  String get content_dialogue_transport_title => 'Finding an exit';
+
+  @override
+  String get content_dialogue_shopping_title => 'Paying in a shop';
+
+  @override
+  String get content_dialogue_stay_title => 'Checking in';
+
+  @override
+  String get content_dialogue_directions_title => 'Asking for directions';
+
+  @override
+  String get content_dialogue_photo_title => 'Asking to take a photo';
+
+  @override
+  String get content_dialogue_greeting_title => 'A simple greeting';
+
+  @override
+  String get content_dialogue_takeaway_prompt_meaning => 'Will you eat here?';
+
+  @override
+  String get content_dialogue_coffee_prompt_meaning => 'What would you like?';
+
+  @override
+  String get content_dialogue_transport_reply_meaning => 'It is over there.';
+
+  @override
+  String get content_dialogue_shopping_prompt_meaning =>
+      'Would you like to pay by card?';
+
+  @override
+  String get content_dialogue_stay_prompt_meaning =>
+      'Do you have a reservation?';
+
+  @override
+  String get content_dialogue_directions_reply_meaning => 'It is over there.';
+
+  @override
+  String get content_dialogue_photo_reply_meaning => 'Yes, that is fine.';
 }

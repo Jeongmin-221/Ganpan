@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "items": {
+    "coffee": {
+      "meaning": "Coffee",
+      "exampleMeaning": "One coffee, please."
+    },
+    "takeaway": {
+      "meaning": "Takeaway / to go",
+      "exampleMeaning": "To go, please."
+    },
+    "gimbap": {
+      "meaning": "Gimbap",
+      "exampleMeaning": "One gimbap, please."
+    },
+    "menu": {
+      "meaning": "Menu",
+      "exampleMeaning": "Could I see the menu?"
+    },
+    "water": {
+      "meaning": "Water",
+      "exampleMeaning": "Some water, please."
+    },
+    "exit": {
+      "meaning": "Exit",
+      "exampleMeaning": "Where is the exit?"
+    },
+    "parking": {
+      "meaning": "Parking",
+      "exampleMeaning": "Can I park here?"
+    },
+    "subway": {
+      "meaning": "Subway",
+      "exampleMeaning": "Where is the subway station?"
+    },
+    "ticket": {
+      "meaning": "Ticket",
+      "exampleMeaning": "One ticket, please."
+    },
+    "reservation": {
+      "meaning": "Reservation",
+      "exampleMeaning": "I have a reservation."
+    },
+    "room": {
+      "meaning": "Room",
+      "exampleMeaning": "Do you have a room available?"
+    },
+    "luggage": {
+      "meaning": "Luggage",
+      "exampleMeaning": "Could I leave my luggage here?"
+    },
+    "key": {
+      "meaning": "Key",
+      "exampleMeaning": "I lost my key."
+    },
+    "pharmacy": {
+      "meaning": "Pharmacy",
+      "exampleMeaning": "Is there a pharmacy nearby?"
+    },
+    "open": {
+      "meaning": "Open for business",
+      "exampleMeaning": "We are open now."
+    },
+    "store": {
+      "meaning": "Convenience store",
+      "exampleMeaning": "I am going to the convenience store."
+    },
+    "checkout": {
+      "meaning": "Payment / checkout",
+      "exampleMeaning": "I would like to pay, please."
+    },
+    "price": {
+      "meaning": "Price",
+      "exampleMeaning": "How much is it?"
+    },
+    "entrance": {
+      "meaning": "Entrance",
+      "exampleMeaning": "Where is the entrance?"
+    },
+    "photo": {
+      "meaning": "Photo",
+      "exampleMeaning": "May I take a photo?"
+    },
+    "museum": {
+      "meaning": "Museum",
+      "exampleMeaning": "I would like to go to the museum."
+    },
+    "map": {
+      "meaning": "Map",
+      "exampleMeaning": "Could I see a map?"
+    },
+    "hello": {
+      "meaning": "Hello",
+      "exampleMeaning": "Hello."
+    },
+    "thanks": {
+      "meaning": "Thank you",
+      "exampleMeaning": "Thank you."
+    },
+    "sorry": {
+      "meaning": "I am sorry",
+      "exampleMeaning": "I am sorry."
+    },
+    "restroom": {
+      "meaning": "Restroom",
+      "exampleMeaning": "Where is the restroom?"
+    },
+    "sign:coffee": {
+      "meaning": "Coffee",
+      "exampleMeaning": "One coffee, please.",
+      "context": "A neighborhood café",
+      "note": "Look for this word when you need a coffee stop. Often paired with the name of the café."
+    },
+    "sign:takeaway": {
+      "meaning": "Takeaway / to go",
+      "exampleMeaning": "To go, please.",
+      "context": "On the café window",
+      "note": "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts."
+    },
+    "sign:gimbap": {
+      "meaning": "Gimbap",
+      "exampleMeaning": "One gimbap, please.",
+      "context": "A small food shop",
+      "note": "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat."
+    },
+    "sign:menu": {
+      "meaning": "Menu",
+      "exampleMeaning": "Could I see the menu?",
+      "context": "Outside a restaurant",
+      "note": "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves."
+    },
+    "sign:pharmacy": {
+      "meaning": "Pharmacy",
+      "exampleMeaning": "Is there a pharmacy nearby?",
+      "context": "A green pharmacy sign",
+      "note": "약 means medicine. The green cross is a common visual clue for a pharmacy."
+    },
+    "sign:open": {
+      "meaning": "Open for business",
+      "exampleMeaning": "We are open now.",
+      "context": "A shop window",
+      "note": "The business is currently open. 중 means an activity is in progress."
+    },
+    "sign:store": {
+      "meaning": "Convenience store",
+      "exampleMeaning": "I’m going to the convenience store.",
+      "context": "An everyday convenience store",
+      "note": "A small store for snacks, drinks and daily essentials. Many are open late or around the clock."
+    },
+    "sign:checkout": {
+      "meaning": "Payment / checkout",
+      "exampleMeaning": "I’d like to pay, please.",
+      "context": "At the checkout counter",
+      "note": "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation."
+    },
+    "sign:exit": {
+      "meaning": "Exit",
+      "exampleMeaning": "Where is the exit?",
+      "context": "In a subway station",
+      "note": "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance."
+    },
+    "sign:parking": {
+      "meaning": "Parking",
+      "exampleMeaning": "Can I park here?",
+      "context": "At a parking entrance",
+      "note": "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression."
+    },
+    "travel:help": {
+      "meaning": "Please help me",
+      "exampleMeaning": "Please help me."
+    },
+    "travel:slowly": {
+      "meaning": "Please speak slowly",
+      "exampleMeaning": "Please speak slowly."
+    },
+    "travel:card": {
+      "meaning": "I will pay by card",
+      "exampleMeaning": "I will pay by card."
+    },
+    "travel:airport": {
+      "meaning": "I would like to go to the airport",
+      "exampleMeaning": "I would like to go to the airport."
+    },
+    "category:restaurant": {
+      "name": "Restaurant",
+      "description": "Order food and understand the menu."
+    },
+    "category:cafe": {
+      "name": "Cafe",
+      "description": "Take a coffee break."
+    },
+    "category:transport": {
+      "name": "Transport",
+      "description": "Use public transport and find an exit."
+    },
+    "category:shopping": {
+      "name": "Shopping",
+      "description": "Find shops and pay for essentials."
+    },
+    "category:stay": {
+      "name": "Stay",
+      "description": "Check in and ask about your room."
+    },
+    "category:directions": {
+      "name": "Directions",
+      "description": "Find entrances, exits and nearby places."
+    },
+    "category:sightseeing": {
+      "name": "Sightseeing",
+      "description": "Explore and ask before taking photos."
+    },
+    "category:everyday": {
+      "name": "Everyday",
+      "description": "Greet people and ask for help."
+    },
+    "dialogue:takeaway": {
+      "title": "Ordering to go"
+    },
+    "dialogue:coffee": {
+      "title": "Ordering a coffee"
+    },
+    "dialogue:transport": {
+      "title": "Finding an exit"
+    },
+    "dialogue:shopping": {
+      "title": "Paying in a shop"
+    },
+    "dialogue:stay": {
+      "title": "Checking in"
+    },
+    "dialogue:directions": {
+      "title": "Asking for directions"
+    },
+    "dialogue:photo": {
+      "title": "Asking to take a photo"
+    },
+    "dialogue:greeting": {
+      "title": "A simple greeting"
+    },
+    "dialogue:takeaway:prompt": {
+      "meaning": "Will you eat here?"
+    },
+    "dialogue:coffee:prompt": {
+      "meaning": "What would you like?"
+    },
+    "dialogue:transport:reply": {
+      "meaning": "It is over there."
+    },
+    "dialogue:shopping:prompt": {
+      "meaning": "Would you like to pay by card?"
+    },
+    "dialogue:stay:prompt": {
+      "meaning": "Do you have a reservation?"
+    },
+    "dialogue:directions:reply": {
+      "meaning": "It is over there."
+    },
+    "dialogue:photo:reply": {
+      "meaning": "Yes, that is fine."
+    }
+  }
+}

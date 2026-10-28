@@ -208,7 +208,7 @@ void main() {
   );
   for (final locale in uiLocales) {
     testWidgets(
-      '${locale.languageCode} My sections, offline policy, metadata and licenses at 320 and 2x',
+      '${localeId(locale)} My sections, offline policy, metadata and licenses at 320 and 2x',
       (t) async {
         t.view.physicalSize = const Size(320, 740);
         t.view.devicePixelRatio = 1;
@@ -217,7 +217,7 @@ void main() {
         addTearDown(t.view.resetDevicePixelRatio);
         addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
         SharedPreferences.setMockInitialValues({
-          LocaleController.key: locale.languageCode,
+          LocaleController.key: localeId(locale),
         });
         await root(t);
         final l = await AppLocalizations.delegate.load(locale);
@@ -325,7 +325,7 @@ void main() {
       await revealMy(t, japanese);
       await t.tap(japanese);
       await t.pumpAndSettle();
-      expect(store.prefs.getString(LocaleController.key), 'ja');
+      expect(store.prefs.getString(LocaleController.key), 'ja-JP');
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         4,

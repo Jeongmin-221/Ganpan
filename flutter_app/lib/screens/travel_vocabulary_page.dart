@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -148,7 +149,7 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          LText(word.en, raw: word.id.startsWith('saved:')),
+                          Text(wordMeaning(context, word)),
                           LText(
                             book.state(word.id)['learned'] == true
                                 ? UiMessages.m257

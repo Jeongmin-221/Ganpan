@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 import '../learning_store.dart';
 import '../theme/cozy_tokens.dart';
 import '../voice_service.dart';
@@ -57,12 +58,19 @@ class TravelCategoryList extends StatelessWidget {
                 ),
               ),
             ),
-            title: LText(
-              category.name,
+            title: Text(
+              categoryName(context, category),
               style: Theme.of(context).textTheme.titleMedium,
             ),
-            subtitle: LText(
-              '${catalog.wordsFor(category.id).length} words · ${catalog.signsFor(category.id).length} signs',
+            subtitle: Text(
+              uiKey(
+                context,
+                'tCategoryCounts',
+                args: [
+                  '${catalog.wordsFor(category.id).length}',
+                  '${catalog.signsFor(category.id).length}',
+                ],
+              ),
             ),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => onSelect(category),
@@ -159,7 +167,11 @@ class ReadableWord extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge,
         ),
         const SizedBox(height: 5),
-        LText(sentence ? word.translation : word.en),
+        if (Localizations.localeOf(context).languageCode == 'ko')
+          Text(uiKey(context, 'tMeaning')),
+        Text(
+          sentence ? exampleMeaning(context, word) : wordMeaning(context, word),
+        ),
         if (!sentence &&
             store.settings['roman'] == true &&
             word.roman.isNotEmpty)

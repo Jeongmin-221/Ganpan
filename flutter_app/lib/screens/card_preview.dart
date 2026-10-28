@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -75,7 +76,10 @@ Future<void> showCardPreview(
                   ],
                 ),
                 const SizedBox(height: 6),
-                LText(card.en, style: Theme.of(context).textTheme.titleLarge),
+                Text(
+                  wordMeaning(context, card),
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
                 if (store == null || store.settings['roman'] == true)
                   LText(
                     card.roman,
@@ -90,7 +94,7 @@ Future<void> showCardPreview(
                 ],
                 if (card.note.isNotEmpty) ...[
                   const SizedBox(height: 8),
-                  LText(card.note),
+                  Text(contentText(context, card.id, 'note', card.note)),
                 ],
                 if (card.example.trim().isNotEmpty) ...[
                   const CozySection(UiMessages.m241),
@@ -104,7 +108,7 @@ Future<void> showCardPreview(
                           style: Theme.of(context).textTheme.titleMedium,
                         ),
                         const SizedBox(height: 7),
-                        LText(card.translation),
+                        Text(exampleMeaning(context, card)),
                         KoreanAudioButton(
                           voice: voice,
                           text: card.example,

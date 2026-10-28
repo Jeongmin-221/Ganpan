@@ -3955,5 +3955,679 @@
   "@tDashboard": {
     "description": "Learning dashboard",
     "placeholders": {}
+  },
+  "tTranslationLanguages": "Translation supports Korean ↔ English. Display language does not change translation languages.",
+  "@tTranslationLanguages": {
+    "description": "Translation supports Korean ↔ English. Display language does not change translation languages.",
+    "placeholders": {}
+  },
+  "tStep": "Step {p0}",
+  "@tStep": {
+    "description": "Step {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "tMeaning": "Meaning",
+  "@tMeaning": {
+    "description": "Meaning",
+    "placeholders": {}
+  },
+  "content_coffee_meaning": "Coffee",
+  "@content_coffee_meaning": {
+    "description": "Coffee",
+    "placeholders": {}
+  },
+  "content_coffee_exampleMeaning": "One coffee, please.",
+  "@content_coffee_exampleMeaning": {
+    "description": "One coffee, please.",
+    "placeholders": {}
+  },
+  "content_takeaway_meaning": "Takeaway / to go",
+  "@content_takeaway_meaning": {
+    "description": "Takeaway / to go",
+    "placeholders": {}
+  },
+  "content_takeaway_exampleMeaning": "To go, please.",
+  "@content_takeaway_exampleMeaning": {
+    "description": "To go, please.",
+    "placeholders": {}
+  },
+  "content_gimbap_meaning": "Gimbap",
+  "@content_gimbap_meaning": {
+    "description": "Gimbap",
+    "placeholders": {}
+  },
+  "content_gimbap_exampleMeaning": "One gimbap, please.",
+  "@content_gimbap_exampleMeaning": {
+    "description": "One gimbap, please.",
+    "placeholders": {}
+  },
+  "content_menu_meaning": "Menu",
+  "@content_menu_meaning": {
+    "description": "Menu",
+    "placeholders": {}
+  },
+  "content_menu_exampleMeaning": "Could I see the menu?",
+  "@content_menu_exampleMeaning": {
+    "description": "Could I see the menu?",
+    "placeholders": {}
+  },
+  "content_water_meaning": "Water",
+  "@content_water_meaning": {
+    "description": "Water",
+    "placeholders": {}
+  },
+  "content_water_exampleMeaning": "Some water, please.",
+  "@content_water_exampleMeaning": {
+    "description": "Some water, please.",
+    "placeholders": {}
+  },
+  "content_exit_meaning": "Exit",
+  "@content_exit_meaning": {
+    "description": "Exit",
+    "placeholders": {}
+  },
+  "content_exit_exampleMeaning": "Where is the exit?",
+  "@content_exit_exampleMeaning": {
+    "description": "Where is the exit?",
+    "placeholders": {}
+  },
+  "content_parking_meaning": "Parking",
+  "@content_parking_meaning": {
+    "description": "Parking",
+    "placeholders": {}
+  },
+  "content_parking_exampleMeaning": "Can I park here?",
+  "@content_parking_exampleMeaning": {
+    "description": "Can I park here?",
+    "placeholders": {}
+  },
+  "content_subway_meaning": "Subway",
+  "@content_subway_meaning": {
+    "description": "Subway",
+    "placeholders": {}
+  },
+  "content_subway_exampleMeaning": "Where is the subway station?",
+  "@content_subway_exampleMeaning": {
+    "description": "Where is the subway station?",
+    "placeholders": {}
+  },
+  "content_ticket_meaning": "Ticket",
+  "@content_ticket_meaning": {
+    "description": "Ticket",
+    "placeholders": {}
+  },
+  "content_ticket_exampleMeaning": "One ticket, please.",
+  "@content_ticket_exampleMeaning": {
+    "description": "One ticket, please.",
+    "placeholders": {}
+  },
+  "content_reservation_meaning": "Reservation",
+  "@content_reservation_meaning": {
+    "description": "Reservation",
+    "placeholders": {}
+  },
+  "content_reservation_exampleMeaning": "I have a reservation.",
+  "@content_reservation_exampleMeaning": {
+    "description": "I have a reservation.",
+    "placeholders": {}
+  },
+  "content_room_meaning": "Room",
+  "@content_room_meaning": {
+    "description": "Room",
+    "placeholders": {}
+  },
+  "content_room_exampleMeaning": "Do you have a room available?",
+  "@content_room_exampleMeaning": {
+    "description": "Do you have a room available?",
+    "placeholders": {}
+  },
+  "content_luggage_meaning": "Luggage",
+  "@content_luggage_meaning": {
+    "description": "Luggage",
+    "placeholders": {}
+  },
+  "content_luggage_exampleMeaning": "Could I leave my luggage here?",
+  "@content_luggage_exampleMeaning": {
+    "description": "Could I leave my luggage here?",
+    "placeholders": {}
+  },
+  "content_key_meaning": "Key",
+  "@content_key_meaning": {
+    "description": "Key",
+    "placeholders": {}
+  },
+  "content_key_exampleMeaning": "I lost my key.",
+  "@content_key_exampleMeaning": {
+    "description": "I lost my key.",
+    "placeholders": {}
+  },
+  "content_pharmacy_meaning": "Pharmacy",
+  "@content_pharmacy_meaning": {
+    "description": "Pharmacy",
+    "placeholders": {}
+  },
+  "content_pharmacy_exampleMeaning": "Is there a pharmacy nearby?",
+  "@content_pharmacy_exampleMeaning": {
+    "description": "Is there a pharmacy nearby?",
+    "placeholders": {}
+  },
+  "content_open_meaning": "Open for business",
+  "@content_open_meaning": {
+    "description": "Open for business",
+    "placeholders": {}
+  },
+  "content_open_exampleMeaning": "We are open now.",
+  "@content_open_exampleMeaning": {
+    "description": "We are open now.",
+    "placeholders": {}
+  },
+  "content_store_meaning": "Convenience store",
+  "@content_store_meaning": {
+    "description": "Convenience store",
+    "placeholders": {}
+  },
+  "content_store_exampleMeaning": "I am going to the convenience store.",
+  "@content_store_exampleMeaning": {
+    "description": "I am going to the convenience store.",
+    "placeholders": {}
+  },
+  "content_checkout_meaning": "Payment / checkout",
+  "@content_checkout_meaning": {
+    "description": "Payment / checkout",
+    "placeholders": {}
+  },
+  "content_checkout_exampleMeaning": "I would like to pay, please.",
+  "@content_checkout_exampleMeaning": {
+    "description": "I would like to pay, please.",
+    "placeholders": {}
+  },
+  "content_price_meaning": "Price",
+  "@content_price_meaning": {
+    "description": "Price",
+    "placeholders": {}
+  },
+  "content_price_exampleMeaning": "How much is it?",
+  "@content_price_exampleMeaning": {
+    "description": "How much is it?",
+    "placeholders": {}
+  },
+  "content_entrance_meaning": "Entrance",
+  "@content_entrance_meaning": {
+    "description": "Entrance",
+    "placeholders": {}
+  },
+  "content_entrance_exampleMeaning": "Where is the entrance?",
+  "@content_entrance_exampleMeaning": {
+    "description": "Where is the entrance?",
+    "placeholders": {}
+  },
+  "content_photo_meaning": "Photo",
+  "@content_photo_meaning": {
+    "description": "Photo",
+    "placeholders": {}
+  },
+  "content_photo_exampleMeaning": "May I take a photo?",
+  "@content_photo_exampleMeaning": {
+    "description": "May I take a photo?",
+    "placeholders": {}
+  },
+  "content_museum_meaning": "Museum",
+  "@content_museum_meaning": {
+    "description": "Museum",
+    "placeholders": {}
+  },
+  "content_museum_exampleMeaning": "I would like to go to the museum.",
+  "@content_museum_exampleMeaning": {
+    "description": "I would like to go to the museum.",
+    "placeholders": {}
+  },
+  "content_map_meaning": "Map",
+  "@content_map_meaning": {
+    "description": "Map",
+    "placeholders": {}
+  },
+  "content_map_exampleMeaning": "Could I see a map?",
+  "@content_map_exampleMeaning": {
+    "description": "Could I see a map?",
+    "placeholders": {}
+  },
+  "content_hello_meaning": "Hello",
+  "@content_hello_meaning": {
+    "description": "Hello",
+    "placeholders": {}
+  },
+  "content_hello_exampleMeaning": "Hello.",
+  "@content_hello_exampleMeaning": {
+    "description": "Hello.",
+    "placeholders": {}
+  },
+  "content_thanks_meaning": "Thank you",
+  "@content_thanks_meaning": {
+    "description": "Thank you",
+    "placeholders": {}
+  },
+  "content_thanks_exampleMeaning": "Thank you.",
+  "@content_thanks_exampleMeaning": {
+    "description": "Thank you.",
+    "placeholders": {}
+  },
+  "content_sorry_meaning": "I am sorry",
+  "@content_sorry_meaning": {
+    "description": "I am sorry",
+    "placeholders": {}
+  },
+  "content_sorry_exampleMeaning": "I am sorry.",
+  "@content_sorry_exampleMeaning": {
+    "description": "I am sorry.",
+    "placeholders": {}
+  },
+  "content_restroom_meaning": "Restroom",
+  "@content_restroom_meaning": {
+    "description": "Restroom",
+    "placeholders": {}
+  },
+  "content_restroom_exampleMeaning": "Where is the restroom?",
+  "@content_restroom_exampleMeaning": {
+    "description": "Where is the restroom?",
+    "placeholders": {}
+  },
+  "content_sign_coffee_meaning": "Coffee",
+  "@content_sign_coffee_meaning": {
+    "description": "Coffee",
+    "placeholders": {}
+  },
+  "content_sign_coffee_exampleMeaning": "One coffee, please.",
+  "@content_sign_coffee_exampleMeaning": {
+    "description": "One coffee, please.",
+    "placeholders": {}
+  },
+  "content_sign_coffee_context": "A neighborhood café",
+  "@content_sign_coffee_context": {
+    "description": "A neighborhood café",
+    "placeholders": {}
+  },
+  "content_sign_coffee_note": "Look for this word when you need a coffee stop. Often paired with the name of the café.",
+  "@content_sign_coffee_note": {
+    "description": "Look for this word when you need a coffee stop. Often paired with the name of the café.",
+    "placeholders": {}
+  },
+  "content_sign_takeaway_meaning": "Takeaway / to go",
+  "@content_sign_takeaway_meaning": {
+    "description": "Takeaway / to go",
+    "placeholders": {}
+  },
+  "content_sign_takeaway_exampleMeaning": "To go, please.",
+  "@content_sign_takeaway_exampleMeaning": {
+    "description": "To go, please.",
+    "placeholders": {}
+  },
+  "content_sign_takeaway_context": "On the café window",
+  "@content_sign_takeaway_context": {
+    "description": "On the café window",
+    "placeholders": {}
+  },
+  "content_sign_takeaway_note": "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.",
+  "@content_sign_takeaway_note": {
+    "description": "On a food or café sign, 포장 means you can take your order away. It can also mean packaging in other contexts.",
+    "placeholders": {}
+  },
+  "content_sign_gimbap_meaning": "Gimbap",
+  "@content_sign_gimbap_meaning": {
+    "description": "Gimbap",
+    "placeholders": {}
+  },
+  "content_sign_gimbap_exampleMeaning": "One gimbap, please.",
+  "@content_sign_gimbap_exampleMeaning": {
+    "description": "One gimbap, please.",
+    "placeholders": {}
+  },
+  "content_sign_gimbap_context": "A small food shop",
+  "@content_sign_gimbap_context": {
+    "description": "A small food shop",
+    "placeholders": {}
+  },
+  "content_sign_gimbap_note": "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.",
+  "@content_sign_gimbap_note": {
+    "description": "A Korean seaweed rice roll with fillings. This sign usually means a quick, casual place to eat.",
+    "placeholders": {}
+  },
+  "content_sign_menu_meaning": "Menu",
+  "@content_sign_menu_meaning": {
+    "description": "Menu",
+    "placeholders": {}
+  },
+  "content_sign_menu_exampleMeaning": "Could I see the menu?",
+  "@content_sign_menu_exampleMeaning": {
+    "description": "Could I see the menu?",
+    "placeholders": {}
+  },
+  "content_sign_menu_context": "Outside a restaurant",
+  "@content_sign_menu_context": {
+    "description": "Outside a restaurant",
+    "placeholders": {}
+  },
+  "content_sign_menu_note": "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.",
+  "@content_sign_menu_note": {
+    "description": "A familiar loanword. Look for 메뉴 near the entrance to check what a restaurant serves.",
+    "placeholders": {}
+  },
+  "content_sign_pharmacy_meaning": "Pharmacy",
+  "@content_sign_pharmacy_meaning": {
+    "description": "Pharmacy",
+    "placeholders": {}
+  },
+  "content_sign_pharmacy_exampleMeaning": "Is there a pharmacy nearby?",
+  "@content_sign_pharmacy_exampleMeaning": {
+    "description": "Is there a pharmacy nearby?",
+    "placeholders": {}
+  },
+  "content_sign_pharmacy_context": "A green pharmacy sign",
+  "@content_sign_pharmacy_context": {
+    "description": "A green pharmacy sign",
+    "placeholders": {}
+  },
+  "content_sign_pharmacy_note": "약 means medicine. The green cross is a common visual clue for a pharmacy.",
+  "@content_sign_pharmacy_note": {
+    "description": "약 means medicine. The green cross is a common visual clue for a pharmacy.",
+    "placeholders": {}
+  },
+  "content_sign_open_meaning": "Open for business",
+  "@content_sign_open_meaning": {
+    "description": "Open for business",
+    "placeholders": {}
+  },
+  "content_sign_open_exampleMeaning": "We are open now.",
+  "@content_sign_open_exampleMeaning": {
+    "description": "We are open now.",
+    "placeholders": {}
+  },
+  "content_sign_open_context": "A shop window",
+  "@content_sign_open_context": {
+    "description": "A shop window",
+    "placeholders": {}
+  },
+  "content_sign_open_note": "The business is currently open. 중 means an activity is in progress.",
+  "@content_sign_open_note": {
+    "description": "The business is currently open. 중 means an activity is in progress.",
+    "placeholders": {}
+  },
+  "content_sign_store_meaning": "Convenience store",
+  "@content_sign_store_meaning": {
+    "description": "Convenience store",
+    "placeholders": {}
+  },
+  "content_sign_store_exampleMeaning": "I’m going to the convenience store.",
+  "@content_sign_store_exampleMeaning": {
+    "description": "I’m going to the convenience store.",
+    "placeholders": {}
+  },
+  "content_sign_store_context": "An everyday convenience store",
+  "@content_sign_store_context": {
+    "description": "An everyday convenience store",
+    "placeholders": {}
+  },
+  "content_sign_store_note": "A small store for snacks, drinks and daily essentials. Many are open late or around the clock.",
+  "@content_sign_store_note": {
+    "description": "A small store for snacks, drinks and daily essentials. Many are open late or around the clock.",
+    "placeholders": {}
+  },
+  "content_sign_checkout_meaning": "Payment / checkout",
+  "@content_sign_checkout_meaning": {
+    "description": "Payment / checkout",
+    "placeholders": {}
+  },
+  "content_sign_checkout_exampleMeaning": "I’d like to pay, please.",
+  "@content_sign_checkout_exampleMeaning": {
+    "description": "I’d like to pay, please.",
+    "placeholders": {}
+  },
+  "content_sign_checkout_context": "At the checkout counter",
+  "@content_sign_checkout_context": {
+    "description": "At the checkout counter",
+    "placeholders": {}
+  },
+  "content_sign_checkout_note": "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.",
+  "@content_sign_checkout_note": {
+    "description": "In a shop, 계산 marks where to pay. In other contexts, it can mean calculation.",
+    "placeholders": {}
+  },
+  "content_sign_exit_meaning": "Exit",
+  "@content_sign_exit_meaning": {
+    "description": "Exit",
+    "placeholders": {}
+  },
+  "content_sign_exit_exampleMeaning": "Where is the exit?",
+  "@content_sign_exit_exampleMeaning": {
+    "description": "Where is the exit?",
+    "placeholders": {}
+  },
+  "content_sign_exit_context": "In a subway station",
+  "@content_sign_exit_context": {
+    "description": "In a subway station",
+    "placeholders": {}
+  },
+  "content_sign_exit_note": "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.",
+  "@content_sign_exit_note": {
+    "description": "Look for 출구 and an exit number to find your way out. The opposite is 입구, entrance.",
+    "placeholders": {}
+  },
+  "content_sign_parking_meaning": "Parking",
+  "@content_sign_parking_meaning": {
+    "description": "Parking",
+    "placeholders": {}
+  },
+  "content_sign_parking_exampleMeaning": "Can I park here?",
+  "@content_sign_parking_exampleMeaning": {
+    "description": "Can I park here?",
+    "placeholders": {}
+  },
+  "content_sign_parking_context": "At a parking entrance",
+  "@content_sign_parking_context": {
+    "description": "At a parking entrance",
+    "placeholders": {}
+  },
+  "content_sign_parking_note": "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.",
+  "@content_sign_parking_note": {
+    "description": "주차 indicates parking. 주차금지 means no parking, so look carefully for the full expression.",
+    "placeholders": {}
+  },
+  "content_travel_help_meaning": "Please help me",
+  "@content_travel_help_meaning": {
+    "description": "Please help me",
+    "placeholders": {}
+  },
+  "content_travel_help_exampleMeaning": "Please help me.",
+  "@content_travel_help_exampleMeaning": {
+    "description": "Please help me.",
+    "placeholders": {}
+  },
+  "content_travel_slowly_meaning": "Please speak slowly",
+  "@content_travel_slowly_meaning": {
+    "description": "Please speak slowly",
+    "placeholders": {}
+  },
+  "content_travel_slowly_exampleMeaning": "Please speak slowly.",
+  "@content_travel_slowly_exampleMeaning": {
+    "description": "Please speak slowly.",
+    "placeholders": {}
+  },
+  "content_travel_card_meaning": "I will pay by card",
+  "@content_travel_card_meaning": {
+    "description": "I will pay by card",
+    "placeholders": {}
+  },
+  "content_travel_card_exampleMeaning": "I will pay by card.",
+  "@content_travel_card_exampleMeaning": {
+    "description": "I will pay by card.",
+    "placeholders": {}
+  },
+  "content_travel_airport_meaning": "I would like to go to the airport",
+  "@content_travel_airport_meaning": {
+    "description": "I would like to go to the airport",
+    "placeholders": {}
+  },
+  "content_travel_airport_exampleMeaning": "I would like to go to the airport.",
+  "@content_travel_airport_exampleMeaning": {
+    "description": "I would like to go to the airport.",
+    "placeholders": {}
+  },
+  "content_category_restaurant_name": "Restaurant",
+  "@content_category_restaurant_name": {
+    "description": "Restaurant",
+    "placeholders": {}
+  },
+  "content_category_restaurant_description": "Order food and understand the menu.",
+  "@content_category_restaurant_description": {
+    "description": "Order food and understand the menu.",
+    "placeholders": {}
+  },
+  "content_category_cafe_name": "Cafe",
+  "@content_category_cafe_name": {
+    "description": "Cafe",
+    "placeholders": {}
+  },
+  "content_category_cafe_description": "Take a coffee break.",
+  "@content_category_cafe_description": {
+    "description": "Take a coffee break.",
+    "placeholders": {}
+  },
+  "content_category_transport_name": "Transport",
+  "@content_category_transport_name": {
+    "description": "Transport",
+    "placeholders": {}
+  },
+  "content_category_transport_description": "Use public transport and find an exit.",
+  "@content_category_transport_description": {
+    "description": "Use public transport and find an exit.",
+    "placeholders": {}
+  },
+  "content_category_shopping_name": "Shopping",
+  "@content_category_shopping_name": {
+    "description": "Shopping",
+    "placeholders": {}
+  },
+  "content_category_shopping_description": "Find shops and pay for essentials.",
+  "@content_category_shopping_description": {
+    "description": "Find shops and pay for essentials.",
+    "placeholders": {}
+  },
+  "content_category_stay_name": "Stay",
+  "@content_category_stay_name": {
+    "description": "Stay",
+    "placeholders": {}
+  },
+  "content_category_stay_description": "Check in and ask about your room.",
+  "@content_category_stay_description": {
+    "description": "Check in and ask about your room.",
+    "placeholders": {}
+  },
+  "content_category_directions_name": "Directions",
+  "@content_category_directions_name": {
+    "description": "Directions",
+    "placeholders": {}
+  },
+  "content_category_directions_description": "Find entrances, exits and nearby places.",
+  "@content_category_directions_description": {
+    "description": "Find entrances, exits and nearby places.",
+    "placeholders": {}
+  },
+  "content_category_sightseeing_name": "Sightseeing",
+  "@content_category_sightseeing_name": {
+    "description": "Sightseeing",
+    "placeholders": {}
+  },
+  "content_category_sightseeing_description": "Explore and ask before taking photos.",
+  "@content_category_sightseeing_description": {
+    "description": "Explore and ask before taking photos.",
+    "placeholders": {}
+  },
+  "content_category_everyday_name": "Everyday",
+  "@content_category_everyday_name": {
+    "description": "Everyday",
+    "placeholders": {}
+  },
+  "content_category_everyday_description": "Greet people and ask for help.",
+  "@content_category_everyday_description": {
+    "description": "Greet people and ask for help.",
+    "placeholders": {}
+  },
+  "content_dialogue_takeaway_title": "Ordering to go",
+  "@content_dialogue_takeaway_title": {
+    "description": "Ordering to go",
+    "placeholders": {}
+  },
+  "content_dialogue_coffee_title": "Ordering a coffee",
+  "@content_dialogue_coffee_title": {
+    "description": "Ordering a coffee",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_title": "Finding an exit",
+  "@content_dialogue_transport_title": {
+    "description": "Finding an exit",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_title": "Paying in a shop",
+  "@content_dialogue_shopping_title": {
+    "description": "Paying in a shop",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_title": "Checking in",
+  "@content_dialogue_stay_title": {
+    "description": "Checking in",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_title": "Asking for directions",
+  "@content_dialogue_directions_title": {
+    "description": "Asking for directions",
+    "placeholders": {}
+  },
+  "content_dialogue_photo_title": "Asking to take a photo",
+  "@content_dialogue_photo_title": {
+    "description": "Asking to take a photo",
+    "placeholders": {}
+  },
+  "content_dialogue_greeting_title": "A simple greeting",
+  "@content_dialogue_greeting_title": {
+    "description": "A simple greeting",
+    "placeholders": {}
+  },
+  "content_dialogue_takeaway_prompt_meaning": "Will you eat here?",
+  "@content_dialogue_takeaway_prompt_meaning": {
+    "description": "Will you eat here?",
+    "placeholders": {}
+  },
+  "content_dialogue_coffee_prompt_meaning": "What would you like?",
+  "@content_dialogue_coffee_prompt_meaning": {
+    "description": "What would you like?",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_reply_meaning": "It is over there.",
+  "@content_dialogue_transport_reply_meaning": {
+    "description": "It is over there.",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_prompt_meaning": "Would you like to pay by card?",
+  "@content_dialogue_shopping_prompt_meaning": {
+    "description": "Would you like to pay by card?",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_prompt_meaning": "Do you have a reservation?",
+  "@content_dialogue_stay_prompt_meaning": {
+    "description": "Do you have a reservation?",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_reply_meaning": "It is over there.",
+  "@content_dialogue_directions_reply_meaning": {
+    "description": "It is over there.",
+    "placeholders": {}
+  },
+  "content_dialogue_photo_reply_meaning": "Yes, that is fine.",
+  "@content_dialogue_photo_reply_meaning": {
+    "description": "Yes, that is fine.",
+    "placeholders": {}
   }
 }

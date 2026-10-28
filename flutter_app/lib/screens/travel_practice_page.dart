@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -242,10 +243,10 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             LText(q.word.ko),
-                            LText(q.word.en),
+                            Text(wordMeaning(context, q.word)),
                             if (q.word.example.isNotEmpty) ...[
                               LText(q.word.example),
-                              LText(q.word.translation),
+                              Text(exampleMeaning(context, q.word)),
                               KoreanAudioButton(
                                 voice: widget.voice,
                                 text: q.word.example,

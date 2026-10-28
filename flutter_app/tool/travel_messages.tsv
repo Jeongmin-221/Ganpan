@@ -70,3 +70,6 @@ tSavedPractice|Saved translations & practice|已存翻译与练习|保存した�
 tSettingsHint|Make Ganpan feel right for your trip.|按您的旅行需求设置Ganpan。|旅に合わせてGanpanを設定しましょう。|여행에 맞게 학습과 음성을 설정해요.
 tHistory|Learning history|学习记录|学習履歴|학습 기록
 tDashboard|Learning dashboard|学习概览|学習ダッシュボード|기존 학습 대시보드
+tTranslationLanguages|Translation supports Korean ↔ English. Display language does not change translation languages.|翻译支持韩语↔英语，界面语言不会改变翻译语言。|翻訳は韓国語↔英語に対応しています。表示言語を変えても翻訳言語は変わりません。|번역은 한국어↔영어를 지원해요. 표시 언어를 바꿔도 번역 언어는 바뀌지 않아요.
+tStep|Step {p0}|第{p0}步|ステップ{p0}|{p0}단계
+tMeaning|Meaning|释义|意味|뜻

@@ -33,10 +33,7 @@ void main() {
     'device fallback and explicit preference are independent of learning keys',
     () async {
       expect(supportedLocale(const Locale('fr')).languageCode, 'en');
-      expect(
-        supportedLocale(const Locale('zh', 'TW')),
-        const Locale('zh', 'CN'),
-      );
+      expect(supportedLocale(const Locale('zh', 'TW')), uiLocales[4]);
       for (final locale in uiLocales) {
         expect(supportedLocale(locale), locale);
       }
@@ -47,7 +44,7 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       final controller = LocaleController(prefs);
-      expect(controller.selected, isNull);
+      expect(controller.selected, const Locale('en'));
       for (final locale in uiLocales) {
         expect(await controller.select(locale), isTrue);
         expect(LocaleController(prefs).selected, locale);
@@ -59,7 +56,7 @@ void main() {
   );
   for (final locale in uiLocales) {
     test(
-      '${locale.languageCode} content choices are unique and grade by IDs',
+      '${localeId(locale)} content choices are unique and grade by IDs',
       () async {
         final l = await AppLocalizations.delegate.load(locale);
         expect(curriculum.length, 28);
@@ -110,7 +107,7 @@ void main() {
       },
     );
     testWidgets(
-      '${locale.languageCode} five tabs fit 320 at 2x and preserve records',
+      '${localeId(locale)} five tabs fit 320 at 2x and preserve records',
       (tester) async {
         tester.view.physicalSize = const Size(320, 640);
         tester.view.devicePixelRatio = 1;
@@ -119,7 +116,7 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
         SharedPreferences.setMockInitialValues({
-          LocaleController.key: locale.languageCode,
+          LocaleController.key: localeId(locale),
         });
         final prefs = await SharedPreferences.getInstance();
         final store = LearningStore(prefs);
@@ -169,7 +166,7 @@ void main() {
     expect(StageAttempt.fromJson(legacy).correct, 1);
   });
   testWidgets(
-    'device locale, all four menu choices, override and tab state survive',
+    'device locale, all six menu choices, override and tab state survive',
     (tester) async {
       tester.platformDispatcher.localesTestValue = [const Locale('ja')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -183,23 +180,21 @@ void main() {
               find.byType(NavigationDestination).at(2),
             )
             .label,
-        'ホーム',
+        'Home',
       );
       await tester.tap(find.byType(NavigationDestination).last);
       await tester.pumpAndSettle();
       for (final locale in uiLocales) {
         await tester.tap(find.byKey(const ValueKey('ui-language-menu')));
         await tester.pumpAndSettle();
-        expect(find.byType(CheckedPopupMenuItem<Locale>), findsNWidgets(4));
+        expect(find.byType(CheckedPopupMenuItem<Locale>), findsNWidgets(6));
         await tester.tap(
           find.byWidgetPredicate(
-            (w) =>
-                w is CheckedPopupMenuItem<Locale> &&
-                w.value?.languageCode == locale.languageCode,
+            (w) => w is CheckedPopupMenuItem<Locale> && w.value == locale,
           ),
         );
         await tester.pumpAndSettle();
-        expect(prefs.getString(LocaleController.key), locale.languageCode);
+        expect(prefs.getString(LocaleController.key), localeId(locale));
         expect(
           tester
               .widget<NavigationBar>(find.byType(NavigationBar))
@@ -233,7 +228,7 @@ void main() {
           child: ListenableBuilder(
             listenable: locale,
             builder: (context, _) => MaterialApp(
-              locale: locale.selected ?? const Locale('en'),
+              locale: locale.selected,
               supportedLocales: uiLocales,
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               home: StageLesson(store: path, attempt: a, voice: voice),
@@ -300,20 +295,26 @@ void main() {
       c.dispose();
     },
   );
-  test('all four ARB catalogs have complete matching message keys', () {
+  test('all six ARB catalogs have complete matching message keys', () {
     Set<String> keys(String code) =>
         (jsonDecode(File('lib/l10n/app_$code.arb').readAsStringSync()) as Map)
             .keys
             .cast<String>()
             .where((k) => !k.startsWith('@'))
             .toSet();
-    for (final code in ['zh', 'ja', 'ko']) {
+    for (final code in [
+      'zh_Hans_CN',
+      'zh_Hant_TW',
+      'zh_Hant_HK',
+      'ja_JP',
+      'ko_KR',
+    ]) {
       expect(keys(code), keys('en'));
     }
   });
   for (final locale in uiLocales) {
     testWidgets(
-      '${locale.languageCode} secondary screens and Korean cloze fit 320 at 2x',
+      '${localeId(locale)} secondary screens and Korean cloze fit 320 at 2x',
       (tester) async {
         tester.view.physicalSize = const Size(320, 700);
         tester.view.devicePixelRatio = 1;

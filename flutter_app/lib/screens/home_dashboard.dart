@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -134,7 +135,7 @@ class HomeDashboard extends StatelessWidget {
                         w.ko,
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      subtitle: LText(w.en),
+                      subtitle: Text(wordMeaning(context, w)),
                       trailing: KoreanAudioButton(
                         voice: voice,
                         text: w.ko,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'generated/app_localizations.dart';
@@ -7,26 +8,71 @@ import 'message_catalog.dart';
 
 const uiLocales = [
   Locale('en'),
-  Locale('zh', 'CN'),
-  Locale('ja'),
-  Locale('ko'),
+  Locale('ko', 'KR'),
+  Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans', countryCode: 'CN'),
+  Locale('ja', 'JP'),
+  Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'TW'),
+  Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant', countryCode: 'HK'),
 ];
-const languageNames = {'en': 'English', 'zh': '简体中文', 'ja': '日本語', 'ko': '한국어'};
-Locale supportedLocale(Locale? device) => uiLocales.firstWhere(
-  (l) => l.languageCode == device?.languageCode,
-  orElse: () => uiLocales.first,
-);
+const languageNames = {
+  'en': 'English',
+  'ko-KR': '한국어',
+  'zh-CN': '简体中文',
+  'ja-JP': '日本語',
+  'zh-TW': '繁體中文（台灣）',
+  'zh-HK': '繁體中文（香港）',
+};
+String localeId(Locale locale) => locale.languageCode == 'en'
+    ? 'en'
+    : '${locale.languageCode}-${locale.countryCode ?? switch (locale.languageCode) {
+            'ko' => 'KR',
+            'ja' => 'JP',
+            'zh' => locale.scriptCode == 'Hant' ? 'TW' : 'CN',
+            _ => '',
+          }}';
+Locale supportedLocale(Locale? locale) {
+  if (locale == null) return uiLocales.first;
+  final exact = uiLocales
+      .where((l) => localeId(l) == localeId(locale))
+      .firstOrNull;
+  if (exact != null) return exact;
+  if (locale.languageCode == 'zh') {
+    return locale.scriptCode == 'Hant' ? uiLocales[4] : uiLocales[2];
+  }
+  return uiLocales
+          .where((l) => l.languageCode == locale.languageCode)
+          .firstOrNull ??
+      uiLocales.first;
+}
+
+Locale savedLocale(String? value) {
+  if (value == null || value.trim().isEmpty) return uiLocales.first;
+  final parts = value.trim().replaceAll('_', '-').split('-');
+  if (!RegExp(r'^[A-Za-z]{2,3}$').hasMatch(parts.first)) {
+    return uiLocales.first;
+  }
+  if (parts.length == 1) return supportedLocale(Locale(parts.first));
+  return supportedLocale(
+    Locale.fromSubtags(
+      languageCode: parts.first,
+      scriptCode: parts.where((p) => p.length == 4).firstOrNull,
+      countryCode: parts
+          .skip(1)
+          .where((p) => p.length == 2 || p.length == 3)
+          .firstOrNull,
+    ),
+  );
+}
 
 class LocaleController extends ChangeNotifier {
   static const key = 'ganpan.ui.locale.v1';
   final SharedPreferences prefs;
-  Locale? selected;
+  Locale selected = uiLocales.first;
   Future<void> _writes = Future.value();
   LocaleController(this.prefs) {
-    final saved = prefs.getString(key);
-    if (languageNames.containsKey(saved)) {
-      selected = supportedLocale(Locale(saved!));
-    }
+    final raw = prefs.get(key);
+    final saved = raw is String ? raw : null;
+    selected = savedLocale(saved);
   }
   Future<bool> select(Locale locale) {
     final next = supportedLocale(locale);
@@ -35,7 +81,7 @@ class LocaleController extends ChangeNotifier {
     var ok = false;
     final write = _writes.then((_) async {
       try {
-        ok = await prefs.setString(key, next.languageCode);
+        ok = await prefs.setString(key, localeId(next));
       } catch (_) {
         ok = false;
       }
@@ -76,12 +122,76 @@ String ui(BuildContext context, String source) => translate(
       AppLocalizationsEn(),
   source,
 );
+final missingTranslationKeys = <String>{};
+void _missing(String key) {
+  if (missingTranslationKeys.add(key) && kDebugMode) {
+    debugPrint('Localization fallback: $key');
+  }
+}
+
+String _formatEnglish(String source, List<String> args) =>
+    source.replaceAllMapped(RegExp(r'\{p(\d+)\}'), (m) {
+      final index = int.parse(m[1]!);
+      return index < args.length ? args[index] : '';
+    });
+
+/// Stable resource keys for new UI and ID-based learning meanings. Invalid keys
+/// and argument errors yield English text; technical keys never reach users.
+String uiKey(
+  BuildContext context,
+  String key, {
+  List<String> args = const [],
+  String? fallback,
+}) {
+  final l =
+      Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+      AppLocalizationsEn();
+  return translateKey(l, key, args: args, fallback: fallback);
+}
+
+String translateKey(
+  AppLocalizations l,
+  String key, {
+  List<String> args = const [],
+  String? fallback,
+}) {
+  try {
+    final resolver = messagesByKey[key];
+    if (resolver != null) {
+      final value = resolver(l, args);
+      if (value.trim().isNotEmpty) return value;
+    }
+  } on RangeError {
+    // A bad caller must not crash a learning route.
+  }
+  _missing(key);
+  final english =
+      englishMessagesByKey[key] ?? fallback ?? 'Content unavailable';
+  final indexes = RegExp(r'\{p(\d+)\}').allMatches(english);
+  if (indexes.any((match) => int.parse(match[1]!) >= args.length)) {
+    return fallback ?? 'Content unavailable';
+  }
+  return _formatEnglish(english, args);
+}
+
 String uiMessage(BuildContext context, String template, List<String> args) =>
-    messages[template]!(
+    _safeMessage(
       Localizations.of<AppLocalizations>(context, AppLocalizations) ??
           AppLocalizationsEn(),
+      template,
       args,
     );
+String _safeMessage(AppLocalizations l, String template, List<String> args) {
+  try {
+    final resolver = messages[template];
+    if (resolver != null) return resolver(l, args);
+  } on RangeError {
+    // Keep the English source if an old string-composition caller is malformed.
+  }
+  _missing(template);
+  return _formatEnglish(template, args);
+}
+
 String translate(AppLocalizations l, String source, [int depth = 0]) {
   if (depth > 4 || source.isEmpty) return source;
   final exact = messages[source];
@@ -159,11 +269,12 @@ class LanguageMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = LocaleScope.of(context);
     if (controller == null) return const SizedBox.shrink();
-    final code = Localizations.localeOf(context).languageCode;
+    final selected = supportedLocale(Localizations.localeOf(context));
+    final code = localeId(selected);
     return PopupMenuButton<Locale>(
       key: const ValueKey('ui-language-menu'),
       tooltip: ui(context, 'Language'),
-      initialValue: supportedLocale(Locale(code)),
+      initialValue: selected,
       onSelected: (locale) async {
         final ok = await controller.select(locale);
         if (!ok && context.mounted) {
@@ -178,8 +289,8 @@ class LanguageMenu extends StatelessWidget {
           .map(
             (locale) => CheckedPopupMenuItem(
               value: locale,
-              checked: locale.languageCode == code,
-              child: Text(languageNames[locale.languageCode]!),
+              checked: locale == selected,
+              child: Text(languageNames[localeId(locale)]!),
             ),
           )
           .toList(),
@@ -189,7 +300,7 @@ class LanguageMenu extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.language, size: 22),
-            if (MediaQuery.sizeOf(context).width >= 400 &&
+            if (MediaQuery.sizeOf(context).width >= 600 &&
                 MediaQuery.textScalerOf(context).scale(1) < 1.4) ...[
               const SizedBox(width: 4),
               Text(
@@ -199,7 +310,7 @@ class LanguageMenu extends StatelessWidget {
             ] else ...[
               const SizedBox(width: 3),
               Text(
-                code.toUpperCase(),
+                (selected.countryCode ?? selected.languageCode).toUpperCase(),
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ],

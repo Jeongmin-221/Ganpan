@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 import '../learning_store.dart';
 import '../theme/cozy_tokens.dart';
 import '../travel/travel_store.dart';
@@ -113,13 +114,15 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
     final filtered = items
         .where(
           (word) =>
-              '${word.ko} ${word.en} ${word.roman} ${ui(context, word.en)}'
+              '${word.ko} ${word.en} ${word.roman} ${wordMeaning(context, word)}'
                   .toLowerCase()
                   .contains(query.trim().toLowerCase()),
         )
         .toList();
     return TravelPageFrame(
-      title: category?.name ?? 'Content unavailable',
+      title: category == null
+          ? 'Content unavailable'
+          : categoryName(context, category),
       child: SingleChildScrollView(
         key: PageStorageKey('${widget.area.name}-${widget.categoryId}-scroll'),
         padding: const EdgeInsets.all(16),
@@ -129,7 +132,7 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
             if (category == null)
               const TravelEmpty('This category could not be found.')
             else ...[
-              LText(category.description),
+              Text(categoryDescription(context, category)),
               const SizedBox(height: 16),
               TextField(
                 key: const ValueKey('category-search'),
@@ -143,8 +146,12 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
                 ),
               ),
               const SizedBox(height: 12),
-              LText(
-                signs ? '${filtered.length} signs' : '${filtered.length} words',
+              Text(
+                uiKey(
+                  context,
+                  signs ? 'tSignCount' : 'xe7fb629260',
+                  args: ['${filtered.length}'],
+                ),
               ),
               if (filtered.isEmpty)
                 TravelEmpty(
@@ -193,7 +200,7 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
                                         .textTheme
                                         .titleLarge,
                                   ),
-                                  LText(sign.en),
+                                  Text(wordMeaning(context, sign)),
                                 ],
                               ),
                             ),
@@ -208,7 +215,7 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
                     key: ValueKey('browse-${word.id}'),
                     contentPadding: const EdgeInsets.symmetric(vertical: 4),
                     title: Text(word.ko),
-                    subtitle: LText(word.en),
+                    subtitle: Text(wordMeaning(context, word)),
                     trailing: KoreanAudioButton(
                       voice: widget.voice,
                       text: word.ko,
@@ -358,11 +365,11 @@ class SignDetailPage extends StatelessWidget {
               const SizedBox(height: 12),
               ReadableWord(word: sign, store: store, voice: voice),
               LText(
-                sign.context,
+                contentText(context, sign.id, 'context', sign.context),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
               const SizedBox(height: 8),
-              LText(sign.note),
+              Text(contentText(context, sign.id, 'note', sign.note)),
               AudioNotice(voice: voice),
               FilledButton.icon(
                 key: const ValueKey('learn-this-sign'),
@@ -450,7 +457,9 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
     final sentences = data.sentencesFor(widget.categoryId);
     final dialogues = data.dialoguesFor(widget.categoryId);
     return TravelPageFrame(
-      title: category?.name ?? 'Content unavailable',
+      title: category == null
+          ? 'Content unavailable'
+          : categoryName(context, category),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -481,7 +490,7 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
                     const TravelEmpty('This category could not be found.')
                   else ...[
                     Text(
-                      'STEP ${step + 1}',
+                      uiKey(context, 'tStep', args: ['${step + 1}']),
                       style: Theme.of(context).textTheme.labelLarge,
                     ),
                     LText(
@@ -527,7 +536,14 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
                                 store: widget.store,
                                 voice: widget.voice,
                               ),
-                              LText(sign.note),
+                              Text(
+                                contentText(
+                                  context,
+                                  sign.id,
+                                  'note',
+                                  sign.note,
+                                ),
+                              ),
                               const Divider(height: 24),
                             ],
                           ),
@@ -554,7 +570,14 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
                           'No conversations in this category yet.',
                         ),
                       for (final dialogue in dialogues) ...[
-                        CozySection(dialogue.title),
+                        CozySection(
+                          contentText(
+                            context,
+                            dialogue.id,
+                            'title',
+                            dialogue.title,
+                          ),
+                        ),
                         for (final line in dialogue.lines)
                           Padding(
                             padding: const EdgeInsets.only(bottom: 12),
@@ -578,7 +601,7 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
                                         .textTheme
                                         .titleMedium,
                                   ),
-                                  LText(data.lineMeaning(line)),
+                                  Text(dialogueMeaning(context, line, data)),
                                   Align(
                                     alignment: Alignment.centerLeft,
                                     child: KoreanAudioButton(

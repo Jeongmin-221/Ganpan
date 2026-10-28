@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'package:flutter/material.dart';
 
@@ -89,7 +90,7 @@ class _ReviewState extends State<ReviewPanel> {
                 subtitle: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    LText(c.en),
+                    Text(wordMeaning(context, c)),
                     const SizedBox(height: 5),
                     CozyStatus(
                       store.statusLabel(c.id),

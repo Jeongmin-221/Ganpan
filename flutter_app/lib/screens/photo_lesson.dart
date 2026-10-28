@@ -1,5 +1,6 @@
 import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
+import '../l10n/content_localization.dart';
 
 import 'dart:async';
 
@@ -528,7 +529,14 @@ class _PhotoLessonState extends State<PhotoLesson> {
                                                       const SizedBox(
                                                         height: 12,
                                                       ),
-                                                      LText(c.note),
+                                                      Text(
+                                                        contentText(
+                                                          context,
+                                                          c.id,
+                                                          'note',
+                                                          c.note,
+                                                        ),
+                                                      ),
                                                     ],
                                                     const SizedBox(height: 20),
                                                     DecoratedBox(

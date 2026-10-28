@@ -384,7 +384,7 @@ class LanguageSettingsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = LocaleScope.of(context);
-    final selected = Localizations.localeOf(context).languageCode;
+    final selected = supportedLocale(Localizations.localeOf(context));
     return CozySurface(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -393,10 +393,10 @@ class LanguageSettingsSection extends StatelessWidget {
           for (final locale in uiLocales)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              selected: selected == locale.languageCode,
-              title: Text(languageNames[locale.languageCode]!),
+              selected: selected == locale,
+              title: Text(languageNames[localeId(locale)]!),
               leading: Icon(
-                selected == locale.languageCode
+                selected == locale
                     ? Icons.radio_button_checked
                     : Icons.radio_button_unchecked,
               ),
