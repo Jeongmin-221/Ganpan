@@ -14,6 +14,9 @@ import 'package:ganpan/screens/category_pages.dart';
 import 'package:ganpan/theme/app_theme.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
+import 'package:ganpan/screens/category_explorers.dart';
+
+import 'support/travel_navigation.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -75,7 +78,18 @@ void main() {
       );
       for (final entry in [(0, 'learn'), (1, 'vocabulary'), (3, 'signs')]) {
         await tab(t, entry.$1);
-        for (final category in travelCategories) {
+        if (entry.$1 == 0) {
+          expect(
+            t
+                .widget<LearningCarousel>(find.byType(LearningCarousel))
+                .catalog
+                .categories
+                .map((category) => category.id),
+            travelCategories.map((category) => category.id),
+          );
+        }
+        for (final category
+            in entry.$1 == 0 ? <TravelCategory>[] : travelCategories) {
           expect(
             find.byKey(ValueKey('${entry.$2}-category-${category.id}')),
             findsOneWidget,
@@ -124,6 +138,7 @@ void main() {
         'coffee',
       );
       await back(t);
+      await tab(t, 1);
       expect(
         find.byKey(const ValueKey('vocabulary-category-cafe')),
         findsOneWidget,
@@ -168,6 +183,7 @@ void main() {
         findsOneWidget,
       );
       await back(t);
+      await tab(t, 3);
       expect(find.byKey(const ValueKey('signs-category-cafe')), findsOneWidget);
     },
   );
@@ -177,7 +193,7 @@ void main() {
     (t) async {
       await root(t);
       await tab(t, 0);
-      await tap(t, find.byKey(const ValueKey('learn-category-stay')));
+      await chooseLearningCategory(t, 'stay');
       expect(find.text('예약'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('lesson-step-1')));
       expect(find.textContaining('No sign images'), findsOneWidget);
@@ -313,7 +329,7 @@ void main() {
         });
         await root(t);
         await tab(t, 0);
-        await tap(t, find.byKey(const ValueKey('learn-category-stay')));
+        await chooseLearningCategory(t, 'stay');
         for (var i = 0; i < 4; i++) {
           await tap(t, find.byKey(ValueKey('lesson-step-$i')));
           expect(t.takeException(), isNull, reason: 'step $i');

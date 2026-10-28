@@ -77,15 +77,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nav('Learn'));
       await tester.pumpAndSettle();
-      final scroll = find
-          .descendant(
-            of: find.byKey(const PageStorageKey('learn-categories-scroll')),
-            matching: find.byType(Scrollable),
-          )
-          .first;
-      await tester.drag(scroll, const Offset(0, -240));
+      final scroll = find.byKey(const ValueKey('learning-carousel'));
+      await tester.drag(scroll, const Offset(-450, 0));
       await tester.pumpAndSettle();
-      final position = tester.state<ScrollableState>(scroll).position.pixels;
+      final position = tester.widget<PageView>(scroll).controller!.page!;
       expect(position, greaterThan(0));
       await tester.tap(nav('Collection'));
       await tester.pumpAndSettle();
@@ -97,7 +92,7 @@ void main() {
       );
       await tester.tap(nav('Learn'));
       await tester.pumpAndSettle();
-      expect(tester.state<ScrollableState>(scroll).position.pixels, position);
+      expect(tester.widget<PageView>(scroll).controller!.page, position);
     },
   );
   testWidgets(
@@ -151,11 +146,15 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nav('My'));
       await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('settings-learning')));
+      await tester.pumpAndSettle();
       expect(find.text('Romanization'), findsOneWidget);
       await tester.tap(find.byType(SwitchListTile).first);
       await tester.pumpAndSettle();
       expect(s.settings['roman'], false);
       expect(s.known, 1);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
       expect(
         tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         4,
@@ -279,6 +278,8 @@ void main() {
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
       await tester.tap(nav('My'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('settings-advanced')));
       await tester.pumpAndSettle();
       await tester.ensureVisible(
         find.widgetWithText(ListTile, 'Review list and filters'),

@@ -6,6 +6,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_store.dart';
 import 'voice_navigation.dart';
+import 'voice_service.dart';
+import 'reading/reading_position.dart';
+import 'widgets/emergency_access.dart';
+import 'screens/emergency_page.dart';
 import 'screens/sign_home.dart';
 import 'theme/app_theme.dart';
 export 'screens/travel_page.dart' show HomePage, LessonPage;
@@ -30,10 +34,15 @@ class GanpanApp extends StatefulWidget {
 class _GanpanAppState extends State<GanpanApp> {
   late bool reduce;
   late LocaleController locale;
+  final navigator = GlobalKey<NavigatorState>();
+  final voice = VoiceService();
+  late ReadingPositionStore reading;
+  bool showingEmergency = false;
   @override
   void initState() {
     super.initState();
     locale = LocaleController(widget.store.prefs);
+    reading = ReadingPositionStore(widget.store.prefs);
     locale.addListener(localeChanged);
     reduce = widget.store.settings['reduceMotion'] == true;
     widget.store.addListener(changed);
@@ -55,6 +64,8 @@ class _GanpanAppState extends State<GanpanApp> {
       locale.removeListener(localeChanged);
       locale.dispose();
       locale = LocaleController(widget.store.prefs)..addListener(localeChanged);
+      reading.dispose();
+      reading = ReadingPositionStore(widget.store.prefs);
       old.store.removeListener(changed);
       widget.store.addListener(changed);
       reduce = widget.store.settings['reduceMotion'] == true;
@@ -66,13 +77,30 @@ class _GanpanAppState extends State<GanpanApp> {
     locale.removeListener(localeChanged);
     locale.dispose();
     widget.store.removeListener(changed);
+    reading.dispose();
+    voice.dispose();
     super.dispose();
+  }
+
+  Future<void> openEmergency() async {
+    if (showingEmergency || navigator.currentState == null) return;
+    showingEmergency = true;
+    await voice.stop();
+    if (mounted) {
+      voice.rate = (widget.store.settings['speed'] as num).toDouble();
+      voice.volume = (widget.store.settings['volume'] as num).toDouble();
+      await navigator.currentState!.push(
+        MaterialPageRoute<void>(builder: (_) => EmergencyPage(voice: voice)),
+      );
+    }
+    showingEmergency = false;
   }
 
   @override
   Widget build(BuildContext context) => LocaleScope(
     controller: locale,
     child: MaterialApp(
+      navigatorKey: navigator,
       locale: locale.selected,
       supportedLocales: uiLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -82,13 +110,20 @@ class _GanpanAppState extends State<GanpanApp> {
       debugShowCheckedModeBanner: false,
       navigatorObservers: [voiceNavigation],
       theme: ganpanTheme(),
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(
-          disableAnimations: reduce || MediaQuery.disableAnimationsOf(context),
+      builder: (context, child) => EmergencyAccess(
+        open: openEmergency,
+        child: ReadingScope(
+          store: reading,
+          child: MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              disableAnimations:
+                  reduce || MediaQuery.disableAnimationsOf(context),
+            ),
+            child: child!,
+          ),
         ),
-        child: child!,
       ),
-      home: SignHome(store: widget.store),
+      home: SignHome(store: widget.store, voice: voice),
     ),
   );
 }

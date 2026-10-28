@@ -86,19 +86,19 @@ class TravelPageFrame extends StatelessWidget {
   final String title;
   final Widget child;
   final List<Widget>? actions;
+  final bool showHeader;
   const TravelPageFrame({
     super.key,
     required this.title,
     required this.child,
     this.actions,
+    this.showHeader = true,
   });
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: GanpanAppBar(
-      context: context,
-      title: LText(title),
-      actions: actions,
-    ),
+    appBar: showHeader
+        ? GanpanAppBar(context: context, title: LText(title), actions: actions)
+        : null,
     body: SafeArea(
       top: false,
       child: Center(

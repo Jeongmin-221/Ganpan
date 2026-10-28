@@ -4395,6 +4395,102 @@ abstract class AppLocalizations {
   /// **'Meaning'**
   String get tMeaning;
 
+  /// Start learning
+  ///
+  /// In en, this message translates to:
+  /// **'Start learning'**
+  String get uStartLearning;
+
+  /// Continue learning
+  ///
+  /// In en, this message translates to:
+  /// **'Continue learning'**
+  String get uContinueLearning;
+
+  /// Learn Korean
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Korean'**
+  String get uLearnKorean;
+
+  /// Categories
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get uCategories;
+
+  /// Travel tools
+  ///
+  /// In en, this message translates to:
+  /// **'Travel tools'**
+  String get uTravelTools;
+
+  /// Coming soon
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get uComingSoon;
+
+  /// General
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get uGeneral;
+
+  /// Speech
+  ///
+  /// In en, this message translates to:
+  /// **'Speech'**
+  String get uSpeech;
+
+  /// Learning
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get uLearning;
+
+  /// Learning preferences
+  ///
+  /// In en, this message translates to:
+  /// **'Learning preferences'**
+  String get uLearningPreferences;
+
+  /// Advanced settings
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced settings'**
+  String get uAdvancedSettings;
+
+  /// About
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get uAbout;
+
+  /// Previous category
+  ///
+  /// In en, this message translates to:
+  /// **'Previous category'**
+  String get uPreviousCategory;
+
+  /// Next category
+  ///
+  /// In en, this message translates to:
+  /// **'Next category'**
+  String get uNextCategory;
+
+  /// Category {p0} of {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Category {p0} of {p1}'**
+  String uCategoryPosition(String p0, String p1);
+
+  /// Learning position could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning position could not be saved.'**
+  String get uPositionSaveFailed;
+
   /// Coffee
   ///
   /// In en, this message translates to:

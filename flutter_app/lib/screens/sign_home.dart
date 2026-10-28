@@ -8,6 +8,7 @@ import '../voice_service.dart';
 import '../voice_navigation.dart';
 import '../data/travel_catalog.dart';
 import '../widgets/travel_content.dart';
+import '../reading/reading_position.dart';
 import 'category_pages.dart';
 import 'travel_tools_home.dart';
 import '../path/curriculum.dart';
@@ -26,25 +27,38 @@ import 'learning_panels.dart';
 import 'travel_vocabulary_page.dart';
 import 'interpreter_page.dart';
 import 'voice_page.dart';
-import 'emergency_page.dart';
 import 'quiz_page.dart';
 import 'review_page.dart';
 import '../data/signs.dart';
 export 'deck_page.dart' show SignDeckPage;
 export 'card_preview.dart' show showCardPreview;
 
+/// Nested detail routes own their headers; the five roots share one header.
+class _TabHeaderObserver extends NavigatorObserver {
+  final VoidCallback changed;
+  _TabHeaderObserver(this.changed);
+  @override
+  void didChangeTop(Route<dynamic> topRoute, Route<dynamic>? previousTopRoute) {
+    WidgetsBinding.instance.addPostFrameCallback((_) => changed());
+  }
+}
+
 class SignHome extends StatefulWidget {
   final LearningStore store;
-  const SignHome({super.key, required this.store});
+  final VoiceService? voice;
+  const SignHome({super.key, required this.store, this.voice});
   @override
   State<SignHome> createState() => _SignHomeState();
 }
 
 class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   int tab = 2;
+  final visitedTabs = <int>{2};
   bool continuing = false;
   final collectionFilter = CollectionFilter();
-  final voice = VoiceService();
+  late final VoiceService voice = widget.voice ?? VoiceService();
+  late final localReading = ReadingPositionStore(store.prefs);
+  ReadingPositionStore get reading => ReadingScope.of(context) ?? localReading;
   final categoryNavigators = <int, GlobalKey<NavigatorState>>{
     0: GlobalKey<NavigatorState>(),
     1: GlobalKey<NavigatorState>(),
@@ -53,6 +67,12 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   late final categoryObservers = {
     for (final index in categoryNavigators.keys)
       index: VoiceNavigationObserver()..services.add(voice),
+  };
+  late final headerObservers = {
+    for (final index in categoryNavigators.keys)
+      index: _TabHeaderObserver(() {
+        if (mounted) setState(() {});
+      }),
   };
   late final PathStore path;
   LearningStore get store => widget.store;
@@ -95,7 +115,12 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     WidgetsBinding.instance.removeObserver(this);
     store.removeListener(syncVoice);
     voiceNavigation.services.remove(voice);
-    voice.dispose();
+    if (widget.voice == null) {
+      voice.dispose();
+    } else {
+      voice.stop();
+    }
+    localReading.dispose();
     path.dispose();
     collectionFilter.dispose();
     super.dispose();
@@ -109,7 +134,10 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
   void selectTab(int value) {
     voice.stop();
     FocusManager.instance.primaryFocus?.unfocus();
-    setState(() => tab = value);
+    setState(() {
+      visitedTabs.add(value);
+      tab = value;
+    });
   }
 
   Widget scroll(String id, List<Widget> children) => SingleChildScrollView(
@@ -213,14 +241,22 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     ),
   );
 
-  void learnCategory(TravelCategory category) {
+  Future<void> learnCategory(
+    TravelCategory category, {
+    ReadingPosition? resume,
+  }) async {
     selectTab(0);
+    await WidgetsBinding.instance.endOfFrame;
+    if (!mounted) return;
     final navigator = categoryNavigators[0]!.currentState!;
     navigator.popUntil((route) => route.isFirst);
     navigator.push(
       MaterialPageRoute<void>(
         builder: (_) => CategoryLessonPage(
           categoryId: category.id,
+          initialStep: resume?.step ?? 0,
+          initialSignId: resume?.signId,
+          initialOffset: resume?.offset,
           store: store,
           voice: voice,
         ),
@@ -230,12 +266,13 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
 
   Widget categoryTab(int index, ContentArea area) => Navigator(
     key: categoryNavigators[index],
-    observers: [categoryObservers[index]!],
+    observers: [categoryObservers[index]!, headerObservers[index]!],
     onGenerateRoute: (_) => MaterialPageRoute<void>(
       builder: (_) => CategoryIndexPage(
         area: area,
         store: store,
         voice: voice,
+        showHeader: false,
         extras: [
           if (area == ContentArea.learn)
             OutlinedButton.icon(
@@ -268,76 +305,54 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
     ),
   );
 
-  Widget rootPage(int index, Widget child) => Scaffold(
-    appBar: GanpanAppBar(
-      context: context,
-      backgroundColor: CozyColors.cream,
-      title: LText(
-        [UiMessages.m474, 'Vocabulary', 'ganpan.', 'Signs', 'Settings'][index],
-      ),
-      actions: [
-        if (index == 2)
-          IconButton(
-            tooltip: ui(context, 'Settings'),
-            onPressed: () => selectTab(4),
-            icon: const Icon(Icons.settings_outlined),
-          ),
-        IconButton(
-          tooltip: ui(context, UiMessages.m273),
-          onPressed: () => open(EmergencyPage(voice: voice)),
-          icon: const Icon(Icons.sos_rounded, color: Color(0xffb74036)),
-        ),
-      ],
+  Widget retainedTab(int index, Widget child) => Offstage(
+    key: ValueKey('tab-$index'),
+    offstage: tab != index,
+    child: TickerMode(
+      enabled: tab == index,
+      child: RepaintBoundary(child: child),
     ),
-    body: child,
   );
 
-  Widget settings() => scroll('my', [
-    const CozyHeader(
-      title: 'Settings',
-      subtitle: 'Make Ganpan feel right for your trip.',
-      art: 'book',
-    ),
-    SettingsPanel(
-      store: store,
-      voice: voice,
-      onResetStages: resetStages,
-      showHeader: false,
-    ),
-    const CozySection('My Learning'),
-    NativeAction(
-      icon: Icons.history,
-      title: 'Learning history',
-      subtitle: '',
-      onTap: () =>
-          open(TravelPageFrame(title: 'Learning history', child: my())),
-    ),
-    NativeAction(
-      icon: Icons.dashboard_outlined,
-      title: 'Learning dashboard',
-      subtitle: '',
-      onTap: openDashboard,
-    ),
-    NativeAction(
-      icon: Icons.route_outlined,
-      title: 'Stage practice',
-      subtitle: '',
-      onTap: openStagePractice,
-    ),
-    NativeAction(
-      icon: Icons.collections_bookmark_outlined,
-      title: 'Learning collection',
-      subtitle: '',
-      onTap: openCollection,
-    ),
-    NativeAction(
-      icon: Icons.replay,
-      title: 'Review list and filters',
-      subtitle: '',
-      onTap: openReview,
-    ),
-    SavedLessons(store: store, voice: voice),
-  ]);
+  Widget settings() => MainSettingsView(
+    store: store,
+    voice: voice,
+    onResetStages: resetStages,
+    learningActions: [
+      NativeAction(
+        icon: Icons.history,
+        title: 'Learning history',
+        subtitle: '',
+        onTap: () =>
+            open(TravelPageFrame(title: 'Learning history', child: my())),
+      ),
+      NativeAction(
+        icon: Icons.dashboard_outlined,
+        title: 'Learning dashboard',
+        subtitle: '',
+        onTap: openDashboard,
+      ),
+      NativeAction(
+        icon: Icons.route_outlined,
+        title: 'Stage practice',
+        subtitle: '',
+        onTap: openStagePractice,
+      ),
+      NativeAction(
+        icon: Icons.collections_bookmark_outlined,
+        title: 'Learning collection',
+        subtitle: '',
+        onTap: openCollection,
+      ),
+      NativeAction(
+        icon: Icons.replay,
+        title: 'Review list and filters',
+        subtitle: '',
+        onTap: openReview,
+      ),
+      SavedLessons(store: store, voice: voice),
+    ],
+  );
 
   Future<void> resetStages() async {
     final yes = await showDialog<bool>(
@@ -498,29 +513,53 @@ class _SignHomeState extends State<SignHome> with WidgetsBindingObserver {
       },
       child: Scaffold(
         backgroundColor: CozyColors.cream,
+        appBar: (categoryNavigators[tab]?.currentState?.canPop() ?? false)
+            ? null
+            : GanpanAppBar(
+                context: context,
+                backgroundColor: CozyColors.cream,
+                title: LText(
+                  ['Learn', 'Vocabulary', 'ganpan.', 'Signs', 'Settings'][tab],
+                ),
+              ),
         body: SafeArea(
           top: false,
           bottom: false,
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 680),
-              child: IndexedStack(
-                index: tab,
+              child: Stack(
+                key: const ValueKey('main-tab-body'),
+                fit: StackFit.expand,
                 children: [
-                  categoryTab(0, ContentArea.learn),
-                  categoryTab(1, ContentArea.vocabulary),
-                  rootPage(
+                  if (visitedTabs.contains(0))
+                    retainedTab(0, categoryTab(0, ContentArea.learn)),
+                  if (visitedTabs.contains(1))
+                    retainedTab(1, categoryTab(1, ContentArea.vocabulary)),
+                  retainedTab(
                     2,
                     TravelToolsHome(
                       onInterpreter: () => open(InterpreterPage(voice: voice)),
-                      onEmergency: () => open(EmergencyPage(voice: voice)),
+                      reading: reading,
+                      onContinue: () {
+                        final resume = reading.value;
+                        final category = resume == null
+                            ? null
+                            : travelCatalog.category(resume.categoryId);
+                        if (category == null) {
+                          selectTab(0);
+                        } else {
+                          learnCategory(category, resume: resume);
+                        }
+                      },
                       onSigns: () => selectTab(3),
                       onLearn: () => selectTab(0),
                       onCategory: learnCategory,
                     ),
                   ),
-                  categoryTab(3, ContentArea.signs),
-                  rootPage(4, settings()),
+                  if (visitedTabs.contains(3))
+                    retainedTab(3, categoryTab(3, ContentArea.signs)),
+                  if (visitedTabs.contains(4)) retainedTab(4, settings()),
                 ],
               ),
             ),

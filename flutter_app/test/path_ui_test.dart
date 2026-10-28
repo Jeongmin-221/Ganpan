@@ -274,6 +274,7 @@ void main() {
             .first,
       );
       await t.ensureVisible(find.text('Transportation').last);
+      await t.pumpAndSettle();
       await t.tap(find.text('Transportation').last);
       await t.pumpAndSettle();
       await t.scrollUntilVisible(

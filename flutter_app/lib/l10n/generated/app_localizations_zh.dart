@@ -2308,6 +2308,56 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tMeaning => '释义';
 
   @override
+  String get uStartLearning => '开始学习';
+
+  @override
+  String get uContinueLearning => '继续学习';
+
+  @override
+  String get uLearnKorean => '学习韩语';
+
+  @override
+  String get uCategories => '分类';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即将推出';
+
+  @override
+  String get uGeneral => '通用';
+
+  @override
+  String get uSpeech => '语音';
+
+  @override
+  String get uLearning => '学习';
+
+  @override
+  String get uLearningPreferences => '学习偏好';
+
+  @override
+  String get uAdvancedSettings => '高级设置';
+
+  @override
+  String get uAbout => '关于';
+
+  @override
+  String get uPreviousCategory => '上一个分类';
+
+  @override
+  String get uNextCategory => '下一个分类';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分类 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '无法保存学习位置。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5002,6 +5052,56 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get tMeaning => '释义';
+
+  @override
+  String get uStartLearning => '开始学习';
+
+  @override
+  String get uContinueLearning => '继续学习';
+
+  @override
+  String get uLearnKorean => '学习韩语';
+
+  @override
+  String get uCategories => '分类';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即将推出';
+
+  @override
+  String get uGeneral => '通用';
+
+  @override
+  String get uSpeech => '语音';
+
+  @override
+  String get uLearning => '学习';
+
+  @override
+  String get uLearningPreferences => '学习偏好';
+
+  @override
+  String get uAdvancedSettings => '高级设置';
+
+  @override
+  String get uAbout => '关于';
+
+  @override
+  String get uPreviousCategory => '上一个分类';
+
+  @override
+  String get uNextCategory => '下一个分类';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分类 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '无法保存学习位置。';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -7700,6 +7800,56 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get tMeaning => '释义';
 
   @override
+  String get uStartLearning => '开始学习';
+
+  @override
+  String get uContinueLearning => '继续学习';
+
+  @override
+  String get uLearnKorean => '学习韩语';
+
+  @override
+  String get uCategories => '分类';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即将推出';
+
+  @override
+  String get uGeneral => '通用';
+
+  @override
+  String get uSpeech => '语音';
+
+  @override
+  String get uLearning => '学习';
+
+  @override
+  String get uLearningPreferences => '学习偏好';
+
+  @override
+  String get uAdvancedSettings => '高级设置';
+
+  @override
+  String get uAbout => '关于';
+
+  @override
+  String get uPreviousCategory => '上一个分类';
+
+  @override
+  String get uNextCategory => '下一个分类';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分类 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '无法保存学习位置。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -10394,6 +10544,56 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get tMeaning => '釋義';
+
+  @override
+  String get uStartLearning => '開始學習';
+
+  @override
+  String get uContinueLearning => '繼續學習';
+
+  @override
+  String get uLearnKorean => '學習韓語';
+
+  @override
+  String get uCategories => '分類';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即將推出';
+
+  @override
+  String get uGeneral => '一般';
+
+  @override
+  String get uSpeech => '語音';
+
+  @override
+  String get uLearning => '學習';
+
+  @override
+  String get uLearningPreferences => '學習偏好';
+
+  @override
+  String get uAdvancedSettings => '進階設定';
+
+  @override
+  String get uAbout => '關於';
+
+  @override
+  String get uPreviousCategory => '上一個分類';
+
+  @override
+  String get uNextCategory => '下一個分類';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分類 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '無法儲存學習位置。';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -13092,6 +13292,56 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get tMeaning => '釋義';
 
   @override
+  String get uStartLearning => '開始學習';
+
+  @override
+  String get uContinueLearning => '繼續學習';
+
+  @override
+  String get uLearnKorean => '學習韓語';
+
+  @override
+  String get uCategories => '分類';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即將推出';
+
+  @override
+  String get uGeneral => '一般';
+
+  @override
+  String get uSpeech => '語音';
+
+  @override
+  String get uLearning => '學習';
+
+  @override
+  String get uLearningPreferences => '學習偏好';
+
+  @override
+  String get uAdvancedSettings => '進階設定';
+
+  @override
+  String get uAbout => '關於';
+
+  @override
+  String get uPreviousCategory => '上一個分類';
+
+  @override
+  String get uNextCategory => '下一個分類';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分類 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '無法儲存學習位置。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -15786,6 +16036,56 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get tMeaning => '釋義';
+
+  @override
+  String get uStartLearning => '開始學習';
+
+  @override
+  String get uContinueLearning => '繼續學習';
+
+  @override
+  String get uLearnKorean => '學習韓語';
+
+  @override
+  String get uCategories => '分類';
+
+  @override
+  String get uTravelTools => '旅行工具';
+
+  @override
+  String get uComingSoon => '即將推出';
+
+  @override
+  String get uGeneral => '一般';
+
+  @override
+  String get uSpeech => '語音';
+
+  @override
+  String get uLearning => '學習';
+
+  @override
+  String get uLearningPreferences => '學習偏好';
+
+  @override
+  String get uAdvancedSettings => '進階設定';
+
+  @override
+  String get uAbout => '關於';
+
+  @override
+  String get uPreviousCategory => '上一個分類';
+
+  @override
+  String get uNextCategory => '下一個分類';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '分類 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '無法儲存學習位置。';
 
   @override
   String get content_coffee_meaning => '咖啡';

@@ -2377,6 +2377,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tMeaning => 'Meaning';
 
   @override
+  String get uStartLearning => 'Start learning';
+
+  @override
+  String get uContinueLearning => 'Continue learning';
+
+  @override
+  String get uLearnKorean => 'Learn Korean';
+
+  @override
+  String get uCategories => 'Categories';
+
+  @override
+  String get uTravelTools => 'Travel tools';
+
+  @override
+  String get uComingSoon => 'Coming soon';
+
+  @override
+  String get uGeneral => 'General';
+
+  @override
+  String get uSpeech => 'Speech';
+
+  @override
+  String get uLearning => 'Learning';
+
+  @override
+  String get uLearningPreferences => 'Learning preferences';
+
+  @override
+  String get uAdvancedSettings => 'Advanced settings';
+
+  @override
+  String get uAbout => 'About';
+
+  @override
+  String get uPreviousCategory => 'Previous category';
+
+  @override
+  String get uNextCategory => 'Next category';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return 'Category $p0 of $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => 'Learning position could not be saved.';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

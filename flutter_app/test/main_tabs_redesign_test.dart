@@ -1,0 +1,339 @@
+import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ganpan/main.dart';
+import 'package:ganpan/learning_store.dart';
+import 'package:ganpan/l10n/localization.dart';
+import 'package:ganpan/reading/reading_position.dart';
+import 'package:ganpan/screens/category_pages.dart';
+import 'package:ganpan/travel/travel_store.dart';
+
+import 'support/travel_navigation.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final calls = <MethodCall>[];
+  setUp(() {
+    calls.clear();
+    SharedPreferences.setMockInitialValues({});
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(const MethodChannel('flutter_tts'), (
+      call,
+    ) async {
+      calls.add(call);
+      if (call.method == 'getVoices') return [];
+      return call.method == 'isLanguageAvailable' ? true : 1;
+    });
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugin.csdcorp.com/speech_to_text'),
+      (_) async => false,
+    );
+  });
+  Future<LearningStore> root(WidgetTester t) async {
+    final store = LearningStore(await SharedPreferences.getInstance());
+    await t.pumpWidget(GanpanApp(store: store));
+    await t.pumpAndSettle();
+    return store;
+  }
+
+  Future<void> tap(WidgetTester t, Finder finder) async {
+    await t.ensureVisible(finder);
+    await t.tap(finder);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> tab(WidgetTester t, int index) =>
+      tap(t, find.byType(NavigationDestination).at(index));
+  Future<void> back(WidgetTester t) async {
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+  }
+
+  test('optional reading bookmark handles corrupt data without changing existing keys', () async {
+    for (final invalid in [
+      '{',
+      'null',
+      '{}',
+      '{"categoryId":"missing","step":0}',
+      '{"categoryId":"cafe","step":8}',
+    ]) {
+      SharedPreferences.setMockInitialValues({
+        ReadingPositionStore.key: invalid,
+        LearningStore.key: 'learning-original',
+        TravelStore.key: 'travel-original',
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final store = ReadingPositionStore(prefs);
+      expect(store.value, isNull);
+      expect(prefs.getString(ReadingPositionStore.key), invalid);
+      expect(prefs.getString(LearningStore.key), 'learning-original');
+      expect(prefs.getString(TravelStore.key), 'travel-original');
+      store.dispose();
+    }
+  });
+  test('serialized bookmark writes restore exact category, step, anchor and scroll offset', () async {
+    final prefs = await SharedPreferences.getInstance();
+    final store = ReadingPositionStore(prefs);
+    await Future.wait([
+      store.record(const ReadingPosition('restaurant', 0)),
+      store.record(
+        const ReadingPosition('cafe', 1, signId: 'sign:takeaway', offset: 152),
+      ),
+    ]);
+    final restored = ReadingPositionStore(prefs);
+    expect(restored.value!.categoryId, 'cafe');
+    expect(restored.value!.step, 1);
+    expect(restored.value!.signId, 'sign:takeaway');
+    expect(restored.value!.offset, 152);
+    expect(await store.record(const ReadingPosition('cafe', 8)), isFalse);
+    expect(
+      await store.record(ReadingPosition('cafe', 0, offset: double.nan)),
+      isFalse,
+    );
+    restored.dispose();
+    store.dispose();
+  });
+  testWidgets(
+    'carousel swipes and explicit controls select the actual shared category',
+    (t) async {
+      final store = await root(t);
+      await tab(t, 0);
+      expect(find.text('Korean for your trip'), findsNothing);
+      expect(
+        t
+            .widget<IconButton>(find.byKey(const ValueKey('category-previous')))
+            .onPressed,
+        isNull,
+      );
+      await tap(t, find.byKey(const ValueKey('category-next')));
+      expect(find.byKey(const ValueKey('learn-category-cafe')), findsOneWidget);
+      await t.drag(
+        find.byKey(const ValueKey('learning-carousel')),
+        const Offset(-450, 0),
+      );
+      await t.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('learn-category-transport')),
+        findsOneWidget,
+      );
+      await store.setSetting('reduceMotion', true);
+      await t.pumpAndSettle();
+      await tap(t, find.byKey(const ValueKey('category-previous')));
+      await tap(t, find.byKey(const ValueKey('learn-category-cafe')));
+      expect(
+        t
+            .widget<CategoryLessonPage>(find.byType(CategoryLessonPage))
+            .categoryId,
+        'cafe',
+      );
+    },
+  );
+  testWidgets(
+    'accordion opens only one category and word audio and marks use original IDs',
+    (t) async {
+      final store = await root(t);
+      final original = store.prefs.getString(LearningStore.key);
+      await tab(t, 1);
+      await tap(
+        t,
+        find.byKey(const ValueKey('vocabulary-category-restaurant')),
+      );
+      expect(find.byKey(const ValueKey('browse-gimbap')), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('vocabulary-category-cafe')));
+      expect(find.byKey(const ValueKey('browse-gimbap')), findsNothing);
+      await tap(t, find.byKey(const ValueKey('word-audio-coffee')));
+      expect(
+        calls.where((call) => call.method == 'speak').last.arguments,
+        '커피',
+      );
+      expect(
+        calls.where((call) => call.method == 'setLanguage').last.arguments,
+        'ko-KR',
+      );
+      await tap(t, find.byKey(const ValueKey('browse-coffee')));
+      await tap(t, find.widgetWithText(FilledButton, 'Mark as learned'));
+      expect(TravelStore(store.prefs).state('coffee')['learned'], isTrue);
+      expect(store.prefs.getString(LearningStore.key), original);
+      await back(t);
+      await tap(t, find.byKey(const ValueKey('vocabulary-category-cafe')));
+      expect(find.byKey(const ValueKey('browse-coffee')), findsNothing);
+    },
+  );
+  testWidgets(
+    'home resumes a real reading position across app restart without fabricating progress',
+    (t) async {
+      final store = await root(t);
+      final original = store.prefs.getString(LearningStore.key);
+      expect(find.text('Continue learning'), findsNothing);
+      expect(store.prefs.get(ReadingPositionStore.key), isNull);
+      await tap(t, find.byKey(const ValueKey('home-continue')));
+      await chooseLearningCategory(t, 'cafe');
+      await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+      await t.drag(
+        find.byType(SingleChildScrollView).last,
+        const Offset(0, -220),
+      );
+      await t.pumpAndSettle();
+      final saved =
+          jsonDecode(store.prefs.getString(ReadingPositionStore.key)!) as Map;
+      expect(saved['categoryId'], 'cafe');
+      expect(saved['step'], 2);
+      final offset = (saved['offset'] as num).toDouble();
+      expect(offset, greaterThan(0));
+      await t.pumpWidget(const SizedBox());
+      await t.pumpAndSettle();
+      await t.pumpWidget(GanpanApp(store: store));
+      await t.pumpAndSettle();
+      expect(find.text('Continue learning'), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('home-continue')));
+      final page = t.widget<CategoryLessonPage>(
+        find.byType(CategoryLessonPage),
+      );
+      expect(page.categoryId, 'cafe');
+      expect(page.initialStep, 2);
+      expect(page.initialOffset, offset);
+      final body = t.widget<SingleChildScrollView>(
+        find
+            .descendant(
+              of: find.byType(CategoryLessonPage),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first,
+      );
+      expect(body.controller!.offset, closeTo(offset, .1));
+      expect(
+        t
+            .widget<ChoiceChip>(find.byKey(const ValueKey('lesson-step-2')))
+            .selected,
+        isTrue,
+      );
+      expect(store.prefs.getString(LearningStore.key), original);
+    },
+  );
+  testWidgets(
+    'resuming a sign lesson at offset zero stays at the top instead of jumping to the old anchor',
+    (t) async {
+      final prefs = await SharedPreferences.getInstance();
+      final bookmark = ReadingPositionStore(prefs);
+      await bookmark.record(
+        const ReadingPosition('cafe', 1, signId: 'sign:takeaway', offset: 0),
+      );
+      bookmark.dispose();
+      await root(t);
+      await tap(t, find.byKey(const ValueKey('home-continue')));
+      final body = t.widget<SingleChildScrollView>(
+        find
+            .descendant(
+              of: find.byType(CategoryLessonPage),
+              matching: find.byType(SingleChildScrollView),
+            )
+            .first,
+      );
+      expect(body.controller!.offset, 0);
+      expect(
+        t
+            .widget<ChoiceChip>(find.byKey(const ValueKey('lesson-step-1')))
+            .selected,
+        isTrue,
+      );
+    },
+  );
+  testWidgets(
+    'shared SOS returns to each tab and exact reading/detail route; cancelling never dials',
+    (t) async {
+      final store = await root(t);
+      final before = store.prefs.getString(LearningStore.key);
+      for (var i = 0; i < 5; i++) {
+        await tab(t, i);
+        expect(find.byKey(const ValueKey('app-sos')), findsOneWidget);
+        final sos = t.getRect(find.byKey(const ValueKey('app-sos')));
+        final language = t.getRect(
+          find.byKey(const ValueKey('ui-language-menu')),
+        );
+        expect(sos.overlaps(language), isFalse);
+        await tap(t, find.byKey(const ValueKey('app-sos')));
+        expect(find.byType(EmergencyPage), findsOneWidget);
+        await tap(t, find.text('112 · Police'));
+        expect(find.text('Open dialer · 112'), findsOneWidget);
+        await tap(t, find.text('Cancel'));
+        await back(t);
+        expect(
+          t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+          i,
+        );
+      }
+      await tab(t, 3);
+      await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+      await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
+      final detail = t.widget<SignDetailPage>(find.byType(SignDetailPage));
+      await tap(t, find.byKey(const ValueKey('app-sos')));
+      await back(t);
+      expect(
+        identical(
+          detail,
+          t.widget<SignDetailPage>(find.byType(SignDetailPage)),
+        ),
+        isTrue,
+      );
+      await tap(t, find.byKey(const ValueKey('learn-this-sign')));
+      final lesson = t.state(find.byType(CategoryLessonPage));
+      await tap(t, find.byKey(const ValueKey('app-sos')));
+      await back(t);
+      expect(
+        identical(lesson, t.state(find.byType(CategoryLessonPage))),
+        isTrue,
+      );
+      expect(
+        t
+            .widget<ChoiceChip>(find.byKey(const ValueKey('lesson-step-1')))
+            .selected,
+        isTrue,
+      );
+      expect(store.prefs.getString(LearningStore.key), before);
+    },
+  );
+  for (final locale in uiLocales) {
+    testWidgets(
+      '${localeId(locale)} sign grid keeps three columns at 320px and 2x text',
+      (t) async {
+        t.view.physicalSize = const Size(320, 740);
+        t.view.devicePixelRatio = 1;
+        t.platformDispatcher.textScaleFactorTestValue = 2;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
+        SharedPreferences.setMockInitialValues({
+          LocaleController.key: localeId(locale),
+        });
+        await root(t);
+        await tab(t, 3);
+        await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+        final grid = t.widget<GridView>(
+          find.byKey(const ValueKey('sign-thumbnail-grid')),
+        );
+        expect(
+          (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+              .crossAxisCount,
+          3,
+        );
+        final first = t.getRect(
+          find.byKey(const ValueKey('browse-sign:coffee')),
+        );
+        final second = t.getRect(
+          find.byKey(const ValueKey('browse-sign:takeaway')),
+        );
+        final third = t.getRect(find.byKey(const ValueKey('browse-sign:menu')));
+        expect(first.top, second.top);
+        expect(first.top, third.top);
+        expect(first.right, lessThan(second.left));
+        expect(second.right, lessThan(third.left));
+        expect(third.right, lessThanOrEqualTo(320));
+        expect(t.takeException(), isNull);
+      },
+    );
+  }
+}

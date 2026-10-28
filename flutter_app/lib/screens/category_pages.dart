@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/travel_catalog.dart';
@@ -11,6 +13,8 @@ import '../widgets/cozy_widgets.dart';
 import '../widgets/korean_audio_button.dart';
 import '../widgets/sign_photo.dart';
 import '../widgets/travel_content.dart';
+import '../reading/reading_position.dart';
+import 'category_explorers.dart';
 
 enum ContentArea {
   learn('Learn', 'Choose a situation. Read, listen and understand.'),
@@ -27,6 +31,7 @@ class CategoryIndexPage extends StatelessWidget {
   final VoiceService voice;
   final TravelCatalog? catalog;
   final List<Widget> extras;
+  final bool showHeader;
   const CategoryIndexPage({
     super.key,
     required this.area,
@@ -34,52 +39,44 @@ class CategoryIndexPage extends StatelessWidget {
     required this.voice,
     this.catalog,
     this.extras = const [],
+    this.showHeader = true,
   });
   @override
   Widget build(BuildContext context) {
     final data = catalog ?? travelCatalog;
-    return TravelPageFrame(
-      title: area.title,
-      child: SingleChildScrollView(
-        key: PageStorageKey('${area.name}-categories-scroll'),
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            CozyHeader(
-              title: 'Korean for your trip',
-              subtitle: area.description,
-              art: area == ContentArea.signs ? 'camera' : 'book',
-            ),
-            TravelCategoryList(
-              catalog: data,
-              area: area.name,
-              onSelect: (category) {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute<void>(
-                    builder: (_) => area == ContentArea.learn
-                        ? CategoryLessonPage(
-                            categoryId: category.id,
-                            store: store,
-                            voice: voice,
-                            catalog: data,
-                          )
-                        : CategoryBrowsePage(
-                            categoryId: category.id,
-                            area: area,
-                            store: store,
-                            voice: voice,
-                            catalog: data,
-                          ),
-                  ),
-                );
-              },
-            ),
-            ...extras,
-          ],
+    void start(TravelCategory category) => Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => CategoryLessonPage(
+          categoryId: category.id,
+          store: store,
+          voice: voice,
+          catalog: data,
         ),
       ),
+    );
+    return TravelPageFrame(
+      title: area.title,
+      showHeader: showHeader,
+      child: switch (area) {
+        ContentArea.learn => LearningCarousel(
+          catalog: data,
+          onStart: start,
+          extras: extras,
+        ),
+        ContentArea.vocabulary => VocabularyAccordion(
+          catalog: data,
+          store: store,
+          voice: voice,
+          extras: extras,
+        ),
+        ContentArea.signs => SignsExplorer(
+          catalog: data,
+          store: store,
+          voice: voice,
+          extras: extras,
+        ),
+      },
     );
   }
 }
@@ -90,6 +87,7 @@ class CategoryBrowsePage extends StatefulWidget {
   final LearningStore store;
   final VoiceService voice;
   final TravelCatalog catalog;
+  final bool embedded;
   const CategoryBrowsePage({
     super.key,
     required this.categoryId,
@@ -97,6 +95,7 @@ class CategoryBrowsePage extends StatefulWidget {
     required this.store,
     required this.voice,
     required this.catalog,
+    this.embedded = false,
   });
   @override
   State<CategoryBrowsePage> createState() => _CategoryBrowseState();
@@ -119,130 +118,150 @@ class _CategoryBrowseState extends State<CategoryBrowsePage> {
                   .contains(query.trim().toLowerCase()),
         )
         .toList();
-    return TravelPageFrame(
-      title: category == null
-          ? 'Content unavailable'
-          : categoryName(context, category),
-      child: SingleChildScrollView(
-        key: PageStorageKey('${widget.area.name}-${widget.categoryId}-scroll'),
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (category == null)
-              const TravelEmpty('This category could not be found.')
-            else ...[
-              Text(categoryDescription(context, category)),
-              const SizedBox(height: 16),
-              TextField(
-                key: const ValueKey('category-search'),
-                onChanged: (text) => setState(() => query = text),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  labelText: ui(
-                    context,
-                    signs ? 'Search signs' : 'Search words',
+    final body = ListView(
+      key: PageStorageKey('${widget.area.name}-${widget.categoryId}-scroll'),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+      children: [
+        if (category == null)
+          const TravelEmpty('This category could not be found.')
+        else ...[
+          TextField(
+            key: const ValueKey('category-search'),
+            onChanged: (value) => setState(() => query = value),
+            decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.search),
+              hintText: ui(context, signs ? 'Search signs' : 'Search words'),
+            ),
+          ),
+          const SizedBox(height: 12),
+          if (filtered.isEmpty)
+            TravelEmpty(
+              signs
+                  ? (items.isEmpty
+                        ? 'No sign images in this category yet. You can still read its words, sentences and conversations.'
+                        : 'No signs found in this category.')
+                  : 'No words found in this category.',
+            ),
+          if (signs)
+            LayoutBuilder(
+              builder: (context, bounds) {
+                final width = (bounds.maxWidth - 16) / 3;
+                var labelHeight = 20.0;
+                for (final word in filtered) {
+                  final painter = TextPainter(
+                    text: TextSpan(
+                      text: word.ko,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        height: 1.35,
+                      ),
+                    ),
+                    textDirection: Directionality.of(context),
+                    textScaler: MediaQuery.textScalerOf(context),
+                  )..layout(maxWidth: width - 8);
+                  if (painter.height > labelHeight) {
+                    labelHeight = painter.height;
+                  }
+                  painter.dispose();
+                }
+                return GridView.builder(
+                  key: const ValueKey('sign-thumbnail-grid'),
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 3,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 12,
+                    mainAxisExtent: width + labelHeight + 12,
                   ),
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                uiKey(
-                  context,
-                  signs ? 'tSignCount' : 'xe7fb629260',
-                  args: ['${filtered.length}'],
-                ),
-              ),
-              if (filtered.isEmpty)
-                TravelEmpty(
-                  query.trim().isNotEmpty
-                      ? 'Try another search in this category.'
-                      : signs
-                      ? 'No sign images in this category yet. You can still explore its words and sentences.'
-                      : 'No words in this category yet.',
-                ),
-              if (signs) ...[
-                const SizedBox(height: 12),
-                // Natural card heights keep long translations and large text readable.
-                for (final sign in filtered)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 16),
-                    child: Material(
-                      color: CozyColors.paper,
-                      borderRadius: BorderRadius.circular(18),
-                      clipBehavior: Clip.antiAlias,
-                      child: InkWell(
-                        key: ValueKey('browse-${sign.id}'),
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => SignDetailPage(
-                              categoryId: widget.categoryId,
-                              signId: sign.id,
-                              catalog: widget.catalog,
-                              store: widget.store,
-                              voice: widget.voice,
-                            ),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            SignPhoto(card: sign, height: 190),
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    sign.ko,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleLarge,
-                                  ),
-                                  Text(wordMeaning(context, sign)),
-                                ],
+                  itemCount: filtered.length,
+                  itemBuilder: (context, i) {
+                    final word = filtered[i];
+                    return Semantics(
+                      button: true,
+                      label: word.ko,
+                      child: Material(
+                        color: CozyColors.paper,
+                        borderRadius: BorderRadius.circular(12),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          key: ValueKey('browse-${word.id}'),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (_) => SignDetailPage(
+                                categoryId: widget.categoryId,
+                                signId: word.id,
+                                catalog: widget.catalog,
+                                store: widget.store,
+                                voice: widget.voice,
                               ),
                             ),
-                          ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              SignPhoto(
+                                card: word,
+                                height: width,
+                                fit: BoxFit.cover,
+                                label: false,
+                                compact: true,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(4, 6, 4, 4),
+                                child: Text(
+                                  word.ko,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w700,
+                                    height: 1.35,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-              ] else
-                for (final word in filtered) ...[
-                  ListTile(
-                    key: ValueKey('browse-${word.id}'),
-                    contentPadding: const EdgeInsets.symmetric(vertical: 4),
-                    title: Text(word.ko),
-                    subtitle: Text(wordMeaning(context, word)),
-                    trailing: KoreanAudioButton(
+                    );
+                  },
+                );
+              },
+            )
+          else
+            for (final word in filtered)
+              ListTile(
+                key: ValueKey('browse-${word.id}'),
+                title: Text(word.ko),
+                subtitle: Text(wordMeaning(context, word)),
+                trailing: KoreanAudioButton(voice: widget.voice, text: word.ko),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => WordDetailPage(
+                      categoryId: widget.categoryId,
+                      wordId: word.id,
+                      catalog: widget.catalog,
+                      store: widget.store,
                       voice: widget.voice,
-                      text: word.ko,
-                      iconOnly: true,
-                      label: 'Listen to ${word.ko}',
-                    ),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => WordDetailPage(
-                          categoryId: widget.categoryId,
-                          wordId: word.id,
-                          catalog: widget.catalog,
-                          store: widget.store,
-                          voice: widget.voice,
-                        ),
-                      ),
                     ),
                   ),
-                  const Divider(height: 1),
-                ],
-              AudioNotice(voice: widget.voice),
-            ],
-          ],
-        ),
-      ),
+                ),
+              ),
+          if (!signs) AudioNotice(voice: widget.voice),
+        ],
+      ],
     );
+    return widget.embedded
+        ? body
+        : TravelPageFrame(
+            title: category == null
+                ? 'Content unavailable'
+                : categoryName(context, category),
+            child: body,
+          );
   }
 }
 
@@ -399,6 +418,8 @@ class SignDetailPage extends StatelessWidget {
 class CategoryLessonPage extends StatefulWidget {
   final String categoryId;
   final String? initialSignId;
+  final int initialStep;
+  final double? initialOffset;
   final LearningStore store;
   final VoiceService voice;
   final TravelCatalog? catalog;
@@ -406,6 +427,8 @@ class CategoryLessonPage extends StatefulWidget {
     super.key,
     required this.categoryId,
     this.initialSignId,
+    this.initialStep = 0,
+    this.initialOffset,
     required this.store,
     required this.voice,
     this.catalog,
@@ -418,22 +441,66 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
   int step = 0;
   final scroll = ScrollController();
   final signAnchor = GlobalKey();
+  ReadingPositionStore? reading;
+  bool initializedReading = false;
+  String? activeSign;
   TravelCatalog get data => widget.catalog ?? travelCatalog;
   static const steps = ['Words', 'Signs', 'Sentences', 'Conversation'];
   @override
   void initState() {
     super.initState();
+    step = widget.initialStep.clamp(0, 3);
+    activeSign = widget.initialSignId;
     if (widget.initialSignId != null) {
       step = 1;
+      if (widget.initialOffset == null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted && signAnchor.currentContext != null) {
+            Scrollable.ensureVisible(
+              signAnchor.currentContext!,
+              alignment: .05,
+              duration: Duration.zero,
+            );
+          }
+        });
+      }
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = ReadingScope.of(context);
+    if (!initializedReading || reading != next) {
+      initializedReading = true;
+      reading = next;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && signAnchor.currentContext != null) {
-          Scrollable.ensureVisible(
-            signAnchor.currentContext!,
-            alignment: .05,
-            duration: Duration.zero,
+        if (!mounted) return;
+        final initialOffset = widget.initialOffset;
+        if (initialOffset != null && scroll.hasClients) {
+          scroll.jumpTo(
+            initialOffset.clamp(0, scroll.position.maxScrollExtent),
           );
         }
+        remember();
       });
+    }
+  }
+
+  void remember() {
+    if (data.category(widget.categoryId) != null) {
+      unawaited(
+        reading?.record(
+          ReadingPosition(
+            widget.categoryId,
+            step,
+            signId: step == 1 ? activeSign : null,
+            offset: scroll.hasClients
+                ? scroll.offset.clamp(0, double.infinity)
+                : 0,
+          ),
+        ),
+      );
     }
   }
 
@@ -446,7 +513,9 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
   void selectStep(int value) {
     widget.voice.stop();
     setState(() => step = value);
+    activeSign = null;
     if (scroll.hasClients) scroll.jumpTo(0);
+    remember();
   }
 
   @override
@@ -480,156 +549,168 @@ class _CategoryLessonState extends State<CategoryLessonPage> {
             ),
           ),
           Expanded(
-            child: SingleChildScrollView(
-              controller: scroll,
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (category == null)
-                    const TravelEmpty('This category could not be found.')
-                  else ...[
-                    Text(
-                      uiKey(context, 'tStep', args: ['${step + 1}']),
-                      style: Theme.of(context).textTheme.labelLarge,
-                    ),
-                    LText(
-                      steps[step],
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    if (step == 0) ...[
-                      if (words.isEmpty)
-                        const TravelEmpty('No words in this category yet.'),
-                      for (final word in words) ...[
-                        ReadableWord(
-                          key: ValueKey('lesson-${word.id}'),
-                          word: word,
-                          store: widget.store,
-                          voice: widget.voice,
-                        ),
-                        const Divider(height: 1),
-                      ],
-                    ],
-                    if (step == 1) ...[
-                      if (widget.initialSignId != null &&
-                          data.sign(widget.categoryId, widget.initialSignId!) ==
-                              null)
-                        const TravelEmpty(
-                          'This sign is not available in this category.',
-                        ),
-                      if (signs.isEmpty)
-                        const TravelEmpty(
-                          'No sign images in this category yet. You can still explore its words and sentences.',
-                        ),
-                      for (final sign in signs)
-                        Padding(
-                          key: sign.id == widget.initialSignId
-                              ? signAnchor
-                              : ValueKey('lesson-${sign.id}'),
-                          padding: const EdgeInsets.symmetric(vertical: 16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SignPhoto(card: sign, height: 220),
-                              ReadableWord(
-                                word: sign,
-                                store: widget.store,
-                                voice: widget.voice,
-                              ),
-                              Text(
-                                contentText(
-                                  context,
-                                  sign.id,
-                                  'note',
-                                  sign.note,
-                                ),
-                              ),
-                              const Divider(height: 24),
-                            ],
+            child: NotificationListener<ScrollEndNotification>(
+              onNotification: (_) {
+                remember();
+                return false;
+              },
+              child: SingleChildScrollView(
+                controller: scroll,
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (category == null)
+                      const TravelEmpty('This category could not be found.')
+                    else ...[
+                      Text(
+                        uiKey(context, 'tStep', args: ['${step + 1}']),
+                        style: Theme.of(context).textTheme.labelLarge,
+                      ),
+                      LText(
+                        steps[step],
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      if (step == 0) ...[
+                        if (words.isEmpty)
+                          const TravelEmpty('No words in this category yet.'),
+                        for (final word in words) ...[
+                          ReadableWord(
+                            key: ValueKey('lesson-${word.id}'),
+                            word: word,
+                            store: widget.store,
+                            voice: widget.voice,
                           ),
-                        ),
-                    ],
-                    if (step == 2) ...[
-                      if (sentences.isEmpty)
-                        const TravelEmpty('No sentences in this category yet.'),
-                      for (final sentence in sentences) ...[
-                        ReadableWord(
-                          word: sentence,
-                          store: widget.store,
-                          voice: widget.voice,
-                          sentence: true,
-                        ),
-                        const Divider(height: 1),
+                          const Divider(height: 1),
+                        ],
                       ],
-                    ],
-                    if (step == 3) ...[
-                      const SizedBox(height: 12),
-                      const LText('Learning example dialogue'),
-                      if (dialogues.isEmpty)
-                        const TravelEmpty(
-                          'No conversations in this category yet.',
-                        ),
-                      for (final dialogue in dialogues) ...[
-                        CozySection(
-                          contentText(
-                            context,
-                            dialogue.id,
-                            'title',
-                            dialogue.title,
+                      if (step == 1) ...[
+                        if (widget.initialSignId != null &&
+                            data.sign(
+                                  widget.categoryId,
+                                  widget.initialSignId!,
+                                ) ==
+                                null)
+                          const TravelEmpty(
+                            'This sign is not available in this category.',
                           ),
-                        ),
-                        for (final line in dialogue.lines)
+                        if (signs.isEmpty)
+                          const TravelEmpty(
+                            'No sign images in this category yet. You can still explore its words and sentences.',
+                          ),
+                        for (final sign in signs)
                           Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: CozySurface(
-                              tint: line.speaker == 'Traveler'
-                                  ? CozyColors.sky
-                                  : CozyColors.mint,
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  LText(
-                                    line.speaker,
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .labelLarge,
+                            key: sign.id == widget.initialSignId
+                                ? signAnchor
+                                : ValueKey('lesson-${sign.id}'),
+                            padding: const EdgeInsets.symmetric(vertical: 16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SignPhoto(card: sign, height: 220),
+                                ReadableWord(
+                                  word: sign,
+                                  store: widget.store,
+                                  voice: widget.voice,
+                                ),
+                                Text(
+                                  contentText(
+                                    context,
+                                    sign.id,
+                                    'note',
+                                    sign.note,
                                   ),
-                                  const SizedBox(height: 6),
-                                  Text(
-                                    data.lineText(line),
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium,
-                                  ),
-                                  Text(dialogueMeaning(context, line, data)),
-                                  Align(
-                                    alignment: Alignment.centerLeft,
-                                    child: KoreanAudioButton(
-                                      voice: widget.voice,
-                                      text: data.lineText(line),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                                const Divider(height: 24),
+                              ],
                             ),
                           ),
                       ],
+                      if (step == 2) ...[
+                        if (sentences.isEmpty)
+                          const TravelEmpty(
+                            'No sentences in this category yet.',
+                          ),
+                        for (final sentence in sentences) ...[
+                          ReadableWord(
+                            word: sentence,
+                            store: widget.store,
+                            voice: widget.voice,
+                            sentence: true,
+                          ),
+                          const Divider(height: 1),
+                        ],
+                      ],
+                      if (step == 3) ...[
+                        const SizedBox(height: 12),
+                        const LText('Learning example dialogue'),
+                        if (dialogues.isEmpty)
+                          const TravelEmpty(
+                            'No conversations in this category yet.',
+                          ),
+                        for (final dialogue in dialogues) ...[
+                          CozySection(
+                            contentText(
+                              context,
+                              dialogue.id,
+                              'title',
+                              dialogue.title,
+                            ),
+                          ),
+                          for (final line in dialogue.lines)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: CozySurface(
+                                tint: line.speaker == 'Traveler'
+                                    ? CozyColors.sky
+                                    : CozyColors.mint,
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    LText(
+                                      line.speaker,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelLarge,
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Text(
+                                      data.lineText(line),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
+                                    Text(dialogueMeaning(context, line, data)),
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: KoreanAudioButton(
+                                        voice: widget.voice,
+                                        text: data.lineText(line),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      ],
+                      AudioNotice(voice: widget.voice),
+                      const SizedBox(height: 12),
+                      if (step < 3)
+                        FilledButton(
+                          key: const ValueKey('lesson-next'),
+                          onPressed: () => selectStep(step + 1),
+                          child: LText(steps[step + 1]),
+                        ),
+                      if (step > 0)
+                        TextButton(
+                          onPressed: () => selectStep(step - 1),
+                          child: const LText('Previous step'),
+                        ),
                     ],
-                    AudioNotice(voice: widget.voice),
-                    const SizedBox(height: 12),
-                    if (step < 3)
-                      FilledButton(
-                        key: const ValueKey('lesson-next'),
-                        onPressed: () => selectStep(step + 1),
-                        child: LText(steps[step + 1]),
-                      ),
-                    if (step > 0)
-                      TextButton(
-                        onPressed: () => selectStep(step - 1),
-                        child: const LText('Previous step'),
-                      ),
                   ],
-                ],
+                ),
               ),
             ),
           ),

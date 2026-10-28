@@ -2328,6 +2328,56 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tMeaning => '뜻';
 
   @override
+  String get uStartLearning => '학습 시작';
+
+  @override
+  String get uContinueLearning => '학습 이어하기';
+
+  @override
+  String get uLearnKorean => '한국어 배우기';
+
+  @override
+  String get uCategories => '카테고리';
+
+  @override
+  String get uTravelTools => '여행 도구';
+
+  @override
+  String get uComingSoon => '준비 중';
+
+  @override
+  String get uGeneral => '일반';
+
+  @override
+  String get uSpeech => '음성';
+
+  @override
+  String get uLearning => '학습';
+
+  @override
+  String get uLearningPreferences => '학습 환경 설정';
+
+  @override
+  String get uAdvancedSettings => '고급 설정';
+
+  @override
+  String get uAbout => '앱 정보';
+
+  @override
+  String get uPreviousCategory => '이전 카테고리';
+
+  @override
+  String get uNextCategory => '다음 카테고리';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '카테고리 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '학습 위치를 저장하지 못했어요.';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -5052,6 +5102,56 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get tMeaning => '뜻';
+
+  @override
+  String get uStartLearning => '학습 시작';
+
+  @override
+  String get uContinueLearning => '학습 이어하기';
+
+  @override
+  String get uLearnKorean => '한국어 배우기';
+
+  @override
+  String get uCategories => '카테고리';
+
+  @override
+  String get uTravelTools => '여행 도구';
+
+  @override
+  String get uComingSoon => '준비 중';
+
+  @override
+  String get uGeneral => '일반';
+
+  @override
+  String get uSpeech => '음성';
+
+  @override
+  String get uLearning => '학습';
+
+  @override
+  String get uLearningPreferences => '학습 환경 설정';
+
+  @override
+  String get uAdvancedSettings => '고급 설정';
+
+  @override
+  String get uAbout => '앱 정보';
+
+  @override
+  String get uPreviousCategory => '이전 카테고리';
+
+  @override
+  String get uNextCategory => '다음 카테고리';
+
+  @override
+  String uCategoryPosition(String p0, String p1) {
+    return '카테고리 $p0 / $p1';
+  }
+
+  @override
+  String get uPositionSaveFailed => '학습 위치를 저장하지 못했어요.';
 
   @override
   String get content_coffee_meaning => '커피 음료';

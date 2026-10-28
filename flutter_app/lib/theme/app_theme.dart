@@ -55,7 +55,7 @@ ThemeData ganpanTheme() {
         minimumSize: const Size(48, 48),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -114,6 +114,7 @@ ThemeData ganpanTheme() {
     chipTheme: ChipThemeData(
       backgroundColor: CozyColors.paper,
       selectedColor: CozyColors.sky,
+      showCheckmark: false,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       side: BorderSide(color: colors.outlineVariant),
     ),

@@ -3,161 +3,209 @@ import 'package:flutter/material.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
 import '../l10n/content_localization.dart';
+import '../reading/reading_position.dart';
 import '../theme/cozy_tokens.dart';
-import '../widgets/cozy_widgets.dart';
 import '../widgets/travel_content.dart';
-import 'emergency_page.dart';
+import '../widgets/category_scene.dart';
 
 class TravelToolsHome extends StatelessWidget {
-  final VoidCallback onInterpreter, onEmergency, onSigns, onLearn;
+  final VoidCallback onInterpreter, onSigns, onLearn, onContinue;
   final ValueChanged<TravelCategory> onCategory;
+  final ReadingPositionStore reading;
   const TravelToolsHome({
     super.key,
     required this.onInterpreter,
-    required this.onEmergency,
     required this.onSigns,
     required this.onLearn,
+    required this.onContinue,
     required this.onCategory,
+    required this.reading,
   });
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    key: const PageStorageKey('home-scroll'),
-    padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const CozyHeader(
-          eyebrow: 'KOREAN, AROUND YOU',
-          title: 'Ready to explore Korea?',
-          subtitle: 'Travel tools and useful Korean, close at hand.',
-          art: 'book',
-        ),
-        _ToolTile(
-          key: const ValueKey('home-interpreter'),
-          icon: Icons.translate_rounded,
-          color: CozyColors.sky,
-          title: 'Interpreter',
-          subtitle: 'Korean ↔ English · voice and text',
-          onTap: onInterpreter,
-          prominent: true,
-        ),
-        const SizedBox(height: 12),
-        _ToolTile(
-          key: const ValueKey('home-camera'),
-          icon: Icons.camera_alt_outlined,
-          color: CozyColors.mint,
-          title: 'Camera · coming soon',
-          subtitle: 'Photo capture and sign recognition are not available yet.',
-          onTap: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) => CameraAvailabilityPage(
-                onSigns: onSigns,
-                onInterpreter: onInterpreter,
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: reading,
+    builder: (context, _) {
+      final position = reading.value;
+      final category = position == null
+          ? null
+          : travelCatalog.category(position.categoryId);
+      return SingleChildScrollView(
+        key: const PageStorageKey('home-scroll'),
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: category == null
+                    ? CozyColors.sky
+                    : categoryAppearance(category.id).$2,
+                borderRadius: BorderRadius.circular(26),
               ),
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Material(
-          color: const Color(0xffffe9e5),
-          borderRadius: BorderRadius.circular(18),
-          child: InkWell(
-            key: const ValueKey('home-emergency'),
-            borderRadius: BorderRadius.circular(18),
-            onTap: onEmergency,
-            child: Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(22),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Icon(
-                    Icons.sos_rounded,
-                    color: Color(0xffa23830),
-                    size: 30,
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          category == null
+                              ? uiKey(context, 'uLearnKorean')
+                              : categoryName(context, category),
+                          style: Theme.of(context).textTheme.headlineSmall,
+                        ),
+                      ),
+                      if (MediaQuery.textScalerOf(context).scale(1) <= 1.4)
+                        SizedBox(
+                          width: 92,
+                          height: 92,
+                          child: CategoryScene(
+                            categoryId: category?.id ?? 'everyday',
+                          ),
+                        ),
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                  LText(
-                    'Emergency help',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 6),
-                  for (final contact in emergencyContacts)
-                    LText('${contact.number} · ${ui(context, contact.label)}'),
-                  const SizedBox(height: 8),
-                  const LText(
-                    'View contacts and phrases. Confirm before opening the dialer.',
+                  const SizedBox(height: 14),
+                  FilledButton.icon(
+                    key: const ValueKey('home-continue'),
+                    onPressed: onContinue,
+                    icon: Icon(
+                      category == null
+                          ? Icons.play_arrow_rounded
+                          : Icons.arrow_forward_rounded,
+                    ),
+                    label: Text(
+                      uiKey(
+                        context,
+                        category == null
+                            ? 'uStartLearning'
+                            : 'uContinueLearning',
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
                   ),
                 ],
               ),
             ),
-          ),
-        ),
-        const CozySection('A little Korean for your trip'),
-        OutlinedButton.icon(
-          key: const ValueKey('home-learn'),
-          onPressed: onLearn,
-          icon: const Icon(Icons.menu_book_outlined),
-          label: const LText('Explore learning categories'),
-        ),
-        const SizedBox(height: 12),
-        // A few lightweight shortcuts; the full taxonomy lives in the three tabs.
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final category in travelCategories.take(3))
-              ActionChip(
-                avatar: Icon(categoryAppearance(category.id).$1, size: 18),
-                label: Text(categoryName(context, category)),
-                onPressed: () => onCategory(category),
+            if (reading.saveFailed)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Text(
+                  uiKey(context, 'uPositionSaveFailed'),
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               ),
+            Padding(
+              padding: const EdgeInsets.only(top: 24, bottom: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      uiKey(context, 'uCategories'),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                  ),
+                  IconButton(
+                    key: const ValueKey('home-learn'),
+                    tooltip: ui(context, 'Explore learning categories'),
+                    onPressed: onLearn,
+                    icon: const Icon(Icons.arrow_forward_rounded),
+                  ),
+                ],
+              ),
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final item in travelCategories)
+                  ActionChip(
+                    avatar: Icon(categoryAppearance(item.id).$1, size: 18),
+                    label: Text(categoryName(context, item)),
+                    onPressed: () => onCategory(item),
+                  ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top: 26, bottom: 12),
+              child: Text(
+                uiKey(context, 'uTravelTools'),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _CompactTool(
+                      key: const ValueKey('home-interpreter'),
+                      icon: Icons.translate_rounded,
+                      title: ui(context, 'Interpreter'),
+                      onTap: onInterpreter,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _CompactTool(
+                      key: const ValueKey('home-camera'),
+                      icon: Icons.camera_alt_outlined,
+                      title: ui(context, 'Camera'),
+                      status: uiKey(context, 'uComingSoon'),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => CameraAvailabilityPage(
+                            onSigns: onSigns,
+                            onInterpreter: onInterpreter,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
-      ],
-    ),
+      );
+    },
   );
 }
 
-class _ToolTile extends StatelessWidget {
+class _CompactTool extends StatelessWidget {
   final IconData icon;
-  final Color color;
-  final String title, subtitle;
+  final String title;
+  final String? status;
   final VoidCallback onTap;
-  final bool prominent;
-  const _ToolTile({
+  const _CompactTool({
     super.key,
     required this.icon,
-    required this.color,
     required this.title,
-    required this.subtitle,
+    this.status,
     required this.onTap,
-    this.prominent = false,
   });
   @override
   Widget build(BuildContext context) => Material(
-    color: color,
-    borderRadius: BorderRadius.circular(18),
+    color: CozyColors.paper,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+      side: const BorderSide(color: CozyColors.line),
+    ),
+    clipBehavior: Clip.antiAlias,
     child: InkWell(
-      borderRadius: BorderRadius.circular(18),
       onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Row(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, size: prominent ? 36 : 28, color: CozyColors.blue),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  LText(title, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 5),
-                  LText(subtitle),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right),
+            Icon(icon, color: CozyColors.blue),
+            const SizedBox(height: 8),
+            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            if (status != null)
+              Text(status!, style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
       ),

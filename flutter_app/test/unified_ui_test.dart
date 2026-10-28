@@ -54,16 +54,16 @@ void main() {
   }
 
   testWidgets(
-    'Home prioritizes interpreter, honest camera status and emergency contacts',
+    'Home prioritizes learning and keeps compact honest travel tools',
     (t) async {
       await root(t);
       expect(find.byType(TravelToolsHome), findsOneWidget);
       expect(find.byKey(const ValueKey('home-interpreter')), findsOneWidget);
-      expect(find.text('Camera · coming soon'), findsOneWidget);
-      for (final contact in emergencyContacts) {
-        expect(find.textContaining(contact.number), findsOneWidget);
-      }
-      expect(find.byKey(const ValueKey('home-continue')), findsNothing);
+      expect(find.text('Camera'), findsOneWidget);
+      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.byKey(const ValueKey('app-sos')), findsOneWidget);
+      expect(find.byKey(const ValueKey('home-continue')), findsOneWidget);
+      expect(find.text('Start learning'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('home-learn')));
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
@@ -121,7 +121,7 @@ void main() {
     'emergency flow requires confirmation, cancellation never opens the dialer, failure is honest',
     (t) async {
       await root(t);
-      await tap(t, find.byKey(const ValueKey('home-emergency')));
+      await tap(t, find.byKey(const ValueKey('app-sos')));
       expect(find.byType(EmergencyPage), findsOneWidget);
       await tap(t, find.widgetWithText(FilledButton, '112 · Police'));
       expect(find.byType(AlertDialog), findsOneWidget);
@@ -221,7 +221,7 @@ void main() {
           }
           if (size.width > 680) {
             expect(
-              t.getSize(find.byType(IndexedStack).first).width,
+              t.getSize(find.byKey(const ValueKey('main-tab-body'))).width,
               lessThanOrEqualTo(680),
             );
           }

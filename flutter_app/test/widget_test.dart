@@ -232,13 +232,19 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('settings-learning')));
+    await tester.pumpAndSettle();
     expect(find.text('Romanization'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await tester.tap(
       find.byWidgetPredicate(
         (w) => w is NavigationDestination && w.label == 'Settings',
       ),
     );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('settings-advanced')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(
       find.widgetWithText(ListTile, 'Review list and filters'),

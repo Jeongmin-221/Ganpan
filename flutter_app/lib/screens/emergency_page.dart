@@ -82,6 +82,7 @@ class EmergencyPage extends StatelessWidget {
     },
     child: Scaffold(
       appBar: GanpanAppBar(
+        showSos: false,
         context: context,
         title: const LText(UiMessages.m273),
       ),

@@ -397,7 +397,7 @@ abstract final class UiMessages {
   static const m427 = "Reset learning data";
   static const m428 = "Make it yours";
   static const m429 = "A comfortable pace for your Korean journey.";
-  static const x1016fcb2b4 = "Learning";
+  static const m430 = "Learning";
   static const m431 = "Romanization";
   static const m432 = "Reading hints after revealing a meaning";
   static const m433 = "Daily goal";
@@ -545,6 +545,7 @@ abstract final class UiMessages {
   static const x44fae7aa9e = "Language could not be saved. Please retry.";
   static const x6f840f9af7 = "Complete the Korean phrase.";
   static const xd670c2f759 = "Correct answer";
+  static const x1016fcb2b4 = "Learning";
   static const xadec79fd87 = "locked";
   static const x7b231a50a4 = "available";
   static const xa6cff91303 = "inProgress";
@@ -717,4 +718,19 @@ abstract final class UiMessages {
   static const tTranslationLanguages =
       "Translation supports Korean ↔ English. Display language does not change translation languages.";
   static const tMeaning = "Meaning";
+  static const uStartLearning = "Start learning";
+  static const uContinueLearning = "Continue learning";
+  static const uLearnKorean = "Learn Korean";
+  static const uCategories = "Categories";
+  static const uTravelTools = "Travel tools";
+  static const uComingSoon = "Coming soon";
+  static const uGeneral = "General";
+  static const uSpeech = "Speech";
+  static const uLearning = "Learning";
+  static const uLearningPreferences = "Learning preferences";
+  static const uAdvancedSettings = "Advanced settings";
+  static const uAbout = "About";
+  static const uPreviousCategory = "Previous category";
+  static const uNextCategory = "Next category";
+  static const uPositionSaveFailed = "Learning position could not be saved.";
 }

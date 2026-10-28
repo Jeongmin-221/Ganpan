@@ -61,17 +61,12 @@ void main() {
   }
 
   Future<void> revealMy(WidgetTester t, Finder target) async {
-    await t.scrollUntilVisible(
-      target,
-      240,
-      scrollable: find
-          .descendant(
-            of: find.byKey(const PageStorageKey('my-scroll')),
-            matching: find.byType(Scrollable),
-          )
-          .first,
-    );
     await t.ensureVisible(target);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> section(WidgetTester t, String key) async {
+    await t.tap(find.byKey(ValueKey(key)));
     await t.pumpAndSettle();
   }
 
@@ -86,6 +81,8 @@ void main() {
         ['Learn', 'Vocabulary', 'Home', 'Signs', 'Settings'],
       );
       expect(nav('Review'), findsNothing);
+      await t.ensureVisible(find.byKey(const ValueKey('home-interpreter')));
+      await t.pumpAndSettle();
       await t.tap(find.byKey(const ValueKey('home-interpreter')));
       await t.pumpAndSettle();
       expect(find.byType(GanpanAppBar), findsOneWidget);
@@ -128,12 +125,15 @@ void main() {
       final before = Map.of(s.marks);
       await t.tap(nav('My'));
       await t.pumpAndSettle();
+      await section(t, 'settings-advanced');
       await t.ensureVisible(
         find.widgetWithText(ListTile, 'Review list and filters'),
       );
       await t.tap(find.widgetWithText(ListTile, 'Review list and filters'));
       await t.pumpAndSettle();
       expect(find.byType(ReviewPage), findsOneWidget);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await t.pageBack();
       await t.pumpAndSettle();
       expect(
@@ -167,6 +167,7 @@ void main() {
       await t.pumpAndSettle();
       await t.tap(nav('My'));
       await t.pumpAndSettle();
+      await section(t, 'settings-learning');
       final threshold = find.byKey(const ValueKey('exam-pass-threshold'));
       await revealMy(t, threshold);
       await t.tap(threshold);
@@ -174,6 +175,9 @@ void main() {
       await t.tap(find.text('60%').last);
       await t.pumpAndSettle();
       expect(s.settings['examPassPercent'], 60);
+      await t.pageBack();
+      await t.pumpAndSettle();
+      await section(t, 'settings-speech');
       final volume = find.byKey(const ValueKey('tts-volume'));
       await revealMy(t, volume);
       t.widget<Slider>(volume).onChanged!(.25);
@@ -195,6 +199,8 @@ void main() {
       final voice = t.widget<SettingsPanel>(find.byType(SettingsPanel)).voice;
       expect(voice.volume, .25);
       expect(voice.rate, .3);
+      await t.pageBack();
+      await t.pumpAndSettle();
       await t.tap(nav('Home'));
       await t.pumpAndSettle();
       await t.pumpWidget(const SizedBox());
@@ -223,13 +229,14 @@ void main() {
         final l = await AppLocalizations.delegate.load(locale);
         await t.tap(find.byType(NavigationDestination).last);
         await t.pumpAndSettle();
-        for (final source in [
-          'My Learning',
-          'Learning Settings',
-          'Audio Settings',
-          'Privacy & About',
+        for (final key in [
+          'uGeneral',
+          'uSpeech',
+          'uLearningPreferences',
+          'uAdvancedSettings',
+          'uAbout',
         ]) {
-          expect(find.text(translate(l, source)), findsWidgets);
+          expect(find.text(translateKey(l, key)), findsWidgets);
         }
         final policy = find.widgetWithText(
           ListTile,
@@ -284,6 +291,7 @@ void main() {
     await t.pumpAndSettle();
     await t.tap(nav('My'));
     await t.pumpAndSettle();
+    await section(t, 'settings-advanced');
     final reset = find.widgetWithText(ListTile, 'Reset learning data');
     await revealMy(t, reset);
     await t.tap(reset);
@@ -321,17 +329,20 @@ void main() {
       final store = await root(t);
       await t.tap(nav('My'));
       await t.pumpAndSettle();
+      await section(t, 'settings-language');
       final japanese = find.widgetWithText(ListTile, '日本語');
       await revealMy(t, japanese);
       await t.tap(japanese);
       await t.pumpAndSettle();
       expect(store.prefs.getString(LocaleController.key), 'ja-JP');
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
       expect(
         t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
         4,
       );
       expect(nav('ホーム'), findsOneWidget);
-      expect(find.text('音声設定'), findsOneWidget);
+      expect(find.text('音声'), findsOneWidget);
     },
   );
 }

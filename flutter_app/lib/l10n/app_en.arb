@@ -3975,6 +3975,93 @@
     "description": "Meaning",
     "placeholders": {}
   },
+  "uStartLearning": "Start learning",
+  "@uStartLearning": {
+    "description": "Start learning",
+    "placeholders": {}
+  },
+  "uContinueLearning": "Continue learning",
+  "@uContinueLearning": {
+    "description": "Continue learning",
+    "placeholders": {}
+  },
+  "uLearnKorean": "Learn Korean",
+  "@uLearnKorean": {
+    "description": "Learn Korean",
+    "placeholders": {}
+  },
+  "uCategories": "Categories",
+  "@uCategories": {
+    "description": "Categories",
+    "placeholders": {}
+  },
+  "uTravelTools": "Travel tools",
+  "@uTravelTools": {
+    "description": "Travel tools",
+    "placeholders": {}
+  },
+  "uComingSoon": "Coming soon",
+  "@uComingSoon": {
+    "description": "Coming soon",
+    "placeholders": {}
+  },
+  "uGeneral": "General",
+  "@uGeneral": {
+    "description": "General",
+    "placeholders": {}
+  },
+  "uSpeech": "Speech",
+  "@uSpeech": {
+    "description": "Speech",
+    "placeholders": {}
+  },
+  "uLearning": "Learning",
+  "@uLearning": {
+    "description": "Learning",
+    "placeholders": {}
+  },
+  "uLearningPreferences": "Learning preferences",
+  "@uLearningPreferences": {
+    "description": "Learning preferences",
+    "placeholders": {}
+  },
+  "uAdvancedSettings": "Advanced settings",
+  "@uAdvancedSettings": {
+    "description": "Advanced settings",
+    "placeholders": {}
+  },
+  "uAbout": "About",
+  "@uAbout": {
+    "description": "About",
+    "placeholders": {}
+  },
+  "uPreviousCategory": "Previous category",
+  "@uPreviousCategory": {
+    "description": "Previous category",
+    "placeholders": {}
+  },
+  "uNextCategory": "Next category",
+  "@uNextCategory": {
+    "description": "Next category",
+    "placeholders": {}
+  },
+  "uCategoryPosition": "Category {p0} of {p1}",
+  "@uCategoryPosition": {
+    "description": "Category {p0} of {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "uPositionSaveFailed": "Learning position could not be saved.",
+  "@uPositionSaveFailed": {
+    "description": "Learning position could not be saved.",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

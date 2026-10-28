@@ -73,3 +73,19 @@ tDashboard|Learning dashboard|学习概览|学習ダッシュボード|기존 �
 tTranslationLanguages|Translation supports Korean ↔ English. Display language does not change translation languages.|翻译支持韩语↔英语，界面语言不会改变翻译语言。|翻訳は韓国語↔英語に対応しています。表示言語を変えても翻訳言語は変わりません。|번역은 한국어↔영어를 지원해요. 표시 언어를 바꿔도 번역 언어는 바뀌지 않아요.
 tStep|Step {p0}|第{p0}步|ステップ{p0}|{p0}단계
 tMeaning|Meaning|释义|意味|뜻
+uStartLearning|Start learning|开始学习|学習を始める|학습 시작
+uContinueLearning|Continue learning|继续学习|学習を続ける|학습 이어하기
+uLearnKorean|Learn Korean|学习韩语|韓国語を学ぼう|한국어 배우기
+uCategories|Categories|分类|カテゴリー|카테고리
+uTravelTools|Travel tools|旅行工具|旅のツール|여행 도구
+uComingSoon|Coming soon|即将推出|準備中|준비 중
+uGeneral|General|通用|一般|일반
+uSpeech|Speech|语音|音声|음성
+uLearning|Learning|学习|学習|학습
+uLearningPreferences|Learning preferences|学习偏好|学習設定|학습 환경 설정
+uAdvancedSettings|Advanced settings|高级设置|詳細設定|고급 설정
+uAbout|About|关于|アプリについて|앱 정보
+uPreviousCategory|Previous category|上一个分类|前のカテゴリー|이전 카테고리
+uNextCategory|Next category|下一个分类|次のカテゴリー|다음 카테고리
+uCategoryPosition|Category {p0} of {p1}|分类 {p0} / {p1}|カテゴリー {p0} / {p1}|카테고리 {p0} / {p1}
+uPositionSaveFailed|Learning position could not be saved.|无法保存学习位置。|学習位置を保存できませんでした。|학습 위치를 저장하지 못했어요.

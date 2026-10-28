@@ -125,8 +125,12 @@ def invocation(key,count):
  return 'l.'+key+('('+', '.join(f'a[{x}]' for x in range(count))+')' if count else '')
 # Legacy English-source bridge remains for preserved screens. New code uses IDs.
 legacy=[e for e in entries if not e[0].startswith('content_')]
+legacy_by_source={}
+for entry in legacy:
+ if entry[0].startswith('u') and entry[1] in legacy_by_source: continue
+ legacy_by_source[entry[1]]=entry
 registry=header+"final messages = <String, Message>{\n"
-for key,en,_,count in {e[1]:e for e in legacy}.values():
+for key,en,_,count in legacy_by_source.values():
  registry+=f'  {json.dumps(en,ensure_ascii=False)}: (l, a) => '+invocation(key,count)+',\n'
 registry+='};\nfinal messagesByKey = <String, Message>{\n'
 for key,en,_,count in entries:
@@ -140,7 +144,7 @@ registry+='};\n'
 (root/'tool/localization_exclusions.json').write_text(json.dumps({str(i):inv[i] for i in sorted(excluded)},ensure_ascii=False,indent=2),encoding='utf8')
 (root/'tool/localization_generation_report.json').write_text(json.dumps({'englishKeys':len(entries),'fallbacks':missing,'selectableLocales':['en','ko-KR','zh-CN','ja-JP','zh-TW','zh-HK'],'regionalReview':'Traditional Chinese seed conversion plus edited regional terminology; native speaker review pending.'},ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 constants = "// Generated canonical presentation keys. ARBs contain the translations.\nabstract final class UiMessages {\n"
-for key,en,_,count in {e[1]:e for e in legacy}.values():
+for key,en,_,count in legacy:
  if count==0: constants += '  static const '+key+' = '+json.dumps(en,ensure_ascii=False)+';\n'
 constants += '}\n'
 (out/'ui_messages.dart').write_text(constants,encoding='utf8')

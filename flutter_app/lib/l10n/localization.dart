@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'generated/app_localizations.dart';
 import 'generated/app_localizations_en.dart';
 import 'message_catalog.dart';
+import '../widgets/emergency_access.dart';
 
 const uiLocales = [
   Locale('en'),
@@ -294,7 +296,11 @@ class LanguageMenu extends StatelessWidget {
             ),
           )
           .toList(),
-      child: Padding(
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.surface,
+          borderRadius: BorderRadius.circular(12),
+        ),
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -322,29 +328,173 @@ class LanguageMenu extends StatelessWidget {
   }
 }
 
-class GanpanAppBar extends AppBar {
+/// A shared, pinned header. Controls and the title have explicit layout slots.
+class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
+  final Widget? title, leading;
+  final Color? backgroundColor;
+  final bool automaticallyImplyLeading, centerTitle, showSos;
+  final List<Widget>? actions;
+  final bool stacked;
+  final PreferredSizeWidget? footer;
   GanpanAppBar({
     super.key,
     required BuildContext context,
+    this.title,
+    this.leading,
+    PreferredSizeWidget? bottom,
+    this.backgroundColor,
+    this.automaticallyImplyLeading = true,
+    bool? centerTitle,
+    this.actions,
+    this.showSos = true,
+  }) : centerTitle = centerTitle ?? false,
+       stacked = _stackTitle(context),
+       footer = _bottom(context, title, bottom);
+
+  static bool _stackTitle(BuildContext context) =>
+      MediaQuery.sizeOf(context).width < 360 ||
+      MediaQuery.textScalerOf(context).scale(1) > 1.4;
+  static TextStyle _style(BuildContext context) =>
+      Theme.of(context).appBarTheme.titleTextStyle ??
+      Theme.of(context).textTheme.titleLarge!;
+  static PreferredSizeWidget? _bottom(
+    BuildContext context,
     Widget? title,
-    super.leading,
-    super.bottom,
-    super.backgroundColor,
-    super.automaticallyImplyLeading,
-    super.centerTitle,
-    List<Widget>? actions,
-  }) : super(
-         title: title == null
-             ? null
-             : DefaultTextStyle.merge(
-                 maxLines: 2,
-                 softWrap: true,
-                 overflow: TextOverflow.ellipsis,
-                 child: title,
-               ),
-         toolbarHeight: MediaQuery.textScalerOf(context).scale(1) > 1.4
-             ? 96
-             : 56,
-         actions: [...?actions, const LanguageMenu()],
-       );
+    PreferredSizeWidget? bottom,
+  ) {
+    if (!_stackTitle(context) || title == null) return bottom;
+    final style = _style(context);
+    final text = title is LText
+        ? (title.raw ? title.data : ui(context, title.data))
+        : title is Text
+        ? title.data ?? ''
+        : '';
+    final painter = TextPainter(
+      text: TextSpan(text: text, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    )..layout(maxWidth: MediaQuery.sizeOf(context).width.clamp(0, 680) - 32);
+    final height = painter.height + 12;
+    painter.dispose();
+    return PreferredSize(
+      preferredSize: Size.fromHeight(
+        height + (bottom?.preferredSize.height ?? 0),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Semantics(
+              header: true,
+              namesRoute: true,
+              child: DefaultTextStyle(
+                style: style,
+                softWrap: true,
+                child: title,
+              ),
+            ),
+          ),
+          if (bottom != null)
+            SizedBox(height: bottom.preferredSize.height, child: bottom),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Size get preferredSize =>
+      Size.fromHeight(56 + (footer?.preferredSize.height ?? 0));
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final back =
+        leading ??
+        (automaticallyImplyLeading && Navigator.canPop(context)
+            ? const BackButton()
+            : null);
+    final emergency = EmergencyAccess.of(context);
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: theme.appBarTheme.systemOverlayStyle ?? SystemUiOverlayStyle.dark,
+      child: Material(
+        color:
+            backgroundColor ??
+            theme.appBarTheme.backgroundColor ??
+            theme.colorScheme.surface,
+        child: SafeArea(
+          bottom: false,
+          child: IconTheme.merge(
+            data: IconThemeData(
+              color:
+                  theme.appBarTheme.foregroundColor ??
+                  theme.colorScheme.onSurface,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  height: 56,
+                  child: Row(
+                    children: [
+                      if (back != null)
+                        SizedBox(width: 56, height: 56, child: back),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 16),
+                          child: stacked || title == null
+                              ? const SizedBox.shrink()
+                              : Align(
+                                  alignment: centerTitle
+                                      ? Alignment.center
+                                      : Alignment.centerLeft,
+                                  child: Semantics(
+                                    header: true,
+                                    namesRoute: true,
+                                    child: DefaultTextStyle(
+                                      style: _style(context),
+                                      softWrap: true,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      child: title!,
+                                    ),
+                                  ),
+                                ),
+                        ),
+                      ),
+                      ...?actions,
+                      if (showSos && emergency != null)
+                        Semantics(
+                          label: ui(context, 'Emergency help'),
+                          child: TextButton(
+                            key: const ValueKey('app-sos'),
+                            onPressed: emergency,
+                            style: TextButton.styleFrom(
+                              foregroundColor: const Color(0xffb74036),
+                              backgroundColor: const Color(0xffffede8),
+                              minimumSize: const Size(48, 48),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                            child: const Text('SOS', semanticsLabel: ''),
+                          ),
+                        ),
+                      const SizedBox(height: 56, child: LanguageMenu()),
+                    ],
+                  ),
+                ),
+                if (footer != null)
+                  SizedBox(height: footer!.preferredSize.height, child: footer),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

@@ -9,6 +9,7 @@ class SignPhoto extends StatelessWidget {
   final Word card;
   final double height;
   final bool label;
+  final bool compact;
   final BoxFit fit;
   final Alignment alignment;
   const SignPhoto({
@@ -16,20 +17,23 @@ class SignPhoto extends StatelessWidget {
     required this.card,
     this.height = 220,
     this.label = true,
+    this.compact = false,
     this.fit = BoxFit.contain,
     this.alignment = Alignment.center,
   });
   Widget fallback() => ColoredBox(
     color: const Color(0xffeaf3fb),
     child: Center(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.broken_image_outlined),
-          const LText(UiMessages.m563),
-          LText(card.ko, style: const TextStyle(fontSize: 30)),
-        ],
-      ),
+      child: compact
+          ? const Icon(Icons.image_not_supported_outlined)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.broken_image_outlined),
+                const LText(UiMessages.m563),
+                LText(card.ko, style: const TextStyle(fontSize: 30)),
+              ],
+            ),
     ),
   );
   @override
