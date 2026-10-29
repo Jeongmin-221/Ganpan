@@ -48,6 +48,8 @@ abstract final class R {
 }
 
 String rLabel(BuildContext context, String text) {
+  final key = referenceMessageKeys[text];
+  if (key != null) return uiKey(context, key);
   if (Localizations.localeOf(context).languageCode == 'en') return text;
   final id = localeId(Localizations.localeOf(context));
   final column = ['ko-KR', 'zh-CN', 'ja-JP', 'zh-TW', 'zh-HK'].indexOf(id);
@@ -159,6 +161,7 @@ class RButton extends StatelessWidget {
   final double height, radius;
   final EdgeInsetsGeometry padding;
   final String? label;
+  final bool rawLabel;
   const RButton({
     super.key,
     required this.child,
@@ -170,13 +173,18 @@ class RButton extends StatelessWidget {
     this.radius = 14,
     this.padding = const EdgeInsets.symmetric(horizontal: 14),
     this.label,
+    this.rawLabel = false,
   });
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     excludeSemantics: label != null,
     onTap: label == null ? null : onTap,
-    label: label == null ? null : rLabel(context, label!),
+    label: label == null
+        ? null
+        : rawLabel
+        ? label
+        : rLabel(context, label!),
     child: Material(
       color: color,
       shape: RoundedRectangleBorder(

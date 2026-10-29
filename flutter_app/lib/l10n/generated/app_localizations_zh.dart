@@ -2358,6 +2358,110 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uPositionSaveFailed => '无法保存学习位置。';
 
   @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '打开电话应用并填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '这会打开电话应用并填入 $p0（$p1）。只有在电话应用中按下拨号键后，才会拨出电话。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '无法打开电话应用。在韩国境内，请手动拨打 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 急救';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '请帮我叫救护车。';
+
+  @override
+  String get rEmergencyWhereAmI => '这里是哪里？';
+
+  @override
+  String get rEmergencyEnglish => '有人会说英语吗？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '“$p0”主题暂时没有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '学习“$p0”主题';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '通过“$p0”主题学习';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已打烊';
+
+  @override
+  String get rOnDevice => '在设备上翻译 · 韩语 ⇄ 英语';
+
+  @override
+  String get rTranslationUnavailable => '翻译不可用 · 请使用 Android 应用。';
+
+  @override
+  String get rTypeEnglish => '请输入英语';
+
+  @override
+  String get rTypeKorean => '请输入韩语';
+
+  @override
+  String get rPhotoCards => '图片卡片';
+
+  @override
+  String get rSavedPhrases => '已保存的短语';
+
+  @override
+  String get rQuiz => '小测验';
+
+  @override
+  String get rSpeakingPractice => '口语练习';
+
+  @override
+  String get rAutoSaveFailed => '无法保存自动朗读设置。';
+
+  @override
+  String get rPhraseSaved => '短语已保存。';
+
+  @override
+  String get rPhraseDuplicate => '已保存过了。';
+
+  @override
+  String get rPhraseSaveFailed => '无法保存这条短语。';
+
+  @override
+  String get rTranslationFailed => '翻译失败。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5102,6 +5206,110 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uPositionSaveFailed => '无法保存学习位置。';
+
+  @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '打开电话应用并填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '这会打开电话应用并填入 $p0（$p1）。只有在电话应用中按下拨号键后，才会拨出电话。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '无法打开电话应用。在韩国境内，请手动拨打 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 急救';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '请帮我叫救护车。';
+
+  @override
+  String get rEmergencyWhereAmI => '这里是哪里？';
+
+  @override
+  String get rEmergencyEnglish => '有人会说英语吗？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '“$p0”主题暂时没有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '学习“$p0”主题';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '通过“$p0”主题学习';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已打烊';
+
+  @override
+  String get rOnDevice => '在设备上翻译 · 韩语 ⇄ 英语';
+
+  @override
+  String get rTranslationUnavailable => '翻译不可用 · 请使用 Android 应用。';
+
+  @override
+  String get rTypeEnglish => '请输入英语';
+
+  @override
+  String get rTypeKorean => '请输入韩语';
+
+  @override
+  String get rPhotoCards => '图片卡片';
+
+  @override
+  String get rSavedPhrases => '已保存的短语';
+
+  @override
+  String get rQuiz => '小测验';
+
+  @override
+  String get rSpeakingPractice => '口语练习';
+
+  @override
+  String get rAutoSaveFailed => '无法保存自动朗读设置。';
+
+  @override
+  String get rPhraseSaved => '短语已保存。';
+
+  @override
+  String get rPhraseDuplicate => '已保存过了。';
+
+  @override
+  String get rPhraseSaveFailed => '无法保存这条短语。';
+
+  @override
+  String get rTranslationFailed => '翻译失败。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -7850,6 +8058,110 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get uPositionSaveFailed => '无法保存学习位置。';
 
   @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '打开电话应用并填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '这会打开电话应用并填入 $p0（$p1）。只有在电话应用中按下拨号键后，才会拨出电话。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '无法打开电话应用。在韩国境内，请手动拨打 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 急救';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '请帮我叫救护车。';
+
+  @override
+  String get rEmergencyWhereAmI => '这里是哪里？';
+
+  @override
+  String get rEmergencyEnglish => '有人会说英语吗？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '“$p0”主题暂时没有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '学习“$p0”主题';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '通过“$p0”主题学习';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已打烊';
+
+  @override
+  String get rOnDevice => '在设备上翻译 · 韩语 ⇄ 英语';
+
+  @override
+  String get rTranslationUnavailable => '翻译不可用 · 请使用 Android 应用。';
+
+  @override
+  String get rTypeEnglish => '请输入英语';
+
+  @override
+  String get rTypeKorean => '请输入韩语';
+
+  @override
+  String get rPhotoCards => '图片卡片';
+
+  @override
+  String get rSavedPhrases => '已保存的短语';
+
+  @override
+  String get rQuiz => '小测验';
+
+  @override
+  String get rSpeakingPractice => '口语练习';
+
+  @override
+  String get rAutoSaveFailed => '无法保存自动朗读设置。';
+
+  @override
+  String get rPhraseSaved => '短语已保存。';
+
+  @override
+  String get rPhraseDuplicate => '已保存过了。';
+
+  @override
+  String get rPhraseSaveFailed => '无法保存这条短语。';
+
+  @override
+  String get rTranslationFailed => '翻译失败。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -10594,6 +10906,110 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get uPositionSaveFailed => '無法儲存學習位置。';
+
+  @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '開啟電話應用程式並填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '這會開啟電話應用程式並填入 $p0（$p1）。只有在電話應用程式中按下撥號鍵後，才會撥出電話。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '無法開啟電話應用程式。在韓國境內，請手動撥打 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 救護';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '請幫我叫救護車。';
+
+  @override
+  String get rEmergencyWhereAmI => '這裡是哪裡？';
+
+  @override
+  String get rEmergencyEnglish => '有人會說英語嗎？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '「$p0」主題暫時沒有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '學習「$p0」主題';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '透過「$p0」主題學習';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已打烊';
+
+  @override
+  String get rOnDevice => '在裝置上翻譯 · 韓語 ⇄ 英語';
+
+  @override
+  String get rTranslationUnavailable => '無法使用翻譯 · 請使用 Android 應用程式。';
+
+  @override
+  String get rTypeEnglish => '請輸入英語';
+
+  @override
+  String get rTypeKorean => '請輸入韓語';
+
+  @override
+  String get rPhotoCards => '圖片卡片';
+
+  @override
+  String get rSavedPhrases => '已儲存的短語';
+
+  @override
+  String get rQuiz => '小測驗';
+
+  @override
+  String get rSpeakingPractice => '口說練習';
+
+  @override
+  String get rAutoSaveFailed => '無法儲存自動朗讀設定。';
+
+  @override
+  String get rPhraseSaved => '短語已儲存。';
+
+  @override
+  String get rPhraseDuplicate => '已儲存過了。';
+
+  @override
+  String get rPhraseSaveFailed => '無法儲存這則短語。';
+
+  @override
+  String get rTranslationFailed => '翻譯失敗。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -13342,6 +13758,110 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get uPositionSaveFailed => '無法儲存學習位置。';
 
   @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '開啟電話應用程式並填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '這會開啟電話應用程式並填入 $p0（$p1）。只有在電話應用程式中按下撥號鍵後，才會撥出電話。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '無法開啟電話應用程式。在韓國境內，請自行致電 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 救護';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '請幫我召喚救護車。';
+
+  @override
+  String get rEmergencyWhereAmI => '這裏是哪裏？';
+
+  @override
+  String get rEmergencyEnglish => '有人會說英語嗎？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '「$p0」主題暫時沒有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '學習「$p0」主題';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '透過「$p0」主題學習';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已關門';
+
+  @override
+  String get rOnDevice => '在裝置上翻譯 · 韓語 ⇄ 英語';
+
+  @override
+  String get rTranslationUnavailable => '無法使用翻譯 · 請使用 Android 應用程式。';
+
+  @override
+  String get rTypeEnglish => '請輸入英語';
+
+  @override
+  String get rTypeKorean => '請輸入韓語';
+
+  @override
+  String get rPhotoCards => '圖片卡';
+
+  @override
+  String get rSavedPhrases => '已儲存的語句';
+
+  @override
+  String get rQuiz => '小測驗';
+
+  @override
+  String get rSpeakingPractice => '口語練習';
+
+  @override
+  String get rAutoSaveFailed => '無法儲存自動朗讀設定。';
+
+  @override
+  String get rPhraseSaved => '語句已儲存。';
+
+  @override
+  String get rPhraseDuplicate => '已儲存過了。';
+
+  @override
+  String get rPhraseSaveFailed => '無法儲存這個語句。';
+
+  @override
+  String get rTranslationFailed => '翻譯失敗。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -16086,6 +16606,110 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get uPositionSaveFailed => '無法儲存學習位置。';
+
+  @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '開啟電話應用程式並填入 $p0？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '這會開啟電話應用程式並填入 $p0（$p1）。只有在電話應用程式中按下撥號鍵後，才會撥出電話。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '無法開啟電話應用程式。在韓國境內，請手動撥打 $p0。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防 · 救護';
+
+  @override
+  String get rEmergencyHelpMe => '救命！';
+
+  @override
+  String get rEmergencyLost => '我迷路了。';
+
+  @override
+  String get rEmergencyAmbulance => '請幫我叫救護車。';
+
+  @override
+  String get rEmergencyWhereAmI => '這裡是哪裡？';
+
+  @override
+  String get rEmergencyEnglish => '有人會說英語嗎？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '「$p0」主題暫時沒有招牌';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '學習「$p0」主題';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '透過「$p0」主題學習';
+  }
+
+  @override
+  String get rSign => '招牌';
+
+  @override
+  String get rClosed => '已打烊';
+
+  @override
+  String get rOnDevice => '在裝置上翻譯 · 韓語 ⇄ 英語';
+
+  @override
+  String get rTranslationUnavailable => '無法使用翻譯 · 請使用 Android 應用程式。';
+
+  @override
+  String get rTypeEnglish => '請輸入英語';
+
+  @override
+  String get rTypeKorean => '請輸入韓語';
+
+  @override
+  String get rPhotoCards => '圖片卡片';
+
+  @override
+  String get rSavedPhrases => '已儲存的短語';
+
+  @override
+  String get rQuiz => '小測驗';
+
+  @override
+  String get rSpeakingPractice => '口說練習';
+
+  @override
+  String get rAutoSaveFailed => '無法儲存自動朗讀設定。';
+
+  @override
+  String get rPhraseSaved => '短語已儲存。';
+
+  @override
+  String get rPhraseDuplicate => '已儲存過了。';
+
+  @override
+  String get rPhraseSaveFailed => '無法儲存這則短語。';
+
+  @override
+  String get rTranslationFailed => '翻譯失敗。';
+
+  @override
+  String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
   String get content_coffee_meaning => '咖啡';

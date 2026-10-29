@@ -32,6 +32,7 @@ def audit():
     # never conceal incomplete source TSVs from development audit.
     for name, columns in [('translations.tsv', 3), ('settings_messages.tsv', 4),
                           ('conversation_messages.tsv', 4), ('travel_messages.tsv', 4),
+                          ('reference_messages.tsv', 4),
                           ('traditional_zh.tsv', 2)]:
         read_tsv(ROOT / 'tool' / name, columns)
     generation = read_json(ROOT / 'tool/localization_generation_report.json')

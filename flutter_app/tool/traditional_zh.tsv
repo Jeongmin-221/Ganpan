@@ -728,3 +728,33 @@ uPreviousCategory|上一個分類|上一個分類
 uNextCategory|下一個分類|下一個分類
 uCategoryPosition|分類 {p0} / {p1}|分類 {p0} / {p1}
 uPositionSaveFailed|無法儲存學習位置。|無法儲存學習位置。
+rEmergencyPhoneTitle|開啟電話應用程式並填入 {p0}？|開啟電話應用程式並填入 {p0}？
+rEmergencyPhoneBody|這會開啟電話應用程式並填入 {p0}（{p1}）。只有在電話應用程式中按下撥號鍵後，才會撥出電話。|這會開啟電話應用程式並填入 {p0}（{p1}）。只有在電話應用程式中按下撥號鍵後，才會撥出電話。
+rEmergencyDialerUnavailable|無法開啟電話應用程式。在韓國境內，請手動撥打 {p0}。|無法開啟電話應用程式。在韓國境內，請自行致電 {p0}。
+rEmergencyContact|{p0} {p1}|{p0} {p1}
+rEmergencyPolice|警察|警察
+rEmergencyFireAmbulance|消防 · 救護|消防 · 救護
+rEmergencyHelpMe|救命！|救命！
+rEmergencyLost|我迷路了。|我迷路了。
+rEmergencyAmbulance|請幫我叫救護車。|請幫我召喚救護車。
+rEmergencyWhereAmI|這裡是哪裡？|這裏是哪裏？
+rEmergencyEnglish|有人會說英語嗎？|有人會說英語嗎？
+rSignsEmptyCategory|「{p0}」主題暫時沒有招牌|「{p0}」主題暫時沒有招牌
+rLearnCategory|學習「{p0}」主題|學習「{p0}」主題
+rLearnWithCategory|透過「{p0}」主題學習|透過「{p0}」主題學習
+rSign|招牌|招牌
+rClosed|已打烊|已關門
+rOnDevice|在裝置上翻譯 · 韓語 ⇄ 英語|在裝置上翻譯 · 韓語 ⇄ 英語
+rTranslationUnavailable|無法使用翻譯 · 請使用 Android 應用程式。|無法使用翻譯 · 請使用 Android 應用程式。
+rTypeEnglish|請輸入英語|請輸入英語
+rTypeKorean|請輸入韓語|請輸入韓語
+rPhotoCards|圖片卡片|圖片卡
+rSavedPhrases|已儲存的短語|已儲存的語句
+rQuiz|小測驗|小測驗
+rSpeakingPractice|口說練習|口語練習
+rAutoSaveFailed|無法儲存自動朗讀設定。|無法儲存自動朗讀設定。
+rPhraseSaved|短語已儲存。|語句已儲存。
+rPhraseDuplicate|已儲存過了。|已儲存過了。
+rPhraseSaveFailed|無法儲存這則短語。|無法儲存這個語句。
+rTranslationFailed|翻譯失敗。|翻譯失敗。
+rRomanizationExample|例如：안녕하세요 · annyeonghaseyo|例如：안녕하세요 · annyeonghaseyo

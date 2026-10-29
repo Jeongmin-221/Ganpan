@@ -1,0 +1,30 @@
+rEmergencyPhoneTitle|Open phone app for {p0}?|打开电话应用并填入 {p0}？|{p0}を入力して電話アプリを開きますか？|{p0}번이 입력된 전화 앱을 열까요?
+rEmergencyPhoneBody|This opens your phone app with {p0} ({p1}) ready to dial. Nothing is called until you press call there.|这会打开电话应用并填入 {p0}（{p1}）。只有在电话应用中按下拨号键后，才会拨出电话。|電話アプリを開き、{p0}（{p1}）を入力します。電話アプリで発信ボタンを押すまで、電話はかかりません。|전화 앱을 열고 {p0}({p1}) 번호를 입력합니다. 전화 앱에서 통화 버튼을 누르기 전에는 전화가 발신되지 않습니다.
+rEmergencyDialerUnavailable|No phone dialer available. Dial {p0} manually in Korea.|无法打开电话应用。在韩国境内，请手动拨打 {p0}。|電話アプリを開けません。韓国内では、手動で{p0}に電話してください。|전화 앱을 열 수 없습니다. 한국에서는 {p0}번으로 직접 전화해 주세요.
+rEmergencyContact|{p0} {p1}|{p0} {p1}|{p0} {p1}|{p0} {p1}
+rEmergencyPolice|Police|警察|警察|경찰
+rEmergencyFireAmbulance|Fire · Ambulance|消防 · 急救|消防・救急|소방 · 구급
+rEmergencyHelpMe|Help me!|救命！|助けてください！|도와주세요!
+rEmergencyLost|I'm lost.|我迷路了。|道に迷いました。|길을 잃었어요.
+rEmergencyAmbulance|Please call an ambulance.|请帮我叫救护车。|救急車を呼んでください。|구급차를 불러 주세요.
+rEmergencyWhereAmI|Where am I?|这里是哪里？|ここはどこですか？|여기가 어디예요?
+rEmergencyEnglish|Does anyone speak English?|有人会说英语吗？|英語を話せる方はいますか？|영어를 할 수 있는 분 계세요?
+rSignsEmptyCategory|No signs for {p0} yet|“{p0}”主题暂时没有招牌|「{p0}」の看板はまだありません|아직 {p0} 주제의 간판이 없어요
+rLearnCategory|Learn {p0}|学习“{p0}”主题|「{p0}」を学ぶ|{p0} 주제 학습하기
+rLearnWithCategory|Learn with {p0}|通过“{p0}”主题学习|「{p0}」で学ぶ|{p0} 주제로 학습하기
+rSign|Sign|招牌|看板|간판
+rClosed|Closed|已打烊|営業終了|영업 종료
+rOnDevice|Translates on device · Korean ⇄ English|在设备上翻译 · 韩语 ⇄ 英语|端末内で翻訳 · 韓国語 ⇄ 英語|기기에서 번역 · 한국어 ⇄ 영어
+rTranslationUnavailable|Translation unavailable · Android app required.|翻译不可用 · 请使用 Android 应用。|翻訳は利用できません · Android アプリが必要です。|번역을 사용할 수 없어요 · Android 앱이 필요해요.
+rTypeEnglish|Type in English|请输入英语|英語で入力してください|영어로 입력하세요
+rTypeKorean|Type in Korean|请输入韩语|韓国語で入力してください|한국어로 입력하세요
+rPhotoCards|Photo cards|图片卡片|写真カード|사진 카드
+rSavedPhrases|Saved phrases|已保存的短语|保存したフレーズ|저장한 표현
+rQuiz|Quiz|小测验|クイズ|퀴즈
+rSpeakingPractice|Speaking practice|口语练习|話す練習|말하기 연습
+rAutoSaveFailed|Could not save automatic playback setting.|无法保存自动朗读设置。|自動再生の設定を保存できませんでした。|자동 읽기 설정을 저장하지 못했어요.
+rPhraseSaved|Phrase saved.|短语已保存。|フレーズを保存しました。|표현을 저장했어요.
+rPhraseDuplicate|Already saved.|已保存过了。|保存済みです。|이미 저장한 표현이에요.
+rPhraseSaveFailed|Could not save this phrase.|无法保存这条短语。|このフレーズを保存できませんでした。|이 표현을 저장하지 못했어요.
+rTranslationFailed|Translation failed.|翻译失败。|翻訳できませんでした。|번역하지 못했어요.
+rRomanizationExample|e.g. 안녕하세요 · annyeonghaseyo|例如：안녕하세요 · annyeonghaseyo|例：안녕하세요 · annyeonghaseyo|예: 안녕하세요 · annyeonghaseyo

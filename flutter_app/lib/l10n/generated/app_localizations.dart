@@ -4491,6 +4491,186 @@ abstract class AppLocalizations {
   /// **'Learning position could not be saved.'**
   String get uPositionSaveFailed;
 
+  /// Open phone app for {p0}?
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone app for {p0}?'**
+  String rEmergencyPhoneTitle(String p0);
+
+  /// This opens your phone app with {p0} ({p1}) ready to dial. Nothing is called until you press call there.
+  ///
+  /// In en, this message translates to:
+  /// **'This opens your phone app with {p0} ({p1}) ready to dial. Nothing is called until you press call there.'**
+  String rEmergencyPhoneBody(String p0, String p1);
+
+  /// No phone dialer available. Dial {p0} manually in Korea.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone dialer available. Dial {p0} manually in Korea.'**
+  String rEmergencyDialerUnavailable(String p0);
+
+  /// {p0} {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} {p1}'**
+  String rEmergencyContact(String p0, String p1);
+
+  /// Police
+  ///
+  /// In en, this message translates to:
+  /// **'Police'**
+  String get rEmergencyPolice;
+
+  /// Fire · Ambulance
+  ///
+  /// In en, this message translates to:
+  /// **'Fire · Ambulance'**
+  String get rEmergencyFireAmbulance;
+
+  /// Help me!
+  ///
+  /// In en, this message translates to:
+  /// **'Help me!'**
+  String get rEmergencyHelpMe;
+
+  /// I'm lost.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m lost.'**
+  String get rEmergencyLost;
+
+  /// Please call an ambulance.
+  ///
+  /// In en, this message translates to:
+  /// **'Please call an ambulance.'**
+  String get rEmergencyAmbulance;
+
+  /// Where am I?
+  ///
+  /// In en, this message translates to:
+  /// **'Where am I?'**
+  String get rEmergencyWhereAmI;
+
+  /// Does anyone speak English?
+  ///
+  /// In en, this message translates to:
+  /// **'Does anyone speak English?'**
+  String get rEmergencyEnglish;
+
+  /// No signs for {p0} yet
+  ///
+  /// In en, this message translates to:
+  /// **'No signs for {p0} yet'**
+  String rSignsEmptyCategory(String p0);
+
+  /// Learn {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Learn {p0}'**
+  String rLearnCategory(String p0);
+
+  /// Learn with {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Learn with {p0}'**
+  String rLearnWithCategory(String p0);
+
+  /// Sign
+  ///
+  /// In en, this message translates to:
+  /// **'Sign'**
+  String get rSign;
+
+  /// Closed
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get rClosed;
+
+  /// Translates on device · Korean ⇄ English
+  ///
+  /// In en, this message translates to:
+  /// **'Translates on device · Korean ⇄ English'**
+  String get rOnDevice;
+
+  /// Translation unavailable · Android app required.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation unavailable · Android app required.'**
+  String get rTranslationUnavailable;
+
+  /// Type in English
+  ///
+  /// In en, this message translates to:
+  /// **'Type in English'**
+  String get rTypeEnglish;
+
+  /// Type in Korean
+  ///
+  /// In en, this message translates to:
+  /// **'Type in Korean'**
+  String get rTypeKorean;
+
+  /// Photo cards
+  ///
+  /// In en, this message translates to:
+  /// **'Photo cards'**
+  String get rPhotoCards;
+
+  /// Saved phrases
+  ///
+  /// In en, this message translates to:
+  /// **'Saved phrases'**
+  String get rSavedPhrases;
+
+  /// Quiz
+  ///
+  /// In en, this message translates to:
+  /// **'Quiz'**
+  String get rQuiz;
+
+  /// Speaking practice
+  ///
+  /// In en, this message translates to:
+  /// **'Speaking practice'**
+  String get rSpeakingPractice;
+
+  /// Could not save automatic playback setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save automatic playback setting.'**
+  String get rAutoSaveFailed;
+
+  /// Phrase saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Phrase saved.'**
+  String get rPhraseSaved;
+
+  /// Already saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Already saved.'**
+  String get rPhraseDuplicate;
+
+  /// Could not save this phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this phrase.'**
+  String get rPhraseSaveFailed;
+
+  /// Translation failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation failed.'**
+  String get rTranslationFailed;
+
+  /// e.g. 안녕하세요 · annyeonghaseyo
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 안녕하세요 · annyeonghaseyo'**
+  String get rRomanizationExample;
+
   /// Coffee
   ///
   /// In en, this message translates to:

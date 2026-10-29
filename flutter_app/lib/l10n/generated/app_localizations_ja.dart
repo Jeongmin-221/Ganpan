@@ -2365,6 +2365,110 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uPositionSaveFailed => '学習位置を保存できませんでした。';
 
   @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '$p0を入力して電話アプリを開きますか？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '電話アプリを開き、$p0（$p1）を入力します。電話アプリで発信ボタンを押すまで、電話はかかりません。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '電話アプリを開けません。韓国内では、手動で$p0に電話してください。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防・救急';
+
+  @override
+  String get rEmergencyHelpMe => '助けてください！';
+
+  @override
+  String get rEmergencyLost => '道に迷いました。';
+
+  @override
+  String get rEmergencyAmbulance => '救急車を呼んでください。';
+
+  @override
+  String get rEmergencyWhereAmI => 'ここはどこですか？';
+
+  @override
+  String get rEmergencyEnglish => '英語を話せる方はいますか？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '「$p0」の看板はまだありません';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '「$p0」を学ぶ';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '「$p0」で学ぶ';
+  }
+
+  @override
+  String get rSign => '看板';
+
+  @override
+  String get rClosed => '営業終了';
+
+  @override
+  String get rOnDevice => '端末内で翻訳 · 韓国語 ⇄ 英語';
+
+  @override
+  String get rTranslationUnavailable => '翻訳は利用できません · Android アプリが必要です。';
+
+  @override
+  String get rTypeEnglish => '英語で入力してください';
+
+  @override
+  String get rTypeKorean => '韓国語で入力してください';
+
+  @override
+  String get rPhotoCards => '写真カード';
+
+  @override
+  String get rSavedPhrases => '保存したフレーズ';
+
+  @override
+  String get rQuiz => 'クイズ';
+
+  @override
+  String get rSpeakingPractice => '話す練習';
+
+  @override
+  String get rAutoSaveFailed => '自動再生の設定を保存できませんでした。';
+
+  @override
+  String get rPhraseSaved => 'フレーズを保存しました。';
+
+  @override
+  String get rPhraseDuplicate => '保存済みです。';
+
+  @override
+  String get rPhraseSaveFailed => 'このフレーズを保存できませんでした。';
+
+  @override
+  String get rTranslationFailed => '翻訳できませんでした。';
+
+  @override
+  String get rRomanizationExample => '例：안녕하세요 · annyeonghaseyo';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -5116,6 +5220,110 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get uPositionSaveFailed => '学習位置を保存できませんでした。';
+
+  @override
+  String rEmergencyPhoneTitle(String p0) {
+    return '$p0を入力して電話アプリを開きますか？';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return '電話アプリを開き、$p0（$p1）を入力します。電話アプリで発信ボタンを押すまで、電話はかかりません。';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return '電話アプリを開けません。韓国内では、手動で$p0に電話してください。';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => '警察';
+
+  @override
+  String get rEmergencyFireAmbulance => '消防・救急';
+
+  @override
+  String get rEmergencyHelpMe => '助けてください！';
+
+  @override
+  String get rEmergencyLost => '道に迷いました。';
+
+  @override
+  String get rEmergencyAmbulance => '救急車を呼んでください。';
+
+  @override
+  String get rEmergencyWhereAmI => 'ここはどこですか？';
+
+  @override
+  String get rEmergencyEnglish => '英語を話せる方はいますか？';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return '「$p0」の看板はまだありません';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return '「$p0」を学ぶ';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return '「$p0」で学ぶ';
+  }
+
+  @override
+  String get rSign => '看板';
+
+  @override
+  String get rClosed => '営業終了';
+
+  @override
+  String get rOnDevice => '端末内で翻訳 · 韓国語 ⇄ 英語';
+
+  @override
+  String get rTranslationUnavailable => '翻訳は利用できません · Android アプリが必要です。';
+
+  @override
+  String get rTypeEnglish => '英語で入力してください';
+
+  @override
+  String get rTypeKorean => '韓国語で入力してください';
+
+  @override
+  String get rPhotoCards => '写真カード';
+
+  @override
+  String get rSavedPhrases => '保存したフレーズ';
+
+  @override
+  String get rQuiz => 'クイズ';
+
+  @override
+  String get rSpeakingPractice => '話す練習';
+
+  @override
+  String get rAutoSaveFailed => '自動再生の設定を保存できませんでした。';
+
+  @override
+  String get rPhraseSaved => 'フレーズを保存しました。';
+
+  @override
+  String get rPhraseDuplicate => '保存済みです。';
+
+  @override
+  String get rPhraseSaveFailed => 'このフレーズを保存できませんでした。';
+
+  @override
+  String get rTranslationFailed => '翻訳できませんでした。';
+
+  @override
+  String get rRomanizationExample => '例：안녕하세요 · annyeonghaseyo';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

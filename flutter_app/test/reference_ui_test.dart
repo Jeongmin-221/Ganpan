@@ -225,7 +225,7 @@ void main() {
       await tap(t, find.byKey(const ValueKey('reference-sos')));
       expect(find.byType(ReferenceEmergency), findsOneWidget);
       await tap(t, find.bySemanticsLabel('112 Police'));
-      expect(find.text('Call 112?'), findsOneWidget);
+      expect(find.text('Open phone app for 112?'), findsOneWidget);
       await tap(t, find.text('Cancel'));
       await back(t);
       await tap(t, find.byKey(const ValueKey('home-camera')));

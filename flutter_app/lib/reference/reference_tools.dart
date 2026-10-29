@@ -7,6 +7,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../learning_store.dart';
+import '../l10n/localization.dart';
 import '../translation/conversation_controller.dart';
 import '../translation/translation_service.dart';
 import '../travel/travel_store.dart';
@@ -153,9 +154,10 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                       maxLength: 1000,
                       decoration: InputDecoration(
                         counterText: '',
-                        hintText: fromKo
-                            ? '한국어로 입력하세요'
-                            : rLabel(context, 'Type in English'),
+                        hintText: rLabel(
+                          context,
+                          fromKo ? 'Type in Korean' : 'Type in English',
+                        ),
                         fillColor: R.ground,
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(14),
@@ -619,10 +621,20 @@ class ReferenceEmergency extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Rt('Call $number?', size: 22, weight: FontWeight.w800),
+              Rt(
+                uiKey(context, 'rEmergencyPhoneTitle', args: [number]),
+                raw: true,
+                size: 22,
+                weight: FontWeight.w800,
+              ),
               const SizedBox(height: 14),
               Rt(
-                'This opens your phone app with $number ($service) ready to dial. Nothing is called until you press call there.',
+                uiKey(
+                  context,
+                  'rEmergencyPhoneBody',
+                  args: [number, rLabel(context, service)],
+                ),
+                raw: true,
                 size: 15,
                 weight: FontWeight.w400,
                 color: R.muted,
@@ -665,7 +677,8 @@ class ReferenceEmergency extends StatelessWidget {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Rt(
-              'No phone dialer available. Dial $number manually in Korea.',
+              uiKey(context, 'rEmergencyDialerUnavailable', args: [number]),
+              raw: true,
               color: Colors.white,
             ),
           ),
@@ -721,7 +734,12 @@ class ReferenceEmergency extends StatelessWidget {
                       ('119', 'Fire · Ambulance', '소방 · 구급', R.red),
                     ]) ...[
                       RButton(
-                        label: '${contact.$1} ${contact.$2}',
+                        label: uiKey(
+                          context,
+                          'rEmergencyContact',
+                          args: [contact.$1, rLabel(context, contact.$2)],
+                        ),
+                        rawLabel: true,
                         height: 92,
                         radius: 20,
                         color: contact.$4,

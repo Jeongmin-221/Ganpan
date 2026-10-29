@@ -1,4 +1,32 @@
-// New presentation text from the supplied design. Content translations continue
+// Exact ARB keys bypass legacy count/date pattern matching. Parameterized copy
+// uses uiKey with explicit arguments at the call site, never regex substitution.
+const referenceMessageKeys = <String, String>{
+  'Police': 'rEmergencyPolice',
+  'Fire · Ambulance': 'rEmergencyFireAmbulance',
+  'Help me!': 'rEmergencyHelpMe',
+  "I'm lost.": 'rEmergencyLost',
+  'Please call an ambulance.': 'rEmergencyAmbulance',
+  'Where am I?': 'rEmergencyWhereAmI',
+  'Does anyone speak English?': 'rEmergencyEnglish',
+  'Sign': 'rSign',
+  'Closed': 'rClosed',
+  'Translates on device · Korean ⇄ English': 'rOnDevice',
+  'Translation unavailable · Android app required.': 'rTranslationUnavailable',
+  'Type in English': 'rTypeEnglish',
+  'Type in Korean': 'rTypeKorean',
+  'Photo cards': 'rPhotoCards',
+  'Saved phrases': 'rSavedPhrases',
+  'Quiz': 'rQuiz',
+  'Speaking practice': 'rSpeakingPractice',
+  'Could not save automatic playback setting.': 'rAutoSaveFailed',
+  'Phrase saved.': 'rPhraseSaved',
+  'Already saved.': 'rPhraseDuplicate',
+  'Could not save this phrase.': 'rPhraseSaveFailed',
+  'Translation failed.': 'rTranslationFailed',
+  'e.g. 안녕하세요 · annyeonghaseyo': 'rRomanizationExample',
+};
+
+// Existing presentation text from the supplied design. Content translations continue
 // to use the existing ID-based catalog and saved language preference.
 const referenceTranslations = <String, List<String>>{
   'WELCOME': ['환영해요', '欢迎', 'ようこそ', '歡迎', '歡迎'],

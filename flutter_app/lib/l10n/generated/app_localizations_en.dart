@@ -2427,6 +2427,111 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uPositionSaveFailed => 'Learning position could not be saved.';
 
   @override
+  String rEmergencyPhoneTitle(String p0) {
+    return 'Open phone app for $p0?';
+  }
+
+  @override
+  String rEmergencyPhoneBody(String p0, String p1) {
+    return 'This opens your phone app with $p0 ($p1) ready to dial. Nothing is called until you press call there.';
+  }
+
+  @override
+  String rEmergencyDialerUnavailable(String p0) {
+    return 'No phone dialer available. Dial $p0 manually in Korea.';
+  }
+
+  @override
+  String rEmergencyContact(String p0, String p1) {
+    return '$p0 $p1';
+  }
+
+  @override
+  String get rEmergencyPolice => 'Police';
+
+  @override
+  String get rEmergencyFireAmbulance => 'Fire · Ambulance';
+
+  @override
+  String get rEmergencyHelpMe => 'Help me!';
+
+  @override
+  String get rEmergencyLost => 'I\'m lost.';
+
+  @override
+  String get rEmergencyAmbulance => 'Please call an ambulance.';
+
+  @override
+  String get rEmergencyWhereAmI => 'Where am I?';
+
+  @override
+  String get rEmergencyEnglish => 'Does anyone speak English?';
+
+  @override
+  String rSignsEmptyCategory(String p0) {
+    return 'No signs for $p0 yet';
+  }
+
+  @override
+  String rLearnCategory(String p0) {
+    return 'Learn $p0';
+  }
+
+  @override
+  String rLearnWithCategory(String p0) {
+    return 'Learn with $p0';
+  }
+
+  @override
+  String get rSign => 'Sign';
+
+  @override
+  String get rClosed => 'Closed';
+
+  @override
+  String get rOnDevice => 'Translates on device · Korean ⇄ English';
+
+  @override
+  String get rTranslationUnavailable =>
+      'Translation unavailable · Android app required.';
+
+  @override
+  String get rTypeEnglish => 'Type in English';
+
+  @override
+  String get rTypeKorean => 'Type in Korean';
+
+  @override
+  String get rPhotoCards => 'Photo cards';
+
+  @override
+  String get rSavedPhrases => 'Saved phrases';
+
+  @override
+  String get rQuiz => 'Quiz';
+
+  @override
+  String get rSpeakingPractice => 'Speaking practice';
+
+  @override
+  String get rAutoSaveFailed => 'Could not save automatic playback setting.';
+
+  @override
+  String get rPhraseSaved => 'Phrase saved.';
+
+  @override
+  String get rPhraseDuplicate => 'Already saved.';
+
+  @override
+  String get rPhraseSaveFailed => 'Could not save this phrase.';
+
+  @override
+  String get rTranslationFailed => 'Translation failed.';
+
+  @override
+  String get rRomanizationExample => 'e.g. 안녕하세요 · annyeonghaseyo';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

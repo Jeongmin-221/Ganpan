@@ -4062,6 +4062,190 @@
     "description": "Learning position could not be saved.",
     "placeholders": {}
   },
+  "rEmergencyPhoneTitle": "Open phone app for {p0}?",
+  "@rEmergencyPhoneTitle": {
+    "description": "Open phone app for {p0}?",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rEmergencyPhoneBody": "This opens your phone app with {p0} ({p1}) ready to dial. Nothing is called until you press call there.",
+  "@rEmergencyPhoneBody": {
+    "description": "This opens your phone app with {p0} ({p1}) ready to dial. Nothing is called until you press call there.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rEmergencyDialerUnavailable": "No phone dialer available. Dial {p0} manually in Korea.",
+  "@rEmergencyDialerUnavailable": {
+    "description": "No phone dialer available. Dial {p0} manually in Korea.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rEmergencyContact": "{p0} {p1}",
+  "@rEmergencyContact": {
+    "description": "{p0} {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rEmergencyPolice": "Police",
+  "@rEmergencyPolice": {
+    "description": "Police",
+    "placeholders": {}
+  },
+  "rEmergencyFireAmbulance": "Fire · Ambulance",
+  "@rEmergencyFireAmbulance": {
+    "description": "Fire · Ambulance",
+    "placeholders": {}
+  },
+  "rEmergencyHelpMe": "Help me!",
+  "@rEmergencyHelpMe": {
+    "description": "Help me!",
+    "placeholders": {}
+  },
+  "rEmergencyLost": "I'm lost.",
+  "@rEmergencyLost": {
+    "description": "I'm lost.",
+    "placeholders": {}
+  },
+  "rEmergencyAmbulance": "Please call an ambulance.",
+  "@rEmergencyAmbulance": {
+    "description": "Please call an ambulance.",
+    "placeholders": {}
+  },
+  "rEmergencyWhereAmI": "Where am I?",
+  "@rEmergencyWhereAmI": {
+    "description": "Where am I?",
+    "placeholders": {}
+  },
+  "rEmergencyEnglish": "Does anyone speak English?",
+  "@rEmergencyEnglish": {
+    "description": "Does anyone speak English?",
+    "placeholders": {}
+  },
+  "rSignsEmptyCategory": "No signs for {p0} yet",
+  "@rSignsEmptyCategory": {
+    "description": "No signs for {p0} yet",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rLearnCategory": "Learn {p0}",
+  "@rLearnCategory": {
+    "description": "Learn {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rLearnWithCategory": "Learn with {p0}",
+  "@rLearnWithCategory": {
+    "description": "Learn with {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rSign": "Sign",
+  "@rSign": {
+    "description": "Sign",
+    "placeholders": {}
+  },
+  "rClosed": "Closed",
+  "@rClosed": {
+    "description": "Closed",
+    "placeholders": {}
+  },
+  "rOnDevice": "Translates on device · Korean ⇄ English",
+  "@rOnDevice": {
+    "description": "Translates on device · Korean ⇄ English",
+    "placeholders": {}
+  },
+  "rTranslationUnavailable": "Translation unavailable · Android app required.",
+  "@rTranslationUnavailable": {
+    "description": "Translation unavailable · Android app required.",
+    "placeholders": {}
+  },
+  "rTypeEnglish": "Type in English",
+  "@rTypeEnglish": {
+    "description": "Type in English",
+    "placeholders": {}
+  },
+  "rTypeKorean": "Type in Korean",
+  "@rTypeKorean": {
+    "description": "Type in Korean",
+    "placeholders": {}
+  },
+  "rPhotoCards": "Photo cards",
+  "@rPhotoCards": {
+    "description": "Photo cards",
+    "placeholders": {}
+  },
+  "rSavedPhrases": "Saved phrases",
+  "@rSavedPhrases": {
+    "description": "Saved phrases",
+    "placeholders": {}
+  },
+  "rQuiz": "Quiz",
+  "@rQuiz": {
+    "description": "Quiz",
+    "placeholders": {}
+  },
+  "rSpeakingPractice": "Speaking practice",
+  "@rSpeakingPractice": {
+    "description": "Speaking practice",
+    "placeholders": {}
+  },
+  "rAutoSaveFailed": "Could not save automatic playback setting.",
+  "@rAutoSaveFailed": {
+    "description": "Could not save automatic playback setting.",
+    "placeholders": {}
+  },
+  "rPhraseSaved": "Phrase saved.",
+  "@rPhraseSaved": {
+    "description": "Phrase saved.",
+    "placeholders": {}
+  },
+  "rPhraseDuplicate": "Already saved.",
+  "@rPhraseDuplicate": {
+    "description": "Already saved.",
+    "placeholders": {}
+  },
+  "rPhraseSaveFailed": "Could not save this phrase.",
+  "@rPhraseSaveFailed": {
+    "description": "Could not save this phrase.",
+    "placeholders": {}
+  },
+  "rTranslationFailed": "Translation failed.",
+  "@rTranslationFailed": {
+    "description": "Translation failed.",
+    "placeholders": {}
+  },
+  "rRomanizationExample": "e.g. 안녕하세요 · annyeonghaseyo",
+  "@rRomanizationExample": {
+    "description": "e.g. 안녕하세요 · annyeonghaseyo",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

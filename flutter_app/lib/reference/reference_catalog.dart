@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/content_localization.dart';
+import '../l10n/localization.dart';
 import '../learning_store.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
@@ -746,7 +747,12 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                       ),
                       const SizedBox(height: 12),
                       Rt(
-                        'No signs for ${category.name} yet',
+                        uiKey(
+                          context,
+                          'rSignsEmptyCategory',
+                          args: [rLabel(context, R.icon(category))],
+                        ),
+                        raw: true,
                         size: 17,
                         weight: FontWeight.w800,
                         align: TextAlign.center,
@@ -763,7 +769,12 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                       RButton(
                         onTap: () => widget.onLearn(category),
                         child: Rt(
-                          'Learn ${category.name}',
+                          uiKey(
+                            context,
+                            'rLearnCategory',
+                            args: [rLabel(context, R.icon(category))],
+                          ),
+                          raw: true,
                           color: Colors.white,
                         ),
                       ),
@@ -993,7 +1004,12 @@ class ReferenceSignDetail extends StatelessWidget {
                   children: [
                     Flexible(
                       child: Rt(
-                        'Learn with ${categories.first.name}',
+                        uiKey(
+                          context,
+                          'rLearnWithCategory',
+                          args: [rLabel(context, R.icon(categories.first))],
+                        ),
+                        raw: true,
                         size: 15,
                         weight: FontWeight.w800,
                         color: Colors.white,
