@@ -81,6 +81,9 @@ class Rt extends StatelessWidget {
   final FontWeight weight;
   final Color color;
   final bool raw;
+  final int? maxLines;
+  final bool? softWrap;
+  final TextOverflow? overflow;
   final TextAlign? align;
   final double? height, spacing;
   const Rt(
@@ -90,6 +93,9 @@ class Rt extends StatelessWidget {
     this.weight = FontWeight.w700,
     this.color = R.ink,
     this.raw = false,
+    this.maxLines,
+    this.softWrap,
+    this.overflow,
     this.align,
     this.height,
     this.spacing,
@@ -98,6 +104,9 @@ class Rt extends StatelessWidget {
   Widget build(BuildContext context) => Text(
     raw ? text : rLabel(context, text),
     textAlign: align,
+    maxLines: maxLines,
+    softWrap: softWrap,
+    overflow: overflow,
     style: TextStyle(
       fontFamily: 'Plus Jakarta Sans',
       fontFamilyFallback: const ['Noto Sans KR'],
@@ -211,7 +220,10 @@ class RButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: BoxConstraints(minHeight: height),
+          constraints: BoxConstraints(
+            minWidth: 48,
+            minHeight: height < 48 ? 48 : height,
+          ),
           child: Padding(
             padding: padding,
             child: Center(
@@ -243,7 +255,7 @@ Widget rIconButton(
   Color? border,
   double radius = 999,
 }) => SizedBox(
-  width: size,
+  width: size < 48 ? 48 : size,
   child: RButton(
     key: key,
     label: label,
@@ -360,28 +372,33 @@ class RPage extends StatelessWidget {
   final String title;
   final Widget child;
   final Widget? footer, leading;
+
+  /// Opt in for composers that must stay inside Scaffold's keyboard resize.
+  final bool footerInBody;
   const RPage({
     super.key,
     required this.title,
     required this.child,
     this.footer,
     this.leading,
+    this.footerInBody = false,
   });
   @override
   Widget build(BuildContext context) => Scaffold(
     backgroundColor: R.ground,
     body: SafeArea(
-      bottom: footer == null,
+      bottom: footer == null || footerInBody,
       child: RViewport(
         child: Column(
           children: [
             RHeader(title, back: true, leading: leading),
             Expanded(child: child),
+            if (footerInBody && footer != null) footer!,
           ],
         ),
       ),
     ),
-    bottomNavigationBar: footer == null
+    bottomNavigationBar: footer == null || footerInBody
         ? null
         : SafeArea(top: false, child: RViewport(child: footer!)),
   );

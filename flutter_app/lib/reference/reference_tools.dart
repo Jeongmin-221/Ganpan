@@ -134,12 +134,14 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   Widget build(BuildContext context) {
     final enabled = conversation.engine.supported;
     final fromKo = conversation.fromKorean;
+    final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) conversation.stopAudio();
       },
       child: RPage(
         title: 'Translator',
+        footerInBody: true,
         footer: rFooter(
           Column(
             mainAxisSize: MainAxisSize.min,
@@ -170,6 +172,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   rIconButton(
                     'send',
                     conversation.busy ? null : send,
+                    key: const ValueKey('translator-send'),
                     label: 'Translate',
                     size: 48,
                     color: R.blue,
@@ -178,50 +181,19 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
-              Row(
-                children: [
-                  for (final ko in [false, true]) ...[
-                    if (ko) const SizedBox(width: 10),
-                    Expanded(
-                      child: RButton(
-                        height: 56,
-                        radius: 16,
-                        onTap: enabled && !conversation.busy
-                            ? () => conversation.startMic(ko)
-                            : () => notice(
-                                'Translation unavailable · Android app required.',
-                              ),
-                        color: ko ? R.tealSoft : R.soft,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Ri('mic', color: ko ? R.teal : R.blue, size: 20),
-                            const SizedBox(width: 8),
-                            Flexible(
-                              child: Rt(
-                                ko ? '한국어로 말하기' : 'Speak English',
-                                raw: ko,
-                                size: 15,
-                                weight: FontWeight.w800,
-                                color: ko ? R.teal : R.blue,
-                                align: TextAlign.center,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
+              if (!keyboardOpen) ...[
+                const SizedBox(height: 10),
+                _microphones(enabled),
+              ],
             ],
           ),
         ),
-        child: Column(
+        child: ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              padding: const EdgeInsets.only(bottom: 10),
               child: Column(
                 children: [
                   RSurface(
@@ -279,102 +251,165 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Rt(
-                          enabled ? 'Translates on device · Korean ⇄ English' : 'Translation unavailable · Android app required.',
-                          size: 12,
-                          weight: FontWeight.w700,
-                          color: enabled ? R.teal : R.muted,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Semantics(
-                        toggled: conversation.autoTts,
-                        child: RButton(
-                          height: 44,
-                          radius: 999,
-                          color: conversation.autoTts ? R.ink : Colors.white,
-                          border: conversation.autoTts ? R.ink : R.outline,
-                          onTap: auto,
-                          child: Rt(
-                            conversation.autoTts
-                                ? 'Auto-read on'
-                                : 'Auto-read off',
-                            size: 12,
-                            weight: FontWeight.w800,
-                            color: conversation.autoTts ? Colors.white : R.ink,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                  _translationInfo(enabled),
                 ],
               ),
             ),
-            Expanded(
-              child: ListView(
-                controller: scroll,
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                children: [
-                  if (conversation.messages.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(
-                        vertical: 60,
-                        horizontal: 20,
-                      ),
-                      child: Column(
-                        children: [
-                          Ri('translate', size: 48, color: R.teal),
-                          SizedBox(height: 16),
-                          Rt(
-                            'Ready for a conversation',
-                            size: 18,
-                            weight: FontWeight.w800,
-                            align: TextAlign.center,
-                          ),
-                          SizedBox(height: 8),
-                          Rt(
-                            'Tap either microphone, or type a message.',
-                            size: 14,
-                            weight: FontWeight.w400,
-                            color: R.muted,
-                            align: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  for (final m in conversation.messages) ...[
-                    _message(m),
-                    const SizedBox(height: 14),
-                  ],
-                  if (conversation.status.isNotEmpty)
+            const SizedBox(height: 4),
+            if (keyboardOpen) ...[
+              _microphones(enabled),
+              const SizedBox(height: 10),
+            ],
+            if (conversation.messages.isEmpty)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 60, horizontal: 20),
+                child: Column(
+                  children: [
+                    Ri('translate', size: 48, color: R.teal),
+                    SizedBox(height: 16),
                     Rt(
-                      conversation.status,
-                      size: 12,
+                      'Ready for a conversation',
+                      size: 18,
+                      weight: FontWeight.w800,
+                      align: TextAlign.center,
+                    ),
+                    SizedBox(height: 8),
+                    Rt(
+                      'Tap either microphone, or type a message.',
+                      size: 14,
                       weight: FontWeight.w400,
-                      color: conversation.messages.any((m) => m.failed)
-                          ? R.red
-                          : R.muted,
+                      color: R.muted,
+                      align: TextAlign.center,
                     ),
-                  if (conversation.recording)
-                    RButton(
-                      onTap: conversation.finishMic,
-                      color: R.teal,
-                      child: const Rt('Stop recording', color: Colors.white),
-                    ),
-                  if (conversation.messages.isNotEmpty)
-                    const Padding(
-                      padding: EdgeInsets.only(top: 12),
-                      child: TranslationCredit(),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            for (final m in conversation.messages) ...[
+              _message(m),
+              const SizedBox(height: 14),
+            ],
+            if (conversation.status.isNotEmpty)
+              Rt(
+                conversation.status,
+                size: 12,
+                weight: FontWeight.w400,
+                color: conversation.messages.any((m) => m.failed)
+                    ? R.red
+                    : R.muted,
+              ),
+            if (conversation.recording)
+              RButton(
+                onTap: conversation.finishMic,
+                color: R.teal,
+                child: const Rt('Stop recording', color: Colors.white),
+              ),
+            if (conversation.messages.isNotEmpty)
+              const Padding(
+                padding: EdgeInsets.only(top: 12),
+                child: TranslationCredit(),
+              ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _microphones(bool enabled) => LayoutBuilder(
+    builder: (context, bounds) {
+      final stacked = MediaQuery.textScalerOf(context).scale(15) > 20;
+      return Flex(
+        direction: stacked ? Axis.vertical : Axis.horizontal,
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: stacked
+            ? CrossAxisAlignment.stretch
+            : CrossAxisAlignment.center,
+        children: [
+          for (final ko in [false, true]) ...[
+            if (ko) SizedBox(width: stacked ? 0 : 10, height: stacked ? 10 : 0),
+            Flexible(
+              flex: stacked ? 0 : 1,
+              fit: FlexFit.tight,
+              child: RButton(
+                key: ValueKey('translator-mic-${ko ? 'ko' : 'en'}'),
+                height: 56,
+                radius: 16,
+                onTap: enabled && !conversation.busy
+                    ? () => conversation.startMic(ko)
+                    : () => notice(
+                        'Translation unavailable · Android app required.',
+                      ),
+                color: ko ? R.tealSoft : R.soft,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Ri('mic', color: ko ? R.teal : R.blue, size: 20),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Rt(
+                        ko ? '한국어로 말하기' : 'Speak English',
+                        raw: ko,
+                        size: 15,
+                        weight: FontWeight.w800,
+                        color: ko ? R.teal : R.blue,
+                        align: TextAlign.center,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      );
+    },
+  );
+
+  Widget _translationInfo(bool enabled) {
+    final info = Rt(
+      enabled
+          ? 'Translates on device · Korean ⇄ English'
+          : 'Translation unavailable · Android app required.',
+      size: 12,
+      weight: FontWeight.w700,
+      color: enabled ? R.teal : R.muted,
+    );
+    final autoRead = Semantics(
+      toggled: conversation.autoTts,
+      child: RButton(
+        height: 44,
+        radius: 999,
+        color: conversation.autoTts ? R.ink : Colors.white,
+        border: conversation.autoTts ? R.ink : R.outline,
+        onTap: auto,
+        child: Rt(
+          conversation.autoTts ? 'Auto-read on' : 'Auto-read off',
+          size: 12,
+          weight: FontWeight.w800,
+          color: conversation.autoTts ? Colors.white : R.ink,
+        ),
+      ),
+    );
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        if (bounds.maxWidth < 328 ||
+            MediaQuery.textScalerOf(context).scale(12) > 16) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              info,
+              const SizedBox(height: 8),
+              Align(alignment: Alignment.centerRight, child: autoRead),
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: info),
+            const SizedBox(width: 8),
+            autoRead,
+          ],
+        );
+      },
     );
   }
 
