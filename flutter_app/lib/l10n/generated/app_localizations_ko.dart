@@ -2566,6 +2566,59 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rLessonStepDialogue => '대화';
 
   @override
+  String get rHomeSignIntro => '간판 예시로 배우는 한국어';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '표시 언어: $p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '단어 $p0개';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '간판 $p0개';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '결과 $p0개';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '단어 $p0개 · 간판 $p1개';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '간판 $p0개 · 오프라인 예문';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '간판 $p0개 · $p1개 암기';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '간판 $p0개 · 약 $p1분';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '간판 $p0개 · 여행 단어 $p1개 학습';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '간판 $p0 / $p1개 학습 · 단어와 간판 $p2개 수집';
+  }
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -5528,6 +5581,59 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get rLessonStepDialogue => '대화';
+
+  @override
+  String get rHomeSignIntro => '간판 예시로 배우는 한국어';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '표시 언어: $p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '단어 $p0개';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '간판 $p0개';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '결과 $p0개';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '단어 $p0개 · 간판 $p1개';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '간판 $p0개 · 오프라인 예문';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '간판 $p0개 · $p1개 암기';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '간판 $p0개 · 약 $p1분';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '간판 $p0개 · 여행 단어 $p1개 학습';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '간판 $p0 / $p1개 학습 · 단어와 간판 $p2개 수집';
+  }
 
   @override
   String get content_coffee_meaning => '커피 음료';

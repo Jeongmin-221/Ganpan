@@ -133,9 +133,19 @@ class _ReferenceHomeState extends State<ReferenceHome>
                   RHeader(
                     '안녕하세요!',
                     trailing: RButton(
+                      key: const ValueKey('home-language'),
                       height: 44,
                       radius: 999,
-                      label: 'Display language',
+                      label: uiKey(
+                        context,
+                        'rDisplayLanguageSelected',
+                        args: [
+                          languageNames[localeId(
+                            Localizations.localeOf(context),
+                          )]!,
+                        ],
+                      ),
+                      rawLabel: true,
                       color: Colors.white,
                       border: R.line,
                       onTap: () => select(4),
@@ -146,10 +156,9 @@ class _ReferenceHomeState extends State<ReferenceHome>
                           if (MediaQuery.sizeOf(context).width >= 360) ...[
                             const SizedBox(width: 6),
                             Rt(
-                              localeId(Localizations.localeOf(context))
-                                  .split('-')
-                                  .first
-                                  .toUpperCase(),
+                              languageCodes[localeId(
+                                Localizations.localeOf(context),
+                              )]!,
                               raw: true,
                               size: 13,
                             ),
@@ -384,8 +393,9 @@ class _HomeBody extends StatelessWidget {
                   spacing: 1,
                 ),
                 const SizedBox(height: 12),
-                const Rt(
-                  'Learn Korean from real signs',
+                Rt(
+                  uiKey(context, 'rHomeSignIntro'),
+                  raw: true,
                   size: 22,
                   weight: FontWeight.w800,
                   color: Colors.white,

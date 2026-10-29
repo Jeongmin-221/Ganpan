@@ -24,6 +24,14 @@ const languageNames = {
   'zh-TW': '繁體中文（台灣）',
   'zh-HK': '繁體中文（香港）',
 };
+const languageCodes = {
+  'en': 'EN',
+  'ko-KR': 'KR',
+  'zh-CN': 'CN',
+  'ja-JP': 'JP',
+  'zh-TW': 'TW',
+  'zh-HK': 'HK',
+};
 String localeId(Locale locale) => locale.languageCode == 'en'
     ? 'en'
     : '${locale.languageCode}-${locale.countryCode ?? switch (locale.languageCode) {
@@ -124,6 +132,18 @@ String ui(BuildContext context, String source) => translate(
       AppLocalizationsEn(),
   source,
 );
+
+// Native ARB/ICU number messages. Never join a count to a translated noun.
+AppLocalizations _countMessages(BuildContext context) =>
+    Localizations.of<AppLocalizations>(context, AppLocalizations) ??
+    AppLocalizationsEn();
+String wordCountLabel(BuildContext context, int count) =>
+    _countMessages(context).rWordCount(count);
+String signCountLabel(BuildContext context, int count) =>
+    _countMessages(context).rSignCount(count);
+String resultCountLabel(BuildContext context, int count) =>
+    _countMessages(context).rResultCount(count);
+
 final missingTranslationKeys = <String>{};
 void _missing(String key) {
   if (missingTranslationKeys.add(key) && kDebugMode) {
@@ -203,6 +223,13 @@ String translate(AppLocalizations l, String source, [int depth = 0]) {
   for (final p in _patterns) {
     final match = p.regex.firstMatch(source);
     if (match == null) continue;
+    if (numericCountTemplates.contains(p.entry.key) &&
+        List.generate(
+          p.matches.length,
+          (i) => match[i + 1]!,
+        ).any((value) => int.tryParse(value) == null)) {
+      continue;
+    }
     final count =
         p.matches.map((m) => int.parse(m[1]!)).reduce((a, b) => a > b ? a : b) +
         1;

@@ -4,7 +4,12 @@ import re
 
 
 def placeholders(value):
-    return set(re.findall(r'\{p\d+\}', value))
+    # Include ICU selectors even when branches use literals or #, not {p0}.
+    return {'{' + name + '}' for name in re.findall(r'\{(p\d+)(?=\s*[,}])', value)}
+
+
+def plural_arguments(value):
+    return set(re.findall(r'\{(p\d+)\s*,\s*plural\s*,', value))
 
 
 def validated_translation(key, english, translated, missing=None, locale=''):

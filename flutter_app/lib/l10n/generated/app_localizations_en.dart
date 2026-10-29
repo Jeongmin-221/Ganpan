@@ -2616,6 +2616,131 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rLessonStepDialogue => 'Dialogue';
 
   @override
+  String get rHomeSignIntro => 'Learn Korean with sign examples';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return 'Display language: $p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 signs',
+      one: '1 sign',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 words',
+      one: '1 word',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      p1,
+      locale: localeName,
+      other: '$p1 signs',
+      one: '1 sign',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 signs',
+      one: '1 sign',
+    );
+    return '$_temp0 · offline examples';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 signs',
+      one: '1 sign',
+    );
+    return '$_temp0 · $p1 known';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 signs',
+      one: '1 sign',
+    );
+    return '$_temp0 · about $p1 min';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p0,
+      locale: localeName,
+      other: '$p0 signs',
+      one: '1 sign',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      p1,
+      locale: localeName,
+      other: '$p1 travel words learned',
+      one: '1 travel word learned',
+    );
+    return '$_temp0 · $_temp1';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      p1,
+      locale: localeName,
+      other: '$p1 signs learned',
+      one: '1 sign learned',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      p2,
+      locale: localeName,
+      other: '$p2 words & signs collected',
+      one: '1 word or sign collected',
+    );
+    return '$p0 / $_temp0 · $_temp1';
+  }
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

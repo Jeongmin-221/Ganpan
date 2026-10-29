@@ -357,7 +357,12 @@ class _ReferenceWordsState extends State<ReferenceWords> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
             children: [
               if (q.isNotEmpty) ...[
-                Rt('${results.length} results', size: 13, color: R.muted),
+                Rt(
+                  resultCountLabel(context, results.length),
+                  raw: true,
+                  size: 13,
+                  color: R.muted,
+                ),
                 const SizedBox(height: 10),
                 if (results.isEmpty)
                   RSurface(
@@ -428,7 +433,7 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                                           weight: FontWeight.w800,
                                         ),
                                         Rt(
-                                          '${R.korean[R.index(c)]} · ${travelCatalog.wordsFor(c.id).length} ${rLabel(context, 'words')}',
+                                          '${R.korean[R.index(c)]} · ${wordCountLabel(context, travelCatalog.wordsFor(c.id).length)}',
                                           raw: true,
                                           size: 12,
                                           weight: FontWeight.w600,
@@ -725,7 +730,7 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                   ),
                   Flexible(
                     child: Rt(
-                      '${items.length} ${rLabel(context, 'signs')}',
+                      signCountLabel(context, items.length),
                       raw: true,
                       size: 12,
                       weight: FontWeight.w600,

@@ -408,10 +408,10 @@ class ReferenceSettings extends StatelessWidget {
             row(
               'Daily goal',
               key: const ValueKey('settings-goal'),
-              value: '${store.settings['goal']} ${rLabel(context, 'words')}',
+              value: wordCountLabel(context, store.settings['goal'] as int),
               tap: () => pick(context, 'Daily goal', [
                 for (final n in [1, 5, 10, 15, 20, 30])
-                  (n, '$n ${rLabel(context, 'words')}'),
+                  (n, wordCountLabel(context, n)),
               ], 'goal'),
             ),
             row(

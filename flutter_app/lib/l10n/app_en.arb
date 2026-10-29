@@ -4394,6 +4394,119 @@
     "description": "Dialogue",
     "placeholders": {}
   },
+  "rHomeSignIntro": "Learn Korean with sign examples",
+  "@rHomeSignIntro": {
+    "description": "Learn Korean with sign examples",
+    "placeholders": {}
+  },
+  "rDisplayLanguageSelected": "Display language: {p0}",
+  "@rDisplayLanguageSelected": {
+    "description": "Display language: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rWordCount": "{p0, plural, one{1 word} other{{p0} words}}",
+  "@rWordCount": {
+    "description": "{p0, plural, one{1 word} other{{p0} words}}",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      }
+    }
+  },
+  "rSignCount": "{p0, plural, one{1 sign} other{{p0} signs}}",
+  "@rSignCount": {
+    "description": "{p0, plural, one{1 sign} other{{p0} signs}}",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      }
+    }
+  },
+  "rResultCount": "{p0, plural, one{1 result} other{{p0} results}}",
+  "@rResultCount": {
+    "description": "{p0, plural, one{1 result} other{{p0} results}}",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      }
+    }
+  },
+  "rCategoryCounts": "{p0, plural, one{1 word} other{{p0} words}} · {p1, plural, one{1 sign} other{{p1} signs}}",
+  "@rCategoryCounts": {
+    "description": "{p0, plural, one{1 word} other{{p0} words}} · {p1, plural, one{1 sign} other{{p1} signs}}",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      },
+      "p1": {
+        "type": "num"
+      }
+    }
+  },
+  "rSignExamplesCount": "{p0, plural, one{1 sign} other{{p0} signs}} · offline examples",
+  "@rSignExamplesCount": {
+    "description": "{p0, plural, one{1 sign} other{{p0} signs}} · offline examples",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      }
+    }
+  },
+  "rSignsKnownCount": "{p0, plural, one{1 sign} other{{p0} signs}} · {p1} known",
+  "@rSignsKnownCount": {
+    "description": "{p0, plural, one{1 sign} other{{p0} signs}} · {p1} known",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rSignsMinutesCount": "{p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min",
+  "@rSignsMinutesCount": {
+    "description": "{p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rLearnedCounts": "{p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}",
+  "@rLearnedCounts": {
+    "description": "{p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}",
+    "placeholders": {
+      "p0": {
+        "type": "num"
+      },
+      "p1": {
+        "type": "num"
+      }
+    }
+  },
+  "rCollectionCounts": "{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}",
+  "@rCollectionCounts": {
+    "description": "{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "num"
+      },
+      "p2": {
+        "type": "num"
+      }
+    }
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

@@ -2553,6 +2553,59 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rLessonStepDialogue => '会話';
 
   @override
+  String get rHomeSignIntro => '看板の例で学ぶ韓国語';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '表示言語：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '単語$p0個';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '看板$p0個';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '結果$p0件';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '単語$p0個 · 看板$p1個';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '看板$p0個 · オフライン例文';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '看板$p0個 · $p1個を覚えた';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '看板$p0個 · 約$p1分';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '看板$p0個 · 旅行単語$p1個を学習';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '看板$p0 / $p1個を学習 · 単語と看板$p2個を収集';
+  }
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -5492,6 +5545,59 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get rLessonStepDialogue => '会話';
+
+  @override
+  String get rHomeSignIntro => '看板の例で学ぶ韓国語';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '表示言語：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '単語$p0個';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '看板$p0個';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '結果$p0件';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '単語$p0個 · 看板$p1個';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '看板$p0個 · オフライン例文';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '看板$p0個 · $p1個を覚えた';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '看板$p0個 · 約$p1分';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '看板$p0個 · 旅行単語$p1個を学習';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '看板$p0 / $p1個を学習 · 単語と看板$p2個を収集';
+  }
 
   @override
   String get content_coffee_meaning => 'コーヒー';

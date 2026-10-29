@@ -23,8 +23,8 @@ m020|地鐵|地鐵
 m021|地鐵站在哪裡？|地鐵站在哪裏？
 m022|票|票
 m023|請給我一張票。|請給我一張票。
-m024|預約|預約
-m025|我有預約。|我有預約。
+m024|訂房|預訂
+m025|我有訂房。|我已預訂房間。
 m026|房間|房間
 m027|有空房間嗎？|有空房間嗎？
 m028|行李|行李
@@ -686,7 +686,7 @@ tOverThere|在那邊。|在那邊。
 tPayingShop|在商店結賬|在商店結賬
 tWouldPayCard|您要刷卡嗎？|您要刷卡嗎？
 tCheckingIn|辦理入住|辦理入住
-tHaveReservation|您有預約嗎？|您有預約嗎？
+tHaveReservation|您有訂房嗎？|您有預訂房間嗎？
 tAskingDirections|問路|問路
 tAskingPhoto|詢問是否可以拍照|詢問是否可以拍照
 tYesFine|好的，可以。|好的，可以。
@@ -784,3 +784,14 @@ rLessonStepWords|單字|詞語
 rLessonStepSigns|招牌|招牌
 rLessonStepSentences|句子|句子
 rLessonStepDialogue|對話|對話
+rHomeSignIntro|透過招牌範例學韓語|從招牌示例學韓語
+rDisplayLanguageSelected|顯示語言：{p0}|顯示語言：{p0}
+rWordCount|單字 {p0} 個|詞彙 {p0} 個
+rSignCount|招牌 {p0} 個|招牌 {p0} 個
+rResultCount|{p0}筆結果|{p0}個結果
+rCategoryCounts|單字 {p0} 個 · 招牌 {p1} 個|詞彙 {p0} 個 · 招牌 {p1} 個
+rSignExamplesCount|{p0}個招牌 · 離線例句|{p0}個招牌 · 離線例句
+rSignsKnownCount|{p0}個招牌 · 掌握{p1}個|{p0}個招牌 · 掌握{p1}個
+rSignsMinutesCount|{p0}個招牌 · 約{p1}分鐘|{p0}個招牌 · 約{p1}分鐘
+rLearnedCounts|已學{p0}個招牌 · {p1}個旅行詞|已學{p0}個招牌 · {p1}個旅行詞
+rCollectionCounts|已學{p0} / {p1}個招牌 · 收集{p2}個詞與招牌|已學{p0} / {p1}個招牌 · 收集{p2}個詞與招牌

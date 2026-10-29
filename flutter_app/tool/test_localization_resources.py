@@ -1,10 +1,18 @@
 import tempfile
 import unittest
 from pathlib import Path
-from localization_resources import read_json, read_tsv, validated_translation
+from localization_resources import read_json, read_tsv, validated_translation, placeholders, plural_arguments
 
 
 class ResourceValidationTests(unittest.TestCase):
+    def test_native_icu_plural_parameters_remain_numeric_and_required(self):
+        english = '{p0, plural, one{word} other{words}}'
+        self.assertEqual(placeholders(english), {'{p0}'})
+        self.assertEqual(plural_arguments(english), {'p0'})
+        self.assertEqual(validated_translation('count', english, '단어 {p0}개'), '단어 {p0}개')
+        with self.assertRaises(ValueError):
+            validated_translation('count', english, '단어')
+
     def test_missing_translation_falls_back_to_english_and_is_reported(self):
         missing = []
         self.assertEqual(validated_translation('greeting', 'Hello {p0}', '', missing, 'zh-TW'), 'Hello {p0}')

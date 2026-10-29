@@ -259,7 +259,7 @@ void main() {
           },
         );
         final sos = find.byKey(const ValueKey('reference-sos'));
-        final language = find.bySemanticsLabel('Display language');
+        final language = find.byKey(const ValueKey('home-language'));
         target48(t, sos);
         target48(t, language);
         final sosSize = t.getSize(sos), languageSize = t.getSize(language);

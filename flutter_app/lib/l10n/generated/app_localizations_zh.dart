@@ -82,10 +82,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m023 => '请给我一张票。';
 
   @override
-  String get m024 => '预约';
+  String get m024 => '预订';
 
   @override
-  String get m025 => '我有预约。';
+  String get m025 => '我预订了房间。';
 
   @override
   String get m026 => '房间';
@@ -2231,7 +2231,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tCheckingIn => '办理入住';
 
   @override
-  String get tHaveReservation => '您有预约吗？';
+  String get tHaveReservation => '您预订房间了吗？';
 
   @override
   String get tAskingDirections => '问路';
@@ -2546,6 +2546,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rLessonStepDialogue => '对话';
 
   @override
+  String get rHomeSignIntro => '通过招牌示例学韩语';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '显示语言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '$p0个单词';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '$p0个招牌';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0条结果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '$p0个单词 · $p1个招牌';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0个招牌 · 离线例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0个招牌 · 掌握$p1个';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0个招牌 · 约$p1分钟';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已学$p0个招牌 · $p1个旅行词';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已学$p0 / $p1个招牌 · 收集$p2个词与招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -2600,10 +2653,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_ticket_exampleMeaning => '请给我一张票。';
 
   @override
-  String get content_reservation_meaning => '预约';
+  String get content_reservation_meaning => '预订';
 
   @override
-  String get content_reservation_exampleMeaning => '我有预约。';
+  String get content_reservation_exampleMeaning => '我预订了房间。';
 
   @override
   String get content_room_meaning => '房间';
@@ -2931,7 +2984,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡吗？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有预约吗？';
+  String get content_dialogue_stay_prompt_meaning => '您预订房间了吗？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那边。';
@@ -3017,10 +3070,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m023 => '请给我一张票。';
 
   @override
-  String get m024 => '预约';
+  String get m024 => '预订';
 
   @override
-  String get m025 => '我有预约。';
+  String get m025 => '我预订了房间。';
 
   @override
   String get m026 => '房间';
@@ -5166,7 +5219,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get tCheckingIn => '办理入住';
 
   @override
-  String get tHaveReservation => '您有预约吗？';
+  String get tHaveReservation => '您预订房间了吗？';
 
   @override
   String get tAskingDirections => '问路';
@@ -5481,6 +5534,59 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get rLessonStepDialogue => '对话';
 
   @override
+  String get rHomeSignIntro => '通过招牌示例学韩语';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '显示语言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '$p0个单词';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '$p0个招牌';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0条结果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '$p0个单词 · $p1个招牌';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0个招牌 · 离线例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0个招牌 · 掌握$p1个';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0个招牌 · 约$p1分钟';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已学$p0个招牌 · $p1个旅行词';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已学$p0 / $p1个招牌 · 收集$p2个词与招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5535,10 +5641,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_ticket_exampleMeaning => '请给我一张票。';
 
   @override
-  String get content_reservation_meaning => '预约';
+  String get content_reservation_meaning => '预订';
 
   @override
-  String get content_reservation_exampleMeaning => '我有预约。';
+  String get content_reservation_exampleMeaning => '我预订了房间。';
 
   @override
   String get content_room_meaning => '房间';
@@ -5866,7 +5972,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡吗？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有预约吗？';
+  String get content_dialogue_stay_prompt_meaning => '您预订房间了吗？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那边。';
@@ -5952,10 +6058,10 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m023 => '请给我一张票。';
 
   @override
-  String get m024 => '预约';
+  String get m024 => '预订';
 
   @override
-  String get m025 => '我有预约。';
+  String get m025 => '我预订了房间。';
 
   @override
   String get m026 => '房间';
@@ -8101,7 +8207,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get tCheckingIn => '办理入住';
 
   @override
-  String get tHaveReservation => '您有预约吗？';
+  String get tHaveReservation => '您预订房间了吗？';
 
   @override
   String get tAskingDirections => '问路';
@@ -8416,6 +8522,59 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get rLessonStepDialogue => '对话';
 
   @override
+  String get rHomeSignIntro => '通过招牌示例学韩语';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '显示语言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '$p0个单词';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '$p0个招牌';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0条结果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '$p0个单词 · $p1个招牌';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0个招牌 · 离线例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0个招牌 · 掌握$p1个';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0个招牌 · 约$p1分钟';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已学$p0个招牌 · $p1个旅行词';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已学$p0 / $p1个招牌 · 收集$p2个词与招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -8470,10 +8629,10 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_ticket_exampleMeaning => '请给我一张票。';
 
   @override
-  String get content_reservation_meaning => '预约';
+  String get content_reservation_meaning => '预订';
 
   @override
-  String get content_reservation_exampleMeaning => '我有预约。';
+  String get content_reservation_exampleMeaning => '我预订了房间。';
 
   @override
   String get content_room_meaning => '房间';
@@ -8801,7 +8960,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡吗？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有预约吗？';
+  String get content_dialogue_stay_prompt_meaning => '您预订房间了吗？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那边。';
@@ -8887,10 +9046,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m023 => '請給我一張票。';
 
   @override
-  String get m024 => '預約';
+  String get m024 => '訂房';
 
   @override
-  String get m025 => '我有預約。';
+  String get m025 => '我有訂房。';
 
   @override
   String get m026 => '房間';
@@ -11036,7 +11195,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tCheckingIn => '辦理入住';
 
   @override
-  String get tHaveReservation => '您有預約嗎？';
+  String get tHaveReservation => '您有訂房嗎？';
 
   @override
   String get tAskingDirections => '問路';
@@ -11351,6 +11510,59 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get rLessonStepDialogue => '對話';
 
   @override
+  String get rHomeSignIntro => '透過招牌範例學韓語';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '顯示語言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '單字 $p0 個';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '招牌 $p0 個';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0筆結果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '單字 $p0 個 · 招牌 $p1 個';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0個招牌 · 離線例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0個招牌 · 掌握$p1個';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0個招牌 · 約$p1分鐘';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已學$p0個招牌 · $p1個旅行詞';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已學$p0 / $p1個招牌 · 收集$p2個詞與招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -11405,10 +11617,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_ticket_exampleMeaning => '請給我一張票。';
 
   @override
-  String get content_reservation_meaning => '預約';
+  String get content_reservation_meaning => '訂房';
 
   @override
-  String get content_reservation_exampleMeaning => '我有預約。';
+  String get content_reservation_exampleMeaning => '我有訂房。';
 
   @override
   String get content_room_meaning => '房間';
@@ -11736,7 +11948,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡嗎？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有預約嗎？';
+  String get content_dialogue_stay_prompt_meaning => '您有訂房嗎？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那邊。';
@@ -11822,10 +12034,10 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m023 => '請給我一張票。';
 
   @override
-  String get m024 => '預約';
+  String get m024 => '預訂';
 
   @override
-  String get m025 => '我有預約。';
+  String get m025 => '我已預訂房間。';
 
   @override
   String get m026 => '房間';
@@ -13971,7 +14183,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get tCheckingIn => '辦理入住';
 
   @override
-  String get tHaveReservation => '您有預約嗎？';
+  String get tHaveReservation => '您有預訂房間嗎？';
 
   @override
   String get tAskingDirections => '問路';
@@ -14286,6 +14498,59 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get rLessonStepDialogue => '對話';
 
   @override
+  String get rHomeSignIntro => '從招牌示例學韓語';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '顯示語言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '詞彙 $p0 個';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '招牌 $p0 個';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0個結果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '詞彙 $p0 個 · 招牌 $p1 個';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0個招牌 · 離線例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0個招牌 · 掌握$p1個';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0個招牌 · 約$p1分鐘';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已學$p0個招牌 · $p1個旅行詞';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已學$p0 / $p1個招牌 · 收集$p2個詞與招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -14340,10 +14605,10 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_ticket_exampleMeaning => '請給我一張票。';
 
   @override
-  String get content_reservation_meaning => '預約';
+  String get content_reservation_meaning => '預訂';
 
   @override
-  String get content_reservation_exampleMeaning => '我有預約。';
+  String get content_reservation_exampleMeaning => '我已預訂房間。';
 
   @override
   String get content_room_meaning => '房間';
@@ -14671,7 +14936,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡嗎？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有預約嗎？';
+  String get content_dialogue_stay_prompt_meaning => '您有預訂房間嗎？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那邊。';
@@ -14757,10 +15022,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m023 => '請給我一張票。';
 
   @override
-  String get m024 => '預約';
+  String get m024 => '訂房';
 
   @override
-  String get m025 => '我有預約。';
+  String get m025 => '我有訂房。';
 
   @override
   String get m026 => '房間';
@@ -16906,7 +17171,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get tCheckingIn => '辦理入住';
 
   @override
-  String get tHaveReservation => '您有預約嗎？';
+  String get tHaveReservation => '您有訂房嗎？';
 
   @override
   String get tAskingDirections => '問路';
@@ -17221,6 +17486,59 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get rLessonStepDialogue => '對話';
 
   @override
+  String get rHomeSignIntro => '透過招牌範例學韓語';
+
+  @override
+  String rDisplayLanguageSelected(String p0) {
+    return '顯示語言：$p0';
+  }
+
+  @override
+  String rWordCount(num p0) {
+    return '單字 $p0 個';
+  }
+
+  @override
+  String rSignCount(num p0) {
+    return '招牌 $p0 個';
+  }
+
+  @override
+  String rResultCount(num p0) {
+    return '$p0筆結果';
+  }
+
+  @override
+  String rCategoryCounts(num p0, num p1) {
+    return '單字 $p0 個 · 招牌 $p1 個';
+  }
+
+  @override
+  String rSignExamplesCount(num p0) {
+    return '$p0個招牌 · 離線例句';
+  }
+
+  @override
+  String rSignsKnownCount(num p0, String p1) {
+    return '$p0個招牌 · 掌握$p1個';
+  }
+
+  @override
+  String rSignsMinutesCount(num p0, String p1) {
+    return '$p0個招牌 · 約$p1分鐘';
+  }
+
+  @override
+  String rLearnedCounts(num p0, num p1) {
+    return '已學$p0個招牌 · $p1個旅行詞';
+  }
+
+  @override
+  String rCollectionCounts(String p0, num p1, num p2) {
+    return '已學$p0 / $p1個招牌 · 收集$p2個詞與招牌';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -17275,10 +17593,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_ticket_exampleMeaning => '請給我一張票。';
 
   @override
-  String get content_reservation_meaning => '預約';
+  String get content_reservation_meaning => '訂房';
 
   @override
-  String get content_reservation_exampleMeaning => '我有預約。';
+  String get content_reservation_exampleMeaning => '我有訂房。';
 
   @override
   String get content_room_meaning => '房間';
@@ -17606,7 +17924,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_dialogue_shopping_prompt_meaning => '您要刷卡嗎？';
 
   @override
-  String get content_dialogue_stay_prompt_meaning => '您有預約嗎？';
+  String get content_dialogue_stay_prompt_meaning => '您有訂房嗎？';
 
   @override
   String get content_dialogue_directions_reply_meaning => '在那邊。';

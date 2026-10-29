@@ -48,13 +48,6 @@ const referenceMessageKeys = <String, String>{
 // to use the existing ID-based catalog and saved language preference.
 const referenceTranslations = <String, List<String>>{
   'WELCOME': ['환영해요', '欢迎', 'ようこそ', '歡迎', '歡迎'],
-  'Learn Korean from real signs': [
-    '간판으로 배우는 한국어',
-    '通过招牌学韩语',
-    '看板で学ぶ韓国語',
-    '透過招牌學韓語',
-    '從招牌學韓語',
-  ],
   'Pick a topic. Each one goes Words → Signs → Sentences → Dialogue.': [
     '주제를 골라 단어 → 간판 → 문장 → 대화 순서로 배워요.',
     '选择主题，按单词 → 招牌 → 句子 → 对话学习。',

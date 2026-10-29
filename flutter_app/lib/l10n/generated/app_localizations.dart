@@ -4827,6 +4827,72 @@ abstract class AppLocalizations {
   /// **'Dialogue'**
   String get rLessonStepDialogue;
 
+  /// Learn Korean with sign examples
+  ///
+  /// In en, this message translates to:
+  /// **'Learn Korean with sign examples'**
+  String get rHomeSignIntro;
+
+  /// Display language: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Display language: {p0}'**
+  String rDisplayLanguageSelected(String p0);
+
+  /// {p0, plural, one{1 word} other{{p0} words}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 word} other{{p0} words}}'**
+  String rWordCount(num p0);
+
+  /// {p0, plural, one{1 sign} other{{p0} signs}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 sign} other{{p0} signs}}'**
+  String rSignCount(num p0);
+
+  /// {p0, plural, one{1 result} other{{p0} results}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 result} other{{p0} results}}'**
+  String rResultCount(num p0);
+
+  /// {p0, plural, one{1 word} other{{p0} words}} · {p1, plural, one{1 sign} other{{p1} signs}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 word} other{{p0} words}} · {p1, plural, one{1 sign} other{{p1} signs}}'**
+  String rCategoryCounts(num p0, num p1);
+
+  /// {p0, plural, one{1 sign} other{{p0} signs}} · offline examples
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 sign} other{{p0} signs}} · offline examples'**
+  String rSignExamplesCount(num p0);
+
+  /// {p0, plural, one{1 sign} other{{p0} signs}} · {p1} known
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 sign} other{{p0} signs}} · {p1} known'**
+  String rSignsKnownCount(num p0, String p1);
+
+  /// {p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min'**
+  String rSignsMinutesCount(num p0, String p1);
+
+  /// {p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}'**
+  String rLearnedCounts(num p0, num p1);
+
+  /// {p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}'**
+  String rCollectionCounts(String p0, num p1, num p2);
+
   /// Coffee
   ///
   /// In en, this message translates to:

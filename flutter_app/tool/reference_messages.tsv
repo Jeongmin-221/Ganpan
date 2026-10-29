@@ -54,3 +54,14 @@ rLessonStepWords|Words|单词|単語|단어
 rLessonStepSigns|Signs|招牌|看板|간판
 rLessonStepSentences|Sentences|句子|文|문장
 rLessonStepDialogue|Dialogue|对话|会話|대화
+rHomeSignIntro|Learn Korean with sign examples|通过招牌示例学韩语|看板の例で学ぶ韓国語|간판 예시로 배우는 한국어
+rDisplayLanguageSelected|Display language: {p0}|显示语言：{p0}|表示言語：{p0}|표시 언어: {p0}
+rWordCount|{p0, plural, one{1 word} other{{p0} words}}|{p0}个单词|単語{p0}個|단어 {p0}개
+rSignCount|{p0, plural, one{1 sign} other{{p0} signs}}|{p0}个招牌|看板{p0}個|간판 {p0}개
+rResultCount|{p0, plural, one{1 result} other{{p0} results}}|{p0}条结果|結果{p0}件|결과 {p0}개
+rCategoryCounts|{p0, plural, one{1 word} other{{p0} words}} · {p1, plural, one{1 sign} other{{p1} signs}}|{p0}个单词 · {p1}个招牌|単語{p0}個 · 看板{p1}個|단어 {p0}개 · 간판 {p1}개
+rSignExamplesCount|{p0, plural, one{1 sign} other{{p0} signs}} · offline examples|{p0}个招牌 · 离线例句|看板{p0}個 · オフライン例文|간판 {p0}개 · 오프라인 예문
+rSignsKnownCount|{p0, plural, one{1 sign} other{{p0} signs}} · {p1} known|{p0}个招牌 · 掌握{p1}个|看板{p0}個 · {p1}個を覚えた|간판 {p0}개 · {p1}개 암기
+rSignsMinutesCount|{p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min|{p0}个招牌 · 约{p1}分钟|看板{p0}個 · 約{p1}分|간판 {p0}개 · 약 {p1}분
+rLearnedCounts|{p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}|已学{p0}个招牌 · {p1}个旅行词|看板{p0}個 · 旅行単語{p1}個を学習|간판 {p0}개 · 여행 단어 {p1}개 학습
+rCollectionCounts|{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}|已学{p0} / {p1}个招牌 · 收集{p2}个词与招牌|看板{p0} / {p1}個を学習 · 単語と看板{p2}個を収集|간판 {p0} / {p1}개 학습 · 단어와 간판 {p2}개 수집
