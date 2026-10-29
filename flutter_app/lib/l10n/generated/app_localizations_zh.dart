@@ -2462,6 +2462,90 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
+  String get rLessonKnown => '记住了';
+
+  @override
+  String get rLessonKnownContinue => '标记为已记住并继续';
+
+  @override
+  String get rLessonNextWord => '下个单词';
+
+  @override
+  String get rLessonPreviousWord => '上个单词';
+
+  @override
+  String get rLessonNextSign => '下个招牌';
+
+  @override
+  String get rLessonPreviousSign => '上个招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '进入招牌学习';
+
+  @override
+  String get rLessonGoSentences => '进入句子学习';
+
+  @override
+  String get rLessonGoDialogue => '进入对话学习';
+
+  @override
+  String get rLessonFinish => '结束本课';
+
+  @override
+  String get rFinishLessonHint => '关闭本课并保留阅读位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段对话';
+
+  @override
+  String get rLessonPreviousTopic => '上个主题';
+
+  @override
+  String get rLessonNextTopic => '下个主题';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '保存招牌';
+
+  @override
+  String get rLessonExampleImage => '示例图片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '阅读位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在阅读第 $p0 个单词，共 $p1 个';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主题 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '单词';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '对话';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5310,6 +5394,90 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
+  String get rLessonKnown => '记住了';
+
+  @override
+  String get rLessonKnownContinue => '标记为已记住并继续';
+
+  @override
+  String get rLessonNextWord => '下个单词';
+
+  @override
+  String get rLessonPreviousWord => '上个单词';
+
+  @override
+  String get rLessonNextSign => '下个招牌';
+
+  @override
+  String get rLessonPreviousSign => '上个招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '进入招牌学习';
+
+  @override
+  String get rLessonGoSentences => '进入句子学习';
+
+  @override
+  String get rLessonGoDialogue => '进入对话学习';
+
+  @override
+  String get rLessonFinish => '结束本课';
+
+  @override
+  String get rFinishLessonHint => '关闭本课并保留阅读位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段对话';
+
+  @override
+  String get rLessonPreviousTopic => '上个主题';
+
+  @override
+  String get rLessonNextTopic => '下个主题';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '保存招牌';
+
+  @override
+  String get rLessonExampleImage => '示例图片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '阅读位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在阅读第 $p0 个单词，共 $p1 个';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主题 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '单词';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '对话';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -8162,6 +8330,90 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
+  String get rLessonKnown => '记住了';
+
+  @override
+  String get rLessonKnownContinue => '标记为已记住并继续';
+
+  @override
+  String get rLessonNextWord => '下个单词';
+
+  @override
+  String get rLessonPreviousWord => '上个单词';
+
+  @override
+  String get rLessonNextSign => '下个招牌';
+
+  @override
+  String get rLessonPreviousSign => '上个招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '进入招牌学习';
+
+  @override
+  String get rLessonGoSentences => '进入句子学习';
+
+  @override
+  String get rLessonGoDialogue => '进入对话学习';
+
+  @override
+  String get rLessonFinish => '结束本课';
+
+  @override
+  String get rFinishLessonHint => '关闭本课并保留阅读位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段对话';
+
+  @override
+  String get rLessonPreviousTopic => '上个主题';
+
+  @override
+  String get rLessonNextTopic => '下个主题';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '保存招牌';
+
+  @override
+  String get rLessonExampleImage => '示例图片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '阅读位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在阅读第 $p0 个单词，共 $p1 个';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主题 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '单词';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '对话';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -11010,6 +11262,90 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
+  String get rLessonKnown => '記住了';
+
+  @override
+  String get rLessonKnownContinue => '標記為已記住並繼續';
+
+  @override
+  String get rLessonNextWord => '下一個單字';
+
+  @override
+  String get rLessonPreviousWord => '上一個單字';
+
+  @override
+  String get rLessonNextSign => '下一個招牌';
+
+  @override
+  String get rLessonPreviousSign => '上一個招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '進入招牌學習';
+
+  @override
+  String get rLessonGoSentences => '進入句子學習';
+
+  @override
+  String get rLessonGoDialogue => '進入對話學習';
+
+  @override
+  String get rLessonFinish => '結束本課';
+
+  @override
+  String get rFinishLessonHint => '關閉本課並保留閱讀位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段對話';
+
+  @override
+  String get rLessonPreviousTopic => '上一個主題';
+
+  @override
+  String get rLessonNextTopic => '下一個主題';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '儲存招牌';
+
+  @override
+  String get rLessonExampleImage => '範例圖片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '閱讀位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在閱讀第 $p0 個單字，共 $p1 個';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主題 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '單字';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '對話';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -13862,6 +14198,90 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
 
   @override
+  String get rLessonKnown => '記住了';
+
+  @override
+  String get rLessonKnownContinue => '標記為已記住並繼續';
+
+  @override
+  String get rLessonNextWord => '下一個詞語';
+
+  @override
+  String get rLessonPreviousWord => '上一個詞語';
+
+  @override
+  String get rLessonNextSign => '下一個招牌';
+
+  @override
+  String get rLessonPreviousSign => '上一個招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '進入招牌學習';
+
+  @override
+  String get rLessonGoSentences => '進入句子學習';
+
+  @override
+  String get rLessonGoDialogue => '進入對話學習';
+
+  @override
+  String get rLessonFinish => '結束本課';
+
+  @override
+  String get rFinishLessonHint => '關閉本課並保留閱讀位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段對話';
+
+  @override
+  String get rLessonPreviousTopic => '上一個主題';
+
+  @override
+  String get rLessonNextTopic => '下一個主題';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '儲存招牌';
+
+  @override
+  String get rLessonExampleImage => '示例圖片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '閱讀位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在閱讀第 $p0 個詞語，共 $p1 個';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主題 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '詞語';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '對話';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -16710,6 +17130,90 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get rRomanizationExample => '例如：안녕하세요 · annyeonghaseyo';
+
+  @override
+  String get rLessonKnown => '記住了';
+
+  @override
+  String get rLessonKnownContinue => '標記為已記住並繼續';
+
+  @override
+  String get rLessonNextWord => '下一個單字';
+
+  @override
+  String get rLessonPreviousWord => '上一個單字';
+
+  @override
+  String get rLessonNextSign => '下一個招牌';
+
+  @override
+  String get rLessonPreviousSign => '上一個招牌';
+
+  @override
+  String get rLessonPreviousStep => '上一步';
+
+  @override
+  String get rLessonGoSigns => '進入招牌學習';
+
+  @override
+  String get rLessonGoSentences => '進入句子學習';
+
+  @override
+  String get rLessonGoDialogue => '進入對話學習';
+
+  @override
+  String get rLessonFinish => '結束本課';
+
+  @override
+  String get rFinishLessonHint => '關閉本課並保留閱讀位置';
+
+  @override
+  String get rLessonSlow => '慢速播放';
+
+  @override
+  String get rLessonWholeDialogue => '播放整段對話';
+
+  @override
+  String get rLessonPreviousTopic => '上一個主題';
+
+  @override
+  String get rLessonNextTopic => '下一個主題';
+
+  @override
+  String get rLessonBack => '返回';
+
+  @override
+  String get rLessonSaveSign => '儲存招牌';
+
+  @override
+  String get rLessonExampleImage => '範例圖片';
+
+  @override
+  String rReadingStage(String p0) {
+    return '閱讀位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '正在閱讀第 $p0 個單字，共 $p1 個';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return '主題 $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '單字';
+
+  @override
+  String get rLessonStepSigns => '招牌';
+
+  @override
+  String get rLessonStepSentences => '句子';
+
+  @override
+  String get rLessonStepDialogue => '對話';
 
   @override
   String get content_coffee_meaning => '咖啡';

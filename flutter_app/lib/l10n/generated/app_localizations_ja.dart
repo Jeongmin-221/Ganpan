@@ -2469,6 +2469,90 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rRomanizationExample => '例：안녕하세요 · annyeonghaseyo';
 
   @override
+  String get rLessonKnown => '覚えた';
+
+  @override
+  String get rLessonKnownContinue => '覚えたと記録して次へ';
+
+  @override
+  String get rLessonNextWord => '次の単語';
+
+  @override
+  String get rLessonPreviousWord => '前の単語';
+
+  @override
+  String get rLessonNextSign => '次の看板';
+
+  @override
+  String get rLessonPreviousSign => '前の看板';
+
+  @override
+  String get rLessonPreviousStep => '前のステップ';
+
+  @override
+  String get rLessonGoSigns => '看板の学習へ';
+
+  @override
+  String get rLessonGoSentences => '文の学習へ';
+
+  @override
+  String get rLessonGoDialogue => '会話の学習へ';
+
+  @override
+  String get rLessonFinish => '学習を終える';
+
+  @override
+  String get rFinishLessonHint => '学習画面を閉じて読む位置を保存';
+
+  @override
+  String get rLessonSlow => 'ゆっくり聞く';
+
+  @override
+  String get rLessonWholeDialogue => '会話をすべて聞く';
+
+  @override
+  String get rLessonPreviousTopic => '前のテーマ';
+
+  @override
+  String get rLessonNextTopic => '次のテーマ';
+
+  @override
+  String get rLessonBack => '戻る';
+
+  @override
+  String get rLessonSaveSign => '看板を保存';
+
+  @override
+  String get rLessonExampleImage => 'イメージ画像';
+
+  @override
+  String rReadingStage(String p0) {
+    return '読んでいる位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '読んでいる単語：$p0 / $p1';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return 'テーマ $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '単語';
+
+  @override
+  String get rLessonStepSigns => '看板';
+
+  @override
+  String get rLessonStepSentences => '文';
+
+  @override
+  String get rLessonStepDialogue => '会話';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -5324,6 +5408,90 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get rRomanizationExample => '例：안녕하세요 · annyeonghaseyo';
+
+  @override
+  String get rLessonKnown => '覚えた';
+
+  @override
+  String get rLessonKnownContinue => '覚えたと記録して次へ';
+
+  @override
+  String get rLessonNextWord => '次の単語';
+
+  @override
+  String get rLessonPreviousWord => '前の単語';
+
+  @override
+  String get rLessonNextSign => '次の看板';
+
+  @override
+  String get rLessonPreviousSign => '前の看板';
+
+  @override
+  String get rLessonPreviousStep => '前のステップ';
+
+  @override
+  String get rLessonGoSigns => '看板の学習へ';
+
+  @override
+  String get rLessonGoSentences => '文の学習へ';
+
+  @override
+  String get rLessonGoDialogue => '会話の学習へ';
+
+  @override
+  String get rLessonFinish => '学習を終える';
+
+  @override
+  String get rFinishLessonHint => '学習画面を閉じて読む位置を保存';
+
+  @override
+  String get rLessonSlow => 'ゆっくり聞く';
+
+  @override
+  String get rLessonWholeDialogue => '会話をすべて聞く';
+
+  @override
+  String get rLessonPreviousTopic => '前のテーマ';
+
+  @override
+  String get rLessonNextTopic => '次のテーマ';
+
+  @override
+  String get rLessonBack => '戻る';
+
+  @override
+  String get rLessonSaveSign => '看板を保存';
+
+  @override
+  String get rLessonExampleImage => 'イメージ画像';
+
+  @override
+  String rReadingStage(String p0) {
+    return '読んでいる位置：$p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return '読んでいる単語：$p0 / $p1';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return 'テーマ $p0 / $p1';
+  }
+
+  @override
+  String get rLessonStepWords => '単語';
+
+  @override
+  String get rLessonStepSigns => '看板';
+
+  @override
+  String get rLessonStepSentences => '文';
+
+  @override
+  String get rLessonStepDialogue => '会話';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

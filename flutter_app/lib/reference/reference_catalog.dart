@@ -187,7 +187,11 @@ class ReferenceLearnState extends State<ReferenceLearn> {
             ),
             Flexible(
               child: Semantics(
-                label: '${index + 1} of 8',
+                label: uiKey(
+                  context,
+                  'rTopicPosition',
+                  args: ['${index + 1}', '${travelCategories.length}'],
+                ),
                 liveRegion: true,
                 child: Wrap(
                   spacing: 6,
@@ -218,57 +222,55 @@ class ReferenceLearnState extends State<ReferenceLearn> {
         RSurface(
           radius: 20,
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              for (var i = 0; i < 4; i++) ...[
-                Semantics(
-                  label: R.steps[i],
-                  child: Container(
-                    width: 48,
-                    height: 48,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: i == step
-                          ? R.blue
-                          : i < step
-                          ? R.tealSoft
-                          : R.soft,
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                    child: Stack(
-                      clipBehavior: Clip.none,
-                      children: [
-                        Ri(
-                          R.stepIcons[i],
-                          color: i == step
-                              ? Colors.white
-                              : i < step
-                              ? R.teal
-                              : R.blue,
-                        ),
-                        if (i < step)
-                          const Positioned(
-                            right: -14,
-                            top: -14,
-                            child: CircleAvatar(
-                              radius: 9,
-                              backgroundColor: R.teal,
-                              child: Ri('check', size: 10, color: Colors.white),
-                            ),
-                          ),
-                      ],
-                    ),
+              if (step >= 0) ...[
+                Rt(
+                  uiKey(
+                    context,
+                    'rReadingStage',
+                    args: [rStepLabel(context, step)],
                   ),
+                  raw: true,
+                  size: 12,
+                  color: R.muted,
                 ),
-                if (i < 3)
-                  Expanded(
-                    child: Container(
-                      height: 3,
-                      margin: const EdgeInsets.symmetric(horizontal: 6),
-                      color: i < step ? R.teal : R.line,
-                    ),
-                  ),
+                const SizedBox(height: 10),
               ],
+              Row(
+                children: [
+                  for (var i = 0; i < 4; i++) ...[
+                    Semantics(
+                      key: ValueKey('learn-position-$i'),
+                      container: true,
+                      label: rStepLabel(context, i),
+                      selected: i == step,
+                      child: Container(
+                        width: 48,
+                        height: 48,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: i == step ? R.blue : R.soft,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Ri(
+                          R.stepIcons[i],
+                          color: i == step ? Colors.white : R.blue,
+                        ),
+                      ),
+                    ),
+                    if (i < 3)
+                      Expanded(
+                        child: Container(
+                          height: 3,
+                          margin: const EdgeInsets.symmetric(horizontal: 6),
+                          color: R.line,
+                        ),
+                      ),
+                  ],
+                ],
+              ),
             ],
           ),
         ),

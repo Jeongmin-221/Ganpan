@@ -2532,6 +2532,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rRomanizationExample => 'e.g. 안녕하세요 · annyeonghaseyo';
 
   @override
+  String get rLessonKnown => 'Mark as known';
+
+  @override
+  String get rLessonKnownContinue => 'Mark as known and continue';
+
+  @override
+  String get rLessonNextWord => 'Next word';
+
+  @override
+  String get rLessonPreviousWord => 'Previous word';
+
+  @override
+  String get rLessonNextSign => 'Next sign';
+
+  @override
+  String get rLessonPreviousSign => 'Previous sign';
+
+  @override
+  String get rLessonPreviousStep => 'Previous step';
+
+  @override
+  String get rLessonGoSigns => 'Go to Signs';
+
+  @override
+  String get rLessonGoSentences => 'Go to Sentences';
+
+  @override
+  String get rLessonGoDialogue => 'Go to Dialogue';
+
+  @override
+  String get rLessonFinish => 'Finish lesson';
+
+  @override
+  String get rFinishLessonHint => 'Close lesson and keep reading position';
+
+  @override
+  String get rLessonSlow => 'Listen slowly';
+
+  @override
+  String get rLessonWholeDialogue => 'Play whole dialogue';
+
+  @override
+  String get rLessonPreviousTopic => 'Previous topic';
+
+  @override
+  String get rLessonNextTopic => 'Next topic';
+
+  @override
+  String get rLessonBack => 'Back';
+
+  @override
+  String get rLessonSaveSign => 'Save sign';
+
+  @override
+  String get rLessonExampleImage => 'Example image';
+
+  @override
+  String rReadingStage(String p0) {
+    return 'Reading position: $p0';
+  }
+
+  @override
+  String rWordPosition(String p0, String p1) {
+    return 'Reading word $p0 of $p1';
+  }
+
+  @override
+  String rTopicPosition(String p0, String p1) {
+    return 'Topic $p0 of $p1';
+  }
+
+  @override
+  String get rLessonStepWords => 'Words';
+
+  @override
+  String get rLessonStepSigns => 'Signs';
+
+  @override
+  String get rLessonStepSentences => 'Sentences';
+
+  @override
+  String get rLessonStepDialogue => 'Dialogue';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

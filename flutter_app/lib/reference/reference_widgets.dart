@@ -64,6 +64,17 @@ String rLabel(BuildContext context, String text) {
   });
 }
 
+// Learning stages and the vocabulary tab share English words but not UI roles.
+String rStepLabel(BuildContext context, int step) => uiKey(
+  context,
+  const [
+    'rLessonStepWords',
+    'rLessonStepSigns',
+    'rLessonStepSentences',
+    'rLessonStepDialogue',
+  ][step],
+);
+
 class Rt extends StatelessWidget {
   final String text;
   final double size;
@@ -162,6 +173,7 @@ class RButton extends StatelessWidget {
   final EdgeInsetsGeometry padding;
   final String? label;
   final bool rawLabel;
+  final bool? selected;
   const RButton({
     super.key,
     required this.child,
@@ -174,10 +186,14 @@ class RButton extends StatelessWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 14),
     this.label,
     this.rawLabel = false,
+    this.selected,
   });
   @override
   Widget build(BuildContext context) => Semantics(
+    container: selected != null,
     button: true,
+    enabled: label == null ? null : onTap != null,
+    selected: selected,
     excludeSemantics: label != null,
     onTap: label == null ? null : onTap,
     label: label == null

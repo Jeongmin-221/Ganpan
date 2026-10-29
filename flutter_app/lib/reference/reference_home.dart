@@ -449,50 +449,70 @@ class _HomeBody extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 18),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Rt(
+                            uiKey(
+                              context,
+                              'rReadingStage',
+                              args: [rStepLabel(context, position!.step)],
+                            ),
+                            raw: true,
+                            size: 12,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
                         Row(
                           children: [
                             for (var i = 0; i < 4; i++) ...[
                               if (i > 0) const SizedBox(width: 8),
                               Expanded(
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: 40,
-                                      height: 40,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        color: i == position!.step
-                                            ? Colors.white
-                                            : Colors.white.withValues(
-                                                alpha: i < position.step
-                                                    ? .22
-                                                    : .1,
-                                              ),
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                      child: Ri(
-                                        R.stepIcons[i],
-                                        size: 22,
-                                        color: i == position.step
-                                            ? R.blue
-                                            : Colors.white,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-                                    Container(
-                                      height: 5,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(3),
-                                        color: Colors.white.withValues(
-                                          alpha: i < position.step
-                                              ? 1
-                                              : i == position.step
-                                              ? .65
-                                              : .22,
+                                child: Semantics(
+                                  key: ValueKey('home-position-$i'),
+                                  container: true,
+                                  label: rStepLabel(context, i),
+                                  selected: i == position.step,
+                                  child: Column(
+                                    children: [
+                                      Container(
+                                        width: 40,
+                                        height: 40,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: i == position.step
+                                              ? Colors.white
+                                              : Colors.white.withValues(
+                                                  alpha: .1,
+                                                ),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
+                                        ),
+                                        child: Ri(
+                                          R.stepIcons[i],
+                                          size: 22,
+                                          color: i == position.step
+                                              ? R.blue
+                                              : Colors.white,
                                         ),
                                       ),
-                                    ),
-                                  ],
+                                      const SizedBox(height: 8),
+                                      Container(
+                                        height: 5,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(
+                                            3,
+                                          ),
+                                          color: Colors.white.withValues(
+                                            alpha: i == position.step
+                                                ? .65
+                                                : .22,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ],

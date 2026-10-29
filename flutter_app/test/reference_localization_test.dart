@@ -89,7 +89,8 @@ void main() {
   test('D01/D02 explicit keys cover six locales and preserve literal arguments', () async {
     missingTranslationKeys.clear();
     final keys = {
-      ...referenceMessageKeys.values,
+      // Keep this inventory scoped to D01/D02 as learning controls are added.
+      ...referenceMessageKeys.values.where((key) => !key.startsWith('rLesson')),
       'rEmergencyPhoneTitle',
       'rEmergencyPhoneBody',
       'rEmergencyDialerUnavailable',

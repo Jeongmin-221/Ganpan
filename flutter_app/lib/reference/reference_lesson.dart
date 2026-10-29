@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../content.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/content_localization.dart';
+import '../l10n/localization.dart';
 import '../learning_store.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
@@ -43,6 +44,61 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
   String get id => widget.category.id;
   List<Word> get wordList => travelCatalog.wordsFor(id);
   List<Word> get signList => travelCatalog.signsFor(id);
+  String get nextStepLabel => step == 3
+      ? 'Finish lesson'
+      : ['Go to Signs', 'Go to Sentences', 'Go to Dialogue'][step];
+
+  Widget itemForward(String label, VoidCallback onTap, {Key? key}) => SizedBox(
+    width: 88,
+    child: RButton(
+      key: key,
+      label: label,
+      onTap: onTap,
+      height: 56,
+      radius: 16,
+      padding: const EdgeInsets.all(4),
+      color: Colors.white,
+      border: R.outline,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Ri('right', size: 20),
+          const SizedBox(height: 2),
+          Rt(label, size: 12, align: TextAlign.center),
+        ],
+      ),
+    ),
+  );
+
+  Widget soundButton(
+    String icon,
+    String label,
+    VoidCallback onTap, {
+    bool outlined = false,
+  }) => RButton(
+    label: label,
+    onTap: onTap,
+    height: 64,
+    radius: 32,
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    color: outlined ? Colors.white : R.blue,
+    border: outlined ? R.outline : null,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Ri(icon, size: 24, color: outlined ? R.blue : Colors.white),
+        const SizedBox(width: 6),
+        Flexible(
+          child: Rt(
+            label,
+            size: 13,
+            color: outlined ? R.blue : Colors.white,
+            align: TextAlign.center,
+          ),
+        ),
+      ],
+    ),
+  );
   @override
   void initState() {
     super.initState();
@@ -156,7 +212,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               step == 0
                   ? () => Navigator.pop(context)
                   : () => changeStep(step - 1),
-              label: 'Previous step',
+              label: step == 0 ? 'Back' : 'Previous step',
               size: 56,
               radius: 16,
               border: R.outline,
@@ -166,8 +222,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               child: RButton(
                 key: const ValueKey('lesson-next-step'),
                 label: step == 3
-                    ? 'Finish lesson'
-                    : 'Next step: ${R.steps[step + 1]}',
+                    ? uiKey(context, 'rFinishLessonHint')
+                    : rLabel(context, nextStepLabel),
+                rawLabel: true,
                 height: 56,
                 radius: 16,
                 onTap: () {
@@ -183,11 +240,20 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                   children: [
                     Ri(
                       step == 3 ? 'flag' : R.stepIcons[step + 1],
-                      size: 26,
+                      size: 22,
                       color: Colors.white,
                     ),
-                    const SizedBox(width: 10),
-                    const Ri('arrow', size: 22, color: Colors.white),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Rt(
+                        nextStepLabel,
+                        size: 14,
+                        color: Colors.white,
+                        align: TextAlign.center,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Ri('arrow', size: 20, color: Colors.white),
                   ],
                 ),
               ),
@@ -212,7 +278,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                     Expanded(
                       child: RButton(
                         key: ValueKey('lesson-step-$i'),
-                        label: R.steps[i],
+                        label: rStepLabel(context, i),
+                        rawLabel: true,
+                        selected: i == step,
                         onTap: () => changeStep(i),
                         height: 48,
                         radius: 12,
@@ -275,6 +343,17 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     if (list.isEmpty) return [const Rt('No words in this topic yet.')];
     final word = list[item];
     return [
+      Rt(
+        uiKey(
+          context,
+          'rWordPosition',
+          args: ['${item + 1}', '${list.length}'],
+        ),
+        raw: true,
+        size: 12,
+        color: R.muted,
+      ),
+      const SizedBox(height: 8),
       Row(
         children: [
           for (var i = 0; i < list.length; i++) ...[
@@ -283,7 +362,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               child: Container(
                 height: 5,
                 decoration: BoxDecoration(
-                  color: i <= item ? R.blue : R.line,
+                  color: i == item ? R.blue : R.line,
                   borderRadius: BorderRadius.circular(3),
                 ),
               ),
@@ -373,24 +452,21 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  rIconButton(
-                    'audio',
-                    () => widget.voice.say(word.ko),
-                    label: 'Listen',
-                    size: 64,
-                    iconSize: 28,
-                    color: R.blue,
-                    foreground: Colors.white,
+                  Expanded(
+                    child: soundButton(
+                      'audio',
+                      'Listen',
+                      () => widget.voice.say(word.ko),
+                    ),
                   ),
                   const SizedBox(width: 12),
-                  rIconButton(
-                    'slow',
-                    () => slow(word),
-                    label: 'Listen slowly',
-                    size: 64,
-                    iconSize: 28,
-                    foreground: R.blue,
-                    border: R.outline,
+                  Expanded(
+                    child: soundButton(
+                      'slow',
+                      'Listen slowly',
+                      () => slow(word),
+                      outlined: true,
+                    ),
                   ),
                 ],
               ),
@@ -412,25 +488,36 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
           const SizedBox(width: 10),
           Expanded(
             child: RButton(
-              label: 'I know this word',
+              key: const ValueKey('lesson-mark-known'),
+              label: 'Mark as known and continue',
               height: 56,
               radius: 16,
               color: R.teal,
               onTap: () => mark(word),
-              child: const Ri('check', color: Colors.white, size: 26),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Ri('check', color: Colors.white, size: 20),
+                  SizedBox(width: 6),
+                  Flexible(
+                    child: Rt(
+                      'Mark as known',
+                      color: Colors.white,
+                      size: 13,
+                      align: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           const SizedBox(width: 10),
-          rIconButton(
-            'right',
+          itemForward(
+            item + 1 < list.length ? 'Next word' : 'Go to Signs',
             item + 1 < list.length
                 ? () => changeItem(item + 1)
                 : () => changeStep(1),
             key: const ValueKey('lesson-next-word'),
-            label: 'Next word',
-            size: 56,
-            radius: 16,
-            border: R.outline,
           ),
         ],
       ),
@@ -450,7 +537,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               const SizedBox(height: 16),
               RButton(
                 onTap: () => changeStep(2),
-                child: const Rt('Sentences', color: Colors.white),
+                child: const Rt('Go to Sentences', color: Colors.white),
               ),
             ],
           ),
@@ -526,13 +613,12 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               size: 13,
               color: R.muted,
             ),
-            rIconButton(
-              'right',
+            itemForward(
+              item + 1 < signList.length ? 'Next sign' : 'Go to Sentences',
               item + 1 < signList.length
                   ? () => changeItem(item + 1)
                   : () => changeStep(2),
-              label: 'Next sign',
-              border: R.outline,
+              key: const ValueKey('lesson-next-sign'),
             ),
           ],
         ),
@@ -650,15 +736,15 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
         ),
       const SizedBox(height: 6),
       Center(
-        child: rIconButton(
-          'audio',
-          () => widget.voice.say(
-            dialogue.lines.map(travelCatalog.lineText).join(' '),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 260),
+          child: soundButton(
+            'audio',
+            'Play whole dialogue',
+            () => widget.voice.say(
+              dialogue.lines.map(travelCatalog.lineText).join(' '),
+            ),
           ),
-          label: 'Play whole dialogue',
-          size: 64,
-          color: R.blue,
-          foreground: Colors.white,
         ),
       ),
       const SizedBox(height: 18),

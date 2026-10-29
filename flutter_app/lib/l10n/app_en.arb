@@ -4246,6 +4246,154 @@
     "description": "e.g. 안녕하세요 · annyeonghaseyo",
     "placeholders": {}
   },
+  "rLessonKnown": "Mark as known",
+  "@rLessonKnown": {
+    "description": "Mark as known",
+    "placeholders": {}
+  },
+  "rLessonKnownContinue": "Mark as known and continue",
+  "@rLessonKnownContinue": {
+    "description": "Mark as known and continue",
+    "placeholders": {}
+  },
+  "rLessonNextWord": "Next word",
+  "@rLessonNextWord": {
+    "description": "Next word",
+    "placeholders": {}
+  },
+  "rLessonPreviousWord": "Previous word",
+  "@rLessonPreviousWord": {
+    "description": "Previous word",
+    "placeholders": {}
+  },
+  "rLessonNextSign": "Next sign",
+  "@rLessonNextSign": {
+    "description": "Next sign",
+    "placeholders": {}
+  },
+  "rLessonPreviousSign": "Previous sign",
+  "@rLessonPreviousSign": {
+    "description": "Previous sign",
+    "placeholders": {}
+  },
+  "rLessonPreviousStep": "Previous step",
+  "@rLessonPreviousStep": {
+    "description": "Previous step",
+    "placeholders": {}
+  },
+  "rLessonGoSigns": "Go to Signs",
+  "@rLessonGoSigns": {
+    "description": "Go to Signs",
+    "placeholders": {}
+  },
+  "rLessonGoSentences": "Go to Sentences",
+  "@rLessonGoSentences": {
+    "description": "Go to Sentences",
+    "placeholders": {}
+  },
+  "rLessonGoDialogue": "Go to Dialogue",
+  "@rLessonGoDialogue": {
+    "description": "Go to Dialogue",
+    "placeholders": {}
+  },
+  "rLessonFinish": "Finish lesson",
+  "@rLessonFinish": {
+    "description": "Finish lesson",
+    "placeholders": {}
+  },
+  "rFinishLessonHint": "Close lesson and keep reading position",
+  "@rFinishLessonHint": {
+    "description": "Close lesson and keep reading position",
+    "placeholders": {}
+  },
+  "rLessonSlow": "Listen slowly",
+  "@rLessonSlow": {
+    "description": "Listen slowly",
+    "placeholders": {}
+  },
+  "rLessonWholeDialogue": "Play whole dialogue",
+  "@rLessonWholeDialogue": {
+    "description": "Play whole dialogue",
+    "placeholders": {}
+  },
+  "rLessonPreviousTopic": "Previous topic",
+  "@rLessonPreviousTopic": {
+    "description": "Previous topic",
+    "placeholders": {}
+  },
+  "rLessonNextTopic": "Next topic",
+  "@rLessonNextTopic": {
+    "description": "Next topic",
+    "placeholders": {}
+  },
+  "rLessonBack": "Back",
+  "@rLessonBack": {
+    "description": "Back",
+    "placeholders": {}
+  },
+  "rLessonSaveSign": "Save sign",
+  "@rLessonSaveSign": {
+    "description": "Save sign",
+    "placeholders": {}
+  },
+  "rLessonExampleImage": "Example image",
+  "@rLessonExampleImage": {
+    "description": "Example image",
+    "placeholders": {}
+  },
+  "rReadingStage": "Reading position: {p0}",
+  "@rReadingStage": {
+    "description": "Reading position: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rWordPosition": "Reading word {p0} of {p1}",
+  "@rWordPosition": {
+    "description": "Reading word {p0} of {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rTopicPosition": "Topic {p0} of {p1}",
+  "@rTopicPosition": {
+    "description": "Topic {p0} of {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "rLessonStepWords": "Words",
+  "@rLessonStepWords": {
+    "description": "Words",
+    "placeholders": {}
+  },
+  "rLessonStepSigns": "Signs",
+  "@rLessonStepSigns": {
+    "description": "Signs",
+    "placeholders": {}
+  },
+  "rLessonStepSentences": "Sentences",
+  "@rLessonStepSentences": {
+    "description": "Sentences",
+    "placeholders": {}
+  },
+  "rLessonStepDialogue": "Dialogue",
+  "@rLessonStepDialogue": {
+    "description": "Dialogue",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

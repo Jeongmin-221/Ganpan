@@ -28,3 +28,29 @@ rPhraseDuplicate|Already saved.|已保存过了。|保存済みです。|이미 
 rPhraseSaveFailed|Could not save this phrase.|无法保存这条短语。|このフレーズを保存できませんでした。|이 표현을 저장하지 못했어요.
 rTranslationFailed|Translation failed.|翻译失败。|翻訳できませんでした。|번역하지 못했어요.
 rRomanizationExample|e.g. 안녕하세요 · annyeonghaseyo|例如：안녕하세요 · annyeonghaseyo|例：안녕하세요 · annyeonghaseyo|예: 안녕하세요 · annyeonghaseyo
+rLessonKnown|Mark as known|记住了|覚えた|암기했어요
+rLessonKnownContinue|Mark as known and continue|标记为已记住并继续|覚えたと記録して次へ|암기한 것으로 표시하고 다음으로 이동
+rLessonNextWord|Next word|下个单词|次の単語|다음 단어
+rLessonPreviousWord|Previous word|上个单词|前の単語|이전 단어
+rLessonNextSign|Next sign|下个招牌|次の看板|다음 간판
+rLessonPreviousSign|Previous sign|上个招牌|前の看板|이전 간판
+rLessonPreviousStep|Previous step|上一步|前のステップ|이전 단계
+rLessonGoSigns|Go to Signs|进入招牌学习|看板の学習へ|간판 학습으로
+rLessonGoSentences|Go to Sentences|进入句子学习|文の学習へ|문장 학습으로
+rLessonGoDialogue|Go to Dialogue|进入对话学习|会話の学習へ|대화 학습으로
+rLessonFinish|Finish lesson|结束本课|学習を終える|학습 마치기
+rFinishLessonHint|Close lesson and keep reading position|关闭本课并保留阅读位置|学習画面を閉じて読む位置を保存|학습 화면을 닫고 읽기 위치 유지
+rLessonSlow|Listen slowly|慢速播放|ゆっくり聞く|천천히 듣기
+rLessonWholeDialogue|Play whole dialogue|播放整段对话|会話をすべて聞く|대화 전체 듣기
+rLessonPreviousTopic|Previous topic|上个主题|前のテーマ|이전 주제
+rLessonNextTopic|Next topic|下个主题|次のテーマ|다음 주제
+rLessonBack|Back|返回|戻る|뒤로
+rLessonSaveSign|Save sign|保存招牌|看板を保存|간판 저장
+rLessonExampleImage|Example image|示例图片|イメージ画像|예시 이미지
+rReadingStage|Reading position: {p0}|阅读位置：{p0}|読んでいる位置：{p0}|읽기 위치: {p0}
+rWordPosition|Reading word {p0} of {p1}|正在阅读第 {p0} 个单词，共 {p1} 个|読んでいる単語：{p0} / {p1}|읽는 단어: {p0} / {p1}
+rTopicPosition|Topic {p0} of {p1}|主题 {p0} / {p1}|テーマ {p0} / {p1}|주제 {p0} / {p1}
+rLessonStepWords|Words|单词|単語|단어
+rLessonStepSigns|Signs|招牌|看板|간판
+rLessonStepSentences|Sentences|句子|文|문장
+rLessonStepDialogue|Dialogue|对话|会話|대화

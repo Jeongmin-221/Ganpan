@@ -4671,6 +4671,162 @@ abstract class AppLocalizations {
   /// **'e.g. 안녕하세요 · annyeonghaseyo'**
   String get rRomanizationExample;
 
+  /// Mark as known
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as known'**
+  String get rLessonKnown;
+
+  /// Mark as known and continue
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as known and continue'**
+  String get rLessonKnownContinue;
+
+  /// Next word
+  ///
+  /// In en, this message translates to:
+  /// **'Next word'**
+  String get rLessonNextWord;
+
+  /// Previous word
+  ///
+  /// In en, this message translates to:
+  /// **'Previous word'**
+  String get rLessonPreviousWord;
+
+  /// Next sign
+  ///
+  /// In en, this message translates to:
+  /// **'Next sign'**
+  String get rLessonNextSign;
+
+  /// Previous sign
+  ///
+  /// In en, this message translates to:
+  /// **'Previous sign'**
+  String get rLessonPreviousSign;
+
+  /// Previous step
+  ///
+  /// In en, this message translates to:
+  /// **'Previous step'**
+  String get rLessonPreviousStep;
+
+  /// Go to Signs
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Signs'**
+  String get rLessonGoSigns;
+
+  /// Go to Sentences
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Sentences'**
+  String get rLessonGoSentences;
+
+  /// Go to Dialogue
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Dialogue'**
+  String get rLessonGoDialogue;
+
+  /// Finish lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Finish lesson'**
+  String get rLessonFinish;
+
+  /// Close lesson and keep reading position
+  ///
+  /// In en, this message translates to:
+  /// **'Close lesson and keep reading position'**
+  String get rFinishLessonHint;
+
+  /// Listen slowly
+  ///
+  /// In en, this message translates to:
+  /// **'Listen slowly'**
+  String get rLessonSlow;
+
+  /// Play whole dialogue
+  ///
+  /// In en, this message translates to:
+  /// **'Play whole dialogue'**
+  String get rLessonWholeDialogue;
+
+  /// Previous topic
+  ///
+  /// In en, this message translates to:
+  /// **'Previous topic'**
+  String get rLessonPreviousTopic;
+
+  /// Next topic
+  ///
+  /// In en, this message translates to:
+  /// **'Next topic'**
+  String get rLessonNextTopic;
+
+  /// Back
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get rLessonBack;
+
+  /// Save sign
+  ///
+  /// In en, this message translates to:
+  /// **'Save sign'**
+  String get rLessonSaveSign;
+
+  /// Example image
+  ///
+  /// In en, this message translates to:
+  /// **'Example image'**
+  String get rLessonExampleImage;
+
+  /// Reading position: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Reading position: {p0}'**
+  String rReadingStage(String p0);
+
+  /// Reading word {p0} of {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Reading word {p0} of {p1}'**
+  String rWordPosition(String p0, String p1);
+
+  /// Topic {p0} of {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Topic {p0} of {p1}'**
+  String rTopicPosition(String p0, String p1);
+
+  /// Words
+  ///
+  /// In en, this message translates to:
+  /// **'Words'**
+  String get rLessonStepWords;
+
+  /// Signs
+  ///
+  /// In en, this message translates to:
+  /// **'Signs'**
+  String get rLessonStepSigns;
+
+  /// Sentences
+  ///
+  /// In en, this message translates to:
+  /// **'Sentences'**
+  String get rLessonStepSentences;
+
+  /// Dialogue
+  ///
+  /// In en, this message translates to:
+  /// **'Dialogue'**
+  String get rLessonStepDialogue;
+
   /// Coffee
   ///
   /// In en, this message translates to:
