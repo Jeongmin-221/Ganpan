@@ -1,5 +1,39 @@
 import '../content.dart';
 
+/// Presentation-only source rectangles, in pixels of the existing 512px assets.
+/// The same scene contains several signs. Focus on the requested Korean text,
+/// not the unrelated larger shop sign above it. No Word IDs/storage change.
+class SignPhotoRegion {
+  final String asset;
+  final double left, top, width, height, sourceWidth, sourceHeight;
+  const SignPhotoRegion(
+    this.asset, {
+    required this.left,
+    required this.top,
+    required this.width,
+    required this.height,
+    this.sourceWidth = 512,
+    this.sourceHeight = 512,
+  });
+}
+
+const signPhotoRegions = <String, SignPhotoRegion>{
+  'sign:takeaway': SignPhotoRegion(
+    'assets/signs/sign-0.jpg',
+    left: 145,
+    top: 370,
+    width: 120,
+    height: 80,
+  ),
+  'sign:checkout': SignPhotoRegion(
+    'assets/signs/sign-3.jpg',
+    left: 290,
+    top: 300,
+    width: 140,
+    height: 90,
+  ),
+};
+
 // Existing AI-generated examples, not photographs of real businesses.
 const signCards = <Word>[
   Word(

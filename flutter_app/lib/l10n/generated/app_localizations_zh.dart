@@ -392,7 +392,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get m133 => '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get m134 => '餐厅外面';
@@ -2735,7 +2735,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get content_sign_gimbap_note =>
+      '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '菜单';
@@ -3326,7 +3327,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get m133 => '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get m134 => '餐厅外面';
@@ -5669,7 +5670,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get content_sign_gimbap_note =>
+      '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '菜单';
@@ -6260,7 +6262,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get m133 => '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get m134 => '餐厅外面';
@@ -8603,7 +8605,8 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包着米饭和馅料，通常是快捷随意的餐馆。';
+  String get content_sign_gimbap_note =>
+      '紫菜包饭是用紫菜包裹米饭和馅料制成的韩国食物。写有「김밥」的招牌通常表示这是一家提供简餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '菜单';
@@ -9194,7 +9197,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包著米飯和餡料，通常是快捷隨意的餐館。';
+  String get m133 => '韓式海苔飯捲是用海苔包裹米飯和餡料製成的韓國食物。寫著「김밥」的招牌通常表示這是一家提供簡餐的小店。';
 
   @override
   String get m134 => '餐廳外面';
@@ -11537,7 +11540,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包著米飯和餡料，通常是快捷隨意的餐館。';
+  String get content_sign_gimbap_note =>
+      '韓式海苔飯捲是用海苔包裹米飯和餡料製成的韓國食物。寫著「김밥」的招牌通常表示這是一家提供簡餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '菜單';
@@ -11863,7 +11867,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m038 => '付款';
 
   @override
-  String get m039 => '麻煩幫我付款。';
+  String get m039 => '麻煩結帳。';
 
   @override
   String get m040 => '價格';
@@ -12128,7 +12132,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包着米飯和餡料，通常是快捷隨意的餐館。';
+  String get m133 => '紫菜包飯是用紫菜包裹米飯和餡料製成的韓國食物。寫着「김밥」的招牌通常表示這是一間供應簡餐的小店。';
 
   @override
   String get m134 => '餐廳外面';
@@ -12158,7 +12162,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m142 => '賣零食、飲料及生活用品的小店。很多營業到深夜或全天營業。';
 
   @override
-  String get m143 => '麻煩幫我付款。';
+  String get m143 => '麻煩結帳。';
 
   @override
   String get m144 => '收銀台旁';
@@ -14381,7 +14385,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_checkout_meaning => '付款';
 
   @override
-  String get content_checkout_exampleMeaning => '麻煩幫我付款。';
+  String get content_checkout_exampleMeaning => '麻煩結帳。';
 
   @override
   String get content_price_meaning => '價格';
@@ -14471,7 +14475,8 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包着米飯和餡料，通常是快捷隨意的餐館。';
+  String get content_sign_gimbap_note =>
+      '紫菜包飯是用紫菜包裹米飯和餡料製成的韓國食物。寫着「김밥」的招牌通常表示這是一間供應簡餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '餐牌';
@@ -14525,7 +14530,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_sign_checkout_meaning => '付款';
 
   @override
-  String get content_sign_checkout_exampleMeaning => '麻煩幫我付款。';
+  String get content_sign_checkout_exampleMeaning => '麻煩結帳。';
 
   @override
   String get content_sign_checkout_context => '收銀台旁';
@@ -15062,7 +15067,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m132 => '小吃店';
 
   @override
-  String get m133 => '用紫菜包著米飯和餡料，通常是快捷隨意的餐館。';
+  String get m133 => '韓式海苔飯捲是用海苔包裹米飯和餡料製成的韓國食物。寫著「김밥」的招牌通常表示這是一家提供簡餐的小店。';
 
   @override
   String get m134 => '餐廳外面';
@@ -17405,7 +17410,8 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_sign_gimbap_context => '小吃店';
 
   @override
-  String get content_sign_gimbap_note => '用紫菜包著米飯和餡料，通常是快捷隨意的餐館。';
+  String get content_sign_gimbap_note =>
+      '韓式海苔飯捲是用海苔包裹米飯和餡料製成的韓國食物。寫著「김밥」的招牌通常表示這是一家提供簡餐的小店。';
 
   @override
   String get content_sign_menu_meaning => '菜單';

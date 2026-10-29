@@ -4,6 +4,7 @@ import '../l10n/localization.dart';
 import 'package:flutter/material.dart';
 
 import '../content.dart';
+import '../data/signs.dart';
 
 class SignPhoto extends StatelessWidget {
   final Word card;
@@ -37,50 +38,83 @@ class SignPhoto extends StatelessWidget {
     ),
   );
   @override
-  Widget build(BuildContext context) => SizedBox(
-    height: height,
-    width: double.infinity,
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        const ColoredBox(color: Color(0xffe4ebf2)),
-        if (card.image == null || card.image!.isEmpty)
-          fallback()
-        else
-          Image.asset(
-            card.image!,
-            fit: fit,
-            alignment: alignment,
-            cacheWidth: 768,
-            semanticLabel: ui(
-              context,
-              'AI sign example. Korean text: ${card.ko}',
+  Widget build(BuildContext context) {
+    final candidate = signPhotoRegions[card.id];
+    final region = candidate?.asset == card.image ? candidate : null;
+    final description = ui(context, 'AI sign example. Korean text: ${card.ko}');
+    return SizedBox(
+      height: height,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          const ColoredBox(color: Color(0xffe4ebf2)),
+          if (card.image == null || card.image!.isEmpty)
+            fallback()
+          else
+            Image.asset(
+              card.image!,
+              fit: fit,
+              alignment: alignment,
+              cacheWidth: 768,
+              semanticLabel: region == null ? description : null,
+              excludeFromSemantics: region != null,
+              // Image's errorBuilder still replaces the entire frame, so an
+              // unavailable image keeps the existing readable fallback, uncropped.
+              frameBuilder: region == null
+                  ? null
+                  : (_, image, frame, sync) => Semantics(
+                      image: true,
+                      label: description,
+                      child: ClipRect(
+                        child: FittedBox(
+                          fit: fit,
+                          alignment: alignment,
+                          child: SizedBox(
+                            width: region.width,
+                            height: region.height,
+                            child: Stack(
+                              clipBehavior: Clip.hardEdge,
+                              children: [
+                                Positioned(
+                                  left: -region.left,
+                                  top: -region.top,
+                                  width: region.sourceWidth,
+                                  height: region.sourceHeight,
+                                  child: image,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+              errorBuilder: (_, error, stack) => fallback(),
             ),
-            errorBuilder: (_, error, stack) => fallback(),
-          ),
-        if (label)
-          Positioned(
-            right: 10,
-            bottom: 10,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xbb17324d),
-                borderRadius: BorderRadius.circular(6),
-              ),
-              child: const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-                child: LText(
-                  UiMessages.m564,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 9,
-                    letterSpacing: .8,
+          if (label)
+            Positioned(
+              right: 10,
+              bottom: 10,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xbb17324d),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+                  child: LText(
+                    UiMessages.m564,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 9,
+                      letterSpacing: .8,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
