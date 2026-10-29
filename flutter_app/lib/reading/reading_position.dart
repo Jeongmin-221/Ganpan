@@ -11,17 +11,20 @@ class ReadingPosition {
   final int step;
   final String? signId;
   final double offset;
+  final int item;
   const ReadingPosition(
     this.categoryId,
     this.step, {
     this.signId,
     this.offset = 0,
+    this.item = 0,
   });
   Map<String, Object?> toJson() => {
     'categoryId': categoryId,
     'step': step,
     'signId': signId,
     'offset': offset,
+    if (item > 0) 'item': item,
   };
 }
 
@@ -58,7 +61,15 @@ class ReadingPositionStore extends ChangeNotifier {
       final offset = rawOffset is num && rawOffset.isFinite && rawOffset >= 0
           ? rawOffset.toDouble()
           : 0.0;
-      value = ReadingPosition(category, step, signId: sign, offset: offset);
+      final rawItem = data['item'];
+      final item = rawItem is int && rawItem >= 0 ? rawItem : 0;
+      value = ReadingPosition(
+        category,
+        step,
+        signId: sign,
+        offset: offset,
+        item: item,
+      );
     } catch (_) {
       // A malformed optional bookmark must not modify the user's stored data.
     }
@@ -68,7 +79,8 @@ class ReadingPositionStore extends ChangeNotifier {
         next.step < 0 ||
         next.step > 3 ||
         !next.offset.isFinite ||
-        next.offset < 0) {
+        next.offset < 0 ||
+        next.item < 0) {
       return Future.value(false);
     }
     value = next;

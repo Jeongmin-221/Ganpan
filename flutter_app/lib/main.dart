@@ -9,8 +9,8 @@ import 'voice_navigation.dart';
 import 'voice_service.dart';
 import 'reading/reading_position.dart';
 import 'widgets/emergency_access.dart';
-import 'screens/emergency_page.dart';
-import 'screens/sign_home.dart';
+import 'reference/reference_home.dart';
+import 'reference/reference_tools.dart';
 import 'theme/app_theme.dart';
 export 'screens/travel_page.dart' show HomePage, LessonPage;
 export 'screens/quiz_page.dart';
@@ -90,7 +90,9 @@ class _GanpanAppState extends State<GanpanApp> {
       voice.rate = (widget.store.settings['speed'] as num).toDouble();
       voice.volume = (widget.store.settings['volume'] as num).toDouble();
       await navigator.currentState!.push(
-        MaterialPageRoute<void>(builder: (_) => EmergencyPage(voice: voice)),
+        MaterialPageRoute<void>(
+          builder: (_) => ReferenceEmergency(voice: voice),
+        ),
       );
     }
     showingEmergency = false;
@@ -123,7 +125,7 @@ class _GanpanAppState extends State<GanpanApp> {
           ),
         ),
       ),
-      home: SignHome(store: widget.store, voice: voice),
+      home: ReferenceHome(store: widget.store, voice: voice),
     ),
   );
 }

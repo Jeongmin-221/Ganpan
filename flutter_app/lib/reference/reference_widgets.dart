@@ -1,0 +1,392 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../data/travel_catalog.dart';
+import '../l10n/localization.dart';
+import '../widgets/emergency_access.dart';
+import 'reference_assets.dart';
+import 'reference_strings.dart';
+
+abstract final class R {
+  static const ink = Color(0xff0e1a2b),
+      muted = Color(0xff4a5a70),
+      ground = Color(0xfff3f6fa),
+      line = Color(0xffdde4ee),
+      blue = Color(0xff2457d6),
+      soft = Color(0xffe6eefd),
+      teal = Color(0xff0b6e77),
+      tealSoft = Color(0xffe1f3f4),
+      red = Color(0xffb42318),
+      redSoft = Color(0xfffdecea),
+      outline = Color(0xffc9d3e1);
+  static const steps = ['Words', 'Signs', 'Sentences', 'Dialogue'];
+  static const stepIcons = ['word', 'sign', 'sentence', 'dialogue'];
+  static const korean = ['음식점', '카페', '교통', '쇼핑', '숙박', '길찾기', '관광', '일상 표현'];
+  static const tints = [
+    soft,
+    tealSoft,
+    Color(0xffe8eafb),
+    Color(0xffeee9fb),
+    Color(0xffe1f0fa),
+    Color(0xffe2f3ee),
+    Color(0xffe5eef6),
+    Color(0xffebeff4),
+  ];
+  static const accents = [
+    blue,
+    teal,
+    Color(0xff3b43b8),
+    Color(0xff5b3fb5),
+    Color(0xff1f6390),
+    Color(0xff19715a),
+    Color(0xff2f5a80),
+    Color(0xff3e4c5e),
+  ];
+  static int index(TravelCategory c) =>
+      travelCategories.indexWhere((v) => v.id == c.id);
+  static String icon(TravelCategory c) => c.id == 'cafe' ? 'Café' : c.name;
+}
+
+String rLabel(BuildContext context, String text) {
+  if (Localizations.localeOf(context).languageCode == 'en') return text;
+  final id = localeId(Localizations.localeOf(context));
+  final column = ['ko-KR', 'zh-CN', 'ja-JP', 'zh-TW', 'zh-HK'].indexOf(id);
+  final translated = referenceTranslations[text];
+  if (column >= 0 && translated != null) return translated[column];
+  return ui(context, switch (text) {
+    'Words' => 'Vocabulary',
+    'Translate' || 'Translator' => 'Interpreter',
+    'Scan' => 'Camera',
+    'Café' => 'Cafe',
+    _ => text,
+  });
+}
+
+class Rt extends StatelessWidget {
+  final String text;
+  final double size;
+  final FontWeight weight;
+  final Color color;
+  final bool raw;
+  final TextAlign? align;
+  final double? height, spacing;
+  const Rt(
+    this.text, {
+    super.key,
+    this.size = 15,
+    this.weight = FontWeight.w700,
+    this.color = R.ink,
+    this.raw = false,
+    this.align,
+    this.height,
+    this.spacing,
+  });
+  @override
+  Widget build(BuildContext context) => Text(
+    raw ? text : rLabel(context, text),
+    textAlign: align,
+    style: TextStyle(
+      fontFamily: 'Plus Jakarta Sans',
+      fontFamilyFallback: const ['Noto Sans KR'],
+      fontSize: size,
+      fontWeight: weight,
+      color: color,
+      height: height ?? 1.4,
+      letterSpacing: spacing,
+    ),
+  );
+}
+
+class Ri extends StatelessWidget {
+  final String name;
+  final double size, stroke;
+  final Color color;
+  const Ri(
+    this.name, {
+    super.key,
+    this.size = 24,
+    this.color = R.ink,
+    this.stroke = 1.8,
+  });
+  @override
+  Widget build(BuildContext context) {
+    final path = referencePaths[name] ?? referencePaths['word']!;
+    final hex = '#${color.toARGB32().toRadixString(16).substring(2)}';
+    return ExcludeSemantics(
+      child: SvgPicture.string(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
+        'fill="${name == 'play' ? hex : 'none'}" stroke="$hex" '
+        'stroke-width="${name == 'play' ? 0 : stroke}" stroke-linecap="round" '
+        'stroke-linejoin="round"><path d="$path"/></svg>',
+        width: size,
+        height: size,
+      ),
+    );
+  }
+}
+
+class RSurface extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+  final Color color, border;
+  final double radius;
+  const RSurface({
+    super.key,
+    required this.child,
+    this.padding = EdgeInsets.zero,
+    this.color = Colors.white,
+    this.border = R.line,
+    this.radius = 18,
+  });
+  @override
+  Widget build(BuildContext context) => Container(
+    clipBehavior: Clip.antiAlias,
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: border),
+    ),
+    padding: padding,
+    child: child,
+  );
+}
+
+class RButton extends StatelessWidget {
+  final Widget child;
+  final VoidCallback? onTap;
+  final Color color, foreground;
+  final Color? border;
+  final double height, radius;
+  final EdgeInsetsGeometry padding;
+  final String? label;
+  const RButton({
+    super.key,
+    required this.child,
+    required this.onTap,
+    this.color = R.blue,
+    this.foreground = Colors.white,
+    this.border,
+    this.height = 52,
+    this.radius = 14,
+    this.padding = const EdgeInsets.symmetric(horizontal: 14),
+    this.label,
+  });
+  @override
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    excludeSemantics: label != null,
+    onTap: label == null ? null : onTap,
+    label: label == null ? null : rLabel(context, label!),
+    child: Material(
+      color: color,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(radius),
+        side: border == null ? BorderSide.none : BorderSide(color: border!),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: height),
+          child: Padding(
+            padding: padding,
+            child: Center(
+              heightFactor: 1,
+              child: IconTheme(
+                data: IconThemeData(color: foreground),
+                child: DefaultTextStyle.merge(
+                  style: TextStyle(color: foreground),
+                  child: child,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+Widget rIconButton(
+  String icon,
+  VoidCallback? onTap, {
+  Key? key,
+  String? label,
+  double size = 48,
+  double iconSize = 24,
+  Color color = Colors.white,
+  Color foreground = R.ink,
+  Color? border,
+  double radius = 999,
+}) => SizedBox(
+  width: size,
+  child: RButton(
+    key: key,
+    label: label,
+    onTap: onTap,
+    color: color,
+    foreground: foreground,
+    border: border,
+    height: size,
+    radius: radius,
+    padding: EdgeInsets.zero,
+    child: Ri(icon, size: iconSize, color: foreground),
+  ),
+);
+
+class RHeader extends StatelessWidget {
+  final String title;
+  final bool back, sos;
+  final Widget? leading, trailing;
+  final Color color, foreground;
+  const RHeader(
+    this.title, {
+    super.key,
+    this.back = false,
+    this.sos = true,
+    this.leading,
+    this.trailing,
+    this.color = R.ground,
+    this.foreground = R.ink,
+  });
+  @override
+  Widget build(BuildContext context) => ColoredBox(
+    color: color,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(back ? 8 : 16, 0, back ? 12 : 16, 0),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 64),
+        child: Row(
+          children: [
+            if (back) ...[
+              rIconButton(
+                'left',
+                () => Navigator.maybePop(context),
+                label: 'Back',
+                size: 44,
+                color: color,
+                foreground: foreground,
+              ),
+              const SizedBox(width: 8),
+            ],
+            if (leading != null) ...[leading!, const SizedBox(width: 8)],
+            Expanded(
+              child: Rt(
+                title,
+                size: back ? 18 : 24,
+                weight: FontWeight.w800,
+                color: foreground,
+                spacing: -.3,
+              ),
+            ),
+            ?trailing,
+            if (sos) ...[
+              const SizedBox(width: 8),
+              RButton(
+                key: const ValueKey('reference-sos'),
+                label: 'SOS — emergency help',
+                height: 44,
+                radius: 999,
+                color: R.redSoft,
+                foreground: R.red,
+                border: const Color(0xfff5c2bd),
+                onTap: EmergencyAccess.of(context),
+                child: const Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Ri('phone', size: 16, color: R.red, stroke: 2.2),
+                    SizedBox(width: 6),
+                    Rt(
+                      'SOS',
+                      raw: true,
+                      size: 14,
+                      weight: FontWeight.w800,
+                      color: R.red,
+                      spacing: .4,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    ),
+  );
+}
+
+class RViewport extends StatelessWidget {
+  final Widget child;
+  const RViewport({super.key, required this.child});
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) => Center(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxWidth: bounds.maxWidth >= 600 ? 390 : double.infinity,
+        ),
+        child: child,
+      ),
+    ),
+  );
+}
+
+class RPage extends StatelessWidget {
+  final String title;
+  final Widget child;
+  final Widget? footer, leading;
+  const RPage({
+    super.key,
+    required this.title,
+    required this.child,
+    this.footer,
+    this.leading,
+  });
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    backgroundColor: R.ground,
+    body: SafeArea(
+      bottom: footer == null,
+      child: RViewport(
+        child: Column(
+          children: [
+            RHeader(title, back: true, leading: leading),
+            Expanded(child: child),
+          ],
+        ),
+      ),
+    ),
+    bottomNavigationBar: footer == null
+        ? null
+        : SafeArea(top: false, child: RViewport(child: footer!)),
+  );
+}
+
+Widget rFooter(Widget child) => Container(
+  decoration: const BoxDecoration(
+    color: Colors.white,
+    border: Border(top: BorderSide(color: R.line)),
+  ),
+  padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+  child: child,
+);
+
+Widget rCategoryIcon(
+  TravelCategory category, {
+  double size = 40,
+  double iconSize = 24,
+  double radius = 12,
+}) {
+  final i = R.index(category);
+  return Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: R.tints[i],
+      borderRadius: BorderRadius.circular(radius),
+    ),
+    alignment: Alignment.center,
+    child: Ri(R.icon(category), size: iconSize, color: R.accents[i]),
+  );
+}

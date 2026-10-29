@@ -1,0 +1,13 @@
+{
+  "source": "Korea Travel Korean — App UI.html",
+  "sha256": "ff841a6476ffc57efb9f6e73a6830bb4719a93464eba60686ce8ca58f702f826",
+  "font": "Plus Jakarta Sans",
+  "fontWeights": [
+    400,
+    600,
+    700,
+    800
+  ],
+  "koreanFont": "Noto Sans KR · Korean and Latin subset",
+  "koreanFontSource": "https://github.com/google/fonts/tree/main/ofl/notosanskr"
+}

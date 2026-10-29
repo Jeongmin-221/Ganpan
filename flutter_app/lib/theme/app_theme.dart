@@ -18,6 +18,8 @@ ThemeData ganpanTheme() {
     onSurface: ink,
   );
   return ThemeData(
+    fontFamily: 'Plus Jakarta Sans',
+    fontFamilyFallback: const ['Noto Sans KR'],
     useMaterial3: true,
     colorScheme: colors,
     scaffoldBackgroundColor: colors.surface,
