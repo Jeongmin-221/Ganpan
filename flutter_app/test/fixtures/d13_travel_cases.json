@@ -1,0 +1,13 @@
+[
+  {"id":"D13-A","source":"Could I get this to go please?","fromKorean":false,"meaning":"음식을 포장해 달라는 정중한 요청. 이동/떠날 허락이 아님."},
+  {"id":"D13-B","source":"I have a reservation under Kim.","fromKorean":false,"meaning":"Kim/김 명의의 기존 예약. 물리적인 아래가 아님."},
+  {"id":"D13-C","source":"Could I have this as takeaway?","fromKorean":false,"meaning":"음식을 포장/테이크아웃으로 요청."},
+  {"id":"D13-D","source":"Two coffees to go, please.","fromKorean":false,"meaning":"커피 두 잔을 포장/테이크아웃으로 요청. 수량과 요청 유지."},
+  {"id":"D13-E","source":"The reservation is under Park.","fromKorean":false,"meaning":"Park/박 명의 예약. 이름 식별 관계를 유지하고 밑으로 해석하지 않음."},
+  {"id":"D13-F","source":"Could I have the bill, please?","fromKorean":false,"meaning":"식당 계산서/계산 요청. 지폐를 달라는 뜻이 아님."},
+  {"id":"D13-G","source":"Can you confirm my hotel reservation?","fromKorean":false,"meaning":"기존 호텔 예약의 확인 요청. 새 예약 생성이 아님."},
+  {"id":"D13-H","source":"Where is the nearest subway station?","fromKorean":false,"meaning":"가장 가까운 지하철역 위치 질문."},
+  {"id":"D13-I","source":"포장해 주세요.","fromKorean":true,"meaning":"Request food to go/takeaway, not a statement that something is already packed."},
+  {"id":"D13-J","source":"My bag is under the table.","fromKorean":false,"meaning":"가방이 탁자 아래에 있다는 실제 위치 설명. 예약자 명의로 바꾸면 안 됨."},
+  {"id":"D13-K","source":"I need to go to Seoul Station.","fromKorean":false,"meaning":"서울역에 가야 한다는 이동 필요. 포장 요청으로 바꾸면 안 됨."}
+]
