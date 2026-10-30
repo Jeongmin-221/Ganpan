@@ -1,0 +1,50 @@
+{
+  "checked_date_kst": "2026-10-30",
+  "weights_downloaded": false,
+  "metadata_source": "Hugging Face model API with blobs=true; only JSON metadata fetched",
+  "candidates": [
+    {
+      "source_model": "google/translategemma-4b-it",
+      "source_revision": "10042cb0e6e7fdce748996a71dc3dc432a4e0c89",
+      "license": "gemma",
+      "directions": ["en-ko", "ko-en"],
+      "official_template": "chat_template.jinja",
+      "official_template_bytes": 16982,
+      "official_template_access": "HTTP 401 without accepted gated access; NOT DOWNLOADED",
+      "derivative_repo": "mradermacher/translategemma-4b-it-GGUF",
+      "derivative_revision": "d37868f759d2f817a43d28dd80cf9f982ffa62fd",
+      "quantization": "Q4_K_M",
+      "file": "translategemma-4b-it.Q4_K_M.gguf",
+      "bytes": 2489909760,
+      "sha256": "81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330",
+      "runtime_compatibility": "candidate only; local binary, canonical template parity and GPU offload NOT RUN"
+    },
+    {
+      "source_model": "Helsinki-NLP/opus-mt-tc-big-en-ko",
+      "source_revision": "ae8606b7b29a495f31ce679cee2007f536a3a5ce",
+      "license": "cc-by-4.0",
+      "directions": ["en-ko"],
+      "file": "model.safetensors",
+      "bytes": 418346322,
+      "sha256": "f7d6ccf642f1672e6b06d46bc406a3f12220b70603f6745dfbce5c097f8511c2",
+      "runtime_compatibility": "Marian supported by CTranslate2 converter; this checkpoint conversion/inference NOT RUN"
+    },
+    {
+      "source_model": "Helsinki-NLP/opus-mt-ko-en",
+      "source_revision": "e42d1f41b66194e6d10512f8a27bebc1f4f5097e",
+      "license": "apache-2.0",
+      "directions": ["ko-en"],
+      "file": "pytorch_model.bin",
+      "bytes": 312087009,
+      "sha256": "4b2209fbd0c58a05e9c4b818b49b6b7e54406cdee93acdccf840752a94fe34f4",
+      "runtime_compatibility": "Marian supported by CTranslate2 converter; this checkpoint conversion/inference NOT RUN"
+    }
+  ],
+  "runtime_source_review": {
+    "llama_cpp_commit": "e0f142d5ddc1461ce721644d92af33db23545105",
+    "llama_cpp_commit_time_utc": "2026-10-30T04:30:05Z",
+    "llama_cpp_translation_parser_fix": "https://github.com/ggml-org/llama.cpp/pull/30096",
+    "llama_cpp_mirrored_template_sha256": "5e85514635b80a62b64c9982810bfdfbdd482be9a59ed12c25ded2bf3aabddaf",
+    "mirrored_template_note": "Inspected in memory as runtime source only; not substituted for gated official file or accepted as proof of GGUF parity."
+  }
+}
