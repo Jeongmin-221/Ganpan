@@ -2139,6 +2139,82 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cMachineNote => 'Machine translation may contain mistakes.';
 
   @override
+  String get serverWaiting => 'Waiting to send translation…';
+
+  @override
+  String get serverTranslating =>
+      'Translation in progress · waiting for the server…';
+
+  @override
+  String get serverComplete => 'Server translation complete.';
+
+  @override
+  String get serverNotConfigured => 'Server translation is not configured.';
+
+  @override
+  String get serverUnsupportedLanguage =>
+      'Server translation supports Korean and English only.';
+
+  @override
+  String get serverConnectionFailed =>
+      'Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.';
+
+  @override
+  String get serverTimeout =>
+      'Server translation timed out. Your message is kept. Retry when ready.';
+
+  @override
+  String get serverBusy =>
+      'The translation server is busy. Your message is kept. Try again later.';
+
+  @override
+  String get serverInvalidResponse =>
+      'The translation server returned an invalid response. Please retry later.';
+
+  @override
+  String get serverRejected =>
+      'The translation server could not accept this request. Your message is kept.';
+
+  @override
+  String get serverAuthentication =>
+      'Translation server authentication failed. Please check your session.';
+
+  @override
+  String get serverAuthenticationExpired =>
+      'Your translation server session has expired or requires sign-in.';
+
+  @override
+  String get serverAuthenticationRefreshFailed =>
+      'Could not renew translation server authentication. Please try signing in again when available.';
+
+  @override
+  String get serverCancelled =>
+      'Server translation cancelled. Your original message is kept.';
+
+  @override
+  String get serverOnline => 'Server translation';
+
+  @override
+  String get serverDevice => 'Device translation';
+
+  @override
+  String get serverPrivacy =>
+      'Korean ⇄ English · your text is sent to the translation server.';
+
+  @override
+  String get serverOfflineCaution =>
+      'On-device translation may change the meaning. Reviewed travel expressions remain available offline.';
+
+  @override
+  String get serverUnverified => 'Server machine translation · not reviewed';
+
+  @override
+  String get serverVerified => 'Server reports this translation as verified.';
+
+  @override
+  String get serverCancel => 'Cancel server translation';
+
+  @override
   String get tVocabulary => 'Vocabulary';
 
   @override

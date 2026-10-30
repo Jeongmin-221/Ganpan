@@ -3,6 +3,9 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import '../voice_service.dart';
+import '../l10n/ui_messages.dart';
+import 'translation_configuration.dart';
+import 'translation_messages.dart';
 import 'translation_service.dart';
 
 /// Transient conversation only. Saving a phrase remains an explicit TravelStore action.
@@ -13,18 +16,22 @@ class ConversationMessage {
   TranslationResult? result;
   bool pending = true;
   bool failed = false;
+  TranslationFailureCode? failure;
   ConversationMessage(this.id, this.source, this.fromKorean);
 }
 
 class ConversationController extends ChangeNotifier {
-  final TranslationEngine engine;
+  TranslationEngine _engine;
+  TranslationEngine get engine => _engine;
+  bool _ownsEngine;
   final VoiceService voice;
   final bool Function() canSpeak;
   ConversationController({
     required this.voice,
     TranslationEngine? engine,
     bool Function()? canSpeak,
-  }) : engine = engine ?? DeviceTranslationEngine(),
+  }) : _engine = engine ?? TranslationConfiguration.create(),
+       _ownsEngine = engine == null,
        canSpeak = canSpeak ?? (() => true) {
     voice.addListener(_onVoice);
   }
@@ -38,6 +45,46 @@ class ConversationController extends ChangeNotifier {
   int _recognitionBaseline = 0;
   int? playingId;
   String status = '';
+  ConversationMessage? _activeMessage;
+  bool get serverMode => engine.isServer;
+
+  void selectBackend(bool online) {
+    if (!TranslationConfiguration.serverEnabled ||
+        online == serverMode ||
+        (busy && !serverMode)) {
+      return;
+    }
+    cancelTranslation();
+    if (_ownsEngine && engine is ManagedTranslationEngine) {
+      (engine as ManagedTranslationEngine).dispose();
+    }
+    _engine = TranslationConfiguration.create(online: online);
+    _ownsEngine = true;
+    status = serverMode && !engine.supported
+        ? UiMessages.serverNotConfigured
+        : '';
+    unawaited(stopAudio());
+    _notify();
+  }
+
+  void cancelTranslation() {
+    if (!serverMode || !busy) return;
+    ++_generation;
+    if (engine is ManagedTranslationEngine) {
+      (engine as ManagedTranslationEngine).cancel();
+    }
+    final message = _activeMessage;
+    if (message != null) {
+      message.pending = false;
+      message.failed = true;
+      message.failure = TranslationFailureCode.cancelled;
+    }
+    _activeMessage = null;
+    busy = false;
+    status = UiMessages.serverCancelled;
+    _notify();
+  }
+
   bool get recording => _capture;
   bool get speaking => playingId != null && (voice.speaking || voice.busy);
   void _notify() {
@@ -62,7 +109,10 @@ class ConversationController extends ChangeNotifier {
 
   void setEnabled(bool value) {
     enabled = value;
-    if (!value) unawaited(stopAudio());
+    if (!value) {
+      cancelTranslation();
+      unawaited(stopAudio());
+    }
   }
 
   Future<void> startMic(bool korean) async {
@@ -128,7 +178,9 @@ class ConversationController extends ChangeNotifier {
       return false;
     }
     if (!engine.supported) {
-      status = 'Translation unavailable · Android app required.';
+      status = serverMode
+          ? UiMessages.serverNotConfigured
+          : 'Translation unavailable · Android app required.';
       _notify();
       return false;
     }
@@ -158,35 +210,40 @@ class ConversationController extends ChangeNotifier {
     bool current() =>
         !_disposed && generation == _generation && _messages.contains(message);
     busy = message.pending = true;
+    _activeMessage = message;
     message.failed = false;
-    status = 'Checking language models…';
+    message.failure = null;
+    message.result = null;
+    status = serverMode
+        ? UiMessages.serverWaiting
+        : 'Checking language models…';
     _notify();
     await stopAudio();
     final audioEpoch = _audioEpoch, voiceGeneration = voice.activityGeneration;
     if (!current()) return;
     try {
-      final value = await engine
-          .translate(
-            message.source,
-            fromKorean: message.fromKorean,
-            progress: (text) {
-              if (current()) {
-                status = text;
-                _notify();
-              }
-            },
-          )
-          .timeout(const Duration(minutes: 3));
+      final value = await translateWithMetadata(
+        engine,
+        message.source,
+        fromKorean: message.fromKorean,
+        progress: (text) {
+          if (current()) {
+            status = text;
+            _notify();
+          }
+        },
+      ).timeout(const Duration(minutes: 3));
       if (!current()) return;
-      if (value.trim().isEmpty || value == 'null') {
+      if (value.translated.trim().isEmpty || value.translated == 'null') {
         throw StateError('Empty translation');
       }
-      message.result = TranslationResult(
-        message.source,
-        value.trim(),
-        message.fromKorean,
-      );
-      status = '';
+      message.result = value;
+      status = serverMode ? UiMessages.serverComplete : '';
+    } on TranslationFailure catch (error) {
+      if (!current()) return;
+      message.failed = true;
+      message.failure = error.code;
+      status = translationFailureMessage(error.code);
     } catch (_) {
       if (!current()) return;
       message.failed = true;
@@ -194,6 +251,7 @@ class ConversationController extends ChangeNotifier {
     } finally {
       if (current()) {
         busy = message.pending = false;
+        _activeMessage = null;
         _notify();
       }
     }
@@ -224,6 +282,7 @@ class ConversationController extends ChangeNotifier {
   }
 
   void clear() {
+    cancelTranslation();
     ++_generation;
     busy = false;
     status = '';
@@ -234,6 +293,10 @@ class ConversationController extends ChangeNotifier {
 
   @override
   void dispose() {
+    cancelTranslation();
+    if (_ownsEngine && engine is ManagedTranslationEngine) {
+      (engine as ManagedTranslationEngine).dispose();
+    }
     _disposed = true;
     ++_generation;
     ++_micTicket;

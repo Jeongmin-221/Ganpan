@@ -2084,6 +2084,72 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
 
   @override
+  String get serverWaiting => '翻訳の送信待ち…';
+
+  @override
+  String get serverTranslating => '翻訳中 · サーバーの応答を待っています…';
+
+  @override
+  String get serverComplete => 'サーバー翻訳が完了しました。';
+
+  @override
+  String get serverNotConfigured => 'サーバー翻訳が設定されていません。';
+
+  @override
+  String get serverUnsupportedLanguage => 'サーバー翻訳は韓国語と英語のみ対応しています。';
+
+  @override
+  String get serverConnectionFailed =>
+      '翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。';
+
+  @override
+  String get serverTimeout => 'サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。';
+
+  @override
+  String get serverBusy => '翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。';
+
+  @override
+  String get serverInvalidResponse => '翻訳サーバーの応答が正しくありません。後でもう一度お試しください。';
+
+  @override
+  String get serverRejected => '翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。';
+
+  @override
+  String get serverAuthentication => '翻訳サーバーの認証に失敗しました。セッションを確認してください。';
+
+  @override
+  String get serverAuthenticationExpired => '翻訳サーバーのセッションが期限切れか、ログインが必要です。';
+
+  @override
+  String get serverAuthenticationRefreshFailed =>
+      '翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。';
+
+  @override
+  String get serverCancelled => 'サーバー翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get serverOnline => 'サーバー翻訳';
+
+  @override
+  String get serverDevice => '端末内翻訳';
+
+  @override
+  String get serverPrivacy => '韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。';
+
+  @override
+  String get serverOfflineCaution =>
+      '端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。';
+
+  @override
+  String get serverUnverified => 'サーバーの機械翻訳 · 未確認';
+
+  @override
+  String get serverVerified => 'サーバーはこの翻訳を検証済みと報告しています。';
+
+  @override
+  String get serverCancel => 'サーバー翻訳をキャンセル';
+
+  @override
   String get tVocabulary => '単語帳';
 
   @override
@@ -5076,6 +5142,72 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
+
+  @override
+  String get serverWaiting => '翻訳の送信待ち…';
+
+  @override
+  String get serverTranslating => '翻訳中 · サーバーの応答を待っています…';
+
+  @override
+  String get serverComplete => 'サーバー翻訳が完了しました。';
+
+  @override
+  String get serverNotConfigured => 'サーバー翻訳が設定されていません。';
+
+  @override
+  String get serverUnsupportedLanguage => 'サーバー翻訳は韓国語と英語のみ対応しています。';
+
+  @override
+  String get serverConnectionFailed =>
+      '翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。';
+
+  @override
+  String get serverTimeout => 'サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。';
+
+  @override
+  String get serverBusy => '翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。';
+
+  @override
+  String get serverInvalidResponse => '翻訳サーバーの応答が正しくありません。後でもう一度お試しください。';
+
+  @override
+  String get serverRejected => '翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。';
+
+  @override
+  String get serverAuthentication => '翻訳サーバーの認証に失敗しました。セッションを確認してください。';
+
+  @override
+  String get serverAuthenticationExpired => '翻訳サーバーのセッションが期限切れか、ログインが必要です。';
+
+  @override
+  String get serverAuthenticationRefreshFailed =>
+      '翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。';
+
+  @override
+  String get serverCancelled => 'サーバー翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get serverOnline => 'サーバー翻訳';
+
+  @override
+  String get serverDevice => '端末内翻訳';
+
+  @override
+  String get serverPrivacy => '韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。';
+
+  @override
+  String get serverOfflineCaution =>
+      '端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。';
+
+  @override
+  String get serverUnverified => 'サーバーの機械翻訳 · 未確認';
+
+  @override
+  String get serverVerified => 'サーバーはこの翻訳を検証済みと報告しています。';
+
+  @override
+  String get serverCancel => 'サーバー翻訳をキャンセル';
 
   @override
   String get tVocabulary => '単語帳';

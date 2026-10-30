@@ -27,3 +27,24 @@ cAutoSaveFailed|Could not save auto-play setting. Please retry.|无法保存自�
 cReadSource|Read original|朗读原文|原文を読む|원문 읽기
 cTextHint|Type a short message|输入简短消息|短いメッセージを入力|짧은 문장을 입력하세요
 cMachineNote|Machine translation may contain mistakes.|机器翻译可能有误。|機械翻訳には誤りが含まれる場合があります。|기계 번역에는 오류가 있을 수 있습니다.
+serverWaiting|Waiting to send translation…|等待发送翻译…|翻訳の送信待ち…|번역 대기 중…
+serverTranslating|Translation in progress · waiting for the server…|正在翻译 · 等待服务器响应…|翻訳中 · サーバーの応答を待っています…|번역 진행 중 · 서버 응답을 기다리고 있습니다…
+serverComplete|Server translation complete.|服务器翻译完成。|サーバー翻訳が完了しました。|서버 번역이 완료됐습니다.
+serverNotConfigured|Server translation is not configured.|服务器翻译尚未配置。|サーバー翻訳が設定されていません。|서버 번역 기능이 설정되지 않았습니다.
+serverUnsupportedLanguage|Server translation supports Korean and English only.|服务器翻译仅支持韩语和英语。|サーバー翻訳は韓国語と英語のみ対応しています。|서버 번역은 한국어와 영어만 지원합니다.
+serverConnectionFailed|Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.|无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。|翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。|번역 서버에 연결하지 못했습니다. 원문은 유지되며 오프라인 여행 표현을 이용할 수 있습니다.
+serverTimeout|Server translation timed out. Your message is kept. Retry when ready.|服务器翻译超时。原文已保留，请稍后重试。|サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。|서버 번역 시간이 초과됐습니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.
+serverBusy|The translation server is busy. Your message is kept. Try again later.|翻译服务器繁忙。原文已保留，请稍后重试。|翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。|번역 서버가 혼잡합니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.
+serverInvalidResponse|The translation server returned an invalid response. Please retry later.|翻译服务器返回了无效响应，请稍后重试。|翻訳サーバーの応答が正しくありません。後でもう一度お試しください。|번역 서버의 응답 형식이 올바르지 않습니다. 잠시 후 다시 시도해 주세요.
+serverRejected|The translation server could not accept this request. Your message is kept.|翻译服务器无法接受此请求。原文已保留。|翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。|번역 서버가 요청을 처리하지 못했습니다. 원문은 유지됩니다.
+serverAuthentication|Translation server authentication failed. Please check your session.|翻译服务器身份验证失败，请检查会话。|翻訳サーバーの認証に失敗しました。セッションを確認してください。|번역 서버 인증에 실패했습니다. 세션을 확인해 주세요.
+serverAuthenticationExpired|Your translation server session has expired or requires sign-in.|翻译服务器会话已过期或需要登录。|翻訳サーバーのセッションが期限切れか、ログインが必要です。|번역 서버 세션이 만료됐거나 로그인이 필요합니다.
+serverAuthenticationRefreshFailed|Could not renew translation server authentication. Please try signing in again when available.|无法更新翻译服务器身份验证，请在可用时重新登录。|翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。|번역 서버 인증을 갱신하지 못했습니다. 로그인 기능이 제공되면 다시 로그인해 주세요.
+serverCancelled|Server translation cancelled. Your original message is kept.|服务器翻译已取消。原文已保留。|サーバー翻訳をキャンセルしました。原文は保持されています。|서버 번역을 취소했습니다. 원문은 유지됩니다.
+serverOnline|Server translation|服务器翻译|サーバー翻訳|서버 번역
+serverDevice|Device translation|设备端翻译|端末内翻訳|기기 내 번역
+serverPrivacy|Korean ⇄ English · your text is sent to the translation server.|韩语 ⇄ 英语 · 文本会发送至翻译服务器。|韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。|한국어 ⇄ 영어 · 입력한 문장을 번역 서버로 전송합니다.
+serverOfflineCaution|On-device translation may change the meaning. Reviewed travel expressions remain available offline.|设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。|端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。|기기 내 번역은 의미가 달라질 수 있습니다. 검수된 여행 표현은 오프라인에서도 이용할 수 있습니다.
+serverUnverified|Server machine translation · not reviewed|服务器机器翻译 · 未经审核|サーバーの機械翻訳 · 未確認|서버 기계 번역 · 미검수
+serverVerified|Server reports this translation as verified.|服务器将此翻译标记为已验证。|サーバーはこの翻訳を検証済みと報告しています。|서버가 이 번역을 검증 완료로 표시했습니다.
+serverCancel|Cancel server translation|取消服务器翻译|サーバー翻訳をキャンセル|서버 번역 취소

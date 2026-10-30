@@ -751,6 +751,48 @@ final messages = <String, Message>{
   "Read original": (l, a) => l.cReadSource,
   "Type a short message": (l, a) => l.cTextHint,
   "Machine translation may contain mistakes.": (l, a) => l.cMachineNote,
+  "Waiting to send translation…": (l, a) => l.serverWaiting,
+  "Translation in progress · waiting for the server…": (l, a) =>
+      l.serverTranslating,
+  "Server translation complete.": (l, a) => l.serverComplete,
+  "Server translation is not configured.": (l, a) => l.serverNotConfigured,
+  "Server translation supports Korean and English only.": (l, a) =>
+      l.serverUnsupportedLanguage,
+  "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.":
+      (l, a) => l.serverConnectionFailed,
+  "Server translation timed out. Your message is kept. Retry when ready.": (
+    l,
+    a,
+  ) => l.serverTimeout,
+  "The translation server is busy. Your message is kept. Try again later.": (
+    l,
+    a,
+  ) => l.serverBusy,
+  "The translation server returned an invalid response. Please retry later.": (
+    l,
+    a,
+  ) => l.serverInvalidResponse,
+  "The translation server could not accept this request. Your message is kept.":
+      (l, a) => l.serverRejected,
+  "Translation server authentication failed. Please check your session.": (
+    l,
+    a,
+  ) => l.serverAuthentication,
+  "Your translation server session has expired or requires sign-in.": (l, a) =>
+      l.serverAuthenticationExpired,
+  "Could not renew translation server authentication. Please try signing in again when available.":
+      (l, a) => l.serverAuthenticationRefreshFailed,
+  "Server translation cancelled. Your original message is kept.": (l, a) =>
+      l.serverCancelled,
+  "Server translation": (l, a) => l.serverOnline,
+  "Device translation": (l, a) => l.serverDevice,
+  "Korean ⇄ English · your text is sent to the translation server.": (l, a) =>
+      l.serverPrivacy,
+  "On-device translation may change the meaning. Reviewed travel expressions remain available offline.":
+      (l, a) => l.serverOfflineCaution,
+  "Server machine translation · not reviewed": (l, a) => l.serverUnverified,
+  "Server reports this translation as verified.": (l, a) => l.serverVerified,
+  "Cancel server translation": (l, a) => l.serverCancel,
   "Vocabulary": (l, a) => l.tVocabulary,
   "Directions": (l, a) => l.tDirections,
   "Order food and understand the menu.": (l, a) => l.tRestaurantDescription,
@@ -1485,6 +1527,28 @@ final messagesByKey = <String, Message>{
   "cReadSource": (l, a) => l.cReadSource,
   "cTextHint": (l, a) => l.cTextHint,
   "cMachineNote": (l, a) => l.cMachineNote,
+  "serverWaiting": (l, a) => l.serverWaiting,
+  "serverTranslating": (l, a) => l.serverTranslating,
+  "serverComplete": (l, a) => l.serverComplete,
+  "serverNotConfigured": (l, a) => l.serverNotConfigured,
+  "serverUnsupportedLanguage": (l, a) => l.serverUnsupportedLanguage,
+  "serverConnectionFailed": (l, a) => l.serverConnectionFailed,
+  "serverTimeout": (l, a) => l.serverTimeout,
+  "serverBusy": (l, a) => l.serverBusy,
+  "serverInvalidResponse": (l, a) => l.serverInvalidResponse,
+  "serverRejected": (l, a) => l.serverRejected,
+  "serverAuthentication": (l, a) => l.serverAuthentication,
+  "serverAuthenticationExpired": (l, a) => l.serverAuthenticationExpired,
+  "serverAuthenticationRefreshFailed": (l, a) =>
+      l.serverAuthenticationRefreshFailed,
+  "serverCancelled": (l, a) => l.serverCancelled,
+  "serverOnline": (l, a) => l.serverOnline,
+  "serverDevice": (l, a) => l.serverDevice,
+  "serverPrivacy": (l, a) => l.serverPrivacy,
+  "serverOfflineCaution": (l, a) => l.serverOfflineCaution,
+  "serverUnverified": (l, a) => l.serverUnverified,
+  "serverVerified": (l, a) => l.serverVerified,
+  "serverCancel": (l, a) => l.serverCancel,
   "tVocabulary": (l, a) => l.tVocabulary,
   "tDirections": (l, a) => l.tDirections,
   "tRestaurantDescription": (l, a) => l.tRestaurantDescription,
@@ -2465,6 +2529,34 @@ const englishMessagesByKey = <String, String>{
   "cReadSource": "Read original",
   "cTextHint": "Type a short message",
   "cMachineNote": "Machine translation may contain mistakes.",
+  "serverWaiting": "Waiting to send translation…",
+  "serverTranslating": "Translation in progress · waiting for the server…",
+  "serverComplete": "Server translation complete.",
+  "serverNotConfigured": "Server translation is not configured.",
+  "serverUnsupportedLanguage":
+      "Server translation supports Korean and English only.",
+  "serverConnectionFailed": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
+  "serverTimeout":
+      "Server translation timed out. Your message is kept. Retry when ready.",
+  "serverBusy":
+      "The translation server is busy. Your message is kept. Try again later.",
+  "serverInvalidResponse": "The translation server returned an invalid response. Please retry later.",
+  "serverRejected": "The translation server could not accept this request. Your message is kept.",
+  "serverAuthentication":
+      "Translation server authentication failed. Please check your session.",
+  "serverAuthenticationExpired":
+      "Your translation server session has expired or requires sign-in.",
+  "serverAuthenticationRefreshFailed": "Could not renew translation server authentication. Please try signing in again when available.",
+  "serverCancelled":
+      "Server translation cancelled. Your original message is kept.",
+  "serverOnline": "Server translation",
+  "serverDevice": "Device translation",
+  "serverPrivacy":
+      "Korean ⇄ English · your text is sent to the translation server.",
+  "serverOfflineCaution": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
+  "serverUnverified": "Server machine translation · not reviewed",
+  "serverVerified": "Server reports this translation as verified.",
+  "serverCancel": "Cancel server translation",
   "tVocabulary": "Vocabulary",
   "tDirections": "Directions",
   "tRestaurantDescription": "Order food and understand the menu.",

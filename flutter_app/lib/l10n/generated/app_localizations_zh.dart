@@ -2077,6 +2077,69 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cMachineNote => '机器翻译可能有误。';
 
   @override
+  String get serverWaiting => '等待发送翻译…';
+
+  @override
+  String get serverTranslating => '正在翻译 · 等待服务器响应…';
+
+  @override
+  String get serverComplete => '服务器翻译完成。';
+
+  @override
+  String get serverNotConfigured => '服务器翻译尚未配置。';
+
+  @override
+  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
+
+  @override
+  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
+
+  @override
+  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
+
+  @override
+  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
+
+  @override
+  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
+
+  @override
+  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
+
+  @override
+  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
+
+  @override
+  String get serverCancelled => '服务器翻译已取消。原文已保留。';
+
+  @override
+  String get serverOnline => '服务器翻译';
+
+  @override
+  String get serverDevice => '设备端翻译';
+
+  @override
+  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
+
+  @override
+  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
+
+  @override
+  String get serverUnverified => '服务器机器翻译 · 未经审核';
+
+  @override
+  String get serverVerified => '服务器将此翻译标记为已验证。';
+
+  @override
+  String get serverCancel => '取消服务器翻译';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -5063,6 +5126,69 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '机器翻译可能有误。';
+
+  @override
+  String get serverWaiting => '等待发送翻译…';
+
+  @override
+  String get serverTranslating => '正在翻译 · 等待服务器响应…';
+
+  @override
+  String get serverComplete => '服务器翻译完成。';
+
+  @override
+  String get serverNotConfigured => '服务器翻译尚未配置。';
+
+  @override
+  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
+
+  @override
+  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
+
+  @override
+  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
+
+  @override
+  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
+
+  @override
+  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
+
+  @override
+  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
+
+  @override
+  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
+
+  @override
+  String get serverCancelled => '服务器翻译已取消。原文已保留。';
+
+  @override
+  String get serverOnline => '服务器翻译';
+
+  @override
+  String get serverDevice => '设备端翻译';
+
+  @override
+  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
+
+  @override
+  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
+
+  @override
+  String get serverUnverified => '服务器机器翻译 · 未经审核';
+
+  @override
+  String get serverVerified => '服务器将此翻译标记为已验证。';
+
+  @override
+  String get serverCancel => '取消服务器翻译';
 
   @override
   String get tVocabulary => '单词本';
@@ -8053,6 +8179,69 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get cMachineNote => '机器翻译可能有误。';
 
   @override
+  String get serverWaiting => '等待发送翻译…';
+
+  @override
+  String get serverTranslating => '正在翻译 · 等待服务器响应…';
+
+  @override
+  String get serverComplete => '服务器翻译完成。';
+
+  @override
+  String get serverNotConfigured => '服务器翻译尚未配置。';
+
+  @override
+  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
+
+  @override
+  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
+
+  @override
+  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
+
+  @override
+  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
+
+  @override
+  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
+
+  @override
+  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
+
+  @override
+  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
+
+  @override
+  String get serverCancelled => '服务器翻译已取消。原文已保留。';
+
+  @override
+  String get serverOnline => '服务器翻译';
+
+  @override
+  String get serverDevice => '设备端翻译';
+
+  @override
+  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
+
+  @override
+  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
+
+  @override
+  String get serverUnverified => '服务器机器翻译 · 未经审核';
+
+  @override
+  String get serverVerified => '服务器将此翻译标记为已验证。';
+
+  @override
+  String get serverCancel => '取消服务器翻译';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -11039,6 +11228,69 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '機器翻譯可能有誤。';
+
+  @override
+  String get serverWaiting => '等待傳送翻譯…';
+
+  @override
+  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
+
+  @override
+  String get serverComplete => '伺服器翻譯完成。';
+
+  @override
+  String get serverNotConfigured => '尚未設定伺服器翻譯。';
+
+  @override
+  String get serverUnsupportedLanguage => '伺服器翻譯僅支援韓文與英文。';
+
+  @override
+  String get serverConnectionFailed => '無法連線至翻譯伺服器。原文已保留，仍可使用離線旅行用語。';
+
+  @override
+  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
+
+  @override
+  String get serverBusy => '翻譯伺服器忙碌中。原文已保留，請稍後重試。';
+
+  @override
+  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
+
+  @override
+  String get serverRejected => '翻譯伺服器無法接受此請求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻譯伺服器驗證失敗，請確認工作階段。';
+
+  @override
+  String get serverAuthenticationExpired => '翻譯伺服器工作階段已到期，或需要登入。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
+
+  @override
+  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
+
+  @override
+  String get serverOnline => '伺服器翻譯';
+
+  @override
+  String get serverDevice => '裝置內翻譯';
+
+  @override
+  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
+
+  @override
+  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅行用語仍可離線使用。';
+
+  @override
+  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
+
+  @override
+  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
+
+  @override
+  String get serverCancel => '取消伺服器翻譯';
 
   @override
   String get tVocabulary => '單字本';
@@ -14029,6 +14281,69 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get cMachineNote => '機器翻譯可能有誤。';
 
   @override
+  String get serverWaiting => '等待傳送翻譯…';
+
+  @override
+  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
+
+  @override
+  String get serverComplete => '伺服器翻譯完成。';
+
+  @override
+  String get serverNotConfigured => '尚未設定伺服器翻譯。';
+
+  @override
+  String get serverUnsupportedLanguage => '伺服器翻譯只支援韓文及英文。';
+
+  @override
+  String get serverConnectionFailed => '無法連接翻譯伺服器。原文已保留，仍可使用離線旅遊用語。';
+
+  @override
+  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
+
+  @override
+  String get serverBusy => '翻譯伺服器繁忙。原文已保留，請稍後重試。';
+
+  @override
+  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
+
+  @override
+  String get serverRejected => '翻譯伺服器無法接受此要求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻譯伺服器驗證失敗，請檢查連線階段。';
+
+  @override
+  String get serverAuthenticationExpired => '翻譯伺服器連線階段已到期，或需要登入。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
+
+  @override
+  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
+
+  @override
+  String get serverOnline => '伺服器翻譯';
+
+  @override
+  String get serverDevice => '裝置內翻譯';
+
+  @override
+  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
+
+  @override
+  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅遊用語仍可離線使用。';
+
+  @override
+  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
+
+  @override
+  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
+
+  @override
+  String get serverCancel => '取消伺服器翻譯';
+
+  @override
   String get tVocabulary => '詞彙簿';
 
   @override
@@ -17015,6 +17330,69 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '機器翻譯可能有誤。';
+
+  @override
+  String get serverWaiting => '等待傳送翻譯…';
+
+  @override
+  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
+
+  @override
+  String get serverComplete => '伺服器翻譯完成。';
+
+  @override
+  String get serverNotConfigured => '尚未設定伺服器翻譯。';
+
+  @override
+  String get serverUnsupportedLanguage => '伺服器翻譯僅支援韓文與英文。';
+
+  @override
+  String get serverConnectionFailed => '無法連線至翻譯伺服器。原文已保留，仍可使用離線旅行用語。';
+
+  @override
+  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
+
+  @override
+  String get serverBusy => '翻譯伺服器忙碌中。原文已保留，請稍後重試。';
+
+  @override
+  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
+
+  @override
+  String get serverRejected => '翻譯伺服器無法接受此請求。原文已保留。';
+
+  @override
+  String get serverAuthentication => '翻譯伺服器驗證失敗，請確認工作階段。';
+
+  @override
+  String get serverAuthenticationExpired => '翻譯伺服器工作階段已到期，或需要登入。';
+
+  @override
+  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
+
+  @override
+  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
+
+  @override
+  String get serverOnline => '伺服器翻譯';
+
+  @override
+  String get serverDevice => '裝置內翻譯';
+
+  @override
+  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
+
+  @override
+  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅行用語仍可離線使用。';
+
+  @override
+  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
+
+  @override
+  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
+
+  @override
+  String get serverCancel => '取消伺服器翻譯';
 
   @override
   String get tVocabulary => '單字本';

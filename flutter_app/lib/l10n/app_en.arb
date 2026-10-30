@@ -3585,6 +3585,111 @@
     "description": "Machine translation may contain mistakes.",
     "placeholders": {}
   },
+  "serverWaiting": "Waiting to send translation…",
+  "@serverWaiting": {
+    "description": "Waiting to send translation…",
+    "placeholders": {}
+  },
+  "serverTranslating": "Translation in progress · waiting for the server…",
+  "@serverTranslating": {
+    "description": "Translation in progress · waiting for the server…",
+    "placeholders": {}
+  },
+  "serverComplete": "Server translation complete.",
+  "@serverComplete": {
+    "description": "Server translation complete.",
+    "placeholders": {}
+  },
+  "serverNotConfigured": "Server translation is not configured.",
+  "@serverNotConfigured": {
+    "description": "Server translation is not configured.",
+    "placeholders": {}
+  },
+  "serverUnsupportedLanguage": "Server translation supports Korean and English only.",
+  "@serverUnsupportedLanguage": {
+    "description": "Server translation supports Korean and English only.",
+    "placeholders": {}
+  },
+  "serverConnectionFailed": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
+  "@serverConnectionFailed": {
+    "description": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
+    "placeholders": {}
+  },
+  "serverTimeout": "Server translation timed out. Your message is kept. Retry when ready.",
+  "@serverTimeout": {
+    "description": "Server translation timed out. Your message is kept. Retry when ready.",
+    "placeholders": {}
+  },
+  "serverBusy": "The translation server is busy. Your message is kept. Try again later.",
+  "@serverBusy": {
+    "description": "The translation server is busy. Your message is kept. Try again later.",
+    "placeholders": {}
+  },
+  "serverInvalidResponse": "The translation server returned an invalid response. Please retry later.",
+  "@serverInvalidResponse": {
+    "description": "The translation server returned an invalid response. Please retry later.",
+    "placeholders": {}
+  },
+  "serverRejected": "The translation server could not accept this request. Your message is kept.",
+  "@serverRejected": {
+    "description": "The translation server could not accept this request. Your message is kept.",
+    "placeholders": {}
+  },
+  "serverAuthentication": "Translation server authentication failed. Please check your session.",
+  "@serverAuthentication": {
+    "description": "Translation server authentication failed. Please check your session.",
+    "placeholders": {}
+  },
+  "serverAuthenticationExpired": "Your translation server session has expired or requires sign-in.",
+  "@serverAuthenticationExpired": {
+    "description": "Your translation server session has expired or requires sign-in.",
+    "placeholders": {}
+  },
+  "serverAuthenticationRefreshFailed": "Could not renew translation server authentication. Please try signing in again when available.",
+  "@serverAuthenticationRefreshFailed": {
+    "description": "Could not renew translation server authentication. Please try signing in again when available.",
+    "placeholders": {}
+  },
+  "serverCancelled": "Server translation cancelled. Your original message is kept.",
+  "@serverCancelled": {
+    "description": "Server translation cancelled. Your original message is kept.",
+    "placeholders": {}
+  },
+  "serverOnline": "Server translation",
+  "@serverOnline": {
+    "description": "Server translation",
+    "placeholders": {}
+  },
+  "serverDevice": "Device translation",
+  "@serverDevice": {
+    "description": "Device translation",
+    "placeholders": {}
+  },
+  "serverPrivacy": "Korean ⇄ English · your text is sent to the translation server.",
+  "@serverPrivacy": {
+    "description": "Korean ⇄ English · your text is sent to the translation server.",
+    "placeholders": {}
+  },
+  "serverOfflineCaution": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
+  "@serverOfflineCaution": {
+    "description": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
+    "placeholders": {}
+  },
+  "serverUnverified": "Server machine translation · not reviewed",
+  "@serverUnverified": {
+    "description": "Server machine translation · not reviewed",
+    "placeholders": {}
+  },
+  "serverVerified": "Server reports this translation as verified.",
+  "@serverVerified": {
+    "description": "Server reports this translation as verified.",
+    "placeholders": {}
+  },
+  "serverCancel": "Cancel server translation",
+  "@serverCancel": {
+    "description": "Cancel server translation",
+    "placeholders": {}
+  },
   "tVocabulary": "Vocabulary",
   "@tVocabulary": {
     "description": "Vocabulary",

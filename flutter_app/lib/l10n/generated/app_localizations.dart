@@ -3945,6 +3945,132 @@ abstract class AppLocalizations {
   /// **'Machine translation may contain mistakes.'**
   String get cMachineNote;
 
+  /// Waiting to send translation…
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to send translation…'**
+  String get serverWaiting;
+
+  /// Translation in progress · waiting for the server…
+  ///
+  /// In en, this message translates to:
+  /// **'Translation in progress · waiting for the server…'**
+  String get serverTranslating;
+
+  /// Server translation complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation complete.'**
+  String get serverComplete;
+
+  /// Server translation is not configured.
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation is not configured.'**
+  String get serverNotConfigured;
+
+  /// Server translation supports Korean and English only.
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation supports Korean and English only.'**
+  String get serverUnsupportedLanguage;
+
+  /// Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.'**
+  String get serverConnectionFailed;
+
+  /// Server translation timed out. Your message is kept. Retry when ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation timed out. Your message is kept. Retry when ready.'**
+  String get serverTimeout;
+
+  /// The translation server is busy. Your message is kept. Try again later.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation server is busy. Your message is kept. Try again later.'**
+  String get serverBusy;
+
+  /// The translation server returned an invalid response. Please retry later.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation server returned an invalid response. Please retry later.'**
+  String get serverInvalidResponse;
+
+  /// The translation server could not accept this request. Your message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation server could not accept this request. Your message is kept.'**
+  String get serverRejected;
+
+  /// Translation server authentication failed. Please check your session.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation server authentication failed. Please check your session.'**
+  String get serverAuthentication;
+
+  /// Your translation server session has expired or requires sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Your translation server session has expired or requires sign-in.'**
+  String get serverAuthenticationExpired;
+
+  /// Could not renew translation server authentication. Please try signing in again when available.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not renew translation server authentication. Please try signing in again when available.'**
+  String get serverAuthenticationRefreshFailed;
+
+  /// Server translation cancelled. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation cancelled. Your original message is kept.'**
+  String get serverCancelled;
+
+  /// Server translation
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation'**
+  String get serverOnline;
+
+  /// Device translation
+  ///
+  /// In en, this message translates to:
+  /// **'Device translation'**
+  String get serverDevice;
+
+  /// Korean ⇄ English · your text is sent to the translation server.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean ⇄ English · your text is sent to the translation server.'**
+  String get serverPrivacy;
+
+  /// On-device translation may change the meaning. Reviewed travel expressions remain available offline.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation may change the meaning. Reviewed travel expressions remain available offline.'**
+  String get serverOfflineCaution;
+
+  /// Server machine translation · not reviewed
+  ///
+  /// In en, this message translates to:
+  /// **'Server machine translation · not reviewed'**
+  String get serverUnverified;
+
+  /// Server reports this translation as verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Server reports this translation as verified.'**
+  String get serverVerified;
+
+  /// Cancel server translation
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel server translation'**
+  String get serverCancel;
+
   /// Vocabulary
   ///
   /// In en, this message translates to:

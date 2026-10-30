@@ -638,6 +638,40 @@ abstract final class UiMessages {
   static const cReadSource = "Read original";
   static const cTextHint = "Type a short message";
   static const cMachineNote = "Machine translation may contain mistakes.";
+  static const serverWaiting = "Waiting to send translation…";
+  static const serverTranslating =
+      "Translation in progress · waiting for the server…";
+  static const serverComplete = "Server translation complete.";
+  static const serverNotConfigured = "Server translation is not configured.";
+  static const serverUnsupportedLanguage =
+      "Server translation supports Korean and English only.";
+  static const serverConnectionFailed =
+      "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.";
+  static const serverTimeout =
+      "Server translation timed out. Your message is kept. Retry when ready.";
+  static const serverBusy =
+      "The translation server is busy. Your message is kept. Try again later.";
+  static const serverInvalidResponse =
+      "The translation server returned an invalid response. Please retry later.";
+  static const serverRejected =
+      "The translation server could not accept this request. Your message is kept.";
+  static const serverAuthentication =
+      "Translation server authentication failed. Please check your session.";
+  static const serverAuthenticationExpired =
+      "Your translation server session has expired or requires sign-in.";
+  static const serverAuthenticationRefreshFailed =
+      "Could not renew translation server authentication. Please try signing in again when available.";
+  static const serverCancelled =
+      "Server translation cancelled. Your original message is kept.";
+  static const serverOnline = "Server translation";
+  static const serverDevice = "Device translation";
+  static const serverPrivacy =
+      "Korean ⇄ English · your text is sent to the translation server.";
+  static const serverOfflineCaution =
+      "On-device translation may change the meaning. Reviewed travel expressions remain available offline.";
+  static const serverUnverified = "Server machine translation · not reviewed";
+  static const serverVerified = "Server reports this translation as verified.";
+  static const serverCancel = "Cancel server translation";
   static const tVocabulary = "Vocabulary";
   static const tDirections = "Directions";
   static const tRestaurantDescription = "Order food and understand the menu.";

@@ -33,16 +33,35 @@ class TranslationCredit extends StatelessWidget {
   );
 }
 
-void showTranslationInfo(BuildContext context) => showAboutDialog(
-  context: context,
-  applicationName: ui(context, UiMessages.m566),
-  applicationVersion: ui(context, UiMessages.m567),
-  children: const [
-    LText(UiMessages.tTranslationLanguages),
-    SizedBox(height: 12),
-    LText(UiMessages.m568),
-    SizedBox(height: 12),
-    LText(UiMessages.m569),
-    TranslationCredit(),
-  ],
-);
+void showTranslationInfo(BuildContext context, {bool server = false}) {
+  if (server) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => const AlertDialog(
+        title: LText(UiMessages.serverOnline),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            LText(UiMessages.serverPrivacy),
+            SizedBox(height: 12),
+            LText(UiMessages.serverUnverified),
+          ],
+        ),
+      ),
+    );
+    return;
+  }
+  showAboutDialog(
+    context: context,
+    applicationName: ui(context, UiMessages.m566),
+    applicationVersion: ui(context, UiMessages.m567),
+    children: const [
+      LText(UiMessages.tTranslationLanguages),
+      SizedBox(height: 12),
+      LText(UiMessages.m568),
+      SizedBox(height: 12),
+      LText(UiMessages.m569),
+      TranslationCredit(),
+    ],
+  );
+}

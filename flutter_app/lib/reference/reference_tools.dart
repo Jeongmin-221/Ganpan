@@ -10,9 +10,11 @@ import '../learning_store.dart';
 import '../l10n/localization.dart';
 import '../translation/conversation_controller.dart';
 import '../translation/translation_service.dart';
+import '../translation/translation_messages.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
 import '../widgets/translation_credit.dart';
+import '../widgets/translation_mode_bar.dart';
 import 'reference_widgets.dart';
 
 class ReferenceTranslator extends StatefulWidget {
@@ -102,12 +104,23 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   }
 
   Future<void> send() async {
+    final draft = input.text;
+    final online = conversation.serverMode;
     final result = conversation.send(input.text);
+    final submitted = conversation.messages.lastOrNull;
     if (conversation.busy) {
       input.clear();
       FocusManager.instance.primaryFocus?.unfocus();
     }
     await result;
+    if (mounted &&
+        online &&
+        submitted != null &&
+        conversation.messages.contains(submitted) &&
+        submitted.failed &&
+        input.text.isEmpty) {
+      input.text = draft;
+    }
     if (mounted && scroll.hasClients) {
       scroll.jumpTo(scroll.position.maxScrollExtent);
     }
@@ -252,6 +265,8 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   ),
                   const SizedBox(height: 10),
                   _translationInfo(enabled),
+                  const SizedBox(height: 6),
+                  TranslationModeBar(conversation: conversation),
                 ],
               ),
             ),
@@ -303,7 +318,10 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                 color: R.teal,
                 child: const Rt('Stop recording', color: Colors.white),
               ),
-            if (conversation.messages.isNotEmpty)
+            if (conversation.messages.isNotEmpty &&
+                conversation.messages.any(
+                  (m) => m.result?.origin == TranslationOrigin.device,
+                ))
               const Padding(
                 padding: EdgeInsets.only(top: 12),
                 child: TranslationCredit(),
@@ -336,7 +354,13 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                 onTap: enabled && !conversation.busy
                     ? () => conversation.startMic(ko)
                     : () => notice(
-                        'Translation unavailable · Android app required.',
+                        conversation.serverMode
+                            ? translationFailureMessage(
+                                conversation.busy
+                                    ? TranslationFailureCode.busy
+                                    : TranslationFailureCode.notConfigured,
+                              )
+                            : 'Translation unavailable · Android app required.',
                       ),
                 color: ko ? R.tealSoft : R.soft,
                 child: Row(
@@ -367,7 +391,11 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   Widget _translationInfo(bool enabled) {
     final info = Rt(
       enabled
-          ? 'Translates on device · Korean ⇄ English'
+          ? conversation.serverMode
+                ? 'Server translation'
+                : 'Translates on device · Korean ⇄ English'
+          : conversation.serverMode
+          ? 'Server translation is not configured.'
           : 'Translation unavailable · Android app required.',
       size: 12,
       weight: FontWeight.w700,
@@ -459,7 +487,10 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   child: m.pending
                       ? const LinearProgressIndicator()
                       : Rt(
-                          m.result?.translated ?? 'Translation failed.',
+                          m.result?.translated ??
+                              (m.failure != null
+                                  ? translationFailureMessage(m.failure!)
+                                  : 'Translation failed.'),
                           raw: m.result != null,
                           size: 20,
                           weight: FontWeight.w800,
@@ -473,6 +504,11 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                       onTap: () => conversation.retry(m),
                       child: const Rt('Retry', color: Colors.white),
                     ),
+                  ),
+                if (m.result != null)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
+                    child: ServerTranslationReviewLabel(result: m.result!),
                   ),
                 if (m.result != null)
                   Padding(

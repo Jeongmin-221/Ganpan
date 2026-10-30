@@ -2096,6 +2096,73 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cMachineNote => '기계 번역에는 오류가 있을 수 있습니다.';
 
   @override
+  String get serverWaiting => '번역 대기 중…';
+
+  @override
+  String get serverTranslating => '번역 진행 중 · 서버 응답을 기다리고 있습니다…';
+
+  @override
+  String get serverComplete => '서버 번역이 완료됐습니다.';
+
+  @override
+  String get serverNotConfigured => '서버 번역 기능이 설정되지 않았습니다.';
+
+  @override
+  String get serverUnsupportedLanguage => '서버 번역은 한국어와 영어만 지원합니다.';
+
+  @override
+  String get serverConnectionFailed =>
+      '번역 서버에 연결하지 못했습니다. 원문은 유지되며 오프라인 여행 표현을 이용할 수 있습니다.';
+
+  @override
+  String get serverTimeout => '서버 번역 시간이 초과됐습니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverBusy => '번역 서버가 혼잡합니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverInvalidResponse =>
+      '번역 서버의 응답 형식이 올바르지 않습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverRejected => '번역 서버가 요청을 처리하지 못했습니다. 원문은 유지됩니다.';
+
+  @override
+  String get serverAuthentication => '번역 서버 인증에 실패했습니다. 세션을 확인해 주세요.';
+
+  @override
+  String get serverAuthenticationExpired => '번역 서버 세션이 만료됐거나 로그인이 필요합니다.';
+
+  @override
+  String get serverAuthenticationRefreshFailed =>
+      '번역 서버 인증을 갱신하지 못했습니다. 로그인 기능이 제공되면 다시 로그인해 주세요.';
+
+  @override
+  String get serverCancelled => '서버 번역을 취소했습니다. 원문은 유지됩니다.';
+
+  @override
+  String get serverOnline => '서버 번역';
+
+  @override
+  String get serverDevice => '기기 내 번역';
+
+  @override
+  String get serverPrivacy => '한국어 ⇄ 영어 · 입력한 문장을 번역 서버로 전송합니다.';
+
+  @override
+  String get serverOfflineCaution =>
+      '기기 내 번역은 의미가 달라질 수 있습니다. 검수된 여행 표현은 오프라인에서도 이용할 수 있습니다.';
+
+  @override
+  String get serverUnverified => '서버 기계 번역 · 미검수';
+
+  @override
+  String get serverVerified => '서버가 이 번역을 검증 완료로 표시했습니다.';
+
+  @override
+  String get serverCancel => '서버 번역 취소';
+
+  @override
   String get tVocabulary => '단어장';
 
   @override
@@ -5111,6 +5178,73 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get cMachineNote => '기계 번역에는 오류가 있을 수 있습니다.';
+
+  @override
+  String get serverWaiting => '번역 대기 중…';
+
+  @override
+  String get serverTranslating => '번역 진행 중 · 서버 응답을 기다리고 있습니다…';
+
+  @override
+  String get serverComplete => '서버 번역이 완료됐습니다.';
+
+  @override
+  String get serverNotConfigured => '서버 번역 기능이 설정되지 않았습니다.';
+
+  @override
+  String get serverUnsupportedLanguage => '서버 번역은 한국어와 영어만 지원합니다.';
+
+  @override
+  String get serverConnectionFailed =>
+      '번역 서버에 연결하지 못했습니다. 원문은 유지되며 오프라인 여행 표현을 이용할 수 있습니다.';
+
+  @override
+  String get serverTimeout => '서버 번역 시간이 초과됐습니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverBusy => '번역 서버가 혼잡합니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverInvalidResponse =>
+      '번역 서버의 응답 형식이 올바르지 않습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get serverRejected => '번역 서버가 요청을 처리하지 못했습니다. 원문은 유지됩니다.';
+
+  @override
+  String get serverAuthentication => '번역 서버 인증에 실패했습니다. 세션을 확인해 주세요.';
+
+  @override
+  String get serverAuthenticationExpired => '번역 서버 세션이 만료됐거나 로그인이 필요합니다.';
+
+  @override
+  String get serverAuthenticationRefreshFailed =>
+      '번역 서버 인증을 갱신하지 못했습니다. 로그인 기능이 제공되면 다시 로그인해 주세요.';
+
+  @override
+  String get serverCancelled => '서버 번역을 취소했습니다. 원문은 유지됩니다.';
+
+  @override
+  String get serverOnline => '서버 번역';
+
+  @override
+  String get serverDevice => '기기 내 번역';
+
+  @override
+  String get serverPrivacy => '한국어 ⇄ 영어 · 입력한 문장을 번역 서버로 전송합니다.';
+
+  @override
+  String get serverOfflineCaution =>
+      '기기 내 번역은 의미가 달라질 수 있습니다. 검수된 여행 표현은 오프라인에서도 이용할 수 있습니다.';
+
+  @override
+  String get serverUnverified => '서버 기계 번역 · 미검수';
+
+  @override
+  String get serverVerified => '서버가 이 번역을 검증 완료로 표시했습니다.';
+
+  @override
+  String get serverCancel => '서버 번역 취소';
 
   @override
   String get tVocabulary => '단어장';
