@@ -86,6 +86,8 @@ python -m pip install -r translation-lab/requirements-ct2.txt
 
 CT2변환에는 PyTorch가 추가로 필요하다. 기존 서버 Python을 건드리지 말고, OS/Python에 맞는 **공식 CPU wheel**과 패키지 용량을 먼저 확인한 뒤 venv에만 설치한다. 이 폴더에서는 PyTorch 버전·설치 성공을 검증하지 않았다. 구형 `.bin` 원본을 로드하는 KO→EN은 Transformers 보안 제약을 충족하는 PyTorch(2.6 이상)를 사용한다. CUDA PyTorch는 이 변환에 필요하지 않다. 변환은 아래 감시 도구 안에서 하나씩 실행한다.
 
+PowerShell에서 venv를 활성화하지 않은 경우 아래 `ct2-transformers-converter` 자리를 `translation-lab/.venv/Scripts/ct2-transformers-converter.exe`의 실제 전체 경로로 바꾼다. 공백을 포함한 경로는 따옴표로 감싼다. 전역 환경의 변환기를 대신 사용하지 않는다.
+
 ```text
 python translation-lab/guard_command.py --output translation-lab/results/convert-en-ko -- ct2-transformers-converter --model translation-lab/models/opus-en-ko-source --output_dir translation-lab/models/opus-en-ko-int8 --quantization int8
 python translation-lab/guard_command.py --output translation-lab/results/convert-ko-en -- ct2-transformers-converter --model translation-lab/models/opus-ko-en-source --output_dir translation-lab/models/opus-ko-en-int8 --quantization int8
