@@ -2190,7 +2190,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get testerTokenStorageError =>
-      '토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.';
+      '토큰 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 토큰 삭제를 다시 시도하고, 삭제 확인 후 재등록해 주세요.';
 
   @override
   String get testerTokenInvalid => 'Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.';
@@ -5321,7 +5321,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get testerTokenStorageError =>
-      '토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.';
+      '토큰 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 토큰 삭제를 다시 시도하고, 삭제 확인 후 재등록해 주세요.';
 
   @override
   String get testerTokenInvalid => 'Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.';

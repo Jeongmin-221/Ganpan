@@ -56,7 +56,7 @@ testerTokenDelete|Delete token|删除令牌|トークンを削除|토큰 삭제
 testerTokenSaved|Token saved on this device. Server validation is pending.|令牌已保存在此设备，尚未经服务器验证。|トークンはこの端末に保存されています。サーバーでの検証は未実施です。|이 기기에 토큰이 저장돼 있습니다. 서버 인증 여부는 아직 확인되지 않았습니다.
 testerTokenMissing|Register a personal tester token before server translation.|使用服务器翻译前，请先注册个人测试令牌。|サーバー翻訳の前に個人用テスタートークンを登録してください。|서버 번역을 사용하려면 개인 테스터 토큰을 등록해 주세요.
 testerTokenRejected|The token was rejected or is no longer valid. Register a newly issued token.|令牌被拒绝或已失效，请注册新发放的令牌。|トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。|토큰이 거부됐거나 더 이상 유효하지 않습니다. 새로 발급받은 토큰을 등록해 주세요.
-testerTokenStorageError|Secure token storage is unavailable. Retry saving or deleting the token.|无法使用令牌安全存储，请重试保存或删除令牌。|トークンの安全な保存領域を利用できません。保存または削除を再試行してください。|토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.
+testerTokenStorageError|Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.|无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。|トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。|토큰 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 토큰 삭제를 다시 시도하고, 삭제 확인 후 재등록해 주세요.
 testerTokenInvalid|Enter only the token value, without Bearer, spaces or line breaks.|请仅输入令牌值，不要包含 Bearer、空格或换行。|Bearer、空白、改行を含めず、トークンの値だけを入力してください。|Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.
 testerTokenAbsent|No token registered on this device.|此设备尚未注册令牌。|この端末にトークンは登録されていません。|이 기기에 등록된 토큰이 없습니다.
 testerTokenDeleted|Token deleted from this device.|已从此设备删除令牌。|この端末からトークンを削除しました。|이 기기에서 토큰을 삭제했습니다.

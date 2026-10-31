@@ -805,10 +805,8 @@ final messages = <String, Message>{
       l.testerTokenMissing,
   "The token was rejected or is no longer valid. Register a newly issued token.":
       (l, a) => l.testerTokenRejected,
-  "Secure token storage is unavailable. Retry saving or deleting the token.": (
-    l,
-    a,
-  ) => l.testerTokenStorageError,
+  "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.":
+      (l, a) => l.testerTokenStorageError,
   "Enter only the token value, without Bearer, spaces or line breaks.": (
     l,
     a,
@@ -2605,7 +2603,7 @@ const englishMessagesByKey = <String, String>{
   "testerTokenMissing":
       "Register a personal tester token before server translation.",
   "testerTokenRejected": "The token was rejected or is no longer valid. Register a newly issued token.",
-  "testerTokenStorageError": "Secure token storage is unavailable. Retry saving or deleting the token.",
+  "testerTokenStorageError": "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.",
   "testerTokenInvalid":
       "Enter only the token value, without Bearer, spaces or line breaks.",
   "testerTokenAbsent": "No token registered on this device.",

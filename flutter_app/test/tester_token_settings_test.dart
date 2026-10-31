@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -144,6 +146,67 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
+  testWidgets(
+    'stalled token save releases controls, clears the draft and requires deletion before another save',
+    (tester) async {
+      final store = FakeTesterTokenStore(), gate = Completer<void>();
+      store.nextWriteGate = gate;
+      final provider = TesterTranslationTokenProvider(
+        audience: Uri.parse('https://example.invalid/'),
+        store: store,
+      );
+      addTearDown(provider.dispose);
+      await tester.pumpWidget(
+        app(
+          TesterTokenSettingsButton(
+            provider: provider,
+            beforeOpen: () async {},
+            credentialsChanging: () {},
+          ),
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('tester-token-settings')));
+      await tester.pumpAndSettle();
+      final field = find.byKey(const ValueKey('tester-token-input'));
+      final save = find.byKey(const ValueKey('tester-token-register'));
+      final remove = find.byKey(const ValueKey('tester-token-delete'));
+      await tester.enterText(field, syntheticTesterToken);
+      await tester.tap(save);
+      await tester.pump();
+      expect(tester.widget<FilledButton>(save).onPressed, isNull);
+      await tester.pump(const Duration(seconds: 9));
+      await tester.pump();
+      expect(tester.widget<FilledButton>(save).onPressed, isNotNull);
+      expect(tester.widget<TextButton>(remove).onPressed, isNotNull);
+      expect(
+        tester.widget<EditableText>(find.byType(EditableText)).controller.text,
+        isEmpty,
+      );
+      expect(find.text(UiMessages.testerTokenStorageError), findsWidgets);
+      await tester.enterText(field, 'synthetic.replacement.token');
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(store.writes, 1);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(store.deletes, 0);
+      gate.complete();
+      await tester.pumpAndSettle();
+      expect(provider.state, TesterTokenState.storageError);
+      await tester.tap(remove);
+      await tester.pumpAndSettle();
+      expect(store.values, isEmpty);
+      expect(find.text(UiMessages.testerTokenDeleted), findsOneWidget);
+      await tester.enterText(field, 'synthetic.replacement.token');
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+      expect(provider.state, TesterTokenState.registered);
+      expect(store.writes, 2);
+      expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     },
   );

@@ -3,10 +3,10 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../lib/content.dart';
-import '../lib/models/learning_identity.dart';
-import '../lib/path/curriculum.dart';
-import '../lib/speech_failure.dart';
+import 'package:ganpan/content.dart';
+import 'package:ganpan/models/learning_identity.dart';
+import 'package:ganpan/path/curriculum.dart';
+import 'package:ganpan/speech_failure.dart';
 
 void check(bool value, String reason) {
   if (!value) throw StateError(reason);

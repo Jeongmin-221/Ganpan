@@ -4119,10 +4119,10 @@ abstract class AppLocalizations {
   /// **'The token was rejected or is no longer valid. Register a newly issued token.'**
   String get testerTokenRejected;
 
-  /// Secure token storage is unavailable. Retry saving or deleting the token.
+  /// Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.
   ///
   /// In en, this message translates to:
-  /// **'Secure token storage is unavailable. Retry saving or deleting the token.'**
+  /// **'Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.'**
   String get testerTokenStorageError;
 
   /// Enter only the token value, without Bearer, spaces or line breaks.

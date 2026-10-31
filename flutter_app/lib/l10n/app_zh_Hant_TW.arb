@@ -666,7 +666,7 @@
   "testerTokenSaved": "權杖已儲存在此裝置，尚未經伺服器驗證。",
   "testerTokenMissing": "使用伺服器翻譯前，請先登錄個人測試權杖。",
   "testerTokenRejected": "權杖遭拒或已失效，請登錄新核發的權杖。",
-  "testerTokenStorageError": "無法使用權杖安全儲存空間，請重試儲存或刪除權杖。",
+  "testerTokenStorageError": "無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。",
   "testerTokenInvalid": "請只輸入權杖值，不要包含 Bearer、空白或換行。",
   "testerTokenAbsent": "此裝置尚未登錄權杖。",
   "testerTokenDeleted": "已從此裝置刪除權杖。",

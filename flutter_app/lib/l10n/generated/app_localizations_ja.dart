@@ -2176,7 +2176,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get testerTokenStorageError =>
-      'トークンの安全な保存領域を利用できません。保存または削除を再試行してください。';
+      'トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。';
 
   @override
   String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';
@@ -5282,7 +5282,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get testerTokenStorageError =>
-      'トークンの安全な保存領域を利用できません。保存または削除を再試行してください。';
+      'トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。';
 
   @override
   String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';

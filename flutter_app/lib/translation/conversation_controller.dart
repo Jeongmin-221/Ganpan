@@ -26,10 +26,12 @@ class ConversationController extends ChangeNotifier {
   bool _ownsEngine;
   final VoiceService voice;
   final bool Function() canSpeak;
+  final Duration audioPreparationTimeout;
   ConversationController({
     required this.voice,
     TranslationEngine? engine,
     bool Function()? canSpeak,
+    this.audioPreparationTimeout = const Duration(seconds: 10),
   }) : _engine = engine ?? TranslationConfiguration.create(),
        _ownsEngine = engine == null,
        canSpeak = canSpeak ?? (() => true) {
@@ -124,6 +126,11 @@ class ConversationController extends ChangeNotifier {
     _notify();
     await voice.stop();
     if (_disposed || ticket != _micTicket || !enabled) return;
+    if (voice.stopFailed) {
+      status = UiMessages.m093;
+      _notify();
+      return;
+    }
     captureFromKorean = korean;
     _recognitionBaseline = voice.recognitionSerial;
     _capture = true;
@@ -159,14 +166,27 @@ class ConversationController extends ChangeNotifier {
     _notify();
   }
 
-  Future<void> stopAudio() async {
+  Future<bool> stopAudio() async {
     ++_micTicket;
-    ++_audioEpoch;
+    final epoch = ++_audioEpoch;
     _capture = false;
     playingId = null;
     _notify();
-    await voice.stop();
-    _notify();
+    try {
+      await voice.stop().timeout(audioPreparationTimeout);
+      if (_disposed || epoch != _audioEpoch) return false;
+      if (voice.stopFailed) {
+        throw const TranslationFailure(TranslationFailureCode.audioPreparation);
+      }
+      _notify();
+      return true;
+    } catch (_) {
+      if (!_disposed && epoch == _audioEpoch) {
+        status = UiMessages.m093;
+        _notify();
+      }
+      return false;
+    }
   }
 
   Future<bool> send(String raw, {bool? fromKorean}) async {
@@ -218,10 +238,15 @@ class ConversationController extends ChangeNotifier {
         ? UiMessages.serverWaiting
         : 'Checking language models…';
     _notify();
-    await stopAudio();
-    final audioEpoch = _audioEpoch, voiceGeneration = voice.activityGeneration;
-    if (!current()) return;
+    int? audioEpoch, voiceGeneration;
     try {
+      final stopped = await stopAudio();
+      if (!current()) return;
+      if (!stopped) {
+        throw const TranslationFailure(TranslationFailureCode.audioPreparation);
+      }
+      audioEpoch = _audioEpoch;
+      voiceGeneration = voice.activityGeneration;
       final value = await translateWithMetadata(
         engine,
         message.source,
@@ -269,8 +294,8 @@ class ConversationController extends ChangeNotifier {
   Future<void> speak(ConversationMessage message) async {
     if (_disposed || !enabled || !canSpeak() || message.result == null) return;
     final wasPlaying = playingId == message.id && speaking;
-    await stopAudio();
-    if (_disposed || !enabled || wasPlaying || !canSpeak()) return;
+    final stopped = await stopAudio();
+    if (!stopped || _disposed || !enabled || wasPlaying || !canSpeak()) return;
     playingId = message.id;
     status = '';
     if (message.fromKorean) {

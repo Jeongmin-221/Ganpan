@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show MissingPluginException;
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+
 import 'speech_failure.dart';
 
 enum RecognitionPhase {
@@ -25,6 +27,7 @@ class VoiceService extends ChangeNotifier {
       status = 'Korean audio uses your device voice.',
       activeText = '';
   bool listening = false, busy = false, speaking = false;
+  bool stopFailed = false;
   double rate = .42;
   double volume = 1.0;
   bool? volumeControlSupported;
@@ -450,11 +453,13 @@ class VoiceService extends ChangeNotifier {
     }
   }
 
-  Future<void> _stopTts() async {
+  Future<bool> _stopTts() async {
     try {
-      await tts.stop();
+      return !_failed(await _bounded(tts.stop()));
+    } on MissingPluginException {
+      return true; // No native engine exists to stop on this platform.
     } catch (_) {
-      /* Engine absent/closed. */
+      return false;
     }
   }
 
@@ -469,14 +474,20 @@ class VoiceService extends ChangeNotifier {
     _cancelMicPending = false;
     _recognitionActive = false;
     listening = speaking = busy = false;
+    stopFailed = false;
     activeText = '';
     status = 'Audio and microphone stopped.';
     // Failure of one plugin must not prevent the other from stopping.
-    await Future.wait([
+    final stopped = await Future.wait([
       _stopTts(),
-      if (cancelMic) _bounded(stt.cancel()).catchError((_) {}),
+      if (cancelMic)
+        _bounded(stt.cancel()).then((_) => true, onError: (Object _) => false),
     ]);
-    if (!_stale(id)) _notify();
+    if (!_stale(id)) {
+      stopFailed = stopped.any((value) => !value);
+      if (stopFailed) status = 'Voice playback failed to finish. Please retry.';
+      _notify();
+    }
   }
 
   @override

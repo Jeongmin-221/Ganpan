@@ -2164,7 +2164,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
 
   @override
-  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+  String get testerTokenStorageError =>
+      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
 
   @override
   String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
@@ -5259,7 +5260,8 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
 
   @override
-  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+  String get testerTokenStorageError =>
+      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
 
   @override
   String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
@@ -8354,7 +8356,8 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
 
   @override
-  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+  String get testerTokenStorageError =>
+      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
 
   @override
   String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
@@ -11449,7 +11452,8 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
 
   @override
-  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+  String get testerTokenStorageError =>
+      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
 
   @override
   String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';
@@ -14544,7 +14548,8 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get testerTokenRejected => '權杖被拒或已失效，請登記新發出的權杖。';
 
   @override
-  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+  String get testerTokenStorageError =>
+      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
 
   @override
   String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空格或換行。';
@@ -17639,7 +17644,8 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
 
   @override
-  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+  String get testerTokenStorageError =>
+      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
 
   @override
   String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';

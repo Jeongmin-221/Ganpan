@@ -82,6 +82,9 @@ class _TesterTokenDialogState extends State<_TesterTokenDialog>
       await widget.provider.refresh();
     } on TranslationFailure catch (error) {
       if (mounted) {
+        if (error.code == TranslationFailureCode.credentialStorage) {
+          _input.clear();
+        }
         setState(() => _feedback = translationFailureMessage(error.code));
       }
     }
@@ -129,6 +132,9 @@ class _TesterTokenDialogState extends State<_TesterTokenDialog>
       }
     } on TranslationFailure catch (error) {
       if (mounted) {
+        if (error.code == TranslationFailureCode.credentialStorage) {
+          _input.clear();
+        }
         setState(() => _feedback = translationFailureMessage(error.code));
       }
     } finally {

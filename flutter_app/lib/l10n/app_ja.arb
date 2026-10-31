@@ -666,7 +666,7 @@
   "testerTokenSaved": "トークンはこの端末に保存されています。サーバーでの検証は未実施です。",
   "testerTokenMissing": "サーバー翻訳の前に個人用テスタートークンを登録してください。",
   "testerTokenRejected": "トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。",
-  "testerTokenStorageError": "トークンの安全な保存領域を利用できません。保存または削除を再試行してください。",
+  "testerTokenStorageError": "トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。",
   "testerTokenInvalid": "Bearer、空白、改行を含めず、トークンの値だけを入力してください。",
   "testerTokenAbsent": "この端末にトークンは登録されていません。",
   "testerTokenDeleted": "この端末からトークンを削除しました。",

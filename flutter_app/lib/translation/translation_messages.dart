@@ -23,4 +23,5 @@ String translationFailureMessage(TranslationFailureCode code) => switch (code) {
   TranslationFailureCode.credentialStorage =>
     UiMessages.testerTokenStorageError,
   TranslationFailureCode.invalidCredential => UiMessages.testerTokenInvalid,
+  TranslationFailureCode.audioPreparation => UiMessages.m093,
 };

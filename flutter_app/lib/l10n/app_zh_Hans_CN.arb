@@ -666,7 +666,7 @@
   "testerTokenSaved": "令牌已保存在此设备，尚未经服务器验证。",
   "testerTokenMissing": "使用服务器翻译前，请先注册个人测试令牌。",
   "testerTokenRejected": "令牌被拒绝或已失效，请注册新发放的令牌。",
-  "testerTokenStorageError": "无法使用令牌安全存储，请重试保存或删除令牌。",
+  "testerTokenStorageError": "无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。",
   "testerTokenInvalid": "请仅输入令牌值，不要包含 Bearer、空格或换行。",
   "testerTokenAbsent": "此设备尚未注册令牌。",
   "testerTokenDeleted": "已从此设备删除令牌。",

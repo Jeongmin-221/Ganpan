@@ -22,9 +22,17 @@ class FakeTesterTokenStore implements TesterTokenStore {
   final values = <String, String>{};
   bool failWrite = false, failDelete = false;
   Completer<void>? nextReadGate;
-  int reads = 0;
+  Completer<void>? nextWriteGate, nextDeleteGate, nextContainsGate;
+  bool ignoreDelete = false;
+  int reads = 0, writes = 0, deletes = 0;
   @override
-  Future<bool> contains(String key) async => values.containsKey(key);
+  Future<bool> contains(String key) async {
+    final gate = nextContainsGate;
+    nextContainsGate = null;
+    if (gate != null) await gate.future;
+    return values.containsKey(key);
+  }
+
   @override
   Future<String?> read(String key) async {
     reads++;
@@ -36,14 +44,22 @@ class FakeTesterTokenStore implements TesterTokenStore {
 
   @override
   Future<void> write(String key, String value) async {
+    writes++;
+    final gate = nextWriteGate;
+    nextWriteGate = null;
+    if (gate != null) await gate.future;
     if (failWrite) throw StateError('synthetic private storage error');
     values[key] = value;
   }
 
   @override
   Future<void> delete(String key) async {
+    deletes++;
+    final gate = nextDeleteGate;
+    nextDeleteGate = null;
+    if (gate != null) await gate.future;
     if (failDelete) throw StateError('synthetic private storage error');
-    values.remove(key);
+    if (!ignoreDelete) values.remove(key);
   }
 }
 
@@ -59,6 +75,14 @@ class SyntheticRevocationPolicy implements TranslationHttpErrorPolicy {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  Completer<void> heldNativeCall() {
+    final gate = Completer<void>();
+    addTearDown(() {
+      if (!gate.isCompleted) gate.complete();
+    });
+    return gate;
+  }
+
   TesterTranslationTokenProvider provider(
     FakeTesterTokenStore store, {
     String url = 'https://example.invalid/',
@@ -353,4 +377,162 @@ void main() {
     expect(testerTokenPlatformAvailable, false);
     debugDefaultTargetPlatformOverride = null;
   });
+
+  for (final operation in ['read', 'contains']) {
+    testWidgets(
+      '$operation timeout fails closed; a late result requires verified deletion',
+      (tester) async {
+        final store = FakeTesterTokenStore(), gate = heldNativeCall();
+        final auth = provider(store);
+        await auth.register(syntheticTesterToken);
+        if (operation == 'read') {
+          store.nextReadGate = gate;
+        } else {
+          store.nextContainsGate = gate;
+        }
+        final pending = operation == 'read'
+            ? auth.accessToken()
+            : auth.refresh();
+        final check = expectLater(
+          pending,
+          throwsA(failure(TranslationFailureCode.credentialStorage)),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 9));
+        expect(auth.state, TesterTokenState.storageError);
+        await check;
+        await expectLater(
+          auth.delete(),
+          throwsA(failure(TranslationFailureCode.credentialStorage)),
+        );
+        expect(store.deletes, 0);
+        if (operation == 'read') {
+          gate.completeError(StateError('synthetic late native error'));
+        } else {
+          gate.complete();
+        }
+        await tester.pump();
+        expect(auth.state, TesterTokenState.storageError);
+        await expectLater(
+          auth.accessToken(),
+          throwsA(failure(TranslationFailureCode.credentialStorage)),
+        );
+        await auth.delete();
+        expect(auth.state, TesterTokenState.absent);
+        expect(store.values, isEmpty);
+      },
+    );
+  }
+
+  testWidgets(
+    'late write cannot overwrite a new token; queued deletion fails promptly and other audience is intact',
+    (tester) async {
+      final store = FakeTesterTokenStore(), gate = heldNativeCall();
+      final auth = provider(store),
+          other = provider(store, url: 'https://other.example.invalid/');
+      await other.register('synthetic.other.token');
+      store.nextWriteGate = gate;
+      final saveCheck = expectLater(
+        auth.register(syntheticTesterToken),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await tester.pump();
+      final deleteCheck = expectLater(
+        auth.delete(),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await tester.pump(const Duration(seconds: 9));
+      expect(auth.state, TesterTokenState.storageError);
+      await saveCheck;
+      await deleteCheck;
+      expect(store.deletes, 0);
+      await expectLater(
+        auth.register('synthetic.replacement.token'),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      expect(store.writes, 2);
+      expect(await other.accessToken(), 'synthetic.other.token');
+      gate.complete();
+      await tester.pump();
+      expect(auth.state, TesterTokenState.storageError);
+      await expectLater(
+        auth.register('synthetic.replacement.token'),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await auth.delete();
+      expect(auth.state, TesterTokenState.absent);
+      await auth.register('synthetic.replacement.token');
+      expect(await auth.accessToken(), 'synthetic.replacement.token');
+      expect(await other.accessToken(), 'synthetic.other.token');
+    },
+  );
+
+  testWidgets(
+    'late deletion cannot delete a replacement; recovery must finish before registration',
+    (tester) async {
+      final store = FakeTesterTokenStore(), gate = heldNativeCall();
+      final auth = provider(store);
+      await auth.register(syntheticTesterToken);
+      store.nextDeleteGate = gate;
+      final deletion = expectLater(
+        auth.delete(),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await tester.pump();
+      final replacement = expectLater(
+        auth.register('synthetic.replacement.token'),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await tester.pump(const Duration(seconds: 9));
+      expect(auth.state, TesterTokenState.storageError);
+      await deletion;
+      await replacement;
+      expect(store.writes, 1);
+      gate.complete();
+      await tester.pump();
+      expect(auth.state, TesterTokenState.storageError);
+      await expectLater(
+        auth.register('synthetic.replacement.token'),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await auth.delete();
+      await auth.register('synthetic.replacement.token');
+      await tester.pump(const Duration(seconds: 9));
+      expect(await auth.accessToken(), 'synthetic.replacement.token');
+      expect(auth.state, TesterTokenState.registered);
+    },
+  );
+
+  testWidgets(
+    'recovery never reports deletion success when storage still contains the token',
+    (tester) async {
+      final store = FakeTesterTokenStore(), gate = heldNativeCall();
+      final auth = provider(store);
+      store.nextWriteGate = gate;
+      final check = expectLater(
+        auth.register(syntheticTesterToken),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 9));
+      expect(auth.state, TesterTokenState.storageError);
+      await check;
+      gate.complete();
+      await tester.pump();
+      store.ignoreDelete = true;
+      await expectLater(
+        auth.delete(),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      expect(auth.state, TesterTokenState.storageError);
+      await expectLater(
+        auth.register('synthetic.replacement.token'),
+        throwsA(failure(TranslationFailureCode.credentialStorage)),
+      );
+      store.ignoreDelete = false;
+      await auth.delete();
+      expect(auth.state, TesterTokenState.absent);
+      expect(store.values, isEmpty);
+    },
+  );
 }

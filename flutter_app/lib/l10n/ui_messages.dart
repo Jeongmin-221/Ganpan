@@ -685,7 +685,7 @@ abstract final class UiMessages {
   static const testerTokenRejected =
       "The token was rejected or is no longer valid. Register a newly issued token.";
   static const testerTokenStorageError =
-      "Secure token storage is unavailable. Retry saving or deleting the token.";
+      "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.";
   static const testerTokenInvalid =
       "Enter only the token value, without Bearer, spaces or line breaks.";
   static const testerTokenAbsent = "No token registered on this device.";

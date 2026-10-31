@@ -2244,7 +2244,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get testerTokenStorageError =>
-      'Secure token storage is unavailable. Retry saving or deleting the token.';
+      'Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.';
 
   @override
   String get testerTokenInvalid =>

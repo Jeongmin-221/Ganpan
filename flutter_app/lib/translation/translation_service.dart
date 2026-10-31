@@ -48,6 +48,7 @@ enum TranslationFailureCode {
   authenticationRevoked,
   credentialStorage,
   invalidCredential,
+  audioPreparation,
   cancelled,
 }
 

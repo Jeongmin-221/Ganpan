@@ -38,6 +38,10 @@ class PlatformTesterTokenStore implements TesterTokenStore {
 
 enum TesterTokenState { unknown, absent, registered, rejected, storageError }
 
+class _PendingTokenStoreCall {
+  bool settled = false;
+}
+
 bool get testerTokenPlatformAvailable =>
     kDebugMode && !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
@@ -51,7 +55,9 @@ class TesterTranslationTokenProvider extends ChangeNotifier
   final TesterTokenStore _store;
   final bool Function() _available;
   final String _key;
+  final Duration storageTimeout;
   Future<void> _queue = Future.value();
+  _PendingTokenStoreCall? _uncertain;
   bool _disposed = false, _blocked = false;
   int _revision = 0;
   TesterTokenState _state = TesterTokenState.unknown;
@@ -62,6 +68,7 @@ class TesterTranslationTokenProvider extends ChangeNotifier
     required this.audience,
     TesterTokenStore? store,
     bool Function()? available,
+    this.storageTimeout = const Duration(seconds: 8),
   }) : _store = store ?? const PlatformTesterTokenStore(),
        _available = available ?? (() => testerTokenPlatformAvailable),
        _key =
@@ -79,9 +86,37 @@ class TesterTranslationTokenProvider extends ChangeNotifier
     if (!_disposed) notifyListeners();
   }
 
-  Future<T> _serial<T>(Future<T> Function() task) {
+  /// Timing out the Dart caller cannot cancel a native write/delete. Keep the
+  /// actual operation tracked and quarantine this audience until it settles.
+  /// Only an explicit, verified deletion can then permit registration again.
+  Future<T> _storeCall<T>(Future<T> Function() call) async {
+    final pending = _PendingTokenStoreCall();
+    final native = Future<T>.sync(call);
+    unawaited(
+      native.then<void>(
+        (_) => pending.settled = true,
+        onError: (Object _, StackTrace _) {
+          pending.settled = true;
+        },
+      ),
+    );
+    try {
+      return await native.timeout(storageTimeout);
+    } on TimeoutException {
+      _uncertain = pending;
+      _blocked = true;
+      ++_revision;
+      _set(TesterTokenState.storageError);
+      throw const TranslationFailure(TranslationFailureCode.credentialStorage);
+    }
+  }
+
+  Future<T> _serial<T>(
+    Future<T> Function() task, {
+    bool allowRecovery = false,
+  }) {
     final run = _queue.then((_) async {
-      if (!available) {
+      if (!available || (_uncertain != null && !allowRecovery)) {
         throw const TranslationFailure(
           TranslationFailureCode.credentialStorage,
         );
@@ -105,7 +140,7 @@ class TesterTranslationTokenProvider extends ChangeNotifier
   Future<void> refresh() => _serial(() async {
     if (!_blocked) {
       _set(
-        await _store.contains(_key)
+        await _storeCall(() => _store.contains(_key))
             ? TesterTokenState.registered
             : TesterTokenState.absent,
       );
@@ -121,7 +156,7 @@ class TesterTranslationTokenProvider extends ChangeNotifier
     }
     ++_revision;
     return _serial(() async {
-      await _store.write(_key, token);
+      await _storeCall(() => _store.write(_key, token));
       _blocked = false;
       _set(TesterTokenState.registered);
     });
@@ -132,9 +167,25 @@ class TesterTranslationTokenProvider extends ChangeNotifier
     _blocked = true;
     ++_revision;
     return _serial(() async {
-      await _store.delete(_key);
+      final uncertain = _uncertain;
+      if (uncertain != null && !uncertain.settled) {
+        throw const TranslationFailure(
+          TranslationFailureCode.credentialStorage,
+        );
+      }
+      await _storeCall(() => _store.delete(_key));
+      if (uncertain != null) {
+        // Do not trust late completion as success or reuse the unknown token.
+        // No native call can still be running when this recovery starts.
+        if (await _storeCall(() => _store.contains(_key))) {
+          throw const TranslationFailure(
+            TranslationFailureCode.credentialStorage,
+          );
+        }
+        _uncertain = null;
+      }
       _set(TesterTokenState.absent);
-    });
+    }, allowRecovery: true);
   }
 
   @override
@@ -146,7 +197,7 @@ class TesterTranslationTokenProvider extends ChangeNotifier
           TranslationFailureCode.authenticationRequired,
         );
       }
-      final token = await _store.read(_key);
+      final token = await _storeCall(() => _store.read(_key));
       if (_blocked || revision != _revision) {
         throw const TranslationFailure(
           TranslationFailureCode.authenticationRequired,
@@ -174,17 +225,17 @@ class TesterTranslationTokenProvider extends ChangeNotifier
     _blocked = true;
     ++_revision;
     return _serial(() async {
-      await _store.delete(_key);
+      await _storeCall(() => _store.delete(_key));
       _set(TesterTokenState.rejected);
     });
   }
 
   @override
   Future<void> rejectAccessToken(String? rejectedToken) => _serial(() async {
-    if (await _store.read(_key) != rejectedToken) return;
+    if (await _storeCall(() => _store.read(_key)) != rejectedToken) return;
     _blocked = true;
     _set(TesterTokenState.rejected);
-    await _store.delete(_key);
+    await _storeCall(() => _store.delete(_key));
   });
 
   @override
