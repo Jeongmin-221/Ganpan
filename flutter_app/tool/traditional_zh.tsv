@@ -816,3 +816,17 @@ serverOfflineCaution|裝置內翻譯可能改變原意。經審閱的旅行用�
 serverUnverified|伺服器機器翻譯 · 未經審閱|伺服器機器翻譯 · 未經審閱
 serverVerified|伺服器將此翻譯標示為已驗證。|伺服器將此翻譯標示為已驗證。
 serverCancel|取消伺服器翻譯|取消伺服器翻譯
+testerAuthTitle|測試者驗證|測試者驗證
+testerAuthHelp|請登錄伺服器管理員發放的個人權杖，請勿將它當成待翻譯文字輸入。|請登記伺服器管理員發出的個人權杖，切勿將它當作待翻譯文字輸入。
+testerTokenLabel|個人伺服器權杖|個人伺服器權杖
+testerTokenRegister|儲存權杖|儲存權杖
+testerTokenDelete|刪除權杖|刪除權杖
+testerTokenSaved|權杖已儲存在此裝置，尚未經伺服器驗證。|權杖已儲存在此裝置，尚未經伺服器驗證。
+testerTokenMissing|使用伺服器翻譯前，請先登錄個人測試權杖。|使用伺服器翻譯前，請先登記個人測試權杖。
+testerTokenRejected|權杖遭拒或已失效，請登錄新核發的權杖。|權杖被拒或已失效，請登記新發出的權杖。
+testerTokenStorageError|無法使用權杖安全儲存空間，請重試儲存或刪除權杖。|無法使用權杖安全儲存空間，請重試儲存或刪除權杖。
+testerTokenInvalid|請只輸入權杖值，不要包含 Bearer、空白或換行。|請只輸入權杖值，不要包含 Bearer、空格或換行。
+testerTokenAbsent|此裝置尚未登錄權杖。|此裝置尚未登記權杖。
+testerTokenDeleted|已從此裝置刪除權杖。|已從此裝置刪除權杖。
+testerTokenChecking|正在檢查已儲存的權杖…|正在檢查已儲存的權杖…
+testerTokenAudience|伺服器：{p0}|伺服器：{p0}

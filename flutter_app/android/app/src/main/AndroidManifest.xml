@@ -7,6 +7,8 @@
         <intent><action android:name="android.intent.action.VIEW" /><data android:scheme="tel" /></intent>
     </queries>
     <application
+        android:fullBackupContent="@xml/tester_auth_backup_rules"
+        android:dataExtractionRules="@xml/tester_auth_data_extraction_rules"
         android:label="간판한글"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

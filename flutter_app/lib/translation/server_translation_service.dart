@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 
 import '../l10n/ui_messages.dart';
 import 'translation_service.dart';
+import 'translation_http_contract.dart';
 
 /// A future session implementation can refresh here before returning a token.
 /// It should throw authenticationExpired/authenticationRefreshFailed on failure.
@@ -12,6 +13,15 @@ import 'translation_service.dart';
 abstract interface class TranslationTokenProvider {
   Future<String?> accessToken();
   Future<void> invalidate();
+}
+
+/// Optional rejection hook avoids a late rejection deleting a replacement token.
+abstract interface class RejectedTranslationTokenHandler {
+  Future<void> rejectAccessToken(String? rejectedToken);
+}
+
+abstract interface class AudienceBoundTranslationTokenProvider {
+  Uri get audience;
 }
 
 class AnonymousTranslationTokenProvider implements TranslationTokenProvider {
@@ -35,6 +45,8 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
   final http.Client _client;
   final bool _ownsClient;
   final TranslationTokenProvider tokenProvider;
+  final TranslationHttpErrorPolicy errorPolicy;
+  final TranslationAuthorizationPolicy authorizationPolicy;
   // Queue wait can already take 30 s. This is a total client deadline, not
   // a statement about the server's inference or queue state.
   final Duration timeout;
@@ -45,6 +57,8 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
     required String baseUrl,
     http.Client? client,
     this.tokenProvider = const AnonymousTranslationTokenProvider(),
+    this.errorPolicy = const ProvisionalTranslationHttpErrorPolicy(),
+    this.authorizationPolicy = const BearerTranslationAuthorization(),
     this.timeout = const Duration(seconds: 45),
   }) : _baseUrl = validBaseUrl(baseUrl),
        _client = client ?? http.Client(),
@@ -158,6 +172,14 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
   ) async {
     String? token;
     try {
+      final provider = tokenProvider;
+      if (provider is AudienceBoundTranslationTokenProvider &&
+          (provider as AudienceBoundTranslationTokenProvider).audience !=
+              _baseUrl) {
+        throw const TranslationFailure(
+          TranslationFailureCode.authenticationRequired,
+        );
+      }
       token = await tokenProvider.accessToken();
     } on TranslationFailure {
       rethrow;
@@ -184,10 +206,7 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
             'target_lang': target,
           });
     if (token != null) {
-      if (token.isEmpty || token.contains(RegExp(r'[\r\n]'))) {
-        throw const TranslationFailure(TranslationFailureCode.authentication);
-      }
-      request.headers['Authorization'] = 'Bearer $token';
+      request.headers.addAll(authorizationPolicy.headers(token));
     }
     progress(UiMessages.serverTranslating);
     final response = await _client.send(request);
@@ -198,27 +217,25 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
     if (response.statusCode != 200) {
       // Close the response stream without reading/echoing an error payload.
       _discard(response);
-      switch (response.statusCode) {
-        case 401:
-          try {
-            await tokenProvider.invalidate();
-          } catch (_) {
-            throw const TranslationFailure(
-              TranslationFailureCode.authenticationRefreshFailed,
-            );
+      final failure = errorPolicy.classify(response.statusCode);
+      if (failure.rejectToken) {
+        try {
+          final provider = tokenProvider;
+          if (provider is RejectedTranslationTokenHandler) {
+            await (provider as RejectedTranslationTokenHandler)
+                .rejectAccessToken(token);
+          } else {
+            await provider.invalidate();
           }
+        } on TranslationFailure {
+          rethrow;
+        } catch (_) {
           throw const TranslationFailure(
-            TranslationFailureCode.authenticationExpired,
+            TranslationFailureCode.authenticationRefreshFailed,
           );
-        case 403:
-          throw const TranslationFailure(TranslationFailureCode.authentication);
-        case 429 || 503:
-          throw const TranslationFailure(TranslationFailureCode.busy);
-        case 408 || 504:
-          throw const TranslationFailure(TranslationFailureCode.timeout);
-        default:
-          throw const TranslationFailure(TranslationFailureCode.rejected);
+        }
       }
+      throw TranslationFailure(failure.code);
     }
     final bytes = <int>[];
     await for (final chunk in response.stream) {
@@ -254,6 +271,9 @@ class TraversationServerTranslationService implements ManagedTranslationEngine {
         engine: json['engine'] as String,
         verified: json['verified'] as bool,
         latencyMs: json['latency_ms'] as num,
+        translationSource: json['translation_source'] is String
+            ? json['translation_source'] as String
+            : null,
       );
     } catch (_) {
       throw const TranslationFailure(TranslationFailureCode.invalidResponse);

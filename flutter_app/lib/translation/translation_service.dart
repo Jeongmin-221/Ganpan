@@ -44,6 +44,10 @@ enum TranslationFailureCode {
   authentication,
   authenticationExpired,
   authenticationRefreshFailed,
+  authenticationRequired,
+  authenticationRevoked,
+  credentialStorage,
+  invalidCredential,
   cancelled,
 }
 
@@ -129,6 +133,7 @@ class TranslationResult {
   final String engine;
   final bool verified;
   final num? latencyMs;
+  final String? translationSource;
   const TranslationResult(
     this.source,
     this.translated,
@@ -137,6 +142,7 @@ class TranslationResult {
     this.engine = 'ml-kit',
     this.verified = false,
     this.latencyMs,
+    this.translationSource,
   });
   String get ko => fromKorean ? source : translated;
   String get en => fromKorean ? translated : source;

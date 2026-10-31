@@ -2140,6 +2140,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String get serverCancel => '取消服务器翻译';
 
   @override
+  String get testerAuthTitle => '测试者身份验证';
+
+  @override
+  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
+
+  @override
+  String get testerTokenLabel => '个人服务器令牌';
+
+  @override
+  String get testerTokenRegister => '保存令牌';
+
+  @override
+  String get testerTokenDelete => '删除令牌';
+
+  @override
+  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
+
+  @override
+  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
+
+  @override
+  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
+
+  @override
+  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+
+  @override
+  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
+
+  @override
+  String get testerTokenAbsent => '此设备尚未注册令牌。';
+
+  @override
+  String get testerTokenDeleted => '已从此设备删除令牌。';
+
+  @override
+  String get testerTokenChecking => '正在检查已保存的令牌…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '服务器：$p0';
+  }
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -5189,6 +5233,50 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get serverCancel => '取消服务器翻译';
+
+  @override
+  String get testerAuthTitle => '测试者身份验证';
+
+  @override
+  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
+
+  @override
+  String get testerTokenLabel => '个人服务器令牌';
+
+  @override
+  String get testerTokenRegister => '保存令牌';
+
+  @override
+  String get testerTokenDelete => '删除令牌';
+
+  @override
+  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
+
+  @override
+  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
+
+  @override
+  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
+
+  @override
+  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+
+  @override
+  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
+
+  @override
+  String get testerTokenAbsent => '此设备尚未注册令牌。';
+
+  @override
+  String get testerTokenDeleted => '已从此设备删除令牌。';
+
+  @override
+  String get testerTokenChecking => '正在检查已保存的令牌…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '服务器：$p0';
+  }
 
   @override
   String get tVocabulary => '单词本';
@@ -8242,6 +8330,50 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get serverCancel => '取消服务器翻译';
 
   @override
+  String get testerAuthTitle => '测试者身份验证';
+
+  @override
+  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
+
+  @override
+  String get testerTokenLabel => '个人服务器令牌';
+
+  @override
+  String get testerTokenRegister => '保存令牌';
+
+  @override
+  String get testerTokenDelete => '删除令牌';
+
+  @override
+  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
+
+  @override
+  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
+
+  @override
+  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
+
+  @override
+  String get testerTokenStorageError => '无法使用令牌安全存储，请重试保存或删除令牌。';
+
+  @override
+  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
+
+  @override
+  String get testerTokenAbsent => '此设备尚未注册令牌。';
+
+  @override
+  String get testerTokenDeleted => '已从此设备删除令牌。';
+
+  @override
+  String get testerTokenChecking => '正在检查已保存的令牌…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '服务器：$p0';
+  }
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -11291,6 +11423,50 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get serverCancel => '取消伺服器翻譯';
+
+  @override
+  String get testerAuthTitle => '測試者驗證';
+
+  @override
+  String get testerAuthHelp => '請登錄伺服器管理員發放的個人權杖，請勿將它當成待翻譯文字輸入。';
+
+  @override
+  String get testerTokenLabel => '個人伺服器權杖';
+
+  @override
+  String get testerTokenRegister => '儲存權杖';
+
+  @override
+  String get testerTokenDelete => '刪除權杖';
+
+  @override
+  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
+
+  @override
+  String get testerTokenMissing => '使用伺服器翻譯前，請先登錄個人測試權杖。';
+
+  @override
+  String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
+
+  @override
+  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+
+  @override
+  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';
+
+  @override
+  String get testerTokenAbsent => '此裝置尚未登錄權杖。';
+
+  @override
+  String get testerTokenDeleted => '已從此裝置刪除權杖。';
+
+  @override
+  String get testerTokenChecking => '正在檢查已儲存的權杖…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '伺服器：$p0';
+  }
 
   @override
   String get tVocabulary => '單字本';
@@ -14344,6 +14520,50 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get serverCancel => '取消伺服器翻譯';
 
   @override
+  String get testerAuthTitle => '測試者驗證';
+
+  @override
+  String get testerAuthHelp => '請登記伺服器管理員發出的個人權杖，切勿將它當作待翻譯文字輸入。';
+
+  @override
+  String get testerTokenLabel => '個人伺服器權杖';
+
+  @override
+  String get testerTokenRegister => '儲存權杖';
+
+  @override
+  String get testerTokenDelete => '刪除權杖';
+
+  @override
+  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
+
+  @override
+  String get testerTokenMissing => '使用伺服器翻譯前，請先登記個人測試權杖。';
+
+  @override
+  String get testerTokenRejected => '權杖被拒或已失效，請登記新發出的權杖。';
+
+  @override
+  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+
+  @override
+  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空格或換行。';
+
+  @override
+  String get testerTokenAbsent => '此裝置尚未登記權杖。';
+
+  @override
+  String get testerTokenDeleted => '已從此裝置刪除權杖。';
+
+  @override
+  String get testerTokenChecking => '正在檢查已儲存的權杖…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '伺服器：$p0';
+  }
+
+  @override
   String get tVocabulary => '詞彙簿';
 
   @override
@@ -17393,6 +17613,50 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get serverCancel => '取消伺服器翻譯';
+
+  @override
+  String get testerAuthTitle => '測試者驗證';
+
+  @override
+  String get testerAuthHelp => '請登錄伺服器管理員發放的個人權杖，請勿將它當成待翻譯文字輸入。';
+
+  @override
+  String get testerTokenLabel => '個人伺服器權杖';
+
+  @override
+  String get testerTokenRegister => '儲存權杖';
+
+  @override
+  String get testerTokenDelete => '刪除權杖';
+
+  @override
+  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
+
+  @override
+  String get testerTokenMissing => '使用伺服器翻譯前，請先登錄個人測試權杖。';
+
+  @override
+  String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
+
+  @override
+  String get testerTokenStorageError => '無法使用權杖安全儲存空間，請重試儲存或刪除權杖。';
+
+  @override
+  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';
+
+  @override
+  String get testerTokenAbsent => '此裝置尚未登錄權杖。';
+
+  @override
+  String get testerTokenDeleted => '已從此裝置刪除權杖。';
+
+  @override
+  String get testerTokenChecking => '正在檢查已儲存的權杖…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '伺服器：$p0';
+  }
 
   @override
   String get tVocabulary => '單字本';

@@ -48,3 +48,17 @@ serverOfflineCaution|On-device translation may change the meaning. Reviewed trav
 serverUnverified|Server machine translation · not reviewed|服务器机器翻译 · 未经审核|サーバーの機械翻訳 · 未確認|서버 기계 번역 · 미검수
 serverVerified|Server reports this translation as verified.|服务器将此翻译标记为已验证。|サーバーはこの翻訳を検証済みと報告しています。|서버가 이 번역을 검증 완료로 표시했습니다.
 serverCancel|Cancel server translation|取消服务器翻译|サーバー翻訳をキャンセル|서버 번역 취소
+testerAuthTitle|Tester authentication|测试者身份验证|テスター認証|테스터 인증
+testerAuthHelp|Register your personal token issued by server administration. Never enter it as a translation.|请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。|サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。|서버 관리자가 발급한 개인 토큰을 등록하세요. 번역할 문장에 토큰을 입력하지 마세요.
+testerTokenLabel|Personal server token|个人服务器令牌|個人用サーバートークン|개인 서버 토큰
+testerTokenRegister|Save token|保存令牌|トークンを保存|토큰 저장
+testerTokenDelete|Delete token|删除令牌|トークンを削除|토큰 삭제
+testerTokenSaved|Token saved on this device. Server validation is pending.|令牌已保存在此设备，尚未经服务器验证。|トークンはこの端末に保存されています。サーバーでの検証は未実施です。|이 기기에 토큰이 저장돼 있습니다. 서버 인증 여부는 아직 확인되지 않았습니다.
+testerTokenMissing|Register a personal tester token before server translation.|使用服务器翻译前，请先注册个人测试令牌。|サーバー翻訳の前に個人用テスタートークンを登録してください。|서버 번역을 사용하려면 개인 테스터 토큰을 등록해 주세요.
+testerTokenRejected|The token was rejected or is no longer valid. Register a newly issued token.|令牌被拒绝或已失效，请注册新发放的令牌。|トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。|토큰이 거부됐거나 더 이상 유효하지 않습니다. 새로 발급받은 토큰을 등록해 주세요.
+testerTokenStorageError|Secure token storage is unavailable. Retry saving or deleting the token.|无法使用令牌安全存储，请重试保存或删除令牌。|トークンの安全な保存領域を利用できません。保存または削除を再試行してください。|토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.
+testerTokenInvalid|Enter only the token value, without Bearer, spaces or line breaks.|请仅输入令牌值，不要包含 Bearer、空格或换行。|Bearer、空白、改行を含めず、トークンの値だけを入力してください。|Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.
+testerTokenAbsent|No token registered on this device.|此设备尚未注册令牌。|この端末にトークンは登録されていません。|이 기기에 등록된 토큰이 없습니다.
+testerTokenDeleted|Token deleted from this device.|已从此设备删除令牌。|この端末からトークンを削除しました。|이 기기에서 토큰을 삭제했습니다.
+testerTokenChecking|Checking saved token…|正在检查已保存的令牌…|保存済みトークンを確認中…|저장된 토큰 확인 중…
+testerTokenAudience|Server: {p0}|服务器：{p0}|サーバー: {p0}|서버: {p0}

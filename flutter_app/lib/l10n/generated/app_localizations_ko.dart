@@ -2163,6 +2163,53 @@ class AppLocalizationsKo extends AppLocalizations {
   String get serverCancel => '서버 번역 취소';
 
   @override
+  String get testerAuthTitle => '테스터 인증';
+
+  @override
+  String get testerAuthHelp =>
+      '서버 관리자가 발급한 개인 토큰을 등록하세요. 번역할 문장에 토큰을 입력하지 마세요.';
+
+  @override
+  String get testerTokenLabel => '개인 서버 토큰';
+
+  @override
+  String get testerTokenRegister => '토큰 저장';
+
+  @override
+  String get testerTokenDelete => '토큰 삭제';
+
+  @override
+  String get testerTokenSaved => '이 기기에 토큰이 저장돼 있습니다. 서버 인증 여부는 아직 확인되지 않았습니다.';
+
+  @override
+  String get testerTokenMissing => '서버 번역을 사용하려면 개인 테스터 토큰을 등록해 주세요.';
+
+  @override
+  String get testerTokenRejected =>
+      '토큰이 거부됐거나 더 이상 유효하지 않습니다. 새로 발급받은 토큰을 등록해 주세요.';
+
+  @override
+  String get testerTokenStorageError =>
+      '토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.';
+
+  @override
+  String get testerTokenInvalid => 'Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.';
+
+  @override
+  String get testerTokenAbsent => '이 기기에 등록된 토큰이 없습니다.';
+
+  @override
+  String get testerTokenDeleted => '이 기기에서 토큰을 삭제했습니다.';
+
+  @override
+  String get testerTokenChecking => '저장된 토큰 확인 중…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '서버: $p0';
+  }
+
+  @override
   String get tVocabulary => '단어장';
 
   @override
@@ -5245,6 +5292,53 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get serverCancel => '서버 번역 취소';
+
+  @override
+  String get testerAuthTitle => '테스터 인증';
+
+  @override
+  String get testerAuthHelp =>
+      '서버 관리자가 발급한 개인 토큰을 등록하세요. 번역할 문장에 토큰을 입력하지 마세요.';
+
+  @override
+  String get testerTokenLabel => '개인 서버 토큰';
+
+  @override
+  String get testerTokenRegister => '토큰 저장';
+
+  @override
+  String get testerTokenDelete => '토큰 삭제';
+
+  @override
+  String get testerTokenSaved => '이 기기에 토큰이 저장돼 있습니다. 서버 인증 여부는 아직 확인되지 않았습니다.';
+
+  @override
+  String get testerTokenMissing => '서버 번역을 사용하려면 개인 테스터 토큰을 등록해 주세요.';
+
+  @override
+  String get testerTokenRejected =>
+      '토큰이 거부됐거나 더 이상 유효하지 않습니다. 새로 발급받은 토큰을 등록해 주세요.';
+
+  @override
+  String get testerTokenStorageError =>
+      '토큰 보안 저장소를 사용할 수 없습니다. 토큰 저장 또는 삭제를 다시 시도해 주세요.';
+
+  @override
+  String get testerTokenInvalid => 'Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.';
+
+  @override
+  String get testerTokenAbsent => '이 기기에 등록된 토큰이 없습니다.';
+
+  @override
+  String get testerTokenDeleted => '이 기기에서 토큰을 삭제했습니다.';
+
+  @override
+  String get testerTokenChecking => '저장된 토큰 확인 중…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return '서버: $p0';
+  }
 
   @override
   String get tVocabulary => '단어장';

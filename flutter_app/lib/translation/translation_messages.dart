@@ -12,8 +12,15 @@ String translationFailureMessage(TranslationFailureCode code) => switch (code) {
   TranslationFailureCode.rejected => UiMessages.serverRejected,
   TranslationFailureCode.authentication => UiMessages.serverAuthentication,
   TranslationFailureCode.authenticationExpired =>
-    UiMessages.serverAuthenticationExpired,
+    UiMessages.testerTokenRejected,
   TranslationFailureCode.authenticationRefreshFailed =>
     UiMessages.serverAuthenticationRefreshFailed,
   TranslationFailureCode.cancelled => UiMessages.serverCancelled,
+  TranslationFailureCode.authenticationRequired =>
+    UiMessages.testerTokenMissing,
+  TranslationFailureCode.authenticationRevoked =>
+    UiMessages.testerTokenRejected,
+  TranslationFailureCode.credentialStorage =>
+    UiMessages.testerTokenStorageError,
+  TranslationFailureCode.invalidCredential => UiMessages.testerTokenInvalid,
 };

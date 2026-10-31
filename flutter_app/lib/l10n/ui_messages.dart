@@ -672,6 +672,25 @@ abstract final class UiMessages {
   static const serverUnverified = "Server machine translation · not reviewed";
   static const serverVerified = "Server reports this translation as verified.";
   static const serverCancel = "Cancel server translation";
+  static const testerAuthTitle = "Tester authentication";
+  static const testerAuthHelp =
+      "Register your personal token issued by server administration. Never enter it as a translation.";
+  static const testerTokenLabel = "Personal server token";
+  static const testerTokenRegister = "Save token";
+  static const testerTokenDelete = "Delete token";
+  static const testerTokenSaved =
+      "Token saved on this device. Server validation is pending.";
+  static const testerTokenMissing =
+      "Register a personal tester token before server translation.";
+  static const testerTokenRejected =
+      "The token was rejected or is no longer valid. Register a newly issued token.";
+  static const testerTokenStorageError =
+      "Secure token storage is unavailable. Retry saving or deleting the token.";
+  static const testerTokenInvalid =
+      "Enter only the token value, without Bearer, spaces or line breaks.";
+  static const testerTokenAbsent = "No token registered on this device.";
+  static const testerTokenDeleted = "Token deleted from this device.";
+  static const testerTokenChecking = "Checking saved token…";
   static const tVocabulary = "Vocabulary";
   static const tDirections = "Directions";
   static const tRestaurantDescription = "Order food and understand the menu.";

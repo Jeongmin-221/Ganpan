@@ -5,6 +5,7 @@ import '../l10n/ui_messages.dart';
 import '../translation/conversation_controller.dart';
 import '../translation/translation_configuration.dart';
 import '../translation/translation_service.dart';
+import 'tester_token_settings.dart';
 
 /// Presentation only. No HTTP, token management or persisted backend preference.
 class TranslationModeBar extends StatelessWidget {
@@ -19,6 +20,15 @@ class TranslationModeBar extends StatelessWidget {
         Wrap(
           spacing: 8,
           children: [
+            if (TranslationConfiguration.testerTokens case final provider?)
+              TesterTokenSettingsButton(
+                provider: provider,
+                beforeOpen: () async {
+                  conversation.cancelTranslation();
+                  await conversation.stopAudio();
+                },
+                credentialsChanging: conversation.cancelTranslation,
+              ),
             for (final online in [false, true])
               ChoiceChip(
                 key: ValueKey(

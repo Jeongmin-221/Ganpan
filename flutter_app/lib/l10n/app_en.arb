@@ -3690,6 +3690,80 @@
     "description": "Cancel server translation",
     "placeholders": {}
   },
+  "testerAuthTitle": "Tester authentication",
+  "@testerAuthTitle": {
+    "description": "Tester authentication",
+    "placeholders": {}
+  },
+  "testerAuthHelp": "Register your personal token issued by server administration. Never enter it as a translation.",
+  "@testerAuthHelp": {
+    "description": "Register your personal token issued by server administration. Never enter it as a translation.",
+    "placeholders": {}
+  },
+  "testerTokenLabel": "Personal server token",
+  "@testerTokenLabel": {
+    "description": "Personal server token",
+    "placeholders": {}
+  },
+  "testerTokenRegister": "Save token",
+  "@testerTokenRegister": {
+    "description": "Save token",
+    "placeholders": {}
+  },
+  "testerTokenDelete": "Delete token",
+  "@testerTokenDelete": {
+    "description": "Delete token",
+    "placeholders": {}
+  },
+  "testerTokenSaved": "Token saved on this device. Server validation is pending.",
+  "@testerTokenSaved": {
+    "description": "Token saved on this device. Server validation is pending.",
+    "placeholders": {}
+  },
+  "testerTokenMissing": "Register a personal tester token before server translation.",
+  "@testerTokenMissing": {
+    "description": "Register a personal tester token before server translation.",
+    "placeholders": {}
+  },
+  "testerTokenRejected": "The token was rejected or is no longer valid. Register a newly issued token.",
+  "@testerTokenRejected": {
+    "description": "The token was rejected or is no longer valid. Register a newly issued token.",
+    "placeholders": {}
+  },
+  "testerTokenStorageError": "Secure token storage is unavailable. Retry saving or deleting the token.",
+  "@testerTokenStorageError": {
+    "description": "Secure token storage is unavailable. Retry saving or deleting the token.",
+    "placeholders": {}
+  },
+  "testerTokenInvalid": "Enter only the token value, without Bearer, spaces or line breaks.",
+  "@testerTokenInvalid": {
+    "description": "Enter only the token value, without Bearer, spaces or line breaks.",
+    "placeholders": {}
+  },
+  "testerTokenAbsent": "No token registered on this device.",
+  "@testerTokenAbsent": {
+    "description": "No token registered on this device.",
+    "placeholders": {}
+  },
+  "testerTokenDeleted": "Token deleted from this device.",
+  "@testerTokenDeleted": {
+    "description": "Token deleted from this device.",
+    "placeholders": {}
+  },
+  "testerTokenChecking": "Checking saved token…",
+  "@testerTokenChecking": {
+    "description": "Checking saved token…",
+    "placeholders": {}
+  },
+  "testerTokenAudience": "Server: {p0}",
+  "@testerTokenAudience": {
+    "description": "Server: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "tVocabulary": "Vocabulary",
   "@tVocabulary": {
     "description": "Vocabulary",

@@ -2215,6 +2215,56 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverCancel => 'Cancel server translation';
 
   @override
+  String get testerAuthTitle => 'Tester authentication';
+
+  @override
+  String get testerAuthHelp =>
+      'Register your personal token issued by server administration. Never enter it as a translation.';
+
+  @override
+  String get testerTokenLabel => 'Personal server token';
+
+  @override
+  String get testerTokenRegister => 'Save token';
+
+  @override
+  String get testerTokenDelete => 'Delete token';
+
+  @override
+  String get testerTokenSaved =>
+      'Token saved on this device. Server validation is pending.';
+
+  @override
+  String get testerTokenMissing =>
+      'Register a personal tester token before server translation.';
+
+  @override
+  String get testerTokenRejected =>
+      'The token was rejected or is no longer valid. Register a newly issued token.';
+
+  @override
+  String get testerTokenStorageError =>
+      'Secure token storage is unavailable. Retry saving or deleting the token.';
+
+  @override
+  String get testerTokenInvalid =>
+      'Enter only the token value, without Bearer, spaces or line breaks.';
+
+  @override
+  String get testerTokenAbsent => 'No token registered on this device.';
+
+  @override
+  String get testerTokenDeleted => 'Token deleted from this device.';
+
+  @override
+  String get testerTokenChecking => 'Checking saved token…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return 'Server: $p0';
+  }
+
+  @override
   String get tVocabulary => 'Vocabulary';
 
   @override

@@ -2150,6 +2150,52 @@ class AppLocalizationsJa extends AppLocalizations {
   String get serverCancel => 'サーバー翻訳をキャンセル';
 
   @override
+  String get testerAuthTitle => 'テスター認証';
+
+  @override
+  String get testerAuthHelp => 'サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。';
+
+  @override
+  String get testerTokenLabel => '個人用サーバートークン';
+
+  @override
+  String get testerTokenRegister => 'トークンを保存';
+
+  @override
+  String get testerTokenDelete => 'トークンを削除';
+
+  @override
+  String get testerTokenSaved => 'トークンはこの端末に保存されています。サーバーでの検証は未実施です。';
+
+  @override
+  String get testerTokenMissing => 'サーバー翻訳の前に個人用テスタートークンを登録してください。';
+
+  @override
+  String get testerTokenRejected =>
+      'トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。';
+
+  @override
+  String get testerTokenStorageError =>
+      'トークンの安全な保存領域を利用できません。保存または削除を再試行してください。';
+
+  @override
+  String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';
+
+  @override
+  String get testerTokenAbsent => 'この端末にトークンは登録されていません。';
+
+  @override
+  String get testerTokenDeleted => 'この端末からトークンを削除しました。';
+
+  @override
+  String get testerTokenChecking => '保存済みトークンを確認中…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return 'サーバー: $p0';
+  }
+
+  @override
   String get tVocabulary => '単語帳';
 
   @override
@@ -5208,6 +5254,52 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get serverCancel => 'サーバー翻訳をキャンセル';
+
+  @override
+  String get testerAuthTitle => 'テスター認証';
+
+  @override
+  String get testerAuthHelp => 'サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。';
+
+  @override
+  String get testerTokenLabel => '個人用サーバートークン';
+
+  @override
+  String get testerTokenRegister => 'トークンを保存';
+
+  @override
+  String get testerTokenDelete => 'トークンを削除';
+
+  @override
+  String get testerTokenSaved => 'トークンはこの端末に保存されています。サーバーでの検証は未実施です。';
+
+  @override
+  String get testerTokenMissing => 'サーバー翻訳の前に個人用テスタートークンを登録してください。';
+
+  @override
+  String get testerTokenRejected =>
+      'トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。';
+
+  @override
+  String get testerTokenStorageError =>
+      'トークンの安全な保存領域を利用できません。保存または削除を再試行してください。';
+
+  @override
+  String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';
+
+  @override
+  String get testerTokenAbsent => 'この端末にトークンは登録されていません。';
+
+  @override
+  String get testerTokenDeleted => 'この端末からトークンを削除しました。';
+
+  @override
+  String get testerTokenChecking => '保存済みトークンを確認中…';
+
+  @override
+  String testerTokenAudience(String p0) {
+    return 'サーバー: $p0';
+  }
 
   @override
   String get tVocabulary => '単語帳';

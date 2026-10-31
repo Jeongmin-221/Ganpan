@@ -4071,6 +4071,90 @@ abstract class AppLocalizations {
   /// **'Cancel server translation'**
   String get serverCancel;
 
+  /// Tester authentication
+  ///
+  /// In en, this message translates to:
+  /// **'Tester authentication'**
+  String get testerAuthTitle;
+
+  /// Register your personal token issued by server administration. Never enter it as a translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Register your personal token issued by server administration. Never enter it as a translation.'**
+  String get testerAuthHelp;
+
+  /// Personal server token
+  ///
+  /// In en, this message translates to:
+  /// **'Personal server token'**
+  String get testerTokenLabel;
+
+  /// Save token
+  ///
+  /// In en, this message translates to:
+  /// **'Save token'**
+  String get testerTokenRegister;
+
+  /// Delete token
+  ///
+  /// In en, this message translates to:
+  /// **'Delete token'**
+  String get testerTokenDelete;
+
+  /// Token saved on this device. Server validation is pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Token saved on this device. Server validation is pending.'**
+  String get testerTokenSaved;
+
+  /// Register a personal tester token before server translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Register a personal tester token before server translation.'**
+  String get testerTokenMissing;
+
+  /// The token was rejected or is no longer valid. Register a newly issued token.
+  ///
+  /// In en, this message translates to:
+  /// **'The token was rejected or is no longer valid. Register a newly issued token.'**
+  String get testerTokenRejected;
+
+  /// Secure token storage is unavailable. Retry saving or deleting the token.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure token storage is unavailable. Retry saving or deleting the token.'**
+  String get testerTokenStorageError;
+
+  /// Enter only the token value, without Bearer, spaces or line breaks.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter only the token value, without Bearer, spaces or line breaks.'**
+  String get testerTokenInvalid;
+
+  /// No token registered on this device.
+  ///
+  /// In en, this message translates to:
+  /// **'No token registered on this device.'**
+  String get testerTokenAbsent;
+
+  /// Token deleted from this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Token deleted from this device.'**
+  String get testerTokenDeleted;
+
+  /// Checking saved token…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking saved token…'**
+  String get testerTokenChecking;
+
+  /// Server: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Server: {p0}'**
+  String testerTokenAudience(String p0);
+
   /// Vocabulary
   ///
   /// In en, this message translates to:
