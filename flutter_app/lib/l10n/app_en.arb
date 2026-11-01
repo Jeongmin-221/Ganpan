@@ -4710,6 +4710,15 @@
     "description": "Developer tools",
     "placeholders": {}
   },
+  "rActiveScenery": "Scenery · {p0}",
+  "@rActiveScenery": {
+    "description": "Scenery · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

@@ -9,6 +9,8 @@ import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
 import '../widgets/learning_scenery.dart';
+import '../widgets/category_scenery.dart';
+import '../theme/category_theme.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 
@@ -78,7 +80,11 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                       key: const ValueKey('learning-carousel'),
                       controller: pages,
                       itemCount: travelCategories.length,
-                      onPageChanged: (v) => setState(() => index = v),
+                      onPageChanged: (v) {
+                        setState(() => index = v);
+                        CategoryThemeScope.read(context)
+                            ?.select(travelCategories[v].id);
+                      },
                       itemBuilder: (context, i) => LearningScenery(
                         key: ValueKey(
                           'learning-scenery-${travelCategories[i].id}',
@@ -116,6 +122,15 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                 ],
               ),
             ),
+            if (CategoryThemeScope.watch(context)?.saveFailed == true)
+              TextButton(
+                onPressed: () => CategoryThemeScope.read(context)?.select(c.id),
+                child: Rt(
+                  'Could not save. Please retry.',
+                  size: 12,
+                  color: R.red,
+                ),
+              ),
             const SizedBox(height: 12),
             Row(
               children: [
@@ -510,7 +525,7 @@ Future<void> showReferenceWord(
 ) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
-  backgroundColor: Colors.white,
+  backgroundColor: CategoryThemeScope.visualOf(context).canvas,
   builder: (context) => SafeArea(
     child: ConstrainedBox(
       constraints: BoxConstraints(
@@ -527,6 +542,7 @@ Future<void> showReferenceWord(
               label: 'Close',
             ),
           ),
+          const SceneryBand(use: SceneryUse.detail),
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),

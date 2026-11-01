@@ -2881,6 +2881,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rDevelopment => 'Developer tools';
 
   @override
+  String rActiveScenery(String p0) {
+    return 'Scenery · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

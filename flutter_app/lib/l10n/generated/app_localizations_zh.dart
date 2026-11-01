@@ -2721,6 +2721,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rDevelopment => '开发者工具';
 
   @override
+  String rActiveScenery(String p0) {
+    return '旅行风景 · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5829,6 +5834,11 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get rDevelopment => '开发者工具';
+
+  @override
+  String rActiveScenery(String p0) {
+    return '旅行风景 · $p0';
+  }
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -8941,6 +8951,11 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get rDevelopment => '开发者工具';
 
   @override
+  String rActiveScenery(String p0) {
+    return '旅行风景 · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -12049,6 +12064,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get rDevelopment => '開發者工具';
+
+  @override
+  String rActiveScenery(String p0) {
+    return '旅行風景 · $p0';
+  }
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -15161,6 +15181,11 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get rDevelopment => '開發者工具';
 
   @override
+  String rActiveScenery(String p0) {
+    return '旅遊風景 · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -18269,6 +18294,11 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get rDevelopment => '開發者工具';
+
+  @override
+  String rActiveScenery(String p0) {
+    return '旅行風景 · $p0';
+  }
 
   @override
   String get content_coffee_meaning => '咖啡';

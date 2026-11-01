@@ -2732,6 +2732,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rDevelopment => '開発者向けツール';
 
   @override
+  String rActiveScenery(String p0) {
+    return '旅の風景 · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -5850,6 +5855,11 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get rDevelopment => '開発者向けツール';
+
+  @override
+  String rActiveScenery(String p0) {
+    return '旅の風景 · $p0';
+  }
 
   @override
   String get content_coffee_meaning => 'コーヒー';

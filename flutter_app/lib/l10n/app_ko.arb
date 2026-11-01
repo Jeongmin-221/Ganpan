@@ -834,6 +834,7 @@
   "rSignPhotoCaption": "AI로 생성한 예시 사진",
   "rWordListen": "{p0} 발음 듣기",
   "rDevelopment": "개발자 도구",
+  "rActiveScenery": "여행 풍경 · {p0}",
   "content_coffee_meaning": "커피 음료",
   "content_coffee_exampleMeaning": "커피 한 잔을 주문하는 표현",
   "content_takeaway_meaning": "음식을 싸서 가져가는 것",

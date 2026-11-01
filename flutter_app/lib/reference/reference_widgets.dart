@@ -4,6 +4,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
 import '../theme/cozy_tokens.dart';
+import '../theme/category_theme.dart';
+import '../widgets/category_scenery.dart';
 import '../widgets/emergency_access.dart';
 import 'reference_assets.dart';
 import 'reference_strings.dart';
@@ -23,26 +25,8 @@ abstract final class R {
   static const steps = ['Words', 'Signs', 'Sentences', 'Dialogue'];
   static const stepIcons = ['word', 'sign', 'sentence', 'dialogue'];
   static const korean = ['음식점', '카페', '교통', '쇼핑', '숙박', '길찾기', '관광', '일상 표현'];
-  static const tints = [
-    CozyColors.peach,
-    CozyColors.yellow,
-    Color(0xffe2eef8),
-    Color(0xfff2e6f1),
-    Color(0xffeae5f5),
-    CozyColors.mint,
-    Color(0xffe6efd9),
-    Color(0xfff9e7d9),
-  ];
-  static const accents = [
-    Color(0xff944d34),
-    Color(0xff77591b),
-    Color(0xff315f86),
-    Color(0xff834b78),
-    Color(0xff65508e),
-    blue,
-    Color(0xff536d36),
-    Color(0xff8a5137),
-  ];
+  static const tints = CategoryVisuals.tints;
+  static const accents = CategoryVisuals.accents;
   static int index(TravelCategory c) =>
       travelCategories.indexWhere((v) => v.id == c.id);
   static String icon(TravelCategory c) => c.id == 'cafe' ? 'Café' : c.name;
@@ -286,72 +270,77 @@ class RHeader extends StatelessWidget {
     this.foreground = R.ink,
   });
   @override
-  Widget build(BuildContext context) => ColoredBox(
-    color: color,
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: LayoutBuilder(
-        builder: (context, bounds) {
-          final stacked =
-              bounds.maxWidth < 328 ||
-              MediaQuery.textScalerOf(context).scale(1) > 1.35;
-          final heading = Semantics(
-            header: true,
-            namesRoute: back,
-            child: Rt(
-              title,
-              size: back ? 18 : 24,
-              weight: FontWeight.w800,
-              color: foreground,
-            ),
-          );
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48),
-                child: Row(
-                  children: [
-                    if (back) ...[
-                      rIconButton(
-                        'left',
-                        () => Navigator.maybePop(context),
-                        label: 'Back',
-                        color: color,
-                        foreground: foreground,
-                      ),
-                      const SizedBox(width: 8),
-                    ],
-                    if (leading != null) ...[
-                      leading!,
-                      const SizedBox(width: 8),
-                    ],
-                    Expanded(
-                      child: stacked ? const SizedBox.shrink() : heading,
-                    ),
-                    ?trailing,
-                    if (sos) ...[
-                      const SizedBox(width: 8),
-                      EmergencyHelpButton(
-                        key: const ValueKey('reference-sos'),
-                        label: rLabel(context, 'SOS — emergency help'),
-                      ),
-                    ],
-                  ],
-                ),
+  Widget build(BuildContext context) {
+    final headerColor = color == R.ground
+        ? CategoryThemeScope.visualOf(context).canvas
+        : color;
+    return ColoredBox(
+      color: headerColor,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: LayoutBuilder(
+          builder: (context, bounds) {
+            final stacked =
+                bounds.maxWidth < 328 ||
+                MediaQuery.textScalerOf(context).scale(1) > 1.35;
+            final heading = Semantics(
+              header: true,
+              namesRoute: back,
+              child: Rt(
+                title,
+                size: back ? 18 : 24,
+                weight: FontWeight.w800,
+                color: foreground,
               ),
-              if (stacked)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8, bottom: 4),
-                  child: heading,
+            );
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  child: Row(
+                    children: [
+                      if (back) ...[
+                        rIconButton(
+                          'left',
+                          () => Navigator.maybePop(context),
+                          label: 'Back',
+                          color: headerColor,
+                          foreground: foreground,
+                        ),
+                        const SizedBox(width: 8),
+                      ],
+                      if (leading != null) ...[
+                        leading!,
+                        const SizedBox(width: 8),
+                      ],
+                      Expanded(
+                        child: stacked ? const SizedBox.shrink() : heading,
+                      ),
+                      ?trailing,
+                      if (sos) ...[
+                        const SizedBox(width: 8),
+                        EmergencyHelpButton(
+                          key: const ValueKey('reference-sos'),
+                          label: rLabel(context, 'SOS — emergency help'),
+                        ),
+                      ],
+                    ],
+                  ),
                 ),
-            ],
-          );
-        },
+                if (stacked)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8, bottom: 4),
+                    child: heading,
+                  ),
+              ],
+            );
+          },
+        ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 class RViewport extends StatelessWidget {
@@ -388,14 +377,16 @@ class RPage extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: R.ground,
+    backgroundColor: CategoryThemeScope.visualOf(context).canvas,
     body: SafeArea(
       bottom: footer == null || footerInBody,
       child: RViewport(
         child: Column(
           children: [
             RHeader(title, back: true, leading: leading),
-            Expanded(child: child),
+            Expanded(
+              child: CategorySceneryPage(use: SceneryUse.detail, child: child),
+            ),
             if (footerInBody && footer != null) footer!,
           ],
         ),

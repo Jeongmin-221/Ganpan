@@ -12,6 +12,7 @@ import 'widgets/emergency_access.dart';
 import 'reference/reference_home.dart';
 import 'reference/reference_tools.dart';
 import 'theme/app_theme.dart';
+import 'theme/category_theme.dart';
 export 'screens/travel_page.dart' show HomePage, LessonPage;
 export 'screens/quiz_page.dart';
 export 'screens/voice_page.dart';
@@ -37,12 +38,14 @@ class _GanpanAppState extends State<GanpanApp> {
   final navigator = GlobalKey<NavigatorState>();
   final voice = VoiceService();
   late ReadingPositionStore reading;
+  late CategoryThemeController categoryTheme;
   bool showingEmergency = false;
   @override
   void initState() {
     super.initState();
     locale = LocaleController(widget.store.prefs);
     reading = ReadingPositionStore(widget.store.prefs);
+    categoryTheme = CategoryThemeController(widget.store.prefs);
     locale.addListener(localeChanged);
     reduce = widget.store.settings['reduceMotion'] == true;
     widget.store.addListener(changed);
@@ -66,6 +69,8 @@ class _GanpanAppState extends State<GanpanApp> {
       locale = LocaleController(widget.store.prefs)..addListener(localeChanged);
       reading.dispose();
       reading = ReadingPositionStore(widget.store.prefs);
+      categoryTheme.dispose();
+      categoryTheme = CategoryThemeController(widget.store.prefs);
       old.store.removeListener(changed);
       widget.store.addListener(changed);
       reduce = widget.store.settings['reduceMotion'] == true;
@@ -78,6 +83,7 @@ class _GanpanAppState extends State<GanpanApp> {
     locale.dispose();
     widget.store.removeListener(changed);
     reading.dispose();
+    categoryTheme.dispose();
     voice.dispose();
     super.dispose();
   }
@@ -112,16 +118,19 @@ class _GanpanAppState extends State<GanpanApp> {
       debugShowCheckedModeBanner: false,
       navigatorObservers: [voiceNavigation],
       theme: ganpanTheme(),
-      builder: (context, child) => EmergencyAccess(
-        open: openEmergency,
-        child: ReadingScope(
-          store: reading,
-          child: MediaQuery(
-            data: MediaQuery.of(context).copyWith(
-              disableAnimations:
-                  reduce || MediaQuery.disableAnimationsOf(context),
+      builder: (context, child) => CategoryThemeScope(
+        controller: categoryTheme,
+        child: EmergencyAccess(
+          open: openEmergency,
+          child: ReadingScope(
+            store: reading,
+            child: MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                disableAnimations:
+                    reduce || MediaQuery.disableAnimationsOf(context),
+              ),
+              child: child!,
             ),
-            child: child!,
           ),
         ),
       ),

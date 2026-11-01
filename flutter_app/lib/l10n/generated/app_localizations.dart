@@ -5127,6 +5127,12 @@ abstract class AppLocalizations {
   /// **'Developer tools'**
   String get rDevelopment;
 
+  /// Scenery · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Scenery · {p0}'**
+  String rActiveScenery(String p0);
+
   /// Coffee
   ///
   /// In en, this message translates to:

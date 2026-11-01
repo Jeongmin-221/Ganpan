@@ -834,6 +834,7 @@
   "rSignPhotoCaption": "AI生成のサンプル写真",
   "rWordListen": "{p0}の発音を聞く",
   "rDevelopment": "開発者向けツール",
+  "rActiveScenery": "旅の風景 · {p0}",
   "content_coffee_meaning": "コーヒー",
   "content_coffee_exampleMeaning": "コーヒーを1杯ください。",
   "content_takeaway_meaning": "持ち帰り",

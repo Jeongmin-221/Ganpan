@@ -8,7 +8,8 @@ import '../reading/reading_position.dart';
 import '../voice_navigation.dart';
 import '../voice_service.dart';
 import '../widgets/emergency_access.dart';
-import '../widgets/category_scene.dart';
+import '../widgets/category_scenery.dart';
+import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
 import 'reference_settings.dart';
@@ -116,104 +117,120 @@ class _ReferenceHomeState extends State<ReferenceHome>
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) select(2);
       },
-      child: Scaffold(
-        backgroundColor: R.ground,
-        body: SafeArea(
-          child: RViewport(
-            child: Column(
-              children: [
-                if (tab == 2)
-                  RHeader(
-                    'Home',
-                    trailing: RButton(
-                      key: const ValueKey('home-language'),
-                      height: 44,
-                      radius: 999,
-                      label: uiKey(
-                        context,
-                        'rDisplayLanguageSelected',
-                        args: [
-                          languageNames[localeId(
-                            Localizations.localeOf(context),
-                          )]!,
-                        ],
-                      ),
-                      rawLabel: true,
-                      color: Colors.white,
-                      border: R.line,
-                      onTap: () => select(4),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Ri('globe', size: 16),
-                          if (MediaQuery.sizeOf(context).width >= 360) ...[
-                            const SizedBox(width: 6),
-                            Rt(
-                              languageCodes[localeId(
-                                Localizations.localeOf(context),
-                              )]!,
-                              raw: true,
-                              size: 13,
-                            ),
+      child: CategoryCanvas(
+        child: Scaffold(
+          backgroundColor: Colors.transparent,
+          body: SafeArea(
+            child: RViewport(
+              child: Column(
+                children: [
+                  if (tab == 2)
+                    RHeader(
+                      'Home',
+                      trailing: RButton(
+                        key: const ValueKey('home-language'),
+                        height: 44,
+                        radius: 999,
+                        label: uiKey(
+                          context,
+                          'rDisplayLanguageSelected',
+                          args: [
+                            languageNames[localeId(
+                              Localizations.localeOf(context),
+                            )]!,
                           ],
-                        ],
-                      ),
-                    ),
-                  )
-                else
-                  RHeader(['Learn', 'Words', 'Home', 'Signs', 'Settings'][tab]),
-                Expanded(
-                  child: IndexedStack(
-                    index: tab,
-                    children: [
-                      ReferenceLearn(
-                        initialCategory: 0,
-                        reading: reading,
-                        onStart: (c) => lesson(
-                          c,
-                          resume: reading.value?.categoryId == c.id
-                              ? reading.value
-                              : null,
+                        ),
+                        rawLabel: true,
+                        color: Colors.white,
+                        border: R.line,
+                        onTap: () => select(4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Ri('globe', size: 16),
+                            if (MediaQuery.sizeOf(context).width >= 360) ...[
+                              const SizedBox(width: 6),
+                              Rt(
+                                languageCodes[localeId(
+                                  Localizations.localeOf(context),
+                                )]!,
+                                raw: true,
+                                size: 13,
+                              ),
+                            ],
+                          ],
                         ),
                       ),
-                      ReferenceWords(
-                        store: widget.store,
-                        voice: widget.voice,
-                        onTranslate: translator,
-                      ),
-                      _HomeBody(
-                        store: widget.store,
-                        reading: reading,
-                        onLearn: () => select(0),
-                        onContinue: () {
-                          final p = reading.value;
-                          if (p == null) {
-                            select(0);
-                            return;
-                          }
-                          lesson(
-                            travelCatalog.category(p.categoryId)!,
-                            resume: p,
-                          );
-                        },
-                        onReview: () => select(1),
-                        onTranslate: translator,
-                        onScan: camera,
-                      ),
-                      ReferenceSigns(
-                        store: widget.store,
-                        voice: widget.voice,
-                        onLearn: lesson,
-                      ),
-                      ReferenceSettings(
-                        store: widget.store,
-                        voice: widget.voice,
-                      ),
-                    ],
+                    )
+                  else
+                    RHeader(
+                      ['Learn', 'Words', 'Home', 'Signs', 'Settings'][tab],
+                    ),
+                  Expanded(
+                    child: IndexedStack(
+                      index: tab,
+                      children: [
+                        ReferenceLearn(
+                          initialCategory: R.index(
+                            CategoryThemeScope.read(context)?.visual.category ??
+                                travelCategories.first,
+                          ),
+                          reading: reading,
+                          onStart: (c) => lesson(
+                            c,
+                            resume: reading.value?.categoryId == c.id
+                                ? reading.value
+                                : null,
+                          ),
+                        ),
+                        CategorySceneryPage(
+                          use: SceneryUse.words,
+                          child: ReferenceWords(
+                            store: widget.store,
+                            voice: widget.voice,
+                            onTranslate: translator,
+                          ),
+                        ),
+                        _HomeBody(
+                          store: widget.store,
+                          reading: reading,
+                          onLearn: () => select(0),
+                          onContinue: () {
+                            final p = reading.value;
+                            if (p == null) {
+                              select(0);
+                              return;
+                            }
+                            lesson(
+                              travelCatalog.category(p.categoryId)!,
+                              resume: p,
+                            );
+                          },
+                          onReview: () => select(1),
+                          onTranslate: translator,
+                          onScan: camera,
+                        ),
+                        CategorySceneryPage(
+                          use: SceneryUse.signs,
+                          child: ReferenceSigns(
+                            store: widget.store,
+                            voice: widget.voice,
+                            onLearn: lesson,
+                          ),
+                        ),
+                        CategorySceneryPage(
+                          use: SceneryUse.settings,
+                          child: ReferenceSettings(
+                            store: widget.store,
+                            voice: widget.voice,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-                _MainNav(selected: tab, onSelect: select),
-              ],
+                  _MainNav(selected: tab, onSelect: select),
+                ],
+              ),
             ),
           ),
         ),
@@ -354,6 +371,7 @@ class _HomeBody extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    final visual = CategoryThemeScope.visualOf(context);
     final position = reading.value;
     final category = position == null
         ? null
@@ -370,115 +388,127 @@ class _HomeBody extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         RSurface(
-          color: category == null ? R.soft : R.tints[R.index(category)],
+          color: visual.soft,
           border: Colors.transparent,
           radius: 24,
-          padding: const EdgeInsets.all(20),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (category == null) ...[
-                Rt(uiKey(context, 'rHomeChooseTopic'), raw: true, size: 18),
-                const SizedBox(height: 16),
-              ] else ...[
-                Row(
+              SceneryBand(
+                use: SceneryUse.home,
+                caption: uiKey(
+                  context,
+                  'rActiveScenery',
+                  args: [categoryName(context, visual.category)],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    if (category == null) ...[
+                      Rt(
+                        uiKey(context, 'rHomeChooseTopic'),
+                        raw: true,
+                        size: 18,
+                      ),
+                      const SizedBox(height: 16),
+                    ] else ...[
+                      Row(
                         children: [
-                          Rt(
-                            categoryName(context, category),
-                            raw: true,
-                            size: 24,
-                            weight: FontWeight.w800,
-                          ),
-                          const SizedBox(height: 4),
-                          Rt(
-                            R.korean[R.index(category)],
-                            raw: true,
-                            size: 14,
-                            color: R.accents[R.index(category)],
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Rt(
+                                  categoryName(context, category),
+                                  raw: true,
+                                  size: 24,
+                                  weight: FontWeight.w800,
+                                ),
+                                const SizedBox(height: 4),
+                                Rt(
+                                  R.korean[R.index(category)],
+                                  raw: true,
+                                  size: 14,
+                                  color: R.accents[R.index(category)],
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(width: 12),
-                    SizedBox(
-                      width: 76,
-                      height: 76,
-                      child: CategoryScene(categoryId: category.id),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Rt(
-                  uiKey(
-                    context,
-                    'rReadingStage',
-                    args: [rStepLabel(context, position!.step)],
-                  ),
-                  raw: true,
-                  size: 13,
-                  color: R.muted,
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    for (var i = 0; i < 4; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      Expanded(
-                        child: Semantics(
-                          key: ValueKey('home-position-$i'),
-                          container: true,
-                          label: rStepLabel(context, i),
-                          selected: i == position.step,
-                          child: ExcludeSemantics(
-                            child: Container(
-                              height: 40,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: i == position.step
-                                    ? R.blue
-                                    : Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: Ri(
-                                R.stepIcons[i],
-                                size: 20,
-                                color: i == position.step
-                                    ? Colors.white
-                                    : R.muted,
+                      const SizedBox(height: 12),
+                      Rt(
+                        uiKey(
+                          context,
+                          'rReadingStage',
+                          args: [rStepLabel(context, position!.step)],
+                        ),
+                        raw: true,
+                        size: 13,
+                        color: R.muted,
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          for (var i = 0; i < 4; i++) ...[
+                            if (i > 0) const SizedBox(width: 8),
+                            Expanded(
+                              child: Semantics(
+                                key: ValueKey('home-position-$i'),
+                                container: true,
+                                label: rStepLabel(context, i),
+                                selected: i == position.step,
+                                child: ExcludeSemantics(
+                                  child: Container(
+                                    height: 40,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: i == position.step
+                                          ? R.blue
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Ri(
+                                      R.stepIcons[i],
+                                      size: 20,
+                                      color: i == position.step
+                                          ? Colors.white
+                                          : R.muted,
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
-                        ),
+                          ],
+                        ],
                       ),
+                      const SizedBox(height: 16),
                     ],
-                  ],
-                ),
-                const SizedBox(height: 16),
-              ],
-              RButton(
-                key: const ValueKey('home-continue'),
-                onTap: category == null ? onLearn : onContinue,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      child: Rt(
-                        category == null ? 'Start' : 'Resume',
-                        color: Colors.white,
-                        size: 16,
-                        align: TextAlign.center,
+                    RButton(
+                      key: const ValueKey('home-continue'),
+                      onTap: category == null ? onLearn : onContinue,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(
+                            child: Rt(
+                              category == null ? 'Start' : 'Resume',
+                              color: Colors.white,
+                              size: 16,
+                              align: TextAlign.center,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          const Ri('arrow', color: Colors.white, size: 20),
+                        ],
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    const Ri('arrow', color: Colors.white, size: 20),
                   ],
                 ),
               ),

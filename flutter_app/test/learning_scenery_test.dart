@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
+import 'package:ganpan/theme/category_theme.dart';
 import 'package:ganpan/widgets/learning_scenery.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -79,8 +80,10 @@ void main() {
         }
       }
       expect({
-        for (final key in prefs.getKeys()) key: prefs.get(key),
+        for (final key in prefs.getKeys())
+          if (key != CategoryThemeController.key) key: prefs.get(key),
       }, original);
+      expect(prefs.getString(CategoryThemeController.key), 'everyday');
       await t.pumpWidget(const SizedBox.shrink());
       await t.pumpAndSettle();
       store.dispose();

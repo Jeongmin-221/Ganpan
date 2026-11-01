@@ -2747,6 +2747,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rDevelopment => '개발자 도구';
 
   @override
+  String rActiveScenery(String p0) {
+    return '여행 풍경 · $p0';
+  }
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -5890,6 +5895,11 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get rDevelopment => '개발자 도구';
+
+  @override
+  String rActiveScenery(String p0) {
+    return '여행 풍경 · $p0';
+  }
 
   @override
   String get content_coffee_meaning => '커피 음료';

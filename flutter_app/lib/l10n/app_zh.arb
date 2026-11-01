@@ -834,6 +834,7 @@
   "rSignPhotoCaption": "AI 生成的示例照片",
   "rWordListen": "听 {p0} 的发音",
   "rDevelopment": "开发者工具",
+  "rActiveScenery": "旅行风景 · {p0}",
   "content_coffee_meaning": "咖啡",
   "content_coffee_exampleMeaning": "请给我一杯咖啡。",
   "content_takeaway_meaning": "打包 / 外带",
