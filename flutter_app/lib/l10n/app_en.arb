@@ -3764,6 +3764,155 @@
       }
     }
   },
+  "pairTitle": "Translation server connection",
+  "@pairTitle": {
+    "description": "Translation server connection",
+    "placeholders": {}
+  },
+  "pairHelp": "Enter the 8-digit connection code issued by your home server.",
+  "@pairHelp": {
+    "description": "Enter the 8-digit connection code issued by your home server.",
+    "placeholders": {}
+  },
+  "pairCodeLabel": "8-digit connection code",
+  "@pairCodeLabel": {
+    "description": "8-digit connection code",
+    "placeholders": {}
+  },
+  "pairConnect": "Connect",
+  "@pairConnect": {
+    "description": "Connect",
+    "placeholders": {}
+  },
+  "pairConnecting": "Connecting to the server…",
+  "@pairConnecting": {
+    "description": "Connecting to the server…",
+    "placeholders": {}
+  },
+  "pairConnected": "Translation server connected",
+  "@pairConnected": {
+    "description": "Translation server connected",
+    "placeholders": {}
+  },
+  "pairExpiresAt": "Expires: {p0} (device time)",
+  "@pairExpiresAt": {
+    "description": "Expires: {p0} (device time)",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "pairDisconnect": "Disconnect",
+  "@pairDisconnect": {
+    "description": "Disconnect",
+    "placeholders": {}
+  },
+  "pairDisconnecting": "Stopping local access and checking server revocation…",
+  "@pairDisconnecting": {
+    "description": "Stopping local access and checking server revocation…",
+    "placeholders": {}
+  },
+  "pairChecking": "Checking server connection…",
+  "@pairChecking": {
+    "description": "Checking server connection…",
+    "placeholders": {}
+  },
+  "pairExpired": "Authentication expired or was revoked. Connect with a new code.",
+  "@pairExpired": {
+    "description": "Authentication expired or was revoked. Connect with a new code.",
+    "placeholders": {}
+  },
+  "pairLegacy": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
+  "@pairLegacy": {
+    "description": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
+    "placeholders": {}
+  },
+  "pairLocallyStopped": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
+  "@pairLocallyStopped": {
+    "description": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
+    "placeholders": {}
+  },
+  "pairRetryDisconnect": "Retry disconnect",
+  "@pairRetryDisconnect": {
+    "description": "Retry disconnect",
+    "placeholders": {}
+  },
+  "pairForgetLocal": "Clear this device's credentials only",
+  "@pairForgetLocal": {
+    "description": "Clear this device's credentials only",
+    "placeholders": {}
+  },
+  "pairLocalWarning": "This clears local credentials only. It does not confirm server revocation.",
+  "@pairLocalWarning": {
+    "description": "This clears local credentials only. It does not confirm server revocation.",
+    "placeholders": {}
+  },
+  "pairStorageError": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
+  "@pairStorageError": {
+    "description": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
+    "placeholders": {}
+  },
+  "pairInvalidCode": "The code is invalid, expired or already used. Request a new code.",
+  "@pairInvalidCode": {
+    "description": "The code is invalid, expired or already used. Request a new code.",
+    "placeholders": {}
+  },
+  "pairLimited": "Please wait before trying again.",
+  "@pairLimited": {
+    "description": "Please wait before trying again.",
+    "placeholders": {}
+  },
+  "pairUnavailable": "The translation server is unavailable. Try again later.",
+  "@pairUnavailable": {
+    "description": "The translation server is unavailable. Try again later.",
+    "placeholders": {}
+  },
+  "pairConnectionFailed": "Could not connect to the translation server. Check your network.",
+  "@pairConnectionFailed": {
+    "description": "Could not connect to the translation server. Check your network.",
+    "placeholders": {}
+  },
+  "pairTimeout": "The server response timed out. Check the connection state before retrying.",
+  "@pairTimeout": {
+    "description": "The server response timed out. Check the connection state before retrying.",
+    "placeholders": {}
+  },
+  "pairInvalidResponse": "The server response could not be verified. Please try again later.",
+  "@pairInvalidResponse": {
+    "description": "The server response could not be verified. Please try again later.",
+    "placeholders": {}
+  },
+  "pairRevokeFailed": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
+  "@pairRevokeFailed": {
+    "description": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
+    "placeholders": {}
+  },
+  "pairCancelled": "Connection cancelled. Request a new code if the previous code was used.",
+  "@pairCancelled": {
+    "description": "Connection cancelled. Request a new code if the previous code was used.",
+    "placeholders": {}
+  },
+  "pairDisconnected": "Server connection revoked and this device's credentials deleted.",
+  "@pairDisconnected": {
+    "description": "Server connection revoked and this device's credentials deleted.",
+    "placeholders": {}
+  },
+  "pairLocalCleared": "Credentials removed from this device. Server revocation is not confirmed.",
+  "@pairLocalCleared": {
+    "description": "Credentials removed from this device. Server revocation is not confirmed.",
+    "placeholders": {}
+  },
+  "pairRemoteRevokedLocalError": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
+  "@pairRemoteRevokedLocalError": {
+    "description": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
+    "placeholders": {}
+  },
+  "pairRequired": "Connect to the translation server with an 8-digit code first.",
+  "@pairRequired": {
+    "description": "Connect to the translation server with an 8-digit code first.",
+    "placeholders": {}
+  },
   "tVocabulary": "Vocabulary",
   "@tVocabulary": {
     "description": "Vocabulary",

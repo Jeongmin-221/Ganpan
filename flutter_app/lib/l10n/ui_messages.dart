@@ -691,6 +691,52 @@ abstract final class UiMessages {
   static const testerTokenAbsent = "No token registered on this device.";
   static const testerTokenDeleted = "Token deleted from this device.";
   static const testerTokenChecking = "Checking saved token…";
+  static const pairTitle = "Translation server connection";
+  static const pairHelp =
+      "Enter the 8-digit connection code issued by your home server.";
+  static const pairCodeLabel = "8-digit connection code";
+  static const pairConnect = "Connect";
+  static const pairConnecting = "Connecting to the server…";
+  static const pairConnected = "Translation server connected";
+  static const pairDisconnect = "Disconnect";
+  static const pairDisconnecting =
+      "Stopping local access and checking server revocation…";
+  static const pairChecking = "Checking server connection…";
+  static const pairExpired =
+      "Authentication expired or was revoked. Connect with a new code.";
+  static const pairLegacy =
+      "A previous tester token has no expiry information. Disconnect it before connecting with a code.";
+  static const pairLocallyStopped =
+      "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.";
+  static const pairRetryDisconnect = "Retry disconnect";
+  static const pairForgetLocal = "Clear this device's credentials only";
+  static const pairLocalWarning =
+      "This clears local credentials only. It does not confirm server revocation.";
+  static const pairStorageError =
+      "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.";
+  static const pairInvalidCode =
+      "The code is invalid, expired or already used. Request a new code.";
+  static const pairLimited = "Please wait before trying again.";
+  static const pairUnavailable =
+      "The translation server is unavailable. Try again later.";
+  static const pairConnectionFailed =
+      "Could not connect to the translation server. Check your network.";
+  static const pairTimeout =
+      "The server response timed out. Check the connection state before retrying.";
+  static const pairInvalidResponse =
+      "The server response could not be verified. Please try again later.";
+  static const pairRevokeFailed =
+      "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.";
+  static const pairCancelled =
+      "Connection cancelled. Request a new code if the previous code was used.";
+  static const pairDisconnected =
+      "Server connection revoked and this device's credentials deleted.";
+  static const pairLocalCleared =
+      "Credentials removed from this device. Server revocation is not confirmed.";
+  static const pairRemoteRevokedLocalError =
+      "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.";
+  static const pairRequired =
+      "Connect to the translation server with an 8-digit code first.";
   static const tVocabulary = "Vocabulary";
   static const tDirections = "Directions";
   static const tRestaurantDescription = "Order food and understand the menu.";

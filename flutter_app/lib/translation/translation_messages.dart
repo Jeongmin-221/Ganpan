@@ -11,17 +11,12 @@ String translationFailureMessage(TranslationFailureCode code) => switch (code) {
   TranslationFailureCode.invalidResponse => UiMessages.serverInvalidResponse,
   TranslationFailureCode.rejected => UiMessages.serverRejected,
   TranslationFailureCode.authentication => UiMessages.serverAuthentication,
-  TranslationFailureCode.authenticationExpired =>
-    UiMessages.testerTokenRejected,
-  TranslationFailureCode.authenticationRefreshFailed =>
-    UiMessages.serverAuthenticationRefreshFailed,
+  TranslationFailureCode.authenticationExpired => UiMessages.pairExpired,
+  TranslationFailureCode.authenticationRefreshFailed => UiMessages.pairRequired,
   TranslationFailureCode.cancelled => UiMessages.serverCancelled,
-  TranslationFailureCode.authenticationRequired =>
-    UiMessages.testerTokenMissing,
-  TranslationFailureCode.authenticationRevoked =>
-    UiMessages.testerTokenRejected,
-  TranslationFailureCode.credentialStorage =>
-    UiMessages.testerTokenStorageError,
-  TranslationFailureCode.invalidCredential => UiMessages.testerTokenInvalid,
+  TranslationFailureCode.authenticationRequired => UiMessages.pairRequired,
+  TranslationFailureCode.authenticationRevoked => UiMessages.pairExpired,
+  TranslationFailureCode.credentialStorage => UiMessages.pairStorageError,
+  TranslationFailureCode.invalidCredential => UiMessages.pairRequired,
   TranslationFailureCode.audioPreparation => UiMessages.m093,
 };

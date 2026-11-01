@@ -2210,6 +2210,99 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get pairTitle => '번역 서버 연결';
+
+  @override
+  String get pairHelp => '홈서버에서 발급받은 8자리 연결 코드를 입력하세요.';
+
+  @override
+  String get pairCodeLabel => '8자리 연결 코드';
+
+  @override
+  String get pairConnect => '연결하기';
+
+  @override
+  String get pairConnecting => '서버에 연결 중…';
+
+  @override
+  String get pairConnected => '번역 서버 연결됨';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '만료: $p0 (기기 시간)';
+  }
+
+  @override
+  String get pairDisconnect => '연결 해제';
+
+  @override
+  String get pairDisconnecting => '기기 내 사용을 중단하고 서버 폐기를 확인 중…';
+
+  @override
+  String get pairChecking => '서버 연결 상태 확인 중…';
+
+  @override
+  String get pairExpired => '인증이 만료되었거나 폐기됐습니다. 새로운 코드로 연결해 주세요.';
+
+  @override
+  String get pairLegacy => '이전 테스터 인증에는 만료 정보가 없습니다. 연결 해제 후 코드로 연결해 주세요.';
+
+  @override
+  String get pairLocallyStopped =>
+      '기기 내 번역 사용은 중단됐습니다. 서버 폐기는 확인되지 않았습니다. 연결 해제를 다시 시도해 주세요.';
+
+  @override
+  String get pairRetryDisconnect => '연결 해제 재시도';
+
+  @override
+  String get pairForgetLocal => '이 기기 인증정보만 지우기';
+
+  @override
+  String get pairLocalWarning => '기기 인증정보만 지웁니다. 서버 폐기 완료를 의미하지 않습니다.';
+
+  @override
+  String get pairStorageError =>
+      '보안 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 이 기기 인증정보를 지우고 다시 연결해 주세요.';
+
+  @override
+  String get pairInvalidCode => '연결 코드가 올바르지 않거나 만료 또는 사용됐습니다. 새 코드를 발급받아 주세요.';
+
+  @override
+  String get pairLimited => '잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairUnavailable => '번역 서버를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairConnectionFailed => '번역 서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.';
+
+  @override
+  String get pairTimeout => '서버 응답 대기 시간이 초과됐습니다. 연결 상태를 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get pairInvalidResponse => '서버 응답을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairRevokeFailed =>
+      '서버 연결 해제를 확인하지 못했습니다. 기기 내 사용은 중단됐으며 연결 해제를 재시도할 수 있습니다.';
+
+  @override
+  String get pairCancelled => '연결을 취소했습니다. 이전 코드가 사용됐다면 새 코드를 발급받아 주세요.';
+
+  @override
+  String get pairDisconnected => '서버 인증을 폐기하고 이 기기의 인증정보를 삭제했습니다.';
+
+  @override
+  String get pairLocalCleared => '이 기기의 인증정보를 지웠습니다. 서버 폐기는 확인되지 않았습니다.';
+
+  @override
+  String get pairRemoteRevokedLocalError =>
+      '서버 인증은 폐기됐지만 기기 정보 삭제는 확인되지 않았습니다. 이 기기 인증정보를 지워 주세요.';
+
+  @override
+  String get pairRequired => '먼저 8자리 코드로 번역 서버에 연결해 주세요.';
+
+  @override
   String get tVocabulary => '단어장';
 
   @override
@@ -5358,6 +5451,99 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String testerTokenAudience(String p0) {
     return '서버: $p0';
   }
+
+  @override
+  String get pairTitle => '번역 서버 연결';
+
+  @override
+  String get pairHelp => '홈서버에서 발급받은 8자리 연결 코드를 입력하세요.';
+
+  @override
+  String get pairCodeLabel => '8자리 연결 코드';
+
+  @override
+  String get pairConnect => '연결하기';
+
+  @override
+  String get pairConnecting => '서버에 연결 중…';
+
+  @override
+  String get pairConnected => '번역 서버 연결됨';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '만료: $p0 (기기 시간)';
+  }
+
+  @override
+  String get pairDisconnect => '연결 해제';
+
+  @override
+  String get pairDisconnecting => '기기 내 사용을 중단하고 서버 폐기를 확인 중…';
+
+  @override
+  String get pairChecking => '서버 연결 상태 확인 중…';
+
+  @override
+  String get pairExpired => '인증이 만료되었거나 폐기됐습니다. 새로운 코드로 연결해 주세요.';
+
+  @override
+  String get pairLegacy => '이전 테스터 인증에는 만료 정보가 없습니다. 연결 해제 후 코드로 연결해 주세요.';
+
+  @override
+  String get pairLocallyStopped =>
+      '기기 내 번역 사용은 중단됐습니다. 서버 폐기는 확인되지 않았습니다. 연결 해제를 다시 시도해 주세요.';
+
+  @override
+  String get pairRetryDisconnect => '연결 해제 재시도';
+
+  @override
+  String get pairForgetLocal => '이 기기 인증정보만 지우기';
+
+  @override
+  String get pairLocalWarning => '기기 인증정보만 지웁니다. 서버 폐기 완료를 의미하지 않습니다.';
+
+  @override
+  String get pairStorageError =>
+      '보안 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 이 기기 인증정보를 지우고 다시 연결해 주세요.';
+
+  @override
+  String get pairInvalidCode => '연결 코드가 올바르지 않거나 만료 또는 사용됐습니다. 새 코드를 발급받아 주세요.';
+
+  @override
+  String get pairLimited => '잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairUnavailable => '번역 서버를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairConnectionFailed => '번역 서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.';
+
+  @override
+  String get pairTimeout => '서버 응답 대기 시간이 초과됐습니다. 연결 상태를 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get pairInvalidResponse => '서버 응답을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get pairRevokeFailed =>
+      '서버 연결 해제를 확인하지 못했습니다. 기기 내 사용은 중단됐으며 연결 해제를 재시도할 수 있습니다.';
+
+  @override
+  String get pairCancelled => '연결을 취소했습니다. 이전 코드가 사용됐다면 새 코드를 발급받아 주세요.';
+
+  @override
+  String get pairDisconnected => '서버 인증을 폐기하고 이 기기의 인증정보를 삭제했습니다.';
+
+  @override
+  String get pairLocalCleared => '이 기기의 인증정보를 지웠습니다. 서버 폐기는 확인되지 않았습니다.';
+
+  @override
+  String get pairRemoteRevokedLocalError =>
+      '서버 인증은 폐기됐지만 기기 정보 삭제는 확인되지 않았습니다. 이 기기 인증정보를 지워 주세요.';
+
+  @override
+  String get pairRequired => '먼저 8자리 코드로 번역 서버에 연결해 주세요.';
 
   @override
   String get tVocabulary => '단어장';

@@ -62,3 +62,32 @@ testerTokenAbsent|No token registered on this device.|此设备尚未注册令�
 testerTokenDeleted|Token deleted from this device.|已从此设备删除令牌。|この端末からトークンを削除しました。|이 기기에서 토큰을 삭제했습니다.
 testerTokenChecking|Checking saved token…|正在检查已保存的令牌…|保存済みトークンを確認中…|저장된 토큰 확인 중…
 testerTokenAudience|Server: {p0}|服务器：{p0}|サーバー: {p0}|서버: {p0}
+pairTitle|Translation server connection|翻译服务器连接|翻訳サーバー接続|번역 서버 연결
+pairHelp|Enter the 8-digit connection code issued by your home server.|请输入家庭服务器发放的8位连接码。|ホームサーバーが発行した8桁の接続コードを入力してください。|홈서버에서 발급받은 8자리 연결 코드를 입력하세요.
+pairCodeLabel|8-digit connection code|8位连接码|8桁の接続コード|8자리 연결 코드
+pairConnect|Connect|连接|接続する|연결하기
+pairConnecting|Connecting to the server…|正在连接服务器…|サーバーに接続中…|서버에 연결 중…
+pairConnected|Translation server connected|已连接翻译服务器|翻訳サーバーに接続済み|번역 서버 연결됨
+pairExpiresAt|Expires: {p0} (device time)|有效期至：{p0}（设备时间）|有効期限: {p0}（端末の時刻）|만료: {p0} (기기 시간)
+pairDisconnect|Disconnect|断开连接|接続を解除|연결 해제
+pairDisconnecting|Stopping local access and checking server revocation…|正在停止本机访问并确认服务器撤销状态…|端末での利用を停止し、サーバーの失効処理を確認中…|기기 내 사용을 중단하고 서버 폐기를 확인 중…
+pairChecking|Checking server connection…|正在检查服务器连接…|サーバー接続を確認中…|서버 연결 상태 확인 중…
+pairExpired|Authentication expired or was revoked. Connect with a new code.|认证已过期或被撤销，请使用新连接码重新连接。|認証の期限が切れたか失効しました。新しいコードで接続してください。|인증이 만료되었거나 폐기됐습니다. 새로운 코드로 연결해 주세요.
+pairLegacy|A previous tester token has no expiry information. Disconnect it before connecting with a code.|旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。|以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。|이전 테스터 인증에는 만료 정보가 없습니다. 연결 해제 후 코드로 연결해 주세요.
+pairLocallyStopped|Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.|已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。|端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。|기기 내 번역 사용은 중단됐습니다. 서버 폐기는 확인되지 않았습니다. 연결 해제를 다시 시도해 주세요.
+pairRetryDisconnect|Retry disconnect|重试断开连接|接続解除を再試行|연결 해제 재시도
+pairForgetLocal|Clear this device's credentials only|仅清除本机认证信息|この端末の認証情報のみ削除|이 기기 인증정보만 지우기
+pairLocalWarning|This clears local credentials only. It does not confirm server revocation.|此操作仅清除本机认证信息，不代表服务器已撤销认证。|この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。|기기 인증정보만 지웁니다. 서버 폐기 완료를 의미하지 않습니다.
+pairStorageError|Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.|无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。|安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。|보안 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 이 기기 인증정보를 지우고 다시 연결해 주세요.
+pairInvalidCode|The code is invalid, expired or already used. Request a new code.|连接码无效、已过期或已使用，请获取新连接码。|コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。|연결 코드가 올바르지 않거나 만료 또는 사용됐습니다. 새 코드를 발급받아 주세요.
+pairLimited|Please wait before trying again.|请稍后再试。|しばらく待ってから再試行してください。|잠시 후 다시 시도해 주세요.
+pairUnavailable|The translation server is unavailable. Try again later.|翻译服务器暂不可用，请稍后再试。|翻訳サーバーを利用できません。しばらくしてから再試行してください。|번역 서버를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.
+pairConnectionFailed|Could not connect to the translation server. Check your network.|无法连接翻译服务器，请检查网络。|翻訳サーバーに接続できません。ネットワークを確認してください。|번역 서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.
+pairTimeout|The server response timed out. Check the connection state before retrying.|等待服务器响应超时，请确认连接状态后重试。|サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。|서버 응답 대기 시간이 초과됐습니다. 연결 상태를 확인하고 다시 시도해 주세요.
+pairInvalidResponse|The server response could not be verified. Please try again later.|无法确认服务器响应，请稍后再试。|サーバーの応答を確認できません。しばらくしてから再試行してください。|서버 응답을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.
+pairRevokeFailed|Server disconnection was not confirmed. Local access is stopped; retry disconnecting.|尚未确认服务器断开连接。本机访问已停止，请重试断开连接。|サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。|서버 연결 해제를 확인하지 못했습니다. 기기 내 사용은 중단됐으며 연결 해제를 재시도할 수 있습니다.
+pairCancelled|Connection cancelled. Request a new code if the previous code was used.|连接已取消。如果原连接码已使用，请获取新连接码。|接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。|연결을 취소했습니다. 이전 코드가 사용됐다면 새 코드를 발급받아 주세요.
+pairDisconnected|Server connection revoked and this device's credentials deleted.|服务器认证已撤销，本机认证信息已删除。|サーバーの認証を失効させ、この端末の認証情報を削除しました。|서버 인증을 폐기하고 이 기기의 인증정보를 삭제했습니다.
+pairLocalCleared|Credentials removed from this device. Server revocation is not confirmed.|已清除本机认证信息，服务器撤销状态尚未确认。|この端末の認証情報を削除しました。サーバーの失効は未確認です。|이 기기의 인증정보를 지웠습니다. 서버 폐기는 확인되지 않았습니다.
+pairRemoteRevokedLocalError|Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.|服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。|サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。|서버 인증은 폐기됐지만 기기 정보 삭제는 확인되지 않았습니다. 이 기기 인증정보를 지워 주세요.
+pairRequired|Connect to the translation server with an 8-digit code first.|请先使用8位连接码连接翻译服务器。|まず8桁のコードで翻訳サーバーに接続してください。|먼저 8자리 코드로 번역 서버에 연결해 주세요.

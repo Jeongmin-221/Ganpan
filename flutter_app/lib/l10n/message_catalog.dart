@@ -815,6 +815,59 @@ final messages = <String, Message>{
   "Token deleted from this device.": (l, a) => l.testerTokenDeleted,
   "Checking saved token…": (l, a) => l.testerTokenChecking,
   "Server: {p0}": (l, a) => l.testerTokenAudience(a[0]),
+  "Translation server connection": (l, a) => l.pairTitle,
+  "Enter the 8-digit connection code issued by your home server.": (l, a) =>
+      l.pairHelp,
+  "8-digit connection code": (l, a) => l.pairCodeLabel,
+  "Connect": (l, a) => l.pairConnect,
+  "Connecting to the server…": (l, a) => l.pairConnecting,
+  "Translation server connected": (l, a) => l.pairConnected,
+  "Expires: {p0} (device time)": (l, a) => l.pairExpiresAt(a[0]),
+  "Disconnect": (l, a) => l.pairDisconnect,
+  "Stopping local access and checking server revocation…": (l, a) =>
+      l.pairDisconnecting,
+  "Checking server connection…": (l, a) => l.pairChecking,
+  "Authentication expired or was revoked. Connect with a new code.": (l, a) =>
+      l.pairExpired,
+  "A previous tester token has no expiry information. Disconnect it before connecting with a code.":
+      (l, a) => l.pairLegacy,
+  "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.":
+      (l, a) => l.pairLocallyStopped,
+  "Retry disconnect": (l, a) => l.pairRetryDisconnect,
+  "Clear this device's credentials only": (l, a) => l.pairForgetLocal,
+  "This clears local credentials only. It does not confirm server revocation.":
+      (l, a) => l.pairLocalWarning,
+  "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.":
+      (l, a) => l.pairStorageError,
+  "The code is invalid, expired or already used. Request a new code.": (l, a) =>
+      l.pairInvalidCode,
+  "Please wait before trying again.": (l, a) => l.pairLimited,
+  "The translation server is unavailable. Try again later.": (l, a) =>
+      l.pairUnavailable,
+  "Could not connect to the translation server. Check your network.": (l, a) =>
+      l.pairConnectionFailed,
+  "The server response timed out. Check the connection state before retrying.":
+      (l, a) => l.pairTimeout,
+  "The server response could not be verified. Please try again later.": (
+    l,
+    a,
+  ) => l.pairInvalidResponse,
+  "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.":
+      (l, a) => l.pairRevokeFailed,
+  "Connection cancelled. Request a new code if the previous code was used.": (
+    l,
+    a,
+  ) => l.pairCancelled,
+  "Server connection revoked and this device's credentials deleted.": (l, a) =>
+      l.pairDisconnected,
+  "Credentials removed from this device. Server revocation is not confirmed.": (
+    l,
+    a,
+  ) => l.pairLocalCleared,
+  "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.":
+      (l, a) => l.pairRemoteRevokedLocalError,
+  "Connect to the translation server with an 8-digit code first.": (l, a) =>
+      l.pairRequired,
   "Vocabulary": (l, a) => l.tVocabulary,
   "Directions": (l, a) => l.tDirections,
   "Order food and understand the menu.": (l, a) => l.tRestaurantDescription,
@@ -1585,6 +1638,35 @@ final messagesByKey = <String, Message>{
   "testerTokenDeleted": (l, a) => l.testerTokenDeleted,
   "testerTokenChecking": (l, a) => l.testerTokenChecking,
   "testerTokenAudience": (l, a) => l.testerTokenAudience(a[0]),
+  "pairTitle": (l, a) => l.pairTitle,
+  "pairHelp": (l, a) => l.pairHelp,
+  "pairCodeLabel": (l, a) => l.pairCodeLabel,
+  "pairConnect": (l, a) => l.pairConnect,
+  "pairConnecting": (l, a) => l.pairConnecting,
+  "pairConnected": (l, a) => l.pairConnected,
+  "pairExpiresAt": (l, a) => l.pairExpiresAt(a[0]),
+  "pairDisconnect": (l, a) => l.pairDisconnect,
+  "pairDisconnecting": (l, a) => l.pairDisconnecting,
+  "pairChecking": (l, a) => l.pairChecking,
+  "pairExpired": (l, a) => l.pairExpired,
+  "pairLegacy": (l, a) => l.pairLegacy,
+  "pairLocallyStopped": (l, a) => l.pairLocallyStopped,
+  "pairRetryDisconnect": (l, a) => l.pairRetryDisconnect,
+  "pairForgetLocal": (l, a) => l.pairForgetLocal,
+  "pairLocalWarning": (l, a) => l.pairLocalWarning,
+  "pairStorageError": (l, a) => l.pairStorageError,
+  "pairInvalidCode": (l, a) => l.pairInvalidCode,
+  "pairLimited": (l, a) => l.pairLimited,
+  "pairUnavailable": (l, a) => l.pairUnavailable,
+  "pairConnectionFailed": (l, a) => l.pairConnectionFailed,
+  "pairTimeout": (l, a) => l.pairTimeout,
+  "pairInvalidResponse": (l, a) => l.pairInvalidResponse,
+  "pairRevokeFailed": (l, a) => l.pairRevokeFailed,
+  "pairCancelled": (l, a) => l.pairCancelled,
+  "pairDisconnected": (l, a) => l.pairDisconnected,
+  "pairLocalCleared": (l, a) => l.pairLocalCleared,
+  "pairRemoteRevokedLocalError": (l, a) => l.pairRemoteRevokedLocalError,
+  "pairRequired": (l, a) => l.pairRequired,
   "tVocabulary": (l, a) => l.tVocabulary,
   "tDirections": (l, a) => l.tDirections,
   "tRestaurantDescription": (l, a) => l.tRestaurantDescription,
@@ -2615,6 +2697,42 @@ const englishMessagesByKey = <String, String>{
   "testerTokenDeleted": "Token deleted from this device.",
   "testerTokenChecking": "Checking saved token…",
   "testerTokenAudience": "Server: {p0}",
+  "pairTitle": "Translation server connection",
+  "pairHelp": "Enter the 8-digit connection code issued by your home server.",
+  "pairCodeLabel": "8-digit connection code",
+  "pairConnect": "Connect",
+  "pairConnecting": "Connecting to the server…",
+  "pairConnected": "Translation server connected",
+  "pairExpiresAt": "Expires: {p0} (device time)",
+  "pairDisconnect": "Disconnect",
+  "pairDisconnecting": "Stopping local access and checking server revocation…",
+  "pairChecking": "Checking server connection…",
+  "pairExpired":
+      "Authentication expired or was revoked. Connect with a new code.",
+  "pairLegacy": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
+  "pairLocallyStopped": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
+  "pairRetryDisconnect": "Retry disconnect",
+  "pairForgetLocal": "Clear this device's credentials only",
+  "pairLocalWarning": "This clears local credentials only. It does not confirm server revocation.",
+  "pairStorageError": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
+  "pairInvalidCode":
+      "The code is invalid, expired or already used. Request a new code.",
+  "pairLimited": "Please wait before trying again.",
+  "pairUnavailable": "The translation server is unavailable. Try again later.",
+  "pairConnectionFailed":
+      "Could not connect to the translation server. Check your network.",
+  "pairTimeout": "The server response timed out. Check the connection state before retrying.",
+  "pairInvalidResponse":
+      "The server response could not be verified. Please try again later.",
+  "pairRevokeFailed": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
+  "pairCancelled":
+      "Connection cancelled. Request a new code if the previous code was used.",
+  "pairDisconnected":
+      "Server connection revoked and this device's credentials deleted.",
+  "pairLocalCleared": "Credentials removed from this device. Server revocation is not confirmed.",
+  "pairRemoteRevokedLocalError": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
+  "pairRequired":
+      "Connect to the translation server with an 8-digit code first.",
   "tVocabulary": "Vocabulary",
   "tDirections": "Directions",
   "tRestaurantDescription": "Order food and understand the menu.",

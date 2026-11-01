@@ -2265,6 +2265,113 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get pairTitle => 'Translation server connection';
+
+  @override
+  String get pairHelp =>
+      'Enter the 8-digit connection code issued by your home server.';
+
+  @override
+  String get pairCodeLabel => '8-digit connection code';
+
+  @override
+  String get pairConnect => 'Connect';
+
+  @override
+  String get pairConnecting => 'Connecting to the server…';
+
+  @override
+  String get pairConnected => 'Translation server connected';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return 'Expires: $p0 (device time)';
+  }
+
+  @override
+  String get pairDisconnect => 'Disconnect';
+
+  @override
+  String get pairDisconnecting =>
+      'Stopping local access and checking server revocation…';
+
+  @override
+  String get pairChecking => 'Checking server connection…';
+
+  @override
+  String get pairExpired =>
+      'Authentication expired or was revoked. Connect with a new code.';
+
+  @override
+  String get pairLegacy =>
+      'A previous tester token has no expiry information. Disconnect it before connecting with a code.';
+
+  @override
+  String get pairLocallyStopped =>
+      'Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.';
+
+  @override
+  String get pairRetryDisconnect => 'Retry disconnect';
+
+  @override
+  String get pairForgetLocal => 'Clear this device\'s credentials only';
+
+  @override
+  String get pairLocalWarning =>
+      'This clears local credentials only. It does not confirm server revocation.';
+
+  @override
+  String get pairStorageError =>
+      'Secure storage could not be confirmed. Wait for pending work to finish, clear this device\'s credentials, then reconnect.';
+
+  @override
+  String get pairInvalidCode =>
+      'The code is invalid, expired or already used. Request a new code.';
+
+  @override
+  String get pairLimited => 'Please wait before trying again.';
+
+  @override
+  String get pairUnavailable =>
+      'The translation server is unavailable. Try again later.';
+
+  @override
+  String get pairConnectionFailed =>
+      'Could not connect to the translation server. Check your network.';
+
+  @override
+  String get pairTimeout =>
+      'The server response timed out. Check the connection state before retrying.';
+
+  @override
+  String get pairInvalidResponse =>
+      'The server response could not be verified. Please try again later.';
+
+  @override
+  String get pairRevokeFailed =>
+      'Server disconnection was not confirmed. Local access is stopped; retry disconnecting.';
+
+  @override
+  String get pairCancelled =>
+      'Connection cancelled. Request a new code if the previous code was used.';
+
+  @override
+  String get pairDisconnected =>
+      'Server connection revoked and this device\'s credentials deleted.';
+
+  @override
+  String get pairLocalCleared =>
+      'Credentials removed from this device. Server revocation is not confirmed.';
+
+  @override
+  String get pairRemoteRevokedLocalError =>
+      'Server connection revoked, but local cleanup is unconfirmed. Clear this device\'s credentials.';
+
+  @override
+  String get pairRequired =>
+      'Connect to the translation server with an 8-digit code first.';
+
+  @override
   String get tVocabulary => 'Vocabulary';
 
   @override

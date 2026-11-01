@@ -2196,6 +2196,99 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get pairTitle => '翻訳サーバー接続';
+
+  @override
+  String get pairHelp => 'ホームサーバーが発行した8桁の接続コードを入力してください。';
+
+  @override
+  String get pairCodeLabel => '8桁の接続コード';
+
+  @override
+  String get pairConnect => '接続する';
+
+  @override
+  String get pairConnecting => 'サーバーに接続中…';
+
+  @override
+  String get pairConnected => '翻訳サーバーに接続済み';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有効期限: $p0（端末の時刻）';
+  }
+
+  @override
+  String get pairDisconnect => '接続を解除';
+
+  @override
+  String get pairDisconnecting => '端末での利用を停止し、サーバーの失効処理を確認中…';
+
+  @override
+  String get pairChecking => 'サーバー接続を確認中…';
+
+  @override
+  String get pairExpired => '認証の期限が切れたか失効しました。新しいコードで接続してください。';
+
+  @override
+  String get pairLegacy => '以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。';
+
+  @override
+  String get pairLocallyStopped =>
+      '端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。';
+
+  @override
+  String get pairRetryDisconnect => '接続解除を再試行';
+
+  @override
+  String get pairForgetLocal => 'この端末の認証情報のみ削除';
+
+  @override
+  String get pairLocalWarning => 'この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。';
+
+  @override
+  String get pairStorageError =>
+      '安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。';
+
+  @override
+  String get pairInvalidCode => 'コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。';
+
+  @override
+  String get pairLimited => 'しばらく待ってから再試行してください。';
+
+  @override
+  String get pairUnavailable => '翻訳サーバーを利用できません。しばらくしてから再試行してください。';
+
+  @override
+  String get pairConnectionFailed => '翻訳サーバーに接続できません。ネットワークを確認してください。';
+
+  @override
+  String get pairTimeout => 'サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。';
+
+  @override
+  String get pairInvalidResponse => 'サーバーの応答を確認できません。しばらくしてから再試行してください。';
+
+  @override
+  String get pairRevokeFailed =>
+      'サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。';
+
+  @override
+  String get pairCancelled => '接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。';
+
+  @override
+  String get pairDisconnected => 'サーバーの認証を失効させ、この端末の認証情報を削除しました。';
+
+  @override
+  String get pairLocalCleared => 'この端末の認証情報を削除しました。サーバーの失効は未確認です。';
+
+  @override
+  String get pairRemoteRevokedLocalError =>
+      'サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。';
+
+  @override
+  String get pairRequired => 'まず8桁のコードで翻訳サーバーに接続してください。';
+
+  @override
   String get tVocabulary => '単語帳';
 
   @override
@@ -5319,6 +5412,99 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String testerTokenAudience(String p0) {
     return 'サーバー: $p0';
   }
+
+  @override
+  String get pairTitle => '翻訳サーバー接続';
+
+  @override
+  String get pairHelp => 'ホームサーバーが発行した8桁の接続コードを入力してください。';
+
+  @override
+  String get pairCodeLabel => '8桁の接続コード';
+
+  @override
+  String get pairConnect => '接続する';
+
+  @override
+  String get pairConnecting => 'サーバーに接続中…';
+
+  @override
+  String get pairConnected => '翻訳サーバーに接続済み';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有効期限: $p0（端末の時刻）';
+  }
+
+  @override
+  String get pairDisconnect => '接続を解除';
+
+  @override
+  String get pairDisconnecting => '端末での利用を停止し、サーバーの失効処理を確認中…';
+
+  @override
+  String get pairChecking => 'サーバー接続を確認中…';
+
+  @override
+  String get pairExpired => '認証の期限が切れたか失効しました。新しいコードで接続してください。';
+
+  @override
+  String get pairLegacy => '以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。';
+
+  @override
+  String get pairLocallyStopped =>
+      '端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。';
+
+  @override
+  String get pairRetryDisconnect => '接続解除を再試行';
+
+  @override
+  String get pairForgetLocal => 'この端末の認証情報のみ削除';
+
+  @override
+  String get pairLocalWarning => 'この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。';
+
+  @override
+  String get pairStorageError =>
+      '安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。';
+
+  @override
+  String get pairInvalidCode => 'コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。';
+
+  @override
+  String get pairLimited => 'しばらく待ってから再試行してください。';
+
+  @override
+  String get pairUnavailable => '翻訳サーバーを利用できません。しばらくしてから再試行してください。';
+
+  @override
+  String get pairConnectionFailed => '翻訳サーバーに接続できません。ネットワークを確認してください。';
+
+  @override
+  String get pairTimeout => 'サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。';
+
+  @override
+  String get pairInvalidResponse => 'サーバーの応答を確認できません。しばらくしてから再試行してください。';
+
+  @override
+  String get pairRevokeFailed =>
+      'サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。';
+
+  @override
+  String get pairCancelled => '接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。';
+
+  @override
+  String get pairDisconnected => 'サーバーの認証を失効させ、この端末の認証情報を削除しました。';
+
+  @override
+  String get pairLocalCleared => 'この端末の認証情報を削除しました。サーバーの失効は未確認です。';
+
+  @override
+  String get pairRemoteRevokedLocalError =>
+      'サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。';
+
+  @override
+  String get pairRequired => 'まず8桁のコードで翻訳サーバーに接続してください。';
 
   @override
   String get tVocabulary => '単語帳';

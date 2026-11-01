@@ -4155,6 +4155,180 @@ abstract class AppLocalizations {
   /// **'Server: {p0}'**
   String testerTokenAudience(String p0);
 
+  /// Translation server connection
+  ///
+  /// In en, this message translates to:
+  /// **'Translation server connection'**
+  String get pairTitle;
+
+  /// Enter the 8-digit connection code issued by your home server.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 8-digit connection code issued by your home server.'**
+  String get pairHelp;
+
+  /// 8-digit connection code
+  ///
+  /// In en, this message translates to:
+  /// **'8-digit connection code'**
+  String get pairCodeLabel;
+
+  /// Connect
+  ///
+  /// In en, this message translates to:
+  /// **'Connect'**
+  String get pairConnect;
+
+  /// Connecting to the server…
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the server…'**
+  String get pairConnecting;
+
+  /// Translation server connected
+  ///
+  /// In en, this message translates to:
+  /// **'Translation server connected'**
+  String get pairConnected;
+
+  /// Expires: {p0} (device time)
+  ///
+  /// In en, this message translates to:
+  /// **'Expires: {p0} (device time)'**
+  String pairExpiresAt(String p0);
+
+  /// Disconnect
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get pairDisconnect;
+
+  /// Stopping local access and checking server revocation…
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping local access and checking server revocation…'**
+  String get pairDisconnecting;
+
+  /// Checking server connection…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking server connection…'**
+  String get pairChecking;
+
+  /// Authentication expired or was revoked. Connect with a new code.
+  ///
+  /// In en, this message translates to:
+  /// **'Authentication expired or was revoked. Connect with a new code.'**
+  String get pairExpired;
+
+  /// A previous tester token has no expiry information. Disconnect it before connecting with a code.
+  ///
+  /// In en, this message translates to:
+  /// **'A previous tester token has no expiry information. Disconnect it before connecting with a code.'**
+  String get pairLegacy;
+
+  /// Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.'**
+  String get pairLocallyStopped;
+
+  /// Retry disconnect
+  ///
+  /// In en, this message translates to:
+  /// **'Retry disconnect'**
+  String get pairRetryDisconnect;
+
+  /// Clear this device's credentials only
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this device\'s credentials only'**
+  String get pairForgetLocal;
+
+  /// This clears local credentials only. It does not confirm server revocation.
+  ///
+  /// In en, this message translates to:
+  /// **'This clears local credentials only. It does not confirm server revocation.'**
+  String get pairLocalWarning;
+
+  /// Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure storage could not be confirmed. Wait for pending work to finish, clear this device\'s credentials, then reconnect.'**
+  String get pairStorageError;
+
+  /// The code is invalid, expired or already used. Request a new code.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is invalid, expired or already used. Request a new code.'**
+  String get pairInvalidCode;
+
+  /// Please wait before trying again.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait before trying again.'**
+  String get pairLimited;
+
+  /// The translation server is unavailable. Try again later.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation server is unavailable. Try again later.'**
+  String get pairUnavailable;
+
+  /// Could not connect to the translation server. Check your network.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the translation server. Check your network.'**
+  String get pairConnectionFailed;
+
+  /// The server response timed out. Check the connection state before retrying.
+  ///
+  /// In en, this message translates to:
+  /// **'The server response timed out. Check the connection state before retrying.'**
+  String get pairTimeout;
+
+  /// The server response could not be verified. Please try again later.
+  ///
+  /// In en, this message translates to:
+  /// **'The server response could not be verified. Please try again later.'**
+  String get pairInvalidResponse;
+
+  /// Server disconnection was not confirmed. Local access is stopped; retry disconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Server disconnection was not confirmed. Local access is stopped; retry disconnecting.'**
+  String get pairRevokeFailed;
+
+  /// Connection cancelled. Request a new code if the previous code was used.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection cancelled. Request a new code if the previous code was used.'**
+  String get pairCancelled;
+
+  /// Server connection revoked and this device's credentials deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Server connection revoked and this device\'s credentials deleted.'**
+  String get pairDisconnected;
+
+  /// Credentials removed from this device. Server revocation is not confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Credentials removed from this device. Server revocation is not confirmed.'**
+  String get pairLocalCleared;
+
+  /// Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Server connection revoked, but local cleanup is unconfirmed. Clear this device\'s credentials.'**
+  String get pairRemoteRevokedLocalError;
+
+  /// Connect to the translation server with an 8-digit code first.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the translation server with an 8-digit code first.'**
+  String get pairRequired;
+
   /// Vocabulary
   ///
   /// In en, this message translates to:

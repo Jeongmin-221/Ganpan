@@ -2185,6 +2185,95 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get pairTitle => '翻译服务器连接';
+
+  @override
+  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
+
+  @override
+  String get pairCodeLabel => '8位连接码';
+
+  @override
+  String get pairConnect => '连接';
+
+  @override
+  String get pairConnecting => '正在连接服务器…';
+
+  @override
+  String get pairConnected => '已连接翻译服务器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期至：$p0（设备时间）';
+  }
+
+  @override
+  String get pairDisconnect => '断开连接';
+
+  @override
+  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
+
+  @override
+  String get pairChecking => '正在检查服务器连接…';
+
+  @override
+  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
+
+  @override
+  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
+
+  @override
+  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
+
+  @override
+  String get pairRetryDisconnect => '重试断开连接';
+
+  @override
+  String get pairForgetLocal => '仅清除本机认证信息';
+
+  @override
+  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
+
+  @override
+  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
+
+  @override
+  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
+
+  @override
+  String get pairLimited => '请稍后再试。';
+
+  @override
+  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
+
+  @override
+  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
+
+  @override
+  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
+
+  @override
+  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
+
+  @override
+  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
+
+  @override
+  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
+
+  @override
+  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
+
+  @override
+  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
+
+  @override
+  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -5298,6 +5387,95 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String testerTokenAudience(String p0) {
     return '服务器：$p0';
   }
+
+  @override
+  String get pairTitle => '翻译服务器连接';
+
+  @override
+  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
+
+  @override
+  String get pairCodeLabel => '8位连接码';
+
+  @override
+  String get pairConnect => '连接';
+
+  @override
+  String get pairConnecting => '正在连接服务器…';
+
+  @override
+  String get pairConnected => '已连接翻译服务器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期至：$p0（设备时间）';
+  }
+
+  @override
+  String get pairDisconnect => '断开连接';
+
+  @override
+  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
+
+  @override
+  String get pairChecking => '正在检查服务器连接…';
+
+  @override
+  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
+
+  @override
+  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
+
+  @override
+  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
+
+  @override
+  String get pairRetryDisconnect => '重试断开连接';
+
+  @override
+  String get pairForgetLocal => '仅清除本机认证信息';
+
+  @override
+  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
+
+  @override
+  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
+
+  @override
+  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
+
+  @override
+  String get pairLimited => '请稍后再试。';
+
+  @override
+  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
+
+  @override
+  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
+
+  @override
+  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
+
+  @override
+  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
+
+  @override
+  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
+
+  @override
+  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
+
+  @override
+  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
+
+  @override
+  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
+
+  @override
+  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
 
   @override
   String get tVocabulary => '单词本';
@@ -8415,6 +8593,95 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   }
 
   @override
+  String get pairTitle => '翻译服务器连接';
+
+  @override
+  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
+
+  @override
+  String get pairCodeLabel => '8位连接码';
+
+  @override
+  String get pairConnect => '连接';
+
+  @override
+  String get pairConnecting => '正在连接服务器…';
+
+  @override
+  String get pairConnected => '已连接翻译服务器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期至：$p0（设备时间）';
+  }
+
+  @override
+  String get pairDisconnect => '断开连接';
+
+  @override
+  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
+
+  @override
+  String get pairChecking => '正在检查服务器连接…';
+
+  @override
+  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
+
+  @override
+  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
+
+  @override
+  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
+
+  @override
+  String get pairRetryDisconnect => '重试断开连接';
+
+  @override
+  String get pairForgetLocal => '仅清除本机认证信息';
+
+  @override
+  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
+
+  @override
+  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
+
+  @override
+  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
+
+  @override
+  String get pairLimited => '请稍后再试。';
+
+  @override
+  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
+
+  @override
+  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
+
+  @override
+  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
+
+  @override
+  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
+
+  @override
+  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
+
+  @override
+  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
+
+  @override
+  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
+
+  @override
+  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
+
+  @override
+  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -11528,6 +11795,95 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String testerTokenAudience(String p0) {
     return '伺服器：$p0';
   }
+
+  @override
+  String get pairTitle => '翻譯伺服器連線';
+
+  @override
+  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
+
+  @override
+  String get pairCodeLabel => '8位數連線碼';
+
+  @override
+  String get pairConnect => '連線';
+
+  @override
+  String get pairConnecting => '正在連接伺服器…';
+
+  @override
+  String get pairConnected => '已連接翻譯伺服器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期限：$p0（裝置時間）';
+  }
+
+  @override
+  String get pairDisconnect => '中斷連線';
+
+  @override
+  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
+
+  @override
+  String get pairChecking => '正在檢查伺服器連線…';
+
+  @override
+  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
+
+  @override
+  String get pairLegacy => '舊測試權杖沒有有效期限資訊，請先中斷連線，再使用連線碼連線。';
+
+  @override
+  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
+
+  @override
+  String get pairRetryDisconnect => '重試中斷連線';
+
+  @override
+  String get pairForgetLocal => '僅清除裝置驗證資訊';
+
+  @override
+  String get pairLocalWarning => '此操作僅清除裝置驗證資訊，不代表伺服器已撤銷驗證。';
+
+  @override
+  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資訊後重新連線。';
+
+  @override
+  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
+
+  @override
+  String get pairLimited => '請稍後再試。';
+
+  @override
+  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
+
+  @override
+  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網路。';
+
+  @override
+  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
+
+  @override
+  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
+
+  @override
+  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
+
+  @override
+  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
+
+  @override
+  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資訊已刪除。';
+
+  @override
+  String get pairLocalCleared => '已清除裝置驗證資訊，伺服器撤銷狀態尚未確認。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資訊。';
+
+  @override
+  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
 
   @override
   String get tVocabulary => '單字本';
@@ -14645,6 +15001,95 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   }
 
   @override
+  String get pairTitle => '翻譯伺服器連線';
+
+  @override
+  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
+
+  @override
+  String get pairCodeLabel => '8位數連線碼';
+
+  @override
+  String get pairConnect => '連線';
+
+  @override
+  String get pairConnecting => '正在連接伺服器…';
+
+  @override
+  String get pairConnected => '已連接翻譯伺服器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期限：$p0（裝置時間）';
+  }
+
+  @override
+  String get pairDisconnect => '中斷連線';
+
+  @override
+  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
+
+  @override
+  String get pairChecking => '正在檢查伺服器連線…';
+
+  @override
+  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
+
+  @override
+  String get pairLegacy => '舊測試權杖沒有有效期限資料，請先中斷連線，再使用連線碼連線。';
+
+  @override
+  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
+
+  @override
+  String get pairRetryDisconnect => '重試中斷連線';
+
+  @override
+  String get pairForgetLocal => '僅清除裝置驗證資料';
+
+  @override
+  String get pairLocalWarning => '此操作僅清除裝置驗證資料，不代表伺服器已撤銷驗證。';
+
+  @override
+  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資料後重新連線。';
+
+  @override
+  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
+
+  @override
+  String get pairLimited => '請稍後再試。';
+
+  @override
+  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
+
+  @override
+  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網絡。';
+
+  @override
+  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
+
+  @override
+  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
+
+  @override
+  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
+
+  @override
+  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
+
+  @override
+  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資料已刪除。';
+
+  @override
+  String get pairLocalCleared => '已清除裝置驗證資料，伺服器撤銷狀態尚未確認。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資料。';
+
+  @override
+  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
+
+  @override
   String get tVocabulary => '詞彙簿';
 
   @override
@@ -17758,6 +18203,95 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String testerTokenAudience(String p0) {
     return '伺服器：$p0';
   }
+
+  @override
+  String get pairTitle => '翻譯伺服器連線';
+
+  @override
+  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
+
+  @override
+  String get pairCodeLabel => '8位數連線碼';
+
+  @override
+  String get pairConnect => '連線';
+
+  @override
+  String get pairConnecting => '正在連接伺服器…';
+
+  @override
+  String get pairConnected => '已連接翻譯伺服器';
+
+  @override
+  String pairExpiresAt(String p0) {
+    return '有效期限：$p0（裝置時間）';
+  }
+
+  @override
+  String get pairDisconnect => '中斷連線';
+
+  @override
+  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
+
+  @override
+  String get pairChecking => '正在檢查伺服器連線…';
+
+  @override
+  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
+
+  @override
+  String get pairLegacy => '舊測試權杖沒有有效期限資訊，請先中斷連線，再使用連線碼連線。';
+
+  @override
+  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
+
+  @override
+  String get pairRetryDisconnect => '重試中斷連線';
+
+  @override
+  String get pairForgetLocal => '僅清除裝置驗證資訊';
+
+  @override
+  String get pairLocalWarning => '此操作僅清除裝置驗證資訊，不代表伺服器已撤銷驗證。';
+
+  @override
+  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資訊後重新連線。';
+
+  @override
+  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
+
+  @override
+  String get pairLimited => '請稍後再試。';
+
+  @override
+  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
+
+  @override
+  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網路。';
+
+  @override
+  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
+
+  @override
+  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
+
+  @override
+  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
+
+  @override
+  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
+
+  @override
+  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資訊已刪除。';
+
+  @override
+  String get pairLocalCleared => '已清除裝置驗證資訊，伺服器撤銷狀態尚未確認。';
+
+  @override
+  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資訊。';
+
+  @override
+  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
 
   @override
   String get tVocabulary => '單字本';
