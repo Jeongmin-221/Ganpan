@@ -8,7 +8,7 @@ import '../learning_store.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
-import '../widgets/category_scene.dart';
+import '../widgets/learning_scenery.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 
@@ -57,181 +57,195 @@ class ReferenceLearnState extends State<ReferenceLearn> {
     final c = travelCategories[index];
     final p = widget.reading.value;
     final step = p?.categoryId == c.id ? p!.step : -1;
-    final scale = MediaQuery.textScalerOf(context);
-    return ListView(
-      primary: false,
-      key: const PageStorageKey('reference-learn'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-      children: [
-        SizedBox(
-          height: 280 + (scale.scale(28) - 28) * 3,
-          child: PageView.builder(
-            key: const ValueKey('learning-carousel'),
-            controller: pages,
-            itemCount: travelCategories.length,
-            onPageChanged: (v) => setState(() => index = v),
-            itemBuilder: (context, i) {
-              final item = travelCategories[i];
-              return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 2),
-                child: RSurface(
-                  color: R.tints[i],
-                  border: R.tints[i],
-                  radius: 28,
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        height: scale.scale(1) > 1.35 ? 104 : 148,
-                        width: double.infinity,
-                        child: CategoryScene(categoryId: item.id),
-                      ),
-                      const SizedBox(height: 8),
-                      Rt(
-                        categoryName(context, item),
-                        raw: true,
-                        size: 28,
-                        weight: FontWeight.w800,
-                        align: TextAlign.center,
-                      ),
-                      const SizedBox(height: 4),
-                      Rt(
-                        R.korean[i],
-                        raw: true,
-                        size: 16,
-                        color: R.accents[i],
-                        align: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
-              );
-            },
-          ),
-        ),
-        const SizedBox(height: 12),
-        Row(
+    return LayoutBuilder(
+      builder: (context, bounds) {
+        final sceneryHeight = ((bounds.maxWidth - 32) * 640 / 720).clamp(
+          220.0,
+          360.0,
+        );
+        return ListView(
+          primary: false,
+          key: const PageStorageKey('reference-learn'),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
           children: [
-            rIconButton(
-              'left',
-              () => move(index - 1),
-              key: const ValueKey('category-previous'),
-              label: 'Previous topic',
-              border: R.outline,
-            ),
-            Expanded(
-              child: Semantics(
-                label: uiKey(
-                  context,
-                  'rTopicPosition',
-                  args: ['${index + 1}', '${travelCategories.length}'],
-                ),
-                liveRegion: true,
-                child: ExcludeSemantics(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < travelCategories.length; i++)
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 3),
-                          width: i == index ? 20 : 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: i == index ? R.blue : R.outline,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
+            RSurface(
+              radius: 28,
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: sceneryHeight,
+                    child: PageView.builder(
+                      key: const ValueKey('learning-carousel'),
+                      controller: pages,
+                      itemCount: travelCategories.length,
+                      onPageChanged: (v) => setState(() => index = v),
+                      itemBuilder: (context, i) => LearningScenery(
+                        key: ValueKey(
+                          'learning-scenery-${travelCategories[i].id}',
                         ),
-                    ],
+                        categoryId: travelCategories[i].id,
+                      ),
+                    ),
                   ),
-                ),
-              ),
-            ),
-            rIconButton(
-              'right',
-              () => move(index + 1),
-              key: const ValueKey('category-next'),
-              label: 'Next topic',
-              border: R.outline,
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        if (step >= 0) ...[
-          Rt(
-            uiKey(context, 'rReadingStage', args: [rStepLabel(context, step)]),
-            raw: true,
-            size: 13,
-            color: R.muted,
-          ),
-          const SizedBox(height: 12),
-        ],
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            for (var i = 0; i < 4; i++)
-              Expanded(
-                child: Semantics(
-                  key: ValueKey('learn-position-$i'),
-                  container: true,
-                  selected: i == step,
-                  label: rStepLabel(context, i),
-                  child: ExcludeSemantics(
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 16,
+                    ),
                     child: Column(
                       children: [
-                        Container(
-                          width: 48,
-                          height: 48,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: i == step ? R.blue : R.soft,
-                            borderRadius: BorderRadius.circular(16),
-                          ),
-                          child: Ri(
-                            R.stepIcons[i],
-                            color: i == step ? Colors.white : R.blue,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
                         Rt(
-                          rStepLabel(context, i),
+                          categoryName(context, c),
                           raw: true,
-                          size: 12,
-                          weight: i == step ? FontWeight.w800 : FontWeight.w600,
-                          color: i == step ? R.blue : R.muted,
+                          size: 26,
+                          weight: FontWeight.w800,
+                          align: TextAlign.center,
+                          height: 1.25,
+                        ),
+                        const SizedBox(height: 4),
+                        Rt(
+                          R.korean[index],
+                          raw: true,
+                          size: 16,
+                          color: R.accents[index],
                           align: TextAlign.center,
                         ),
                       ],
                     ),
                   ),
-                ),
+                ],
               ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        RButton(
-          key: ValueKey('learn-category-${c.id}'),
-          height: 56,
-          radius: 18,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          onTap: () => widget.onStart(c),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Ri('play', size: 22, color: Colors.white),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Rt(
-                  step < 0 ? 'Start' : 'Resume',
-                  size: 18,
-                  color: Colors.white,
-                  align: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                rIconButton(
+                  'left',
+                  () => move(index - 1),
+                  key: const ValueKey('category-previous'),
+                  label: 'Previous topic',
+                  border: R.outline,
                 ),
+                Expanded(
+                  child: Semantics(
+                    label: uiKey(
+                      context,
+                      'rTopicPosition',
+                      args: ['${index + 1}', '${travelCategories.length}'],
+                    ),
+                    liveRegion: true,
+                    child: ExcludeSemantics(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (var i = 0; i < travelCategories.length; i++)
+                            Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
+                              width: i == index ? 20 : 6,
+                              height: 6,
+                              decoration: BoxDecoration(
+                                color: i == index ? R.blue : R.outline,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                rIconButton(
+                  'right',
+                  () => move(index + 1),
+                  key: const ValueKey('category-next'),
+                  label: 'Next topic',
+                  border: R.outline,
+                ),
+              ],
+            ),
+            const SizedBox(height: 20),
+            if (step >= 0) ...[
+              Rt(
+                uiKey(
+                  context,
+                  'rReadingStage',
+                  args: [rStepLabel(context, step)],
+                ),
+                raw: true,
+                size: 13,
+                color: R.muted,
               ),
+              const SizedBox(height: 12),
             ],
-          ),
-        ),
-      ],
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (var i = 0; i < 4; i++)
+                  Expanded(
+                    child: Semantics(
+                      key: ValueKey('learn-position-$i'),
+                      container: true,
+                      selected: i == step,
+                      label: rStepLabel(context, i),
+                      child: ExcludeSemantics(
+                        child: Column(
+                          children: [
+                            Container(
+                              width: 48,
+                              height: 48,
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: i == step ? R.blue : R.soft,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Ri(
+                                R.stepIcons[i],
+                                color: i == step ? Colors.white : R.blue,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Rt(
+                              rStepLabel(context, i),
+                              raw: true,
+                              size: 12,
+                              weight: i == step
+                                  ? FontWeight.w800
+                                  : FontWeight.w600,
+                              color: i == step ? R.blue : R.muted,
+                              align: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            RButton(
+              key: ValueKey('learn-category-${c.id}'),
+              height: 56,
+              radius: 18,
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              onTap: () => widget.onStart(c),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Ri('play', size: 22, color: Colors.white),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Rt(
+                      step < 0 ? 'Start' : 'Resume',
+                      size: 18,
+                      color: Colors.white,
+                      align: TextAlign.center,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }
