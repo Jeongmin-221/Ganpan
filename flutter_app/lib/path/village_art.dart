@@ -22,6 +22,30 @@ class VillageTheme {
     this.soft,
   );
   static VillageTheme forField(String id) => switch (id) {
+    'restaurant' => const VillageTheme(
+      'restaurant',
+      '',
+      '',
+      '음식점',
+      Color(0xffb96f51),
+      Color(0xfffce7dc),
+    ),
+    'directions' => const VillageTheme(
+      'directions',
+      '',
+      '',
+      '',
+      Color(0xff438a71),
+      Color(0xffe3f2e9),
+    ),
+    'sightseeing' => const VillageTheme(
+      'sightseeing',
+      '',
+      '',
+      '',
+      Color(0xff728848),
+      Color(0xffe6efd9),
+    ),
     'transport' => const VillageTheme(
       'transport',
       'Around the station',
@@ -152,6 +176,8 @@ class _ScenePainter extends CustomPainter {
         text: TextSpan(
           text: text,
           style: TextStyle(
+            fontFamily: 'Noto Sans KR',
+            fontFamilyFallback: const ['Plus Jakarta Sans'],
             fontSize: font,
             fontWeight: FontWeight.w800,
             color: color,
@@ -238,6 +264,56 @@ class _ScenePainter extends CustomPainter {
           box(51, 62, 34, 22, const Color(0xffd9e9df), 8);
           label(greeting, 57, 64, 29, font: 12);
       }
+    } else if (theme.fieldId == 'directions') {
+      final map = Path()
+        ..moveTo(10, 36)
+        ..lineTo(36, 28)
+        ..lineTo(62, 36)
+        ..lineTo(88, 28)
+        ..lineTo(88, 80)
+        ..lineTo(62, 88)
+        ..lineTo(36, 80)
+        ..lineTo(10, 88)
+        ..close();
+      canvas.drawPath(map, Paint()..color = theme.soft);
+      line(const Offset(36, 30), const Offset(36, 80), Colors.white, 2);
+      line(const Offset(62, 37), const Offset(62, 87), Colors.white, 2);
+      final route = Path()
+        ..moveTo(20, 70)
+        ..lineTo(37, 58)
+        ..lineTo(52, 68)
+        ..lineTo(70, 48);
+      canvas.drawPath(
+        route,
+        Paint()
+          ..color = theme.accent
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 3
+          ..strokeCap = StrokeCap.round,
+      );
+      oval(56, 12, 28, 30, theme.accent);
+      final pin = Path()
+        ..moveTo(58, 33)
+        ..lineTo(70, 51)
+        ..lineTo(82, 33)
+        ..close();
+      canvas.drawPath(pin, Paint()..color = theme.accent);
+      oval(64, 20, 12, 12, Colors.white);
+    } else if (theme.fieldId == 'sightseeing') {
+      leaves(12, 53);
+      leaves(90, 53);
+      box(27, 44, 46, 40, const Color(0xfff5dfbb), 2);
+      box(40, 55, 20, 29, theme.accent, 8);
+      line(const Offset(29, 48), const Offset(29, 83), outline, 4);
+      line(const Offset(71, 48), const Offset(71, 83), outline, 4);
+      final roof = Path()
+        ..moveTo(10, 44)
+        ..quadraticBezierTo(31, 37, 50, 20)
+        ..quadraticBezierTo(69, 37, 90, 44)
+        ..quadraticBezierTo(50, 53, 10, 44);
+      canvas.drawPath(roof, Paint()..color = theme.accent);
+      line(const Offset(15, 47), const Offset(85, 47), outline, 3);
+      box(22, 83, 56, 5, const Color(0xffc5b9a1), 2);
     } else if (theme.fieldId == 'transport') {
       // A friendly city bus with a station sign.
       box(13, 35, 73, 43, theme.accent, 11);

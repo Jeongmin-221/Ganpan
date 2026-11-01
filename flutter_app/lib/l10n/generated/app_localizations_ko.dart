@@ -2733,6 +2733,20 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get rHomeChooseTopic => '주제를 골라 시작하세요.';
+
+  @override
+  String get rSignPhotoCaption => 'AI로 생성한 예시 사진';
+
+  @override
+  String rWordListen(String p0) {
+    return '$p0 발음 듣기';
+  }
+
+  @override
+  String get rDevelopment => '개발자 도구';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -5862,6 +5876,20 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String rCollectionCounts(String p0, num p1, num p2) {
     return '간판 $p0 / $p1개 학습 · 단어와 간판 $p2개 수집';
   }
+
+  @override
+  String get rHomeChooseTopic => '주제를 골라 시작하세요.';
+
+  @override
+  String get rSignPhotoCaption => 'AI로 생성한 예시 사진';
+
+  @override
+  String rWordListen(String p0) {
+    return '$p0 발음 듣기';
+  }
+
+  @override
+  String get rDevelopment => '개발자 도구';
 
   @override
   String get content_coffee_meaning => '커피 음료';

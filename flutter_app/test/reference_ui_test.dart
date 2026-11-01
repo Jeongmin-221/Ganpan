@@ -79,7 +79,7 @@ void main() {
     'first visit, card navigation, bookmark and resume use actual records',
     (t) async {
       final store = await root(t);
-      expect(find.text('Learn Korean with sign examples'), findsOneWidget);
+      expect(find.text('Start learning'), findsOneWidget);
       expect(store.todayCount, 0);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       await t.scrollUntilVisible(

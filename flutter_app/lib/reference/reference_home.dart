@@ -7,13 +7,15 @@ import '../l10n/content_localization.dart';
 import '../reading/reading_position.dart';
 import '../voice_navigation.dart';
 import '../voice_service.dart';
+import '../widgets/emergency_access.dart';
+import '../widgets/category_scene.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
 import 'reference_settings.dart';
 import 'reference_tools.dart';
 import 'reference_widgets.dart';
 
-/// The supplied HTML is the visual source. Native stores remain the data source.
+/// Main five-tab shell. Native stores remain the source of learning records.
 class ReferenceHome extends StatefulWidget {
   final LearningStore store;
   final VoiceService voice;
@@ -24,8 +26,7 @@ class ReferenceHome extends StatefulWidget {
 
 class _ReferenceHomeState extends State<ReferenceHome>
     with WidgetsBindingObserver {
-  int tab = 2, category = 0;
-  final learned = GlobalKey<ReferenceLearnState>();
+  int tab = 2;
   late final fallbackReading = ReadingPositionStore(widget.store.prefs);
   ReadingPositionStore get reading =>
       ReadingScope.of(context) ?? fallbackReading;
@@ -92,14 +93,6 @@ class _ReferenceHomeState extends State<ReferenceHome>
           initialOffset: resume?.offset ?? 0,
         ),
       );
-  void showCategory(TravelCategory c) {
-    final i = R.index(c);
-    setState(() {
-      tab = 0;
-      category = i;
-    });
-    learned.currentState?.move(i);
-  }
 
   void translator() =>
       open(ReferenceTranslator(store: widget.store, voice: widget.voice));
@@ -131,7 +124,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
               children: [
                 if (tab == 2)
                   RHeader(
-                    '안녕하세요!',
+                    'Home',
                     trailing: RButton(
                       key: const ValueKey('home-language'),
                       height: 44,
@@ -174,8 +167,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                     index: tab,
                     children: [
                       ReferenceLearn(
-                        key: learned,
-                        initialCategory: category,
+                        initialCategory: 0,
                         reading: reading,
                         onStart: (c) => lesson(
                           c,
@@ -192,7 +184,6 @@ class _ReferenceHomeState extends State<ReferenceHome>
                       _HomeBody(
                         store: widget.store,
                         reading: reading,
-                        onCategory: showCategory,
                         onLearn: () => select(0),
                         onContinue: () {
                           final p = reading.value;
@@ -352,7 +343,6 @@ class _HomeBody extends StatelessWidget {
   final LearningStore store;
   final ReadingPositionStore reading;
   final VoidCallback onLearn, onContinue, onReview, onTranslate, onScan;
-  final ValueChanged<TravelCategory> onCategory;
   const _HomeBody({
     required this.store,
     required this.reading,
@@ -361,685 +351,355 @@ class _HomeBody extends StatelessWidget {
     required this.onReview,
     required this.onTranslate,
     required this.onScan,
-    required this.onCategory,
   });
   @override
   Widget build(BuildContext context) {
     final position = reading.value;
-    final c = position == null
+    final category = position == null
         ? null
         : travelCatalog.category(position.categoryId);
-    final small = MediaQuery.sizeOf(context).width < 360;
     return ListView(
       primary: false,
       key: const PageStorageKey('reference-home'),
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
       children: [
-        if (c == null)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 20),
-            decoration: BoxDecoration(
-              color: R.blue,
-              borderRadius: BorderRadius.circular(22),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                const Rt(
-                  'WELCOME',
-                  size: 12,
-                  weight: FontWeight.w700,
-                  color: Colors.white,
-                  spacing: 1,
+        Rt(
+          category == null ? 'Start learning' : 'Continue learning',
+          size: 20,
+          weight: FontWeight.w800,
+        ),
+        const SizedBox(height: 12),
+        RSurface(
+          color: category == null ? R.soft : R.tints[R.index(category)],
+          border: Colors.transparent,
+          radius: 24,
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (category == null) ...[
+                Rt(uiKey(context, 'rHomeChooseTopic'), raw: true, size: 18),
+                const SizedBox(height: 16),
+              ] else ...[
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Rt(
+                            categoryName(context, category),
+                            raw: true,
+                            size: 24,
+                            weight: FontWeight.w800,
+                          ),
+                          const SizedBox(height: 4),
+                          Rt(
+                            R.korean[R.index(category)],
+                            raw: true,
+                            size: 14,
+                            color: R.accents[R.index(category)],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    SizedBox(
+                      width: 76,
+                      height: 76,
+                      child: CategoryScene(categoryId: category.id),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 12),
                 Rt(
-                  uiKey(context, 'rHomeSignIntro'),
+                  uiKey(
+                    context,
+                    'rReadingStage',
+                    args: [rStepLabel(context, position!.step)],
+                  ),
                   raw: true,
-                  size: 22,
-                  weight: FontWeight.w800,
-                  color: Colors.white,
-                  height: 1.25,
+                  size: 13,
+                  color: R.muted,
                 ),
                 const SizedBox(height: 12),
-                const Rt(
-                  'Pick a topic. Each one goes Words → Signs → Sentences → Dialogue.',
-                  size: 14,
-                  weight: FontWeight.w400,
-                  color: Colors.white,
-                  height: 1.5,
-                ),
-                const SizedBox(height: 12),
-                RButton(
-                  key: const ValueKey('home-continue'),
-                  onTap: onLearn,
-                  color: Colors.white,
-                  child: const Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Flexible(
-                        child: Rt(
-                          'Start learning',
-                          size: 16,
-                          weight: FontWeight.w800,
-                          color: R.blue,
-                          align: TextAlign.center,
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Ri('arrow', size: 20, color: R.blue),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          )
-        else
-          Material(
-            color: R.blue,
-            borderRadius: BorderRadius.circular(24),
-            clipBehavior: Clip.antiAlias,
-            child: InkWell(
-              key: const ValueKey('home-continue'),
-              onTap: onContinue,
-              child: Stack(
-                children: [
-                  Positioned(
-                    right: -40,
-                    top: -40,
-                    child: Container(
-                      width: 170,
-                      height: 170,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: .1),
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    right: 40,
-                    top: 70,
-                    child: Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: Colors.white.withValues(alpha: .08),
-                      ),
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              width: 64,
-                              height: 64,
+                Row(
+                  children: [
+                    for (var i = 0; i < 4; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      Expanded(
+                        child: Semantics(
+                          key: ValueKey('home-position-$i'),
+                          container: true,
+                          label: rStepLabel(context, i),
+                          selected: i == position.step,
+                          child: ExcludeSemantics(
+                            child: Container(
+                              height: 40,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(18),
+                                color: i == position.step
+                                    ? R.blue
+                                    : Colors.white,
+                                borderRadius: BorderRadius.circular(12),
                               ),
-                              child: Ri(R.icon(c), size: 32, color: R.blue),
-                            ),
-                            const SizedBox(width: 14),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Rt(
-                                    categoryName(context, c),
-                                    raw: true,
-                                    size: 22,
-                                    weight: FontWeight.w800,
-                                    color: Colors.white,
-                                  ),
-                                  Rt(
-                                    R.korean[R.index(c)],
-                                    raw: true,
-                                    size: 15,
-                                    weight: FontWeight.w600,
-                                    color: Colors.white.withValues(alpha: .9),
-                                  ),
-                                ],
+                              child: Ri(
+                                R.stepIcons[i],
+                                size: 20,
+                                color: i == position.step
+                                    ? Colors.white
+                                    : R.muted,
                               ),
                             ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Rt(
-                            uiKey(
-                              context,
-                              'rReadingStage',
-                              args: [rStepLabel(context, position!.step)],
-                            ),
-                            raw: true,
-                            size: 12,
-                            color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 10),
-                        Row(
-                          children: [
-                            for (var i = 0; i < 4; i++) ...[
-                              if (i > 0) const SizedBox(width: 8),
-                              Expanded(
-                                child: Semantics(
-                                  key: ValueKey('home-position-$i'),
-                                  container: true,
-                                  label: rStepLabel(context, i),
-                                  selected: i == position.step,
-                                  child: Column(
-                                    children: [
-                                      Container(
-                                        width: 40,
-                                        height: 40,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          color: i == position.step
-                                              ? Colors.white
-                                              : Colors.white.withValues(
-                                                  alpha: .1,
-                                                ),
-                                          borderRadius: BorderRadius.circular(
-                                            12,
-                                          ),
-                                        ),
-                                        child: Ri(
-                                          R.stepIcons[i],
-                                          size: 22,
-                                          color: i == position.step
-                                              ? R.blue
-                                              : Colors.white,
-                                        ),
-                                      ),
-                                      const SizedBox(height: 8),
-                                      Container(
-                                        height: 5,
-                                        decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(
-                                            3,
-                                          ),
-                                          color: Colors.white.withValues(
-                                            alpha: i == position.step
-                                                ? .65
-                                                : .22,
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: Container(
-                            width: 56,
-                            height: 56,
-                            alignment: Alignment.center,
-                            decoration: const BoxDecoration(
-                              color: Colors.white,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Ri('play', size: 22, color: R.blue),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        if (reading.saveFailed)
-          const Padding(
-            padding: EdgeInsets.only(top: 8),
-            child: Rt(
-              'Could not save your reading position. Please retry.',
-              color: R.red,
-              size: 12,
-            ),
-          ),
-        const SizedBox(height: 18),
-        if (c != null) ...[
-          LayoutBuilder(
-            builder: (context, bounds) {
-              final goal = TextSpan(
-                children: [
-                  TextSpan(
-                    text: '${store.todayCount}',
-                    style: const TextStyle(
-                      fontSize: 22,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                  TextSpan(
-                    text: '/${store.settings['goal']}',
-                    style: const TextStyle(fontSize: 15, color: R.muted),
-                  ),
-                ],
-              );
-              double measure(InlineSpan text) {
-                final painter = TextPainter(
-                  text: text,
-                  textDirection: Directionality.of(context),
-                  textScaler: MediaQuery.textScalerOf(context),
-                  locale: Localizations.localeOf(context),
-                )..layout();
-                final width = painter.width;
-                painter.dispose();
-                return width;
-              }
-
-              final goalWidth = measure(
-                TextSpan(
-                  style: DefaultTextStyle.of(context).style,
-                  children: [goal],
-                ),
-              );
-              final reviewWidth = measure(
-                TextSpan(
-                  text: '${store.dueCards.length}',
-                  style: const TextStyle(
-                    fontFamily: 'Plus Jakarta Sans',
-                    fontFamilyFallback: ['Noto Sans KR'],
-                    fontSize: 22,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              );
-              // Half-card minus border/padding, icon and gap. Review also has
-              // an 18dp chevron. A small guard covers fractional glyph bounds.
-              final valueSpace = (bounds.maxWidth - 12) / 2 - 30 - 52 - 12;
-              final stacked =
-                  bounds.maxWidth < 328 ||
-                  MediaQuery.textScalerOf(context).scale(22) > 28 ||
-                  goalWidth + 1 > valueSpace ||
-                  reviewWidth + 1 > valueSpace - 18;
-              return Flex(
-                direction: stacked ? Axis.vertical : Axis.horizontal,
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: stacked
-                    ? CrossAxisAlignment.stretch
-                    : CrossAxisAlignment.center,
-                children: [
-                  Flexible(
-                    flex: stacked ? 0 : 1,
-                    fit: FlexFit.tight,
-                    child: RSurface(
-                      padding: const EdgeInsets.all(14),
-                      child: Row(
-                        children: [
-                          SizedBox(
-                            width: 52,
-                            height: 52,
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                SizedBox(
-                                  width: 48,
-                                  height: 48,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 6,
-                                    value:
-                                        (store.todayCount /
-                                                (store.settings['goal'] as int))
-                                            .clamp(0, 1),
-                                    backgroundColor: R.soft,
-                                    color: R.blue,
-                                  ),
-                                ),
-                                const Ri('check', color: R.blue, size: 20),
-                              ],
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Flexible(
-                            child: Text.rich(
-                              goal,
-                              key: const ValueKey('home-goal-value'),
-                              maxLines: 1,
-                              softWrap: false,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                  SizedBox(width: stacked ? 0 : 12, height: stacked ? 12 : 0),
-                  Flexible(
-                    flex: stacked ? 0 : 1,
-                    fit: FlexFit.tight,
-                    child: RSurface(
-                      child: InkWell(
-                        onTap: onReview,
-                        child: Padding(
-                          padding: const EdgeInsets.all(14),
-                          child: Row(
-                            children: [
-                              Container(
-                                width: 52,
-                                height: 52,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: const Color(0xfffff1d6),
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: const Ri(
-                                  'review',
-                                  size: 26,
-                                  color: Color(0xff8a4b00),
-                                ),
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Rt(
-                                  '${store.dueCards.length}',
-                                  key: const ValueKey('home-review-value'),
-                                  raw: true,
-                                  maxLines: 1,
-                                  softWrap: false,
-                                  size: 22,
-                                  weight: FontWeight.w800,
-                                ),
-                              ),
-                              const Ri('right', size: 18, color: R.muted),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 18),
-        ],
-        if (c == null) ...[
-          const Rt('Travel tools', size: 17, weight: FontWeight.w800),
-          const SizedBox(height: 10),
-        ],
-        if (small) ...[
-          _compactTool(
-            'Translator',
-            'Korean ⇄ English',
-            'translate',
-            onTranslate,
-            teal: true,
-            key: const ValueKey('home-interpreter'),
-          ),
-          const SizedBox(height: 10),
-          _compactTool(
-            'Sign camera',
-            'Coming soon',
-            'scan',
-            onScan,
-            key: const ValueKey('home-camera'),
-          ),
-        ] else
-          Row(
-            children: [
-              Expanded(
-                child: RButton(
-                  key: const ValueKey('home-interpreter'),
-                  onTap: onTranslate,
-                  color: R.teal,
-                  height: 128,
-                  radius: 20,
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 40,
-                            height: 40,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Rt(
-                              '가',
-                              raw: true,
-                              size: 20,
-                              weight: FontWeight.w800,
-                              color: R.teal,
-                            ),
-                          ),
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 6),
-                            child: Ri(
-                              'swap',
-                              size: 20,
-                              color: Color(0xffbfeaec),
-                            ),
-                          ),
-                          Container(
-                            width: 40,
-                            height: 40,
-                            alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: .18),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Rt(
-                              'A',
-                              raw: true,
-                              size: 20,
-                              weight: FontWeight.w800,
-                              color: Colors.white,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 22),
-                      const Rt(
-                        'Translate',
-                        size: 16,
-                        weight: FontWeight.w800,
-                        color: Colors.white,
                       ),
                     ],
-                  ),
+                  ],
                 ),
-              ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: DashedSurface(
-                  radius: 20,
-                  child: RButton(
-                    key: const ValueKey('home-camera'),
-                    onTap: onScan,
-                    color: Colors.white,
-                    height: 128,
-                    radius: 20,
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Ri('scan', size: 44, color: Color(0xff5b6b80)),
-                            CircleAvatar(
-                              radius: 15,
-                              backgroundColor: Color(0xffebeff4),
-                              child: Ri(
-                                'clock',
-                                size: 16,
-                                color: Color(0xff3e4c5e),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        const Rt('Scan', size: 16, weight: FontWeight.w800),
-                      ],
+                const SizedBox(height: 16),
+              ],
+              RButton(
+                key: const ValueKey('home-continue'),
+                onTap: category == null ? onLearn : onContinue,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 12,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      child: Rt(
+                        category == null ? 'Start' : 'Resume',
+                        color: Colors.white,
+                        size: 16,
+                        align: TextAlign.center,
+                      ),
                     ),
-                  ),
+                    const SizedBox(width: 8),
+                    const Ri('arrow', color: Colors.white, size: 20),
+                  ],
                 ),
               ),
             ],
           ),
-        const SizedBox(height: 18),
-        if (c == null) ...[
-          const Rt('All topics', size: 17, weight: FontWeight.w800),
-          const SizedBox(height: 10),
-        ],
-        LayoutBuilder(
-          builder: (context, bounds) {
-            final columns = small && c == null ? 2 : 4;
-            final width = (bounds.maxWidth - (columns - 1) * 10) / columns;
-            return Wrap(
-              spacing: 10,
-              runSpacing: 14,
-              children: [
-                for (final item in travelCategories)
-                  SizedBox(
-                    width: width,
-                    child: InkWell(
-                      onTap: () => onCategory(item),
-                      borderRadius: BorderRadius.circular(14),
-                      child: columns == 2
-                          ? RSurface(
-                              padding: const EdgeInsets.all(8),
-                              radius: 14,
-                              child: Row(
-                                children: [
-                                  rCategoryIcon(
-                                    item,
-                                    size: 34,
-                                    iconSize: 20,
-                                    radius: 10,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Rt(
-                                      item.id == 'cafe' ? 'Café' : item.name,
-                                      size: 13,
-                                      height: 1.2,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            )
-                          : Column(
-                              children: [
-                                rCategoryIcon(
-                                  item,
-                                  size: 64,
-                                  iconSize: 30,
-                                  radius: 20,
-                                ),
-                                const SizedBox(height: 6),
-                                Rt(
-                                  item.id == 'cafe' ? 'Café' : item.name,
-                                  size: 11,
-                                  align: TextAlign.center,
-                                  height: 1.2,
-                                ),
-                              ],
-                            ),
-                    ),
-                  ),
-              ],
-            );
-          },
+        ),
+        if (reading.saveFailed)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: RButton(
+              color: R.redSoft,
+              onTap: position == null ? null : () => reading.record(position),
+              child: const Rt(
+                'Could not save your reading position. Please retry.',
+                color: R.red,
+                size: 12,
+              ),
+            ),
+          ),
+        const SizedBox(height: 16),
+        _LearningStats(store: store, onReview: onReview),
+        const SizedBox(height: 28),
+        const Rt('Travel tools', size: 18, weight: FontWeight.w800),
+        const SizedBox(height: 12),
+        _TravelTool(
+          key: const ValueKey('home-interpreter'),
+          title: 'Translator',
+          icon: 'translate',
+          color: R.soft,
+          onTap: onTranslate,
+        ),
+        const SizedBox(height: 8),
+        _TravelTool(
+          key: const ValueKey('home-camera'),
+          title: 'Sign camera',
+          icon: 'scan',
+          subtitle: 'Coming soon',
+          color: R.tints[2],
+          onTap: onScan,
+        ),
+        const SizedBox(height: 8),
+        _TravelTool(
+          key: const ValueKey('home-emergency'),
+          title: 'Emergency help',
+          icon: 'phone',
+          color: R.redSoft,
+          foreground: R.red,
+          onTap: EmergencyAccess.of(context),
         ),
       ],
     );
   }
+}
 
-  Widget _compactTool(
-    String title,
-    String subtitle,
-    String icon,
-    VoidCallback action, {
-    bool teal = false,
-    Key? key,
-  }) => RSurface(
-    key: key,
-    color: teal ? R.tealSoft : Colors.white,
-    border: teal ? R.tealSoft : R.outline,
-    radius: 16,
+class _LearningStats extends StatelessWidget {
+  final LearningStore store;
+  final VoidCallback onReview;
+  const _LearningStats({required this.store, required this.onReview});
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) {
+      final stacked =
+          bounds.maxWidth < 328 ||
+          MediaQuery.textScalerOf(context).scale(22) > 28;
+      Widget statistic(
+        String title,
+        Widget value,
+        String icon, {
+        VoidCallback? tap,
+      }) => RSurface(
+        radius: 18,
+        child: InkWell(
+          onTap: tap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: R.soft,
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Ri(icon, size: 20, color: R.blue),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Rt(
+                        title,
+                        size: 12,
+                        color: R.muted,
+                        weight: FontWeight.w600,
+                      ),
+                      const SizedBox(height: 4),
+                      value,
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      return Flex(
+        direction: stacked ? Axis.vertical : Axis.horizontal,
+        crossAxisAlignment: stacked
+            ? CrossAxisAlignment.stretch
+            : CrossAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            flex: stacked ? 0 : 1,
+            fit: FlexFit.tight,
+            child: statistic(
+              'Daily goal',
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: '${store.todayCount}',
+                      style: const TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    TextSpan(
+                      text: '/${store.settings['goal']}',
+                      style: const TextStyle(fontSize: 15, color: R.muted),
+                    ),
+                  ],
+                ),
+                key: const ValueKey('home-goal-value'),
+                maxLines: 1,
+                softWrap: false,
+              ),
+              'check',
+            ),
+          ),
+          SizedBox(width: stacked ? 0 : 12, height: stacked ? 8 : 0),
+          Flexible(
+            flex: stacked ? 0 : 1,
+            fit: FlexFit.tight,
+            child: statistic(
+              'Review',
+              Rt(
+                '${store.dueCards.length}',
+                key: const ValueKey('home-review-value'),
+                raw: true,
+                maxLines: 1,
+                softWrap: false,
+                size: 22,
+              ),
+              'review',
+              tap: onReview,
+            ),
+          ),
+        ],
+      );
+    },
+  );
+}
+
+class _TravelTool extends StatelessWidget {
+  final String title, icon;
+  final String? subtitle;
+  final Color color, foreground;
+  final VoidCallback? onTap;
+  const _TravelTool({
+    super.key,
+    required this.title,
+    required this.icon,
+    required this.color,
+    required this.onTap,
+    this.subtitle,
+    this.foreground = R.blue,
+  });
+  @override
+  Widget build(BuildContext context) => RSurface(
+    radius: 18,
     child: InkWell(
-      onTap: action,
+      onTap: onTap,
       child: Padding(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(
           children: [
             Container(
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: teal ? R.teal : const Color(0xffebeff4),
-                borderRadius: BorderRadius.circular(12),
+                color: color,
+                borderRadius: BorderRadius.circular(14),
               ),
-              child: Ri(icon, color: teal ? Colors.white : R.muted),
+              child: Ri(icon, color: foreground),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Rt(title, weight: FontWeight.w800),
-                  Rt(
-                    subtitle,
-                    size: 12,
-                    color: R.muted,
-                    weight: FontWeight.w400,
-                  ),
+                  Rt(title, size: 15),
+                  if (subtitle != null)
+                    Rt(
+                      subtitle!,
+                      size: 12,
+                      weight: FontWeight.w400,
+                      color: R.muted,
+                    ),
                 ],
               ),
             ),
+            const SizedBox(width: 8),
+            const Ri('right', size: 18, color: R.muted),
           ],
         ),
       ),
     ),
   );
-}
-
-class DashedSurface extends StatelessWidget {
-  final Widget child;
-  final double radius;
-  const DashedSurface({super.key, required this.child, this.radius = 18});
-  @override
-  Widget build(BuildContext context) =>
-      CustomPaint(foregroundPainter: _Dashes(radius), child: child);
-}
-
-class _Dashes extends CustomPainter {
-  final double radius;
-  const _Dashes(this.radius);
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..addRRect(
-        RRect.fromRectAndRadius(Offset.zero & size, Radius.circular(radius)),
-      );
-    final paint = Paint()
-      ..color = const Color(0xffb9c6d8)
-      ..strokeWidth = 1.5
-      ..style = PaintingStyle.stroke;
-    for (final m in path.computeMetrics()) {
-      for (var d = 0.0; d < m.length; d += 7) {
-        canvas.drawPath(m.extractPath(d, (d + 4).clamp(0, m.length)), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(_Dashes old) => old.radius != radius;
 }

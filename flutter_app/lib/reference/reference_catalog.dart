@@ -8,6 +8,8 @@ import '../learning_store.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
+import '../widgets/category_scene.dart';
+import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 
 class ReferenceLearn extends StatefulWidget {
@@ -55,12 +57,14 @@ class ReferenceLearnState extends State<ReferenceLearn> {
     final c = travelCategories[index];
     final p = widget.reading.value;
     final step = p?.categoryId == c.id ? p!.step : -1;
+    final scale = MediaQuery.textScalerOf(context);
     return ListView(
       primary: false,
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+      key: const PageStorageKey('reference-learn'),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
         SizedBox(
-          height: 340 + (MediaQuery.textScalerOf(context).scale(28) - 28) * 10,
+          height: 280 + (scale.scale(28) - 28) * 3,
           child: PageView.builder(
             key: const ValueKey('learning-carousel'),
             controller: pages,
@@ -68,115 +72,46 @@ class ReferenceLearnState extends State<ReferenceLearn> {
             onPageChanged: (v) => setState(() => index = v),
             itemBuilder: (context, i) {
               final item = travelCategories[i];
-              return Container(
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(
+              return Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: RSurface(
                   color: R.tints[i],
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                child: Stack(
-                  children: [
-                    Positioned(
-                      left: -50,
-                      top: -50,
-                      child: Container(
-                        width: 180,
-                        height: 180,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: Colors.white.withValues(alpha: .45),
-                        ),
+                  border: R.tints[i],
+                  radius: 28,
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        height: scale.scale(1) > 1.35 ? 104 : 148,
+                        width: double.infinity,
+                        child: CategoryScene(categoryId: item.id),
                       ),
-                    ),
-                    Positioned(
-                      right: -30,
-                      bottom: -40,
-                      child: Transform.rotate(
-                        angle: .314,
-                        child: Container(
-                          width: 150,
-                          height: 150,
-                          decoration: BoxDecoration(
-                            color: R.accents[i].withValues(alpha: .08),
-                            borderRadius: BorderRadius.circular(40),
-                          ),
-                        ),
+                      const SizedBox(height: 8),
+                      Rt(
+                        categoryName(context, item),
+                        raw: true,
+                        size: 28,
+                        weight: FontWeight.w800,
+                        align: TextAlign.center,
                       ),
-                    ),
-                    Positioned(
-                      right: 44,
-                      top: 36,
-                      child: CircleAvatar(
-                        radius: 9,
-                        backgroundColor: R.accents[i].withValues(alpha: .25),
+                      const SizedBox(height: 4),
+                      Rt(
+                        R.korean[i],
+                        raw: true,
+                        size: 16,
+                        color: R.accents[i],
+                        align: TextAlign.center,
                       ),
-                    ),
-                    Positioned(
-                      left: 50,
-                      bottom: 70,
-                      child: CircleAvatar(
-                        radius: 5,
-                        backgroundColor: R.accents[i].withValues(alpha: .3),
-                      ),
-                    ),
-                    Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 28,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Container(
-                              width: 132,
-                              height: 132,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(40),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: R.ink.withValues(alpha: .1),
-                                    blurRadius: 28,
-                                    offset: const Offset(0, 10),
-                                  ),
-                                ],
-                              ),
-                              child: Ri(
-                                R.icon(item),
-                                size: 68,
-                                stroke: 1.5,
-                                color: R.accents[i],
-                              ),
-                            ),
-                            const SizedBox(height: 20),
-                            Rt(
-                              item.id == 'cafe' ? 'Café' : item.name,
-                              size: 28,
-                              weight: FontWeight.w800,
-                              align: TextAlign.center,
-                            ),
-                            const SizedBox(height: 8),
-                            Rt(
-                              R.korean[i],
-                              raw: true,
-                              size: 18,
-                              color: R.accents[i],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },
           ),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             rIconButton(
               'left',
@@ -185,7 +120,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
               label: 'Previous topic',
               border: R.outline,
             ),
-            Flexible(
+            Expanded(
               child: Semantics(
                 label: uiKey(
                   context,
@@ -193,19 +128,22 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                   args: ['${index + 1}', '${travelCategories.length}'],
                 ),
                 liveRegion: true,
-                child: Wrap(
-                  spacing: 6,
-                  children: [
-                    for (var i = 0; i < 8; i++)
-                      Container(
-                        width: i == index ? 22 : 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: i == index ? R.blue : R.outline,
-                          borderRadius: BorderRadius.circular(4),
+                child: ExcludeSemantics(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      for (var i = 0; i < travelCategories.length; i++)
+                        Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 3),
+                          width: i == index ? 20 : 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            color: i == index ? R.blue : R.outline,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -218,78 +156,77 @@ class ReferenceLearnState extends State<ReferenceLearn> {
             ),
           ],
         ),
-        const SizedBox(height: 18),
-        RSurface(
-          radius: 20,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              if (step >= 0) ...[
-                Rt(
-                  uiKey(
-                    context,
-                    'rReadingStage',
-                    args: [rStepLabel(context, step)],
-                  ),
-                  raw: true,
-                  size: 12,
-                  color: R.muted,
-                ),
-                const SizedBox(height: 10),
-              ],
-              Row(
-                children: [
-                  for (var i = 0; i < 4; i++) ...[
-                    Semantics(
-                      key: ValueKey('learn-position-$i'),
-                      container: true,
-                      label: rStepLabel(context, i),
-                      selected: i == step,
-                      child: Container(
-                        width: 48,
-                        height: 48,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: i == step ? R.blue : R.soft,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Ri(
-                          R.stepIcons[i],
-                          color: i == step ? Colors.white : R.blue,
-                        ),
-                      ),
-                    ),
-                    if (i < 3)
-                      Expanded(
-                        child: Container(
-                          height: 3,
-                          margin: const EdgeInsets.symmetric(horizontal: 6),
-                          color: R.line,
-                        ),
-                      ),
-                  ],
-                ],
-              ),
-            ],
+        const SizedBox(height: 20),
+        if (step >= 0) ...[
+          Rt(
+            uiKey(context, 'rReadingStage', args: [rStepLabel(context, step)]),
+            raw: true,
+            size: 13,
+            color: R.muted,
           ),
+          const SizedBox(height: 12),
+        ],
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (var i = 0; i < 4; i++)
+              Expanded(
+                child: Semantics(
+                  key: ValueKey('learn-position-$i'),
+                  container: true,
+                  selected: i == step,
+                  label: rStepLabel(context, i),
+                  child: ExcludeSemantics(
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: i == step ? R.blue : R.soft,
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Ri(
+                            R.stepIcons[i],
+                            color: i == step ? Colors.white : R.blue,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Rt(
+                          rStepLabel(context, i),
+                          raw: true,
+                          size: 12,
+                          weight: i == step ? FontWeight.w800 : FontWeight.w600,
+                          color: i == step ? R.blue : R.muted,
+                          align: TextAlign.center,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: 24),
         RButton(
           key: ValueKey('learn-category-${c.id}'),
-          height: 60,
+          height: 56,
           radius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           onTap: () => widget.onStart(c),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               const Ri('play', size: 22, color: Colors.white),
               const SizedBox(width: 10),
-              Rt(
-                step < 0 ? 'Start' : 'Resume',
-                size: 18,
-                color: Colors.white,
-                weight: FontWeight.w800,
+              Flexible(
+                child: Rt(
+                  step < 0 ? 'Start' : 'Resume',
+                  size: 18,
+                  color: Colors.white,
+                  align: TextAlign.center,
+                ),
               ),
             ],
           ),
@@ -400,7 +337,8 @@ class _ReferenceWordsState extends State<ReferenceWords> {
               ] else
                 for (final c in travelCategories) ...[
                   RSurface(
-                    border: expanded == c.id ? const Color(0xffbbcdf3) : R.line,
+                    border: expanded == c.id ? R.outline : R.line,
+                    color: expanded == c.id ? R.soft : Colors.white,
                     child: Column(
                       children: [
                         Semantics(
@@ -423,23 +361,11 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                                   rCategoryIcon(c),
                                   const SizedBox(width: 12),
                                   Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Rt(
-                                          c.id == 'cafe' ? 'Café' : c.name,
-                                          size: 16,
-                                          weight: FontWeight.w800,
-                                        ),
-                                        Rt(
-                                          '${R.korean[R.index(c)]} · ${wordCountLabel(context, travelCatalog.wordsFor(c.id).length)}',
-                                          raw: true,
-                                          size: 12,
-                                          weight: FontWeight.w600,
-                                          color: R.muted,
-                                        ),
-                                      ],
+                                    child: Rt(
+                                      categoryName(context, c),
+                                      raw: true,
+                                      size: 16,
+                                      weight: FontWeight.w800,
                                     ),
                                   ),
                                   Ri(
@@ -484,11 +410,12 @@ class _ReferenceWordsState extends State<ReferenceWords> {
       decoration: const BoxDecoration(
         border: Border(top: BorderSide(color: Color(0xffeef2f7))),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       child: Row(
         children: [
           Expanded(
             child: InkWell(
+              key: ValueKey('browse-${w.id}'),
               onTap: () async {
                 await showReferenceWord(context, w, widget.store, widget.voice);
                 if (mounted) setState(() {});
@@ -547,8 +474,9 @@ class _ReferenceWordsState extends State<ReferenceWords> {
           rIconButton(
             'audio',
             () => widget.voice.say(w.ko),
-            label: 'Listen',
-            size: 44,
+            key: ValueKey('word-audio-${w.id}'),
+            label: uiKey(context, 'rWordListen', args: [w.ko]),
+            size: 48,
             color: R.soft,
             foreground: R.blue,
           ),
@@ -570,64 +498,84 @@ Future<void> showReferenceWord(
   isScrollControlled: true,
   backgroundColor: Colors.white,
   builder: (context) => SafeArea(
-    child: SingleChildScrollView(
-      padding: const EdgeInsets.all(24),
+    child: ConstrainedBox(
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * .9,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Rt(w.ko, raw: true, size: 32, weight: FontWeight.w800),
-          if (store.settings['roman'] == true)
-            Rt(w.roman, raw: true, color: R.blue),
-          const SizedBox(height: 8),
-          Rt(wordMeaning(context, w), raw: true, size: 20),
-          const SizedBox(height: 20),
-          Rt(w.example, raw: true, size: 21),
-          const SizedBox(height: 6),
-          Rt(
-            exampleMeaning(context, w),
-            raw: true,
-            size: 14,
-            weight: FontWeight.w400,
-            color: R.muted,
-          ),
-          const SizedBox(height: 20),
-          RButton(
-            onTap: () => voice.say(w.ko),
-            child: const Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Ri('audio', color: Colors.white),
-                SizedBox(width: 8),
-                Rt('Listen', color: Colors.white),
-              ],
+          RHeader(
+            'Words',
+            leading: rIconButton(
+              'close',
+              () => Navigator.pop(context),
+              label: 'Close',
             ),
           ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(
-                child: RButton(
-                  onTap: () async {
-                    await markReferenceWord(w, store, known: false);
-                    if (context.mounted) Navigator.pop(context);
-                  },
-                  color: R.soft,
-                  child: const Rt('Review again', color: R.blue),
-                ),
+          Flexible(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Rt(w.ko, raw: true, size: 32, weight: FontWeight.w800),
+                  if (store.settings['roman'] == true)
+                    Rt(w.roman, raw: true, color: R.blue),
+                  const SizedBox(height: 8),
+                  Rt(wordMeaning(context, w), raw: true, size: 20),
+                  const SizedBox(height: 20),
+                  Rt(w.example, raw: true, size: 21),
+                  const SizedBox(height: 6),
+                  Rt(
+                    exampleMeaning(context, w),
+                    raw: true,
+                    size: 14,
+                    weight: FontWeight.w400,
+                    color: R.muted,
+                  ),
+                  const SizedBox(height: 20),
+                  RButton(
+                    onTap: () => voice.say(w.ko),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Ri('audio', color: Colors.white),
+                        SizedBox(width: 8),
+                        Rt('Listen', color: Colors.white),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: RButton(
+                          onTap: () async {
+                            await markReferenceWord(w, store, known: false);
+                            if (context.mounted) Navigator.pop(context);
+                          },
+                          color: R.soft,
+                          child: const Rt('Review again', color: R.blue),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: RButton(
+                          onTap: () async {
+                            await markReferenceWord(w, store, known: true);
+                            if (context.mounted) Navigator.pop(context);
+                          },
+                          color: R.teal,
+                          child: const Rt('I know', color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: RButton(
-                  onTap: () async {
-                    await markReferenceWord(w, store, known: true);
-                    if (context.mounted) Navigator.pop(context);
-                  },
-                  color: R.teal,
-                  child: const Rt('I know', color: Colors.white),
-                ),
-              ),
-            ],
+            ),
           ),
         ],
       ),
@@ -679,7 +627,7 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
     return Column(
       children: [
         SizedBox(
-          height: 52,
+          height: 64 + (MediaQuery.textScalerOf(context).scale(13) - 13) * 2,
           child: ListView(
             primary: false,
             scrollDirection: Axis.horizontal,
@@ -690,7 +638,8 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                   padding: const EdgeInsets.only(right: 8),
                   child: RButton(
                     key: ValueKey('sign-filter-${id ?? 'all'}'),
-                    height: 44,
+                    height: 48,
+                    selected: categoryId == id,
                     radius: 999,
                     onTap: () {
                       widget.voice.stop();
@@ -847,6 +796,15 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                                     weight: FontWeight.w800,
                                     align: TextAlign.center,
                                   ),
+                                  const SizedBox(height: 2),
+                                  Rt(
+                                    wordMeaning(context, w),
+                                    raw: true,
+                                    size: 12,
+                                    weight: FontWeight.w400,
+                                    color: R.muted,
+                                    align: TextAlign.center,
+                                  ),
                                 ],
                               ),
                             ),
@@ -873,83 +831,16 @@ class ReferenceSignArt extends StatelessWidget {
     this.radius = 22,
   });
   @override
-  Widget build(BuildContext context) {
-    final palette = switch (word.id) {
-      'sign:open' => (
-        const Color(0xff1b2b40),
-        const Color(0xff0d1a2c),
-        const Color(0xff8af0ea),
-        const Color(0xff39c6c0),
-      ),
-      'sign:exit' => (
-        const Color(0xffd9e2ec),
-        const Color(0xff127a4b),
-        Colors.white,
-        const Color(0xff0e5f3a),
-      ),
-      'sign:takeaway' => (
-        const Color(0xffc9d3e1),
-        const Color(0xfff7f4ec),
-        const Color(0xff1b2b40),
-        const Color(0xff1b2b40),
-      ),
-      'sign:pharmacy' => (
-        const Color(0xffe2f3ee),
-        Colors.white,
-        const Color(0xff127a4b),
-        const Color(0xff127a4b),
-      ),
-      'sign:parking' => (
-        const Color(0xffdce6f2),
-        const Color(0xff1e4fa8),
-        Colors.white,
-        const Color(0xff163c80),
-      ),
-      _ => (
-        const Color(0xffe5e9f0),
-        Colors.white,
-        const Color(0xff2d3e8c),
-        const Color(0xff2d3e8c),
-      ),
-    };
-    final large = height > 150;
-    return Semantics(
-      image: true,
-      label: '${word.ko} · ${rLabel(context, 'Example image')}',
-      child: Container(
-        height: height,
-        width: double.infinity,
-        padding: EdgeInsets.all(large ? 24 : 8),
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: palette.$1,
-          borderRadius: BorderRadius.circular(radius),
-        ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: large ? 30 : 8,
-              vertical: large ? 18 : 6,
-            ),
-            decoration: BoxDecoration(
-              color: palette.$2,
-              borderRadius: BorderRadius.circular(large ? 12 : 6),
-              border: Border.all(color: palette.$4, width: large ? 3 : 2),
-            ),
-            child: Rt(
-              word.ko,
-              raw: true,
-              size: large ? 52 : 22,
-              weight: FontWeight.w800,
-              color: palette.$3,
-              spacing: large ? 6 : 1,
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: SignPhoto(
+      card: word,
+      height: height,
+      label: false,
+      compact: height <= 150,
+      fit: BoxFit.cover,
+    ),
+  );
 }
 
 class ReferenceSignDetail extends StatelessWidget {
@@ -1036,10 +927,19 @@ class ReferenceSignDetail extends StatelessWidget {
         primary: false,
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
         children: [
-          ReferenceSignArt(word: word),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(22),
+            child: SignPhoto(
+              card: word,
+              height: 280,
+              label: false,
+              focusRegion: false,
+            ),
+          ),
           const SizedBox(height: 6),
-          const Rt(
-            'Example image (illustration)',
+          Rt(
+            uiKey(context, 'rSignPhotoCaption'),
+            raw: true,
             size: 11,
             weight: FontWeight.w600,
             color: R.muted,
@@ -1077,6 +977,7 @@ class ReferenceSignDetail extends StatelessWidget {
                     rIconButton(
                       'audio',
                       () => voice.say(word.ko),
+                      key: const ValueKey('sign-detail-audio'),
                       label: 'Listen',
                       size: 56,
                       color: R.blue,

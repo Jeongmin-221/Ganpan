@@ -9,6 +9,10 @@ ThemeData ganpanTheme() {
   final colors = ColorScheme.fromSeed(
     seedColor: blue,
     primary: blue,
+    onPrimary: Colors.white,
+    secondary: CozyColors.primary,
+    onSecondary: Colors.white,
+    error: CozyColors.danger,
     brightness: Brightness.light,
     surface: CozyColors.cream,
     surfaceContainerLow: CozyColors.paper,
@@ -24,7 +28,7 @@ ThemeData ganpanTheme() {
     colorScheme: colors,
     scaffoldBackgroundColor: colors.surface,
     appBarTheme: AppBarTheme(
-      backgroundColor: colors.surface,
+      backgroundColor: CozyColors.paper,
       foregroundColor: ink,
       centerTitle: false,
       elevation: 0,
@@ -87,7 +91,7 @@ ThemeData ganpanTheme() {
         fontWeight: FontWeight.w500,
       ),
       subtitleTextStyle: TextStyle(
-        color: Color(0xff657382),
+        color: CozyColors.muted,
         fontSize: 13,
         height: 1.4,
       ),
@@ -97,7 +101,15 @@ ThemeData ganpanTheme() {
       fillColor: CozyColors.paper,
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
+        borderSide: const BorderSide(color: CozyColors.line),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: CozyColors.line),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: blue, width: 2),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
     ),
@@ -143,7 +155,7 @@ ThemeData ganpanTheme() {
       ),
       bodyLarge: TextStyle(fontSize: 16, color: ink, height: 1.45),
       bodyMedium: TextStyle(fontSize: 14, color: ink, height: 1.45),
-      bodySmall: TextStyle(fontSize: 12, color: Color(0xff657382), height: 1.4),
+      bodySmall: TextStyle(fontSize: 12, color: CozyColors.muted, height: 1.5),
     ),
   );
 }

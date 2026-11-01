@@ -5103,6 +5103,30 @@ abstract class AppLocalizations {
   /// **'{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}'**
   String rCollectionCounts(String p0, num p1, num p2);
 
+  /// Choose a topic to begin.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a topic to begin.'**
+  String get rHomeChooseTopic;
+
+  /// AI-generated example photo
+  ///
+  /// In en, this message translates to:
+  /// **'AI-generated example photo'**
+  String get rSignPhotoCaption;
+
+  /// Listen to {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to {p0}'**
+  String rWordListen(String p0);
+
+  /// Developer tools
+  ///
+  /// In en, this message translates to:
+  /// **'Developer tools'**
+  String get rDevelopment;
+
   /// Coffee
   ///
   /// In en, this message translates to:

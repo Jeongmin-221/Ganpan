@@ -65,3 +65,7 @@ rSignsKnownCount|{p0, plural, one{1 sign} other{{p0} signs}} · {p1} known|{p0}�
 rSignsMinutesCount|{p0, plural, one{1 sign} other{{p0} signs}} · about {p1} min|{p0}个招牌 · 约{p1}分钟|看板{p0}個 · 約{p1}分|간판 {p0}개 · 약 {p1}분
 rLearnedCounts|{p0, plural, one{1 sign} other{{p0} signs}} · {p1, plural, one{1 travel word learned} other{{p1} travel words learned}}|已学{p0}个招牌 · {p1}个旅行词|看板{p0}個 · 旅行単語{p1}個を学習|간판 {p0}개 · 여행 단어 {p1}개 학습
 rCollectionCounts|{p0} / {p1, plural, one{1 sign learned} other{{p1} signs learned}} · {p2, plural, one{1 word or sign collected} other{{p2} words & signs collected}}|已学{p0} / {p1}个招牌 · 收集{p2}个词与招牌|看板{p0} / {p1}個を学習 · 単語と看板{p2}個を収集|간판 {p0} / {p1}개 학습 · 단어와 간판 {p2}개 수집
+rHomeChooseTopic|Choose a topic to begin.|选择一个主题开始学习。|テーマを選んで始めましょう。|주제를 골라 시작하세요.
+rSignPhotoCaption|AI-generated example photo|AI 生成的示例照片|AI生成のサンプル写真|AI로 생성한 예시 사진
+rWordListen|Listen to {p0}|听 {p0} 的发音|{p0}の発音を聞く|{p0} 발음 듣기
+rDevelopment|Developer tools|开发者工具|開発者向けツール|개발자 도구

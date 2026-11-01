@@ -2867,6 +2867,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get rHomeChooseTopic => 'Choose a topic to begin.';
+
+  @override
+  String get rSignPhotoCaption => 'AI-generated example photo';
+
+  @override
+  String rWordListen(String p0) {
+    return 'Listen to $p0';
+  }
+
+  @override
+  String get rDevelopment => 'Developer tools';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

@@ -4686,6 +4686,30 @@
       }
     }
   },
+  "rHomeChooseTopic": "Choose a topic to begin.",
+  "@rHomeChooseTopic": {
+    "description": "Choose a topic to begin.",
+    "placeholders": {}
+  },
+  "rSignPhotoCaption": "AI-generated example photo",
+  "@rSignPhotoCaption": {
+    "description": "AI-generated example photo",
+    "placeholders": {}
+  },
+  "rWordListen": "Listen to {p0}",
+  "@rWordListen": {
+    "description": "Listen to {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "rDevelopment": "Developer tools",
+  "@rDevelopment": {
+    "description": "Developer tools",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

@@ -2718,6 +2718,20 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get rHomeChooseTopic => 'テーマを選んで始めましょう。';
+
+  @override
+  String get rSignPhotoCaption => 'AI生成のサンプル写真';
+
+  @override
+  String rWordListen(String p0) {
+    return '$p0の発音を聞く';
+  }
+
+  @override
+  String get rDevelopment => '開発者向けツール';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -5822,6 +5836,20 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String rCollectionCounts(String p0, num p1, num p2) {
     return '看板$p0 / $p1個を学習 · 単語と看板$p2個を収集';
   }
+
+  @override
+  String get rHomeChooseTopic => 'テーマを選んで始めましょう。';
+
+  @override
+  String get rSignPhotoCaption => 'AI生成のサンプル写真';
+
+  @override
+  String rWordListen(String p0) {
+    return '$p0の発音を聞く';
+  }
+
+  @override
+  String get rDevelopment => '開発者向けツール';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

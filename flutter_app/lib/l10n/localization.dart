@@ -491,27 +491,14 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       ),
                       ...?actions,
-                      if (showSos && emergency != null)
-                        Semantics(
-                          label: ui(context, 'Emergency help'),
-                          child: TextButton(
-                            key: const ValueKey('app-sos'),
-                            onPressed: emergency,
-                            style: TextButton.styleFrom(
-                              foregroundColor: const Color(0xffb74036),
-                              backgroundColor: const Color(0xffffede8),
-                              minimumSize: const Size(48, 48),
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                              ),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                            child: const Text('SOS', semanticsLabel: ''),
-                          ),
-                        ),
                       const SizedBox(height: 56, child: LanguageMenu()),
+                      if (showSos && emergency != null) ...[
+                        EmergencyHelpButton(
+                          key: const ValueKey('app-sos'),
+                          label: ui(context, 'Emergency help'),
+                        ),
+                        const SizedBox(width: 16),
+                      ],
                     ],
                   ),
                 ),

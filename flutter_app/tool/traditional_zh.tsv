@@ -830,3 +830,7 @@ testerTokenAbsent|此裝置尚未登錄權杖。|此裝置尚未登記權杖。
 testerTokenDeleted|已從此裝置刪除權杖。|已從此裝置刪除權杖。
 testerTokenChecking|正在檢查已儲存的權杖…|正在檢查已儲存的權杖…
 testerTokenAudience|伺服器：{p0}|伺服器：{p0}
+rHomeChooseTopic|選擇一個主題開始學習。|揀一個主題開始學習。
+rSignPhotoCaption|AI 生成的範例照片|AI 生成的示例相片
+rWordListen|聆聽 {p0} 的發音|聽 {p0} 嘅發音
+rDevelopment|開發者工具|開發者工具

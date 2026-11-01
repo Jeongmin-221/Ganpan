@@ -11,6 +11,7 @@ class SignPhoto extends StatelessWidget {
   final double height;
   final bool label;
   final bool compact;
+  final bool focusRegion;
   final BoxFit fit;
   final Alignment alignment;
   const SignPhoto({
@@ -19,6 +20,7 @@ class SignPhoto extends StatelessWidget {
     this.height = 220,
     this.label = true,
     this.compact = false,
+    this.focusRegion = true,
     this.fit = BoxFit.contain,
     this.alignment = Alignment.center,
   });
@@ -40,7 +42,9 @@ class SignPhoto extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final candidate = signPhotoRegions[card.id];
-    final region = candidate?.asset == card.image ? candidate : null;
+    final region = focusRegion && candidate?.asset == card.image
+        ? candidate
+        : null;
     final description = ui(context, 'AI sign example. Korean text: ${card.ko}');
     return SizedBox(
       height: height,

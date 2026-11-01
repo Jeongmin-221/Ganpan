@@ -3,44 +3,45 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
+import '../theme/cozy_tokens.dart';
 import '../widgets/emergency_access.dart';
 import 'reference_assets.dart';
 import 'reference_strings.dart';
 
 abstract final class R {
-  static const ink = Color(0xff0e1a2b),
-      muted = Color(0xff4a5a70),
-      ground = Color(0xfff3f6fa),
-      line = Color(0xffdde4ee),
-      blue = Color(0xff2457d6),
-      soft = Color(0xffe6eefd),
-      teal = Color(0xff0b6e77),
-      tealSoft = Color(0xffe1f3f4),
-      red = Color(0xffb42318),
-      redSoft = Color(0xfffdecea),
-      outline = Color(0xffc9d3e1);
+  static const ink = CozyColors.ink,
+      muted = CozyColors.muted,
+      ground = CozyColors.cream,
+      line = CozyColors.line,
+      blue = CozyColors.primary,
+      soft = CozyColors.sky,
+      teal = CozyColors.primary,
+      tealSoft = CozyColors.mint,
+      red = CozyColors.danger,
+      redSoft = CozyColors.dangerSoft,
+      outline = Color(0xffc6d3c8);
   static const steps = ['Words', 'Signs', 'Sentences', 'Dialogue'];
   static const stepIcons = ['word', 'sign', 'sentence', 'dialogue'];
   static const korean = ['음식점', '카페', '교통', '쇼핑', '숙박', '길찾기', '관광', '일상 표현'];
   static const tints = [
-    soft,
-    tealSoft,
-    Color(0xffe8eafb),
-    Color(0xffeee9fb),
-    Color(0xffe1f0fa),
-    Color(0xffe2f3ee),
-    Color(0xffe5eef6),
-    Color(0xffebeff4),
+    CozyColors.peach,
+    CozyColors.yellow,
+    Color(0xffe2eef8),
+    Color(0xfff2e6f1),
+    Color(0xffeae5f5),
+    CozyColors.mint,
+    Color(0xffe6efd9),
+    Color(0xfff9e7d9),
   ];
   static const accents = [
+    Color(0xff944d34),
+    Color(0xff77591b),
+    Color(0xff315f86),
+    Color(0xff834b78),
+    Color(0xff65508e),
     blue,
-    teal,
-    Color(0xff3b43b8),
-    Color(0xff5b3fb5),
-    Color(0xff1f6390),
-    Color(0xff19715a),
-    Color(0xff2f5a80),
-    Color(0xff3e4c5e),
+    Color(0xff536d36),
+    Color(0xff8a5137),
   ];
   static int index(TravelCategory c) =>
       travelCategories.indexWhere((v) => v.id == c.id);
@@ -161,15 +162,14 @@ class RSurface extends StatelessWidget {
     this.radius = 18,
   });
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Material(
     clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(
-      color: color,
+    color: color,
+    shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
-      border: Border.all(color: border),
+      side: BorderSide(color: border),
     ),
-    padding: padding,
-    child: child,
+    child: Padding(padding: padding, child: child),
   );
 }
 
@@ -289,63 +289,66 @@ class RHeader extends StatelessWidget {
   Widget build(BuildContext context) => ColoredBox(
     color: color,
     child: Padding(
-      padding: EdgeInsets.fromLTRB(back ? 8 : 16, 0, back ? 12 : 16, 0),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(minHeight: 64),
-        child: Row(
-          children: [
-            if (back) ...[
-              rIconButton(
-                'left',
-                () => Navigator.maybePop(context),
-                label: 'Back',
-                size: 44,
-                color: color,
-                foreground: foreground,
-              ),
-              const SizedBox(width: 8),
-            ],
-            if (leading != null) ...[leading!, const SizedBox(width: 8)],
-            Expanded(
-              child: Rt(
-                title,
-                size: back ? 18 : 24,
-                weight: FontWeight.w800,
-                color: foreground,
-                spacing: -.3,
-              ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: LayoutBuilder(
+        builder: (context, bounds) {
+          final stacked =
+              bounds.maxWidth < 328 ||
+              MediaQuery.textScalerOf(context).scale(1) > 1.35;
+          final heading = Semantics(
+            header: true,
+            namesRoute: back,
+            child: Rt(
+              title,
+              size: back ? 18 : 24,
+              weight: FontWeight.w800,
+              color: foreground,
             ),
-            ?trailing,
-            if (sos) ...[
-              const SizedBox(width: 8),
-              RButton(
-                key: const ValueKey('reference-sos'),
-                label: 'SOS — emergency help',
-                height: 44,
-                radius: 999,
-                color: R.redSoft,
-                foreground: R.red,
-                border: const Color(0xfff5c2bd),
-                onTap: EmergencyAccess.of(context),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48),
+                child: Row(
                   children: [
-                    Ri('phone', size: 16, color: R.red, stroke: 2.2),
-                    SizedBox(width: 6),
-                    Rt(
-                      'SOS',
-                      raw: true,
-                      size: 14,
-                      weight: FontWeight.w800,
-                      color: R.red,
-                      spacing: .4,
+                    if (back) ...[
+                      rIconButton(
+                        'left',
+                        () => Navigator.maybePop(context),
+                        label: 'Back',
+                        color: color,
+                        foreground: foreground,
+                      ),
+                      const SizedBox(width: 8),
+                    ],
+                    if (leading != null) ...[
+                      leading!,
+                      const SizedBox(width: 8),
+                    ],
+                    Expanded(
+                      child: stacked ? const SizedBox.shrink() : heading,
                     ),
+                    ?trailing,
+                    if (sos) ...[
+                      const SizedBox(width: 8),
+                      EmergencyHelpButton(
+                        key: const ValueKey('reference-sos'),
+                        label: rLabel(context, 'SOS — emergency help'),
+                      ),
+                    ],
                   ],
                 ),
               ),
+              if (stacked)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8, bottom: 4),
+                  child: heading,
+                ),
             ],
-          ],
-        ),
+          );
+        },
       ),
     ),
   );
@@ -360,7 +363,7 @@ class RViewport extends StatelessWidget {
       heightFactor: 1,
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxWidth: bounds.maxWidth >= 600 ? 390 : double.infinity,
+          maxWidth: bounds.maxWidth >= 600 ? 560 : double.infinity,
         ),
         child: child,
       ),

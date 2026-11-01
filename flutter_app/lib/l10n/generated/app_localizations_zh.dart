@@ -2707,6 +2707,20 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get rHomeChooseTopic => '选择一个主题开始学习。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的示例照片';
+
+  @override
+  String rWordListen(String p0) {
+    return '听 $p0 的发音';
+  }
+
+  @override
+  String get rDevelopment => '开发者工具';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -5801,6 +5815,20 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String rCollectionCounts(String p0, num p1, num p2) {
     return '已学$p0 / $p1个招牌 · 收集$p2个词与招牌';
   }
+
+  @override
+  String get rHomeChooseTopic => '选择一个主题开始学习。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的示例照片';
+
+  @override
+  String rWordListen(String p0) {
+    return '听 $p0 的发音';
+  }
+
+  @override
+  String get rDevelopment => '开发者工具';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -8899,6 +8927,20 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   }
 
   @override
+  String get rHomeChooseTopic => '选择一个主题开始学习。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的示例照片';
+
+  @override
+  String rWordListen(String p0) {
+    return '听 $p0 的发音';
+  }
+
+  @override
+  String get rDevelopment => '开发者工具';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -11993,6 +12035,20 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String rCollectionCounts(String p0, num p1, num p2) {
     return '已學$p0 / $p1個招牌 · 收集$p2個詞與招牌';
   }
+
+  @override
+  String get rHomeChooseTopic => '選擇一個主題開始學習。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的範例照片';
+
+  @override
+  String rWordListen(String p0) {
+    return '聆聽 $p0 的發音';
+  }
+
+  @override
+  String get rDevelopment => '開發者工具';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -15091,6 +15147,20 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   }
 
   @override
+  String get rHomeChooseTopic => '揀一個主題開始學習。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的示例相片';
+
+  @override
+  String rWordListen(String p0) {
+    return '聽 $p0 嘅發音';
+  }
+
+  @override
+  String get rDevelopment => '開發者工具';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -18185,6 +18255,20 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String rCollectionCounts(String p0, num p1, num p2) {
     return '已學$p0 / $p1個招牌 · 收集$p2個詞與招牌';
   }
+
+  @override
+  String get rHomeChooseTopic => '選擇一個主題開始學習。';
+
+  @override
+  String get rSignPhotoCaption => 'AI 生成的範例照片';
+
+  @override
+  String rWordListen(String p0) {
+    return '聆聽 $p0 的發音';
+  }
+
+  @override
+  String get rDevelopment => '開發者工具';
 
   @override
   String get content_coffee_meaning => '咖啡';

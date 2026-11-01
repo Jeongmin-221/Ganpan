@@ -15,6 +15,8 @@ import '../screens/settings_panel.dart';
 import '../screens/travel_vocabulary_page.dart';
 import '../screens/voice_page.dart';
 import '../voice_service.dart';
+import '../translation/translation_configuration.dart';
+import '../widgets/tester_token_settings.dart';
 import 'reference_widgets.dart';
 
 class ReferenceSettings extends StatelessWidget {
@@ -118,10 +120,10 @@ class ReferenceSettings extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
           child: Rt(
             title,
-            size: 12,
+            size: 13,
             weight: FontWeight.w800,
             color: R.muted,
-            spacing: 1,
+            spacing: .4,
           ),
         ),
         RSurface(
@@ -203,6 +205,7 @@ class ReferenceSettings extends StatelessWidget {
       final locale = LocaleScope.of(context);
       final speed = (store.settings['speed'] as num).toDouble();
       final volume = (store.settings['volume'] as num).toDouble();
+      final testerTokens = TranslationConfiguration.testerTokens;
       final selectedInterests = List<String>.from(
         store.settings['interests'] as List,
       );
@@ -215,7 +218,6 @@ class ReferenceSettings extends StatelessWidget {
             row(
               'Display language',
               key: const ValueKey('settings-language'),
-              subtitle: '6 languages · translator is Korean ⇄ English',
               value:
                   languageNames[localeId(
                     locale?.selected ?? const Locale('en'),
@@ -446,7 +448,6 @@ class ReferenceSettings extends StatelessWidget {
             row(
               'More practice',
               key: const ValueKey('settings-practice'),
-              subtitle: 'Quiz · photo cards · review list · speaking · saved phrases · stats',
               tap: () =>
                   open(context, ReferencePractice(store: store, voice: voice)),
             ),
@@ -468,6 +469,16 @@ class ReferenceSettings extends StatelessWidget {
               ).confirmReset(context),
             ),
           ]),
+          if (testerTokens != null && testerTokens.available)
+            section(uiKey(context, 'rDevelopment'), [
+              TesterTokenSettingsButton(
+                provider: testerTokens,
+                beforeOpen: voice.stop,
+                credentialsChanging: () {
+                  voice.stop();
+                },
+              ),
+            ]),
           if (store.warning != null) Rt(store.warning!, size: 12, color: R.red),
         ],
       );
