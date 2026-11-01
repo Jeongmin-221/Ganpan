@@ -91,9 +91,9 @@ void main() {
       platform.failNext = true;
       expect(await theme.select('stay'), false);
       expect(theme.saveFailed, true);
-    final retry = theme.select('stay');
-    expect(theme.saveFailed, false);
-    expect(await retry, true);
+      final retry = theme.select('stay');
+      expect(theme.saveFailed, false);
+      expect(await retry, true);
       expect(theme.saveFailed, false);
       await prefs.reload();
       expect(prefs.getString(CategoryThemeController.key), 'stay');
@@ -131,6 +131,13 @@ void main() {
     'five tabs share scenery while search, filter and scroll survive restart',
     (t) async {
       final store = await root(t);
+      t.view.padding = const FakeViewPadding(top: 24, bottom: 20);
+      addTearDown(t.view.resetPadding);
+      await t.pumpAndSettle();
+      final worldBounds = t.getRect(
+        find.byKey(const ValueKey('world-restaurant')),
+      );
+      expect(worldBounds, const Rect.fromLTWH(0, 0, 390, 844));
       final before = {
         for (final key in store.prefs.getKeys()) key: store.prefs.get(key),
       };
@@ -155,6 +162,10 @@ void main() {
       final position = t.state<ScrollableState>(scroll).position;
       final offset = position.pixels;
       expect(offset, greaterThan(0));
+      expect(
+        t.getRect(find.byKey(const ValueKey('world-restaurant'))),
+        worldBounds,
+      );
       await tab(t, 0);
       final learnState = t.state<ReferenceLearnState>(
         find.byType(ReferenceLearn),
@@ -167,6 +178,9 @@ void main() {
       )!;
       await controller.pendingWrites;
       expect(controller.visual.id, 'transport');
+      final world = t.renderObject(
+        find.byKey(const ValueKey('world-transport')),
+      );
       for (final (i, name) in [
         (1, 'words'),
         (2, 'home'),
@@ -174,7 +188,18 @@ void main() {
         (4, 'settings'),
       ]) {
         await tab(t, i);
-        expect(find.byKey(ValueKey('scenery-$name-transport')), findsOneWidget);
+        expect(
+          find.byKey(const ValueKey('world-transport')),
+          findsOneWidget,
+          reason: name,
+        );
+        expect(
+          identical(
+            world,
+            t.renderObject(find.byKey(const ValueKey('world-transport'))),
+          ),
+          true,
+        );
         expect(
           t.getRect(find.byKey(const ValueKey('reference-sos'))).height,
           greaterThanOrEqualTo(48),
@@ -216,10 +241,7 @@ void main() {
       await t.pumpAndSettle();
       await t.pumpWidget(GanpanApp(store: store));
       await t.pumpAndSettle();
-      expect(
-        find.byKey(const ValueKey('scenery-home-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       await tab(t, 0);
       expect(
         find.byKey(const ValueKey('learn-category-transport')),
@@ -247,10 +269,7 @@ void main() {
         t.widget<ReferenceLesson>(find.byType(ReferenceLesson)).category.id,
         'cafe',
       );
-      expect(
-        find.byKey(const ValueKey('scenery-detail-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('reference-sos')));
       expect(find.byType(ReferenceEmergency), findsOneWidget);
       await back(t);
@@ -264,23 +283,14 @@ void main() {
       FocusManager.instance.primaryFocus?.unfocus();
       await t.pumpAndSettle();
       await tap(t, find.byKey(const ValueKey('browse-coffee')));
-      expect(
-        find.byKey(const ValueKey('scenery-detail-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('reference-sos')).last);
       await back(t);
-      expect(
-        find.byKey(const ValueKey('scenery-detail-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       await back(t);
       await tab(t, 3);
       await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
-      expect(
-        find.byKey(const ValueKey('scenery-detail-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       final original = t.widget<SignPhoto>(find.byType(SignPhoto).last);
       expect(original.card.id, 'sign:takeaway');
       expect(original.focusRegion, false);
@@ -299,10 +309,7 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.byType(GanpanAppBar), findsOneWidget);
-      expect(
-        find.byKey(const ValueKey('scenery-detail-transport')),
-        findsOneWidget,
-      );
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
       expect(find.byKey(const ValueKey('app-sos')), findsOneWidget);
       expect(prefs.getString(CategoryThemeController.key), 'transport');
       expect(t.takeException(), isNull);

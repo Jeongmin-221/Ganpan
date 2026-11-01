@@ -8,8 +8,6 @@ import '../learning_store.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
-import '../widgets/learning_scenery.dart';
-import '../widgets/category_scenery.dart';
 import '../theme/category_theme.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
@@ -61,65 +59,64 @@ class ReferenceLearnState extends State<ReferenceLearn> {
     final step = p?.categoryId == c.id ? p!.step : -1;
     return LayoutBuilder(
       builder: (context, bounds) {
-        final sceneryHeight = ((bounds.maxWidth - 32) * 640 / 720).clamp(
-          220.0,
-          360.0,
-        );
+        final sceneryHeight =
+            (bounds.maxHeight * .49).clamp(260.0, 360.0) +
+            (MediaQuery.textScalerOf(context).scale(26) - 26) * 2;
         return ListView(
           primary: false,
           key: const PageStorageKey('reference-learn'),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
           children: [
-            RSurface(
-              radius: 28,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: sceneryHeight,
-                    child: PageView.builder(
-                      key: const ValueKey('learning-carousel'),
-                      controller: pages,
-                      itemCount: travelCategories.length,
-                      onPageChanged: (v) {
-                        setState(() => index = v);
-                        CategoryThemeScope.read(context)
-                            ?.select(travelCategories[v].id);
-                      },
-                      itemBuilder: (context, i) => LearningScenery(
-                        key: ValueKey(
-                          'learning-scenery-${travelCategories[i].id}',
-                        ),
-                        categoryId: travelCategories[i].id,
+            SizedBox(
+              height: sceneryHeight,
+              child: PageView.builder(
+                key: const ValueKey('learning-carousel'),
+                controller: pages,
+                itemCount: travelCategories.length,
+                onPageChanged: (v) {
+                  setState(() => index = v);
+                  CategoryThemeScope.read(context)
+                      ?.select(travelCategories[v].id);
+                },
+                itemBuilder: (context, i) => Align(
+                  key: ValueKey('learning-category-${travelCategories[i].id}'),
+                  alignment: Alignment.topCenter,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 12,
+                    ),
+                    child: RSurface(
+                      color: const Color(0xe6ffffff),
+                      radius: 22,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Rt(
+                            categoryName(context, travelCategories[i]),
+                            raw: true,
+                            size: 26,
+                            weight: FontWeight.w800,
+                            align: TextAlign.center,
+                            height: 1.25,
+                          ),
+                          const SizedBox(height: 4),
+                          Rt(
+                            R.korean[i],
+                            raw: true,
+                            size: 16,
+                            color: R.accents[i],
+                            align: TextAlign.center,
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 16,
-                    ),
-                    child: Column(
-                      children: [
-                        Rt(
-                          categoryName(context, c),
-                          raw: true,
-                          size: 26,
-                          weight: FontWeight.w800,
-                          align: TextAlign.center,
-                          height: 1.25,
-                        ),
-                        const SizedBox(height: 4),
-                        Rt(
-                          R.korean[index],
-                          raw: true,
-                          size: 16,
-                          color: R.accents[index],
-                          align: TextAlign.center,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
             if (CategoryThemeScope.watch(context)?.saveFailed == true)
@@ -177,63 +174,72 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                 ),
               ],
             ),
-            const SizedBox(height: 20),
-            if (step >= 0) ...[
-              Rt(
-                uiKey(
-                  context,
-                  'rReadingStage',
-                  args: [rStepLabel(context, step)],
-                ),
-                raw: true,
-                size: 13,
-                color: R.muted,
-              ),
-              const SizedBox(height: 12),
-            ],
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (var i = 0; i < 4; i++)
-                  Expanded(
-                    child: Semantics(
-                      key: ValueKey('learn-position-$i'),
-                      container: true,
-                      selected: i == step,
-                      label: rStepLabel(context, i),
-                      child: ExcludeSemantics(
-                        child: Column(
-                          children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: i == step ? R.blue : R.soft,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                              child: Ri(
-                                R.stepIcons[i],
-                                color: i == step ? Colors.white : R.blue,
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Rt(
-                              rStepLabel(context, i),
-                              raw: true,
-                              size: 12,
-                              weight: i == step
-                                  ? FontWeight.w800
-                                  : FontWeight.w600,
-                              color: i == step ? R.blue : R.muted,
-                              align: TextAlign.center,
-                            ),
-                          ],
-                        ),
+            const SizedBox(height: 16),
+            RSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (step >= 0) ...[
+                    Rt(
+                      uiKey(
+                        context,
+                        'rReadingStage',
+                        args: [rStepLabel(context, step)],
                       ),
+                      raw: true,
+                      size: 13,
+                      color: R.muted,
                     ),
+                    const SizedBox(height: 12),
+                  ],
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (var i = 0; i < 4; i++)
+                        Expanded(
+                          child: Semantics(
+                            key: ValueKey('learn-position-$i'),
+                            container: true,
+                            selected: i == step,
+                            label: rStepLabel(context, i),
+                            child: ExcludeSemantics(
+                              child: Column(
+                                children: [
+                                  Container(
+                                    width: 48,
+                                    height: 48,
+                                    alignment: Alignment.center,
+                                    decoration: BoxDecoration(
+                                      color: i == step ? R.blue : R.soft,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Ri(
+                                      R.stepIcons[i],
+                                      color: i == step ? Colors.white : R.blue,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 8),
+                                  Rt(
+                                    rStepLabel(context, i),
+                                    raw: true,
+                                    size: 12,
+                                    weight: i == step
+                                        ? FontWeight.w800
+                                        : FontWeight.w600,
+                                    color: i == step ? R.blue : R.muted,
+                                    align: TextAlign.center,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
                   ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 24),
             RButton(
@@ -320,7 +326,7 @@ class _ReferenceWordsState extends State<ReferenceWords> {
           child: ListView(
             primary: false,
             key: const PageStorageKey('reference-words'),
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             children: [
               if (q.isNotEmpty) ...[
                 Rt(
@@ -367,7 +373,9 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                 for (final c in travelCategories) ...[
                   RSurface(
                     border: expanded == c.id ? R.outline : R.line,
-                    color: expanded == c.id ? R.soft : Colors.white,
+                    color: expanded == c.id
+                        ? const Color(0xf5f4faf6)
+                        : const Color(0xf7ffffff),
                     child: Column(
                       children: [
                         Semantics(
@@ -525,7 +533,8 @@ Future<void> showReferenceWord(
 ) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
-  backgroundColor: CategoryThemeScope.visualOf(context).canvas,
+  backgroundColor: CategoryThemeScope.visualOf(context).canvas
+      .withValues(alpha: .95),
   builder: (context) => SafeArea(
     child: ConstrainedBox(
       constraints: BoxConstraints(
@@ -542,7 +551,6 @@ Future<void> showReferenceWord(
               label: 'Close',
             ),
           ),
-          const SceneryBand(use: SceneryUse.detail),
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
@@ -811,31 +819,35 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                                   ),
                                 );
                               },
-                              child: Column(
-                                children: [
-                                  ReferenceSignArt(
-                                    word: w,
-                                    height: width,
-                                    radius: 14,
-                                  ),
-                                  const SizedBox(height: 6),
-                                  Rt(
-                                    w.ko,
-                                    raw: true,
-                                    size: 15,
-                                    weight: FontWeight.w800,
-                                    align: TextAlign.center,
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Rt(
-                                    wordMeaning(context, w),
-                                    raw: true,
-                                    size: 12,
-                                    weight: FontWeight.w400,
-                                    color: R.muted,
-                                    align: TextAlign.center,
-                                  ),
-                                ],
+                              child: RSurface(
+                                radius: 14,
+                                color: const Color(0xf7ffffff),
+                                child: Column(
+                                  children: [
+                                    ReferenceSignArt(
+                                      word: w,
+                                      height: width,
+                                      radius: 14,
+                                    ),
+                                    const SizedBox(height: 6),
+                                    Rt(
+                                      w.ko,
+                                      raw: true,
+                                      size: 15,
+                                      weight: FontWeight.w800,
+                                      align: TextAlign.center,
+                                    ),
+                                    const SizedBox(height: 2),
+                                    Rt(
+                                      wordMeaning(context, w),
+                                      raw: true,
+                                      size: 12,
+                                      weight: FontWeight.w400,
+                                      color: R.muted,
+                                      align: TextAlign.center,
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
                           ),

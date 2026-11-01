@@ -118,12 +118,19 @@ class ReferenceSettings extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
-          child: Rt(
-            title,
-            size: 13,
-            weight: FontWeight.w800,
-            color: R.muted,
-            spacing: .4,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: RSurface(
+              radius: 10,
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Rt(
+                title,
+                size: 13,
+                weight: FontWeight.w800,
+                color: R.muted,
+                spacing: .4,
+              ),
+            ),
           ),
         ),
         RSurface(

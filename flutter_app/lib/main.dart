@@ -13,6 +13,7 @@ import 'reference/reference_home.dart';
 import 'reference/reference_tools.dart';
 import 'theme/app_theme.dart';
 import 'theme/category_theme.dart';
+import 'widgets/category_scenery.dart';
 export 'screens/travel_page.dart' show HomePage, LessonPage;
 export 'screens/quiz_page.dart';
 export 'screens/voice_page.dart';
@@ -129,7 +130,13 @@ class _GanpanAppState extends State<GanpanApp> {
                 disableAnimations:
                     reduce || MediaQuery.disableAnimationsOf(context),
               ),
-              child: child!,
+              child: CategoryCanvas(
+                child: Theme(
+                  data: Theme.of(context)
+                      .copyWith(scaffoldBackgroundColor: Colors.transparent),
+                  child: child!,
+                ),
+              ),
             ),
           ),
         ),

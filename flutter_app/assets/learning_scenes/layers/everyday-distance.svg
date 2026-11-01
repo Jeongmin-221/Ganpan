@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <title>everyday distance</title>
+  <g transform="translate(0,-110)">
+    <path d="M-30 281Q50 190 131 232Q215 125 310 228Q401 166 481 236Q591 134 752 260V400H-30Z" fill="#D6D5B7" />
+    <path d="M-20 309Q71 246 165 290Q255 199 364 290Q452 238 541 285Q641 224 746 300V430H-20Z" fill="#C2D5BD" />
+    <g id="distant-neighborhood" transform="">
+      <rect x="0" y="239" width="93" height="141" rx="5" fill="#D8CCB2" />
+      <path d="M-4 242L46.5 214L97 242Z" fill="#B7BFA9" />
+      <rect x="15" y="265" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="15" y="305" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="49" y="265" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="49" y="305" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="92" y="271" width="82" height="103" rx="5" fill="#C7CEBE" />
+      <path d="M88 274L133.0 246L178 274Z" fill="#B7BFA9" />
+      <rect x="107" y="297" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="107" y="337" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="141" y="297" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="141" y="337" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="260" y="248" width="96" height="129" rx="5" fill="#DCC7AE" />
+      <path d="M256 251L308.0 223L360 251Z" fill="#B7BFA9" />
+      <rect x="275" y="274" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="275" y="314" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="309" y="274" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="309" y="314" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="359" y="214" width="76" height="166" rx="5" fill="#D8CCB2" />
+      <path d="M355 217L397.0 189L439 217Z" fill="#B7BFA9" />
+      <rect x="374" y="240" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="374" y="280" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="408" y="240" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="408" y="280" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="458" y="263" width="115" height="127" rx="5" fill="#C7CEBE" />
+      <path d="M454 266L515.5 238L577 266Z" fill="#B7BFA9" />
+      <rect x="473" y="289" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="473" y="329" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="507" y="289" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="507" y="329" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="611" y="239" width="109" height="161" rx="5" fill="#DCC7AE" />
+      <path d="M607 242L665.5 214L724 242Z" fill="#B7BFA9" />
+      <rect x="626" y="265" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="626" y="305" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="660" y="265" width="17" height="23" rx="3" fill="#ECEDDA" />
+      <rect x="660" y="305" width="17" height="23" rx="3" fill="#ECEDDA" />
+    </g>
+  </g>
+</svg>

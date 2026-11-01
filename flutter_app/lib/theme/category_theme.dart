@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/travel_catalog.dart';
 import 'cozy_tokens.dart';
+import 'scenery_palette.dart';
 
 /// One source for scenery, category identity and its supporting surface colors.
 /// This visual selection never changes a vocabulary or sign filter.
@@ -12,6 +13,9 @@ class CategoryVisual {
   const CategoryVisual(this.category, this.accent, this.soft);
   String get id => category.id;
   String get asset => 'assets/learning_scenes/$id.svg';
+  String layerAsset(String layer) =>
+      'assets/learning_scenes/layers/$id-$layer.svg';
+  SceneryPalette get scenery => sceneryPalettes[id]!;
   Color get canvas => Color.lerp(CozyColors.cream, soft, .38)!;
 }
 

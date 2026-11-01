@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 720 480">
+  <title>transport landmarks</title>
+  <g transform="translate(0,-120)">
+    <g transform="">
+      <path d="M29 408L206 408L277 439L78 444Z" fill="#C8B99B" />
+      <path d="M206 209l26-16V393l-26 15Z" fill="#CABB9A" />
+      <rect x="29" y="209" width="177" height="199" rx="6" fill="#ECD9B4" />
+      <path d="M29 209l26-16h177l-26 16Z" fill="#F5E4C7" />
+      <rect x="21" y="201" width="194" height="13" rx="4" fill="#71918B" />
+      <rect x="44" y="236" width="147" height="47" rx="7" fill="#CCB18A" />
+      <rect x="44" y="232" width="147" height="47" rx="6" fill="#71918B" />
+      <g aria-label="역" fill="#FFF6DE" transform="translate(104.16,266) scale(0.029,-0.029)">
+        <path transform="translate(0,0)" d="M450 713H724V607H450ZM450 512H724V406H450ZM184 247H816V-89H682V142H184ZM682 837H816V289H682ZM297 790Q366 790 421.0 760.5Q476 731 508.5 679.0Q541 627 541 560Q541 494 508.5 441.5Q476 389 421.0 359.5Q366 330 297 330Q228 330 172.5 359.5Q117 389 84.5 441.5Q52 494 52 560Q52 627 84.5 679.0Q117 731 172.5 760.5Q228 790 297 790ZM296 676Q263 676 236.0 662.5Q209 649 193.5 623.0Q178 597 178 560Q178 524 193.5 497.5Q209 471 236.0 457.0Q263 443 296 443Q330 443 356.5 457.0Q383 471 398.5 497.5Q414 524 414 560Q414 597 398.5 623.0Q383 649 356.5 662.5Q330 676 296 676Z" />
+      </g>
+      <rect x="44" y="310" width="94.96" height="84" rx="7" fill="#FFF4DB" />
+      <rect x="49" y="315" width="84.96" height="74" rx="4" fill="#B5D5CF" />
+      <path d="M54 320h40.78079999999999L54 374.2Z" fill="#F6F4DD" />
+      <path d="M95.72800000000001 319h16.992L57 385H53Z" fill="#D4E7DC" />
+      <path d="M91.47999999999999 315V389M49 359.4H133.95999999999998" fill="none" stroke="#71918B" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="41" y="391" width="100.96" height="7" rx="3" fill="#71918B" />
+      <rect x="146.13" y="305" width="47.17" height="104" rx="4" fill="#FFF1D4" />
+      <rect x="151.13" y="311" width="37.17" height="97" rx="3" fill="#71918B" />
+      <rect x="159.13" y="321" width="21.17" height="56.26" rx="3" fill="#C4DBCD" />
+      <path d="M160.13 323h16.7265L160.13 364.35Z" fill="#EEF1D9" />
+      <rect x="177.3" y="376.96000000000004" width="4" height="13" rx="2" fill="#F6D992" />
+      <path d="M142.13 410h59.17l8 9h-67.17Z" fill="#BDB196" />
+      <path d="M37 288h161l14 32H23Z" fill="#71918B" />
+      <path d="M57.125 288H77.25L70.25 320H46.625Z" fill="#FFF2D8" />
+      <path d="M97.375 288H117.5L117.5 320H93.875Z" fill="#FFF2D8" />
+      <path d="M137.625 288H157.75L164.75 320H141.125Z" fill="#FFF2D8" />
+      <path d="M177.875 288H198.0L212.0 320H188.375Z" fill="#FFF2D8" />
+      <path d="M23 320H212v10q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0q-11.8125 10 -23.625 0V320Z" fill="#71918B" />
+      <path d="M23 320H212" fill="none" stroke="#8B7660" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M39 405H198" fill="none" stroke="#CABB9A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M38 293h18m-9 5h20" fill="none" stroke="#CABB9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M172 394h18m-9 5h20" fill="none" stroke="#CABB9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M38 366h18m-9 5h20" fill="none" stroke="#CABB9A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    <path d="M452 273H681L697 289H435Z" fill="#6A8B7E" />
+    <rect x="449" y="290" width="7" height="155" rx="3" fill="#648578" />
+    <rect x="676" y="290" width="7" height="155" rx="3" fill="#648578" />
+    <rect x="460" y="299" width="207" height="118" rx="5" fill="#C6DFD4" />
+    <path d="M468 304h90l-86 99h-4Z" fill="#E6EBD6" />
+    <g transform="translate(566,440) scale(0.6)">
+      <ellipse cx="3" cy="4" rx="66" ry="9" fill="#B8BC98" />
+      <path d="M-48-18L-53 0M48-18L53 0M-50-37v24M50-37v24" fill="none" stroke="#6B8272" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="-59" y="-22" width="118" height="12" rx="4" fill="#D3AE79" />
+      <rect x="-58" y="-55" width="116" height="11" rx="4" fill="#DDBB88" />
+      <rect x="-58" y="-40" width="116" height="11" rx="4" fill="#DDBB88" />
+    </g>
+    <rect x="614" y="318" width="36" height="55" rx="4" fill="#F7E8C7" />
+    <path d="M622 330h20m-20 9h15m-15 10h20" fill="none" stroke="#9AAE99" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="391" y="295" width="7" height="152" rx="3" fill="#6A8375" />
+    <rect x="371" y="263" width="47" height="51" rx="12" fill="#668E89" />
+    <g aria-label="버스" fill="#FFF3D7" transform="translate(379.36,294) scale(0.017,-0.017)">
+      <path transform="translate(0,0)" d="M685 839H818V-90H685ZM475 513H723V406H475ZM75 766H207V541H389V766H520V128H75ZM207 438V234H389V438Z" />
+      <path transform="translate(920,0)" d="M385 784H500V717Q500 657 483.5 600.5Q467 544 435.0 494.0Q403 444 356.5 403.5Q310 363 250.0 334.0Q190 305 118 291L61 402Q123 413 174.5 435.5Q226 458 265.0 490.0Q304 522 331.0 559.5Q358 597 371.5 637.5Q385 678 385 717ZM411 784H527V717Q527 677 540.5 636.0Q554 595 580.5 557.5Q607 520 646.0 489.0Q685 458 736.0 435.5Q787 413 851 402L794 291Q722 305 662.0 334.0Q602 363 555.5 403.0Q509 443 476.5 493.0Q444 543 427.5 600.0Q411 657 411 717ZM41 133H880V24H41Z" />
+    </g>
+    <g transform="translate(282,499)">
+      <ellipse cx="8" cy="10" rx="145" ry="15" fill="#879D8B" />
+      <path d="M115-139l27 15v118l-27 18Z" fill="#3F756C" />
+      <rect x="-140" y="-143" width="262" height="149" rx="22" fill="#609B8B" />
+      <rect x="-130" y="-129" width="184" height="67" rx="9" fill="#BADBD5" />
+      <rect x="65" y="-126" width="42" height="113" rx="5" fill="#E0D3A6" />
+      <path d="M-123-120h75l-59 52h-16Z" fill="#EAF2E2" />
+      <path d="M-68-128v64" fill="none" stroke="#528477" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-9-128v64" fill="none" stroke="#528477" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M53-128v64" fill="none" stroke="#528477" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="-128" y="-48" width="176" height="9" rx="3" fill="#D9E6BD" />
+      <rect x="-139" y="-16" width="260" height="14" rx="5" fill="#4C7C6D" />
+      <ellipse cx="-85" cy="1" rx="23" ry="25" fill="#4A665B" />
+      <ellipse cx="-85" cy="1" rx="12" ry="13" fill="#E0DFC2" />
+      <ellipse cx="79" cy="1" rx="23" ry="25" fill="#4A665B" />
+      <ellipse cx="79" cy="1" rx="12" ry="13" fill="#E0DFC2" />
+      <rect x="-129" y="-29" width="20" height="8" rx="3" fill="#F9DA8D" />
+      <rect x="109" y="-28" width="9" height="8" rx="2" fill="#D9A486" />
+      <g aria-label="서울" fill="#4F786C" transform="translate(-56.0,-84) scale(0.025,-0.025)">
+        <path transform="translate(0,0)" d="M508 548H752V441H508ZM256 767H363V632Q363 545 348.0 463.0Q333 381 302.0 310.0Q271 239 223.5 185.0Q176 131 111 98L28 204Q87 232 129.5 277.0Q172 322 200.5 379.5Q229 437 242.5 501.5Q256 566 256 632ZM283 767H389V632Q389 567 402.0 503.5Q415 440 441.5 385.0Q468 330 510.0 287.5Q552 245 610 219L530 113Q465 145 418.0 197.5Q371 250 341.5 318.0Q312 386 297.5 466.0Q283 546 283 632ZM685 839H818V-90H685Z" />
+        <path transform="translate(920,0)" d="M392 397H524V267H392ZM460 829Q618 829 706.5 788.5Q795 748 795 671Q795 595 706.5 554.0Q618 513 460 513Q301 513 212.5 554.0Q124 595 124 671Q124 748 212.5 788.5Q301 829 460 829ZM459 732Q393 732 349.0 725.5Q305 719 283.5 705.5Q262 692 262 671Q262 650 283.5 636.5Q305 623 349.0 617.0Q393 611 459 611Q526 611 570.0 617.0Q614 623 635.0 636.5Q656 650 656 671Q656 692 635.0 705.5Q614 719 570.0 725.5Q526 732 459 732ZM40 474H878V369H40ZM136 308H776V71H269V-11H137V163H645V210H136ZM137 18H801V-83H137Z" />
+      </g>
+    </g>
+    <g transform="translate(711,427) scale(1.05)">
+      <ellipse cx="0" cy="4" rx="49" ry="10" fill="#C3C6A1" />
+      <path d="M-7 0L-5-98H7L10 0Z" fill="#A48460" />
+      <path d="M1-65L-25-99M2-53L27-86" fill="none" stroke="#A48460" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M-48-69C-71-87-57-115-35-118C-42-145-10-160 10-148C30-169 61-150 54-126C80-110 66-77 46-73C25-53-15-54-32-65Z" fill="#6C9472" />
+      <path d="M-48-104C-51-125-31-139-11-133C-4-153 26-150 34-130C57-132 68-107 50-91C25-83-2-94-14-86C-33-80-54-87-48-104Z" fill="#85AA7D" />
+      <path d="M-33-118Q-19-143 0-127Q21-145 32-124Q18-108-2-111Q-20-105-33-118Z" fill="#ACC48D" />
+    </g>
+    <g transform="translate(17,448) scale(0.8)">
+      <ellipse cx="0" cy="5" rx="27" ry="7" fill="#C4B79B" />
+      <path d="M-21-29H21L15 0Q0 8-15 0Z" fill="#C38360" />
+      <rect x="-24" y="-35" width="48" height="10" rx="4" fill="#E0A17A" />
+      <path d="M0-36C-35-30-34-57-21-62Q-6-63 0-42C-13-84 12-84 9-52C22-83 41-63 19-41C35-51 39-31 0-36Z" fill="#608F6C" />
+      <path d="M0-38Q-16-65-15-72Q5-69 7-41Q17-64 28-65Q30-48 10-38Z" fill="#8DB184" />
+    </g>
+  </g>
+</svg>

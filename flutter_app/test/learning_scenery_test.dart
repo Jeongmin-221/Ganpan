@@ -6,7 +6,7 @@ import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/theme/category_theme.dart';
-import 'package:ganpan/widgets/learning_scenery.dart';
+import 'package:ganpan/widgets/category_scenery.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -26,14 +26,20 @@ void main() {
   });
 
   test(
-    'all eight bundled environments compile through the Flutter SVG loader',
+    'all eight category layer sets compile through the Flutter SVG loader',
     () async {
       expect(travelCategories, hasLength(8));
       for (final category in travelCategories) {
-        final bytes = await SvgAssetLoader(
-          LearningScenery.assetFor(category.id),
-        ).loadBytes(null);
-        expect(bytes.lengthInBytes, greaterThan(0), reason: category.id);
+        for (final layer in WorldScenery.layers) {
+          final bytes = await SvgAssetLoader(
+            CategoryVisuals.forId(category.id).layerAsset(layer),
+          ).loadBytes(null);
+          expect(
+            bytes.lengthInBytes,
+            greaterThan(0),
+            reason: '${category.id}/$layer',
+          );
+        }
       }
     },
   );
@@ -65,7 +71,7 @@ void main() {
       await t.pumpAndSettle();
       for (var i = 0; i < travelCategories.length; i++) {
         final id = travelCategories[i].id;
-        expect(find.byKey(ValueKey('learning-scenery-$id')), findsOneWidget);
+        expect(find.byKey(ValueKey('learning-category-$id')), findsOneWidget);
         final start = find.byKey(ValueKey('learn-category-$id'));
         await t.ensureVisible(start);
         await t.pumpAndSettle();

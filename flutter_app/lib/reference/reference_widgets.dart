@@ -5,7 +5,6 @@ import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
 import '../theme/cozy_tokens.dart';
 import '../theme/category_theme.dart';
-import '../widgets/category_scenery.dart';
 import '../widgets/emergency_access.dart';
 import 'reference_assets.dart';
 import 'reference_strings.dart';
@@ -141,8 +140,8 @@ class RSurface extends StatelessWidget {
     super.key,
     required this.child,
     this.padding = EdgeInsets.zero,
-    this.color = Colors.white,
-    this.border = R.line,
+    this.color = const Color(0xf2ffffff),
+    this.border = Colors.transparent,
     this.radius = 18,
   });
   @override
@@ -271,9 +270,7 @@ class RHeader extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    final headerColor = color == R.ground
-        ? CategoryThemeScope.visualOf(context).canvas
-        : color;
+    final headerColor = color == R.ground ? const Color(0xaaffffff) : color;
     return ColoredBox(
       color: headerColor,
       child: Padding(
@@ -377,16 +374,14 @@ class RPage extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) => Scaffold(
-    backgroundColor: CategoryThemeScope.visualOf(context).canvas,
+    backgroundColor: Colors.transparent,
     body: SafeArea(
       bottom: footer == null || footerInBody,
       child: RViewport(
         child: Column(
           children: [
             RHeader(title, back: true, leading: leading),
-            Expanded(
-              child: CategorySceneryPage(use: SceneryUse.detail, child: child),
-            ),
+            Expanded(child: child),
             if (footerInBody && footer != null) footer!,
           ],
         ),
@@ -400,8 +395,8 @@ class RPage extends StatelessWidget {
 
 Widget rFooter(Widget child) => Container(
   decoration: const BoxDecoration(
-    color: Colors.white,
-    border: Border(top: BorderSide(color: R.line)),
+    color: Color(0xebffffff),
+    border: Border(top: BorderSide(color: Color(0x66e1e7de))),
   ),
   padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
   child: child,

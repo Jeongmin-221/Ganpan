@@ -75,6 +75,7 @@ flutter:
     - assets/signs/
     - assets/reference/
     - assets/learning_scenes/
+    - assets/learning_scenes/layers/
 
   fonts:
     - family: Plus Jakarta Sans

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="260" viewBox="0 0 720 260">
+  <title>stay sky</title>
+  <ellipse cx="140" cy="109" rx="42" ry="42" fill="#FFE5A0" />
+  <g transform="translate(60,80) scale(0.9)">
+    <path d="M0 27C-6 13 9 5 23 10C27-7 54-9 64 7C83-2 103 11 98 28Z" fill="#FFFDF2" />
+  </g>
+  <g transform="translate(375,52) scale(1.2)">
+    <path d="M0 27C-6 13 9 5 23 10C27-7 54-9 64 7C83-2 103 11 98 28Z" fill="#FFFDF2" />
+  </g>
+  <g transform="translate(600,190) scale(0.65)">
+    <path d="M0 27C-6 13 9 5 23 10C27-7 54-9 64 7C83-2 103 11 98 28Z" fill="#FFFDF2" />
+  </g>
+</svg>

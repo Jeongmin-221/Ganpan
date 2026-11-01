@@ -8,7 +8,6 @@ import '../reading/reading_position.dart';
 import '../voice_navigation.dart';
 import '../voice_service.dart';
 import '../widgets/emergency_access.dart';
-import '../widgets/category_scenery.dart';
 import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
@@ -117,120 +116,107 @@ class _ReferenceHomeState extends State<ReferenceHome>
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) select(2);
       },
-      child: CategoryCanvas(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: SafeArea(
-            child: RViewport(
-              child: Column(
-                children: [
-                  if (tab == 2)
-                    RHeader(
-                      'Home',
-                      trailing: RButton(
-                        key: const ValueKey('home-language'),
-                        height: 44,
-                        radius: 999,
-                        label: uiKey(
-                          context,
-                          'rDisplayLanguageSelected',
-                          args: [
-                            languageNames[localeId(
-                              Localizations.localeOf(context),
-                            )]!,
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: SafeArea(
+          child: RViewport(
+            child: Column(
+              children: [
+                if (tab == 2)
+                  RHeader(
+                    'Home',
+                    trailing: RButton(
+                      key: const ValueKey('home-language'),
+                      height: 44,
+                      radius: 999,
+                      label: uiKey(
+                        context,
+                        'rDisplayLanguageSelected',
+                        args: [
+                          languageNames[localeId(
+                            Localizations.localeOf(context),
+                          )]!,
+                        ],
+                      ),
+                      rawLabel: true,
+                      color: Colors.white,
+                      border: R.line,
+                      onTap: () => select(4),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Ri('globe', size: 16),
+                          if (MediaQuery.sizeOf(context).width >= 360) ...[
+                            const SizedBox(width: 6),
+                            Rt(
+                              languageCodes[localeId(
+                                Localizations.localeOf(context),
+                              )]!,
+                              raw: true,
+                              size: 13,
+                            ),
                           ],
+                        ],
+                      ),
+                    ),
+                  )
+                else
+                  RHeader(['Learn', 'Words', 'Home', 'Signs', 'Settings'][tab]),
+                Expanded(
+                  child: IndexedStack(
+                    index: tab,
+                    children: [
+                      ReferenceLearn(
+                        initialCategory: R.index(
+                          CategoryThemeScope.read(context)?.visual.category ??
+                              travelCategories.first,
                         ),
-                        rawLabel: true,
-                        color: Colors.white,
-                        border: R.line,
-                        onTap: () => select(4),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Ri('globe', size: 16),
-                            if (MediaQuery.sizeOf(context).width >= 360) ...[
-                              const SizedBox(width: 6),
-                              Rt(
-                                languageCodes[localeId(
-                                  Localizations.localeOf(context),
-                                )]!,
-                                raw: true,
-                                size: 13,
-                              ),
-                            ],
-                          ],
+                        reading: reading,
+                        onStart: (c) => lesson(
+                          c,
+                          resume: reading.value?.categoryId == c.id
+                              ? reading.value
+                              : null,
                         ),
                       ),
-                    )
-                  else
-                    RHeader(
-                      ['Learn', 'Words', 'Home', 'Signs', 'Settings'][tab],
-                    ),
-                  Expanded(
-                    child: IndexedStack(
-                      index: tab,
-                      children: [
-                        ReferenceLearn(
-                          initialCategory: R.index(
-                            CategoryThemeScope.read(context)?.visual.category ??
-                                travelCategories.first,
-                          ),
-                          reading: reading,
-                          onStart: (c) => lesson(
-                            c,
-                            resume: reading.value?.categoryId == c.id
-                                ? reading.value
-                                : null,
-                          ),
-                        ),
-                        CategorySceneryPage(
-                          use: SceneryUse.words,
-                          child: ReferenceWords(
-                            store: widget.store,
-                            voice: widget.voice,
-                            onTranslate: translator,
-                          ),
-                        ),
-                        _HomeBody(
-                          store: widget.store,
-                          reading: reading,
-                          onLearn: () => select(0),
-                          onContinue: () {
-                            final p = reading.value;
-                            if (p == null) {
-                              select(0);
-                              return;
-                            }
-                            lesson(
-                              travelCatalog.category(p.categoryId)!,
-                              resume: p,
-                            );
-                          },
-                          onReview: () => select(1),
-                          onTranslate: translator,
-                          onScan: camera,
-                        ),
-                        CategorySceneryPage(
-                          use: SceneryUse.signs,
-                          child: ReferenceSigns(
-                            store: widget.store,
-                            voice: widget.voice,
-                            onLearn: lesson,
-                          ),
-                        ),
-                        CategorySceneryPage(
-                          use: SceneryUse.settings,
-                          child: ReferenceSettings(
-                            store: widget.store,
-                            voice: widget.voice,
-                          ),
-                        ),
-                      ],
-                    ),
+                      ReferenceWords(
+                        store: widget.store,
+                        voice: widget.voice,
+                        onTranslate: translator,
+                      ),
+                      _HomeBody(
+                        store: widget.store,
+                        reading: reading,
+                        onLearn: () => select(0),
+                        onContinue: () {
+                          final p = reading.value;
+                          if (p == null) {
+                            select(0);
+                            return;
+                          }
+                          lesson(
+                            travelCatalog.category(p.categoryId)!,
+                            resume: p,
+                          );
+                        },
+                        onReview: () => select(1),
+                        onTranslate: translator,
+                        onScan: camera,
+                      ),
+                      ReferenceSigns(
+                        store: widget.store,
+                        voice: widget.voice,
+                        onLearn: lesson,
+                      ),
+                      ReferenceSettings(
+                        store: widget.store,
+                        voice: widget.voice,
+                      ),
+                    ],
                   ),
-                  _MainNav(selected: tab, onSelect: select),
-                ],
-              ),
+                ),
+                _MainNav(selected: tab, onSelect: select),
+              ],
             ),
           ),
         ),
@@ -250,8 +236,8 @@ class _MainNav extends StatelessWidget {
     ),
     padding: const EdgeInsets.fromLTRB(4, 6, 4, 12),
     decoration: const BoxDecoration(
-      color: Colors.white,
-      border: Border(top: BorderSide(color: R.line)),
+      color: Color(0xe6ffffff),
+      border: Border(top: BorderSide(color: Color(0x66e1e7de))),
     ),
     child: LayoutBuilder(
       builder: (context, bounds) {
@@ -379,7 +365,7 @@ class _HomeBody extends StatelessWidget {
     return ListView(
       primary: false,
       key: const PageStorageKey('reference-home'),
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
       children: [
         Rt(
           category == null ? 'Start learning' : 'Continue learning',
@@ -388,17 +374,25 @@ class _HomeBody extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         RSurface(
-          color: visual.soft,
+          color: visual.soft.withValues(alpha: .92),
           border: Colors.transparent,
           radius: 24,
           child: Column(
             children: [
-              SceneryBand(
-                use: SceneryUse.home,
-                caption: uiKey(
-                  context,
-                  'rActiveScenery',
-                  args: [categoryName(context, visual.category)],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Rt(
+                    uiKey(
+                      context,
+                      'rActiveScenery',
+                      args: [categoryName(context, visual.category)],
+                    ),
+                    raw: true,
+                    size: 13,
+                    color: visual.accent,
+                  ),
                 ),
               ),
               Padding(

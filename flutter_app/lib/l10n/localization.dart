@@ -7,7 +7,6 @@ import 'generated/app_localizations.dart';
 import 'generated/app_localizations_en.dart';
 import 'message_catalog.dart';
 import '../widgets/emergency_access.dart';
-import '../widgets/category_scenery.dart';
 import '../theme/category_theme.dart';
 
 const uiLocales = [
@@ -363,7 +362,7 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Color? backgroundColor;
   final bool automaticallyImplyLeading, centerTitle, showSos;
   final List<Widget>? actions;
-  final bool stacked, scenery;
+  final bool stacked;
   final PreferredSizeWidget? footer;
   GanpanAppBar({
     super.key,
@@ -378,7 +377,6 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showSos = true,
   }) : centerTitle = centerTitle ?? false,
        stacked = _stackTitle(context),
-       scenery = showSos && CategoryThemeScope.read(context) != null,
        footer = _bottom(context, title, bottom);
 
   static bool _stackTitle(BuildContext context) =>
@@ -434,11 +432,8 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => Size.fromHeight(
-    56 +
-        (footer?.preferredSize.height ?? 0) +
-        (scenery ? SceneryUse.detail.height : 0),
-  );
+  Size get preferredSize =>
+      Size.fromHeight(56 + (footer?.preferredSize.height ?? 0));
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -454,7 +449,7 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
       child: Material(
         color:
             backgroundColor ??
-            visual?.canvas ??
+            visual?.canvas.withValues(alpha: .82) ??
             theme.appBarTheme.backgroundColor ??
             theme.colorScheme.surface,
         child: SafeArea(
@@ -512,7 +507,6 @@ class GanpanAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 if (footer != null)
                   SizedBox(height: footer!.preferredSize.height, child: footer),
-                if (scenery) const SceneryBand(use: SceneryUse.detail),
               ],
             ),
           ),
