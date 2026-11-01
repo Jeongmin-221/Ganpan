@@ -64,6 +64,11 @@ void main() {
       );
       await tester.pumpAndSettle();
       await submit(tester, 'Could I get this to go please?');
+      final dynamic translator = tester.state(find.byType(ReferenceTranslator));
+      expect(translator.conversation.status, UiMessages.serverWaiting);
+      // Server controls can move the status below the initial list viewport.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -500));
+      await tester.pump();
       expect(find.text(UiMessages.serverWaiting), findsOneWidget);
       token.pending!.complete(null);
       await tester.pump();
