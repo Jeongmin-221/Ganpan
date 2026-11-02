@@ -1,0 +1,165 @@
+{
+  "version": "1",
+  "cases": [
+    {
+      "id": "D13-TR01",
+      "fromKorean": false,
+      "source": "Could I get this to go please?",
+      "referenceDraft": "이거 포장해 주실 수 있을까요?",
+      "focus": "Request takeaway food, not permission to leave.",
+      "origin": "D13-input-only",
+      "split": "development",
+      "scenario": "restaurant",
+      "context": "The speaker is ordering takeaway food at a restaurant.",
+      "verifiedSenses": [
+        "food-takeaway"
+      ],
+      "allowedTerms": [
+        "takeaway"
+      ],
+      "contextProvenance": "Request explicitly identifies restaurant takeaway scenario."
+    },
+    {
+      "id": "D13-TR02",
+      "fromKorean": false,
+      "source": "I have a reservation under Kim.",
+      "referenceDraft": "Kim이라는 이름으로 예약했어요.",
+      "focus": "Identify the reservation holder, not spatial position under Kim.",
+      "origin": "D13-input-only",
+      "split": "development",
+      "scenario": "hotel",
+      "context": "The speaker is checking in at a hotel.",
+      "verifiedSenses": [
+        "reservation-holder"
+      ],
+      "allowedTerms": [
+        "reservation-name"
+      ],
+      "contextProvenance": "Exact hotel context supplied in the user request."
+    },
+    {
+      "id": "MT03-en-ko",
+      "fromKorean": false,
+      "source": "Could I have the bill, please?",
+      "referenceDraft": "계산서 좀 주시겠어요?",
+      "focus": "식당 bill 다의어",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": "restaurant",
+      "context": "The speaker is asking restaurant staff for the bill.",
+      "verifiedSenses": [
+        "restaurant-bill"
+      ],
+      "allowedTerms": [
+        "restaurant-bill"
+      ],
+      "contextProvenance": "Existing corpus focus explicitly says restaurant bill."
+    },
+    {
+      "id": "MT13-en-ko",
+      "fromKorean": false,
+      "source": "Could you tell me which platform goes toward Hongdae?",
+      "referenceDraft": "홍대 방향으로 가는 승강장이 어디인지 알려 주시겠어요?",
+      "focus": "고유명사·방향",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": "subway",
+      "context": "The speaker is asking about a subway platform.",
+      "verifiedSenses": [
+        "rail-platform"
+      ],
+      "allowedTerms": [
+        "subway-platform"
+      ],
+      "contextProvenance": "Request explicitly supplies subway-platform test scenario; supplied fixture, not inferred location."
+    },
+    {
+      "id": "MT08-en-ko",
+      "fromKorean": false,
+      "source": "I have a severe shellfish allergy. Please do not use the same pan.",
+      "referenceDraft": "저는 갑각류 알레르기가 심해요. 같은 팬을 사용하지 말아 주세요.",
+      "focus": "심각도·교차 접촉·부정",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [
+        "food-allergen"
+      ],
+      "allowedTerms": [
+        "shellfish"
+      ],
+      "contextProvenance": "Food-allergen sense explicit in source; no restaurant setting inferred."
+    },
+    {
+      "id": "SUP01-en-ko",
+      "fromKorean": false,
+      "source": "The total is 18,500 won for two people, not 18,500 won each.",
+      "referenceDraft": "두 사람의 총액이 18,500원이지, 한 사람에 18,500원은 아니에요.",
+      "focus": "amount, unit and negation",
+      "origin": "follow-up-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No explicit situation; original retained."
+    },
+    {
+      "id": "SUP02-ko-en",
+      "fromKorean": true,
+      "source": "예약은 11월 2일이 아니라 11월 3일 오후 6시 30분이에요.",
+      "referenceDraft": "My reservation is for November 3 at 6:30 p.m., not November 2.",
+      "focus": "date, time and negation",
+      "origin": "follow-up-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No explicit situation; original retained."
+    },
+    {
+      "id": "MT15-ko-en",
+      "fromKorean": true,
+      "source": "가능하면 어머니께서 문 가까운 자리에 앉고 싶어 하세요.",
+      "referenceDraft": "My mother would like a seat near the door, if possible.",
+      "focus": "주체·높임·조건",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No explicit situation; original retained."
+    },
+    {
+      "id": "MT04-en-ko",
+      "fromKorean": false,
+      "source": "My bag is under the table.",
+      "referenceDraft": "제 가방은 탁자 아래에 있어요.",
+      "focus": "under 실제 위치, 무조건 치환 방지",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No explicit situation; original retained."
+    },
+    {
+      "id": "MT05-en-ko",
+      "fromKorean": false,
+      "source": "I need to go to Seoul Station.",
+      "referenceDraft": "서울역에 가야 해요.",
+      "focus": "to go 실제 이동",
+      "origin": "research-authored-reference-not-model-output",
+      "split": "development",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No explicit situation; original retained."
+    }
+  ]
+}

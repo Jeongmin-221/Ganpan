@@ -1,0 +1,7 @@
+{
+  "url": "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/raw/a0c709d9fac510f2c807aa3af52872340dc37a4a/README.md",
+  "sha256": "6811073b8b3d20a9a4db959c2b3f36e39e66bdb953cfecbdd8223fc20cc9a05b",
+  "contextFormat": "[Background Information]",
+  "terminologyFormat": "Reference the following translations:",
+  "translateGemmaSource": "https://huggingface.co/google/translategemma-4b-it#usage"
+}

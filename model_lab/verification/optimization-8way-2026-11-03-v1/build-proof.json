@@ -1,0 +1,25 @@
+{
+  "version": "0.3.0+3",
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+  "apkBytes": 167370196,
+  "appSourceSha256": {
+    "lib/bundle_store.dart": "82c9a9d7dd1e6646bb2451addc2899bdeed32b6b068ad9550677e72937f1db8d",
+    "lib/debug_driver.dart": "5c19c696cc8f39a7dbb6232263af98902645669090f705770e7395844bf8f510",
+    "lib/lab_controller.dart": "b4eae8dd2bd0f64ceed3ecc0f2710a98cb3b1e258a8b4add46eacdaec1aba098",
+    "lib/lab_types.dart": "c2f7f18faaee66acc714d2625c1e7f941149ee30389a5f1c51255b26d04d3082",
+    "lib/lab_view.dart": "6651df4f850f357cca25001c3e320c80930eb87fed48c74bbe0faf988a84f41a",
+    "lib/main.dart": "4c1737e81ce7ff6801bc7274a0691694ced30fd50ba1395e59784a3fd77f72f6",
+    "lib/model_store.dart": "694eced02c76cc427e0e0ffefbcc89968fc608b3ec667deab19588e454c70ce2",
+    "lib/mozilla_adapter.dart": "1327fedc1a0e3ef5fbc45ebba8ec81b8f922604d5da875e63a4826a41bbd8797",
+    "lib/optimization_suite.dart": "92523e7f9035576fdf994d5eabad1759da75f0ad6a6a40a9627bc6a02754fcc2",
+    "lib/optimization_view.dart": "bdf6f1fe8a7c104f1a46aae7c5926976acc84c727968a228a9089a46199d3f79",
+    "lib/supertonic_adapter.dart": "15f508638d308c6ef79634dce5cf2f3375887b2290615efd8471b3af044b582b",
+    "lib/translation_adapters.dart": "97326bef5f93835c5f3c16fe24ad569aab0d9a2d82162b47a943498ff3ff885b",
+    "pubspec.yaml": "fdfdd97c9e6e712596e01c4f4b527d20c4ea9feb1a75b22f665688ae10b1d42d",
+    "pubspec.lock": "20645d5ab2954cdab727b112d7e9a2cebd00fd3c66175c68d55e2389e788c647"
+  },
+  "nativeEntriesIdenticalToPrevious": true,
+  "modelDownloads": 0,
+  "deviceInstallation": "NOT RUN; approved device disappeared before implementation finished"
+}

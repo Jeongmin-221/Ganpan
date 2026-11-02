@@ -1,0 +1,193 @@
+{
+  "version": "1",
+  "scope": "Only explicitly verified case senses; never blind substring replacement",
+  "terms": [
+    {
+      "id": "takeaway",
+      "en": "to go",
+      "ko": "포장",
+      "enAliases": [
+        "to go",
+        "takeaway",
+        "take-away"
+      ],
+      "koAliases": [
+        "포장"
+      ],
+      "targetEn": [
+        "takeaway",
+        "take-away",
+        "to go"
+      ],
+      "targetKo": [
+        "포장",
+        "테이크아웃"
+      ],
+      "senses": [
+        "food-takeaway"
+      ]
+    },
+    {
+      "id": "reservation-name",
+      "en": "under the name",
+      "ko": "~의 이름으로",
+      "enAliases": [
+        "under the name",
+        "reservation under"
+      ],
+      "koAliases": [
+        "이름으로"
+      ],
+      "targetEn": [
+        "under",
+        "in the name"
+      ],
+      "targetKo": [
+        "이름",
+        "명의"
+      ],
+      "senses": [
+        "reservation-holder"
+      ]
+    },
+    {
+      "id": "restaurant-bill",
+      "en": "bill",
+      "ko": "계산서",
+      "enAliases": [
+        "bill"
+      ],
+      "koAliases": [
+        "계산서"
+      ],
+      "targetEn": [
+        "bill",
+        "check"
+      ],
+      "targetKo": [
+        "계산서",
+        "계산"
+      ],
+      "senses": [
+        "restaurant-bill"
+      ]
+    },
+    {
+      "id": "subway-platform",
+      "en": "platform",
+      "ko": "승강장",
+      "enAliases": [
+        "platform"
+      ],
+      "koAliases": [
+        "승강장",
+        "플랫폼"
+      ],
+      "targetEn": [
+        "platform"
+      ],
+      "targetKo": [
+        "승강장",
+        "플랫폼"
+      ],
+      "senses": [
+        "rail-platform"
+      ]
+    },
+    {
+      "id": "hotel-checkout",
+      "en": "check out",
+      "ko": "체크아웃",
+      "enAliases": [
+        "check out",
+        "check-out"
+      ],
+      "koAliases": [
+        "체크아웃"
+      ],
+      "targetEn": [
+        "check out",
+        "check-out",
+        "checkout"
+      ],
+      "targetKo": [
+        "체크아웃",
+        "체크 아웃",
+        "퇴실"
+      ],
+      "senses": [
+        "hotel-checkout"
+      ]
+    },
+    {
+      "id": "last-train",
+      "en": "last train",
+      "ko": "막차",
+      "enAliases": [
+        "last train"
+      ],
+      "koAliases": [
+        "막차"
+      ],
+      "targetEn": [
+        "last train"
+      ],
+      "targetKo": [
+        "막차",
+        "마지막 열차",
+        "마지막 기차"
+      ],
+      "senses": [
+        "last-train"
+      ]
+    },
+    {
+      "id": "rail-transfer",
+      "en": "transfer",
+      "ko": "환승",
+      "enAliases": [
+        "transfer"
+      ],
+      "koAliases": [
+        "환승",
+        "갈아타"
+      ],
+      "targetEn": [
+        "transfer",
+        "change trains",
+        "change"
+      ],
+      "targetKo": [
+        "환승",
+        "갈아타"
+      ],
+      "senses": [
+        "rail-transfer"
+      ]
+    },
+    {
+      "id": "shellfish",
+      "en": "shellfish",
+      "ko": "조개류·갑각류 등을 포함하는 식품군",
+      "promptKo": "조개류 및 갑각류",
+      "enAliases": [
+        "shellfish"
+      ],
+      "koAliases": [
+        "조개류",
+        "갑각류"
+      ],
+      "targetEn": [
+        "shellfish",
+        "crustacean"
+      ],
+      "targetKo": [
+        "조개",
+        "갑각"
+      ],
+      "senses": [
+        "food-allergen"
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import 'model_store.dart';
 import 'translation_adapters.dart';
 import 'mozilla_adapter.dart';
 import 'supertonic_adapter.dart';
+import 'optimization_suite.dart';
 
 class LabController extends ChangeNotifier {
   List<Candidate> candidates = [];
@@ -17,6 +18,11 @@ class LabController extends ChangeNotifier {
   Json device = {};
   ModelStore? models;
   ResultJournal? journal;
+  ResultJournal? optimizationJournal;
+  OptimizationSuite? optimizationSuite;
+  String optimizationPreview = '';
+  List<Json> get optimizationResults =>
+      optimizationJournal?.rows.reversed.toList() ?? [];
   final mlkit = MlKitLabEngine();
   final hy = GgufLabEngine(GgufFamily.hyMt2);
   final gemma = GgufLabEngine(GgufFamily.translateGemma);
@@ -76,6 +82,11 @@ class LabController extends ChangeNotifier {
       final root = Directory(storage['directory'] as String);
       journal = ResultJournal(root);
       await journal!.open();
+      optimizationSuite = await OptimizationSuite.load();
+      optimizationJournal = ResultJournal(
+        Directory('${root.path}/${optimizationSuite!.id}'),
+      );
+      await optimizationJournal!.open();
       models = ModelStore(
         Directory('${root.path}/models'),
         () async => (await LabNative.call('storage'))['freeBytes'] as int,
@@ -266,43 +277,157 @@ class LabController extends ChangeNotifier {
   Future<void> loadHy() => _loadGguf('hy-mt2-q4', _hyArtifact, hy);
   Future<void> loadGemma() =>
       _loadGguf('translategemma', _gemmaArtifact, gemma);
-  Future<void> _loadGguf(String id, Artifact artifact, GgufLabEngine engine) =>
-      perform('GGUF 모델 로딩', () async {
-        if (selectedTranslation != id || !translator.enabled) {
-          throw StateError('Select the approved candidate');
-        }
-        if (engine.loaded) {
-          status = '해당 모델이 이미 로드돼 있습니다.';
-          return;
-        }
-        if (!device['abis'].toString().contains('arm64-v8a')) {
-          throw StateError('ARM64 Android required');
-        }
-        await _unloadAll();
-        final row = _record('model-load', id, '', 'load');
-        await _measure(row, () async {
-          final watch = Stopwatch()..start();
-          await models!.verify(artifact);
-          _verifyMs = watch.elapsedMicroseconds / 1000;
-          if (_cancelled) throw StateError('Cancelled before loading');
-          watch.reset();
-          await engine.load(models!.file(artifact).path);
-          _modelLoadMs = watch.elapsedMicroseconds / 1000;
-          if (_cancelled) {
-            await engine.unload();
-            throw StateError('Cancelled during loading');
+  Future<void> _loadGguf(
+    String id,
+    Artifact artifact,
+    GgufLabEngine engine, {
+    ResultJournal? destination,
+  }) => perform('GGUF 모델 로딩', () async {
+    if (selectedTranslation != id || !translator.enabled) {
+      throw StateError('Select the approved candidate');
+    }
+    if (engine.loaded) {
+      status = '해당 모델이 이미 로드돼 있습니다.';
+      return;
+    }
+    if (!device['abis'].toString().contains('arm64-v8a')) {
+      throw StateError('ARM64 Android required');
+    }
+    await _unloadAll();
+    final row = _record('model-load', id, '', 'load');
+    if (destination != null) {
+      row['suiteId'] = optimizationSuite!.id;
+      row['assetsSha256'] = optimizationSuite!.assetsSha256;
+    }
+    await _measure(row, () async {
+      final watch = Stopwatch()..start();
+      await models!.verify(artifact);
+      _verifyMs = watch.elapsedMicroseconds / 1000;
+      if (_cancelled) throw StateError('Cancelled before loading');
+      watch.reset();
+      await engine.load(models!.file(artifact).path);
+      _modelLoadMs = watch.elapsedMicroseconds / 1000;
+      if (_cancelled) {
+        await engine.unload();
+        throw StateError('Cancelled during loading');
+      }
+      row.addAll({
+        'loadMs': _modelLoadMs,
+        'verificationMs': _verifyMs,
+        'modelBytes': artifact.bytes,
+        'modelRevision': artifact.revision,
+        'modelSha256': artifact.sha256,
+        'runtime': GgufLabEngine.runtime,
+        'parameters': engine.metadata,
+      });
+      status = '실제 GGUF 로드 성공 · 번역 결과와 품질은 별도 검증합니다.';
+    }, destination: destination);
+  });
+  Future<void> loadOptimization(String model) async {
+    if (!['TG', 'HY'].contains(model)) {
+      throw ArgumentError('Unknown optimization model');
+    }
+    final id = model == 'TG' ? 'translategemma' : 'hy-mt2-q4';
+    await selectTranslation(id);
+    await _loadGguf(
+      id,
+      model == 'TG' ? _gemmaArtifact : _hyArtifact,
+      model == 'TG' ? gemma : hy,
+      destination: optimizationJournal,
+    );
+  }
+
+  Future<void> runOptimization(String experimentId, String inputId) => perform(
+    '8종 비교 번역',
+    () async {
+      final total = Stopwatch()..start(), preprocessing = Stopwatch()..start();
+      final plan = optimizationSuite!.plan(experimentId, inputId);
+      preprocessing.stop();
+      final id = plan.model == 'TG' ? 'translategemma' : 'hy-mt2-q4';
+      final engine = plan.model == 'TG' ? gemma : hy;
+      if (selectedTranslation != id || !engine.loaded) {
+        throw StateError('해당 모델을 먼저 검사·로드하세요. 자동 다운로드하지 않습니다.');
+      }
+      final artifact = plan.model == 'TG' ? _gemmaArtifact : _hyArtifact;
+      final row =
+          _record('optimization', id, plan.input['source'] as String, inputId)
+            ..addAll(plan.record)
+            ..addAll({
+              'suiteId': optimizationSuite!.id,
+              'modelSha256': artifact.sha256,
+              'modelRevision': artifact.revision,
+              'modelBytes': artifact.bytes,
+              'runtime': GgufLabEngine.runtime,
+              'parameters': engine.metadata,
+              'loadMs': _modelLoadMs,
+              'verificationMs': _verifyMs,
+              'preprocessingMs': preprocessing.elapsedMicroseconds / 1000,
+              'postprocessingMs': 0.0,
+              'qualityWeights': optimizationSuite!.definition['qualityWeights'],
+              'totalTimeScope': 'Start of preparation through output validation, including initial instrumentation; excludes load and journal/export I/O',
+            });
+      optimizationPreview = '';
+      await _measure(row, () async {
+        final inference = Stopwatch()..start();
+        try {
+          final raw = await engine.translate(
+            plan.preparedSource,
+            fromKorean: plan.fromKorean,
+            promptOverride: plan.modelInput,
+            progress: (value) {
+              optimizationPreview = value;
+              refresh();
+            },
+          );
+          inference.stop();
+          row['rawModelOutput'] = raw;
+          row['finalOutput'] =
+              raw; // No silent semantic correction or answer extraction.
+          if (_cancelled) throw StateError('Cancelled');
+          final post = Stopwatch()..start();
+          final validation = plan.validate(raw);
+          row['validation'] = validation;
+          row['postprocessingMs'] = post.elapsedMicroseconds / 1000;
+          if (validation['contextLeakDetected'] == true) {
+            throw StateError(
+              'Context/instruction translated; task boundary failed',
+            );
           }
-          row.addAll({
-            'loadMs': _modelLoadMs,
-            'verificationMs': _verifyMs,
-            'modelBytes': artifact.bytes,
-            'modelRevision': artifact.revision,
-            'modelSha256': artifact.sha256,
-            'runtime': GgufLabEngine.runtime,
-            'parameters': engine.metadata,
-          });
-          status = '실제 GGUF 로드 성공 · 번역 결과와 품질은 별도 검증합니다.';
-        });
+          status = '${plan.experimentId} 실제 결과 저장 · 품질은 미평가입니다.';
+        } finally {
+          row['rawModelOutput'] ??= engine.lastRawOutput;
+          row['finalOutput'] ??= engine.lastRawOutput;
+          row['inferenceMs'] = inference.elapsedMicroseconds / 1000;
+          row['totalTranslationMs'] = total.elapsedMicroseconds / 1000;
+          row['warm'] = engine.lastWarm;
+          row['generation'] = engine.lastMetrics;
+        }
+      }, destination: optimizationJournal);
+    },
+  );
+
+  Future<void> exportOptimization({
+    bool csv = false,
+  }) => perform('8종 결과 내보내기', () async {
+    final results = optimizationJournal!;
+    File file = results.file;
+    if (csv) {
+      file = File(
+        '${results.root.path}/comparison-${DateTime.now().microsecondsSinceEpoch}.csv',
+      );
+      if (await file.exists()) throw StateError('Export path already exists');
+      await file.writeAsString(
+        '\ufeff${OptimizationSuite.csv(results.rows)}',
+        flush: true,
+      );
+    }
+    final answer = await LabNative.call('export', {'path': file.path});
+    status = answer['exported'] == true ? '8종 실제 결과 내보내기 완료' : '내보내기를 취소했습니다.';
+  });
+  Future<void> assessOptimization(Json row, Json assessment) =>
+      perform('8종 사람 평가 저장', () async {
+        await optimizationJournal!.assess(row['id'] as String, assessment);
+        status = '사람 평가를 별도 append 기록으로 저장했습니다.';
       });
   Future<void> deleteGemma() => perform('TranslateGemma 삭제', () async {
     await gemma.unload();
@@ -619,7 +744,11 @@ class LabController extends ChangeNotifier {
     'socTemperatureC': null,
     'batteryEnergyMwh': null,
   };
-  Future<void> _measure(Json row, Future<void> Function() operation) async {
+  Future<void> _measure(
+    Json row,
+    Future<void> Function() operation, {
+    ResultJournal? destination,
+  }) async {
     final samples = <Json>[];
     Future<void>? pendingSample;
     Future<void> readSnapshot() async {
@@ -666,7 +795,7 @@ class LabController extends ChangeNotifier {
             ? 'observed app PSS; excludes WebView renderer; report renderer separately'
             : 'observed app PSS; may miss peaks; excludes remote system TTS engine',
       });
-      await journal!.add(row);
+      await (destination ?? journal!).add(row);
       refresh();
     }
     if (failure != null) throw failure;

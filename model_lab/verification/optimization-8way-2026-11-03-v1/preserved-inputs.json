@@ -1,0 +1,9 @@
+{
+  "docs/TRANSLATION_TTS_MODEL_RESEARCH.md": "61c6bd53402d192473500f28dfa1ded7a8b001a19dab2c4dcb83604a5ea492c7",
+  "docs/ON_DEVICE_MODEL_COMPATIBILITY.md": "3f87c2e8986ac19443b6810e06759d12c50f5f8f57020beca03fc0c3778e6c19",
+  "docs/ON_DEVICE_BENCHMARK_GUIDE.md": "8763f65d660c4556d15f65ea20c28a11f15ca38c5e58073a533412a2bc2b1f79",
+  "docs/ON_DEVICE_MODEL_RESULTS_2026-11-02.md": "4c8981bd5f089baddc053dc8b813febe7170cab4583e6b4036219d11af87dd98",
+  "model_lab/verification/translation-comparison-2026-11-02.csv": "495c4127c3ab60f253669efdc53dac8234f15e95ac54b006ba7e719455db532e",
+  "model_lab/verification/device-results-2026-11-02.jsonl": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+  "model_lab/pubspec.lock": "20645d5ab2954cdab727b112d7e9a2cebd00fd3c66175c68d55e2389e788c647"
+}

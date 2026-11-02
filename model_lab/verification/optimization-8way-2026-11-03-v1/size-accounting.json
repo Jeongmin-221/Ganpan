@@ -1,0 +1,11 @@
+{
+  "baselineDebugApkBytes": 167282033,
+  "optimizationDebugApkBytes": 167370196,
+  "debugApkDeltaBytes": 88163,
+  "glossaryJsonBytes": 3650,
+  "optimizationFixtureBytes": 26954,
+  "newAppDartFileBytes": 24360,
+  "scope": "Source/resource bytes and debug APK delta; not release overhead or model RAM",
+  "newNativeLibraryBytes": 0,
+  "newModelWeightBytes": 0
+}

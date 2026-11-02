@@ -19,6 +19,13 @@ void registerLabDriver(LabController c) {
       } else if (action != 'status') {
         if (!c.initialized || c.busy) throw StateError('Lab not ready or busy');
         switch (action) {
+          case 'opt-load':
+            work = c.loadOptimization(params['model']!);
+          case 'opt-run':
+            work = c.runOptimization(
+              params['experimentId']!,
+              params['inputId']!,
+            );
           case 'select-translation':
             final id = params['id']!;
             if (!c.candidates.any(
@@ -124,6 +131,12 @@ void registerLabDriver(LabController c) {
           'device': c.device,
           'historyCount': c.history.length,
           'lastResult': last,
+          'optimizationSuiteId': c.optimizationSuite?.id,
+          'optimizationAssetsSha256': c.optimizationSuite?.assetsSha256,
+          'optimizationCount': c.optimizationResults.length,
+          'lastOptimizationResult': c.optimizationResults.isEmpty
+              ? null
+              : c.optimizationResults.first,
         }),
       );
     } catch (error) {

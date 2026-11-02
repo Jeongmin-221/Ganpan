@@ -1,0 +1,92 @@
+{
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "state": "IMPLEMENTED_AND_BUILD_VERIFIED_DEVICE_DISCONNECTED",
+  "deviceInitiallyAuthorized": true,
+  "deviceAvailableAtLastCheck": false,
+  "newApkInstalled": false,
+  "modelInferenceRequests": 0,
+  "pastResultsUsedAsNewBaseline": false,
+  "successfulConditions": [],
+  "conditions": [
+    {
+      "experimentId": "TG-A",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-B",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-C",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-D",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-A",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-B",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-C",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-D",
+      "execution": "NOT RUN",
+      "meanInferenceMs": null,
+      "meanTotalTranslationMs": null,
+      "observedAppPssMiB": null,
+      "improvedCount": null,
+      "worseCount": null
+    }
+  ],
+  "validation": {
+    "directDartAnalysis": "PASS, no diagnostics",
+    "uniqueChangedScopeTests": 11,
+    "androidArm64DebugBuild": "PASS",
+    "hostToolChecks": "PASS, synthetic fixtures only",
+    "newModelDownloadBytes": 0
+  },
+  "qualityAssessment": null
+}

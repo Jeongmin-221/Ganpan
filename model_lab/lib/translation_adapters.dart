@@ -95,6 +95,7 @@ class GgufLabEngine implements LabTranslationEngine {
   bool get loaded => _engine?.isReady == true;
   Json metadata = {};
   Json lastMetrics = {};
+  String lastRawOutput = '';
   int _calls = 0;
   bool lastWarm = false;
   static const runtime =
@@ -184,6 +185,7 @@ class GgufLabEngine implements LabTranslationEngine {
     String text, {
     required bool fromKorean,
     required void Function(String) progress,
+    String? promptOverride,
   }) async {
     final engine = _engine;
     if (engine == null || !loaded) throw StateError('먼저 검증된 모델을 로드해 주세요.');
@@ -195,11 +197,14 @@ class GgufLabEngine implements LabTranslationEngine {
     var lastUiMs = -100;
     lastWarm = _calls > 0;
     lastMetrics = {};
+    lastRawOutput = '';
     await for (final chunk in engine.create(
       [
         LlamaChatMessage.fromText(
           role: LlamaChatRole.user,
-          text: isGemma ? text : hyMt2Prompt(text, fromKorean),
+          text:
+              promptOverride ??
+              (isGemma ? text : hyMt2Prompt(text, fromKorean)),
         ),
       ],
       params: isGemma ? gemmaGeneration : generation,
@@ -214,6 +219,7 @@ class GgufLabEngine implements LabTranslationEngine {
       if (chunk.text.isNotEmpty) {
         firstTextMs ??= watch.elapsedMicroseconds / 1000;
         buffer.write(chunk.text);
+        lastRawOutput = buffer.toString();
         if (watch.elapsedMilliseconds - lastUiMs > 80) {
           progress(buffer.toString());
           lastUiMs = watch.elapsedMilliseconds;
@@ -229,6 +235,7 @@ class GgufLabEngine implements LabTranslationEngine {
       'finishReason': reason,
       'usage': usage,
     };
+    lastRawOutput = buffer.toString().trim();
     if (reason == 'length') {
       throw StateError('출력 한도에 도달했습니다. 잘린 번역은 성공으로 기록하지 않습니다.');
     }

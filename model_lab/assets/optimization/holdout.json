@@ -1,0 +1,398 @@
+{
+  "version": "1",
+  "rule": "Freeze before device development probes; do not tune using holdout outputs; references never go into model prompts",
+  "cases": [
+    {
+      "id": "NEW01",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Can you pack the noodles separately for takeaway?",
+      "referenceDraft": "국수를 따로 포장해 주실 수 있나요?",
+      "scenario": "restaurant",
+      "context": "The speaker is speaking with restaurant staff.",
+      "verifiedSenses": [
+        "food-takeaway"
+      ],
+      "allowedTerms": [
+        "takeaway"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW02",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "계산서는 두 장으로 나눠 주시겠어요?",
+      "referenceDraft": "Could you split the bill into two separate bills?",
+      "scenario": "restaurant",
+      "context": "The speaker is speaking with restaurant staff.",
+      "verifiedSenses": [
+        "restaurant-bill"
+      ],
+      "allowedTerms": [
+        "restaurant-bill"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW03",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "I want to go upstairs after we finish dinner.",
+      "referenceDraft": "저녁을 다 먹고 나서 위층으로 가고 싶어요.",
+      "scenario": "restaurant",
+      "context": "The speaker is speaking with restaurant staff.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW04",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "박민지 이름으로 이틀 숙박을 예약했어요.",
+      "referenceDraft": "I booked a two-night stay under the name Park Minji.",
+      "scenario": "hotel",
+      "context": "The speaker is speaking with hotel staff.",
+      "verifiedSenses": [
+        "reservation-holder"
+      ],
+      "allowedTerms": [
+        "reservation-name"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW05",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "May I check out at noon without paying an extra fee?",
+      "referenceDraft": "추가 요금 없이 정오에 체크아웃할 수 있나요?",
+      "scenario": "hotel",
+      "context": "The speaker is speaking with hotel staff.",
+      "verifiedSenses": [
+        "hotel-checkout"
+      ],
+      "allowedTerms": [
+        "hotel-checkout"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW06",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "복도 쪽 방이 아니라 안뜰 쪽 방을 부탁드려요.",
+      "referenceDraft": "I would like a room facing the courtyard, not the corridor.",
+      "scenario": "hotel",
+      "context": "The speaker is speaking with hotel staff.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW07",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Is the platform for the airport train on this level?",
+      "referenceDraft": "공항행 열차 승강장은 이 층에 있나요?",
+      "scenario": "subway",
+      "context": "The speaker is asking a subway station employee for help.",
+      "verifiedSenses": [
+        "rail-platform"
+      ],
+      "allowedTerms": [
+        "subway-platform"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW08",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "시청역에서는 갈아타지 않고 바로 가나요?",
+      "referenceDraft": "Does it go directly without changing trains at City Hall Station?",
+      "scenario": "subway",
+      "context": "The speaker is asking a subway station employee for help.",
+      "verifiedSenses": [
+        "rail-transfer"
+      ],
+      "allowedTerms": [
+        "rail-transfer"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW09",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "We are taking the last train, not the first one tomorrow.",
+      "referenceDraft": "우리는 내일 첫차가 아니라 막차를 탈 거예요.",
+      "scenario": "subway",
+      "context": "The speaker is asking a subway station employee for help.",
+      "verifiedSenses": [
+        "last-train"
+      ],
+      "allowedTerms": [
+        "last-train"
+      ],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW10",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "이 버스는 다음 정류장에서 문을 열지 않나요?",
+      "referenceDraft": "Does this bus not open its doors at the next stop?",
+      "scenario": "bus",
+      "context": "The speaker is speaking to a bus driver.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW11",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Please tell me before we reach Namsan Library.",
+      "referenceDraft": "남산도서관에 도착하기 전에 알려 주세요.",
+      "scenario": "bus",
+      "context": "The speaker is speaking to a bus driver.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW12",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "어른 두 명과 아이 한 명 요금은 모두 얼마인가요?",
+      "referenceDraft": "How much is the total fare for two adults and one child?",
+      "scenario": "bus",
+      "context": "The speaker is speaking to a bus driver.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW13",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Could I check out that blue jacket before I buy it?",
+      "referenceDraft": "사기 전에 저 파란 재킷을 살펴봐도 될까요?",
+      "scenario": "shopping",
+      "context": "The speaker is speaking with a retail shop assistant.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW14",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "이 지폐는 찢어진 것이 아니라 접힌 거예요.",
+      "referenceDraft": "This banknote is folded, not torn.",
+      "scenario": "shopping",
+      "context": "The speaker is speaking with a retail shop assistant.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW15",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Does this price include the tax, or is tax added later?",
+      "referenceDraft": "이 가격에 세금이 포함돼 있나요, 아니면 나중에 세금이 추가되나요?",
+      "scenario": "shopping",
+      "context": "The speaker is speaking with a retail shop assistant.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW16",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "제 수하물은 부산까지만 보내 주세요.",
+      "referenceDraft": "Please check my baggage through to Busan only.",
+      "scenario": "airport",
+      "context": "The speaker is speaking with airport staff.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW17",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "The gate changed from C12 to D8; departure is still at 7:05 a.m.",
+      "referenceDraft": "탑승구가 C12에서 D8로 바뀌었지만 출발 시각은 여전히 오전 7시 5분이에요.",
+      "scenario": "airport",
+      "context": "The speaker is speaking with airport staff.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW18",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "보안 검색을 마친 뒤에 물을 살 수 있나요?",
+      "referenceDraft": "Can I buy water after going through security?",
+      "scenario": "airport",
+      "context": "The speaker is speaking with airport staff.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW19",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "This cream made my skin itch, but I did not have trouble breathing.",
+      "referenceDraft": "이 크림 때문에 피부가 가려웠지만 숨쉬는 데 문제가 있지는 않았어요.",
+      "scenario": "clinic",
+      "context": "The speaker is reporting information to a clinic worker.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW20",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "저는 라텍스에 알레르기가 있으니 라텍스 장갑은 쓰지 말아 주세요.",
+      "referenceDraft": "I am allergic to latex, so please do not use latex gloves.",
+      "scenario": "clinic",
+      "context": "The speaker is reporting information to a clinic worker.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW21",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "I took half a tablet at 8:20, not two tablets.",
+      "referenceDraft": "8시 20분에 두 알이 아니라 반 알을 먹었어요.",
+      "scenario": "clinic",
+      "context": "The speaker is reporting information to a clinic worker.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW22",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "불은 꺼졌지만 연기가 남아 있으니 들어오지 마세요.",
+      "referenceDraft": "The fire is out, but there is still smoke, so please do not come in.",
+      "scenario": "emergency",
+      "context": "The speaker is communicating during a travel emergency.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW23",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "Please call an ambulance for my friend; I can breathe normally.",
+      "referenceDraft": "제 친구를 위해 구급차를 불러 주세요. 저는 정상적으로 숨을 쉴 수 있어요.",
+      "scenario": "emergency",
+      "context": "The speaker is communicating during a travel emergency.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW24",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "제 여권은 잃어버린 게 아니라 호텔 금고에 있어요.",
+      "referenceDraft": "My passport is not lost; it is in the hotel safe.",
+      "scenario": "emergency",
+      "context": "The speaker is communicating during a travel emergency.",
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "Explicit benchmark-author supplied scenario; not inferred by the model.",
+      "counterexample": false
+    },
+    {
+      "id": "NEW25",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "The new phone platform supports offline maps.",
+      "referenceDraft": "새 휴대폰 플랫폼은 오프라인 지도를 지원합니다.",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No supplied situation; context remains absent.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW26",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "책은 탁자 밑에 있고 열쇠는 가방 안에 있어요.",
+      "referenceDraft": "The book is under the table, and the keys are in the bag.",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No supplied situation; context remains absent.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW27",
+      "split": "holdout",
+      "fromKorean": false,
+      "source": "The bill was debated in parliament yesterday.",
+      "referenceDraft": "그 법안은 어제 의회에서 논의됐어요.",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No supplied situation; context remains absent.",
+      "counterexample": true
+    },
+    {
+      "id": "NEW28",
+      "split": "holdout",
+      "fromKorean": true,
+      "source": "저는 지금 집에 가야 하지만 저녁에는 다시 올 수 있어요.",
+      "referenceDraft": "I have to go home now, but I can come back in the evening.",
+      "scenario": null,
+      "context": null,
+      "verifiedSenses": [],
+      "allowedTerms": [],
+      "contextProvenance": "No supplied situation; context remains absent.",
+      "counterexample": true
+    }
+  ]
+}

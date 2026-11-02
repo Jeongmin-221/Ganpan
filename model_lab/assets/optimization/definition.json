@@ -1,0 +1,29 @@
+{
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "version": 1,
+  "experimentIds": [
+    "TG-A",
+    "TG-B",
+    "TG-C",
+    "TG-D",
+    "HY-A",
+    "HY-B",
+    "HY-C",
+    "HY-D"
+  ],
+  "qualityWeights": {
+    "meaning": 50,
+    "naturalness": 20,
+    "politeness": 15,
+    "preservation": 15
+  },
+  "maxInferenceCallsPerTranslation": 1,
+  "methods": {
+    "A": "Unmodified baseline",
+    "B": "Official HY background prompt; experimental TG text wrapper, no system/context API",
+    "C": "Official HY terminology prompt; TG validation only with unchanged output",
+    "D": "Context/sense-gated reviewed source clarification + glossary/protected-info validation; baseline prompt, no extra model call"
+  },
+  "parameterTuning": false,
+  "automaticQualityScores": false
+}

@@ -29,6 +29,11 @@ Future<void> main(List<String> args) async {
     );
     final params = <String, String>{'action': args[1]};
     switch (args[1]) {
+      case 'opt-load':
+        params['model'] = args[2];
+      case 'opt-run':
+        params['experimentId'] = args[2];
+        params['inputId'] = args[3];
       case 'select-translation':
       case 'select-speech':
       case 'voice':
@@ -82,13 +87,18 @@ Future<void> main(List<String> args) async {
       );
     }
     final payload = result.json;
-    final row = payload?['lastResult'];
+    final row =
+        payload?[args[1].startsWith('opt-')
+            ? 'lastOptimizationResult'
+            : 'lastResult'];
     if (const [
           'translate',
           'synthesize',
           'speak',
           'load',
           'voices',
+          'opt-load',
+          'opt-run',
         ].contains(args[1]) &&
         row is Map &&
         row['status'] != 'ok') {

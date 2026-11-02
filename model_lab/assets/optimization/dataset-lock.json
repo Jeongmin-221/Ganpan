@@ -1,0 +1,11 @@
+{
+  "frozenBeforeDeviceRuns": true,
+  "frozenAtUtc": "2026-11-02T15:33:28.535919+00:00",
+  "files": {
+    "definition.json": "6f37f105777162c9bef92e394d942aa0e29ddce7a53f7ffdb5e36347a653202c",
+    "development.json": "8f0d3b3e83ca08de71b81cb12bb6d8d2ce7a983a1a3b98d51566af2ef86b4dfa",
+    "glossary.json": "3684e3c0a5b92a4ebec5e6f4987c5c9842584f96ec106df999b91aba49691250",
+    "holdout.json": "1d82744656294ac23eeb3b1365be129069363499cee273f1990e2dd81cbe6c2e"
+  },
+  "scope": "Freeze sources, references, explicit scenarios, allowed terms, condition definitions before development outputs; code/rules frozen separately before holdout"
+}

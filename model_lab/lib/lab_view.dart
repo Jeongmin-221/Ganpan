@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'lab_controller.dart';
 import 'lab_types.dart';
+import 'optimization_view.dart';
 
 class ModelLabApp extends StatefulWidget {
   final LabController controller;
@@ -83,7 +84,7 @@ class _ModelLabViewState extends State<ModelLabView> {
   Widget build(BuildContext context) => AnimatedBuilder(
     animation: c,
     builder: (context, _) => DefaultTabController(
-      length: 3,
+      length: 4,
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Model Lab · 개발 전용'),
@@ -92,6 +93,7 @@ class _ModelLabViewState extends State<ModelLabView> {
               Tab(text: '번역'),
               Tab(text: '음성'),
               Tab(text: '기록·출처'),
+              Tab(text: '8종 비교'),
             ],
           ),
         ),
@@ -141,7 +143,12 @@ class _ModelLabViewState extends State<ModelLabView> {
                               ),
                       )
                     : TabBarView(
-                        children: [_translation(), _speech(), _history()],
+                        children: [
+                          _translation(),
+                          _speech(),
+                          _history(),
+                          OptimizationView(controller: c),
+                        ],
                       ),
               ),
             ],

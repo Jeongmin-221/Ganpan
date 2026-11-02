@@ -1,0 +1,93 @@
+{
+  "scope": "STATIC_LOCAL_APK_STRUCTURE_INSPECTION_ONLY",
+  "apkBytes": 167370196,
+  "sha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+  "zipUncompressedBytes": 201865255,
+  "assetsUncompressedBytes": 78453258,
+  "llamaRuntimeUncompressedBytes": 12863440,
+  "sherpaRuntimeUncompressedBytes": 27176792,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "libraries": [
+    {
+      "path": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+      "bytes": 15240080,
+      "compressedBytes": 15240080,
+      "sha256": "ae445f7e74d402e3a367adb230b1edd9841899fcb3310166e5cc96a09ad37a3f"
+    },
+    {
+      "path": "lib/arm64-v8a/libflutter.so",
+      "bytes": 38846424,
+      "compressedBytes": 38846424,
+      "sha256": "5b368215d1ee0dff3ef83f830477185f32d05705663fd028e50e840487617a2f"
+    },
+    {
+      "path": "lib/arm64-v8a/libggml-base.so",
+      "bytes": 1094552,
+      "compressedBytes": 1094552,
+      "sha256": "923151d811cb55e56899ccb160c67c46346aad821c70a9dff8cf60a42e7342da"
+    },
+    {
+      "path": "lib/arm64-v8a/libggml-cpu-android_armv8.0_1.so",
+      "bytes": 1575312,
+      "compressedBytes": 1575312,
+      "sha256": "62cd6955d9dea4222afe21e6add7e08bd31ec8ce8a521657e40e525896963f4e"
+    },
+    {
+      "path": "lib/arm64-v8a/libggml.so",
+      "bytes": 119456,
+      "compressedBytes": 119456,
+      "sha256": "6376cf99e8cd126e516b052f74330d2d43e4d4befd1ddc5f6f3fd079332c93b2"
+    },
+    {
+      "path": "lib/arm64-v8a/libllama-common.so",
+      "bytes": 4223672,
+      "compressedBytes": 4223672,
+      "sha256": "bf4e288cb7f0cb38e2011f65493de4d3244ba55aa76bab0cee2214da65ef1354"
+    },
+    {
+      "path": "lib/arm64-v8a/libllama.so",
+      "bytes": 4166232,
+      "compressedBytes": 4166232,
+      "sha256": "8a75ccd3f3e05c0d86d3533bf75f532836e2c1d63f8425a9c3d7284d2848c254"
+    },
+    {
+      "path": "lib/arm64-v8a/libllamadart.so",
+      "bytes": 154744,
+      "compressedBytes": 154744,
+      "sha256": "1f7b555d16b589e2c5182a9d3b6db499fff1ca48d83a41c1b6a7ff0bee36c677"
+    },
+    {
+      "path": "lib/arm64-v8a/libmtmd.so",
+      "bytes": 1529472,
+      "compressedBytes": 1529472,
+      "sha256": "8e5b75ae946784534d508dd38c72080e11b859205ed73c7125818623d3da95a1"
+    },
+    {
+      "path": "lib/arm64-v8a/libonnxruntime.so",
+      "bytes": 22249552,
+      "compressedBytes": 22249552,
+      "sha256": "7a2fb92eb67037837c3f0e428bd732fd0d05ced0546d9e740090c07573d8249a"
+    },
+    {
+      "path": "lib/arm64-v8a/libsherpa-onnx-c-api.so",
+      "bytes": 4484952,
+      "compressedBytes": 4484952,
+      "sha256": "8523d8044fb7336b945c8662821165f782103e4200a660b0ef097f6a41230e32"
+    },
+    {
+      "path": "lib/arm64-v8a/libsherpa-onnx-cxx-api.so",
+      "bytes": 442288,
+      "compressedBytes": 442288,
+      "sha256": "8f6778ca342515ff3fe05b0aa67d65bef1612974ce98379d0256e1c185438c1c"
+    },
+    {
+      "path": "lib/arm64-v8a/libtranslate_jni.so",
+      "bytes": 16361032,
+      "compressedBytes": 16361032,
+      "sha256": "45040ff0cdd194d6e601589d759e6f1ba733de5f95790f76cc3e2046919046be"
+    }
+  ],
+  "bundledModelFiles": []
+}
