@@ -1,0 +1,52 @@
+APK SHA256: e40c9b7c670ec977d9e87dad2f058540bd1c65ced4f04e422f4adef567c4a24c
+Scope: local ELF dynamic dependencies, not loaded on Android
+
+lib/arm64-v8a/libggml-base.so
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libggml-cpu-android_armv8.0_1.so
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libggml.so
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libllama-common.so
+0x0000000000000001 (NEEDED)       Shared library: [libllama.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libllama.so
+0x0000000000000001 (NEEDED)       Shared library: [libggml.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libllamadart.so
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libmtmd.so]
+0x0000000000000001 (NEEDED)       Shared library: [libllama-common.so]
+0x0000000000000001 (NEEDED)       Shared library: [libllama.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libmtmd.so
+0x0000000000000001 (NEEDED)       Shared library: [libllama.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml.so]
+0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]

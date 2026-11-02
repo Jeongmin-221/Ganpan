@@ -1,0 +1,144 @@
+{
+  "tag": "v0.8.0-1",
+  "native_release_tag": "v0.8.0-1",
+  "llama_cpp_tag": "v0.8.0",
+  "llama_cpp_commit": "8642541b255bfb5dc39cd351a178be09013a55d6",
+  "llama_cpp_patches": [{"file": "0001-vulkan-adreno-750-matvec-shared-memory-reduction.patch", "sha256": "f96de52ca4ecf2e3b10f9b1970ffc91ec01534569c6b66e3e2f7e66a4862a901", "tracking": "https://github.com/leehack/llamadart-native/issues/79"}, {"file": "0002-vulkan-buffer-device-address-entry-point.patch", "sha256": "5f84c7011626acc69fa8032eb3f1f795e0df0db72ea44d95e83f0f94088cb903", "tracking": "https://github.com/leehack/llamadart/issues/782"}, {"file": "0004-metal-unary-cast-older-os-compilers.patch", "sha256": "6b337f13690d247a488404562ea17d88d42f8177aeeed5984cb8a2d0bd6af868", "tracking": "https://github.com/leehack/llamadart-native/issues/154"}],
+  "native_commit": "f950319714bbc5e81e73b39c455dcdc91382f2d1",
+  "correlation_id": "release-0.17.1-metal-fix-v0.8.0-1",
+  "smoke_policy": "required",
+  "smoke_conclusion": "passed",
+  "workflow_run_id": "41189395508",
+  "workflow_run_url": "https://github.com/leehack/llamadart-native/actions/runs/41189395508",
+  "workflow_head_sha": "f950319714bbc5e81e73b39c455dcdc91382f2d1",
+  "generated_at": "2026-10-31T11:34:36Z",
+  "hook_contract_version": 2,
+  "artifacts": [
+    {
+      "module": "core",
+      "platform": "android",
+      "arch": "arm64",
+      "backend": "core",
+      "file": "llamadart-native-android-arm64-v0.8.0-1.tar.gz",
+      "sha256": "3e4242c2f3559742dd17790ebe8c413555a5f6a746bdc849b498264859e216e1",
+      "size": 35866079
+    },
+    {
+      "module": "core",
+      "platform": "android",
+      "arch": "x64",
+      "backend": "core",
+      "file": "llamadart-native-android-x64-v0.8.0-1.tar.gz",
+      "sha256": "dc9ac4530c898a9071cab6dff76b014764a06ff090e6a4f0183a9fbdbe09cc93",
+      "size": 20912277
+    },
+    {
+      "module": "spm-xcframework",
+      "platform": "apple",
+      "arch": "universal",
+      "backend": "core",
+      "file": "llamadart-native-apple-xcframework-v0.8.0-1.zip",
+      "sha256": "b959e9782f402c8ba72f7cbb68bea24c937ea48fa544e920fdcfc68db198ebf0",
+      "size": 28932713
+    },
+    {
+      "module": "headers",
+      "platform": "all",
+      "arch": "universal",
+      "backend": "core",
+      "file": "llamadart-native-headers-v0.8.0-1.tar.gz",
+      "sha256": "4e1a012b385037ced189de64fd8b5c74535a6bbf92a9cc324bbb032b6fb9ba73",
+      "size": 117716
+    },
+    {
+      "module": "core",
+      "platform": "ios",
+      "arch": "arm64-sim",
+      "backend": "core",
+      "file": "llamadart-native-ios-arm64-sim-v0.8.0-1.tar.gz",
+      "sha256": "19e0da6097101e2d63c8a4df4ab239da5f6a5d80e31d72d6cfcce58be4a249fc",
+      "size": 5630844
+    },
+    {
+      "module": "core",
+      "platform": "ios",
+      "arch": "arm64",
+      "backend": "core",
+      "file": "llamadart-native-ios-arm64-v0.8.0-1.tar.gz",
+      "sha256": "b0e3521426bc34a75112844f5516d4edcced92118217671c5e0da009e3b8fbb4",
+      "size": 5396630
+    },
+    {
+      "module": "core",
+      "platform": "ios",
+      "arch": "x86_64-sim",
+      "backend": "core",
+      "file": "llamadart-native-ios-x86_64-sim-v0.8.0-1.tar.gz",
+      "sha256": "f04b5b77050b420f5f6aaf08fcf77b2608a285c45536f6407c4be6223b59c108",
+      "size": 5883608
+    },
+    {
+      "module": "core",
+      "platform": "linux",
+      "arch": "arm64",
+      "backend": "core",
+      "file": "llamadart-native-linux-arm64-v0.8.0-1.tar.gz",
+      "sha256": "af98f40c1f1d0da1dede74521b8fd219a3c244608f19aab80d7cea834b318820",
+      "size": 13861956
+    },
+    {
+      "module": "core",
+      "platform": "linux",
+      "arch": "x64",
+      "backend": "core",
+      "file": "llamadart-native-linux-x64-v0.8.0-1.tar.gz",
+      "sha256": "d8de604f0ee0374bdbc13c34f27efbb3dd7f3f00f92eb694299b82c5c5a45aac",
+      "size": 183371939
+    },
+    {
+      "module": "core",
+      "platform": "macos",
+      "arch": "arm64",
+      "backend": "core",
+      "file": "llamadart-native-macos-arm64-v0.8.0-1.tar.gz",
+      "sha256": "02acb586823d2fac9313dff438d67dabd1bdf18bdacc1658042eb1619298c1ed",
+      "size": 5646423
+    },
+    {
+      "module": "core",
+      "platform": "macos",
+      "arch": "x86_64",
+      "backend": "core",
+      "file": "llamadart-native-macos-x86_64-v0.8.0-1.tar.gz",
+      "sha256": "b664b6141aa96dbb08b826bf92a28437b9fa50638511253b7766201d189bfbd3",
+      "size": 6103181
+    },
+    {
+      "module": "core",
+      "platform": "windows",
+      "arch": "arm64",
+      "backend": "core",
+      "file": "llamadart-native-windows-arm64-v0.8.0-1.tar.gz",
+      "sha256": "c9b77db32938bd1157f9943c9d243d2eeea901fce3712ed7e3444d6c20d8fa22",
+      "size": 17733289
+    },
+    {
+      "module": "backend-cuda12",
+      "platform": "windows",
+      "arch": "x64",
+      "backend": "cuda",
+      "file": "llamadart-native-windows-x64-cuda12-v0.8.0-1.tar.gz",
+      "sha256": "04a7aa2fce3df4766f97da12b9a4834e2229152620b6706365a92268e8f967f6",
+      "size": 726680193
+    },
+    {
+      "module": "core",
+      "platform": "windows",
+      "arch": "x64",
+      "backend": "core",
+      "file": "llamadart-native-windows-x64-v0.8.0-1.tar.gz",
+      "sha256": "e7bbc544cfc65780569b62823157f91e1bff45b79332b61fa1da87ff8fd62121",
+      "size": 16277395
+    }
+  ]
+}

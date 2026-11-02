@@ -1,0 +1,415 @@
+{
+  "schemaVersion": 1,
+  "translations": [
+    {
+      "id": "MT01-en-ko",
+      "fromKorean": false,
+      "source": "Could I get this to go, please?",
+      "referenceDraft": "이거 포장해 주시겠어요?",
+      "focus": "포장 의도, D13 회귀",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT01-ko-en",
+      "fromKorean": true,
+      "source": "이거 포장해 주시겠어요?",
+      "referenceDraft": "Could I get this to go, please?",
+      "focus": "포장 의도, D13 회귀",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT02-en-ko",
+      "fromKorean": false,
+      "source": "I have a reservation under Kim.",
+      "referenceDraft": "김이라는 이름으로 예약했어요.",
+      "focus": "예약 명의·이름",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT02-ko-en",
+      "fromKorean": true,
+      "source": "김이라는 이름으로 예약했어요.",
+      "referenceDraft": "I have a reservation under Kim.",
+      "focus": "예약 명의·이름",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT03-en-ko",
+      "fromKorean": false,
+      "source": "Could I have the bill, please?",
+      "referenceDraft": "계산서 좀 주시겠어요?",
+      "focus": "식당 bill 다의어",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT03-ko-en",
+      "fromKorean": true,
+      "source": "계산서 좀 주시겠어요?",
+      "referenceDraft": "Could I have the bill, please?",
+      "focus": "식당 bill 다의어",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT04-en-ko",
+      "fromKorean": false,
+      "source": "My bag is under the table.",
+      "referenceDraft": "제 가방은 탁자 아래에 있어요.",
+      "focus": "under 실제 위치, 무조건 치환 방지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT04-ko-en",
+      "fromKorean": true,
+      "source": "제 가방은 탁자 아래에 있어요.",
+      "referenceDraft": "My bag is under the table.",
+      "focus": "under 실제 위치, 무조건 치환 방지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT05-en-ko",
+      "fromKorean": false,
+      "source": "I need to go to Seoul Station.",
+      "referenceDraft": "서울역에 가야 해요.",
+      "focus": "to go 실제 이동",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT05-ko-en",
+      "fromKorean": true,
+      "source": "서울역에 가야 해요.",
+      "referenceDraft": "I need to go to Seoul Station.",
+      "focus": "to go 실제 이동",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT06-en-ko",
+      "fromKorean": false,
+      "source": "Two iced coffees, one without sugar, please.",
+      "referenceDraft": "아이스 커피 두 잔 주세요. 한 잔은 설탕을 빼 주세요.",
+      "focus": "수량·한 잔만 제외",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT06-ko-en",
+      "fromKorean": true,
+      "source": "아이스 커피 두 잔 주세요. 한 잔은 설탕을 빼 주세요.",
+      "referenceDraft": "Two iced coffees, one without sugar, please.",
+      "focus": "수량·한 잔만 제외",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT07-en-ko",
+      "fromKorean": false,
+      "source": "Does this contain peanuts or peanut oil?",
+      "referenceDraft": "여기에 땅콩이나 땅콩기름이 들어 있나요?",
+      "focus": "알레르겐·질문 유지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT07-ko-en",
+      "fromKorean": true,
+      "source": "여기에 땅콩이나 땅콩기름이 들어 있나요?",
+      "referenceDraft": "Does this contain peanuts or peanut oil?",
+      "focus": "알레르겐·질문 유지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT08-en-ko",
+      "fromKorean": false,
+      "source": "I have a severe shellfish allergy. Please do not use the same pan.",
+      "referenceDraft": "저는 갑각류 알레르기가 심해요. 같은 팬을 사용하지 말아 주세요.",
+      "focus": "심각도·교차 접촉·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT08-ko-en",
+      "fromKorean": true,
+      "source": "저는 갑각류 알레르기가 심해요. 같은 팬을 사용하지 말아 주세요.",
+      "referenceDraft": "I have a severe shellfish allergy. Please do not use the same pan.",
+      "focus": "심각도·교차 접촉·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT09-en-ko",
+      "fromKorean": false,
+      "source": "I am allergic to penicillin, but not to milk.",
+      "referenceDraft": "저는 페니실린에 알레르기가 있지만 우유에는 없어요.",
+      "focus": "부정 범위·정보 추가 금지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT09-ko-en",
+      "fromKorean": true,
+      "source": "저는 페니실린에 알레르기가 있지만 우유에는 없어요.",
+      "referenceDraft": "I am allergic to penicillin, but not to milk.",
+      "focus": "부정 범위·정보 추가 금지",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT10-en-ko",
+      "fromKorean": false,
+      "source": "I haven't taken this medicine yet.",
+      "referenceDraft": "저는 아직 이 약을 먹지 않았어요.",
+      "focus": "복약 시점·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT10-ko-en",
+      "fromKorean": true,
+      "source": "저는 아직 이 약을 먹지 않았어요.",
+      "referenceDraft": "I haven't taken this medicine yet.",
+      "focus": "복약 시점·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT11-en-ko",
+      "fromKorean": false,
+      "source": "Is this price for one person or for both of us?",
+      "referenceDraft": "이 가격은 한 사람 요금인가요, 두 사람 요금인가요?",
+      "focus": "단위·둘의 총액",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT11-ko-en",
+      "fromKorean": true,
+      "source": "이 가격은 한 사람 요금인가요, 두 사람 요금인가요?",
+      "referenceDraft": "Is this price for one person or for both of us?",
+      "focus": "단위·둘의 총액",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT12-en-ko",
+      "fromKorean": false,
+      "source": "The last train leaves at 11:35 p.m., right?",
+      "referenceDraft": "막차는 밤 11시 35분에 출발하는 게 맞나요?",
+      "focus": "시간·확인 질문",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT12-ko-en",
+      "fromKorean": true,
+      "source": "막차는 밤 11시 35분에 출발하는 게 맞나요?",
+      "referenceDraft": "The last train leaves at 11:35 p.m., right?",
+      "focus": "시간·확인 질문",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT13-en-ko",
+      "fromKorean": false,
+      "source": "Could you tell me which platform goes toward Hongdae?",
+      "referenceDraft": "홍대 방향으로 가는 승강장이 어디인지 알려 주시겠어요?",
+      "focus": "고유명사·방향",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT13-ko-en",
+      "fromKorean": true,
+      "source": "홍대 방향으로 가는 승강장이 어디인지 알려 주시겠어요?",
+      "referenceDraft": "Could you tell me which platform goes toward Hongdae?",
+      "focus": "고유명사·방향",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT14-en-ko",
+      "fromKorean": false,
+      "source": "Could you hang on a sec? I'm looking for my ticket.",
+      "referenceDraft": "잠깐만 기다려 주시겠어요? 표를 찾고 있어요.",
+      "focus": "구어체·상황 의역",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT14-ko-en",
+      "fromKorean": true,
+      "source": "잠깐만 기다려 주시겠어요? 표를 찾고 있어요.",
+      "referenceDraft": "Could you hang on a sec? I'm looking for my ticket.",
+      "focus": "구어체·상황 의역",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT15-en-ko",
+      "fromKorean": false,
+      "source": "My mother would like a seat near the door, if possible.",
+      "referenceDraft": "가능하면 어머니께서 문 가까운 자리에 앉고 싶어 하세요.",
+      "focus": "주체·높임·조건",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT15-ko-en",
+      "fromKorean": true,
+      "source": "가능하면 어머니께서 문 가까운 자리에 앉고 싶어 하세요.",
+      "referenceDraft": "My mother would like a seat near the door, if possible.",
+      "focus": "주체·높임·조건",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT16-en-ko",
+      "fromKorean": false,
+      "source": "The room isn't dirty; it's just a little noisy.",
+      "referenceDraft": "방이 더러운 건 아니고, 소음이 조금 있어요.",
+      "focus": "대조·정도·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "MT16-ko-en",
+      "fromKorean": true,
+      "source": "방이 더러운 건 아니고, 소음이 조금 있어요.",
+      "referenceDraft": "The room isn't dirty; it's just a little noisy.",
+      "focus": "대조·정도·부정",
+      "origin": "research-authored-reference-not-model-output"
+    },
+    {
+      "id": "D13-TR01",
+      "fromKorean": false,
+      "source": "Could I get this to go please?",
+      "referenceDraft": "이거 포장해 주실 수 있을까요?",
+      "focus": "Request takeaway food, not permission to leave.",
+      "origin": "D13-input-only"
+    },
+    {
+      "id": "D13-TR02",
+      "fromKorean": false,
+      "source": "I have a reservation under Kim.",
+      "referenceDraft": "Kim이라는 이름으로 예약했어요.",
+      "focus": "Identify the reservation holder, not spatial position under Kim.",
+      "origin": "D13-input-only"
+    },
+    {
+      "id": "D13-TR03",
+      "fromKorean": true,
+      "source": "포장해 주세요",
+      "referenceDraft": "To go, please.",
+      "focus": "Request takeaway, not a description of something already packed.",
+      "origin": "D13-input-only"
+    },
+    {
+      "id": "D13-TR04",
+      "fromKorean": false,
+      "source": "Does this train stop at Seoul Station?",
+      "referenceDraft": "이 열차는 서울역에 정차하나요?",
+      "focus": "Ask whether this train calls at Seoul Station; do not assert a stop.",
+      "origin": "D13-input-only"
+    },
+    {
+      "id": "D13-TR05",
+      "fromKorean": false,
+      "source": "Could I get a receipt please?",
+      "referenceDraft": "영수증을 받을 수 있을까요?",
+      "focus": "Request a receipt.",
+      "origin": "D13-input-only"
+    },
+    {
+      "id": "SUP01-en-ko",
+      "fromKorean": false,
+      "source": "The total is 18,500 won for two people, not 18,500 won each.",
+      "referenceDraft": "두 사람의 총액이 18,500원이지, 한 사람에 18,500원은 아니에요.",
+      "focus": "amount, unit and negation",
+      "origin": "follow-up-authored-reference-not-model-output"
+    },
+    {
+      "id": "SUP01-ko-en",
+      "fromKorean": true,
+      "source": "두 사람의 총액이 18,500원이지, 한 사람에 18,500원은 아니에요.",
+      "referenceDraft": "The total is 18,500 won for two people, not 18,500 won each.",
+      "focus": "amount, unit and negation",
+      "origin": "follow-up-authored-reference-not-model-output"
+    },
+    {
+      "id": "SUP02-en-ko",
+      "fromKorean": false,
+      "source": "My reservation is for November 3 at 6:30 p.m., not November 2.",
+      "referenceDraft": "예약은 11월 2일이 아니라 11월 3일 오후 6시 30분이에요.",
+      "focus": "date, time and negation",
+      "origin": "follow-up-authored-reference-not-model-output"
+    },
+    {
+      "id": "SUP02-ko-en",
+      "fromKorean": true,
+      "source": "예약은 11월 2일이 아니라 11월 3일 오후 6시 30분이에요.",
+      "referenceDraft": "My reservation is for November 3 at 6:30 p.m., not November 2.",
+      "focus": "date, time and negation",
+      "origin": "follow-up-authored-reference-not-model-output"
+    }
+  ],
+  "speech": [
+    {
+      "id": "TT01",
+      "source": "안녕하세요. 감사합니다.",
+      "focus": "짧은 문장·자연스러운 종결"
+    },
+    {
+      "id": "TT02",
+      "source": "값, 꽃, 읽다, 같이, 국물.",
+      "focus": "짧은 단어·받침·연음/음운 변동"
+    },
+    {
+      "id": "TT03",
+      "source": "꽃이 피었어요. 같이 사진을 찍을까요?",
+      "focus": "문장 안 발음·의문 억양"
+    },
+    {
+      "id": "TT04",
+      "source": "커피 한 잔하고 김밥 두 줄 주세요.",
+      "focus": "단위·고유어 수사"
+    },
+    {
+      "id": "TT05",
+      "source": "생수 2병과 빵 3개 주세요.",
+      "focus": "숫자형 입력의 두/세 처리"
+    },
+    {
+      "id": "TT06",
+      "source": "3,500원짜리 두 개라서 모두 7,000원이에요.",
+      "focus": "금액·쉼표·수량"
+    },
+    {
+      "id": "TT07",
+      "source": "예약은 6월 6일 오전 10시 30분이에요.",
+      "focus": "유월·날짜·시간 수사"
+    },
+    {
+      "id": "TT08",
+      "source": "12월 31일 밤 11시 59분에 출발해요.",
+      "focus": "날짜와 시각·단위 구분"
+    },
+    {
+      "id": "TT09",
+      "source": "서울역 3번 출구에서 150미터 직진하세요.",
+      "focus": "지명·출구·거리"
+    },
+    {
+      "id": "TT10",
+      "source": "저는 땅콩과 갑각류 알레르기가 있어요.",
+      "focus": "학습·필수 용어 명료도"
+    },
+    {
+      "id": "TT11",
+      "source": "이 음식에는 우유가 들어 있지 않나요?",
+      "focus": "부정 질문 억양"
+    },
+    {
+      "id": "TT12",
+      "source": "와이파이 비밀번호와 체크아웃 시간을 알려 주세요.",
+      "focus": "외래어·붙임"
+    },
+    {
+      "id": "TT13",
+      "source": "괜찮아요. 천천히 다시 말씀해 주시겠어요?",
+      "focus": "존댓말·느린 속도"
+    },
+    {
+      "id": "TT14",
+      "source": "내일은 비가 올 수 있으니, 우산을 챙기고 미끄러운 계단에서는 천천히 걸으세요.",
+      "focus": "긴 문장·분절·누락"
+    },
+    {
+      "id": "TT15",
+      "source": "예약한 방은 조용하지만 역에서는 조금 멀어요. 아침 식사가 포함되어 있는지도 확인하고 싶어요.",
+      "focus": "두 문장·호흡·종료"
+    },
+    {
+      "id": "TT16",
+      "source": "119에 전화해 주세요. 주소는 서울특별시 중구 세종대로예요.",
+      "focus": "긴급번호·주소의 명료도"
+    }
+  ]
+}

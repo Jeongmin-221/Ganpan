@@ -1,0 +1,39 @@
+name: traversation_model_lab
+description: "Debug-only offline translation and speech comparison lab for Traversation."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.7
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_mlkit_translation: 0.15.1
+  llamadart: 0.17.4
+  crypto: 3.0.7
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/catalog.json
+    - assets/corpus.json
+    - assets/licenses/
+    - assets/google-translate.png
+
+hooks:
+  user_defines:
+    llamadart:
+      llamadart_native_runtimes: [llama_cpp]
+      llamadart_native_backends:
+        platforms:
+          android-arm64:
+            backends: [cpu]
+            cpu_profile: compact
+          windows-x64: [cpu]
