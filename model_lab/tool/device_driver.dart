@@ -81,8 +81,22 @@ Future<void> main(List<String> args) async {
         args: {'action': 'status'},
       );
     }
-    stdout.writeln(jsonEncode(result.json));
-    if (result.json?['ok'] != true) exitCode = 1;
+    final payload = result.json;
+    final row = payload?['lastResult'];
+    if (const [
+          'translate',
+          'synthesize',
+          'speak',
+          'load',
+          'voices',
+        ].contains(args[1]) &&
+        row is Map &&
+        row['status'] != 'ok') {
+      // Command acceptance is not inference success; cancellation stays unsuccessful.
+      payload?['ok'] = false;
+    }
+    stdout.writeln(jsonEncode(payload));
+    if (payload?['ok'] != true) exitCode = 1;
   } finally {
     progress?.cancel();
     await vm.dispose();

@@ -5,8 +5,9 @@ Android 개발 전용 번역·TTS 비교 앱. 정식 Traversation과 다른 패�
 서버 설정, 사용자 데이터는 수정하지 않는다. 프로젝트 복제본이 아닌 작은 실험용 companion이다.
 
 **현재 상태 (2026-11-02):** SM-S938N / Android16 / SM8750 / RAM11.65GB에서
-ML Kit, Hy-MT2 Q4, Mozilla/Bergamot의 양방향·오프라인 번역과 Google TTS·Supertonic3의
-WAV 생성을 확인했다. TranslateGemma와 전체 공통 입력의 최종 실측은
+ML Kit, Hy-MT2 Q4, Mozilla/Bergamot, TranslateGemma의 양방향·오프라인41문장과
+Google TTS·Supertonic3의16문장 WAV 생성을 확인했다. 각5회 반복과 기능 probe를 포함해
+실제299개 journal행·36개 SHA 검증 WAV를 보존했다. 수치·출력·한계는
 [실기기 결과](../docs/ON_DEVICE_MODEL_RESULTS_2026-11-02.md)를 기준으로 한다.
 Samsung TTS는 설치됐지만 private engine 바인딩 거부로 이 폰에서 검증하지 못했다.
 Google 대체 연결을 Samsung 결과로 기록하지 않도록 차단한다. 사람의 청취·의미 평가는 별도다.

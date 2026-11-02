@@ -1,0 +1,12 @@
+{
+  "atUtc": "2026-11-02T13:01:40.528938+00:00",
+  "scope": "BatteryService current point, distinct from app sticky battery broadcast readings",
+  "values": {
+    "USB powered": "true",
+    "Max charging current": "0",
+    "status": "5",
+    "level": "100",
+    "temperature": "399"
+  },
+  "batteryTemperatureC": 39.9
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Lab PID framework logs only; raw PID and unrelated logs omitted",
+  "lines": [
+    "I TextToSpeech: com.traversation.traversation_model_lab is not allowed to bind to private engine.",
+    "I TextToSpeech: getHighestRankedPublicEngineName = com.google.android.tts",
+    "I TextToSpeech: com.traversation.traversation_model_lab is not allowed to bind to private engine.",
+    "I TextToSpeech: getHighestRankedPublicEngineName = com.google.android.tts",
+    "I TextToSpeech: com.traversation.traversation_model_lab is not allowed to bind to private engine.",
+    "I TextToSpeech: getHighestRankedPublicEngineName = com.google.android.tts",
+    "I TextToSpeech: com.traversation.traversation_model_lab is not allowed to bind to private engine.",
+    "I TextToSpeech: getHighestRankedPublicEngineName = com.google.android.tts"
+  ]
+}

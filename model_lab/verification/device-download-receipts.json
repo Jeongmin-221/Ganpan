@@ -1,0 +1,33 @@
+{
+  "hy-mt2-q4": {
+    "name": "Hy-MT2-1.8B-Q4_K_M.gguf",
+    "revision": "a0c709d9fac510f2c807aa3af52872340dc37a4a",
+    "bytes": 1133080448,
+    "sha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+    "url": "https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/resolve/a0c709d9fac510f2c807aa3af52872340dc37a4a/Hy-MT2-1.8B-Q4_K_M.gguf",
+    "verifiedAtUtc": "2026-11-02T11:04:16.767510Z",
+    "licenseAccepted": "Apache 2.0 + supplied MIT runtime notices"
+  },
+  "translategemma": {
+    "name": "translategemma-4b-it.Q4_K_M.gguf",
+    "revision": "d37868f759d2f817a43d28dd80cf9f982ffa62fd",
+    "bytes": 2489909760,
+    "sha256": "81200d03e843d2ec1ece6eeafe7d13cb6e5211e1fcd336ade55790b683a08330",
+    "url": "https://huggingface.co/mradermacher/translategemma-4b-it-GGUF/resolve/d37868f759d2f817a43d28dd80cf9f982ffa62fd/translategemma-4b-it.Q4_K_M.gguf",
+    "licenseNotice": "Gemma Terms of Use (2026-04-01) + Prohibited Use Policy; third-party quantization; MIT runtime notices",
+    "verifiedAtUtc": "2026-11-02T12:45:20.945755Z",
+    "licenseAccepted": "Gemma Terms of Use (2026-04-01) + Prohibited Use Policy; third-party quantization; MIT runtime notices"
+  },
+  "mozilla": {
+    "id": "mozilla",
+    "verifiedAtUtc": "2026-11-02T11:45:32.824071Z",
+    "manifestSha256": "f7c33adc64c4320ed046e719bfc90104112f4d369deae9af37b7a275095b548b",
+    "licenseAccepted": "MPL-2.0 + bundled third-party notices"
+  },
+  "supertonic3": {
+    "id": "supertonic3",
+    "verifiedAtUtc": "2026-11-02T12:17:01.334042Z",
+    "manifestSha256": "3dd977677217feb1a6fa3e883a56147c5a5db4144dde5c20b4823248bd02076d",
+    "licenseAccepted": "Original weights OpenRAIL-M; quantized mirror MIT file does not override weight restrictions; native binary redistribution audit pending"
+  }
+}

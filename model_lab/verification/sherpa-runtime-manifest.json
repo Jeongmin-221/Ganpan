@@ -1,0 +1,33 @@
+{
+  "package": "sherpa_onnx_android_arm64",
+  "version": "2.0.1",
+  "source": "https://github.com/k2-fsa/sherpa-onnx/tree/af2d8d81dbfa61c4cea4c568da78f3982edca005",
+  "archiveSha256": "eceb1fd5de24d07c5aa618f6fa913f3f950018e6c009b899d076ba08209d08ec",
+  "observedNativeVersion": "2.0.1",
+  "observedNativeGitSha1": "af2d8d81dbfa61c4cea4c568da78f3982edca005",
+  "modelLicense": "Original Supertonic3 OpenRAIL-M; not replaced by mirror MIT",
+  "releaseAudit": "pending; debug private research only",
+  "apkLibraries": [
+    {
+      "path": "lib/arm64-v8a/libonnxruntime.so",
+      "bytes": 22249552,
+      "compressedBytes": 22249552,
+      "sha256": "7a2fb92eb67037837c3f0e428bd732fd0d05ced0546d9e740090c07573d8249a"
+    },
+    {
+      "path": "lib/arm64-v8a/libsherpa-onnx-c-api.so",
+      "bytes": 4484952,
+      "compressedBytes": 4484952,
+      "sha256": "8523d8044fb7336b945c8662821165f782103e4200a660b0ef097f6a41230e32"
+    },
+    {
+      "path": "lib/arm64-v8a/libsherpa-onnx-cxx-api.so",
+      "bytes": 442288,
+      "compressedBytes": 442288,
+      "sha256": "8f6778ca342515ff3fe05b0aa67d65bef1612974ce98379d0256e1c185438c1c"
+    }
+  ],
+  "onnxRuntimeEmbeddedVersionString": "1.28.2",
+  "onnxRuntimeLicense": "https://github.com/microsoft/onnxruntime/blob/v1.28.2/LICENSE",
+  "versionEvidence": "Embedded ELF printable version string, not an independently called OrtGetApiBase result"
+}

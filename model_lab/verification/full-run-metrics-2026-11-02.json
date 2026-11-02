@@ -1,0 +1,163 @@
+{
+  "mlkit": {
+    "firstMs": 172.187,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 54.8838,
+    "repeatP95Ms": 65.825,
+    "observedPeakAppPssMiB": 537.6337890625,
+    "releasedAppPssMiB": 463.724609375,
+    "batteryBroadcastC": [
+      37.4,
+      37.4
+    ],
+    "thermalStatus": [
+      1
+    ],
+    "loadMs": [],
+    "verificationMs": [],
+    "inputId": "MT01-en-ko",
+    "uniqueInputs": 41,
+    "attempts": 46,
+    "firstAudioCallbackMs": null,
+    "audioSeconds": null,
+    "rtf": null
+  },
+  "mozilla": {
+    "firstMs": 232.679,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 21.0682,
+    "repeatP95Ms": 26.075,
+    "observedPeakAppPssMiB": 516.966796875,
+    "releasedAppPssMiB": 498.3115234375,
+    "batteryBroadcastC": [
+      37.4,
+      37.4
+    ],
+    "thermalStatus": [
+      1
+    ],
+    "loadMs": [
+      415.361,
+      280.116
+    ],
+    "verificationMs": [
+      1110.6,
+      1022.884
+    ],
+    "inputId": "MT01-en-ko",
+    "uniqueInputs": 41,
+    "attempts": 46,
+    "firstAudioCallbackMs": null,
+    "audioSeconds": null,
+    "rtf": null
+  },
+  "hy-mt2-q4": {
+    "firstMs": 1685.808,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 1579.9715999999999,
+    "repeatP95Ms": 1592.216,
+    "observedPeakAppPssMiB": 2246.154296875,
+    "releasedAppPssMiB": 559.20703125,
+    "batteryBroadcastC": [
+      37.4,
+      37.4
+    ],
+    "thermalStatus": [
+      1
+    ],
+    "loadMs": [
+      2196.766
+    ],
+    "verificationMs": [
+      11714.278
+    ],
+    "inputId": "MT01-en-ko",
+    "uniqueInputs": 41,
+    "attempts": 46,
+    "firstAudioCallbackMs": null,
+    "audioSeconds": null,
+    "rtf": null
+  },
+  "translategemma": {
+    "firstMs": 7628.55,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 7350.0108,
+    "repeatP95Ms": 8172.905,
+    "observedPeakAppPssMiB": 4266.833984375,
+    "releasedAppPssMiB": 447.6328125,
+    "batteryBroadcastC": [
+      37.4,
+      38.9
+    ],
+    "thermalStatus": [
+      1,
+      2
+    ],
+    "loadMs": [
+      9501.991
+    ],
+    "verificationMs": [
+      52905.232
+    ],
+    "inputId": "MT01-en-ko",
+    "uniqueInputs": 41,
+    "attempts": 46,
+    "firstAudioCallbackMs": null,
+    "audioSeconds": null,
+    "rtf": null
+  },
+  "google-tts": {
+    "firstMs": 345.708281,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 15.0662498,
+    "repeatP95Ms": 17.269218,
+    "observedPeakAppPssMiB": 452.716796875,
+    "releasedAppPssMiB": 411.951171875,
+    "batteryBroadcastC": [
+      40.1,
+      40.1
+    ],
+    "thermalStatus": [
+      2
+    ],
+    "loadMs": [
+      1386.492812
+    ],
+    "verificationMs": [
+      null
+    ],
+    "inputId": "TT01",
+    "uniqueInputs": 16,
+    "attempts": 21,
+    "firstAudioCallbackMs": 252.355,
+    "audioSeconds": 2.270625,
+    "rtf": 0.1522524771813928
+  },
+  "supertonic3": {
+    "firstMs": 1512.07,
+    "repeatWarmN": 5,
+    "repeatMeanMs": 1301.7830000000001,
+    "repeatP95Ms": 1428.892,
+    "observedPeakAppPssMiB": 710.009765625,
+    "releasedAppPssMiB": 471.73046875,
+    "batteryBroadcastC": [
+      40.1,
+      40.1
+    ],
+    "thermalStatus": [
+      2
+    ],
+    "loadMs": [
+      788.748
+    ],
+    "verificationMs": [
+      3142.987
+    ],
+    "inputId": "TT01",
+    "uniqueInputs": 16,
+    "attempts": 21,
+    "firstAudioCallbackMs": 1509.005,
+    "audioSeconds": 2.8987528344671203,
+    "rtf": 0.5216277779950718
+  }
+}

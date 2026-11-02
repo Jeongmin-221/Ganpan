@@ -1,0 +1,1500 @@
+[
+  {
+    "engine": "google-tts",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T130016Z",
+    "beforeAppPssKiB": 421517,
+    "beforeRelatedProcesses": [
+      {
+        "scope": "Google TTS shared service process",
+        "target": "com.google.android.tts",
+        "pssKiB": null
+      }
+    ],
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T13:01:01.515120+00:00",
+    "loadedAppPssKiB": 460409,
+    "loadedRelatedProcesses": [
+      {
+        "scope": "Google TTS shared service process",
+        "target": "com.google.android.tts",
+        "pssKiB": 154314
+      }
+    ],
+    "releasedAppPssKiB": 421838,
+    "releasedRelatedProcesses": [
+      {
+        "scope": "Google TTS shared service process",
+        "target": "com.google.android.tts",
+        "pssKiB": 88766
+      }
+    ],
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "google-tts-full-20261102T130016Z.json",
+    "operations": [
+      {
+        "action": "voices",
+        "rowId": "1793624421601011",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624424418107",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624426256270",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624428041072",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624429878358",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624431681082",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624433519162",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624435414117",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624437232732",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624439067127",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624440905456",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624442718662",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624444561443",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624446387439",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624448176106",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624449964054",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624451819330",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624453614847",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624455434826",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624457277800",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624459067678",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624460842557",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "hy-mt2-q4",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T125203Z",
+    "beforeAppPssKiB": 521444,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T12:54:40.538966+00:00",
+    "loadedAppPssKiB": 2273826,
+    "releasedAppPssKiB": 572628,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "hy-mt2-q4-full-20261102T125203Z.json",
+    "operations": [
+      {
+        "action": "load",
+        "rowId": "1793623928275354",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623943263929",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623946100818",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623948986996",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623952051531",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623954853561",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623957735118",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623960573954",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623962489783",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623964359856",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623967312810",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623970184499",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623973165096",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623976040731",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623978920197",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623981799206",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623984742819",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623987626601",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623991499971",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623995559060",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623998489699",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624001329214",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624005252862",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624008123266",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624011013738",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624013916442",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624016770422",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624020685299",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624024565373",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624027455198",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624030364681",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624033267977",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624036252177",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624039285368",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624042208894",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624045042622",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624048992356",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624051889673",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624054801639",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624057656689",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624060530421",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624063358296",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624066232522",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624069128262",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624071996640",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624073855184",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624077777950",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "mlkit",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T124859Z",
+    "beforeAppPssKiB": 435877,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T12:50:25.786422+00:00",
+    "loadedAppPssKiB": 532890,
+    "releasedAppPssKiB": 474854,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "mlkit-full-20261102T124859Z.json",
+    "operations": [
+      {
+        "action": "translate",
+        "rowId": "1793623743629098",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623745385904",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623747142366",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623748897071",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623750677575",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623752481752",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623754288176",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623756144413",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623757926153",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623759691913",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623761504083",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623763293600",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623765143244",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623766932047",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623768709537",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623770511541",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623772287643",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623774106488",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623775879725",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623777657639",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623779557646",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623781485774",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623783346757",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623785146030",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623786915823",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623788722253",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623790507400",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623792338800",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623794107264",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623795971478",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623797782602",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623799679718",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623801594531",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623803417356",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623805218522",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623807033982",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623808810036",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623810622141",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623812475533",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623814267786",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623816032300",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623817803149",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623819585818",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623821366395",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623823153532",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623825115152",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "mozilla",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T125028Z",
+    "beforeAppPssKiB": 483188,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T12:52:00.742294+00:00",
+    "loadedAppPssKiB": 511195,
+    "releasedAppPssKiB": 510271,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "mozilla-full-20261102T125028Z.json",
+    "operations": [
+      {
+        "action": "load",
+        "rowId": "1793623833153582",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623835933546",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623837675199",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623839602477",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623841365661",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623843326214",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623845110387",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623846895631",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623848676892",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623850499514",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623852292136",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623854118881",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623855883551",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623857675096",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623859469234",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623861251461",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623863000822",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623864821617",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623866609207",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623868377957",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623870132695",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623871930734",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623873748279",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623875617130",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623877403064",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623879194379",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623880961118",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623882728139",
+        "ok": true
+      },
+      {
+        "action": "load",
+        "rowId": "1793623884512848",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623887317246",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623889154663",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623891000611",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623892814784",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623894628376",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623896394987",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623898221616",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623900002968",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623901916341",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623903878755",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623905752589",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623907525753",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623909340283",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623911148343",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623912932279",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623914686658",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623916476519",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623918280900",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623920059038",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "speech-features",
+    "phase": "feature-probes",
+    "startedUtc": "20261102T130333Z",
+    "stopPlaybackEvidence": [
+      "AudioPlaybackConfiguration piid:208303 deviceIds:[25765] type:android.media.MediaPlayer u/pid:10457/14375 state:started attr:AudioAttributes: usage=USAGE_MEDIA content=CONTENT_TYPE_SPEECH flags=0x800 tags= bundle=null sessionId:62825 mutedState:none  FormatInfo{isSpatialized=false, channelMask=0x1, sampleRate=44100}"
+    ],
+    "stopResult": {
+      "rowId": "1793624643498669",
+      "status": "cancelled",
+      "error": "PlatformException(CANCELLED, Audio playback stopped, null, null)",
+      "scope": "Native MediaPlayer was started at 44100Hz before Stop; cancellation is expected, not a failed model inference"
+    },
+    "completedUtc": "2026-11-02T13:05:26.210728+00:00",
+    "sourceLog": "speech-features-20261102T130333Z.json",
+    "operations": [
+      {
+        "action": "voices",
+        "rowId": "1793624616326520",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624618055541",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624620588890",
+        "ok": true
+      },
+      {
+        "action": "voices",
+        "rowId": "1793624629660774",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624633446933",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624635880515",
+        "ok": true
+      },
+      {
+        "action": "voices",
+        "rowId": "1793624723755017",
+        "ok": false
+      }
+    ]
+  },
+  {
+    "engine": "supertonic3",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T130127Z",
+    "beforeAppPssKiB": 451597,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T13:02:42.711798+00:00",
+    "loadedAppPssKiB": 723204,
+    "releasedAppPssKiB": 483052,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "supertonic3-full-20261102T130127Z.json",
+    "operations": [
+      {
+        "action": "voices",
+        "rowId": "1793624491966492",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624496803188",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624499613296",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624502516950",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624505354275",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624508218148",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624511047143",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624514923187",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624517813108",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624521656433",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624524497033",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624527368336",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624530193170",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624534107710",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624536949797",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624540786787",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624545678596",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624549514676",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624552370986",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624555226620",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624558095656",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624561005417",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "supertonic3",
+    "phase": "smoke",
+    "offlineRequested": true,
+    "startedUtc": "20261102T130104Z",
+    "beforeAppPssKiB": 430650,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T13:01:24.252041+00:00",
+    "loadedAppPssKiB": 711904,
+    "releasedAppPssKiB": 483844,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "supertonic3-smoke-20261102T130104Z.json",
+    "operations": [
+      {
+        "action": "voices",
+        "rowId": "1793624469652182",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624473425525",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624476191630",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624477938852",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624479728616",
+        "ok": true
+      },
+      {
+        "action": "synthesize",
+        "rowId": "1793624482520451",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "translategemma",
+    "phase": "full",
+    "offlineRequested": true,
+    "startedUtc": "20261102T125443Z",
+    "beforeAppPssKiB": 534672,
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T13:00:13.301415+00:00",
+    "loadedAppPssKiB": 4309560,
+    "releasedAppPssKiB": 458376,
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "translategemma-full-20261102T125443Z.json",
+    "operations": [
+      {
+        "action": "load",
+        "rowId": "1793624087307411",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624151428590",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624160573898",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624168749158",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624177013432",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624185221452",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624194693137",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624204196769",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624208317303",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624212416211",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624216484451",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624220537567",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624225649510",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624230935491",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624237180841",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624243406963",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624247430878",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624253756909",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624260059288",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624265165552",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624270318858",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624276612215",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624281812681",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624285904932",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624289962260",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624294047190",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624298128414",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624306480487",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624314786543",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624324208166",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624328285996",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624332361009",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624336401487",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624340623512",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624345733888",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624349796290",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624355984657",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624361065674",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624365143401",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624370272270",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624375569399",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624381673200",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624386773944",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624391875090",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624396986051",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624400008025",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793624407252560",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "engine": "translategemma",
+    "phase": "smoke",
+    "offlineRequested": true,
+    "startedUtc": "20261102T124536Z",
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "completedUtc": "2026-11-02T12:47:16.037212+00:00",
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "sourceLog": "translategemma-smoke-20261102T124536Z.json",
+    "operations": [
+      {
+        "action": "load",
+        "rowId": "1793623540469278",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623585053037",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623593148619",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623599211501",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623606532059",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623610412767",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623618439884",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623627400510",
+        "ok": true
+      },
+      {
+        "action": "translate",
+        "rowId": "1793623630269774",
+        "ok": true
+      }
+    ]
+  }
+]

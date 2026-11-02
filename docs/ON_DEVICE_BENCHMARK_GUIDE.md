@@ -1,6 +1,32 @@
 # Traversation Model Lab 실기기 실행 안내
 
-작성일 **2026-11-02 KST**. 이번 작업은 실기기 시험의 준비 단계다. 가중치 다운로드·폰 설치·ADB·추론·청취·장시간 benchmark는 실행하지 않았다. 아래 폰/ADB 명령은 사용자가 후속 실기기 검증을 시작할 때 사용하는 절차이며 자동 실행되지 않는다. [호환성·라이선스](ON_DEVICE_MODEL_COMPATIBILITY.md)를 함께 읽는다.
+갱신일 **2026-11-02 KST**. 기존 승인 Galaxy에서 독립 Lab 설치·모델 준비·추론·오프라인 실측을 진행했다. 실제 결과는 [실기기 보고서](ON_DEVICE_MODEL_RESULTS_2026-11-02.md), 권리 범위는 [호환성](ON_DEVICE_MODEL_COMPATIBILITY.md)에 기록한다. 아래는 재현 절차이며 청취·제품 승인·장시간 시험 완료를 뜻하지 않는다.
+
+## 0. 현재 자동화 경로
+
+앱에서 후보별 조건을 확인하고 파일을 준비한다. Mozilla·TranslateGemma·Supertonic은 명시적 개인 연구 후보이며 제품 승인이 아니다. TranslateGemma는 원본 Gemma 조건 동의가 먼저 필요하다. 이미 준비한 모델만 다음 도구로 실행한다.
+
+```powershell
+Set-Location model_lab
+python tool/connect_device.py --serial APPROVED_USB_SERIAL --install
+python tool/run_device_corpus.py --serial APPROVED_USB_SERIAL --engine mozilla --phase smoke --offline --dart C:\tools\flutter\bin\cache\dart-sdk\bin\dart.exe
+# 대표 입력 성공 모델만 --phase full --repeats 5
+```
+
+connect는 APK package 검사 후 Lab만 install-r하며 결과/모델을 보존한다. runner는 명시한 승인 USB serial만 사용하고 다운로드·다른 앱 설치·데이터 삭제는 하지 않는다. authenticated debug VM service의 제한된 명령으로 **UI와 같은 controller**를 호출한다. 일반 HTTP 서버나 임의 eval은 없다. VM 인증 URL은 ignored results/connection.json에만 둔다.
+
+`--offline`은 Wi-Fi/mobile-data 원래 값을 저장·비활성화하고 `Active default network: none`을 확인한 뒤 실행한다. finally에서 모델 해제·라디오 원상 복구·UTF-8 JSONL을 보존한다. USB 디버깅 연결은 유지한다. 앱 기록의 `offlineVerified`는 null인 채 외부 세션 증거의 row ID와 연결하며 자동 점수를 만들지 않는다.
+
+지원 engine: mlkit / mozilla / hy-mt2-q4 / translategemma / google-tts / samsung-tts / supertonic3.
+대표 번역8개·TTS5개 → 전체 번역41개·TTS16개. Mozilla는 방향별로 재로드한다. 다른 엔진도 모델을 하나씩 올리고 끝나면 해제한다. 반복5회는 같은 첫 입력으로만 추가하며 mixed-length corpus 전체를 지연 순위로 평균내지 않는다. 샘플 수·APK 버전·설정·warm 상태를 함께 보관한다.
+
+Google/Samsung은 package가 설치돼 있어도 실제 서비스가 대체 연결될 수 있다. 이 기기의 Samsung은 private engine 거부로 **검증 실패**, Google 오디오를 Samsung으로 저장하지 않는다. Google의 공개 default+offline voice IDs로 확인한 범위와 public API가 Binder identity를 제공하지 않는 한계도 기록한다.
+
+Supertonic3는10화자·CPU2threads·steps8·rate1·lang ko가 기본이며 실제44.1kHz WAV를 저장한다. 공식 페이지의24kHz 설명보다 canonical 설정과 WAV 헤더를 우선한다. 앱에서 화자·느린 속도·재생·정지·내보내기를 확인하고 **생성 지연 / PCM 콜백 / 재생 총시간**을 구별한다. 동기 native 합성은 즉시 선점 중단할 수 없어 정리 완료까지 busy가 유지된다.
+
+Mozilla는 공식 WASM을 로컬 WebView에서 사용한다. app PSS에 renderer가 포함되지 않는다. `dumpsys activity services`의 Lab client 연결로 해당 renderer를 특정할 수 있을 때만 별도 PSS를 더한다. 다른 앱의 모든 WebView를 합치지 않는다. 시스템 TTS 엔진 process도 별도이며 앱 PSS를 모델 전체 RAM으로 표시하지 않는다.
+
+아래는 기본 수동 재현 절차다. 과거 ‘이번에 실행하지 않음’ 표시는 초기 f543b0f 준비 체크포인트 당시 상태이며 현재 수행 여부는 위 결과 보고서를 따른다.
 
 ## 1. 빌드와 설치
 
@@ -9,12 +35,12 @@
 ```powershell
 Set-Location model_lab
 flutter pub get
-dart analyze --fatal-infos --format machine lib test
-flutter test --no-pub test/lab_safety_test.dart test/translation_adapter_test.dart test/lab_ui_test.dart
+dart analyze --fatal-infos --format machine lib test tool/device_driver.dart
+flutter test --no-pub test/lab_safety_test.dart test/bundle_store_test.dart test/lab_ui_test.dart
 flutter build apk --debug --target-platform android-arm64 --no-pub
 ```
 
-APK는 `model_lab/build/app/outputs/flutter-apk/app-debug.apk`다. 실제 시험을 시작할 때 휴대폰에서 이 APK를 직접 설치하거나, PC 디버깅이 필요하면 USB 디버깅을 켜고 PC RSA 지문을 사용자가 승인한다. 다음 ADB 명령은 **이번 작업에서 실행하지 않았다**. 예시 serial을 그대로 사용하지 않는다.
+APK는 `model_lab/build/app/outputs/flutter-apk/app-debug.apk`다. 이미 승인·연결된 기기만 사용한다. 다음 수동 명령에서도 예시 serial을 그대로 사용하지 않는다.
 
 ```powershell
 # 후속 실기기 검증 단계에서만 실행
@@ -54,7 +80,7 @@ adb -s ACTUAL_SERIAL shell am start -n com.traversation.traversation_model_lab/.
 | 크기 | **1,133,080,448 B** (약 1.133GB / 1.055GiB) |
 | SHA-256 | `dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699` |
 | URL | [고정 공식 파일](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/resolve/a0c709d9fac510f2c807aa3af52872340dc37a4a/Hy-MT2-1.8B-Q4_K_M.gguf) |
-| 고지 | [Apache 2.0 원문](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/a0c709d9fac510f2c807aa3af52872340dc37a4a/LICENSE), MIT runtime 및 CPU/vendor 고지를 앱 라이선스 화면에 포함 |
+| 고지 | [Apache 2.0 원문](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/a0c709d9fac510f2c807aa3af52872340dc37a4a/LICENSE.txt), MIT runtime 및 CPU/vendor 고지를 앱 라이선스 화면에 포함 |
 
 1. **Hy-MT2 1.8B Q4_K_M** 선택. 크기·조건을 확인하고 다운로드 동의 버튼을 누른다. 앱 저장 공간이 모델+256MiB(**1,401,515,904 B**)보다 작으면 네트워크 요청 전에 거부한다. 실제 안정적인 폰 사용을 위해 OS/다른 앱의 여유 공간도 남긴다.
 2. 다운로드 진행률은 수신 bytes다. 100% 뒤 SHA 검증까지 기다린다. 중단/통신 실패 시 `.part`를 지우며 재개 기능은 없다. 재시도는 처음부터다. 동일한 모델을 여러 개 받지 않는다.

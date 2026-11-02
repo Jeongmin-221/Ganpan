@@ -1,0 +1,13 @@
+{
+  "atUtc": "2026-11-02T12:51:14.000294+00:00",
+  "scope": "Lab-associated renderer verified by ServiceRecord packageName and client AppBindRecord, not other apps WebViews",
+  "rendererPid": "16120",
+  "associationLines": [
+    "packageName=com.traversation.traversation_model_lab",
+    "app=ProcessRecord{9780f7 16120:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a457i849}",
+    "* Client AppBindRecord{b7509c1 ProcessRecord{191289d 14375:com.traversation.traversation_model_lab/u0a457}}"
+  ],
+  "appPssKiB": 515674,
+  "rendererPssKiB": 366853,
+  "sumObservedPssKiB": 882527
+}

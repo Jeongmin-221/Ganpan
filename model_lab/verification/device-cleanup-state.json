@@ -1,0 +1,14 @@
+{
+  "atUtc": "2026-11-02T13:13:16.479730+00:00",
+  "engineResourcesReleased": true,
+  "historyCountRetained": 299,
+  "radioSettingsRestored": {
+    "wifi_on": "1",
+    "mobile_data": "1"
+  },
+  "observedReleasedAppPssKiB": 414203,
+  "finalApkSha256": "47c9421273ed7e6c4d0155b58e6e06e4caddbbc37c8a750933204e8202465275",
+  "screenAction": "Home key; window-scoped keep-screen-on no longer keeps foreground awake",
+  "scope": "No app data deleted or other app package changed",
+  "latestLabVmForwardRemoved": true
+}

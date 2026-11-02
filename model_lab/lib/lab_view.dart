@@ -612,6 +612,9 @@ class _ModelLabViewState extends State<ModelLabView> {
             r['fromKorean'] == cohort['fromKorean'] &&
             r['runtime'] == cohort['runtime'] &&
             r['modelRevision'] == cohort['modelRevision'] &&
+            r['buildMode'] == cohort['buildMode'] &&
+            r['warmScope'] == cohort['warmScope'] &&
+            jsonEncode(r['device']) == jsonEncode(cohort['device']) &&
             jsonEncode(r['parameters']) == jsonEncode(cohort['parameters']),
       ),
     );

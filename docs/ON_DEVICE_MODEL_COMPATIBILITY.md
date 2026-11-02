@@ -1,6 +1,28 @@
 # Traversation 온디바이스 모델 도입 가능성
 
-확인일 **2026-11-02 KST**. [기존 조사](TRANSLATION_TTS_MODEL_RESEARCH.md)의 11개 번역 / 12개 TTS 비교 항목을 모두 재검토했다. 원본 가중치와 실제 배포본을 구별하며, **Android APK 빌드 성공은 모델 로딩·추론 성공을 뜻하지 않는다.** 이번 세션의 가중치 다운로드, 휴대폰 설치, ADB, 추론, 청취, 장시간 시험은 모두 **NOT RUN**이다.
+확인일 **2026-11-02 KST**. [기존 조사](TRANSLATION_TTS_MODEL_RESEARCH.md)의 11개 번역 / 12개 TTS를 재검토한 뒤 독립 Model Lab의 실제 Android 실행을 진행했다. **현재의 실행 수치·출력·오류는 [실기기 결과 보고서](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)가 기준**이다. APK 빌드와 실제 추론을 구별하며 청취·장시간 시험·제품 승인까지 완료했다고 보지 않는다.
+
+## 0. 실기기 통합 이후의 현재 상태
+
+SM-S938N / Android16 / SM8750 / arm64-v8a / RAM11,654,467,584B. 기존 승인 USB 기기에서 Lab만 설치했다. 모델은 동시에 올리지 않고 해제 후 다음 모델을 실행했다.
+
+| 대상 | 실제 실행 경로·결과 | 다운로드 / 모델 설치 | 현재 권리 범위 |
+| --- | --- | --- | --- |
+| ML Kit | 양방향·오프라인 SDK 번역 성공, D13 포장/예약/계산서 오역 재현 | KO/EN 팩 SDK 관리, 실제 팩 합 미측정 | PASS, SDK/출처·개인정보 조건 유지 |
+| Hy-MT2 | 공식 pinned Q4, llama.cpp CPU 실제 load·양방향·오프라인 reload·해제 성공 | 1,133,080,448B / 같은 크기+receipt | PASS, Apache2.0 + MIT/vendor 고지. 품질 합격과 별개 |
+| Mozilla | 공식 Android base-memory + 공식 WASM3.0/v0.6.0을 로컬 WebView CPU에서 실행, 양방향·오프라인 성공 | 전체80,326,631B / 110,972,091B | CONDITIONAL 개인 연구. MPL 원문·covered source/bridge 제공 경로 포함, 출시용 전체 고지 검토 필요 |
+| TranslateGemma | 동의 완료 후 pinned 제3자 Q4·전용 template로 실제 load·양방향·오프라인41문장·해제 성공 | 2,489,909,760B / 같은 크기+receipt | CONDITIONAL 개인 연구. Gemma 계약·금지 용도 정책·Notice 적용 |
+| Google TTS | 실제 offline KO voice·WAV 생성. 공개 default/voice ID 근거와 Binder 확인 한계를 기록 | Lab에 엔진·팩 재배포 없음, 설치 팩 용량 미측정 | PASS 설치 서비스 호출 범위. 음원 제품 재배포 권리 별도 |
+| Samsung TTS | 설치 확인. private engine 접근 거부와 Google 대체 연결을 발견하여 차단, Samsung 합성 성공으로 세지 않음 | 재배포 없음 | 서비스 호출의 권리와 이 기기의 접근 실패를 구별 |
+| Supertonic3 | sherpa_onnx2.0.1 ARM64 CPU 내장, 실제 load·44.1kHz WAV 성공 | 직접7파일145,295,768B / 같은 크기. native 별도27.18MB | CONDITIONAL 개인 연구. 원본 OpenRAIL-M과 Apache/MIT runtime 권리를 구별, native 전체 제품 audit 미완료 |
+
+Mozilla native NDK 경로는 이 Windows 환경의 CMake가 compiler 식별 후 fail-fast(-1073740791)하여 채택하지 않았다. 엔진을 재작성하지 않고 공식 WASM을 최소 Platform Channel/WebView bridge로 연결했다. WebView156.0.8078.47에서 실제 동작했고 renderer 메모리는 앱 PSS와 별도다. [bundle pin](../model_lab/assets/mozilla-bundle.json)에 공식 source/glue revision·파일 SHA를 보존했다.
+
+Supertonic의 maintainer mirror7파일은 공식 sherpa 배포 압축본 SHA `82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427`을 받아 모두 byte-identical임을 확인했다. 압축본128,774,318B와 직접 다운로드145,295,768B는 서로 다른 전송 형식이다. 안내 페이지24kHz와 달리 **canonical tts.json과 실제 native/WAV는44100Hz**이다. mirror의 MIT 파일로 원본 가중치 OpenRAIL-M을 덮어쓰지 않는다.
+
+`CONDITIONAL` 전체를 활성화하지 않는다. catalog의 명시적 `researchOnly:true`와 구현이 모두 있는 Mozilla·TranslateGemma·Supertonic만 개인 실험을 허용하고 다운로드 전 해당 조건을 확인한다. BLOCKED/UNKNOWN 및 나머지 미구현 후보는 비활성이다. 정식 Traversation의 기본 엔진·의존성은 바꾸지 않았다.
+
+**아래 1절 이후는 초기 체크포인트 f543b0f 당시의 23개 후보 검토 기록이다.** 그 안의 NOT RUN·미구현·추정 RAM·구형 APK 크기는 당시 상태이며 위 현재 상태와 실기기 보고서로 갱신된다. 변경하지 않은 후보의 계약 검토 근거로 보존한다.
 
 ## 1. 판정과 증거 수준
 
@@ -33,7 +55,7 @@ MB/GB는 10진, MiB/GiB는 2진. 아래 ‘원본’은 선택한 본체 파일�
 | OPUS-MT KO→EN, Marian | **312,087,009 B**. INT8 약 78MB 추정. SPM·vocab·config·runtime 추가 | 한 방향 추정 0.25–0.7GiB | 위와 같은 이식 부담; **미구현** | **CONDITIONAL**, [Apache 2.0](https://huggingface.co/Helsinki-NLP/opus-mt-ko-en). EN→KO와 라이선스 동일하다고 가정하지 않음 |
 | Mozilla/Bergamot base-memory, 엔진+모델 | 두 방향 model/lex/vocab gzip 합 **75,265,938 B**. 압축 해제 모델 본체 합 **87,827,574 B**에 사전/vocab·native 추가. 전체 해제량 ? | 한 방향 추정 0.15–0.6GiB | 공식 registry **Release Android** 및 과거 ARM NDK workflow. 유지되는 Flutter Android 바이너리 전체 묶음 미선정; **미구현**, registry manifest만 준비 | **CONDITIONAL**, [Mozilla 현재 소스](https://github.com/mozilla/translations), [Bergamot MPL-2.0](https://github.com/browsermt/bergamot-translator/blob/main/LICENSE). covered 파일의 소스·수정본 제공/고지. 앱 전체를 자동 MPL로 바꾼다는 뜻 아님 |
 | HY-MT1.5 1.8B, 번역 LLM | BF16 **4,077,072,784 B** / 공식 Q4 약 1.133GB. 파일이 있어도 이 작업에 설치하지 않음 | Q4 추정 1.7–3GiB | 공식 모바일 demo는 **1.5** 사례. 2의 실측으로 전용하지 않음; **미구현** | **BLOCKED**, [Tencent 1.5 License](https://huggingface.co/tencent/HY-MT1.5-1.8B/blob/main/License.txt)의 한국·EU·UK 제외. 한국에서 개인 실험도 임의 허용하지 않음 |
-| **Hy-MT2 1.8B Q4_K_M**, 번역 LLM | BF16 **4,077,072,784 B** / 공식 GGUF **1,133,080,448 B**. tokenizer와 chat template는 GGUF 내부; 외부 tokenizer 불필요. 압축 안 함, 모델 설치 크기=파일 크기+작은 receipt | Q4 추정 1.7–3GiB; 실제 PSS 미측정 | 최신 고정 llama.cpp의 Hunyuan Dense 지원 코드·ARM64 CPU 라이브러리 검사 및 APK 컴파일. **코드 준비**, 실제 파일 로드·번역 미실행 | **PASS**, [공식 GGUF LICENSE](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/a0c709d9fac510f2c807aa3af52872340dc37a4a/LICENSE) **Apache 2.0**, MIT 엔진+vendor 고지 포함. 1.5 계약과 구별 |
+| **Hy-MT2 1.8B Q4_K_M**, 번역 LLM | BF16 **4,077,072,784 B** / 공식 GGUF **1,133,080,448 B**. tokenizer와 chat template는 GGUF 내부; 외부 tokenizer 불필요. 압축 안 함, 모델 설치 크기=파일 크기+작은 receipt | Q4 추정 1.7–3GiB; 실제 PSS 미측정 | 최신 고정 llama.cpp의 Hunyuan Dense 지원 코드·ARM64 CPU 라이브러리 검사 및 APK 컴파일. **코드 준비**, 실제 파일 로드·번역 미실행 | **PASS**, [공식 GGUF LICENSE](https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/blob/a0c709d9fac510f2c807aa3af52872340dc37a4a/LICENSE.txt) **Apache 2.0**, MIT 엔진+vendor 고지 포함. 1.5 계약과 구별 |
 | Tiny Aya Water 3.35B, 범용 다국어 LLM | BF16 **6,698,488,528 B**. Q4 약 1.67GB는 산술 하한, 채택 파일 아님 | Q4 추정 2.5–4GiB | 해당 Android 양자화·런타임 미확정; **미구현** | **BLOCKED**, [CC BY-NC 4.0 + AUP](https://huggingface.co/CohereLabs/tiny-aya-water). 상업 후보 제외 |
 
 Mozilla registry의 base URL, 두 방향의 정확한 각 파일 경로·모델 해제 SHA는 `model_lab/assets/revalidation.json`의 `mozilla.pairs`에 있다. [공식 registry](https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/db/models.json)의 생성 시각도 보관했다. 미해결 runtime을 우회해 다운로드 기능만 활성화하지 않았다. 이전 [ARM workflow](https://github.com/browsermt/bergamot-translator/blob/main/.github/workflows/arm.yml)가 존재하는 것과 최신 모델의 Android 호출 검증은 다른 증거다.

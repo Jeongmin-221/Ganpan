@@ -1,8 +1,8 @@
 # Traversation — 온디바이스 번역 및 TTS 모델 종합 조사
 
-조사·확인일: **2026-11-02 KST**. **1–11절은 최초의 조사 전용 보고서를 보존한 내용**이다. 후속 기술 검증·개발 전용 Model Lab 구현 결과와 최초 조사 이후의 차이는 **12절** 및 [호환성 보고서](ON_DEVICE_MODEL_COMPATIBILITY.md), [실기기 안내](ON_DEVICE_BENCHMARK_GUIDE.md)에 기록했다. 모바일 추론·청취·성능 실측은 후속 작업에서도 NOT RUN이다.
+조사·확인일: **2026-11-02 KST**. **1–11절은 최초 조사, 12절은 초기 코드/빌드 체크포인트를 보존한 기록**이다. 현재의 실제 Android 통합·출력·성능은 **13절**과 [실기기 결과](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)에 기록한다. [호환성](ON_DEVICE_MODEL_COMPATIBILITY.md), [재현 안내](ON_DEVICE_BENCHMARK_GUIDE.md)도 함께 갱신했다. 과거 NOT RUN 표시는 해당 체크포인트 당시 상태다.
 
-**상태 표기:** `확인`은 공개 자료 또는 코드에서 확인, `제공자 보고`는 제작자 평가, `추정`은 실험 예산 수립용 계산, `미확인`은 근거 부족이다. **이번 작업의 모바일 추론·청취·벤치마크는 모두 NOT RUN**이다. 기존 저장소 실측은 날짜·기기와 함께 별도 인용한다. 공개 자료 조사로 모든 최신 모델을 망라했다고 보장하지 않는다.
+**상태 표기:** `확인`은 공개 자료 또는 코드에서 확인, `제공자 보고`는 제작자 평가, `추정`은 실험 예산 수립용 계산, `미확인`은 근거 부족이다. **실제 출력/시간은13절 이후 기기 기록만 근거로 삼고, 청취·장시간 시험·종합 품질 판정은 미완료**다. 기존 저장소 실측은 날짜·기기와 함께 별도 인용한다.
 
 ## 1. Executive Summary
 
@@ -625,3 +625,26 @@ TTS·모바일:
 - 실제 순간 peak RAM/들리는 첫 소리/SoC 온도/mWh는 null. 표본 PSS 최대와 배터리 온도를 각각 정확한 이름으로 기록한다. 시스템 TTS 메모리는 별도 process이므로 앱 PSS만으로 비교하지 않는다.
 
 평가 비중은 번역35/30/15/10/10, TTS30/25/15/15/15로 반영했지만 실측 전 임의 점수·종합 순위를 만들지 않았다. 최종 권고는 **ML Kit+설치된 시스템 TTS를 가벼운 baseline, Hy-MT2 Q4를 선택형 고급 첫 실험**으로 유지한다. 이는 채택/품질 합격 판정이 아니다. 다음 단계는 [실기기 안내](ON_DEVICE_BENCHMARK_GUIDE.md)에 따라 사용자가 모델 준비·폰 시험을 시작하는 것이다.
+
+
+## 13. Model Lab 아이콘·실제 Android 이식 및 실험 — 2026-11-02
+
+사용자가 허용한 기존 승인 Galaxy 한 대에서 독립 Model Lab만 설치했다. 기기는 **SM-S938N / Android16 / SDK36 / SM8750 / arm64-v8a / RAM11,654,467,584B**다. 정상 앱·서버·3D Tower Defense 및 기존 미커밋 변경은 보존했다.
+
+먼저 청록 배경·단일 말풍선·교환 화살표의 원본 아이콘을 직접 제작하고 1024PNG/SVG, adaptive/round/monochrome/mipmap에 적용했다. 작은 크기와 round/themed mask를 검토하고 APK 참조를 확인한 **아이콘 전용 로컬 커밋0d9bab3**을 남긴 후 모델 작업으로 진행했다. 원본은 `model_lab/design/launcher/`에 있다.
+
+| 모델 | 이번에 확보한 실제 증거 |
+| --- | --- |
+| ML Kit | 언어팩 준비, KO↔EN 실제 번역·오프라인 성공. D13 포장·예약자·계산서 오역 재현 |
+| Hy-MT2 Q4 | 공식 pin1.133GB 다운로드·SHA, hunyuan-dense/template 확인, CPU 실제 추론·오프라인 reload·메모리 해제 |
+| Mozilla/Bergamot | 공식 Android 모델과 공식 WASM3.0/v0.6.0을 로컬 WebView로 연결. 두 방향 실제 출력·오프라인·해제 성공. 전체 다운로드80.33MB / 설치110.97MB |
+| TranslateGemma Q4 | 사용자가 Gemma 동의 완료·실험 승인을 확인한 뒤 제3자 pin2.490GB 다운로드·SHA, gemma3/template 확인, 언어 코드 기반 KO↔EN 대표8문장과 공통41문장 오프라인 성공 |
+| Google TTS | 설치된 KO offline voice, 실제 WAV·지연·RTF 기록. public default/Google voice IDs 근거와 Binder 확인 한계 구분 |
+| Samsung TTS | 패키지는 설치됐지만 private engine 접근 거부 후 Google fallback을 발견. 차단하고 Samsung 음성 성공으로 집계하지 않음 |
+| Supertonic3 INT8 | 공식 sherpa 압축본과 mirror7파일 byte-identical 확인. sherpa_onnx2.0.1 CPU 내장·실제10화자 조회·WAV 생성. 실제 샘플레이트44100Hz |
+
+Mozilla native NDK 시도는 이 환경의 CMake fail-fast(-1073740791)로 중단하고, 기존 공식 WASM으로 실행 경로를 바꿨다. 추론 엔진을 새로 만들거나 모델을 대체하지 않았다. Mozilla source/glue pin·MPL 원문·우리 bridge 전체 소스 경로를 고지했다. WebView renderer는 앱 PSS와 별도다.
+
+Supertonic의 안내 페이지24kHz와 실제 canonical tts.json/native/WAV44100Hz 차이를 확인했다. 모델 교체 없이44100Hz 검증으로 정정했다. 원본 가중치 OpenRAIL-M과 sample code MIT/runtime Apache를 구별한다. runtime27.18MB는 모델145.30MB에 별도이며 전체 모델 가중치는 APK/Git에 없다.
+
+4개 번역 모델의 공통41입력·Google/Supertonic의16TTS와 각5회 반복을 완료했다. 실제299개 journal행·36개 SHA 검증 WAV를 보존했다. 수치·출력·세션별 네트워크 증거와 미해결 항목은 **[실기기 결과 보고서](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)**를 따른다. 앱 JSONL의 평가/점수는 null을 유지하며 사람이 기록 탭에서 의미·발음·자연스러움·중대 오류를 입력할 수 있다. 1–12절의 초기 추천을 이번 실험의 종합 우승 판정으로 읽지 않는다. 특히 경량 모델의 여행 표현 오역, LLM의 수초 지연·RAM 부담, 시스템 TTS 접근 차이를 실제 출력과 함께 검토해야 한다.

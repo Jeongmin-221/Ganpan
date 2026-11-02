@@ -1,5 +1,5 @@
-APK SHA256: e40c9b7c670ec977d9e87dad2f058540bd1c65ced4f04e422f4adef567c4a24c
-Scope: local ELF dynamic dependencies, not loaded on Android
+APK SHA256: 47c9421273ed7e6c4d0155b58e6e06e4caddbbc37c8a750933204e8202465275
+Scope: static ELF dependencies; separate device journal records actual loading/inference
 
 lib/arm64-v8a/libggml-base.so
 0x0000000000000001 (NEEDED)       Shared library: [libm.so]
@@ -47,6 +47,29 @@ lib/arm64-v8a/libmtmd.so
 0x0000000000000001 (NEEDED)       Shared library: [libllama.so]
 0x0000000000000001 (NEEDED)       Shared library: [libggml.so]
 0x0000000000000001 (NEEDED)       Shared library: [libggml-base.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libonnxruntime.so
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libsherpa-onnx-c-api.so
+0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]
+0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+0x0000000000000001 (NEEDED)       Shared library: [libonnxruntime.so]
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+lib/arm64-v8a/libsherpa-onnx-cxx-api.so
+0x0000000000000001 (NEEDED)       Shared library: [libsherpa-onnx-c-api.so]
+0x0000000000000001 (NEEDED)       Shared library: [libandroid.so]
+0x0000000000000001 (NEEDED)       Shared library: [liblog.so]
+0x0000000000000001 (NEEDED)       Shared library: [libonnxruntime.so]
 0x0000000000000001 (NEEDED)       Shared library: [libm.so]
 0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
 0x0000000000000001 (NEEDED)       Shared library: [libc.so]
