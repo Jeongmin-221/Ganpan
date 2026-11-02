@@ -27,8 +27,15 @@ class Candidate {
   String get licenseStatus => data['licenseStatus'] as String;
   String get implementation => data['implementation'] as String;
   bool get enabled =>
-      licenseStatus == 'PASS' &&
-      const ['sdk', 'llama', 'system'].contains(implementation);
+      (licenseStatus == 'PASS' ||
+          (licenseStatus == 'CONDITIONAL' && data['researchOnly'] == true)) &&
+      const [
+        'sdk',
+        'llama',
+        'system',
+        'wasm',
+        'supertonic',
+      ].contains(implementation);
   Artifact? get artifact =>
       data['file'] == null ? null : Artifact(Json.from(data['file'] as Map));
 }

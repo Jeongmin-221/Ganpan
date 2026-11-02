@@ -3,6 +3,31 @@ Traversation Model Lab - development build, verified 2026-11-02
 This companion is not a production distribution. It uses a separate Android
 application ID and does not change Traversation's production dependencies.
 
+Mozilla/Bergamot private research integration:
+Official Wasm 3.0 / v0.6.0, SHA-256
+a3a89d9ad0a4ed8f27bf3e403701b23f5709816f6376438503f2fa5b0182c2dc.
+MPL-2.0 text is in Mozilla-MPL-2.0.txt. Unmodified runtime source:
+https://github.com/mozilla/translations/tree/1de4a085d3a7afb625c51a60aabb5ad298e4059f
+Unmodified JavaScript loader source (MPL-2.0):
+https://github.com/mozilla-firefox/firefox/blob/48d55cf7ec80093903e2ef7f58b61a84a22ef716/toolkit/components/translations/bergamot-translator/bergamot-translator.js
+Our local bridge source: assets/bergamot/lab.js (MPL-2.0).
+The optional runtime/models are downloaded directly from their official source;
+they are not bundled in this APK. Any product redistribution must preserve
+covered source availability, notices and the selected engine's third-party
+licenses. Model data registry: https://github.com/mozilla/translations
+
+Supertonic 3 private research integration:
+Original weights are OpenRAIL-M, supplied as Supertonic-OpenRAIL-M.txt.
+The MIT file in a converted mirror does not override original model restrictions.
+Audio is AI generated. Respect the use restrictions, including disclosure of
+machine generation and restrictions on impersonation and harmful use.
+No reference-voice cloning or reference-audio upload is implemented.
+sherpa_onnx 2.0.1 Dart/runtime code is Apache-2.0; its package notices are
+collected in LicenseRegistry. ONNX Runtime is a separate dependency. Product
+redistribution requires its complete notices and native dependency audit.
+This model's CONDITIONAL research-only status is not commercial approval.
+https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.1
+
 Hy-MT2-1.8B-Q4_K_M.gguf:
 Copyright (C) 2026 Tencent. Apache License 2.0.
 The original license is supplied as Hy-MT2-Apache-2.0.txt. The file is not
@@ -52,4 +77,6 @@ Flutter and Dart package dependencies:
 Their notices are collected in Flutter's LicenseRegistry and shown alongside
 this notice in the app's licenses page. The dependency list is pinned in
 pubspec.lock. A model license is not a license for an unrelated voice or G2P
-dependency. Conditional/unknown model bundles are not embedded or downloaded.
+dependency. Unknown/blocked candidates remain disabled. Explicitly marked conditional research candidates may be downloaded only after their own license confirmation in this debug Lab; no model weights are embedded.
+
+TranslateGemma 4B Q4: third-party quantization by mradermacher, pinned revision d37868f759d2f817a43d28dd80cf9f982ffa62fd. Original Google TranslateGemma weights and their derivatives remain governed by Gemma Terms of Use and Prohibited Use Policy. See Gemma-Terms.txt, Gemma-Prohibited-Use-Policy.txt and Gemma-Notice.txt. No weights are bundled in this APK.

@@ -37,7 +37,7 @@ void main() {
             .map((v) => Json.from(v as Map))
             .toList()
         ..device = {'model': 'UI fixture · no device', 'android': 'NOT RUN'}
-        ..selectedTranslation = 'mozilla'
+        ..selectedTranslation = 'hyperclova'
         ..initialized = true;
       await tester.runAsync(() async {
         final bytes = await File(

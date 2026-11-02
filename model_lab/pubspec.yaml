@@ -1,7 +1,7 @@
 name: traversation_model_lab
 description: "Debug-only offline translation and speech comparison lab for Traversation."
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: ^3.13.7
@@ -12,9 +12,11 @@ dependencies:
   google_mlkit_translation: 0.15.1
   llamadart: 0.17.4
   crypto: 3.0.7
+  sherpa_onnx: 2.0.1
   url_launcher: ^6.3.3
 
 dev_dependencies:
+  vm_service: 15.4.0
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
@@ -24,6 +26,9 @@ flutter:
   assets:
     - assets/catalog.json
     - assets/corpus.json
+    - assets/mozilla-bundle.json
+    - assets/supertonic-bundle.json
+    - assets/bergamot/
     - assets/licenses/
     - assets/google-translate.png
 

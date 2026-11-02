@@ -8,6 +8,8 @@ import 'package:flutter/services.dart';
 import 'lab_types.dart';
 import 'model_store.dart';
 import 'translation_adapters.dart';
+import 'mozilla_adapter.dart';
+import 'supertonic_adapter.dart';
 
 class LabController extends ChangeNotifier {
   List<Candidate> candidates = [];
@@ -16,7 +18,13 @@ class LabController extends ChangeNotifier {
   ModelStore? models;
   ResultJournal? journal;
   final mlkit = MlKitLabEngine();
-  final hy = HyMt2LabEngine();
+  final hy = GgufLabEngine(GgufFamily.hyMt2);
+  final gemma = GgufLabEngine(GgufFamily.translateGemma);
+  bool gemmaPresent = false;
+  MozillaLabEngine? mozilla;
+  bool mozillaPresent = false;
+  SupertonicLabEngine? supertonic;
+  bool supertonicPresent = false;
   String selectedTranslation = 'mlkit', selectedSpeech = 'google-tts';
   String status = '휴대폰 실행·품질 검증 전입니다.', preview = '';
   String? voice, latestAudio;
@@ -72,13 +80,36 @@ class LabController extends ChangeNotifier {
         Directory('${root.path}/models'),
         () async => (await LabNative.call('storage'))['freeBytes'] as int,
       );
+      mozilla = MozillaLabEngine(
+        Directory('${root.path}/bundles/mozilla'),
+        Json.from(
+          jsonDecode(await rootBundle.loadString('assets/mozilla-bundle.json'))
+              as Map,
+        ),
+        () async => (await LabNative.call('storage'))['freeBytes'] as int,
+      );
+      mozillaPresent = await mozilla!.store.present();
+      supertonic = SupertonicLabEngine(
+        Directory('${root.path}/bundles/supertonic3'),
+        Json.from(
+          jsonDecode(
+            await rootBundle.loadString('assets/supertonic-bundle.json'),
+          ) as Map,
+        ),
+        () async => (await LabNative.call('storage'))['freeBytes'] as int,
+      );
+      supertonicPresent = await supertonic!.store.present();
       // A corrupt/truncated managed file must still be deletable in the UI.
       modelPresent = await models!.file(_hyArtifact).exists();
+      gemmaPresent = await models!.file(_gemmaArtifact).exists();
       mlPrepared = await mlkit.prepared();
       engines = ((await LabNative.call('engines'))['engines'] as List)
           .map((r) => Json.from(r as Map))
           .toList();
       initialized = true;
+      status = history.isEmpty
+          ? '기기 준비 완료 · 모델과 문장을 선택하세요.'
+          : '실제 실행 기록 ${history.length}개를 불러왔습니다. 품질 평가는 별도입니다.';
     } catch (error) {
       status = '초기화 실패: $error';
     }
@@ -89,10 +120,16 @@ class LabController extends ChangeNotifier {
   Artifact get _hyArtifact =>
       candidates.firstWhere((c) => c.id == 'hy-mt2-q4').artifact!;
 
+  Artifact get _gemmaArtifact =>
+      candidates.firstWhere((c) => c.id == 'translategemma').artifact!;
+
   Future<void> selectTranslation(String id) async {
     if (busy) return;
     await perform('이전 번역 엔진 해제', () async {
       await hy.unload();
+      await gemma.unload();
+      await mozilla?.unload();
+      await supertonic?.unload();
       await mlkit.unload();
       await LabNative.call('releaseSpeech');
       voices = [];
@@ -110,7 +147,7 @@ class LabController extends ChangeNotifier {
   Future<void> selectSpeech(String id) async {
     if (busy) return;
     await perform('음성 엔진 변경', () async {
-      await LabNative.call('releaseSpeech');
+      await _unloadAll();
       selectedSpeech = id;
       voices = [];
       voice = null;
@@ -157,7 +194,26 @@ class LabController extends ChangeNotifier {
       mlPrepared = await mlkit.prepared();
       status =
           '언어팩 준비 완료 (${watch.elapsedMilliseconds} ms). 내부 모델 로딩 시간과는 다릅니다.';
-    } else {
+    } else if (translator.id == 'mozilla') {
+      await mozilla!.store.download((value) {
+        downloadProgress = value;
+        status = 'Mozilla 번들 다운로드·검증 ${(value * 100).toStringAsFixed(1)}%';
+        refresh();
+      });
+      mozillaPresent = await mozilla!.store.present();
+      status = 'Mozilla 번들 무결성 확인 완료. 현재 방향의 모델을 별도로 로드하세요.';
+    } else if (translator.id == 'translategemma') {
+      if (gemma.loaded) {
+        throw StateError('Release TranslateGemma before preparing files');
+      }
+      await models!.download(_gemmaArtifact, (value) {
+        downloadProgress = value;
+        status = 'TranslateGemma 다운로드 ${(value * 100).toStringAsFixed(1)}%';
+        refresh();
+      });
+      gemmaPresent = await models!.exists(_gemmaArtifact);
+      status = 'TranslateGemma 크기·SHA 검증 완료. 로드와 추론은 별도입니다.';
+    } else if (translator.id == 'hy-mt2-q4') {
       if (hyLoaded) throw StateError('메모리 해제 후 파일을 준비해 주세요.');
       await models!.download(_hyArtifact, (value) {
         downloadProgress = value;
@@ -166,46 +222,99 @@ class LabController extends ChangeNotifier {
       });
       modelPresent = await models!.exists(_hyArtifact);
       status = '파일 크기·SHA-256 검사 완료. 모델 실행은 아직 하지 않았습니다.';
+    } else {
+      throw StateError('No approved installer for this candidate');
     }
   });
-  Future<void> loadHy() => perform('Hy-MT2 모델 로딩', () async {
-    if (selectedTranslation != 'hy-mt2-q4' || !translator.enabled) {
-      throw StateError('Select the approved Hy-MT2 model.');
-    }
-    if (hyLoaded) {
-      status = '모델이 이미 메모리에 있습니다.';
-      return;
-    }
-    if (!device['abis'].toString().contains('arm64-v8a')) {
-      throw StateError('ARM64 Android device required.');
-    }
-    final row = _record('model-load', 'hy-mt2-q4', '', 'load');
-    await _measure(row, () async {
-      final watch = Stopwatch()..start();
-      await models!.verify(_hyArtifact);
-      _verifyMs = watch.elapsedMicroseconds / 1000;
-      if (_cancelled) throw StateError('Cancelled before loading');
-      watch.reset();
-      await hy.load(models!.file(_hyArtifact).path);
-      _modelLoadMs = watch.elapsedMicroseconds / 1000;
-      if (_cancelled) {
+  Future<void> loadMozilla(bool fromKorean) =>
+      perform('Mozilla 모델 로딩', () async {
         await hy.unload();
-        throw StateError('Cancelled during loading');
-      }
-      row.addAll({
-        'loadMs': _modelLoadMs,
-        'verificationMs': _verifyMs,
-        'modelBytes': _hyArtifact.bytes,
-        'modelRevision': _hyArtifact.revision,
-        'modelSha256': _hyArtifact.sha256,
-        'runtime': HyMt2LabEngine.runtime,
-        'parameters': hy.metadata,
+        await gemma.unload();
+        await mozilla?.unload();
+        await supertonic?.unload();
+        await mlkit.unload();
+        await LabNative.call('releaseSpeech');
+        final engine = mozilla!;
+        final row = _record('model-load', 'mozilla', '', 'load')
+          ..['fromKorean'] = fromKorean;
+        await _measure(row, () async {
+          await engine.load(fromKorean);
+          if (_cancelled) {
+            await engine.unload();
+            throw StateError('Cancelled during load');
+          }
+          row.addAll({
+            'loadMs': engine.loadMs,
+            'verificationMs': engine.verificationMs,
+            'runtime': engine.runtime,
+            'parameters': engine.metadata,
+            'modelBytes': engine.modelFile['installedBytes'],
+            'modelRevision': engine.modelFile['gcsGeneration'],
+            'modelSha256': engine.modelFile['installedSha256'],
+            'bundleInstalledBytes': engine.store.manifest['installedBytes'],
+            'backendMetrics': engine.lastMetrics,
+          });
+          status = '실제 Bergamot WASM 모델 로드 성공 · WebView renderer RAM은 별도입니다.';
+        });
       });
-      status = '실제 파일 로드 성공. 번역 품질은 별도 검증이 필요합니다.';
-    });
+  Future<void> deleteMozilla() => perform('Mozilla 번들 삭제', () async {
+    await mozilla!.unload();
+    await mozilla!.store.delete();
+    mozillaPresent = false;
+    status = '이 Lab의 Mozilla 관리 파일만 삭제했습니다.';
+  });
+  Future<void> loadHy() => _loadGguf('hy-mt2-q4', _hyArtifact, hy);
+  Future<void> loadGemma() =>
+      _loadGguf('translategemma', _gemmaArtifact, gemma);
+  Future<void> _loadGguf(String id, Artifact artifact, GgufLabEngine engine) =>
+      perform('GGUF 모델 로딩', () async {
+        if (selectedTranslation != id || !translator.enabled) {
+          throw StateError('Select the approved candidate');
+        }
+        if (engine.loaded) {
+          status = '해당 모델이 이미 로드돼 있습니다.';
+          return;
+        }
+        if (!device['abis'].toString().contains('arm64-v8a')) {
+          throw StateError('ARM64 Android required');
+        }
+        await _unloadAll();
+        final row = _record('model-load', id, '', 'load');
+        await _measure(row, () async {
+          final watch = Stopwatch()..start();
+          await models!.verify(artifact);
+          _verifyMs = watch.elapsedMicroseconds / 1000;
+          if (_cancelled) throw StateError('Cancelled before loading');
+          watch.reset();
+          await engine.load(models!.file(artifact).path);
+          _modelLoadMs = watch.elapsedMicroseconds / 1000;
+          if (_cancelled) {
+            await engine.unload();
+            throw StateError('Cancelled during loading');
+          }
+          row.addAll({
+            'loadMs': _modelLoadMs,
+            'verificationMs': _verifyMs,
+            'modelBytes': artifact.bytes,
+            'modelRevision': artifact.revision,
+            'modelSha256': artifact.sha256,
+            'runtime': GgufLabEngine.runtime,
+            'parameters': engine.metadata,
+          });
+          status = '실제 GGUF 로드 성공 · 번역 결과와 품질은 별도 검증합니다.';
+        });
+      });
+  Future<void> deleteGemma() => perform('TranslateGemma 삭제', () async {
+    await gemma.unload();
+    await models!.delete(_gemmaArtifact);
+    gemmaPresent = false;
+    status = '이 Lab의 TranslateGemma 관리 파일만 삭제했습니다.';
   });
   Future<void> deleteHy() => perform('모델 삭제', () async {
     await hy.unload();
+    await gemma.unload();
+    await mozilla?.unload();
+    await supertonic?.unload();
     _modelLoadMs = null;
     _verifyMs = null;
     await models!.delete(_hyArtifact);
@@ -218,6 +327,9 @@ class LabController extends ChangeNotifier {
   });
   Future<void> _unloadAll() async {
     await hy.unload();
+    await gemma.unload();
+    await mozilla?.unload();
+    await supertonic?.unload();
     await mlkit.unload();
     await LabNative.call('releaseSpeech');
     voices = [];
@@ -231,7 +343,12 @@ class LabController extends ChangeNotifier {
     _cancelled = true;
     _releaseWhenIdle |= releaseWhenIdle;
     models?.cancel();
+    mozilla?.store.cancel();
+    supertonic?.store.cancel();
+    unawaited(mozilla?.unload());
+    unawaited(supertonic?.unload());
     hy.cancel();
+    gemma.cancel();
     unawaited(
       LabNative.call('stop').catchError((Object _) => <String, dynamic>{}),
     );
@@ -257,70 +374,163 @@ class LabController extends ChangeNotifier {
           final watch = Stopwatch()..start();
           preview = '';
           refresh();
-          final output = candidate.id == 'mlkit'
-              ? await mlkit.translate(
-                  text,
-                  fromKorean: fromKorean,
-                  progress: updateStatus,
-                )
-              : await hy.translate(
-                  text,
-                  fromKorean: fromKorean,
-                  progress: (value) {
-                    preview = value;
-                    refresh();
-                  },
-                );
+          final isMo = candidate.id == 'mozilla';
+          final gguf = candidate.id == 'translategemma' ? gemma : hy;
+          final LabTranslationEngine engine = candidate.id == 'mlkit'
+              ? mlkit
+              : isMo
+              ? mozilla!
+              : gguf;
+          final output = await engine.translate(
+            text,
+            fromKorean: fromKorean,
+            progress: (value) {
+              if (candidate.id == 'mlkit') {
+                updateStatus(value);
+              } else {
+                preview = value;
+              }
+              refresh();
+            },
+          );
           if (_cancelled) throw StateError('Cancelled');
           row.addAll({
             'output': output,
             'inferenceMs': watch.elapsedMicroseconds / 1000,
-            'warm': candidate.id == 'mlkit' ? mlkit.lastWarm : hy.lastWarm,
+            'warm': candidate.id == 'mlkit'
+                ? mlkit.lastWarm
+                : isMo
+                ? mozilla!.lastWarm
+                : gguf.lastWarm,
             'warmScope': candidate.id == 'mlkit'
                 ? 'same SDK translator; internal cache opaque'
                 : 'same loaded model/context',
-            'loadMs': candidate.id == 'mlkit' ? null : _modelLoadMs,
-            'verificationMs': candidate.id == 'mlkit' ? null : _verifyMs,
-            'modelRevision': candidate.artifact?.revision,
-            'modelSha256': candidate.artifact?.sha256,
+            'loadMs': candidate.id == 'mlkit'
+                ? null
+                : isMo
+                ? mozilla!.loadMs
+                : _modelLoadMs,
+            'verificationMs': candidate.id == 'mlkit'
+                ? null
+                : isMo
+                ? mozilla!.verificationMs
+                : _verifyMs,
+            'modelRevision': isMo
+                ? mozilla!.modelFile['gcsGeneration']
+                : candidate.artifact?.revision,
+            'modelSha256': isMo
+                ? mozilla!.modelFile['installedSha256']
+                : candidate.artifact?.sha256,
             'runtime': candidate.id == 'mlkit'
                 ? 'google_mlkit_translation 0.15.1'
-                : HyMt2LabEngine.runtime,
-            'parameters': candidate.id == 'mlkit' ? null : hy.metadata,
-            'generation': candidate.id == 'mlkit' ? null : hy.lastMetrics,
+                : isMo
+                ? mozilla!.runtime
+                : GgufLabEngine.runtime,
+            'parameters': candidate.id == 'mlkit'
+                ? null
+                : isMo
+                ? mozilla!.metadata
+                : gguf.metadata,
+            'generation': candidate.id == 'mlkit'
+                ? null
+                : isMo
+                ? mozilla!.lastMetrics
+                : gguf.lastMetrics,
           });
           preview = output;
           status = '실제 번역 결과를 저장했습니다. 의미 정확도는 사람이 평가해 주세요.';
         });
       });
 
-  Future<void> loadVoices() => perform('한국어 음성 조회', () async {
-    if (!speechCandidate.enabled) throw StateError('모델/런타임을 내장하지 않은 후보입니다.');
-    final engine = speechCandidate.data['enginePackage'] as String;
-    if (!engines.any((e) => e['package'] == engine)) {
-      throw StateError('선택한 시스템 엔진이 설치되어 있지 않습니다.');
+  Future<void> prepareSpeech() => perform('Supertonic 번들 준비', () async {
+    if (selectedSpeech != 'supertonic3' || !speechCandidate.enabled) {
+      throw StateError('Select the research-approved Supertonic candidate');
     }
-    // Never keep a large translation model resident during speech-only tests.
-    await hy.unload();
-    await mlkit.unload();
-    _modelLoadMs = null;
-    final result = await LabNative.call('voices', {'engine': engine});
-    if (_cancelled) return;
-    speechPreparation = {
-      'initMs': result['initMs'],
-      'systemDefaultEngine': result['systemDefaultEngine'],
-      'engineIdentityScope': result['engineIdentityScope'],
-    };
-    voices = (result['voices'] as List)
-        .map((v) => Json.from(v as Map))
-        .where(
-          (v) => v['networkRequired'] == false && v['notInstalled'] == false,
-        )
-        .toList();
-    voice = voices.isEmpty ? null : voices.first['name'] as String;
-    status = voices.isEmpty
-        ? '설치된 오프라인 한국어 음성이 없습니다. 기기 TTS 설정에서 설치해 주세요.'
-        : '오프라인 한국어 음성 ${voices.length}개 · 서비스 초기화 ${result['initMs']} ms';
+    await _unloadAll();
+    await supertonic!.store.download((value) {
+      downloadProgress = value;
+      status = 'Supertonic 다운로드·검사 ${(value * 100).toStringAsFixed(1)}%';
+      refresh();
+    });
+    supertonicPresent = await supertonic!.store.present();
+    status = 'Supertonic 파일 검증 완료 · 화자 조회로 별도 로드하세요.';
+  });
+  Future<void> deleteSupertonic() => perform('Supertonic 번들 삭제', () async {
+    await supertonic!.unload();
+    await supertonic!.store.delete();
+    supertonicPresent = false;
+    voices = [];
+    voice = null;
+    status = '이 Lab의 Supertonic 관리 파일만 삭제했습니다.';
+  });
+  Future<void> loadVoices() => perform('한국어 음성 조회', () async {
+    if (!speechCandidate.enabled) {
+      throw StateError('This candidate has no approved research adapter');
+    }
+    await _unloadAll();
+    final row = _record('model-load', selectedSpeech, '', 'voice-load');
+    await _measure(row, () async {
+      if (selectedSpeech == 'supertonic3') {
+        final data = await supertonic!.load();
+        voices = List.generate(
+          supertonic!.speakers,
+          (i) => <String, dynamic>{
+            'name': 'speaker-$i',
+            'locale': 'ko-KR',
+            'speakerId': i,
+            'quality': null,
+            'latency': null,
+            'networkRequired': false,
+            'notInstalled': false,
+            'kind': 'embedded model speaker',
+          },
+        );
+        speechPreparation = {
+          'runtime': supertonic!.store.manifest['runtime'],
+          'modelRevision': supertonic!.store.manifest['revision'],
+        };
+        row.addAll({
+          'runtime': supertonic!.store.manifest['runtime'],
+          'parameters': data,
+          'loadMs': supertonic!.loadMs,
+          'verificationMs': supertonic!.verificationMs,
+          'modelRevision': supertonic!.store.manifest['revision'],
+          'bundleInstalledBytes': supertonic!.store.manifest['installedBytes'],
+        });
+      } else {
+        final engine = speechCandidate.data['enginePackage'] as String;
+        if (!engines.any((e) => e['package'] == engine)) {
+          throw StateError('Requested system engine is not installed');
+        }
+        final result = await LabNative.call('voices', {'engine': engine});
+        speechPreparation = {
+          'boundEngine': result['boundEngine'],
+          'initMs': result['initMs'],
+          'systemDefaultEngine': result['systemDefaultEngine'],
+          'engineIdentityScope': result['engineIdentityScope'],
+        };
+        voices = (result['voices'] as List)
+            .map((v) => Json.from(v as Map))
+            .where(
+              (v) =>
+                  v['networkRequired'] == false && v['notInstalled'] == false,
+            )
+            .toList();
+        row.addAll({
+          'loadMs': result['initMs'],
+          'requestedEngine': engine,
+          'boundEngine': result['boundEngine'],
+          'runtime': 'Android TextToSpeech',
+          'preparation': speechPreparation,
+        });
+      }
+      if (_cancelled) throw StateError('Cancelled during voice preparation');
+      voice = voices.isEmpty ? null : voices.first['name'] as String;
+      row['voiceCount'] = voices.length;
+      status = voices.isEmpty
+          ? '설치된 오프라인 한국어 음성이 없습니다.'
+          : '오프라인 한국어 화자 ${voices.length}개 · 실제 준비 완료';
+    });
   });
   Future<void> speak(
     String input,
@@ -338,19 +548,46 @@ class LabController extends ChangeNotifier {
         'voice': selectedVoice,
         'preparation': speechPreparation,
         'voiceInfo': voices.firstWhere((v) => v['name'] == selectedVoice),
-        'engineVersion': engines.firstWhere(
-          (e) => e['package'] == candidate.data['enginePackage'],
-        )['version'],
+        'engineVersion': candidate.id == 'supertonic3'
+            ? 'sherpa_onnx 2.0.1'
+            : engines.firstWhere(
+                (e) => e['package'] == candidate.data['enginePackage'],
+              )['version'],
         'rate': rate,
         'mode': saveWav ? 'synthesize' : 'speak',
       });
     await _measure(row, () async {
-      final result = await LabNative.call(saveWav ? 'synthesize' : 'speak', {
-        'text': text,
-        'engine': candidate.data['enginePackage'],
-        'voice': selectedVoice,
-        'rate': rate,
-      });
+      late Json result;
+      if (candidate.id == 'supertonic3') {
+        if (!supertonic!.loaded) throw StateError('Load Supertonic first');
+        final sid = int.parse(selectedVoice.replaceFirst('speaker-', ''));
+        final path =
+            '${models!.root.parent.path}/audio/AI-supertonic3-${row['id']}.wav';
+        result = await supertonic!.generate(text, sid, rate, path);
+        row['warm'] = supertonic!.lastWarm;
+        row['warmScope'] = 'same loaded Supertonic ONNX model';
+        result.addAll(await LabNative.call('inspectWav', {'path': path}));
+        if (_cancelled) throw StateError('Cancelled after native generation');
+        if (!saveWav) {
+          result.addAll(await LabNative.call('playWav', {'path': path}));
+        }
+        row.addAll({
+          'runtime': supertonic!.store.manifest['runtime'],
+          'modelRevision': supertonic!.store.manifest['revision'],
+          'parameters': supertonic!.metadata,
+          'bundleFileHashes': {
+            for (final f in supertonic!.store.files)
+              f['name']: f['installedSha256'],
+          },
+        });
+      } else {
+        result = await LabNative.call(saveWav ? 'synthesize' : 'speak', {
+          'text': text,
+          'engine': candidate.data['enginePackage'],
+          'voice': selectedVoice,
+          'rate': rate,
+        });
+      }
       if (_cancelled) throw StateError('Cancelled');
       final duration = result['audioSeconds'] as num?;
       row.addAll(result);
@@ -425,7 +662,9 @@ class LabController extends ChangeNotifier {
             : pss.reduce((a, b) => a > b ? a : b),
         'memorySampleCount': samples.length,
         'memorySampleIntervalMs': 250,
-        'memoryScope': 'observed app PSS; may miss peaks; excludes remote system TTS engine',
+        'memoryScope': row['engine'] == 'mozilla'
+            ? 'observed app PSS; excludes WebView renderer; report renderer separately'
+            : 'observed app PSS; may miss peaks; excludes remote system TTS engine',
       });
       await journal!.add(row);
       refresh();
@@ -456,7 +695,13 @@ class LabController extends ChangeNotifier {
     _disposed = true;
     models?.cancel();
     hy.cancel();
+    gemma.cancel();
     unawaited(hy.unload());
+    unawaited(gemma.unload());
+    mozilla?.store.cancel();
+    supertonic?.store.cancel();
+    unawaited(mozilla?.unload());
+    unawaited(supertonic?.unload());
     unawaited(mlkit.unload());
     unawaited(
       LabNative.call('releaseSpeech')

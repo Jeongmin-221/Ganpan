@@ -1,4 +1,5 @@
 # Miscellaneous
+.native_cache/
 # Optional weights and measurements never belong in Git.
 *.gguf
 *.onnx

@@ -17,7 +17,7 @@ def summarize(path):
         if row.get("kind") == "assessment":
             continue
         identity = {k: row.get(k) for k in ("engine", "kind", "runtime", "modelRevision", "parameters",
-                    "fromKorean", "input", "voice", "voiceInfo", "engineVersion", "rate", "mode", "device", "buildMode")}
+                    "fromKorean", "input", "voice", "voiceInfo", "engineVersion", "rate", "mode", "device", "buildMode", "warmScope")}
         digest = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         cohorts[(row.get("engine"), row.get("kind"), row.get("inputId"), digest)].append(row)
     result = []
@@ -26,7 +26,7 @@ def summarize(path):
         metric = "nativeOperationMs" if key[1] == "tts" else "inferenceMs"
         successful = [r for r in records if r.get("status") == "ok"]
         values = sorted(r[metric] for r in successful if isinstance(r.get(metric), (int, float))
-                        and (key[1] != "translation" or r.get("warm") is True))
+                        and (key[1] not in ("translation", "tts") or r.get("warm") is True))
         pss = [r["peakObservedAppPssKiB"] for r in successful if isinstance(r.get("peakObservedAppPssKiB"), (int, float))]
         result.append(dict(engine=key[0], kind=key[1], inputId=key[2], cohort=key[3][:16],
                            attempts=len(records), successes=len(successful), repeatedTimingCount=len(values),

@@ -102,6 +102,7 @@ class ModelStore {
       }
       sink = partial.openWrite();
       var received = 0;
+      final progressWatch = Stopwatch()..start();
       await for (final chunk in response.timeout(const Duration(seconds: 60))) {
         if (_cancelled) throw StateError('Download cancelled');
         received += chunk.length;
@@ -111,7 +112,11 @@ class ModelStore {
         sink.add(chunk);
         await sink
             .flush(); // Backpressure: a 1 GB model is never buffered in RAM.
-        progress(received / artifact.bytes);
+        if (progressWatch.elapsedMilliseconds >= 100 ||
+            received == artifact.bytes) {
+          progress(received / artifact.bytes);
+          progressWatch.reset();
+        }
       }
       await sink.close();
       sink = null;
@@ -123,7 +128,9 @@ class ModelStore {
         jsonEncode({
           ...artifact.data,
           'verifiedAtUtc': DateTime.now().toUtc().toIso8601String(),
-          'licenseAccepted': 'Apache 2.0 + supplied MIT runtime notices',
+          'licenseAccepted':
+              artifact.data['licenseNotice'] ??
+              'Apache 2.0 + supplied MIT runtime notices',
         }),
         flush: true,
       );

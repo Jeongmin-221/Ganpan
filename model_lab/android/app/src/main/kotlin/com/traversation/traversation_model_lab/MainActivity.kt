@@ -4,8 +4,12 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.ServiceConnection
 import android.os.BatteryManager
 import android.os.Build
+import android.os.Bundle
 import android.os.Debug
 import android.os.Handler
 import android.os.Looper
@@ -13,6 +17,11 @@ import android.os.PowerManager
 import android.os.StatFs
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.view.WindowManager
+import android.media.MediaPlayer
+import android.media.AudioAttributes
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodCall
@@ -25,17 +34,34 @@ import java.security.MessageDigest
 import java.util.concurrent.Executors
 
 class MainActivity : FlutterActivity() {
+    private class BindingContext(base: Context) : ContextWrapper(base) {
+        var boundPackage: String? = null
+        override fun bindService(intent: Intent, connection: ServiceConnection, flags: Int): Boolean {
+            val accepted = super.bindService(intent, connection, flags)
+            if (accepted) boundPackage = intent.component?.packageName ?: intent.`package`
+            return accepted
+        }
+    }
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (BuildConfig.DEBUG) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
     private val handler = Handler(Looper.getMainLooper())
     private val io = Executors.newSingleThreadExecutor()
     private val root get() = File(filesDir, "model-lab").apply { mkdirs() }
+    private val bergamot by lazy { BergamotWebView(this) }
     private var speech: TextToSpeech? = null
     private var requestedEngine: String? = null
     private var speechReady = false
+    private var successfulSpeechRuns = 0
+    private var lastSpeechVoice: String? = null
     private var epoch = 0
     private var initialization: MethodChannel.Result? = null
     private var utterance: SpeechRun? = null
     private var exportResult: MethodChannel.Result? = null
     private var exportFile: File? = null
+    private var player: MediaPlayer? = null
+    private var playbackResult: MethodChannel.Result? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -64,6 +90,21 @@ class MainActivity : FlutterActivity() {
                         "labVersion" to BuildConfig.VERSION_NAME, "labVersionCode" to BuildConfig.VERSION_CODE)))
             }
             "snapshot" -> result.success(snapshot())
+            "mozillaLoad" -> {
+                val direction = call.argument<String>("direction")!!
+                require(direction == "en-ko" || direction == "ko-en")
+                bergamot.load(File(root,"bundles/mozilla"), call.argument<String>("manifest")!!, direction, result)
+            }
+            "mozillaTranslate" -> bergamot.translate(call.argument<String>("text")!!, result)
+            "mozillaUnload" -> { bergamot.unload(); result.success(mapOf("released" to true)) }
+            "inspectWav" -> {
+                val source = privateAudio(call.argument<String>("path")!!)
+                io.execute {
+                    try {val data = wavInfo(source);handler.post {result.success(data)}}
+                    catch(failure: Exception) {handler.post {result.error("WAV_INVALID",failure.message,null)}}
+                }
+            }
+            "playWav" -> playWav(privateAudio(call.argument<String>("path")!!),result)
             "engines" -> {
                 val services = packageManager.queryIntentServices(
                     Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE), 0)
@@ -91,12 +132,50 @@ class MainActivity : FlutterActivity() {
         val battery = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
         val temperature = battery?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1) ?: -1
         val power = getSystemService(POWER_SERVICE) as PowerManager
+        val connectivity = getSystemService(CONNECTIVITY_SERVICE) as ConnectivityManager
+        val network = connectivity.activeNetwork
+        val capabilities = connectivity.getNetworkCapabilities(network)
         return mapOf("appPssKiB" to info.totalPss, "nativePssKiB" to info.nativePss,
+            "activeNetworkPresent" to (network != null),
+            "networkValidated" to capabilities?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
             "batteryTemperatureC" to if (temperature >= 0) temperature / 10.0 else null,
             "thermalStatus" to if (Build.VERSION.SDK_INT >= 29) power.currentThermalStatus else null,
             "powerSave" to power.isPowerSaveMode,
             "freeStorageBytes" to StatFs(root.path).availableBytes,
             "scope" to "app-process-only; system TTS process excluded")
+    }
+
+    private fun privateAudio(path: String): File {
+        val source = File(path).canonicalFile
+        require(source.path.startsWith(File(root,"audio").canonicalPath+File.separator) && source.extension=="wav" && source.isFile)
+        return source
+    }
+    private fun stopAudio() {
+        val previous=player;player=null
+        val pending=playbackResult;playbackResult=null
+        previous?.release();pending?.error("CANCELLED","Audio playback stopped",null)
+    }
+    private fun playWav(source: File, result: MethodChannel.Result) {
+        stopAudio();val started=System.nanoTime()
+        val media=MediaPlayer();player=media;playbackResult=result
+        media.setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build())
+        media.setDataSource(source.path)
+        media.setOnPreparedListener {if(player === it) it.start()}
+        media.setOnCompletionListener { completed ->
+            if(player === completed) {
+                playbackResult?.success(mapOf("playbackMs" to (System.nanoTime()-started)/1e6))
+                playbackResult=null;player=null;completed.release()
+            }
+        }
+        media.setOnErrorListener {failed,what,extra ->
+            if(player === failed) {
+                playbackResult?.error("AUDIO_PLAY_FAILED","MediaPlayer $what/$extra",null)
+                playbackResult=null;player=null;failed.release()
+            }
+            true
+        }
+        media.prepareAsync()
     }
 
     private fun prepareSpeech(engine: String, result: MethodChannel.Result) {
@@ -111,16 +190,26 @@ class MainActivity : FlutterActivity() {
         speech?.shutdown()
         speechReady = false
         requestedEngine = engine
+        successfulSpeechRuns = 0; lastSpeechVoice = null
         initialization = result
         val ticket = ++epoch
         val started = System.nanoTime()
-        speech = TextToSpeech(this, { status -> handler.post {
+        val bindingContext = BindingContext(this)
+        speech = TextToSpeech(bindingContext, { status -> handler.post {
             if (ticket != epoch) return@post
             val pending = initialization ?: return@post
             initialization = null
             if (status != TextToSpeech.SUCCESS) {
                 speech?.shutdown(); speech = null
                 pending.error("TTS_INIT", "Requested engine could not initialize.", null)
+            } else if (bindingContext.boundPackage != engine && !(
+                engine == "com.google.android.tts" && speech!!.defaultEngine == engine &&
+                speech!!.voices.orEmpty().any { it.name.startsWith("ko-kr-x-") }
+            )) {
+                val actual = bindingContext.boundPackage
+                speech?.shutdown(); speech = null; speechReady = false
+                pending.error("ENGINE_FALLBACK", "Cannot confirm the requested engine $engine (observed bindService package: $actual). No voice will be labelled as the requested engine.",
+                    mapOf("requestedEngine" to engine, "boundEngine" to actual))
             } else {
                 speechReady = true
                 speech!!.setOnUtteranceProgressListener(listener)
@@ -131,10 +220,12 @@ class MainActivity : FlutterActivity() {
                             "networkRequired" to voice.isNetworkConnectionRequired,
                             "notInstalled" to voice.features.contains("notInstalled"))
                     }
-                pending.success(mapOf("requestedEngine" to engine, "voices" to voices,
+                pending.success(mapOf("requestedEngine" to engine, "boundEngine" to bindingContext.boundPackage, "voices" to voices,
                     "initMs" to (System.nanoTime() - started) / 1e6,
                     "systemDefaultEngine" to speech!!.defaultEngine,
-                    "engineIdentityScope" to "requested package; Android constructor may internally fall back"))
+                    "engineIdentityScope" to if(bindingContext.boundPackage == engine)
+                        "successful Context.bindService package" else
+                        "Google public default plus Google offline voice IDs; system-session Binder identity unavailable"))
             }
         } }, engine)
         handler.postDelayed({
@@ -148,7 +239,7 @@ class MainActivity : FlutterActivity() {
 
     private data class SpeechRun(val id: String, val result: MethodChannel.Result,
         val started: Long, val mode: String, val engine: String, val voice: String,
-        val rate: Double, val output: File?, var firstStartMs: Double? = null,
+        val rate: Double, val output: File?, val warm: Boolean = false, var firstStartMs: Double? = null,
         var firstAudioMs: Double? = null, var beginMs: Double? = null)
 
     private fun startSpeech(call: MethodCall, result: MethodChannel.Result) {
@@ -179,7 +270,8 @@ class MainActivity : FlutterActivity() {
         val output = if (call.method == "synthesize") File(root, "audio/$id.wav").also {
             it.parentFile!!.mkdirs()
         } else null
-        utterance = SpeechRun(id, result, System.nanoTime(), call.method, engine, name, rate, output)
+        utterance = SpeechRun(id, result, System.nanoTime(), call.method, engine, name, rate, output,
+            warm = successfulSpeechRuns > 0 && lastSpeechVoice == name)
         val rc = if (output == null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
             else tts.synthesizeToFile(text, null, output, id)
         if (rc != TextToSpeech.SUCCESS) finishSpeech(id, "Speech request was rejected.")
@@ -230,11 +322,12 @@ class MainActivity : FlutterActivity() {
                 val value = mutableMapOf<String, Any?>("requestedEngine" to current.engine,
                     "voice" to current.voice, "rate" to current.rate, "mode" to current.mode,
                     "nativeOperationMs" to elapsed, "onStartMs" to current.firstStartMs,
+                    "warm" to current.warm, "warmScope" to "same system TTS client and selected voice; internal cache opaque",
                     "firstAudioCallbackMs" to current.firstAudioMs, "beginSynthesisMs" to current.beginMs,
                     "audibleFirstSoundMs" to null, "audioPath" to current.output?.path,
                     "engineIdentityScope" to "requested package; service Binder identity not exposed by public TTS API")
                 if (wav != null) value.putAll(wav)
-                handler.post { current.result.success(value) }
+                handler.post { successfulSpeechRuns++;lastSpeechVoice=current.voice;current.result.success(value) }
             } catch (failure: Exception) {
                 current.output?.delete()
                 handler.post { current.result.error("WAV_INVALID", failure.message, null) }
@@ -277,6 +370,7 @@ class MainActivity : FlutterActivity() {
     }
 
     private fun stopSpeech() {
+        stopAudio()
         ++epoch
         initialization?.error("CANCELLED", "TTS initialization cancelled.", null)
         initialization = null
@@ -326,6 +420,7 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onDestroy() {
+        bergamot.unload()
         stopSpeech(); speech?.shutdown(); speech = null
         exportResult?.error("CANCELLED", "Activity closed.", null); exportResult = null
         io.shutdown()

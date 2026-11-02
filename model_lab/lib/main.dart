@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'lab_controller.dart';
 import 'lab_view.dart';
+import 'debug_driver.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -34,6 +35,12 @@ Future<void> main() async {
       'llama.cpp / ggml': 'llama-cpp-MIT.txt',
       'Model Lab runtime dependencies': 'THIRD_PARTY_NOTICES.txt',
       'Native vendor dependencies': 'NATIVE_VENDOR_LICENSES.txt',
+      'Mozilla Bergamot and official language models': 'Mozilla-MPL-2.0.txt',
+      'Supertonic 3 model use restrictions': 'Supertonic-OpenRAIL-M.txt',
+      'TranslateGemma required Notice': 'Gemma-Notice.txt',
+      'TranslateGemma / Gemma Terms of Use': 'Gemma-Terms.txt',
+      'TranslateGemma / Gemma Prohibited Use Policy':
+          'Gemma-Prohibited-Use-Policy.txt',
     }.entries) {
       yield LicenseEntryWithLineBreaks([
         entry.key,
@@ -41,6 +48,7 @@ Future<void> main() async {
     }
   });
   final controller = LabController();
+  registerLabDriver(controller);
   runApp(ModelLabApp(controller: controller));
   unawaited(controller.initialize());
 }

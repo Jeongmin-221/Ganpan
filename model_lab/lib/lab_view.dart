@@ -203,10 +203,20 @@ class _ModelLabViewState extends State<ModelLabView> {
           if (value.data['quantizedBytes'] != null)
             Text('선택 파일: ${_bytes(value.data['quantizedBytes'] as num)}'),
           Text('조건: ${value.data['license']}'),
+          if (value.data['researchOnly'] == true)
+            const Text('개발 전용 개인 연구 · 출시 승인 아님'),
+          if (value.data['bundleDownloadBytes'] is num)
+            Text(
+              '전체 번들 다운로드 ${_bytes(value.data['bundleDownloadBytes'] as num)} · 설치 ${_bytes(value.data['bundleInstalledBytes'] as num)}',
+            ),
           if (value.artifact != null) ...[
             Text('revision: ${value.artifact!.revision}'),
             SelectableText('SHA-256: ${value.artifact!.sha256}'),
-            Text(c.modelPresent ? '파일 있음 · 로드 전 SHA-256 재검사' : '파일 미설치'),
+            Text(
+              (value.id == 'translategemma' ? c.gemmaPresent : c.modelPresent)
+                  ? '파일 있음 · 로드 전 SHA-256 재검사'
+                  : '파일 미설치',
+            ),
           ],
           TextButton.icon(
             onPressed: () => _source(value),
@@ -234,7 +244,9 @@ class _ModelLabViewState extends State<ModelLabView> {
           OutlinedButton(
             onPressed:
                 c.busy ||
-                    (c.selectedTranslation == 'hy-mt2-q4' && c.modelPresent)
+                    (c.selectedTranslation == 'hy-mt2-q4' && c.modelPresent) ||
+                    (c.selectedTranslation == 'translategemma' &&
+                        c.gemmaPresent)
                 ? null
                 : _prepare,
             child: Text(
@@ -253,6 +265,54 @@ class _ModelLabViewState extends State<ModelLabView> {
             TextButton(
               onPressed: c.busy || !c.modelPresent ? null : _delete,
               child: const Text('다운로드 모델 삭제'),
+            ),
+          ],
+          if (c.selectedTranslation == 'mozilla') ...[
+            FilledButton(
+              onPressed: c.busy || !c.mozillaPresent
+                  ? null
+                  : () => c.loadMozilla(fromKorean),
+              child: Text(
+                c.mozilla?.direction == fromKorean
+                    ? '현재 방향 로드됨 · 다시 로드'
+                    : '현재 방향 검사 후 로드',
+              ),
+            ),
+            TextButton(
+              onPressed: c.busy || !c.mozillaPresent
+                  ? null
+                  : () async {
+                      if (await _confirm(
+                        'Mozilla 번들 삭제',
+                        '이 Lab의 Mozilla 모델·WASM 관리 파일만 삭제합니다.',
+                        '번들 삭제',
+                      )) {
+                        await c.deleteMozilla();
+                      }
+                    },
+              child: const Text('Mozilla 다운로드 삭제'),
+            ),
+          ],
+          if (c.selectedTranslation == 'translategemma') ...[
+            FilledButton(
+              onPressed: c.busy || !c.gemmaPresent || c.gemma.loaded
+                  ? null
+                  : c.loadGemma,
+              child: Text(c.gemma.loaded ? '메모리 로드됨' : '검사 후 모델 로드'),
+            ),
+            TextButton(
+              onPressed: c.busy || !c.gemmaPresent
+                  ? null
+                  : () async {
+                      if (await _confirm(
+                        'TranslateGemma 삭제',
+                        '이 Lab의 TranslateGemma 관리 파일만 삭제합니다.',
+                        '모델 삭제',
+                      )) {
+                        await c.deleteGemma();
+                      }
+                    },
+              child: const Text('TranslateGemma 다운로드 삭제'),
             ),
           ],
           OutlinedButton(
@@ -348,7 +408,8 @@ class _ModelLabViewState extends State<ModelLabView> {
         ),
       ),
     const Text(
-      'Hy-MT2: CPU 4 threads · context 2048 · 출력 최대 256 tokens · seed 42. '
+      'GGUF: CPU 4 threads · context 2048 · 출력 최대 256 tokens · seed 42. '
+      'Hy-MT2는 공식 샘플링, TranslateGemma는 전용 언어 코드 템플릿과 greedy 설정을 사용합니다. '
       '모델별 로딩·추론 시간은 기록 탭에서 확인하세요. 실제 기기 측정 전 점수는 비워 둡니다.',
     ),
   ]);
@@ -367,13 +428,59 @@ class _ModelLabViewState extends State<ModelLabView> {
     ),
     _candidate(c.speechCandidate),
     const Text(
-      'Google/Samsung은 설치된 기기 서비스를 사용합니다. Supertonic 내장 모델은 구현하지 않았습니다. '
-      '외부 TTS APK 설치와 앱 내부 모델 통합은 다릅니다.',
+      'Google/Samsung은 설치된 기기 서비스이며 실제 연결 package가 다르면 차단합니다. '
+      'Supertonic은 개인 연구용 내장 CPU 모델입니다. 모든 출력은 AI 합성음입니다.',
     ),
+    if (c.selectedSpeech == 'supertonic3')
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          OutlinedButton(
+            onPressed: c.busy
+                ? null
+                : () async {
+                    if (await _confirm(
+                      'Supertonic 개인 연구용 다운로드',
+                      'OpenRAIL-M 원문·사용 제한을 확인하고 준수하세요. 원본 모델과 코드 라이선스는 다릅니다. '
+                          '직접 파일 다운로드 약 145.30 MB, 동일 설치 크기이며 native runtime은 APK에 별도 포함됩니다. '
+                          '이 APK는 연구 전용으로 출시·음질 승인 상태가 아닙니다. AI 합성음임을 표시해야 합니다.',
+                      '조건 확인 · 연구용 다운로드',
+                    )) {
+                      await c.prepareSpeech();
+                    }
+                  },
+            child: const Text('Supertonic 선택 다운로드'),
+          ),
+          TextButton(
+            onPressed: c.busy || !c.supertonicPresent
+                ? null
+                : () async {
+                    if (await _confirm(
+                      'Supertonic 삭제',
+                      '이 Lab의 Supertonic 관리 모델만 삭제합니다.',
+                      '모델 삭제',
+                    )) {
+                      await c.deleteSupertonic();
+                    }
+                  },
+            child: const Text('Supertonic 모델 삭제'),
+          ),
+        ],
+      ),
     OutlinedButton.icon(
-      onPressed: c.busy || !c.speechCandidate.enabled ? null : c.loadVoices,
+      onPressed:
+          c.busy ||
+              !c.speechCandidate.enabled ||
+              (c.selectedSpeech == 'supertonic3' && !c.supertonicPresent)
+          ? null
+          : c.loadVoices,
       icon: const Icon(Icons.record_voice_over),
-      label: const Text('설치된 한국어 오프라인 음성 조회'),
+      label: Text(
+        c.selectedSpeech == 'supertonic3'
+            ? 'Supertonic 검사·로드·화자 조회'
+            : '설치된 한국어 오프라인 음성 조회',
+      ),
     ),
     if (c.voices.isNotEmpty)
       DropdownButtonFormField<String>(
@@ -674,6 +781,15 @@ class _ModelLabViewState extends State<ModelLabView> {
       '선택 모델 준비',
       isMl
           ? 'KO/EN 언어팩을 Google SDK로 준비합니다. Wi-Fi 연결이 필요할 수 있습니다. 사용자 문장은 전송하지 않습니다.'
+          : c.selectedTranslation == 'mozilla'
+          ? '개발 전용 개인 연구용 Mozilla 번들입니다. 공식 모델·WASM 약 80.33 MB를 다운로드하며 해제 후 약 110.97 MB입니다. '
+                'MPL-2.0 원문과 소스 경로를 확인하세요. 출시 전 전체 소스 제공·고지 의무 검토가 필요합니다. '
+                '원본과 해제 파일 SHA-256을 검사합니다. 모델 로드는 별도이며 WebView renderer RAM도 별도로 측정해야 합니다.'
+          : c.selectedTranslation == 'translategemma'
+          ? '개인 연구용 제3자 TranslateGemma Q4 파일 2.490 GB입니다. 원본 Google Gemma 이용 조건 동의를 먼저 완료해야 합니다. '
+                '앱 라이선스 화면의 Gemma 약관·금지 용도 정책과 양자화 출처를 확인하세요. '
+                '고정 revision·크기·SHA-256을 검증하고, 모델 로딩은 별도입니다. 출시용 승인은 별도 검토가 필요합니다. '
+                '중단 시 부분 파일은 삭제하며 이어받기는 지원하지 않습니다.'
           : '공식 Hy-MT2 Q4 파일 1.133 GB를 이 앱의 전용 저장소로 다운로드합니다. '
                 '파일 크기와 SHA-256을 검증하며 최소 파일 크기 + 256 MiB 여유 공간이 필요합니다. '
                 'Apache 2.0 및 앱의 라이선스 고지를 확인한 뒤 진행하세요. 모델을 자동 실행하지 않습니다. '

@@ -98,21 +98,35 @@ void main() {
     ]);
     expect(result, {'count': 2, 'meanMs': 20.0, 'p95Ms': 30.0});
   });
-  test('catalog keeps conditional/blocked candidates disabled and pins the one download', () {
-    final data =
-        jsonDecode(File('assets/catalog.json').readAsStringSync()) as Map;
-    final candidates = (data['candidates'] as List)
-        .map((v) => Candidate(Json.from(v as Map)))
-        .toList();
-    expect(candidates.where((c) => c.domain == 'translation'), hasLength(11));
-    expect(candidates.where((c) => c.domain == 'tts'), hasLength(12));
-    for (final candidate in candidates.where(
-      (c) => c.licenseStatus != 'PASS',
-    )) {
-      expect(candidate.enabled, isFalse, reason: candidate.id);
-    }
-    final downloadable = candidates.where((c) => c.artifact != null).toList();
-    expect(downloadable.single.id, 'hy-mt2-q4');
-    downloadable.single.artifact!.validate();
-  });
+  test(
+    'catalog blocks unapproved candidates and keeps the official GGUF pin',
+    () {
+      final data =
+          jsonDecode(File('assets/catalog.json').readAsStringSync()) as Map;
+      final candidates = (data['candidates'] as List)
+          .map((v) => Candidate(Json.from(v as Map)))
+          .toList();
+      expect(candidates.where((c) => c.domain == 'translation'), hasLength(11));
+      expect(candidates.where((c) => c.domain == 'tts'), hasLength(12));
+      for (final candidate in candidates.where(
+        (c) => c.licenseStatus != 'PASS' && c.data['researchOnly'] != true,
+      )) {
+        expect(candidate.enabled, isFalse, reason: candidate.id);
+      }
+      final downloadable = candidates.where((c) => c.artifact != null).toList();
+      expect(downloadable.map((c) => c.id).toSet(), {
+        'hy-mt2-q4',
+        'translategemma',
+      });
+      for (final candidate in downloadable) {
+        candidate.artifact!.validate();
+      }
+      expect(
+        candidates
+            .firstWhere((c) => c.id == 'translategemma')
+            .data['researchOnly'],
+        true,
+      );
+    },
+  );
 }

@@ -85,7 +85,12 @@ class MlKitLabEngine implements LabTranslationEngine {
   }
 }
 
-class HyMt2LabEngine implements LabTranslationEngine {
+enum GgufFamily { hyMt2, translateGemma }
+
+class GgufLabEngine implements LabTranslationEngine {
+  final GgufFamily family;
+  GgufLabEngine(this.family);
+  bool get isGemma => family == GgufFamily.translateGemma;
   LlamaEngine? _engine;
   bool get loaded => _engine?.isReady == true;
   Json metadata = {};
@@ -100,6 +105,16 @@ class HyMt2LabEngine implements LabTranslationEngine {
     topK: 20,
     topP: .6,
     penalty: 1.05,
+    seed: 42,
+    streamBatchTokenThreshold: 1,
+    streamBatchByteThreshold: 1,
+  );
+  static const gemmaGeneration = GenerationParams(
+    maxTokens: 256,
+    temp: 0,
+    topK: 1,
+    topP: 1,
+    penalty: 1,
     seed: 42,
     streamBatchTokenThreshold: 1,
     streamBatchByteThreshold: 1,
@@ -126,14 +141,16 @@ class HyMt2LabEngine implements LabTranslationEngine {
       );
       final remote = await engine.getMetadata();
       final template = remote['tokenizer.chat_template'];
-      if (remote['general.architecture'] != 'hunyuan-dense' ||
+      if (remote['general.architecture'] !=
+              (isGemma ? 'gemma3' : 'hunyuan-dense') ||
           template == null ||
           template.isEmpty) {
         throw StateError(
-          'Expected Hunyuan Dense architecture and embedded chat template are missing.',
+          'Expected ${isGemma ? 'Gemma 3' : 'Hunyuan Dense'} architecture and embedded chat template are missing.',
         );
       }
       metadata = {
+        'family': family.name,
         'architecture': remote['general.architecture'],
         'templateSha256': crypto.sha256
             .convert(utf8.encode(template))
@@ -144,13 +161,15 @@ class HyMt2LabEngine implements LabTranslationEngine {
         'threads': 4,
         'gpuLayers': 0,
         'seed': 42,
-        'temperature': .7,
-        'topP': .6,
-        'topK': 20,
-        'repetitionPenalty': 1.05,
+        'temperature': isGemma ? 0 : .7,
+        'topP': isGemma ? 1 : .6,
+        'topK': isGemma ? 1 : 20,
+        'repetitionPenalty': isGemma ? 1 : 1.05,
         'maxTokens': 256,
         'thinking': false,
-        'condition': 'official translation instruction; embedded template; bounded output; no conversation history',
+        'condition': isGemma
+            ? 'TranslateGemma embedded template plus source_lang_code/target_lang_code kwargs; raw source text; greedy; text only'
+            : 'official translation instruction; embedded template; bounded output; no conversation history',
       };
       _calls = 0;
     } catch (_) {
@@ -180,10 +199,16 @@ class HyMt2LabEngine implements LabTranslationEngine {
       [
         LlamaChatMessage.fromText(
           role: LlamaChatRole.user,
-          text: hyMt2Prompt(text, fromKorean),
+          text: isGemma ? text : hyMt2Prompt(text, fromKorean),
         ),
       ],
-      params: generation,
+      params: isGemma ? gemmaGeneration : generation,
+      chatTemplateKwargs: isGemma
+          ? {
+              'source_lang_code': fromKorean ? 'ko' : 'en',
+              'target_lang_code': fromKorean ? 'en' : 'ko',
+            }
+          : null,
       enableThinking: false,
     )) {
       if (chunk.text.isNotEmpty) {
