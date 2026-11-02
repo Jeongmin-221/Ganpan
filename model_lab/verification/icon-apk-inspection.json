@@ -1,0 +1,64 @@
+{
+  "scope": "LOCAL_BUILD_ARTIFACT_NOT_INSTALLED_NOT_BENCHMARKED",
+  "apkBytes": 117037124,
+  "sha256": "1ba1a16d71b3658e357b7d67e72c39dee057d6b492c6fc951a83f7dfdbbe8eea",
+  "zipUncompressedBytes": 173541385,
+  "assetsUncompressedBytes": 77331280,
+  "llamaRuntimeUncompressedBytes": 12863440,
+  "abis": [
+    "arm64-v8a"
+  ],
+  "libraries": [
+    {
+      "path": "lib/arm64-v8a/libVkLayer_khronos_validation.so",
+      "bytes": 15240080,
+      "compressedBytes": 15240080
+    },
+    {
+      "path": "lib/arm64-v8a/libflutter.so",
+      "bytes": 38846424,
+      "compressedBytes": 38846424
+    },
+    {
+      "path": "lib/arm64-v8a/libggml-base.so",
+      "bytes": 1094552,
+      "compressedBytes": 1094552
+    },
+    {
+      "path": "lib/arm64-v8a/libggml-cpu-android_armv8.0_1.so",
+      "bytes": 1575312,
+      "compressedBytes": 1575312
+    },
+    {
+      "path": "lib/arm64-v8a/libggml.so",
+      "bytes": 119456,
+      "compressedBytes": 119456
+    },
+    {
+      "path": "lib/arm64-v8a/libllama-common.so",
+      "bytes": 4223672,
+      "compressedBytes": 4223672
+    },
+    {
+      "path": "lib/arm64-v8a/libllama.so",
+      "bytes": 4166232,
+      "compressedBytes": 4166232
+    },
+    {
+      "path": "lib/arm64-v8a/libllamadart.so",
+      "bytes": 154744,
+      "compressedBytes": 154744
+    },
+    {
+      "path": "lib/arm64-v8a/libmtmd.so",
+      "bytes": 1529472,
+      "compressedBytes": 1529472
+    },
+    {
+      "path": "lib/arm64-v8a/libtranslate_jni.so",
+      "bytes": 16361032,
+      "compressedBytes": 16361032
+    }
+  ],
+  "bundledModelFiles": []
+}
