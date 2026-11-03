@@ -1,0 +1,15 @@
+{
+  "atUtc": "2026-11-03T07:58:39.889356+00:00",
+  "modelsReleased": true,
+  "legacyRowsRetained": 299,
+  "optimizationRowsRetained": 282,
+  "radioSettingsRestored": {
+    "wifi_on": "0",
+    "mobile_data": "1"
+  },
+  "releasedAppPssKiB": 394154,
+  "thermalStatus": 2,
+  "appProcessSameAcrossExperiment": true,
+  "latestLabVmForwardRemoved": true,
+  "screenAction": "Home to release window-scoped keep-screen-on"
+}

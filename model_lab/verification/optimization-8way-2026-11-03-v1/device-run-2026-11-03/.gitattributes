@@ -1,0 +1,3 @@
+# Preserve device bytes and CSV quoting/newlines across Windows checkouts.
+journal.jsonl -text
+exports/*.csv -text whitespace=cr-at-eol

@@ -1,8 +1,8 @@
 # Optimization 8-way preparation evidence — 2026-11-03 KST
 
-**No new Android inference results exist here.** The previously authorized Galaxy disappeared from ADB before deployment. Do not reuse the 2026-11-02 results as new A measurements.
+This directory preserves the **preparation checkpoint**, made when the authorized Galaxy was temporarily disconnected. The original `execution-status.json` below remains a historical NOT RUN record. Actual subsequent Android results are in [device-run-2026-11-03](device-run-2026-11-03/README.md): development80 calls, independent holdout196 completed outputs, one retained user-cancelled attempt, and5 model loads. Do not reuse the2026-11-02 results as new A measurements.
 
-- `execution-status.json`: all8 conditions NOT RUN; timing/RAM/quality comparison counts null.
+- `execution-status.json`: original preparation status, all8 conditions NOT RUN at that checkpoint; superseded by the child's execution status for actual runs. Human quality counts remain null in both.
 - `build-proof.json`: compiled0.3.0+3 APK digest and app source hashes. Runner checks installed APK, local APK and sources before inference.
 - `apk-inspection.json`: ARM64-only; no model weights; native entries identical to prior build.
 - `size-accounting.json`: actual source/resource bytes and88,163B debug APK delta, not release overhead.

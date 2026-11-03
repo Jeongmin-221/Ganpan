@@ -1,0 +1,2856 @@
+[
+  {
+    "suiteId": "optimization-8way-2026-11-03-v1",
+    "model": "HY",
+    "phase": "development",
+    "startedUtc": "20261103T014946Z",
+    "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a",
+    "order": "Each input rotates ABCD/BCDA/CDAB/DABC; one request per condition; no automatic retries",
+    "qualityAssessment": null,
+    "offlineRequested": true,
+    "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+    "legacyJournalSha256Before": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "conditions": [
+      "HY-A",
+      "HY-B",
+      "HY-C",
+      "HY-D"
+    ],
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "loadRowId": "1793670591119840",
+    "stoppedConditions": {},
+    "completedUtc": "2026-11-03T01:52:25.720663+00:00",
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "legacyJournalSha256After": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "sourceLog": "HY-development-20261103T014946Z.json",
+    "operations": [
+      {
+        "action": "opt-load",
+        "rowId": "1793670591119840",
+        "experimentId": null,
+        "inputId": "load",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670609111206",
+        "experimentId": "HY-A",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670612992967",
+        "experimentId": "HY-B",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670615844337",
+        "experimentId": "HY-C",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670618730323",
+        "experimentId": "HY-D",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670621577527",
+        "experimentId": "HY-B",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670624408775",
+        "experimentId": "HY-C",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670627230913",
+        "experimentId": "HY-D",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670630112188",
+        "experimentId": "HY-A",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670631946056",
+        "experimentId": "HY-C",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670634760184",
+        "experimentId": "HY-D",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670637591657",
+        "experimentId": "HY-A",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670639446769",
+        "experimentId": "HY-B",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670642303924",
+        "experimentId": "HY-D",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670646138547",
+        "experimentId": "HY-A",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670648975064",
+        "experimentId": "HY-B",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670652805498",
+        "experimentId": "HY-C",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670656686286",
+        "experimentId": "HY-A",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670660539286",
+        "experimentId": "HY-B",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670664421665",
+        "experimentId": "HY-C",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670669329127",
+        "experimentId": "HY-D",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670673269965",
+        "experimentId": "HY-B",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670677254262",
+        "experimentId": "HY-C",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670682147552",
+        "experimentId": "HY-D",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670687035906",
+        "experimentId": "HY-A",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670691972633",
+        "experimentId": "HY-C",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670695880121",
+        "experimentId": "HY-D",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670699717324",
+        "experimentId": "HY-A",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670704652099",
+        "experimentId": "HY-B",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670709551557",
+        "experimentId": "HY-D",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670712487049",
+        "experimentId": "HY-A",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670716361786",
+        "experimentId": "HY-B",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670720205760",
+        "experimentId": "HY-C",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670724077230",
+        "experimentId": "HY-A",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670726992248",
+        "experimentId": "HY-B",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670729932774",
+        "experimentId": "HY-C",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670732848453",
+        "experimentId": "HY-D",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670735741676",
+        "experimentId": "HY-B",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670737664875",
+        "experimentId": "HY-C",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670740568385",
+        "experimentId": "HY-D",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670743474096",
+        "experimentId": "HY-A",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      }
+    ]
+  },
+  {
+    "suiteId": "optimization-8way-2026-11-03-v1",
+    "model": "TG",
+    "phase": "development",
+    "startedUtc": "20261103T015250Z",
+    "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a",
+    "order": "Each input rotates ABCD/BCDA/CDAB/DABC; one request per condition; no automatic retries",
+    "qualityAssessment": null,
+    "offlineRequested": true,
+    "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+    "legacyJournalSha256Before": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "conditions": [
+      "TG-A",
+      "TG-B",
+      "TG-C",
+      "TG-D"
+    ],
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "loadRowId": "1793670775122592",
+    "stoppedConditions": {},
+    "completedUtc": "2026-11-03T01:59:20.849088+00:00",
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "legacyJournalSha256After": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "sourceLog": "TG-development-20261103T015250Z.json",
+    "operations": [
+      {
+        "action": "opt-load",
+        "rowId": "1793670775122592",
+        "experimentId": null,
+        "inputId": "load",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670822945560",
+        "experimentId": "TG-A",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670832637837",
+        "experimentId": "TG-B",
+        "inputId": "D13-TR01",
+        "status": "failed",
+        "exitCode": 1
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670846187790",
+        "experimentId": "TG-C",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670850492072",
+        "experimentId": "TG-D",
+        "inputId": "D13-TR01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670854811138",
+        "experimentId": "TG-B",
+        "inputId": "D13-TR02",
+        "status": "failed",
+        "exitCode": 1
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670864391625",
+        "experimentId": "TG-C",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670868678980",
+        "experimentId": "TG-D",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670871820595",
+        "experimentId": "TG-A",
+        "inputId": "D13-TR02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670876170631",
+        "experimentId": "TG-C",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670880447467",
+        "experimentId": "TG-D",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670883779797",
+        "experimentId": "TG-A",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670886979733",
+        "experimentId": "TG-B",
+        "inputId": "MT03-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670895271721",
+        "experimentId": "TG-D",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670900571257",
+        "experimentId": "TG-A",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670904841267",
+        "experimentId": "TG-B",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670915405808",
+        "experimentId": "TG-C",
+        "inputId": "MT13-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670920757499",
+        "experimentId": "TG-A",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670927260609",
+        "experimentId": "TG-B",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670937859319",
+        "experimentId": "TG-C",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670948514959",
+        "experimentId": "TG-D",
+        "inputId": "MT08-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670959178658",
+        "experimentId": "TG-B",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670967294699",
+        "experimentId": "TG-C",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670979666561",
+        "experimentId": "TG-D",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793670993351274",
+        "experimentId": "TG-A",
+        "inputId": "SUP01-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671006973943",
+        "experimentId": "TG-C",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671018566492",
+        "experimentId": "TG-D",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671031070480",
+        "experimentId": "TG-A",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671043649459",
+        "experimentId": "TG-B",
+        "inputId": "SUP02-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671056214781",
+        "experimentId": "TG-D",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671061302925",
+        "experimentId": "TG-A",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671071932214",
+        "experimentId": "TG-B",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671082257889",
+        "experimentId": "TG-C",
+        "inputId": "MT15-ko-en",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671092793693",
+        "experimentId": "TG-A",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671101169618",
+        "experimentId": "TG-B",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671110548564",
+        "experimentId": "TG-C",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671119882245",
+        "experimentId": "TG-D",
+        "inputId": "MT04-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671129245123",
+        "experimentId": "TG-B",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671133319073",
+        "experimentId": "TG-C",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671142651771",
+        "experimentId": "TG-D",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671152185333",
+        "experimentId": "TG-A",
+        "inputId": "MT05-en-ko",
+        "status": "ok",
+        "exitCode": 0
+      }
+    ]
+  },
+  {
+    "suiteId": "optimization-8way-2026-11-03-v1",
+    "model": "HY",
+    "phase": "holdout",
+    "startedUtc": "20261103T020044Z",
+    "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a",
+    "order": "Each input rotates ABCD/BCDA/CDAB/DABC; one request per condition; no automatic retries",
+    "qualityAssessment": null,
+    "offlineRequested": true,
+    "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+    "legacyJournalSha256Before": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "excludedConditions": {},
+    "conditions": [
+      "HY-A",
+      "HY-B",
+      "HY-C",
+      "HY-D"
+    ],
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "loadRowId": "1793671248188718",
+    "stoppedConditions": {},
+    "completedUtc": "2026-11-03T02:09:05.151936+00:00",
+    "radiosRestored": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "legacyJournalSha256After": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "sourceLog": "HY-holdout-20261103T020044Z.json",
+    "operations": [
+      {
+        "action": "opt-load",
+        "rowId": "1793671248188718",
+        "experimentId": null,
+        "inputId": "load",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671262206446",
+        "experimentId": "HY-A",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671265056881",
+        "experimentId": "HY-B",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671268924755",
+        "experimentId": "HY-C",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671272797407",
+        "experimentId": "HY-D",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671276706059",
+        "experimentId": "HY-B",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671280618403",
+        "experimentId": "HY-C",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671284493901",
+        "experimentId": "HY-D",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671288383136",
+        "experimentId": "HY-A",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671292240802",
+        "experimentId": "HY-C",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671296164502",
+        "experimentId": "HY-D",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671300073945",
+        "experimentId": "HY-A",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671303991237",
+        "experimentId": "HY-B",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671307945357",
+        "experimentId": "HY-D",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671311810546",
+        "experimentId": "HY-A",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671315751329",
+        "experimentId": "HY-B",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671320749435",
+        "experimentId": "HY-C",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671325684149",
+        "experimentId": "HY-A",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671329548565",
+        "experimentId": "HY-B",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671333477761",
+        "experimentId": "HY-C",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671338458107",
+        "experimentId": "HY-D",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671342393361",
+        "experimentId": "HY-B",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671347310886",
+        "experimentId": "HY-C",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671351147377",
+        "experimentId": "HY-D",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671355052132",
+        "experimentId": "HY-A",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671358959278",
+        "experimentId": "HY-C",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671363885600",
+        "experimentId": "HY-D",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671367800203",
+        "experimentId": "HY-A",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671370690452",
+        "experimentId": "HY-B",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671375574116",
+        "experimentId": "HY-D",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671379470334",
+        "experimentId": "HY-A",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671383374137",
+        "experimentId": "HY-B",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671388333031",
+        "experimentId": "HY-C",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671393276265",
+        "experimentId": "HY-A",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671398245875",
+        "experimentId": "HY-B",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671403162116",
+        "experimentId": "HY-C",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671408105037",
+        "experimentId": "HY-D",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671413057649",
+        "experimentId": "HY-B",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671416975314",
+        "experimentId": "HY-C",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671420890087",
+        "experimentId": "HY-D",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671424779559",
+        "experimentId": "HY-A",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671428683121",
+        "experimentId": "HY-C",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671432625639",
+        "experimentId": "HY-D",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671436538051",
+        "experimentId": "HY-A",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671440444902",
+        "experimentId": "HY-B",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671444393974",
+        "experimentId": "HY-D",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671448378563",
+        "experimentId": "HY-A",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671452336845",
+        "experimentId": "HY-B",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671457361405",
+        "experimentId": "HY-C",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671461273342",
+        "experimentId": "HY-A",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671465225659",
+        "experimentId": "HY-B",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671470166470",
+        "experimentId": "HY-C",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671474104880",
+        "experimentId": "HY-D",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671478035260",
+        "experimentId": "HY-B",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671482974476",
+        "experimentId": "HY-C",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671486869766",
+        "experimentId": "HY-D",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671490741278",
+        "experimentId": "HY-A",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671494644105",
+        "experimentId": "HY-C",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671498554483",
+        "experimentId": "HY-D",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671503523199",
+        "experimentId": "HY-A",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671508591431",
+        "experimentId": "HY-B",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671513542312",
+        "experimentId": "HY-D",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671517460890",
+        "experimentId": "HY-A",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671521437043",
+        "experimentId": "HY-B",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671525363069",
+        "experimentId": "HY-C",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671529290229",
+        "experimentId": "HY-A",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671534258830",
+        "experimentId": "HY-B",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671540180598",
+        "experimentId": "HY-C",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671545136737",
+        "experimentId": "HY-D",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671550069365",
+        "experimentId": "HY-B",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671553993986",
+        "experimentId": "HY-C",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671557912643",
+        "experimentId": "HY-D",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671561858087",
+        "experimentId": "HY-A",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671565794414",
+        "experimentId": "HY-C",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671570761551",
+        "experimentId": "HY-D",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671575742306",
+        "experimentId": "HY-A",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671580676654",
+        "experimentId": "HY-B",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671585609768",
+        "experimentId": "HY-D",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671590532384",
+        "experimentId": "HY-A",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671595438967",
+        "experimentId": "HY-B",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671600428614",
+        "experimentId": "HY-C",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671605378315",
+        "experimentId": "HY-A",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671610354235",
+        "experimentId": "HY-B",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671615332391",
+        "experimentId": "HY-C",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671620288356",
+        "experimentId": "HY-D",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671625235409",
+        "experimentId": "HY-B",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671630137821",
+        "experimentId": "HY-C",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671635101742",
+        "experimentId": "HY-D",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671640022281",
+        "experimentId": "HY-A",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671645085495",
+        "experimentId": "HY-C",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671648995618",
+        "experimentId": "HY-D",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671653908765",
+        "experimentId": "HY-A",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671658848000",
+        "experimentId": "HY-B",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671663818032",
+        "experimentId": "HY-D",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671667742073",
+        "experimentId": "HY-A",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671671733849",
+        "experimentId": "HY-B",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671676711687",
+        "experimentId": "HY-C",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671680710271",
+        "experimentId": "HY-A",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671684627533",
+        "experimentId": "HY-B",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671688588134",
+        "experimentId": "HY-C",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671693533697",
+        "experimentId": "HY-D",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671698517070",
+        "experimentId": "HY-B",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671702477528",
+        "experimentId": "HY-C",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671706409891",
+        "experimentId": "HY-D",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671710318958",
+        "experimentId": "HY-A",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671714292185",
+        "experimentId": "HY-C",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671718271072",
+        "experimentId": "HY-D",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671722192112",
+        "experimentId": "HY-A",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671726086750",
+        "experimentId": "HY-B",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671730026788",
+        "experimentId": "HY-D",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671733916133",
+        "experimentId": "HY-A",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671737853841",
+        "experimentId": "HY-B",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671741801696",
+        "experimentId": "HY-C",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      }
+    ]
+  },
+  {
+    "suiteId": "optimization-8way-2026-11-03-v1",
+    "model": "TG",
+    "phase": "holdout",
+    "startedUtc": "20261103T020908Z",
+    "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a",
+    "order": "Each input rotates ABCD/BCDA/CDAB/DABC; one request per condition; no automatic retries",
+    "qualityAssessment": null,
+    "offlineRequested": true,
+    "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+    "legacyJournalSha256Before": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "excludedConditions": {
+      "TG-B": "Development did not complete 10 protocol-successful inputs; quality is separately unevaluated"
+    },
+    "conditions": [
+      "TG-A",
+      "TG-C",
+      "TG-D"
+    ],
+    "radiosBefore": {
+      "wifi_on": "1",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "loadRowId": "1793671751033079",
+    "stoppedConditions": {},
+    "sourceLog": "TG-holdout-20261103T020908Z.json",
+    "operations": [
+      {
+        "action": "opt-load",
+        "rowId": "1793671751033079",
+        "experimentId": null,
+        "inputId": "load",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671819600327",
+        "experimentId": "TG-A",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671829091130",
+        "experimentId": "TG-C",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671837369394",
+        "experimentId": "TG-D",
+        "inputId": "NEW01",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671847878483",
+        "experimentId": "TG-C",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671857420470",
+        "experimentId": "TG-D",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671868332262",
+        "experimentId": "TG-A",
+        "inputId": "NEW02",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671879083819",
+        "experimentId": "TG-C",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671888620470",
+        "experimentId": "TG-D",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671899197727",
+        "experimentId": "TG-A",
+        "inputId": "NEW03",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671909811044",
+        "experimentId": "TG-D",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671919352426",
+        "experimentId": "TG-A",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671929934606",
+        "experimentId": "TG-C",
+        "inputId": "NEW04",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671940682520",
+        "experimentId": "TG-A",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671951300736",
+        "experimentId": "TG-C",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671962095927",
+        "experimentId": "TG-D",
+        "inputId": "NEW05",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671972641272",
+        "experimentId": "TG-C",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671983330598",
+        "experimentId": "TG-D",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793671993958254",
+        "experimentId": "TG-A",
+        "inputId": "NEW06",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672004558229",
+        "experimentId": "TG-C",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672014960252",
+        "experimentId": "TG-D",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672021117617",
+        "experimentId": "TG-A",
+        "inputId": "NEW07",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672026239195",
+        "experimentId": "TG-D",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672036929284",
+        "experimentId": "TG-A",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672047673428",
+        "experimentId": "TG-C",
+        "inputId": "NEW08",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672058309117",
+        "experimentId": "TG-A",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672068854194",
+        "experimentId": "TG-C",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672080618454",
+        "experimentId": "TG-D",
+        "inputId": "NEW09",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672092186633",
+        "experimentId": "TG-C",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672101719813",
+        "experimentId": "TG-D",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672112327421",
+        "experimentId": "TG-A",
+        "inputId": "NEW10",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793672122883049",
+        "experimentId": "TG-C",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      }
+    ]
+  },
+  {
+    "suiteId": "optimization-8way-2026-11-03-v1",
+    "model": "TG",
+    "phase": "holdout",
+    "startedUtc": "20261103T074851Z",
+    "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a",
+    "order": "Each input rotates ABCD/BCDA/CDAB/DABC; one request per condition; no automatic retries",
+    "qualityAssessment": null,
+    "offlineRequested": true,
+    "apkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+    "legacyJournalSha256Before": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "excludedConditions": {
+      "TG-B": "Development did not complete 10 protocol-successful inputs; quality is separately unevaluated"
+    },
+    "conditions": [
+      "TG-A",
+      "TG-C",
+      "TG-D"
+    ],
+    "resume": {
+      "explicit": true,
+      "retryCancelledExplicit": true,
+      "cancelledOriginalRowIds": [
+        "1793672132466721"
+      ],
+      "previousAttemptRowIds": [
+        "1793671819600327",
+        "1793671829091130",
+        "1793671837369394",
+        "1793671847878483",
+        "1793671857420470",
+        "1793671868332262",
+        "1793671879083819",
+        "1793671888620470",
+        "1793671899197727",
+        "1793671909811044",
+        "1793671919352426",
+        "1793671929934606",
+        "1793671940682520",
+        "1793671951300736",
+        "1793671962095927",
+        "1793671972641272",
+        "1793671983330598",
+        "1793671993958254",
+        "1793672004558229",
+        "1793672014960252",
+        "1793672021117617",
+        "1793672026239195",
+        "1793672036929284",
+        "1793672047673428",
+        "1793672058309117",
+        "1793672068854194",
+        "1793672080618454",
+        "1793672092186633",
+        "1793672101719813",
+        "1793672112327421",
+        "1793672122883049",
+        "1793672132466721"
+      ],
+      "remainingRequestsPlanned": 53
+    },
+    "thermalGuard": {
+      "enabled": true,
+      "pauseAtOrAboveStatus": 3,
+      "maxWaitSeconds": 60,
+      "observations": [
+        {
+          "atUtc": "2026-11-03T07:48:54.686326+00:00",
+          "experimentId": "model-load",
+          "inputId": "",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:49:25.007345+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW11",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:49:31.943101+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW11",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:49:39.075117+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW12",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:49:47.291628+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW12",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:49:54.303785+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW12",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:01.340123+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW13",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:09.465035+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW13",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:17.608758+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW13",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:25.637629+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW14",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:33.874564+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW14",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:42.108571+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW14",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:50.147133+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW15",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:50:58.228895+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW15",
+          "waitedSeconds": 0,
+          "thermalStatus": 0
+        },
+        {
+          "atUtc": "2026-11-03T07:51:06.268262+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW15",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:51:16.663738+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW16",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:51:23.721301+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW16",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:51:30.752227+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW16",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:51:37.776230+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW17",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:51:49.021649+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW17",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:00.333285+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW17",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:12.954431+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW18",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:21.088829+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW18",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:30.315462+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW18",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:39.545800+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW19",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:49.729473+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW19",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:52:59.961616+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW19",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:53:10.243216+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW20",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:53:19.496776+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW20",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:53:29.706656+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW20",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:53:39.946136+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW21",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:53:50.157216+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW21",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:01.354888+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW21",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:12.632243+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW22",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:21.831678+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW22",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:32.066070+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW22",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:42.321803+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW23",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:54:51.481398+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW23",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:55:01.699856+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW23",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:55:11.913950+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW24",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:55:21.014004+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW24",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:55:31.198473+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW24",
+          "waitedSeconds": 0,
+          "thermalStatus": 1
+        },
+        {
+          "atUtc": "2026-11-03T07:55:41.484566+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW25",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:55:50.776049+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW25",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:00.003268+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW25",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:09.210736+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW26",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:18.325360+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW26",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:28.764267+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW26",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:39.168852+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW27",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:48.489549+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW27",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:56:58.880603+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW27",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:57:09.329806+00:00",
+          "experimentId": "TG-D",
+          "inputId": "NEW28",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:57:19.620969+00:00",
+          "experimentId": "TG-A",
+          "inputId": "NEW28",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        },
+        {
+          "atUtc": "2026-11-03T07:57:29.882056+00:00",
+          "experimentId": "TG-C",
+          "inputId": "NEW28",
+          "waitedSeconds": 0,
+          "thermalStatus": 2
+        }
+      ]
+    },
+    "radiosBefore": {
+      "wifi_on": "0",
+      "mobile_data": "1"
+    },
+    "activeDefaultNetwork": [
+      "Active default network: none"
+    ],
+    "loadRowId": "1793692135227922",
+    "stoppedConditions": {},
+    "completedUtc": "2026-11-03T07:57:40.188329+00:00",
+    "radiosRestored": {
+      "wifi_on": "0",
+      "mobile_data": "1"
+    },
+    "legacyJournalSha256After": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+    "sourceLog": "TG-holdout-20261103T074851Z.json",
+    "operations": [
+      {
+        "action": "opt-load",
+        "rowId": "1793692135227922",
+        "experimentId": null,
+        "inputId": "load",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692165565089",
+        "experimentId": "TG-D",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692172547137",
+        "experimentId": "TG-A",
+        "inputId": "NEW11",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692179753198",
+        "experimentId": "TG-D",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692187906443",
+        "experimentId": "TG-A",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692194939765",
+        "experimentId": "TG-C",
+        "inputId": "NEW12",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692201987517",
+        "experimentId": "TG-A",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692210087500",
+        "experimentId": "TG-C",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692218222593",
+        "experimentId": "TG-D",
+        "inputId": "NEW13",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692226292388",
+        "experimentId": "TG-C",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692234520137",
+        "experimentId": "TG-D",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692242735854",
+        "experimentId": "TG-A",
+        "inputId": "NEW14",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692250813593",
+        "experimentId": "TG-C",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692258853050",
+        "experimentId": "TG-D",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692266956063",
+        "experimentId": "TG-A",
+        "inputId": "NEW15",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692277283377",
+        "experimentId": "TG-D",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692284361388",
+        "experimentId": "TG-A",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692291366317",
+        "experimentId": "TG-C",
+        "inputId": "NEW16",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692298410025",
+        "experimentId": "TG-A",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692309680952",
+        "experimentId": "TG-C",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692320984569",
+        "experimentId": "TG-D",
+        "inputId": "NEW17",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692333623087",
+        "experimentId": "TG-C",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692341768548",
+        "experimentId": "TG-D",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692350969161",
+        "experimentId": "TG-A",
+        "inputId": "NEW18",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692360169390",
+        "experimentId": "TG-C",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692370400119",
+        "experimentId": "TG-D",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692380636263",
+        "experimentId": "TG-A",
+        "inputId": "NEW19",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692390938193",
+        "experimentId": "TG-D",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692400136575",
+        "experimentId": "TG-A",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692410345420",
+        "experimentId": "TG-C",
+        "inputId": "NEW20",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692420602569",
+        "experimentId": "TG-A",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692430798794",
+        "experimentId": "TG-C",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692442032775",
+        "experimentId": "TG-D",
+        "inputId": "NEW21",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692453281087",
+        "experimentId": "TG-C",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692462472924",
+        "experimentId": "TG-D",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692472732322",
+        "experimentId": "TG-A",
+        "inputId": "NEW22",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692482967328",
+        "experimentId": "TG-C",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692492144408",
+        "experimentId": "TG-D",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692502349419",
+        "experimentId": "TG-A",
+        "inputId": "NEW23",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692512570939",
+        "experimentId": "TG-D",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692521675055",
+        "experimentId": "TG-A",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692531918514",
+        "experimentId": "TG-C",
+        "inputId": "NEW24",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692542167888",
+        "experimentId": "TG-A",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692551420395",
+        "experimentId": "TG-C",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692560653622",
+        "experimentId": "TG-D",
+        "inputId": "NEW25",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692569872354",
+        "experimentId": "TG-C",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692579045261",
+        "experimentId": "TG-D",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692589467257",
+        "experimentId": "TG-A",
+        "inputId": "NEW26",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692599854875",
+        "experimentId": "TG-C",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692609159774",
+        "experimentId": "TG-D",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692619539197",
+        "experimentId": "TG-A",
+        "inputId": "NEW27",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692630003298",
+        "experimentId": "TG-D",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692640272454",
+        "experimentId": "TG-A",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      },
+      {
+        "action": "opt-run",
+        "rowId": "1793692650572505",
+        "experimentId": "TG-C",
+        "inputId": "NEW28",
+        "status": "ok",
+        "exitCode": 0
+      }
+    ]
+  }
+]

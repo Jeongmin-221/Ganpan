@@ -1,0 +1,14 @@
+{
+  "atUtc": "2026-11-03T08:14:50.034171+00:00",
+  "hostPythonCompilation": "PASS: three changed scripts",
+  "resumeGuard": "PASS: actual interrupted journal selects53 requests, skips31 completed, retries1 cancelled; complete/failed requests are never rerun",
+  "rawJournalAndCsv": "PASS: 282 unique row IDs,277 requests,38 comparison inputs,15 stored summaries reproduced",
+  "protocolAuditExactExcerpts": "PASS: all4 excerpts match unchanged device raw outputs",
+  "humanAssessmentNull": "PASS: no invented semantic scores or comparison counts",
+  "frozenAppAndAssets": "PASS: build source hashes, holdout code hashes, fixture fingerprint and model metadata unchanged",
+  "legacyDataAndAudio": "PASS: seven protected files and41 WAV hashes unchanged",
+  "stoppedJournalPrefix": "PASS: original stopped bytes are a full prefix of final raw journal",
+  "artifactPrivacy": "PASS: no VM auth URI, USB serial, model/audio/APK/native files",
+  "documentationLocalLinks": 31,
+  "noDeviceOrModelInvokedForTheseChecks": true
+}

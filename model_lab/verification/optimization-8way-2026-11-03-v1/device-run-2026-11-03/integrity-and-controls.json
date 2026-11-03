@@ -1,0 +1,69 @@
+{
+  "journalRows": 282,
+  "actualModelCalls": 277,
+  "uniqueInputConditionPairs": 276,
+  "cancelledOriginalRows": 1,
+  "modelLoadRows": 5,
+  "appPostSemanticCorrections": 0,
+  "humanQualityAssessments": 0,
+  "allInferenceCallsPerRequest": 1,
+  "originalStoppedJournalIsBytePrefix": true,
+  "frozenInputAndCodeChecks": "PASS",
+  "legacyReportsCsvJsonlLockAnd41Wavs": "BYTE_IDENTICAL",
+  "outputEqualityVsA": {
+    "HY-B": {
+      "identicalRawOutputs": 12,
+      "pairedInputs": 28,
+      "scope": "String equality only, not quality improvements"
+    },
+    "HY-C": {
+      "identicalRawOutputs": 22,
+      "pairedInputs": 28,
+      "scope": "String equality only, not quality improvements"
+    },
+    "HY-D": {
+      "identicalRawOutputs": 27,
+      "pairedInputs": 28,
+      "scope": "String equality only, not quality improvements"
+    },
+    "TG-B": {
+      "identicalRawOutputs": 0,
+      "pairedInputs": 0,
+      "scope": "String equality only, not quality improvements"
+    },
+    "TG-C": {
+      "identicalRawOutputs": 28,
+      "pairedInputs": 28,
+      "scope": "String equality only, not quality improvements"
+    },
+    "TG-D": {
+      "identicalRawOutputs": 27,
+      "pairedInputs": 28,
+      "scope": "String equality only, not quality improvements"
+    }
+  },
+  "activeTerminologyPairedCosts": {
+    "HY": {
+      "inputs": 7,
+      "aMeanTotalMs": 2358.752,
+      "cMeanTotalMs": 2909.4194285714284
+    },
+    "TG": {
+      "inputs": 7,
+      "aMeanTotalMs": 8096.519571428572,
+      "cMeanTotalMs": 8766.164
+    }
+  },
+  "resume": {
+    "requests": 53,
+    "retriedUserCancelledRowIds": [
+      "1793672132466721"
+    ],
+    "thermalGuardMaxStatus": 2,
+    "cooldownWaits": 0
+  },
+  "nonCancelledOutputs": 276,
+  "automaticOkOutputs": 274,
+  "protocolPassingOutputs": 272,
+  "protocolStatusIsNotSemanticQuality": true
+}

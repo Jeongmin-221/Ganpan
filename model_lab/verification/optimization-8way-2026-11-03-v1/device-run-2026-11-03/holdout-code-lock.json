@@ -1,0 +1,10 @@
+{
+  "frozenBeforeHoldout": true,
+  "atUtc": "2026-11-03T02:00:45.328427+00:00",
+  "sources": {
+    "lib/optimization_suite.dart": "92523e7f9035576fdf994d5eabad1759da75f0ad6a6a40a9627bc6a02754fcc2",
+    "lib/translation_adapters.dart": "97326bef5f93835c5f3c16fe24ad569aab0d9a2d82162b47a943498ff3ff885b",
+    "lib/lab_controller.dart": "b4eae8dd2bd0f64ceed3ecc0f2710a98cb3b1e258a8b4add46eacdaec1aba098"
+  },
+  "assetsSha256": "99c83140c97a911751d407642a5a2ccadf1a94fcce4bd0ca174666cc628d0c3a"
+}

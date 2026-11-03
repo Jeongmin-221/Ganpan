@@ -110,11 +110,21 @@ TG-B는 공식 context API가 아닌 text wrapper 실험이며, TG-C는 자동 �
 개발10입력과 독립28평가입력(양방향14개씩)을 `assets/optimization/`에 SHA로 고정했다.
 실험 journal과 모델 load 기록은 별도 `optimization-8way-2026-11-03-v1/`에 저장한다.
 기존41입력 결과를 새 A로 대신하지 않는다. 사람 평가 전 개선/악화 수는 null이다.
-현재 승인 기기 연결이 사라져 **새8조건의 Android 실행은 NOT RUN**이다.
-빌드·단위 테스트를 실제 추론 성공으로 보지 않는다.
+개발10문장×8조건과, 형식 검증을 통과한 **HY-A/B/C/D·TG-A/C/D의7조건×독립28문장**을
+Galaxy에서 실행했다. TG-B의 문맥 적용4개는 설명/표지 유출로 실패해 평가에서 제외했다.
+사용자 중지1건을 보존하고 재개 때 미완료53건만 처리했다. 총277모델 호출/로드5회이며
+사람 평가 전 개선/악화 수와 품질 점수는 여전히 null이다. HY-C는 계산서·체크아웃 사례의
+우선 검수 후보이고, 역 이름·포장 등의 새 오역도 남았다. 최종 엔진 채택은 미정이다.
+
+[같은 입력8조건 실제 CSV](verification/optimization-8way-2026-11-03-v1/device-run-2026-11-03/exports/same-input-comparison.csv) ·
+[원본 journal·성능·중단/재개 증거](verification/optimization-8way-2026-11-03-v1/device-run-2026-11-03/README.md)
 
 [8종 정의·정확한 입력 처리·검증 범위·실행 명령](../docs/ON_DEVICE_TRANSLATION_OPTIMIZATION_8WAY.md)을 따른다.
 `tool/run_optimization_8way.py`는 설치 APK/소스/fixture SHA를 검사하고, 개발 형식 검증을
 통과한 조건만 holdout으로 확장한다. 한 조건3회 연속 실패 시 중단하며 자동 재시도하지 않는다.
+명시적 `--resume`은 미시도만, `--resume --retry-cancelled`는 취소된 요청까지 처리하며
+완료/실패 요청은 다시 실행하지 않는다. `--thermal-guard`는 요청 사이에만 발열을 확인한다.
 `tool/summarize_optimization_8way.py`는 실제 별도 JSONL에서 같은 입력8조건 CSV와
-split/모델/조건/설정별 집계를 생성하고 이전 출력 폴더를 덮어쓰지 않는다.
+split/모델/조건/설정별 집계를 생성한다. 별도 구조 감사는 원본 상태와 구분해 반영한다.
+`tool/collect_optimization_results.py`는 승인 기기의 Lab 증거만 읽어 수집하고,
+이전 결과·출력 폴더를 덮어쓰지 않는다. 실행 후 모델 해제·통신 설정 복구도 완료했다.

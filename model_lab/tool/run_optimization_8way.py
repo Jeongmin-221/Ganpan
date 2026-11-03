@@ -13,9 +13,27 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE='com.traversation.traversation_model_lab'
+
+
+def remaining_requests(previous,codes,cases,phase,resume=False,retry_cancelled=False):
+    attempted={}
+    for r in previous:
+        if r.get('kind')=='optimization' and r.get('split')==phase and r.get('experimentId') in codes:
+            attempted.setdefault((r['experimentId'],r['inputId']),[]).append(r)
+    if attempted and not resume:raise RuntimeError('This phase/model already has attempts. Use explicit --resume; completed results will never be rerun.')
+    if retry_cancelled and not resume:raise ValueError('--retry-cancelled requires explicit --resume')
+    pending=set();cancelled=[]
+    for code in codes:
+        for case in cases:
+            pair=(code,case['id']);old=attempted.get(pair,[])
+            if not old:pending.add(pair)
+            elif retry_cancelled and all(r['status']=='cancelled' for r in old):
+                pending.add(pair);cancelled.extend(r['id'] for r in old)
+    return pending,cancelled
 
 
 def main():
@@ -26,6 +44,9 @@ def main():
     p.add_argument('--phase',required=True,choices=['development','holdout'])
     p.add_argument('--dart',required=True,type=Path)
     p.add_argument('--offline',action='store_true')
+    p.add_argument('--resume',action='store_true',help='Continue only unattempted requests; preserve earlier rows/logs')
+    p.add_argument('--retry-cancelled',action='store_true',help='With --resume, submit only previously user-cancelled requests once again')
+    p.add_argument('--thermal-guard',action='store_true',help='Between requests, wait at most60s if Android thermal status>=3, then preserve/pause')
     a=p.parse_args()
     if not re.fullmatch(r'[A-Za-z0-9._:-]+',a.serial) or not re.fullmatch(r'[A-Za-z0-9._-]+',a.session):raise ValueError('Invalid serial/session')
     assets=ROOT/'assets/optimization'
@@ -67,7 +88,12 @@ def main():
         if required and (r.returncode or v.get('ok') is not True):raise RuntimeError(str(v.get('status') or v.get('error')))
         return v
     def journal():
-        r=subprocess.run([adb,'-s',a.serial,'exec-out','run-as',PACKAGE,'cat',f'files/model-lab/{suite}/results.jsonl'],capture_output=True,timeout=40)
+        path=f'files/model-lab/{suite}/results.jsonl'
+        # exec-out may return exit0 with cat's error in stdout. Probe with shell-v2 first.
+        exists=subprocess.run([adb,'-s',a.serial,'shell','run-as',PACKAGE,'test','-f',path],capture_output=True,timeout=40)
+        if exists.returncode==1 and not exists.stdout.strip() and not exists.stderr.strip():return b'',[]
+        if exists.returncode:raise RuntimeError('Cannot inspect the experiment journal without losing evidence')
+        r=subprocess.run([adb,'-s',a.serial,'exec-out','run-as',PACKAGE,'cat',path],capture_output=True,timeout=40)
         if r.returncode:
             if b'No such file' in r.stderr:return b'',[]
             raise RuntimeError('Cannot preserve the experiment journal: '+r.stderr.decode('utf-8',errors='replace'))
@@ -77,8 +103,6 @@ def main():
     _,previous=journal()
     codes=[a.model+'-'+m for m in 'ABCD']
     cases=json.loads(raw[a.phase])['cases']
-    if any(r.get('kind')=='optimization' and r.get('split')==a.phase and r.get('experimentId') in codes for r in previous):
-        raise RuntimeError('This phase/model already has attempts. Preserve them; do not silently rerun an evaluation.')
     if a.phase=='holdout':
         eligible=[];reasons={}
         for code in codes:
@@ -95,9 +119,30 @@ def main():
         if frozen.exists():
             if json.loads(frozen.read_text(encoding='utf-8'))['sources']!=hashes:raise RuntimeError('Rules changed after holdout began')
         else:frozen.write_text(json.dumps({'frozenBeforeHoldout':True,'atUtc':datetime.now(timezone.utc).isoformat(),'sources':hashes,'assetsSha256':asset_sha},indent=2)+'\n',encoding='utf-8')
-    data['conditions']=codes;save()
-    if not codes:print('No eligible conditions; no holdout inference performed');return
+    pending,retry_ids=remaining_requests(previous,codes,cases,a.phase,a.resume,a.retry_cancelled)
+    data['conditions']=codes
+    data['resume']={'explicit':a.resume,'retryCancelledExplicit':a.retry_cancelled,'cancelledOriginalRowIds':retry_ids,
+        'previousAttemptRowIds':[r['id'] for r in previous if r.get('kind')=='optimization' and r.get('split')==a.phase and r.get('experimentId') in codes],
+        'remainingRequestsPlanned':len(pending)}
+    data['thermalGuard']={'enabled':a.thermal_guard,'pauseAtOrAboveStatus':3,'maxWaitSeconds':60,'observations':[]}
+    save()
+    if not pending:print('No remaining eligible requests; no model loaded or inference performed');return
+    def thermal_slot(code,input_id):
+        if not a.thermal_guard:return True
+        for waited in range(0,61,10):
+            text=sh('dumpsys','thermalservice')
+            found=re.search(r'^Thermal Status:\s*(\d+)',text,re.MULTILINE)
+            level=int(found.group(1)) if found else None
+            data['thermalGuard']['observations'].append({'atUtc':datetime.now(timezone.utc).isoformat(),'experimentId':code,'inputId':input_id,'waitedSeconds':waited,'thermalStatus':level});save()
+            if level is None:raise RuntimeError('Thermal guard cannot verify current Android status; no next request sent')
+            if level<3:return True
+            print('THERMAL WAIT',level,'waited',waited,'seconds; no inference active',flush=True)
+            if waited==60:
+                data['thermalPausedReason']='Android thermal status stayed >=3 for60s; remaining requests preserved';save();return False
+            time.sleep(10)
+        return False
     radios=None
+    thermally_paused=False
     try:
         status=call('status')
         if status.get('optimizationAssetsSha256')!=asset_sha:raise RuntimeError('Installed assets differ from frozen host fixtures')
@@ -112,6 +157,9 @@ def main():
                 time.sleep(1)
             if active!=['Active default network: none']:raise RuntimeError('Offline state not confirmed')
             data['activeDefaultNetwork']=active
+        if not thermal_slot('model-load',''):
+            thermally_paused=True
+            return
         load=call('opt-load',a.model)
         data['loadRowId']=load['lastOptimizationResult']['id'];save()
         stopped={};failures={code:0 for code in codes}
@@ -119,7 +167,9 @@ def main():
             order='ABCD'[index%4:]+'ABCD'[:index%4]
             for method in order:
                 code=a.model+'-'+method
-                if code not in codes or code in stopped:continue
+                if code not in codes or code in stopped or (code,c['id']) not in pending:continue
+                if not thermal_slot(code,c['id']):
+                    thermally_paused=True;break
                 value=call('opt-run',code,c['id'],required=False)
                 row=value.get('lastOptimizationResult') or {}
                 if row.get('inputId')!=c['id'] or row.get('experimentId')!=code:
@@ -133,7 +183,8 @@ def main():
                     stopped[code]='Three consecutive failed attempts in this condition; bounded stop, raw outputs retained'
                     print('STOP CONDITION',code,stopped[code],flush=True)
             data['stoppedConditions']=stopped;save()
-        data['completedUtc']=datetime.now(timezone.utc).isoformat()
+            if thermally_paused:break
+        data['pausedUtc' if thermally_paused else 'completedUtc']=datetime.now(timezone.utc).isoformat()
     finally:
         try:call('release',required=False)
         finally:
@@ -145,6 +196,7 @@ def main():
             data['legacyJournalSha256After']=after;save()
             if after!=old_sha:raise RuntimeError('Legacy journal changed; keep all data and investigate')
             print('Saved',log.name,'experiment rows',len(rows),'legacy journal unchanged',flush=True)
+        if thermally_paused:sys.exit(3)
 
 
 if __name__=='__main__':main()

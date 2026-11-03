@@ -1,0 +1,112 @@
+{
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "dateKst": "2026-11-03",
+  "status": "INFERENCE_COMPLETE_HUMAN_REVIEW_PENDING",
+  "actualModelCalls": 277,
+  "uniqueInputConditionPairs": 276,
+  "developmentCalls": 80,
+  "heldoutCompleteOutputs": 196,
+  "retainedUserCancelledAttempts": 1,
+  "modelLoads": 5,
+  "automaticStatuses": {
+    "ok": 274,
+    "failed": 2,
+    "cancelled": 1
+  },
+  "protocolStatuses": {
+    "ok": 272,
+    "failed": 4,
+    "cancelled": 1
+  },
+  "quality": {
+    "humanAssessed": 0,
+    "improvedCount": null,
+    "worseCount": null,
+    "weightedScore": null,
+    "scope": "No human quality review. Structural completion and string equality are not translation accuracy."
+  },
+  "conditions": [
+    {
+      "experimentId": "HY-A",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-B",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-C",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "HY-D",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-A",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-B",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 6,
+      "heldoutComplete": 0,
+      "heldoutStatus": "NOT RUN: all4 context-applied development inputs leaked context/labels",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-C",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    },
+    {
+      "experimentId": "TG-D",
+      "developmentAttempts": 10,
+      "developmentProtocolPass": 10,
+      "heldoutComplete": 28,
+      "heldoutStatus": "COMPLETE",
+      "improvedCount": null,
+      "worseCount": null
+    }
+  ],
+  "resume": {
+    "requests": 53,
+    "retriedUserCancelledRowIds": [
+      "1793672132466721"
+    ],
+    "thermalGuardMaxStatus": 2,
+    "cooldownWaits": 0
+  },
+  "cleanup": "See cleanup-state.json; model release/radio restoration/Home/forward removal completed.",
+  "rawEvidence": "journal.jsonl retained without changes; stopped journal is an exact byte prefix."
+}

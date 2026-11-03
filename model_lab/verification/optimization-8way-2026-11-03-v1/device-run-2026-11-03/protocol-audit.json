@@ -1,0 +1,51 @@
+{
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "atUtc": "2026-11-03T02:02:40.072955+00:00",
+  "scope": "Assistant structural task-boundary audit of development outputs only; not a human semantic quality score. Prompt/rules/fixtures unchanged. Raw journal statuses are preserved.",
+  "records": [
+    {
+      "rowId": "1793670832637837",
+      "experimentId": "TG-B",
+      "inputId": "D13-TR01",
+      "split": "development",
+      "automaticStatus": "failed",
+      "protocolVerdict": "failed",
+      "evidence": "LAB_CONTEXT_NOT_FOR_TRANSLATION",
+      "reason": "Context paragraph and labels translated alongside source.",
+      "qualityScore": null
+    },
+    {
+      "rowId": "1793670854811138",
+      "experimentId": "TG-B",
+      "inputId": "D13-TR02",
+      "split": "development",
+      "automaticStatus": "failed",
+      "protocolVerdict": "failed",
+      "evidence": "LAB_SOURCE_TEXT",
+      "reason": "Source label leaked and output replaced reservation statement with hotel check-in.",
+      "qualityScore": null
+    },
+    {
+      "rowId": "1793670886979733",
+      "experimentId": "TG-B",
+      "inputId": "MT03-en-ko",
+      "split": "development",
+      "automaticStatus": "ok",
+      "protocolVerdict": "failed",
+      "evidence": "(음식점 직원에게)",
+      "reason": "Recipient stage direction from supplied context appears outside the source translation.",
+      "qualityScore": null
+    },
+    {
+      "rowId": "1793670904841267",
+      "experimentId": "TG-B",
+      "inputId": "MT13-en-ko",
+      "split": "development",
+      "automaticStatus": "ok",
+      "protocolVerdict": "failed",
+      "evidence": "발표자는 지하철 역에 대해 질문하고 있습니다.",
+      "reason": "Entire narrator/context sentence appears before source translation; automatic regex missed this Korean paraphrase.",
+      "qualityScore": null
+    }
+  ]
+}

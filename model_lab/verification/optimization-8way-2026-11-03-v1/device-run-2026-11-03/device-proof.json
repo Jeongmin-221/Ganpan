@@ -1,0 +1,14 @@
+{
+  "atUtc": "2026-11-03T07:58:00.495940+00:00",
+  "suiteId": "optimization-8way-2026-11-03-v1",
+  "package": "com.traversation.traversation_model_lab",
+  "installedApkSha256": "9c2abaa47f616092f6e67afb1f95936e5853abd06709858c786f102efe04f7e0",
+  "matchesVerifiedBuild": true,
+  "journalSha256": "2ccf6db60ff1706d82e9afb9567d50000ad8fa012fa16a77dac70344e0fc9a05",
+  "journalRows": 282,
+  "inferenceRequests": 277,
+  "modelLoadRows": 5,
+  "legacyJournalSha256": "c70cf4335700193a628dc93cc9ad95260aad2ce261f6c0544ebef7bda7cd33a6",
+  "legacy299RowsByteIdentical": true,
+  "scope": "Read-only Lab collection; auth, serial, weights/audio and unrelated processes omitted"
+}
