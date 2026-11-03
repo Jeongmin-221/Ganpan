@@ -210,7 +210,6 @@ class _InterpreterState extends State<InterpreterPage> {
     // Snapshot the draft and direction before awaiting the engine.
     final operation = conversation.send(text);
     final submitted = conversation.messages.lastOrNull;
-    final online = conversation.serverMode;
     if (conversation.busy) {
       input.clear();
       focus.unfocus();
@@ -219,7 +218,6 @@ class _InterpreterState extends State<InterpreterPage> {
     unawaited(
       operation.then((_) {
         if (mounted &&
-            online &&
             submitted != null &&
             conversation.messages.contains(submitted) &&
             submitted.failed &&
@@ -251,7 +249,7 @@ class _InterpreterState extends State<InterpreterPage> {
               tooltip: ui(context, UiMessages.m318),
               onPressed: () {
                 unawaited(conversation.stopAudio());
-                showTranslationInfo(context, server: conversation.serverMode);
+                showTranslationInfo(context);
               },
               icon: const Icon(Icons.info_outline),
             ),
@@ -286,9 +284,7 @@ class _InterpreterState extends State<InterpreterPage> {
               borderRadius: BorderRadius.circular(12),
             ),
             child: LText(
-              conversation.serverMode
-                  ? UiMessages.serverNotConfigured
-                  : UiMessages.cUnavailable,
+              UiMessages.cUnavailable,
               style: TextStyle(fontSize: 12),
             ),
           ),
@@ -355,11 +351,7 @@ class _InterpreterState extends State<InterpreterPage> {
               if (m.pending) ...[
                 const LinearProgressIndicator(),
                 const SizedBox(height: 8),
-                LText(
-                  conversation.serverMode
-                      ? conversation.status
-                      : UiMessages.cTranslating,
-                ),
+                LText(conversation.status),
               ] else if (m.failed) ...[
                 LText(
                   m.failure != null
@@ -379,7 +371,7 @@ class _InterpreterState extends State<InterpreterPage> {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 6),
-                ServerTranslationReviewLabel(result: result),
+                TranslationReviewLabel(result: result),
                 Wrap(
                   spacing: 2,
                   children: [
@@ -482,9 +474,7 @@ class _InterpreterState extends State<InterpreterPage> {
               ? null
               : send,
           icon: const Icon(Icons.send_outlined),
-          label: LText(
-            conversation.serverMode ? UiMessages.serverOnline : UiMessages.m335,
-          ),
+          label: LText(UiMessages.m335),
         ),
       ],
     ),
@@ -500,11 +490,11 @@ class _InterpreterState extends State<InterpreterPage> {
           ? UiMessages.cRecognizing
           : UiMessages.cListening;
     } else if (c.busy) {
-      label = c.serverMode ? c.status : UiMessages.cTranslating;
+      label = c.status;
     } else if (c.speaking) {
       label = UiMessages.cSpeaking;
     } else if (c.status.isNotEmpty) {
-      label = c.serverMode ? c.status : UiMessages.cError;
+      label = c.status;
     }
     if (label.isEmpty) return const SizedBox.shrink();
     return ConstrainedBox(
@@ -527,9 +517,7 @@ class _InterpreterState extends State<InterpreterPage> {
                   if (c.recording || c.speaking || c.busy)
                     IconButton(
                       tooltip: ui(context, UiMessages.cStop),
-                      onPressed: c.serverMode && c.busy
-                          ? c.cancelTranslation
-                          : c.stopAudio,
+                      onPressed: c.busy ? c.cancelTranslation : c.stopAudio,
                       icon: const Icon(Icons.stop_circle_outlined),
                     ),
                 ],

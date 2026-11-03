@@ -7,6 +7,7 @@ import '../l10n/ui_messages.dart';
 import 'translation_configuration.dart';
 import 'translation_messages.dart';
 import 'translation_service.dart';
+import 'hy_terminology.dart';
 
 /// Transient conversation only. Saving a phrase remains an explicit TravelStore action.
 class ConversationMessage {
@@ -21,9 +22,9 @@ class ConversationMessage {
 }
 
 class ConversationController extends ChangeNotifier {
-  TranslationEngine _engine;
+  final TranslationEngine _engine;
   TranslationEngine get engine => _engine;
-  bool _ownsEngine;
+  final bool _ownsEngine;
   final VoiceService voice;
   final bool Function() canSpeak;
   final Duration audioPreparationTimeout;
@@ -48,29 +49,20 @@ class ConversationController extends ChangeNotifier {
   int? playingId;
   String status = '';
   ConversationMessage? _activeMessage;
-  bool get serverMode => engine.isServer;
-
-  void selectBackend(bool online) {
-    if (!TranslationConfiguration.serverEnabled ||
-        online == serverMode ||
-        (busy && !serverMode)) {
-      return;
+  final Set<String> _confirmedSenses = {};
+  Set<String> get confirmedTermSenses => Set.unmodifiable(_confirmedSenses);
+  void confirmTermSense(String sense, bool confirmed) {
+    if (busy || !HyTerminology.senseLabels.containsKey(sense)) return;
+    if (confirmed) {
+      _confirmedSenses.add(sense);
+    } else {
+      _confirmedSenses.remove(sense);
     }
-    cancelTranslation();
-    if (_ownsEngine && engine is ManagedTranslationEngine) {
-      (engine as ManagedTranslationEngine).dispose();
-    }
-    _engine = TranslationConfiguration.create(online: online);
-    _ownsEngine = true;
-    status = serverMode && !engine.supported
-        ? UiMessages.serverNotConfigured
-        : '';
-    unawaited(stopAudio());
     _notify();
   }
 
   void cancelTranslation() {
-    if (!serverMode || !busy) return;
+    if (!busy || engine is! ManagedTranslationEngine) return;
     ++_generation;
     if (engine is ManagedTranslationEngine) {
       (engine as ManagedTranslationEngine).cancel();
@@ -83,7 +75,7 @@ class ConversationController extends ChangeNotifier {
     }
     _activeMessage = null;
     busy = false;
-    status = UiMessages.serverCancelled;
+    status = translationFailureMessage(TranslationFailureCode.cancelled);
     _notify();
   }
 
@@ -198,9 +190,9 @@ class ConversationController extends ChangeNotifier {
       return false;
     }
     if (!engine.supported) {
-      status = serverMode
-          ? UiMessages.serverNotConfigured
-          : 'Translation unavailable · Android app required.';
+      status = translationFailureMessage(
+        TranslationFailureCode.unsupportedPlatform,
+      );
       _notify();
       return false;
     }
@@ -234,9 +226,8 @@ class ConversationController extends ChangeNotifier {
     message.failed = false;
     message.failure = null;
     message.result = null;
-    status = serverMode
-        ? UiMessages.serverWaiting
-        : 'Checking language models…';
+    final confirmedSenses = Set<String>.of(_confirmedSenses);
+    status = 'Checking the existing HY-C model…';
     _notify();
     int? audioEpoch, voiceGeneration;
     try {
@@ -251,6 +242,7 @@ class ConversationController extends ChangeNotifier {
         engine,
         message.source,
         fromKorean: message.fromKorean,
+        confirmedSenses: confirmedSenses,
         progress: (text) {
           if (current()) {
             status = text;
@@ -263,7 +255,15 @@ class ConversationController extends ChangeNotifier {
         throw StateError('Empty translation');
       }
       message.result = value;
-      status = serverMode ? UiMessages.serverComplete : '';
+      status = '';
+    } on TimeoutException {
+      if (!current()) return;
+      if (engine is ManagedTranslationEngine) {
+        (engine as ManagedTranslationEngine).cancel();
+      }
+      message.failed = true;
+      message.failure = TranslationFailureCode.timeout;
+      status = translationFailureMessage(TranslationFailureCode.timeout);
     } on TranslationFailure catch (error) {
       if (!current()) return;
       message.failed = true;
@@ -272,7 +272,9 @@ class ConversationController extends ChangeNotifier {
     } catch (_) {
       if (!current()) return;
       message.failed = true;
-      status = 'Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.';
+      status = translationFailureMessage(
+        TranslationFailureCode.invalidResponse,
+      );
     } finally {
       if (current()) {
         busy = message.pending = false;

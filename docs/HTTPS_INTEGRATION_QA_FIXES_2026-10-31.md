@@ -1,5 +1,7 @@
 # HTTPS 통합 QA 수정 — 2026-10-31
 
+**과거 검증 기록:** 2026-11-03 정식 앱의 서버 번역·인증·Pairing 기능과 전용 테스트를 제거했다. 아래 당시 QA 결과는 이력으로 보존하며 현재 실행 절차가 아니다. 최신 경로는 [HY-C 정식 통합](HY_C_ON_DEVICE_INTEGRATION.md)을 따른다.
+
 범위: 현지화 생성물 누락, 번역 전 음성 중지 대기, 테스터 보안 저장소 대기. 실제 서버 요청·토큰 사용·Android 빌드/실기기·ADB·배포는 수행하지 않았다.
 
 ## 현지화
@@ -27,11 +29,7 @@
 
 Flutter 3.47.9 / Dart 3.13.7. 패키지 업데이트 없음. 모든 HTTP·네이티브 저장소/음성 호출은 모의 환경에서 검증했다. 타임아웃은 가상 시간과 제어 가능한 Future를 사용했다.
 
-```powershell
-flutter analyze --no-pub
-flutter test --no-pub test/tester_translation_auth_test.dart test/tester_token_settings_test.dart test/translation_preparation_timeout_test.dart --dart-define=TRANSLATION_SERVER_ENABLED=true --dart-define=TRANSLATION_API_BASE_URL=https://translate.jungmin.site
-flutter test --no-pub test/server_translation_test.dart test/conversation_test.dart
-```
+당시 서버 전용 테스트·서버 환경변수를 사용하는 명령은 기능 제거와 함께 폐기했다. 현재 검증 명령은 HY-C 통합 문서에 있다.
 
 - 인증 단위·토큰 설정 위젯·음성 중지 회귀: 20개 통과. 새 회귀는 조회/존재 확인의 무응답, 늦은 저장·삭제, 잘못된 삭제 성공 응답, UI 복구, 음성 중지 실패/재시도/취소/종료를 포함한다.
 - 기존 서버·대화 흐름: 29개 통과. STT → 번역 → TTS 정상 흐름과 오래된 응답/인증 실패 보호를 포함한다.

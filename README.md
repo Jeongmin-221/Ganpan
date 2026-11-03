@@ -1,5 +1,9 @@
 # 간판한글
 
+## HY-C 정식 번역 통합 · 2026-11-03
+
+정식 통역 화면은 **Hy-MT2 1.8B Q4_K_M + 확인된 terminology 지시(HY-C)**를 기기에서 실행합니다. 홈서버 번역·Pairing·토큰 설정을 제거했고, 기존 로컬 GGUF만 검증해 사용합니다. [통합·검증·휴대폰 최소 확인 안내](docs/HY_C_ON_DEVICE_INTEGRATION.md)를 참고하세요. 아래 과거 QA와 개발 기록은 당시 상태를 보존한 것입니다.
+
 ## 대화 통역기 개편
 
 2026-10-21: 두 마이크와 대화 기록 중심의 Flutter Interpreter, 4개 언어 UI, 자동 읽기와 키보드 입력을 구현했습니다. [PRD v1.2](Ganpan_대화통역기_PRD_v1.2.docx), [검토용 Markdown](docs/PRD_CONVERSATION_INTERPRETER_v1.2.md), [구현과 검증](docs/CONVERSATION_INTERPRETER.md)을 참고하세요. 실제 Android 번역·음성은 NOT TESTED이며 APK를 새로 빌드하지 않았습니다.

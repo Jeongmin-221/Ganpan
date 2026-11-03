@@ -1,6 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,7 +21,7 @@ class FakeEngine implements TranslationEngine {
     required void Function(String) progress,
   }) async {
     requests.add('${fromKorean ? 'ko' : 'en'}:$text');
-    progress('Downloading model…');
+    progress('Translating on device…');
     if (fail) throw StateError('offline');
     return pending?.future ?? (fromKorean ? 'Hello' : '안녕하세요');
   }
@@ -60,45 +58,6 @@ class InterpreterVoiceFixture extends VoiceService {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
-  test(
-    'F02 corpus reaches native adapter unchanged; mock is not a quality verdict',
-    () async {
-      final corpus =
-          jsonDecode(
-                File(
-                  'test/fixtures/translation_regressions.json',
-                ).readAsStringSync(),
-              )
-              as List;
-      const channel = MethodChannel('google_mlkit_on_device_translator');
-      final messenger =
-          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-      final starts = <MethodCall>[];
-      messenger.setMockMethodCallHandler(channel, (call) async {
-        if (call.method.contains('manage')) return true;
-        if (call.method.contains('start')) {
-          starts.add(call);
-          return 'SYNTHETIC MODEL OUTPUT';
-        }
-        return null;
-      });
-      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
-      for (final row in corpus) {
-        final result = await DeviceTranslationEngine().translate(
-          row['source'] as String,
-          fromKorean: row['fromKorean'] as bool,
-          progress: (_) {},
-        );
-        expect(result, 'SYNTHETIC MODEL OUTPUT');
-        expect(starts.last.arguments['text'], row['source']);
-        expect(
-          starts.last.arguments['source'],
-          row['fromKorean'] == true ? 'ko' : 'en',
-        );
-        expect(row['deviceStatus'], 'ANDROID DEVICE QA PENDING');
-      }
-    },
-  );
   test(
     'bidirectional results preserve original source and canonical ko/en',
     () async {
@@ -150,32 +109,6 @@ void main() {
     expect(c.busy, false);
     c.dispose();
   });
-  test('device adapter downloads models and translates with correct native direction', () async {
-    final calls = <MethodCall>[];
-    final m = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
-    m.setMockMethodCallHandler(
-      const MethodChannel('google_mlkit_on_device_translator'),
-      (c) async {
-        calls.add(c);
-        if (c.method.contains('manage')) {
-          return c.arguments['task'] == 'check' ? false : 'success';
-        }
-        if (c.method.contains('start')) return '안녕하세요';
-        return null;
-      },
-    );
-    final result = await DeviceTranslationEngine().translate(
-      'Hello',
-      fromKorean: false,
-      progress: (_) {},
-    );
-    expect(result, '안녕하세요');
-    final start = calls.firstWhere((c) => c.method.contains('start'));
-    expect(start.arguments['source'], 'en');
-    expect(start.arguments['target'], 'ko');
-    expect(calls.where((c) => c.arguments['task'] == 'download').length, 2);
-    expect(calls.last.method, contains('close'));
-  });
   test('English TTS followed by learning uses en-US then ko-KR', () async {
     final calls = <MethodCall>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -208,7 +141,7 @@ void main() {
       await t.tap(find.byTooltip('Keyboard input'));
       await t.pumpAndSettle();
       await t.enterText(find.byType(TextField), '안녕하세요');
-      await t.tap(find.text('Translate with Google'));
+      await t.tap(find.text('Translate with HY-C'));
       await t.pumpAndSettle();
       expect(find.text('Hello', findRichText: true), findsOneWidget);
       expect(e.requests, ['ko:안녕하세요']);
@@ -242,51 +175,6 @@ void main() {
       v.dispose();
     },
   );
-  test('native translation error still closes its translator', () async {
-    final calls = <String>[];
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('google_mlkit_on_device_translator'),
-          (c) async {
-            calls.add(c.method);
-            if (c.method.contains('manage')) return true;
-            if (c.method.contains('start')) {
-              throw PlatformException(code: 'translation-failed');
-            }
-            return null;
-          },
-        );
-    await expectLater(
-      DeviceTranslationEngine().translate(
-        'Hello',
-        fromKorean: false,
-        progress: (_) {},
-      ),
-      throwsA(isA<PlatformException>()),
-    );
-    expect(calls.last, contains('close'));
-  });
-  test('failed model download never creates a translator or result', () async {
-    final calls = <MethodCall>[];
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('google_mlkit_on_device_translator'),
-          (c) async {
-            calls.add(c);
-            return c.arguments['task'] == 'check' ? false : 'failed';
-          },
-        );
-    await expectLater(
-      DeviceTranslationEngine().translate(
-        'Hello',
-        fromKorean: false,
-        progress: (_) {},
-      ),
-      throwsA(isA<StateError>()),
-    );
-    expect(calls.any((c) => c.method.contains('start')), false);
-    expect(calls.last.arguments['wifi'], true);
-  });
   testWidgets(
     'both microphone buttons translate directly and copy the actual output',
     (t) async {

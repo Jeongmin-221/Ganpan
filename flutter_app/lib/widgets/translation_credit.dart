@@ -1,66 +1,31 @@
-import '../l10n/ui_messages.dart';
-import '../l10n/localization.dart';
-
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-/// Official, unmodified attribution badge supplied by Google.
+import '../l10n/localization.dart';
+import '../l10n/ui_messages.dart';
+
 class TranslationCredit extends StatelessWidget {
   const TranslationCredit({super.key});
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.centerLeft,
-    child: TextButton(
-      onPressed: () async {
-        final opened = await launchUrl(
-          Uri.parse('https://translate.google.com'),
-        );
-        if (!opened && context.mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: LText('Google Translate: https://translate.google.com'),
-            ),
-          );
-        }
-      },
-      child: Image.asset(
-        'assets/translation/google-translate.png',
-        height: 24,
-        fit: BoxFit.contain,
-        semanticLabel: ui(context, UiMessages.m565),
-      ),
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(vertical: 8),
+    child: LText(
+      'Hy-MT2 1.8B · HY-C · On-device',
+      style: TextStyle(fontSize: 12),
     ),
   );
 }
 
-void showTranslationInfo(BuildContext context, {bool server = false}) {
-  if (server) {
-    showDialog<void>(
-      context: context,
-      builder: (context) => const AlertDialog(
-        title: LText(UiMessages.serverOnline),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            LText(UiMessages.serverPrivacy),
-            SizedBox(height: 12),
-            LText(UiMessages.serverUnverified),
-          ],
-        ),
-      ),
-    );
-    return;
-  }
+void showTranslationInfo(BuildContext context) {
   showAboutDialog(
     context: context,
-    applicationName: ui(context, UiMessages.m566),
-    applicationVersion: ui(context, UiMessages.m567),
+    applicationName: 'HY-C · Hy-MT2 1.8B',
+    applicationVersion: 'Q4_K_M · On-device',
     children: const [
       LText(UiMessages.tTranslationLanguages),
       SizedBox(height: 12),
       LText(UiMessages.m568),
       SizedBox(height: 12),
-      LText(UiMessages.m569),
+      LText(UiMessages.cMachineNote),
       TranslationCredit(),
     ],
   );

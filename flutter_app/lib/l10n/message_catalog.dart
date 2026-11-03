@@ -350,8 +350,6 @@ final messages = <String, Message>{
   "WORDS FOR YOUR JOURNEY": (l, a) => l.m319,
   "A little understanding": (l, a) => l.m320,
   "Korean ↔ English": (l, a) => l.m321,
-  "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.":
-      (l, a) => l.m322,
   "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.":
       (l, a) => l.m323,
   "Korean → English": (l, a) => l.m324,
@@ -366,7 +364,6 @@ final messages = <String, Message>{
   "Microphone input uses your device speech provider and may require permission and internet.":
       (l, a) => l.m333,
   "Preparing / translating…": (l, a) => l.m334,
-  "Translate with Google": (l, a) => l.m335,
   "Translation": (l, a) => l.m336,
   "Save expression": (l, a) => l.m337,
   "Read translation": (l, a) => l.m338,
@@ -617,13 +614,8 @@ final messages = <String, Message>{
   "AI sign example. Korean text: {p0}": (l, a) => l.m562(a[0]),
   "Photo unavailable": (l, a) => l.m563,
   "AI SIGN EXAMPLE": (l, a) => l.m564,
-  "Powered by Google Translate": (l, a) => l.m565,
   "Ganpan Interpreter": (l, a) => l.m566,
   "On-device translation": (l, a) => l.m567,
-  "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.":
-      (l, a) => l.m568,
-  "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.":
-      (l, a) => l.m569,
   "Street": (l, a) => l.m127,
   "BUS": (l, a) => l.xa308a9a7de,
   "next {p0}": (l, a) => l.xa4baf2fca0(a[0]),
@@ -690,8 +682,6 @@ final messages = <String, Message>{
   "Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.":
       (l, a) => l.privacyVoice,
   "Translation and model downloads": (l, a) => l.privacyTranslationTitle,
-  "Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.":
-      (l, a) => l.privacyTranslation,
   "Saved expressions and clipboard": (l, a) => l.privacySavedTitle,
   "Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.":
       (l, a) => l.privacySaved,
@@ -699,8 +689,6 @@ final messages = <String, Message>{
   "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.":
       (l, a) => l.privacyDelete,
   "External services and internet": (l, a) => l.privacyExternalTitle,
-  "Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.":
-      (l, a) => l.privacyExternal,
   "Before release": (l, a) => l.privacyReleaseTitle,
   "Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.":
       (l, a) => l.privacyRelease,
@@ -744,130 +732,11 @@ final messages = <String, Message>{
   "Stop recording": (l, a) => l.cFinish,
   "Stop audio and microphone": (l, a) => l.cStop,
   "Retry translation": (l, a) => l.cRetry,
-  "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.":
-      (l, a) => l.cFailed,
   "Could not save auto-play setting. Please retry.": (l, a) =>
       l.cAutoSaveFailed,
   "Read original": (l, a) => l.cReadSource,
   "Type a short message": (l, a) => l.cTextHint,
   "Machine translation may contain mistakes.": (l, a) => l.cMachineNote,
-  "Waiting to send translation…": (l, a) => l.serverWaiting,
-  "Translation in progress · waiting for the server…": (l, a) =>
-      l.serverTranslating,
-  "Server translation complete.": (l, a) => l.serverComplete,
-  "Server translation is not configured.": (l, a) => l.serverNotConfigured,
-  "Server translation supports Korean and English only.": (l, a) =>
-      l.serverUnsupportedLanguage,
-  "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.":
-      (l, a) => l.serverConnectionFailed,
-  "Server translation timed out. Your message is kept. Retry when ready.": (
-    l,
-    a,
-  ) => l.serverTimeout,
-  "The translation server is busy. Your message is kept. Try again later.": (
-    l,
-    a,
-  ) => l.serverBusy,
-  "The translation server returned an invalid response. Please retry later.": (
-    l,
-    a,
-  ) => l.serverInvalidResponse,
-  "The translation server could not accept this request. Your message is kept.":
-      (l, a) => l.serverRejected,
-  "Translation server authentication failed. Please check your session.": (
-    l,
-    a,
-  ) => l.serverAuthentication,
-  "Your translation server session has expired or requires sign-in.": (l, a) =>
-      l.serverAuthenticationExpired,
-  "Could not renew translation server authentication. Please try signing in again when available.":
-      (l, a) => l.serverAuthenticationRefreshFailed,
-  "Server translation cancelled. Your original message is kept.": (l, a) =>
-      l.serverCancelled,
-  "Server translation": (l, a) => l.serverOnline,
-  "Device translation": (l, a) => l.serverDevice,
-  "Korean ⇄ English · your text is sent to the translation server.": (l, a) =>
-      l.serverPrivacy,
-  "On-device translation may change the meaning. Reviewed travel expressions remain available offline.":
-      (l, a) => l.serverOfflineCaution,
-  "Server machine translation · not reviewed": (l, a) => l.serverUnverified,
-  "Server reports this translation as verified.": (l, a) => l.serverVerified,
-  "Cancel server translation": (l, a) => l.serverCancel,
-  "Tester authentication": (l, a) => l.testerAuthTitle,
-  "Register your personal token issued by server administration. Never enter it as a translation.":
-      (l, a) => l.testerAuthHelp,
-  "Personal server token": (l, a) => l.testerTokenLabel,
-  "Save token": (l, a) => l.testerTokenRegister,
-  "Delete token": (l, a) => l.testerTokenDelete,
-  "Token saved on this device. Server validation is pending.": (l, a) =>
-      l.testerTokenSaved,
-  "Register a personal tester token before server translation.": (l, a) =>
-      l.testerTokenMissing,
-  "The token was rejected or is no longer valid. Register a newly issued token.":
-      (l, a) => l.testerTokenRejected,
-  "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.":
-      (l, a) => l.testerTokenStorageError,
-  "Enter only the token value, without Bearer, spaces or line breaks.": (
-    l,
-    a,
-  ) => l.testerTokenInvalid,
-  "No token registered on this device.": (l, a) => l.testerTokenAbsent,
-  "Token deleted from this device.": (l, a) => l.testerTokenDeleted,
-  "Checking saved token…": (l, a) => l.testerTokenChecking,
-  "Server: {p0}": (l, a) => l.testerTokenAudience(a[0]),
-  "Translation server connection": (l, a) => l.pairTitle,
-  "Enter the 8-digit connection code issued by your home server.": (l, a) =>
-      l.pairHelp,
-  "8-digit connection code": (l, a) => l.pairCodeLabel,
-  "Connect": (l, a) => l.pairConnect,
-  "Connecting to the server…": (l, a) => l.pairConnecting,
-  "Translation server connected": (l, a) => l.pairConnected,
-  "Expires: {p0} (device time)": (l, a) => l.pairExpiresAt(a[0]),
-  "Disconnect": (l, a) => l.pairDisconnect,
-  "Stopping local access and checking server revocation…": (l, a) =>
-      l.pairDisconnecting,
-  "Checking server connection…": (l, a) => l.pairChecking,
-  "Authentication expired or was revoked. Connect with a new code.": (l, a) =>
-      l.pairExpired,
-  "A previous tester token has no expiry information. Disconnect it before connecting with a code.":
-      (l, a) => l.pairLegacy,
-  "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.":
-      (l, a) => l.pairLocallyStopped,
-  "Retry disconnect": (l, a) => l.pairRetryDisconnect,
-  "Clear this device's credentials only": (l, a) => l.pairForgetLocal,
-  "This clears local credentials only. It does not confirm server revocation.":
-      (l, a) => l.pairLocalWarning,
-  "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.":
-      (l, a) => l.pairStorageError,
-  "The code is invalid, expired or already used. Request a new code.": (l, a) =>
-      l.pairInvalidCode,
-  "Please wait before trying again.": (l, a) => l.pairLimited,
-  "The translation server is unavailable. Try again later.": (l, a) =>
-      l.pairUnavailable,
-  "Could not connect to the translation server. Check your network.": (l, a) =>
-      l.pairConnectionFailed,
-  "The server response timed out. Check the connection state before retrying.":
-      (l, a) => l.pairTimeout,
-  "The server response could not be verified. Please try again later.": (
-    l,
-    a,
-  ) => l.pairInvalidResponse,
-  "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.":
-      (l, a) => l.pairRevokeFailed,
-  "Connection cancelled. Request a new code if the previous code was used.": (
-    l,
-    a,
-  ) => l.pairCancelled,
-  "Server connection revoked and this device's credentials deleted.": (l, a) =>
-      l.pairDisconnected,
-  "Credentials removed from this device. Server revocation is not confirmed.": (
-    l,
-    a,
-  ) => l.pairLocalCleared,
-  "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.":
-      (l, a) => l.pairRemoteRevokedLocalError,
-  "Connect to the translation server with an 8-digit code first.": (l, a) =>
-      l.pairRequired,
   "Vocabulary": (l, a) => l.tVocabulary,
   "Directions": (l, a) => l.tDirections,
   "Order food and understand the menu.": (l, a) => l.tRestaurantDescription,
@@ -963,6 +832,69 @@ final messages = <String, Message>{
   "Next category": (l, a) => l.uNextCategory,
   "Category {p0} of {p1}": (l, a) => l.uCategoryPosition(a[0], a[1]),
   "Learning position could not be saved.": (l, a) => l.uPositionSaveFailed,
+  "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.":
+      (l, a) => l.m322,
+  "Translate with HY-C": (l, a) => l.m335,
+  "Hy-MT2 · HY-C on-device translation": (l, a) => l.m565,
+  "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.":
+      (l, a) => l.m568,
+  "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.":
+      (l, a) => l.m569,
+  "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.":
+      (l, a) => l.privacyTranslation,
+  "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.":
+      (l, a) => l.privacyExternal,
+  "Translation failed. Your original message is kept. Check the local model and storage, then retry.":
+      (l, a) => l.cFailed,
+  "HY-C · On device": (l, a) => l.hyDevice,
+  "HY-C · On-device translation": (l, a) => l.hyTitle,
+  "Checking the existing HY-C model…": (l, a) => l.hyChecking,
+  "Loading HY-C on this device…": (l, a) => l.hyLoading,
+  "Translating on this device with HY-C…": (l, a) => l.hyTranslating,
+  "Translation unavailable — HY-C requires the ARM64 Android app.": (l, a) =>
+      l.hyUnsupported,
+  "HY-C supports Korean and English only.": (l, a) => l.hyLanguages,
+  "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.":
+      (l, a) => l.hyMissing,
+  "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.":
+      (l, a) => l.hyInvalid,
+  "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.":
+      (l, a) => l.hyLoadFailed,
+  "On-device translation timed out. Your original message is kept.": (l, a) =>
+      l.hyTimeout,
+  "HY-C is finishing the previous operation. Please wait and retry.": (l, a) =>
+      l.hyBusy,
+  "Translation failed or was incomplete. Your original message is kept. Please retry.":
+      (l, a) => l.hyFailed,
+  "On-device translation cancelled. Your original message is kept.": (l, a) =>
+      l.hyCancelled,
+  "HY-C requires an ARM64 Android device.": (l, a) => l.hyRequired,
+  "Existing model found. Its SHA-256 is checked before loading.": (l, a) =>
+      l.hyFound,
+  "Model missing. Select the existing local GGUF file to use HY-C.": (l, a) =>
+      l.hySelectMissing,
+  "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.":
+      (l, a) => l.hyLocalOnly,
+  "Checking or copying the existing model…": (l, a) => l.hyImporting,
+  "Select existing GGUF file": (l, a) => l.hySelect,
+  "Confirm terminology meanings (optional)": (l, a) => l.hyConfirm,
+  "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.":
+      (l, a) => l.hyMeaningHelp,
+  "Machine translation may contain mistakes. Check names, quantities, negation and medical information.":
+      (l, a) => l.hyReview,
+  "The file size or SHA-256 does not match the verified HY-C model.": (l, a) =>
+      l.hyHashError,
+  "Not enough storage to copy the existing model. About 1.2 GB is required.": (
+    l,
+    a,
+  ) => l.hyStorageError,
+  "A local model operation is still finishing. Please wait.": (l, a) =>
+      l.hyOperationBusy,
+  "Could not import the local model. Your previous model is kept.": (l, a) =>
+      l.hyImportError,
+  "Could not check the local model.": (l, a) => l.hyCheckError,
+  "Could not import the local model.": (l, a) => l.hyImportFailed,
+  "Close": (l, a) => l.hyClose,
 };
 final messagesByKey = <String, Message>{
   "m000": (l, a) => l.m000,
@@ -1602,71 +1534,6 @@ final messagesByKey = <String, Message>{
   "cReadSource": (l, a) => l.cReadSource,
   "cTextHint": (l, a) => l.cTextHint,
   "cMachineNote": (l, a) => l.cMachineNote,
-  "serverWaiting": (l, a) => l.serverWaiting,
-  "serverTranslating": (l, a) => l.serverTranslating,
-  "serverComplete": (l, a) => l.serverComplete,
-  "serverNotConfigured": (l, a) => l.serverNotConfigured,
-  "serverUnsupportedLanguage": (l, a) => l.serverUnsupportedLanguage,
-  "serverConnectionFailed": (l, a) => l.serverConnectionFailed,
-  "serverTimeout": (l, a) => l.serverTimeout,
-  "serverBusy": (l, a) => l.serverBusy,
-  "serverInvalidResponse": (l, a) => l.serverInvalidResponse,
-  "serverRejected": (l, a) => l.serverRejected,
-  "serverAuthentication": (l, a) => l.serverAuthentication,
-  "serverAuthenticationExpired": (l, a) => l.serverAuthenticationExpired,
-  "serverAuthenticationRefreshFailed": (l, a) =>
-      l.serverAuthenticationRefreshFailed,
-  "serverCancelled": (l, a) => l.serverCancelled,
-  "serverOnline": (l, a) => l.serverOnline,
-  "serverDevice": (l, a) => l.serverDevice,
-  "serverPrivacy": (l, a) => l.serverPrivacy,
-  "serverOfflineCaution": (l, a) => l.serverOfflineCaution,
-  "serverUnverified": (l, a) => l.serverUnverified,
-  "serverVerified": (l, a) => l.serverVerified,
-  "serverCancel": (l, a) => l.serverCancel,
-  "testerAuthTitle": (l, a) => l.testerAuthTitle,
-  "testerAuthHelp": (l, a) => l.testerAuthHelp,
-  "testerTokenLabel": (l, a) => l.testerTokenLabel,
-  "testerTokenRegister": (l, a) => l.testerTokenRegister,
-  "testerTokenDelete": (l, a) => l.testerTokenDelete,
-  "testerTokenSaved": (l, a) => l.testerTokenSaved,
-  "testerTokenMissing": (l, a) => l.testerTokenMissing,
-  "testerTokenRejected": (l, a) => l.testerTokenRejected,
-  "testerTokenStorageError": (l, a) => l.testerTokenStorageError,
-  "testerTokenInvalid": (l, a) => l.testerTokenInvalid,
-  "testerTokenAbsent": (l, a) => l.testerTokenAbsent,
-  "testerTokenDeleted": (l, a) => l.testerTokenDeleted,
-  "testerTokenChecking": (l, a) => l.testerTokenChecking,
-  "testerTokenAudience": (l, a) => l.testerTokenAudience(a[0]),
-  "pairTitle": (l, a) => l.pairTitle,
-  "pairHelp": (l, a) => l.pairHelp,
-  "pairCodeLabel": (l, a) => l.pairCodeLabel,
-  "pairConnect": (l, a) => l.pairConnect,
-  "pairConnecting": (l, a) => l.pairConnecting,
-  "pairConnected": (l, a) => l.pairConnected,
-  "pairExpiresAt": (l, a) => l.pairExpiresAt(a[0]),
-  "pairDisconnect": (l, a) => l.pairDisconnect,
-  "pairDisconnecting": (l, a) => l.pairDisconnecting,
-  "pairChecking": (l, a) => l.pairChecking,
-  "pairExpired": (l, a) => l.pairExpired,
-  "pairLegacy": (l, a) => l.pairLegacy,
-  "pairLocallyStopped": (l, a) => l.pairLocallyStopped,
-  "pairRetryDisconnect": (l, a) => l.pairRetryDisconnect,
-  "pairForgetLocal": (l, a) => l.pairForgetLocal,
-  "pairLocalWarning": (l, a) => l.pairLocalWarning,
-  "pairStorageError": (l, a) => l.pairStorageError,
-  "pairInvalidCode": (l, a) => l.pairInvalidCode,
-  "pairLimited": (l, a) => l.pairLimited,
-  "pairUnavailable": (l, a) => l.pairUnavailable,
-  "pairConnectionFailed": (l, a) => l.pairConnectionFailed,
-  "pairTimeout": (l, a) => l.pairTimeout,
-  "pairInvalidResponse": (l, a) => l.pairInvalidResponse,
-  "pairRevokeFailed": (l, a) => l.pairRevokeFailed,
-  "pairCancelled": (l, a) => l.pairCancelled,
-  "pairDisconnected": (l, a) => l.pairDisconnected,
-  "pairLocalCleared": (l, a) => l.pairLocalCleared,
-  "pairRemoteRevokedLocalError": (l, a) => l.pairRemoteRevokedLocalError,
-  "pairRequired": (l, a) => l.pairRequired,
   "tVocabulary": (l, a) => l.tVocabulary,
   "tDirections": (l, a) => l.tDirections,
   "tRestaurantDescription": (l, a) => l.tRestaurantDescription,
@@ -2009,6 +1876,36 @@ final messagesByKey = <String, Message>{
       l.content_dialogue_directions_reply_meaning,
   "content_dialogue_photo_reply_meaning": (l, a) =>
       l.content_dialogue_photo_reply_meaning,
+  "hyDevice": (l, a) => l.hyDevice,
+  "hyTitle": (l, a) => l.hyTitle,
+  "hyChecking": (l, a) => l.hyChecking,
+  "hyLoading": (l, a) => l.hyLoading,
+  "hyTranslating": (l, a) => l.hyTranslating,
+  "hyUnsupported": (l, a) => l.hyUnsupported,
+  "hyLanguages": (l, a) => l.hyLanguages,
+  "hyMissing": (l, a) => l.hyMissing,
+  "hyInvalid": (l, a) => l.hyInvalid,
+  "hyLoadFailed": (l, a) => l.hyLoadFailed,
+  "hyTimeout": (l, a) => l.hyTimeout,
+  "hyBusy": (l, a) => l.hyBusy,
+  "hyFailed": (l, a) => l.hyFailed,
+  "hyCancelled": (l, a) => l.hyCancelled,
+  "hyRequired": (l, a) => l.hyRequired,
+  "hyFound": (l, a) => l.hyFound,
+  "hySelectMissing": (l, a) => l.hySelectMissing,
+  "hyLocalOnly": (l, a) => l.hyLocalOnly,
+  "hyImporting": (l, a) => l.hyImporting,
+  "hySelect": (l, a) => l.hySelect,
+  "hyConfirm": (l, a) => l.hyConfirm,
+  "hyMeaningHelp": (l, a) => l.hyMeaningHelp,
+  "hyReview": (l, a) => l.hyReview,
+  "hyHashError": (l, a) => l.hyHashError,
+  "hyStorageError": (l, a) => l.hyStorageError,
+  "hyOperationBusy": (l, a) => l.hyOperationBusy,
+  "hyImportError": (l, a) => l.hyImportError,
+  "hyCheckError": (l, a) => l.hyCheckError,
+  "hyImportFailed": (l, a) => l.hyImportFailed,
+  "hyClose": (l, a) => l.hyClose,
 };
 const englishMessagesByKey = <String, String>{
   "m000": "Restaurant",
@@ -2310,7 +2207,7 @@ const englishMessagesByKey = <String, String>{
   "m319": "WORDS FOR YOUR JOURNEY",
   "m320": "A little understanding",
   "m321": "Korean ↔ English",
-  "m322": "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.",
+  "m322": "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.",
   "m323": "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.",
   "m324": "Korean → English",
   "m325": "English → Korean",
@@ -2323,7 +2220,7 @@ const englishMessagesByKey = <String, String>{
   "m332": "Recognized: {p0}",
   "m333": "Microphone input uses your device speech provider and may require permission and internet.",
   "m334": "Preparing / translating…",
-  "m335": "Translate with Google",
+  "m335": "Translate with HY-C",
   "m336": "Translation",
   "m337": "Save expression",
   "m338": "Read translation",
@@ -2541,11 +2438,11 @@ const englishMessagesByKey = <String, String>{
   "m562": "AI sign example. Korean text: {p0}",
   "m563": "Photo unavailable",
   "m564": "AI SIGN EXAMPLE",
-  "m565": "Powered by Google Translate",
+  "m565": "Hy-MT2 · HY-C on-device translation",
   "m566": "Ganpan Interpreter",
   "m567": "On-device translation",
-  "m568": "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.",
-  "m569": "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.",
+  "m568": "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.",
+  "m569": "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.",
   "m127": "Street",
   "xa308a9a7de": "BUS",
   "xa4baf2fca0": "next {p0}",
@@ -2605,13 +2502,13 @@ const englishMessagesByKey = <String, String>{
   "privacyVoiceTitle": "Device text-to-speech",
   "privacyVoice": "Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.",
   "privacyTranslationTitle": "Translation and model downloads",
-  "privacyTranslation": "Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.",
+  "privacyTranslation": "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.",
   "privacySavedTitle": "Saved expressions and clipboard",
   "privacySaved": "Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.",
   "privacyDeleteTitle": "Deletion and recovery copies",
   "privacyDelete": "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.",
   "privacyExternalTitle": "External services and internet",
-  "privacyExternal": "Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.",
+  "privacyExternal": "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.",
   "privacyReleaseTitle": "Before release",
   "privacyRelease": "Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.",
   "dataManagement": "Learning data management",
@@ -2647,92 +2544,11 @@ const englishMessagesByKey = <String, String>{
   "cFinish": "Stop recording",
   "cStop": "Stop audio and microphone",
   "cRetry": "Retry translation",
-  "cFailed": "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.",
+  "cFailed": "Translation failed. Your original message is kept. Check the local model and storage, then retry.",
   "cAutoSaveFailed": "Could not save auto-play setting. Please retry.",
   "cReadSource": "Read original",
   "cTextHint": "Type a short message",
   "cMachineNote": "Machine translation may contain mistakes.",
-  "serverWaiting": "Waiting to send translation…",
-  "serverTranslating": "Translation in progress · waiting for the server…",
-  "serverComplete": "Server translation complete.",
-  "serverNotConfigured": "Server translation is not configured.",
-  "serverUnsupportedLanguage":
-      "Server translation supports Korean and English only.",
-  "serverConnectionFailed": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
-  "serverTimeout":
-      "Server translation timed out. Your message is kept. Retry when ready.",
-  "serverBusy":
-      "The translation server is busy. Your message is kept. Try again later.",
-  "serverInvalidResponse": "The translation server returned an invalid response. Please retry later.",
-  "serverRejected": "The translation server could not accept this request. Your message is kept.",
-  "serverAuthentication":
-      "Translation server authentication failed. Please check your session.",
-  "serverAuthenticationExpired":
-      "Your translation server session has expired or requires sign-in.",
-  "serverAuthenticationRefreshFailed": "Could not renew translation server authentication. Please try signing in again when available.",
-  "serverCancelled":
-      "Server translation cancelled. Your original message is kept.",
-  "serverOnline": "Server translation",
-  "serverDevice": "Device translation",
-  "serverPrivacy":
-      "Korean ⇄ English · your text is sent to the translation server.",
-  "serverOfflineCaution": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
-  "serverUnverified": "Server machine translation · not reviewed",
-  "serverVerified": "Server reports this translation as verified.",
-  "serverCancel": "Cancel server translation",
-  "testerAuthTitle": "Tester authentication",
-  "testerAuthHelp": "Register your personal token issued by server administration. Never enter it as a translation.",
-  "testerTokenLabel": "Personal server token",
-  "testerTokenRegister": "Save token",
-  "testerTokenDelete": "Delete token",
-  "testerTokenSaved":
-      "Token saved on this device. Server validation is pending.",
-  "testerTokenMissing":
-      "Register a personal tester token before server translation.",
-  "testerTokenRejected": "The token was rejected or is no longer valid. Register a newly issued token.",
-  "testerTokenStorageError": "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.",
-  "testerTokenInvalid":
-      "Enter only the token value, without Bearer, spaces or line breaks.",
-  "testerTokenAbsent": "No token registered on this device.",
-  "testerTokenDeleted": "Token deleted from this device.",
-  "testerTokenChecking": "Checking saved token…",
-  "testerTokenAudience": "Server: {p0}",
-  "pairTitle": "Translation server connection",
-  "pairHelp": "Enter the 8-digit connection code issued by your home server.",
-  "pairCodeLabel": "8-digit connection code",
-  "pairConnect": "Connect",
-  "pairConnecting": "Connecting to the server…",
-  "pairConnected": "Translation server connected",
-  "pairExpiresAt": "Expires: {p0} (device time)",
-  "pairDisconnect": "Disconnect",
-  "pairDisconnecting": "Stopping local access and checking server revocation…",
-  "pairChecking": "Checking server connection…",
-  "pairExpired":
-      "Authentication expired or was revoked. Connect with a new code.",
-  "pairLegacy": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
-  "pairLocallyStopped": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
-  "pairRetryDisconnect": "Retry disconnect",
-  "pairForgetLocal": "Clear this device's credentials only",
-  "pairLocalWarning": "This clears local credentials only. It does not confirm server revocation.",
-  "pairStorageError": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
-  "pairInvalidCode":
-      "The code is invalid, expired or already used. Request a new code.",
-  "pairLimited": "Please wait before trying again.",
-  "pairUnavailable": "The translation server is unavailable. Try again later.",
-  "pairConnectionFailed":
-      "Could not connect to the translation server. Check your network.",
-  "pairTimeout": "The server response timed out. Check the connection state before retrying.",
-  "pairInvalidResponse":
-      "The server response could not be verified. Please try again later.",
-  "pairRevokeFailed": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
-  "pairCancelled":
-      "Connection cancelled. Request a new code if the previous code was used.",
-  "pairDisconnected":
-      "Server connection revoked and this device's credentials deleted.",
-  "pairLocalCleared": "Credentials removed from this device. Server revocation is not confirmed.",
-  "pairRemoteRevokedLocalError": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
-  "pairRequired":
-      "Connect to the translation server with an 8-digit code first.",
   "tVocabulary": "Vocabulary",
   "tDirections": "Directions",
   "tRestaurantDescription": "Order food and understand the menu.",
@@ -3038,6 +2854,42 @@ const englishMessagesByKey = <String, String>{
   "content_dialogue_stay_prompt_meaning": "Do you have a reservation?",
   "content_dialogue_directions_reply_meaning": "It is over there.",
   "content_dialogue_photo_reply_meaning": "Yes, that is fine.",
+  "hyDevice": "HY-C · On device",
+  "hyTitle": "HY-C · On-device translation",
+  "hyChecking": "Checking the existing HY-C model…",
+  "hyLoading": "Loading HY-C on this device…",
+  "hyTranslating": "Translating on this device with HY-C…",
+  "hyUnsupported":
+      "Translation unavailable — HY-C requires the ARM64 Android app.",
+  "hyLanguages": "HY-C supports Korean and English only.",
+  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+  "hyTimeout":
+      "On-device translation timed out. Your original message is kept.",
+  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
+  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+  "hyCancelled":
+      "On-device translation cancelled. Your original message is kept.",
+  "hyRequired": "HY-C requires an ARM64 Android device.",
+  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
+  "hySelectMissing":
+      "Model missing. Select the existing local GGUF file to use HY-C.",
+  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+  "hyImporting": "Checking or copying the existing model…",
+  "hySelect": "Select existing GGUF file",
+  "hyConfirm": "Confirm terminology meanings (optional)",
+  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+  "hyHashError":
+      "The file size or SHA-256 does not match the verified HY-C model.",
+  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
+  "hyImportError":
+      "Could not import the local model. Your previous model is kept.",
+  "hyCheckError": "Could not check the local model.",
+  "hyImportFailed": "Could not import the local model.",
+  "hyClose": "Close",
 };
 const numericCountTemplates = <String>{
   "{p0} words",

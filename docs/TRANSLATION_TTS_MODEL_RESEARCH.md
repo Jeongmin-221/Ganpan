@@ -1,5 +1,7 @@
 # Traversation — 온디바이스 번역 및 TTS 모델 종합 조사
 
+2026-11-03 제품 결정: 정식 앱은 **HY-C 온디바이스 전용**으로 전환했다. 아래는 조사 당시 기록이며, 현재 구현과 검증 범위는 [HY-C 정식 통합](HY_C_ON_DEVICE_INTEGRATION.md)을 따른다. Model Lab의 원본 결과와 비교 자료는 보존한다.
+
 조사·확인일: **2026-11-02 KST**. **1–11절은 최초 조사, 12절은 초기 코드/빌드 체크포인트를 보존한 기록**이다. 현재의 실제 Android 통합·출력·성능은 **13절**과 [실기기 결과](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)에 기록한다. [호환성](ON_DEVICE_MODEL_COMPATIBILITY.md), [재현 안내](ON_DEVICE_BENCHMARK_GUIDE.md)도 함께 갱신했다. 과거 NOT RUN 표시는 해당 체크포인트 당시 상태다.
 
 **상태 표기:** `확인`은 공개 자료 또는 코드에서 확인, `제공자 보고`는 제작자 평가, `추정`은 실험 예산 수립용 계산, `미확인`은 근거 부족이다. **실제 출력/시간은13절 이후 기기 기록만 근거로 삼고, 청취·장시간 시험·종합 품질 판정은 미완료**다. 기존 저장소 실측은 날짜·기기와 함께 별도 인용한다.
@@ -27,19 +29,19 @@
 
 ## 2. 현재 Traversation 번역·TTS 구조
 
-### 2.1 코드 기준 현황
+### 2.1 코드 기준 현황 — 2026-11-03 정식 전환 반영
 
 | 항목 | 현재 코드에서 확인한 내용 | 근거 파일 |
 | --- | --- | --- |
 | 프로젝트 | Flutter 앱은 `flutter_app/`, Android·iOS 프로젝트 포함. 패키지명 `ganpan`, Android namespace `com.ganpan.ganpan` | [pubspec.yaml](../flutter_app/pubspec.yaml), [Android 설정](../flutter_app/android/app/build.gradle.kts) |
-| 의존성 | `google_mlkit_translation 0.15.1`, `flutter_tts ^4.2.5`, `speech_to_text ^7.5.0`, `http 1.6.0`, `flutter_secure_storage 11.2.0` | 위 pubspec. 버전 업그레이드는 수행하지 않음 |
-| Android 설정 | Java/JVM 17. min/target/compile SDK는 Flutter 설정을 참조. ARM64 전용 제한은 해당 Gradle 파일에서 발견하지 못함 | 위 Android 설정. 실제 생성 APK의 ABI·SDK 수치는 이번에 검증하지 않음 |
+| 의존성 | `llamadart 0.17.4`, `crypto 3.0.7`, 기존 `flutter_tts`/`speech_to_text`; 공통 HTTP·보안 저장 패키지 유지 | 위 pubspec. 기존 Model Lab의 pinned CPU 런타임을 사용 |
+| Android 설정 | Java/JVM17, minSdk26, ARM64 전용. target/compile SDK는 Flutter 설정 참조 | 위 Android 설정. 이번 정식 앱 APK는 빌드하지 않음 |
 | 권한 | INTERNET, RECORD_AUDIO, TTS 서비스 및 음성 인식 서비스 조회 선언 | [Manifest](../flutter_app/android/app/src/main/AndroidManifest.xml) |
-| 기본 번역 | `DeviceTranslationEngine`: Android만 활성. 한국어↔영어 두 방향, 1~1000자 입력. 언어 자동 감지 없음 | [translation_service.dart](../flutter_app/lib/translation/translation_service.dart) |
-| 모델 준비 | KO/EN 존재 확인 → 없으면 `OnDeviceTranslatorModelManager.downloadModel` → 번역 → `close()` | 위 파일. 최초 번역 때 준비하는 구조이며 별도 고급 모델 관리 UI는 없음 |
-| 서버 선택 | `kDebugMode && TRANSLATION_SERVER_ENABLED`. URL은 `TRANSLATION_API_BASE_URL`. 선택 인자에 따라 서버/ML Kit 생성. Release는 ML Kit | [translation_configuration.dart](../flutter_app/lib/translation/translation_configuration.dart) |
-| 서버 요청 | HTTPS base URL 아래 `translate`로 POST, `text/source_lang/target_lang`, Bearer 제공자, 취소·45초 기본 타임아웃·응답 검증 | [server_translation_service.dart](../flutter_app/lib/translation/server_translation_service.dart), [HTTP 계약](../flutter_app/lib/translation/translation_http_contract.dart) |
-| 인증 | 페어링/테스터 토큰, 별도 debug Bearer 경로와 secure storage. 값·실제 주소는 조사에 필요 없어 출력하지 않음 | [tester_translation_token_provider.dart](../flutter_app/lib/translation/tester_translation_token_provider.dart), [debug_server_authentication.dart](../flutter_app/lib/translation/debug_server_authentication.dart) |
+| 기본 번역 | `HyCTranslationEngine`: ARM64 Android, 한국어↔영어, 1~1000자. 직접 확인한 의미와 일치하는 용어만 HY-C 지시에 포함 | [HY-C 엔진](../flutter_app/lib/translation/hy_c_translation_engine.dart), [용어 지시](../flutter_app/lib/translation/hy_terminology.dart) |
+| 모델 준비 | 기존 로컬 GGUF 선택 → 크기/SHA 검증 → 앱 전용 파일 재사용. 자동 다운로드 없음 | [로컬 모델 접근](../flutter_app/lib/translation/hy_model_access.dart) |
+| 엔진 선택 | debug/release 모두 로컬 HY-C. 서버 선택·서버 환경변수 제거 | [translation_configuration.dart](../flutter_app/lib/translation/translation_configuration.dart) |
+| 번역 요청 | 로컬 파일과 embedded template로 추론1회. 번역 서버 HTTP 경로 없음 | [CPU 런타임](../flutter_app/lib/translation/hy_runtime.dart) |
+| 인증 | Pairing·테스터 토큰·debug Bearer 등록/보관 코드와 UI 제거. 다른 기능의 보안/데이터 보호 유지 | [정식 통합 범위](HY_C_ON_DEVICE_INTEGRATION.md) |
 | 공통 TTS | `VoiceService` → `FlutterTts` → 기기 엔진. `setEngine`으로 Google/Samsung을 고정하지 않음 | [voice_service.dart](../flutter_app/lib/voice_service.dart) |
 | 출력 언어 | 학습 `say()`는 `ko-KR`; 통역 결과는 방향에 따라 `say()` / `sayEnglish()` (`en-US`) | 위 파일, [conversation_controller.dart](../flutter_app/lib/translation/conversation_controller.dart) |
 | 음성 선택 | 같은 locale·설치된 음성 우선. `network_required != true`에 가산점, 다음으로 quality. 열거 실패 시 `setLanguage` 기본 음성으로 복귀 | 위 VoiceService. **오프라인 우선이지 강제는 아님**. 속성 누락도 오프라인임을 입증하지 않음 |
@@ -71,7 +73,7 @@ ReferenceTranslator / 기존 InterpreterPage의 텍스트·확정 transcript
 | [루트 README](../README.md), [Flutter README](../flutter_app/README.md) | 이전 날짜의 “Android 미검증” 기록이 누적됨. 이것을 현재 전체 상태로 인용하지 않음. 앱 내부 명칭도 Ganpan/간판한글이 남아 있음 |
 | [D13, 2026-10-29](D13_TRANSLATION_STABILIZATION_2026-10-29.md) | **기존 기록상** Samsung SM-S938N / Android 16 / 당시 debug 앱·ML Kit에서 실제 네이티브·어댑터 비교. `Could I get this to go please?` → `제발 가려고 할 수 있을까요?`, `I have a reservation under Kim.` → `나는 kim 밑에서 예약이있다.`. 의미 오류이며 앱 표시·전처리 차이로 설명되지 않았음 |
 | 같은 D13의 11문장 | 의도적으로 고른 회귀 표본. 전체 정확도·속도 벤치마크로 일반화하지 않음. **이번에 재실행하지 않음** |
-| [서버 클라이언트 문서](TRANSLATION_SERVER_CLIENT_PHASE3C.md) | 클라이언트 계약·모의 테스트와 실제 홈서버 검증을 구분. 현재 작업 트리에는 이후 인증 변경도 존재. 서버가 현재 TranslateGemma를 실제 운영한다는 사실은 로컬 코드만으로 확인 불가 |
+| [정식 온디바이스 통합](HY_C_ON_DEVICE_INTEGRATION.md) | 기존 앱 서버 클라이언트·인증·Pairing 기능과 전용 문서는 제거했다. 다른 홈서버 프로젝트에는 접근하거나 변경하지 않았다 |
 | [translation-lab](../translation-lab/README.md) | TranslateGemma·OPUS-MT 서버용 실험 준비 도구. 기존 가중치 메타데이터는 참고하되, 데스크톱 CTranslate2/CUDA 구성을 Android 성공 증거로 쓰지 않음 |
 | [tts-lab](../tts-lab/README.md) | ElevenLabs/Gemini **클라우드** 비교실. 운영 Flutter의 TTS 경로가 아니며 온디바이스 모델 실측도 아님 |
 | 존재하지 않는 README 링크 | `docs/SIX_LOCALES.md` 등 일부 링크 대상이 현재 해당 경로에 없음. 로케일 현황은 실제 코드로 판정 |

@@ -989,7 +989,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m322 =>
-      'First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.';
+      'Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.';
 
   @override
   String get m323 =>
@@ -1032,7 +1032,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m334 => 'Preparing / translating…';
 
   @override
-  String get m335 => 'Translate with Google';
+  String get m335 => 'Translate with HY-C';
 
   @override
   String get m336 => 'Translation';
@@ -1745,7 +1745,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m564 => 'AI SIGN EXAMPLE';
 
   @override
-  String get m565 => 'Powered by Google Translate';
+  String get m565 => 'Hy-MT2 · HY-C on-device translation';
 
   @override
   String get m566 => 'Ganpan Interpreter';
@@ -1755,11 +1755,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get m568 =>
-      'Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.';
+      'Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.';
 
   @override
   String get m569 =>
-      'Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.';
+      'Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.';
 
   @override
   String get m127 => 'Street';
@@ -1987,7 +1987,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyTranslation =>
-      'Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.';
+      'Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.';
 
   @override
   String get privacySavedTitle => 'Saved expressions and clipboard';
@@ -2008,7 +2008,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyExternal =>
-      'Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.';
+      'Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.';
 
   @override
   String get privacyReleaseTitle => 'Before release';
@@ -2123,7 +2123,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cFailed =>
-      'Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.';
+      'Translation failed. Your original message is kept. Check the local model and storage, then retry.';
 
   @override
   String get cAutoSaveFailed =>
@@ -2137,239 +2137,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cMachineNote => 'Machine translation may contain mistakes.';
-
-  @override
-  String get serverWaiting => 'Waiting to send translation…';
-
-  @override
-  String get serverTranslating =>
-      'Translation in progress · waiting for the server…';
-
-  @override
-  String get serverComplete => 'Server translation complete.';
-
-  @override
-  String get serverNotConfigured => 'Server translation is not configured.';
-
-  @override
-  String get serverUnsupportedLanguage =>
-      'Server translation supports Korean and English only.';
-
-  @override
-  String get serverConnectionFailed =>
-      'Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.';
-
-  @override
-  String get serverTimeout =>
-      'Server translation timed out. Your message is kept. Retry when ready.';
-
-  @override
-  String get serverBusy =>
-      'The translation server is busy. Your message is kept. Try again later.';
-
-  @override
-  String get serverInvalidResponse =>
-      'The translation server returned an invalid response. Please retry later.';
-
-  @override
-  String get serverRejected =>
-      'The translation server could not accept this request. Your message is kept.';
-
-  @override
-  String get serverAuthentication =>
-      'Translation server authentication failed. Please check your session.';
-
-  @override
-  String get serverAuthenticationExpired =>
-      'Your translation server session has expired or requires sign-in.';
-
-  @override
-  String get serverAuthenticationRefreshFailed =>
-      'Could not renew translation server authentication. Please try signing in again when available.';
-
-  @override
-  String get serverCancelled =>
-      'Server translation cancelled. Your original message is kept.';
-
-  @override
-  String get serverOnline => 'Server translation';
-
-  @override
-  String get serverDevice => 'Device translation';
-
-  @override
-  String get serverPrivacy =>
-      'Korean ⇄ English · your text is sent to the translation server.';
-
-  @override
-  String get serverOfflineCaution =>
-      'On-device translation may change the meaning. Reviewed travel expressions remain available offline.';
-
-  @override
-  String get serverUnverified => 'Server machine translation · not reviewed';
-
-  @override
-  String get serverVerified => 'Server reports this translation as verified.';
-
-  @override
-  String get serverCancel => 'Cancel server translation';
-
-  @override
-  String get testerAuthTitle => 'Tester authentication';
-
-  @override
-  String get testerAuthHelp =>
-      'Register your personal token issued by server administration. Never enter it as a translation.';
-
-  @override
-  String get testerTokenLabel => 'Personal server token';
-
-  @override
-  String get testerTokenRegister => 'Save token';
-
-  @override
-  String get testerTokenDelete => 'Delete token';
-
-  @override
-  String get testerTokenSaved =>
-      'Token saved on this device. Server validation is pending.';
-
-  @override
-  String get testerTokenMissing =>
-      'Register a personal tester token before server translation.';
-
-  @override
-  String get testerTokenRejected =>
-      'The token was rejected or is no longer valid. Register a newly issued token.';
-
-  @override
-  String get testerTokenStorageError =>
-      'Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.';
-
-  @override
-  String get testerTokenInvalid =>
-      'Enter only the token value, without Bearer, spaces or line breaks.';
-
-  @override
-  String get testerTokenAbsent => 'No token registered on this device.';
-
-  @override
-  String get testerTokenDeleted => 'Token deleted from this device.';
-
-  @override
-  String get testerTokenChecking => 'Checking saved token…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return 'Server: $p0';
-  }
-
-  @override
-  String get pairTitle => 'Translation server connection';
-
-  @override
-  String get pairHelp =>
-      'Enter the 8-digit connection code issued by your home server.';
-
-  @override
-  String get pairCodeLabel => '8-digit connection code';
-
-  @override
-  String get pairConnect => 'Connect';
-
-  @override
-  String get pairConnecting => 'Connecting to the server…';
-
-  @override
-  String get pairConnected => 'Translation server connected';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return 'Expires: $p0 (device time)';
-  }
-
-  @override
-  String get pairDisconnect => 'Disconnect';
-
-  @override
-  String get pairDisconnecting =>
-      'Stopping local access and checking server revocation…';
-
-  @override
-  String get pairChecking => 'Checking server connection…';
-
-  @override
-  String get pairExpired =>
-      'Authentication expired or was revoked. Connect with a new code.';
-
-  @override
-  String get pairLegacy =>
-      'A previous tester token has no expiry information. Disconnect it before connecting with a code.';
-
-  @override
-  String get pairLocallyStopped =>
-      'Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.';
-
-  @override
-  String get pairRetryDisconnect => 'Retry disconnect';
-
-  @override
-  String get pairForgetLocal => 'Clear this device\'s credentials only';
-
-  @override
-  String get pairLocalWarning =>
-      'This clears local credentials only. It does not confirm server revocation.';
-
-  @override
-  String get pairStorageError =>
-      'Secure storage could not be confirmed. Wait for pending work to finish, clear this device\'s credentials, then reconnect.';
-
-  @override
-  String get pairInvalidCode =>
-      'The code is invalid, expired or already used. Request a new code.';
-
-  @override
-  String get pairLimited => 'Please wait before trying again.';
-
-  @override
-  String get pairUnavailable =>
-      'The translation server is unavailable. Try again later.';
-
-  @override
-  String get pairConnectionFailed =>
-      'Could not connect to the translation server. Check your network.';
-
-  @override
-  String get pairTimeout =>
-      'The server response timed out. Check the connection state before retrying.';
-
-  @override
-  String get pairInvalidResponse =>
-      'The server response could not be verified. Please try again later.';
-
-  @override
-  String get pairRevokeFailed =>
-      'Server disconnection was not confirmed. Local access is stopped; retry disconnecting.';
-
-  @override
-  String get pairCancelled =>
-      'Connection cancelled. Request a new code if the previous code was used.';
-
-  @override
-  String get pairDisconnected =>
-      'Server connection revoked and this device\'s credentials deleted.';
-
-  @override
-  String get pairLocalCleared =>
-      'Credentials removed from this device. Server revocation is not confirmed.';
-
-  @override
-  String get pairRemoteRevokedLocalError =>
-      'Server connection revoked, but local cleanup is unconfirmed. Clear this device\'s credentials.';
-
-  @override
-  String get pairRequired =>
-      'Connect to the translation server with an 8-digit code first.';
 
   @override
   String get tVocabulary => 'Vocabulary';
@@ -3409,4 +3176,110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'Yes, that is fine.';
+  @override
+  String get hyDevice => 'HY-C · On device';
+
+  @override
+  String get hyTitle => 'HY-C · On-device translation';
+
+  @override
+  String get hyChecking => 'Checking the existing HY-C model…';
+
+  @override
+  String get hyLoading => 'Loading HY-C on this device…';
+
+  @override
+  String get hyTranslating => 'Translating on this device with HY-C…';
+
+  @override
+  String get hyUnsupported =>
+      'Translation unavailable — HY-C requires the ARM64 Android app.';
+
+  @override
+  String get hyLanguages => 'HY-C supports Korean and English only.';
+
+  @override
+  String get hyMissing =>
+      'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.';
+
+  @override
+  String get hyInvalid =>
+      'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.';
+
+  @override
+  String get hyLoadFailed =>
+      'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.';
+
+  @override
+  String get hyTimeout =>
+      'On-device translation timed out. Your original message is kept.';
+
+  @override
+  String get hyBusy =>
+      'HY-C is finishing the previous operation. Please wait and retry.';
+
+  @override
+  String get hyFailed =>
+      'Translation failed or was incomplete. Your original message is kept. Please retry.';
+
+  @override
+  String get hyCancelled =>
+      'On-device translation cancelled. Your original message is kept.';
+
+  @override
+  String get hyRequired => 'HY-C requires an ARM64 Android device.';
+
+  @override
+  String get hyFound =>
+      'Existing model found. Its SHA-256 is checked before loading.';
+
+  @override
+  String get hySelectMissing =>
+      'Model missing. Select the existing local GGUF file to use HY-C.';
+
+  @override
+  String get hyLocalOnly =>
+      'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.';
+
+  @override
+  String get hyImporting => 'Checking or copying the existing model…';
+
+  @override
+  String get hySelect => 'Select existing GGUF file';
+
+  @override
+  String get hyConfirm => 'Confirm terminology meanings (optional)';
+
+  @override
+  String get hyMeaningHelp =>
+      'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.';
+
+  @override
+  String get hyReview =>
+      'Machine translation may contain mistakes. Check names, quantities, negation and medical information.';
+
+  @override
+  String get hyHashError =>
+      'The file size or SHA-256 does not match the verified HY-C model.';
+
+  @override
+  String get hyStorageError =>
+      'Not enough storage to copy the existing model. About 1.2 GB is required.';
+
+  @override
+  String get hyOperationBusy =>
+      'A local model operation is still finishing. Please wait.';
+
+  @override
+  String get hyImportError =>
+      'Could not import the local model. Your previous model is kept.';
+
+  @override
+  String get hyCheckError => 'Could not check the local model.';
+
+  @override
+  String get hyImportFailed => 'Could not import the local model.';
+
+  @override
+  String get hyClose => 'Close';
 }

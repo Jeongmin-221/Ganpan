@@ -105,7 +105,6 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
 
   Future<void> send() async {
     final draft = input.text;
-    final online = conversation.serverMode;
     final result = conversation.send(input.text);
     final submitted = conversation.messages.lastOrNull;
     if (conversation.busy) {
@@ -114,7 +113,6 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
     }
     await result;
     if (mounted &&
-        online &&
         submitted != null &&
         conversation.messages.contains(submitted) &&
         submitted.failed &&
@@ -237,6 +235,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                             conversation.stopAudio();
                             conversation.swap();
                           },
+                          key: const ValueKey('translator-swap'),
                           label: 'Swap languages',
                           size: 44,
                           color: R.ink,
@@ -353,15 +352,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                 radius: 16,
                 onTap: enabled && !conversation.busy
                     ? () => conversation.startMic(ko)
-                    : () => notice(
-                        conversation.serverMode
-                            ? translationFailureMessage(
-                                conversation.busy
-                                    ? TranslationFailureCode.busy
-                                    : TranslationFailureCode.notConfigured,
-                              )
-                            : 'Translation unavailable · Android app required.',
-                      ),
+                    : null,
                 color: ko ? R.tealSoft : R.soft,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -391,11 +382,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   Widget _translationInfo(bool enabled) {
     final info = Rt(
       enabled
-          ? conversation.serverMode
-                ? 'Server translation'
-                : 'Translates on device · Korean ⇄ English'
-          : conversation.serverMode
-          ? 'Server translation is not configured.'
+          ? 'HY-C · On device'
           : 'Translation unavailable · Android app required.',
       size: 12,
       weight: FontWeight.w700,
@@ -508,7 +495,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                 if (m.result != null)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: ServerTranslationReviewLabel(result: m.result!),
+                    child: TranslationReviewLabel(result: m.result!),
                   ),
                 if (m.result != null)
                   Padding(

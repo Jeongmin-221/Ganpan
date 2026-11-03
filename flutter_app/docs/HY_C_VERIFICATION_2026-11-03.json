@@ -1,0 +1,44 @@
+{
+  "dateKst": "2026-11-03",
+  "scope": "Production HY-C integration and removal of the app's translation-server features. No new model experiment.",
+  "engine": "Hy-MT2 1.8B Q4_K_M + confirmed terminology; llamadart 0.17.4; CPU",
+  "dartAnalysis": "PASS: lib, test and tool; zero errors, warnings or infos",
+  "androidStaticCompilation": "PASS: HyModelBridge.kt and MainActivity.kt against cached Android/Flutter classes; no Gradle/APK build",
+  "tests": {
+    "uniquePassed": 13,
+    "newHyCases": 9,
+    "existingConversationAndInterpreterCases": 3,
+    "existingExplicitPhraseSaveCase": 1,
+    "scope": "Injected local model/runtime and device voice boundaries; no model quality or real hardware claims",
+    "initialFailure": "The model-settings widget test initially could not find the dialog. A needless initial Future at the idle boundary was removed; the two widget cases then passed.",
+    "boundedReruns": "Lifecycle cancellation cases and failed widget cases only; candidate source snapshot also passed analysis and translator/save cases. No full suite or E2E."
+  },
+  "assertedBehavior": [
+    "The production factory always creates HyCTranslationEngine, without server flags, URL or token providers",
+    "An unconfirmed ambiguous meaning receives no terminology instruction",
+    "Confirmed matching terminology uses the Model Lab HY-C format in both directions",
+    "One local inference per accepted request; no source rewriting or semantic output correction",
+    "HTTP client creation is forbidden in the local translation boundary test",
+    "Missing/mismatched models produce no inference or automatic download",
+    "Truncated/cancelled outputs are not accepted and late automatic TTS is suppressed",
+    "The actual translator widget uses HY-C, retains direction/STT/TTS and contains no Pairing/server controls",
+    "Existing unrelated settings and explicit canonical phrase save are preserved"
+  ],
+  "preservation": {
+    "originalWorkingFilesBackedUp": 284,
+    "backup": "output/hyc-integration-backup-20261103T090941Z/files/",
+    "originalBackupHashes": "PASS: all bytes match the pre-task manifest, including removed dirty/untracked server files",
+    "nonTaskLocalizationValues": "PASS: retained in working tree; staging uses HEAD values outside this task's message keys",
+    "userTranslatorLayout": "Retained in working tree; only the HY-C delta for the committed baseline is staged",
+    "learningWordbookSettingsVoiceImplementations": "Unchanged",
+    "modelLabAndOtherServerProject": "Unchanged"
+  },
+  "notPerformed": [
+    "APK build or install",
+    "ADB/device actions",
+    "Real Android SAF import, GGUF loading/inference, STT or TTS listening",
+    "Model downloads, weight bundling, deletion of existing models/audio/user data",
+    "Home-server access, new worktree, reset/clean/stash/rebase or remote push"
+  ],
+  "remaining": "Minimal phone checks are listed in docs/HY_C_ON_DEVICE_INTEGRATION.md."
+}

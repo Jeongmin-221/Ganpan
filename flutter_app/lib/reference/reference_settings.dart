@@ -15,8 +15,6 @@ import '../screens/settings_panel.dart';
 import '../screens/travel_vocabulary_page.dart';
 import '../screens/voice_page.dart';
 import '../voice_service.dart';
-import '../translation/translation_configuration.dart';
-import '../widgets/tester_token_settings.dart';
 import 'reference_widgets.dart';
 
 class ReferenceSettings extends StatelessWidget {
@@ -212,7 +210,6 @@ class ReferenceSettings extends StatelessWidget {
       final locale = LocaleScope.of(context);
       final speed = (store.settings['speed'] as num).toDouble();
       final volume = (store.settings['volume'] as num).toDouble();
-      final testerTokens = TranslationConfiguration.testerTokens;
       final selectedInterests = List<String>.from(
         store.settings['interests'] as List,
       );
@@ -476,16 +473,6 @@ class ReferenceSettings extends StatelessWidget {
               ).confirmReset(context),
             ),
           ]),
-          if (testerTokens != null && testerTokens.available)
-            section(uiKey(context, 'rDevelopment'), [
-              TesterTokenSettingsButton(
-                provider: testerTokens,
-                beforeOpen: voice.stop,
-                credentialsChanging: () {
-                  voice.stop();
-                },
-              ),
-            ]),
           if (store.warning != null) Rt(store.warning!, size: 12, color: R.red),
         ],
       );

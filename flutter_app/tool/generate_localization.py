@@ -71,7 +71,7 @@ for i,values in translations.items():
  en,args=template(inv[i]);entries.append((f'm{i:03}',en,values,len(args)))
 for i,(en,*values) in enumerate(extra):entries.append(('x'+hashlib.sha1(en.encode()).hexdigest()[:10],en,values,len(placeholders(en))))
 reference_keys = set()
-for filename in ['settings_messages.tsv','conversation_messages.tsv','travel_messages.tsv','reference_messages.tsv']:
+for filename in ['settings_messages.tsv','conversation_messages.tsv','travel_messages.tsv','reference_messages.tsv','hy_c_messages.tsv']:
  for key,(en,*values) in read_tsv(root/'tool'/filename,4).items():
   entries.append((key,en,values,len(placeholders(en))))
   if filename == 'reference_messages.tsv': reference_keys.add(key)

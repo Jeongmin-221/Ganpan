@@ -1640,9 +1640,9 @@
     "description": "Korean ↔ English",
     "placeholders": {}
   },
-  "m322": "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.",
+  "m322": "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.",
   "@m322": {
-    "description": "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.",
+    "description": "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.",
     "placeholders": {}
   },
   "m323": "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.",
@@ -1709,9 +1709,9 @@
     "description": "Preparing / translating…",
     "placeholders": {}
   },
-  "m335": "Translate with Google",
+  "m335": "Translate with HY-C",
   "@m335": {
-    "description": "Translate with Google",
+    "description": "Translate with HY-C",
     "placeholders": {}
   },
   "m336": "Translation",
@@ -2915,9 +2915,9 @@
     "description": "AI SIGN EXAMPLE",
     "placeholders": {}
   },
-  "m565": "Powered by Google Translate",
+  "m565": "Hy-MT2 · HY-C on-device translation",
   "@m565": {
-    "description": "Powered by Google Translate",
+    "description": "Hy-MT2 · HY-C on-device translation",
     "placeholders": {}
   },
   "m566": "Ganpan Interpreter",
@@ -2930,14 +2930,14 @@
     "description": "On-device translation",
     "placeholders": {}
   },
-  "m568": "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.",
+  "m568": "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.",
   "@m568": {
-    "description": "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.",
+    "description": "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.",
     "placeholders": {}
   },
-  "m569": "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.",
+  "m569": "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.",
   "@m569": {
-    "description": "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.",
+    "description": "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.",
     "placeholders": {}
   },
   "m127": "Street",
@@ -3348,9 +3348,9 @@
     "description": "Translation and model downloads",
     "placeholders": {}
   },
-  "privacyTranslation": "Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.",
+  "privacyTranslation": "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.",
   "@privacyTranslation": {
-    "description": "Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.",
+    "description": "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.",
     "placeholders": {}
   },
   "privacySavedTitle": "Saved expressions and clipboard",
@@ -3378,9 +3378,9 @@
     "description": "External services and internet",
     "placeholders": {}
   },
-  "privacyExternal": "Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.",
+  "privacyExternal": "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.",
   "@privacyExternal": {
-    "description": "Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.",
+    "description": "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.",
     "placeholders": {}
   },
   "privacyReleaseTitle": "Before release",
@@ -3560,9 +3560,9 @@
     "description": "Retry translation",
     "placeholders": {}
   },
-  "cFailed": "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.",
+  "cFailed": "Translation failed. Your original message is kept. Check the local model and storage, then retry.",
   "@cFailed": {
-    "description": "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.",
+    "description": "Translation failed. Your original message is kept. Check the local model and storage, then retry.",
     "placeholders": {}
   },
   "cAutoSaveFailed": "Could not save auto-play setting. Please retry.",
@@ -3583,334 +3583,6 @@
   "cMachineNote": "Machine translation may contain mistakes.",
   "@cMachineNote": {
     "description": "Machine translation may contain mistakes.",
-    "placeholders": {}
-  },
-  "serverWaiting": "Waiting to send translation…",
-  "@serverWaiting": {
-    "description": "Waiting to send translation…",
-    "placeholders": {}
-  },
-  "serverTranslating": "Translation in progress · waiting for the server…",
-  "@serverTranslating": {
-    "description": "Translation in progress · waiting for the server…",
-    "placeholders": {}
-  },
-  "serverComplete": "Server translation complete.",
-  "@serverComplete": {
-    "description": "Server translation complete.",
-    "placeholders": {}
-  },
-  "serverNotConfigured": "Server translation is not configured.",
-  "@serverNotConfigured": {
-    "description": "Server translation is not configured.",
-    "placeholders": {}
-  },
-  "serverUnsupportedLanguage": "Server translation supports Korean and English only.",
-  "@serverUnsupportedLanguage": {
-    "description": "Server translation supports Korean and English only.",
-    "placeholders": {}
-  },
-  "serverConnectionFailed": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
-  "@serverConnectionFailed": {
-    "description": "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.",
-    "placeholders": {}
-  },
-  "serverTimeout": "Server translation timed out. Your message is kept. Retry when ready.",
-  "@serverTimeout": {
-    "description": "Server translation timed out. Your message is kept. Retry when ready.",
-    "placeholders": {}
-  },
-  "serverBusy": "The translation server is busy. Your message is kept. Try again later.",
-  "@serverBusy": {
-    "description": "The translation server is busy. Your message is kept. Try again later.",
-    "placeholders": {}
-  },
-  "serverInvalidResponse": "The translation server returned an invalid response. Please retry later.",
-  "@serverInvalidResponse": {
-    "description": "The translation server returned an invalid response. Please retry later.",
-    "placeholders": {}
-  },
-  "serverRejected": "The translation server could not accept this request. Your message is kept.",
-  "@serverRejected": {
-    "description": "The translation server could not accept this request. Your message is kept.",
-    "placeholders": {}
-  },
-  "serverAuthentication": "Translation server authentication failed. Please check your session.",
-  "@serverAuthentication": {
-    "description": "Translation server authentication failed. Please check your session.",
-    "placeholders": {}
-  },
-  "serverAuthenticationExpired": "Your translation server session has expired or requires sign-in.",
-  "@serverAuthenticationExpired": {
-    "description": "Your translation server session has expired or requires sign-in.",
-    "placeholders": {}
-  },
-  "serverAuthenticationRefreshFailed": "Could not renew translation server authentication. Please try signing in again when available.",
-  "@serverAuthenticationRefreshFailed": {
-    "description": "Could not renew translation server authentication. Please try signing in again when available.",
-    "placeholders": {}
-  },
-  "serverCancelled": "Server translation cancelled. Your original message is kept.",
-  "@serverCancelled": {
-    "description": "Server translation cancelled. Your original message is kept.",
-    "placeholders": {}
-  },
-  "serverOnline": "Server translation",
-  "@serverOnline": {
-    "description": "Server translation",
-    "placeholders": {}
-  },
-  "serverDevice": "Device translation",
-  "@serverDevice": {
-    "description": "Device translation",
-    "placeholders": {}
-  },
-  "serverPrivacy": "Korean ⇄ English · your text is sent to the translation server.",
-  "@serverPrivacy": {
-    "description": "Korean ⇄ English · your text is sent to the translation server.",
-    "placeholders": {}
-  },
-  "serverOfflineCaution": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
-  "@serverOfflineCaution": {
-    "description": "On-device translation may change the meaning. Reviewed travel expressions remain available offline.",
-    "placeholders": {}
-  },
-  "serverUnverified": "Server machine translation · not reviewed",
-  "@serverUnverified": {
-    "description": "Server machine translation · not reviewed",
-    "placeholders": {}
-  },
-  "serverVerified": "Server reports this translation as verified.",
-  "@serverVerified": {
-    "description": "Server reports this translation as verified.",
-    "placeholders": {}
-  },
-  "serverCancel": "Cancel server translation",
-  "@serverCancel": {
-    "description": "Cancel server translation",
-    "placeholders": {}
-  },
-  "testerAuthTitle": "Tester authentication",
-  "@testerAuthTitle": {
-    "description": "Tester authentication",
-    "placeholders": {}
-  },
-  "testerAuthHelp": "Register your personal token issued by server administration. Never enter it as a translation.",
-  "@testerAuthHelp": {
-    "description": "Register your personal token issued by server administration. Never enter it as a translation.",
-    "placeholders": {}
-  },
-  "testerTokenLabel": "Personal server token",
-  "@testerTokenLabel": {
-    "description": "Personal server token",
-    "placeholders": {}
-  },
-  "testerTokenRegister": "Save token",
-  "@testerTokenRegister": {
-    "description": "Save token",
-    "placeholders": {}
-  },
-  "testerTokenDelete": "Delete token",
-  "@testerTokenDelete": {
-    "description": "Delete token",
-    "placeholders": {}
-  },
-  "testerTokenSaved": "Token saved on this device. Server validation is pending.",
-  "@testerTokenSaved": {
-    "description": "Token saved on this device. Server validation is pending.",
-    "placeholders": {}
-  },
-  "testerTokenMissing": "Register a personal tester token before server translation.",
-  "@testerTokenMissing": {
-    "description": "Register a personal tester token before server translation.",
-    "placeholders": {}
-  },
-  "testerTokenRejected": "The token was rejected or is no longer valid. Register a newly issued token.",
-  "@testerTokenRejected": {
-    "description": "The token was rejected or is no longer valid. Register a newly issued token.",
-    "placeholders": {}
-  },
-  "testerTokenStorageError": "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.",
-  "@testerTokenStorageError": {
-    "description": "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.",
-    "placeholders": {}
-  },
-  "testerTokenInvalid": "Enter only the token value, without Bearer, spaces or line breaks.",
-  "@testerTokenInvalid": {
-    "description": "Enter only the token value, without Bearer, spaces or line breaks.",
-    "placeholders": {}
-  },
-  "testerTokenAbsent": "No token registered on this device.",
-  "@testerTokenAbsent": {
-    "description": "No token registered on this device.",
-    "placeholders": {}
-  },
-  "testerTokenDeleted": "Token deleted from this device.",
-  "@testerTokenDeleted": {
-    "description": "Token deleted from this device.",
-    "placeholders": {}
-  },
-  "testerTokenChecking": "Checking saved token…",
-  "@testerTokenChecking": {
-    "description": "Checking saved token…",
-    "placeholders": {}
-  },
-  "testerTokenAudience": "Server: {p0}",
-  "@testerTokenAudience": {
-    "description": "Server: {p0}",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "pairTitle": "Translation server connection",
-  "@pairTitle": {
-    "description": "Translation server connection",
-    "placeholders": {}
-  },
-  "pairHelp": "Enter the 8-digit connection code issued by your home server.",
-  "@pairHelp": {
-    "description": "Enter the 8-digit connection code issued by your home server.",
-    "placeholders": {}
-  },
-  "pairCodeLabel": "8-digit connection code",
-  "@pairCodeLabel": {
-    "description": "8-digit connection code",
-    "placeholders": {}
-  },
-  "pairConnect": "Connect",
-  "@pairConnect": {
-    "description": "Connect",
-    "placeholders": {}
-  },
-  "pairConnecting": "Connecting to the server…",
-  "@pairConnecting": {
-    "description": "Connecting to the server…",
-    "placeholders": {}
-  },
-  "pairConnected": "Translation server connected",
-  "@pairConnected": {
-    "description": "Translation server connected",
-    "placeholders": {}
-  },
-  "pairExpiresAt": "Expires: {p0} (device time)",
-  "@pairExpiresAt": {
-    "description": "Expires: {p0} (device time)",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
-  "pairDisconnect": "Disconnect",
-  "@pairDisconnect": {
-    "description": "Disconnect",
-    "placeholders": {}
-  },
-  "pairDisconnecting": "Stopping local access and checking server revocation…",
-  "@pairDisconnecting": {
-    "description": "Stopping local access and checking server revocation…",
-    "placeholders": {}
-  },
-  "pairChecking": "Checking server connection…",
-  "@pairChecking": {
-    "description": "Checking server connection…",
-    "placeholders": {}
-  },
-  "pairExpired": "Authentication expired or was revoked. Connect with a new code.",
-  "@pairExpired": {
-    "description": "Authentication expired or was revoked. Connect with a new code.",
-    "placeholders": {}
-  },
-  "pairLegacy": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
-  "@pairLegacy": {
-    "description": "A previous tester token has no expiry information. Disconnect it before connecting with a code.",
-    "placeholders": {}
-  },
-  "pairLocallyStopped": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
-  "@pairLocallyStopped": {
-    "description": "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.",
-    "placeholders": {}
-  },
-  "pairRetryDisconnect": "Retry disconnect",
-  "@pairRetryDisconnect": {
-    "description": "Retry disconnect",
-    "placeholders": {}
-  },
-  "pairForgetLocal": "Clear this device's credentials only",
-  "@pairForgetLocal": {
-    "description": "Clear this device's credentials only",
-    "placeholders": {}
-  },
-  "pairLocalWarning": "This clears local credentials only. It does not confirm server revocation.",
-  "@pairLocalWarning": {
-    "description": "This clears local credentials only. It does not confirm server revocation.",
-    "placeholders": {}
-  },
-  "pairStorageError": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
-  "@pairStorageError": {
-    "description": "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.",
-    "placeholders": {}
-  },
-  "pairInvalidCode": "The code is invalid, expired or already used. Request a new code.",
-  "@pairInvalidCode": {
-    "description": "The code is invalid, expired or already used. Request a new code.",
-    "placeholders": {}
-  },
-  "pairLimited": "Please wait before trying again.",
-  "@pairLimited": {
-    "description": "Please wait before trying again.",
-    "placeholders": {}
-  },
-  "pairUnavailable": "The translation server is unavailable. Try again later.",
-  "@pairUnavailable": {
-    "description": "The translation server is unavailable. Try again later.",
-    "placeholders": {}
-  },
-  "pairConnectionFailed": "Could not connect to the translation server. Check your network.",
-  "@pairConnectionFailed": {
-    "description": "Could not connect to the translation server. Check your network.",
-    "placeholders": {}
-  },
-  "pairTimeout": "The server response timed out. Check the connection state before retrying.",
-  "@pairTimeout": {
-    "description": "The server response timed out. Check the connection state before retrying.",
-    "placeholders": {}
-  },
-  "pairInvalidResponse": "The server response could not be verified. Please try again later.",
-  "@pairInvalidResponse": {
-    "description": "The server response could not be verified. Please try again later.",
-    "placeholders": {}
-  },
-  "pairRevokeFailed": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
-  "@pairRevokeFailed": {
-    "description": "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.",
-    "placeholders": {}
-  },
-  "pairCancelled": "Connection cancelled. Request a new code if the previous code was used.",
-  "@pairCancelled": {
-    "description": "Connection cancelled. Request a new code if the previous code was used.",
-    "placeholders": {}
-  },
-  "pairDisconnected": "Server connection revoked and this device's credentials deleted.",
-  "@pairDisconnected": {
-    "description": "Server connection revoked and this device's credentials deleted.",
-    "placeholders": {}
-  },
-  "pairLocalCleared": "Credentials removed from this device. Server revocation is not confirmed.",
-  "@pairLocalCleared": {
-    "description": "Credentials removed from this device. Server revocation is not confirmed.",
-    "placeholders": {}
-  },
-  "pairRemoteRevokedLocalError": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
-  "@pairRemoteRevokedLocalError": {
-    "description": "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.",
-    "placeholders": {}
-  },
-  "pairRequired": "Connect to the translation server with an 8-digit code first.",
-  "@pairRequired": {
-    "description": "Connect to the translation server with an 8-digit code first.",
     "placeholders": {}
   },
   "tVocabulary": "Vocabulary",
@@ -5521,6 +5193,156 @@
   "content_dialogue_photo_reply_meaning": "Yes, that is fine.",
   "@content_dialogue_photo_reply_meaning": {
     "description": "Yes, that is fine.",
+    "placeholders": {}
+  },
+  "hySelect": "Select existing GGUF file",
+  "@hyBusy": {
+    "description": "HY-C is finishing the previous operation. Please wait and retry.",
+    "placeholders": {}
+  },
+  "hyHashError": "The file size or SHA-256 does not match the verified HY-C model.",
+  "@hyRequired": {
+    "description": "HY-C requires an ARM64 Android device.",
+    "placeholders": {}
+  },
+  "hyImporting": "Checking or copying the existing model…",
+  "hyTitle": "HY-C · On-device translation",
+  "hyDevice": "HY-C · On device",
+  "hyLoading": "Loading HY-C on this device…",
+  "@hyFound": {
+    "description": "Existing model found. Its SHA-256 is checked before loading.",
+    "placeholders": {}
+  },
+  "hyConfirm": "Confirm terminology meanings (optional)",
+  "@hyCheckError": {
+    "description": "Could not check the local model.",
+    "placeholders": {}
+  },
+  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+  "@hyChecking": {
+    "description": "Checking the existing HY-C model…",
+    "placeholders": {}
+  },
+  "@hyConfirm": {
+    "description": "Confirm terminology meanings (optional)",
+    "placeholders": {}
+  },
+  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
+  "@hyDevice": {
+    "description": "HY-C · On device",
+    "placeholders": {}
+  },
+  "@hyOperationBusy": {
+    "description": "A local model operation is still finishing. Please wait.",
+    "placeholders": {}
+  },
+  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
+  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+  "hyRequired": "HY-C requires an ARM64 Android device.",
+  "@hyTitle": {
+    "description": "HY-C · On-device translation",
+    "placeholders": {}
+  },
+  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+  "@hyInvalid": {
+    "description": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+    "placeholders": {}
+  },
+  "@hyImportFailed": {
+    "description": "Could not import the local model.",
+    "placeholders": {}
+  },
+  "@hyTimeout": {
+    "description": "On-device translation timed out. Your original message is kept.",
+    "placeholders": {}
+  },
+  "hyUnsupported": "Translation unavailable — HY-C requires the ARM64 Android app.",
+  "@hyLocalOnly": {
+    "description": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+    "placeholders": {}
+  },
+  "@hyFailed": {
+    "description": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+    "placeholders": {}
+  },
+  "@hyTranslating": {
+    "description": "Translating on this device with HY-C…",
+    "placeholders": {}
+  },
+  "@hyUnsupported": {
+    "description": "Translation unavailable — HY-C requires the ARM64 Android app.",
+    "placeholders": {}
+  },
+  "@hyStorageError": {
+    "description": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+    "placeholders": {}
+  },
+  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+  "hyTimeout": "On-device translation timed out. Your original message is kept.",
+  "@hyLanguages": {
+    "description": "HY-C supports Korean and English only.",
+    "placeholders": {}
+  },
+  "hyImportError": "Could not import the local model. Your previous model is kept.",
+  "hyCheckError": "Could not check the local model.",
+  "@hyImportError": {
+    "description": "Could not import the local model. Your previous model is kept.",
+    "placeholders": {}
+  },
+  "@hyHashError": {
+    "description": "The file size or SHA-256 does not match the verified HY-C model.",
+    "placeholders": {}
+  },
+  "hyLanguages": "HY-C supports Korean and English only.",
+  "@hyReview": {
+    "description": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+    "placeholders": {}
+  },
+  "hyChecking": "Checking the existing HY-C model…",
+  "hyTranslating": "Translating on this device with HY-C…",
+  "@hyMissing": {
+    "description": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+    "placeholders": {}
+  },
+  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
+  "hyCancelled": "On-device translation cancelled. Your original message is kept.",
+  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+  "@hyImporting": {
+    "description": "Checking or copying the existing model…",
+    "placeholders": {}
+  },
+  "hyImportFailed": "Could not import the local model.",
+  "hyClose": "Close",
+  "@hySelect": {
+    "description": "Select existing GGUF file",
+    "placeholders": {}
+  },
+  "hySelectMissing": "Model missing. Select the existing local GGUF file to use HY-C.",
+  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+  "@hyClose": {
+    "description": "Close",
+    "placeholders": {}
+  },
+  "@hyCancelled": {
+    "description": "On-device translation cancelled. Your original message is kept.",
+    "placeholders": {}
+  },
+  "@hyLoadFailed": {
+    "description": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+    "placeholders": {}
+  },
+  "@hyMeaningHelp": {
+    "description": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+    "placeholders": {}
+  },
+  "@hyLoading": {
+    "description": "Loading HY-C on this device…",
+    "placeholders": {}
+  },
+  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+  "@hySelectMissing": {
+    "description": "Model missing. Select the existing local GGUF file to use HY-C.",
     "placeholders": {}
   }
 }

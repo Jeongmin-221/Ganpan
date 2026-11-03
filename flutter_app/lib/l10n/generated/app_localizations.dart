@@ -1909,10 +1909,10 @@ abstract class AppLocalizations {
   /// **'Korean ↔ English'**
   String get m321;
 
-  /// First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.
+  /// Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.
   ///
   /// In en, this message translates to:
-  /// **'First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.'**
+  /// **'Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.'**
   String get m322;
 
   /// Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.
@@ -1987,10 +1987,10 @@ abstract class AppLocalizations {
   /// **'Preparing / translating…'**
   String get m334;
 
-  /// Translate with Google
+  /// Translate with HY-C
   ///
   /// In en, this message translates to:
-  /// **'Translate with Google'**
+  /// **'Translate with HY-C'**
   String get m335;
 
   /// Translation
@@ -3285,10 +3285,10 @@ abstract class AppLocalizations {
   /// **'AI SIGN EXAMPLE'**
   String get m564;
 
-  /// Powered by Google Translate
+  /// Hy-MT2 · HY-C on-device translation
   ///
   /// In en, this message translates to:
-  /// **'Powered by Google Translate'**
+  /// **'Hy-MT2 · HY-C on-device translation'**
   String get m565;
 
   /// Ganpan Interpreter
@@ -3303,16 +3303,16 @@ abstract class AppLocalizations {
   /// **'On-device translation'**
   String get m567;
 
-  /// Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.
+  /// Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.
   ///
   /// In en, this message translates to:
-  /// **'Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.'**
+  /// **'Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.'**
   String get m568;
 
-  /// Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.
+  /// Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.
   ///
   /// In en, this message translates to:
-  /// **'Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.'**
+  /// **'Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.'**
   String get m569;
 
   /// Street
@@ -3669,10 +3669,10 @@ abstract class AppLocalizations {
   /// **'Translation and model downloads'**
   String get privacyTranslationTitle;
 
-  /// Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.
+  /// Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.
   ///
   /// In en, this message translates to:
-  /// **'Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.'**
+  /// **'Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.'**
   String get privacyTranslation;
 
   /// Saved expressions and clipboard
@@ -3705,10 +3705,10 @@ abstract class AppLocalizations {
   /// **'External services and internet'**
   String get privacyExternalTitle;
 
-  /// Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.
+  /// Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.
   ///
   /// In en, this message translates to:
-  /// **'Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.'**
+  /// **'Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.'**
   String get privacyExternal;
 
   /// Before release
@@ -3915,10 +3915,10 @@ abstract class AppLocalizations {
   /// **'Retry translation'**
   String get cRetry;
 
-  /// Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.
+  /// Translation failed. Your original message is kept. Check the local model and storage, then retry.
   ///
   /// In en, this message translates to:
-  /// **'Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.'**
+  /// **'Translation failed. Your original message is kept. Check the local model and storage, then retry.'**
   String get cFailed;
 
   /// Could not save auto-play setting. Please retry.
@@ -3944,390 +3944,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Machine translation may contain mistakes.'**
   String get cMachineNote;
-
-  /// Waiting to send translation…
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting to send translation…'**
-  String get serverWaiting;
-
-  /// Translation in progress · waiting for the server…
-  ///
-  /// In en, this message translates to:
-  /// **'Translation in progress · waiting for the server…'**
-  String get serverTranslating;
-
-  /// Server translation complete.
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation complete.'**
-  String get serverComplete;
-
-  /// Server translation is not configured.
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation is not configured.'**
-  String get serverNotConfigured;
-
-  /// Server translation supports Korean and English only.
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation supports Korean and English only.'**
-  String get serverUnsupportedLanguage;
-
-  /// Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.'**
-  String get serverConnectionFailed;
-
-  /// Server translation timed out. Your message is kept. Retry when ready.
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation timed out. Your message is kept. Retry when ready.'**
-  String get serverTimeout;
-
-  /// The translation server is busy. Your message is kept. Try again later.
-  ///
-  /// In en, this message translates to:
-  /// **'The translation server is busy. Your message is kept. Try again later.'**
-  String get serverBusy;
-
-  /// The translation server returned an invalid response. Please retry later.
-  ///
-  /// In en, this message translates to:
-  /// **'The translation server returned an invalid response. Please retry later.'**
-  String get serverInvalidResponse;
-
-  /// The translation server could not accept this request. Your message is kept.
-  ///
-  /// In en, this message translates to:
-  /// **'The translation server could not accept this request. Your message is kept.'**
-  String get serverRejected;
-
-  /// Translation server authentication failed. Please check your session.
-  ///
-  /// In en, this message translates to:
-  /// **'Translation server authentication failed. Please check your session.'**
-  String get serverAuthentication;
-
-  /// Your translation server session has expired or requires sign-in.
-  ///
-  /// In en, this message translates to:
-  /// **'Your translation server session has expired or requires sign-in.'**
-  String get serverAuthenticationExpired;
-
-  /// Could not renew translation server authentication. Please try signing in again when available.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not renew translation server authentication. Please try signing in again when available.'**
-  String get serverAuthenticationRefreshFailed;
-
-  /// Server translation cancelled. Your original message is kept.
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation cancelled. Your original message is kept.'**
-  String get serverCancelled;
-
-  /// Server translation
-  ///
-  /// In en, this message translates to:
-  /// **'Server translation'**
-  String get serverOnline;
-
-  /// Device translation
-  ///
-  /// In en, this message translates to:
-  /// **'Device translation'**
-  String get serverDevice;
-
-  /// Korean ⇄ English · your text is sent to the translation server.
-  ///
-  /// In en, this message translates to:
-  /// **'Korean ⇄ English · your text is sent to the translation server.'**
-  String get serverPrivacy;
-
-  /// On-device translation may change the meaning. Reviewed travel expressions remain available offline.
-  ///
-  /// In en, this message translates to:
-  /// **'On-device translation may change the meaning. Reviewed travel expressions remain available offline.'**
-  String get serverOfflineCaution;
-
-  /// Server machine translation · not reviewed
-  ///
-  /// In en, this message translates to:
-  /// **'Server machine translation · not reviewed'**
-  String get serverUnverified;
-
-  /// Server reports this translation as verified.
-  ///
-  /// In en, this message translates to:
-  /// **'Server reports this translation as verified.'**
-  String get serverVerified;
-
-  /// Cancel server translation
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel server translation'**
-  String get serverCancel;
-
-  /// Tester authentication
-  ///
-  /// In en, this message translates to:
-  /// **'Tester authentication'**
-  String get testerAuthTitle;
-
-  /// Register your personal token issued by server administration. Never enter it as a translation.
-  ///
-  /// In en, this message translates to:
-  /// **'Register your personal token issued by server administration. Never enter it as a translation.'**
-  String get testerAuthHelp;
-
-  /// Personal server token
-  ///
-  /// In en, this message translates to:
-  /// **'Personal server token'**
-  String get testerTokenLabel;
-
-  /// Save token
-  ///
-  /// In en, this message translates to:
-  /// **'Save token'**
-  String get testerTokenRegister;
-
-  /// Delete token
-  ///
-  /// In en, this message translates to:
-  /// **'Delete token'**
-  String get testerTokenDelete;
-
-  /// Token saved on this device. Server validation is pending.
-  ///
-  /// In en, this message translates to:
-  /// **'Token saved on this device. Server validation is pending.'**
-  String get testerTokenSaved;
-
-  /// Register a personal tester token before server translation.
-  ///
-  /// In en, this message translates to:
-  /// **'Register a personal tester token before server translation.'**
-  String get testerTokenMissing;
-
-  /// The token was rejected or is no longer valid. Register a newly issued token.
-  ///
-  /// In en, this message translates to:
-  /// **'The token was rejected or is no longer valid. Register a newly issued token.'**
-  String get testerTokenRejected;
-
-  /// Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.
-  ///
-  /// In en, this message translates to:
-  /// **'Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.'**
-  String get testerTokenStorageError;
-
-  /// Enter only the token value, without Bearer, spaces or line breaks.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter only the token value, without Bearer, spaces or line breaks.'**
-  String get testerTokenInvalid;
-
-  /// No token registered on this device.
-  ///
-  /// In en, this message translates to:
-  /// **'No token registered on this device.'**
-  String get testerTokenAbsent;
-
-  /// Token deleted from this device.
-  ///
-  /// In en, this message translates to:
-  /// **'Token deleted from this device.'**
-  String get testerTokenDeleted;
-
-  /// Checking saved token…
-  ///
-  /// In en, this message translates to:
-  /// **'Checking saved token…'**
-  String get testerTokenChecking;
-
-  /// Server: {p0}
-  ///
-  /// In en, this message translates to:
-  /// **'Server: {p0}'**
-  String testerTokenAudience(String p0);
-
-  /// Translation server connection
-  ///
-  /// In en, this message translates to:
-  /// **'Translation server connection'**
-  String get pairTitle;
-
-  /// Enter the 8-digit connection code issued by your home server.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the 8-digit connection code issued by your home server.'**
-  String get pairHelp;
-
-  /// 8-digit connection code
-  ///
-  /// In en, this message translates to:
-  /// **'8-digit connection code'**
-  String get pairCodeLabel;
-
-  /// Connect
-  ///
-  /// In en, this message translates to:
-  /// **'Connect'**
-  String get pairConnect;
-
-  /// Connecting to the server…
-  ///
-  /// In en, this message translates to:
-  /// **'Connecting to the server…'**
-  String get pairConnecting;
-
-  /// Translation server connected
-  ///
-  /// In en, this message translates to:
-  /// **'Translation server connected'**
-  String get pairConnected;
-
-  /// Expires: {p0} (device time)
-  ///
-  /// In en, this message translates to:
-  /// **'Expires: {p0} (device time)'**
-  String pairExpiresAt(String p0);
-
-  /// Disconnect
-  ///
-  /// In en, this message translates to:
-  /// **'Disconnect'**
-  String get pairDisconnect;
-
-  /// Stopping local access and checking server revocation…
-  ///
-  /// In en, this message translates to:
-  /// **'Stopping local access and checking server revocation…'**
-  String get pairDisconnecting;
-
-  /// Checking server connection…
-  ///
-  /// In en, this message translates to:
-  /// **'Checking server connection…'**
-  String get pairChecking;
-
-  /// Authentication expired or was revoked. Connect with a new code.
-  ///
-  /// In en, this message translates to:
-  /// **'Authentication expired or was revoked. Connect with a new code.'**
-  String get pairExpired;
-
-  /// A previous tester token has no expiry information. Disconnect it before connecting with a code.
-  ///
-  /// In en, this message translates to:
-  /// **'A previous tester token has no expiry information. Disconnect it before connecting with a code.'**
-  String get pairLegacy;
-
-  /// Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.'**
-  String get pairLocallyStopped;
-
-  /// Retry disconnect
-  ///
-  /// In en, this message translates to:
-  /// **'Retry disconnect'**
-  String get pairRetryDisconnect;
-
-  /// Clear this device's credentials only
-  ///
-  /// In en, this message translates to:
-  /// **'Clear this device\'s credentials only'**
-  String get pairForgetLocal;
-
-  /// This clears local credentials only. It does not confirm server revocation.
-  ///
-  /// In en, this message translates to:
-  /// **'This clears local credentials only. It does not confirm server revocation.'**
-  String get pairLocalWarning;
-
-  /// Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Secure storage could not be confirmed. Wait for pending work to finish, clear this device\'s credentials, then reconnect.'**
-  String get pairStorageError;
-
-  /// The code is invalid, expired or already used. Request a new code.
-  ///
-  /// In en, this message translates to:
-  /// **'The code is invalid, expired or already used. Request a new code.'**
-  String get pairInvalidCode;
-
-  /// Please wait before trying again.
-  ///
-  /// In en, this message translates to:
-  /// **'Please wait before trying again.'**
-  String get pairLimited;
-
-  /// The translation server is unavailable. Try again later.
-  ///
-  /// In en, this message translates to:
-  /// **'The translation server is unavailable. Try again later.'**
-  String get pairUnavailable;
-
-  /// Could not connect to the translation server. Check your network.
-  ///
-  /// In en, this message translates to:
-  /// **'Could not connect to the translation server. Check your network.'**
-  String get pairConnectionFailed;
-
-  /// The server response timed out. Check the connection state before retrying.
-  ///
-  /// In en, this message translates to:
-  /// **'The server response timed out. Check the connection state before retrying.'**
-  String get pairTimeout;
-
-  /// The server response could not be verified. Please try again later.
-  ///
-  /// In en, this message translates to:
-  /// **'The server response could not be verified. Please try again later.'**
-  String get pairInvalidResponse;
-
-  /// Server disconnection was not confirmed. Local access is stopped; retry disconnecting.
-  ///
-  /// In en, this message translates to:
-  /// **'Server disconnection was not confirmed. Local access is stopped; retry disconnecting.'**
-  String get pairRevokeFailed;
-
-  /// Connection cancelled. Request a new code if the previous code was used.
-  ///
-  /// In en, this message translates to:
-  /// **'Connection cancelled. Request a new code if the previous code was used.'**
-  String get pairCancelled;
-
-  /// Server connection revoked and this device's credentials deleted.
-  ///
-  /// In en, this message translates to:
-  /// **'Server connection revoked and this device\'s credentials deleted.'**
-  String get pairDisconnected;
-
-  /// Credentials removed from this device. Server revocation is not confirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'Credentials removed from this device. Server revocation is not confirmed.'**
-  String get pairLocalCleared;
-
-  /// Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.
-  ///
-  /// In en, this message translates to:
-  /// **'Server connection revoked, but local cleanup is unconfirmed. Clear this device\'s credentials.'**
-  String get pairRemoteRevokedLocalError;
-
-  /// Connect to the translation server with an 8-digit code first.
-  ///
-  /// In en, this message translates to:
-  /// **'Connect to the translation server with an 8-digit code first.'**
-  String get pairRequired;
 
   /// Vocabulary
   ///
@@ -6092,6 +5708,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, that is fine.'**
   String get content_dialogue_photo_reply_meaning;
+
+  /// HY-C · On device
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C · On device'**
+  String get hyDevice;
+
+  /// HY-C · On-device translation
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C · On-device translation'**
+  String get hyTitle;
+
+  /// Checking the existing HY-C model…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the existing HY-C model…'**
+  String get hyChecking;
+
+  /// Loading HY-C on this device…
+  ///
+  /// In en, this message translates to:
+  /// **'Loading HY-C on this device…'**
+  String get hyLoading;
+
+  /// Translating on this device with HY-C…
+  ///
+  /// In en, this message translates to:
+  /// **'Translating on this device with HY-C…'**
+  String get hyTranslating;
+
+  /// Translation unavailable — HY-C requires the ARM64 Android app.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation unavailable — HY-C requires the ARM64 Android app.'**
+  String get hyUnsupported;
+
+  /// HY-C supports Korean and English only.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C supports Korean and English only.'**
+  String get hyLanguages;
+
+  /// HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.'**
+  String get hyMissing;
+
+  /// This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.
+  ///
+  /// In en, this message translates to:
+  /// **'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.'**
+  String get hyInvalid;
+
+  /// Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.'**
+  String get hyLoadFailed;
+
+  /// On-device translation timed out. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation timed out. Your original message is kept.'**
+  String get hyTimeout;
+
+  /// HY-C is finishing the previous operation. Please wait and retry.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C is finishing the previous operation. Please wait and retry.'**
+  String get hyBusy;
+
+  /// Translation failed or was incomplete. Your original message is kept. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation failed or was incomplete. Your original message is kept. Please retry.'**
+  String get hyFailed;
+
+  /// On-device translation cancelled. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation cancelled. Your original message is kept.'**
+  String get hyCancelled;
+
+  /// HY-C requires an ARM64 Android device.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C requires an ARM64 Android device.'**
+  String get hyRequired;
+
+  /// Existing model found. Its SHA-256 is checked before loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing model found. Its SHA-256 is checked before loading.'**
+  String get hyFound;
+
+  /// Model missing. Select the existing local GGUF file to use HY-C.
+  ///
+  /// In en, this message translates to:
+  /// **'Model missing. Select the existing local GGUF file to use HY-C.'**
+  String get hySelectMissing;
+
+  /// No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.
+  ///
+  /// In en, this message translates to:
+  /// **'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.'**
+  String get hyLocalOnly;
+
+  /// Checking or copying the existing model…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking or copying the existing model…'**
+  String get hyImporting;
+
+  /// Select existing GGUF file
+  ///
+  /// In en, this message translates to:
+  /// **'Select existing GGUF file'**
+  String get hySelect;
+
+  /// Confirm terminology meanings (optional)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm terminology meanings (optional)'**
+  String get hyConfirm;
+
+  /// Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.'**
+  String get hyMeaningHelp;
+
+  /// Machine translation may contain mistakes. Check names, quantities, negation and medical information.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine translation may contain mistakes. Check names, quantities, negation and medical information.'**
+  String get hyReview;
+
+  /// The file size or SHA-256 does not match the verified HY-C model.
+  ///
+  /// In en, this message translates to:
+  /// **'The file size or SHA-256 does not match the verified HY-C model.'**
+  String get hyHashError;
+
+  /// Not enough storage to copy the existing model. About 1.2 GB is required.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage to copy the existing model. About 1.2 GB is required.'**
+  String get hyStorageError;
+
+  /// A local model operation is still finishing. Please wait.
+  ///
+  /// In en, this message translates to:
+  /// **'A local model operation is still finishing. Please wait.'**
+  String get hyOperationBusy;
+
+  /// Could not import the local model. Your previous model is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the local model. Your previous model is kept.'**
+  String get hyImportError;
+
+  /// Could not check the local model.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the local model.'**
+  String get hyCheckError;
+
+  /// Could not import the local model.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the local model.'**
+  String get hyImportFailed;
+
+  /// Close
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get hyClose;
 }
 
 class _AppLocalizationsDelegate

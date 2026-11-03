@@ -119,8 +119,8 @@ void main() {
     await t.tap(find.byTooltip('Keyboard input'));
     await t.pumpAndSettle();
     await t.enterText(find.byType(TextField), text);
-    await t.ensureVisible(find.text('Translate with Google'));
-    await t.tap(find.text('Translate with Google'));
+    await t.ensureVisible(find.text('Translate with HY-C'));
+    await t.tap(find.text('Translate with HY-C'));
     await t.pumpAndSettle();
   }
 

@@ -1074,7 +1074,7 @@
   "Korean ↔ English": [
     "lib/screens/interpreter_page.dart"
   ],
-  "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.": [
+  "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.": [
     "lib/screens/interpreter_page.dart"
   ],
   "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.": [
@@ -1115,7 +1115,7 @@
   "Preparing / translating…": [
     "lib/screens/interpreter_page.dart"
   ],
-  "Translate with Google": [
+  "Translate with HY-C": [
     "lib/screens/interpreter_page.dart"
   ],
   "Translation": [
@@ -1828,7 +1828,7 @@
   "AI SIGN EXAMPLE": [
     "lib/widgets/sign_photo.dart"
   ],
-  "Powered by Google Translate": [
+  "Hy-MT2 · HY-C on-device translation": [
     "lib/widgets/translation_credit.dart"
   ],
   "Ganpan Interpreter": [
@@ -1837,10 +1837,10 @@
   "On-device translation": [
     "lib/widgets/translation_credit.dart"
   ],
-  "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.": [
+  "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.": [
     "lib/widgets/translation_credit.dart"
   ],
-  "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.": [
+  "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.": [
     "lib/widgets/translation_credit.dart"
   ]
 }

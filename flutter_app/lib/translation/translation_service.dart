@@ -1,7 +1,8 @@
-import 'package:flutter/foundation.dart';
-import 'package:google_mlkit_translation/google_mlkit_translation.dart';
+import 'dart:async';
 
-import '../l10n/ui_messages.dart';
+import 'package:flutter/foundation.dart';
+
+import 'hy_c_translation_engine.dart';
 import 'translation_messages.dart';
 
 abstract class TranslationEngine {
@@ -13,7 +14,6 @@ abstract class TranslationEngine {
   });
 }
 
-/// Optional richer contract. Legacy engines and their native plugin stay intact.
 abstract interface class ManagedTranslationEngine implements TranslationEngine {
   TranslationOrigin get origin;
   Future<TranslationResult> translateResult(
@@ -25,29 +25,27 @@ abstract interface class ManagedTranslationEngine implements TranslationEngine {
   void dispose();
 }
 
-extension TranslationEngineKind on TranslationEngine {
-  bool get isServer =>
-      this is ManagedTranslationEngine &&
-      (this as ManagedTranslationEngine).origin == TranslationOrigin.server;
+abstract interface class TerminologyTranslationEngine
+    implements ManagedTranslationEngine {
+  Future<TranslationResult> translateWithTerminology(
+    String text, {
+    required bool fromKorean,
+    required void Function(String) progress,
+    required Set<String> confirmedSenses,
+  });
 }
 
-enum TranslationOrigin { device, server }
+enum TranslationOrigin { device }
 
 enum TranslationFailureCode {
-  notConfigured,
+  unsupportedPlatform,
   unsupportedLanguage,
-  connection,
+  modelMissing,
+  modelInvalid,
+  modelLoad,
   timeout,
   busy,
   invalidResponse,
-  rejected,
-  authentication,
-  authenticationExpired,
-  authenticationRefreshFailed,
-  authenticationRequired,
-  authenticationRevoked,
-  credentialStorage,
-  invalidCredential,
   audioPreparation,
   cancelled,
 }
@@ -55,7 +53,6 @@ enum TranslationFailureCode {
 class TranslationFailure implements Exception {
   final TranslationFailureCode code;
   const TranslationFailure(this.code);
-  // Never include tokens, request text, URLs or server response bodies.
   @override
   String toString() => 'TranslationFailure(${code.name})';
 }
@@ -65,7 +62,16 @@ Future<TranslationResult> translateWithMetadata(
   String text, {
   required bool fromKorean,
   required void Function(String) progress,
+  Set<String> confirmedSenses = const {},
 }) async {
+  if (engine is TerminologyTranslationEngine) {
+    return engine.translateWithTerminology(
+      text,
+      fromKorean: fromKorean,
+      progress: progress,
+      confirmedSenses: Set.unmodifiable(confirmedSenses),
+    );
+  }
   if (engine is ManagedTranslationEngine) {
     return engine.translateResult(
       text,
@@ -81,52 +87,6 @@ Future<TranslationResult> translateWithMetadata(
   return TranslationResult(text, value.trim(), fromKorean);
 }
 
-class DeviceTranslationEngine implements TranslationEngine {
-  @override
-  bool get supported =>
-      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
-  @override
-  Future<String> translate(
-    String text, {
-    required bool fromKorean,
-    required void Function(String) progress,
-  }) async {
-    if (!supported) throw UnsupportedError('Android only');
-    final models = OnDeviceTranslatorModelManager();
-    for (final language in [
-      TranslateLanguage.korean,
-      TranslateLanguage.english,
-    ]) {
-      if (!await models.isModelDownloaded(language.bcpCode)) {
-        progress(
-          'Downloading ${language == TranslateLanguage.korean ? 'Korean' : 'English'} model over Wi-Fi…',
-        );
-        if (!await models.downloadModel(language.bcpCode)) {
-          throw StateError('Model download failed');
-        }
-      }
-    }
-    final translator = OnDeviceTranslator(
-      sourceLanguage: fromKorean
-          ? TranslateLanguage.korean
-          : TranslateLanguage.english,
-      targetLanguage: fromKorean
-          ? TranslateLanguage.english
-          : TranslateLanguage.korean,
-    );
-    try {
-      progress('Translating on this device…');
-      final textResult = (await translator.translateText(text)).trim();
-      if (textResult.isEmpty || textResult == 'null') {
-        throw StateError('Empty translation');
-      }
-      return textResult;
-    } finally {
-      await translator.close();
-    }
-  }
-}
-
 class TranslationResult {
   final String source, translated;
   final bool fromKorean;
@@ -134,16 +94,14 @@ class TranslationResult {
   final String engine;
   final bool verified;
   final num? latencyMs;
-  final String? translationSource;
   const TranslationResult(
     this.source,
     this.translated,
     this.fromKorean, {
     this.origin = TranslationOrigin.device,
-    this.engine = 'ml-kit',
+    this.engine = 'hy-c',
     this.verified = false,
     this.latencyMs,
-    this.translationSource,
   });
   String get ko => fromKorean ? source : translated;
   String get en => fromKorean ? translated : source;
@@ -151,8 +109,10 @@ class TranslationResult {
 
 class TranslationController extends ChangeNotifier {
   final TranslationEngine engine;
+  final bool _ownsEngine;
   TranslationController({TranslationEngine? engine})
-    : engine = engine ?? DeviceTranslationEngine();
+    : engine = engine ?? HyCTranslationEngine(),
+      _ownsEngine = engine == null;
   bool fromKorean = true, busy = false, _disposed = false;
   String status = '';
   TranslationResult? result;
@@ -187,16 +147,16 @@ class TranslationController extends ChangeNotifier {
       return;
     }
     if (!engine.supported) {
-      status = engine.isServer ? UiMessages.serverNotConfigured : 'Translation unavailable — requires the Android app. Web and other platforms are not supported.';
+      status = translationFailureMessage(
+        TranslationFailureCode.unsupportedPlatform,
+      );
       _notify();
       return;
     }
     final id = ++_generation, direction = fromKorean;
     bool current() => !_disposed && id == _generation;
     busy = true;
-    status = engine.isServer
-        ? UiMessages.serverWaiting
-        : 'Checking language models…';
+    status = 'Checking the existing HY-C model…';
     _notify();
     try {
       final value = await translateWithMetadata(
@@ -212,19 +172,26 @@ class TranslationController extends ChangeNotifier {
       ).timeout(const Duration(minutes: 3));
       if (current()) {
         result = value;
-        status = engine.isServer
-            ? UiMessages.serverComplete
-            : 'Translated on device. Machine translation may contain mistakes.';
+        status =
+            'Translated on device. Machine translation may contain mistakes.';
+      }
+    } on TimeoutException {
+      if (engine is ManagedTranslationEngine) {
+        (engine as ManagedTranslationEngine).cancel();
+      }
+      if (current()) {
+        status = translationFailureMessage(TranslationFailureCode.timeout);
       }
     } on TranslationFailure catch (error) {
       if (current()) status = translationFailureMessage(error.code);
     } catch (_) {
-      if (current()) status = 'Translation failed. Connect to Wi-Fi, check storage and retry. No result was saved.';
-    } finally {
       if (current()) {
-        busy = false;
-        _notify();
-      } else if (engine is! ManagedTranslationEngine) {
+        status = translationFailureMessage(
+          TranslationFailureCode.invalidResponse,
+        );
+      }
+    } finally {
+      if (current() || engine is! ManagedTranslationEngine) {
         busy = false;
         _notify();
       }
@@ -234,7 +201,9 @@ class TranslationController extends ChangeNotifier {
   @override
   void dispose() {
     if (engine is ManagedTranslationEngine) {
-      (engine as ManagedTranslationEngine).cancel();
+      final managed = engine as ManagedTranslationEngine;
+      managed.cancel();
+      if (_ownsEngine) managed.dispose();
     }
     _disposed = true;
     _generation++;

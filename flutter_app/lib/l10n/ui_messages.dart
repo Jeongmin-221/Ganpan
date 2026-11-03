@@ -294,7 +294,7 @@ abstract final class UiMessages {
   static const m320 = "A little understanding";
   static const m321 = "Korean ↔ English";
   static const m322 =
-      "First use downloads language models over Wi-Fi. Afterwards translation works offline. Text is translated on this device.";
+      "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.";
   static const m323 =
       "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.";
   static const m324 = "Korean → English";
@@ -308,7 +308,7 @@ abstract final class UiMessages {
   static const m333 =
       "Microphone input uses your device speech provider and may require permission and internet.";
   static const m334 = "Preparing / translating…";
-  static const m335 = "Translate with Google";
+  static const m335 = "Translate with HY-C";
   static const m336 = "Translation";
   static const m337 = "Save expression";
   static const m338 = "Read translation";
@@ -527,13 +527,13 @@ abstract final class UiMessages {
   static const m561 = "Stop Korean audio";
   static const m563 = "Photo unavailable";
   static const m564 = "AI SIGN EXAMPLE";
-  static const m565 = "Powered by Google Translate";
+  static const m565 = "Hy-MT2 · HY-C on-device translation";
   static const m566 = "Ganpan Interpreter";
   static const m567 = "On-device translation";
   static const m568 =
-      "Translation is powered by Google ML Kit. The Flutter bridge is maintained by flutter-ml.dev. Language models are downloaded over Wi-Fi. Translation text is processed on your device. Microphone input uses a separate device speech provider.";
+      "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.";
   static const m569 =
-      "Automatic translations may contain errors. Google provides no translation warranties, including accuracy, reliability, merchantability, fitness for a particular purpose or noninfringement. Verify important expressions.";
+      "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.";
   static const m127 = "Street";
   static const xa308a9a7de = "BUS";
   static const x1eccdd18dd = "REVISIT";
@@ -581,7 +581,7 @@ abstract final class UiMessages {
       "Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.";
   static const privacyTranslationTitle = "Translation and model downloads";
   static const privacyTranslation =
-      "Korean–English text translation uses Google ML Kit on Android. Language models are downloaded over Wi-Fi; once installed, translation text is processed on the device. Web translation is unavailable. Google documents SDK diagnostics involving device/app information, identifiers and performance; confirm the installed SDK and its disclosures before release.";
+      "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.";
   static const privacySavedTitle = "Saved expressions and clipboard";
   static const privacySaved =
       "Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.";
@@ -590,7 +590,7 @@ abstract final class UiMessages {
       "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.";
   static const privacyExternalTitle = "External services and internet";
   static const privacyExternal =
-      "Model downloads, some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. Google attribution links open an external service only when tapped. Platform and provider policies apply to their processing; this prototype has not been audited to prove zero network traffic or zero SDK telemetry.";
+      "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.";
   static const privacyReleaseTitle = "Before release";
   static const privacyRelease =
       "Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.";
@@ -632,111 +632,12 @@ abstract final class UiMessages {
   static const cStop = "Stop audio and microphone";
   static const cRetry = "Retry translation";
   static const cFailed =
-      "Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.";
+      "Translation failed. Your original message is kept. Check the local model and storage, then retry.";
   static const cAutoSaveFailed =
       "Could not save auto-play setting. Please retry.";
   static const cReadSource = "Read original";
   static const cTextHint = "Type a short message";
   static const cMachineNote = "Machine translation may contain mistakes.";
-  static const serverWaiting = "Waiting to send translation…";
-  static const serverTranslating =
-      "Translation in progress · waiting for the server…";
-  static const serverComplete = "Server translation complete.";
-  static const serverNotConfigured = "Server translation is not configured.";
-  static const serverUnsupportedLanguage =
-      "Server translation supports Korean and English only.";
-  static const serverConnectionFailed =
-      "Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.";
-  static const serverTimeout =
-      "Server translation timed out. Your message is kept. Retry when ready.";
-  static const serverBusy =
-      "The translation server is busy. Your message is kept. Try again later.";
-  static const serverInvalidResponse =
-      "The translation server returned an invalid response. Please retry later.";
-  static const serverRejected =
-      "The translation server could not accept this request. Your message is kept.";
-  static const serverAuthentication =
-      "Translation server authentication failed. Please check your session.";
-  static const serverAuthenticationExpired =
-      "Your translation server session has expired or requires sign-in.";
-  static const serverAuthenticationRefreshFailed =
-      "Could not renew translation server authentication. Please try signing in again when available.";
-  static const serverCancelled =
-      "Server translation cancelled. Your original message is kept.";
-  static const serverOnline = "Server translation";
-  static const serverDevice = "Device translation";
-  static const serverPrivacy =
-      "Korean ⇄ English · your text is sent to the translation server.";
-  static const serverOfflineCaution =
-      "On-device translation may change the meaning. Reviewed travel expressions remain available offline.";
-  static const serverUnverified = "Server machine translation · not reviewed";
-  static const serverVerified = "Server reports this translation as verified.";
-  static const serverCancel = "Cancel server translation";
-  static const testerAuthTitle = "Tester authentication";
-  static const testerAuthHelp =
-      "Register your personal token issued by server administration. Never enter it as a translation.";
-  static const testerTokenLabel = "Personal server token";
-  static const testerTokenRegister = "Save token";
-  static const testerTokenDelete = "Delete token";
-  static const testerTokenSaved =
-      "Token saved on this device. Server validation is pending.";
-  static const testerTokenMissing =
-      "Register a personal tester token before server translation.";
-  static const testerTokenRejected =
-      "The token was rejected or is no longer valid. Register a newly issued token.";
-  static const testerTokenStorageError =
-      "Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.";
-  static const testerTokenInvalid =
-      "Enter only the token value, without Bearer, spaces or line breaks.";
-  static const testerTokenAbsent = "No token registered on this device.";
-  static const testerTokenDeleted = "Token deleted from this device.";
-  static const testerTokenChecking = "Checking saved token…";
-  static const pairTitle = "Translation server connection";
-  static const pairHelp =
-      "Enter the 8-digit connection code issued by your home server.";
-  static const pairCodeLabel = "8-digit connection code";
-  static const pairConnect = "Connect";
-  static const pairConnecting = "Connecting to the server…";
-  static const pairConnected = "Translation server connected";
-  static const pairDisconnect = "Disconnect";
-  static const pairDisconnecting =
-      "Stopping local access and checking server revocation…";
-  static const pairChecking = "Checking server connection…";
-  static const pairExpired =
-      "Authentication expired or was revoked. Connect with a new code.";
-  static const pairLegacy =
-      "A previous tester token has no expiry information. Disconnect it before connecting with a code.";
-  static const pairLocallyStopped =
-      "Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.";
-  static const pairRetryDisconnect = "Retry disconnect";
-  static const pairForgetLocal = "Clear this device's credentials only";
-  static const pairLocalWarning =
-      "This clears local credentials only. It does not confirm server revocation.";
-  static const pairStorageError =
-      "Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.";
-  static const pairInvalidCode =
-      "The code is invalid, expired or already used. Request a new code.";
-  static const pairLimited = "Please wait before trying again.";
-  static const pairUnavailable =
-      "The translation server is unavailable. Try again later.";
-  static const pairConnectionFailed =
-      "Could not connect to the translation server. Check your network.";
-  static const pairTimeout =
-      "The server response timed out. Check the connection state before retrying.";
-  static const pairInvalidResponse =
-      "The server response could not be verified. Please try again later.";
-  static const pairRevokeFailed =
-      "Server disconnection was not confirmed. Local access is stopped; retry disconnecting.";
-  static const pairCancelled =
-      "Connection cancelled. Request a new code if the previous code was used.";
-  static const pairDisconnected =
-      "Server connection revoked and this device's credentials deleted.";
-  static const pairLocalCleared =
-      "Credentials removed from this device. Server revocation is not confirmed.";
-  static const pairRemoteRevokedLocalError =
-      "Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.";
-  static const pairRequired =
-      "Connect to the translation server with an 8-digit code first.";
   static const tVocabulary = "Vocabulary";
   static const tDirections = "Directions";
   static const tRestaurantDescription = "Order food and understand the menu.";
@@ -832,4 +733,51 @@ abstract final class UiMessages {
   static const uPreviousCategory = "Previous category";
   static const uNextCategory = "Next category";
   static const uPositionSaveFailed = "Learning position could not be saved.";
+  static const hyDevice = "HY-C · On device";
+  static const hyTitle = "HY-C · On-device translation";
+  static const hyChecking = "Checking the existing HY-C model…";
+  static const hyLoading = "Loading HY-C on this device…";
+  static const hyTranslating = "Translating on this device with HY-C…";
+  static const hyUnsupported =
+      "Translation unavailable — HY-C requires the ARM64 Android app.";
+  static const hyLanguages = "HY-C supports Korean and English only.";
+  static const hyMissing =
+      "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.";
+  static const hyInvalid =
+      "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.";
+  static const hyLoadFailed =
+      "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.";
+  static const hyTimeout =
+      "On-device translation timed out. Your original message is kept.";
+  static const hyBusy =
+      "HY-C is finishing the previous operation. Please wait and retry.";
+  static const hyFailed =
+      "Translation failed or was incomplete. Your original message is kept. Please retry.";
+  static const hyCancelled =
+      "On-device translation cancelled. Your original message is kept.";
+  static const hyRequired = "HY-C requires an ARM64 Android device.";
+  static const hyFound =
+      "Existing model found. Its SHA-256 is checked before loading.";
+  static const hySelectMissing =
+      "Model missing. Select the existing local GGUF file to use HY-C.";
+  static const hyLocalOnly =
+      "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.";
+  static const hyImporting = "Checking or copying the existing model…";
+  static const hySelect = "Select existing GGUF file";
+  static const hyConfirm = "Confirm terminology meanings (optional)";
+  static const hyMeaningHelp =
+      "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.";
+  static const hyReview =
+      "Machine translation may contain mistakes. Check names, quantities, negation and medical information.";
+  static const hyHashError =
+      "The file size or SHA-256 does not match the verified HY-C model.";
+  static const hyStorageError =
+      "Not enough storage to copy the existing model. About 1.2 GB is required.";
+  static const hyOperationBusy =
+      "A local model operation is still finishing. Please wait.";
+  static const hyImportError =
+      "Could not import the local model. Your previous model is kept.";
+  static const hyCheckError = "Could not check the local model.";
+  static const hyImportFailed = "Could not import the local model.";
+  static const hyClose = "Close";
 }

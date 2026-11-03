@@ -22,72 +22,8 @@ cError|Error|出错了|エラー|오류
 cFinish|Stop recording|停止录音|録音を停止|녹음 중지
 cStop|Stop audio and microphone|停止语音和麦克风|音声とマイクを停止|음성과 마이크 중지
 cRetry|Retry translation|重试翻译|翻訳を再試行|번역 다시 시도
-cFailed|Could not translate. Your original message is kept. Check Wi-Fi and storage, then retry.|翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。|翻訳できませんでした。原文は保持されています。Wi-Fi と空き容量を確認して再試行してください。|번역하지 못했습니다. 원문은 보관됩니다. Wi-Fi와 저장 공간을 확인한 뒤 다시 시도해 주세요.
+cFailed|Translation failed. Your original message is kept. Check the local model and storage, then retry.|翻译失败。原文已保留，请检查本地模型和存储空间后重试。|翻訳できませんでした。原文は保持されています。ローカルモデルと空き容量を確認して再試行してください。|번역하지 못했습니다. 원문은 보관됩니다. 로컬 모델과 저장 공간을 확인한 뒤 다시 시도해 주세요.
 cAutoSaveFailed|Could not save auto-play setting. Please retry.|无法保存自动朗读设置。请重试。|自動再生の設定を保存できません。再試行してください。|자동 읽기 설정을 저장하지 못했습니다. 다시 시도해 주세요.
 cReadSource|Read original|朗读原文|原文を読む|원문 읽기
 cTextHint|Type a short message|输入简短消息|短いメッセージを入力|짧은 문장을 입력하세요
 cMachineNote|Machine translation may contain mistakes.|机器翻译可能有误。|機械翻訳には誤りが含まれる場合があります。|기계 번역에는 오류가 있을 수 있습니다.
-serverWaiting|Waiting to send translation…|等待发送翻译…|翻訳の送信待ち…|번역 대기 중…
-serverTranslating|Translation in progress · waiting for the server…|正在翻译 · 等待服务器响应…|翻訳中 · サーバーの応答を待っています…|번역 진행 중 · 서버 응답을 기다리고 있습니다…
-serverComplete|Server translation complete.|服务器翻译完成。|サーバー翻訳が完了しました。|서버 번역이 완료됐습니다.
-serverNotConfigured|Server translation is not configured.|服务器翻译尚未配置。|サーバー翻訳が設定されていません。|서버 번역 기능이 설정되지 않았습니다.
-serverUnsupportedLanguage|Server translation supports Korean and English only.|服务器翻译仅支持韩语和英语。|サーバー翻訳は韓国語と英語のみ対応しています。|서버 번역은 한국어와 영어만 지원합니다.
-serverConnectionFailed|Could not connect to the translation server. Your original message is kept. Offline travel expressions are still available.|无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。|翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。|번역 서버에 연결하지 못했습니다. 원문은 유지되며 오프라인 여행 표현을 이용할 수 있습니다.
-serverTimeout|Server translation timed out. Your message is kept. Retry when ready.|服务器翻译超时。原文已保留，请稍后重试。|サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。|서버 번역 시간이 초과됐습니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.
-serverBusy|The translation server is busy. Your message is kept. Try again later.|翻译服务器繁忙。原文已保留，请稍后重试。|翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。|번역 서버가 혼잡합니다. 원문은 유지됩니다. 잠시 후 다시 시도해 주세요.
-serverInvalidResponse|The translation server returned an invalid response. Please retry later.|翻译服务器返回了无效响应，请稍后重试。|翻訳サーバーの応答が正しくありません。後でもう一度お試しください。|번역 서버의 응답 형식이 올바르지 않습니다. 잠시 후 다시 시도해 주세요.
-serverRejected|The translation server could not accept this request. Your message is kept.|翻译服务器无法接受此请求。原文已保留。|翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。|번역 서버가 요청을 처리하지 못했습니다. 원문은 유지됩니다.
-serverAuthentication|Translation server authentication failed. Please check your session.|翻译服务器身份验证失败，请检查会话。|翻訳サーバーの認証に失敗しました。セッションを確認してください。|번역 서버 인증에 실패했습니다. 세션을 확인해 주세요.
-serverAuthenticationExpired|Your translation server session has expired or requires sign-in.|翻译服务器会话已过期或需要登录。|翻訳サーバーのセッションが期限切れか、ログインが必要です。|번역 서버 세션이 만료됐거나 로그인이 필요합니다.
-serverAuthenticationRefreshFailed|Could not renew translation server authentication. Please try signing in again when available.|无法更新翻译服务器身份验证，请在可用时重新登录。|翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。|번역 서버 인증을 갱신하지 못했습니다. 로그인 기능이 제공되면 다시 로그인해 주세요.
-serverCancelled|Server translation cancelled. Your original message is kept.|服务器翻译已取消。原文已保留。|サーバー翻訳をキャンセルしました。原文は保持されています。|서버 번역을 취소했습니다. 원문은 유지됩니다.
-serverOnline|Server translation|服务器翻译|サーバー翻訳|서버 번역
-serverDevice|Device translation|设备端翻译|端末内翻訳|기기 내 번역
-serverPrivacy|Korean ⇄ English · your text is sent to the translation server.|韩语 ⇄ 英语 · 文本会发送至翻译服务器。|韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。|한국어 ⇄ 영어 · 입력한 문장을 번역 서버로 전송합니다.
-serverOfflineCaution|On-device translation may change the meaning. Reviewed travel expressions remain available offline.|设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。|端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。|기기 내 번역은 의미가 달라질 수 있습니다. 검수된 여행 표현은 오프라인에서도 이용할 수 있습니다.
-serverUnverified|Server machine translation · not reviewed|服务器机器翻译 · 未经审核|サーバーの機械翻訳 · 未確認|서버 기계 번역 · 미검수
-serverVerified|Server reports this translation as verified.|服务器将此翻译标记为已验证。|サーバーはこの翻訳を検証済みと報告しています。|서버가 이 번역을 검증 완료로 표시했습니다.
-serverCancel|Cancel server translation|取消服务器翻译|サーバー翻訳をキャンセル|서버 번역 취소
-testerAuthTitle|Tester authentication|测试者身份验证|テスター認証|테스터 인증
-testerAuthHelp|Register your personal token issued by server administration. Never enter it as a translation.|请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。|サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。|서버 관리자가 발급한 개인 토큰을 등록하세요. 번역할 문장에 토큰을 입력하지 마세요.
-testerTokenLabel|Personal server token|个人服务器令牌|個人用サーバートークン|개인 서버 토큰
-testerTokenRegister|Save token|保存令牌|トークンを保存|토큰 저장
-testerTokenDelete|Delete token|删除令牌|トークンを削除|토큰 삭제
-testerTokenSaved|Token saved on this device. Server validation is pending.|令牌已保存在此设备，尚未经服务器验证。|トークンはこの端末に保存されています。サーバーでの検証は未実施です。|이 기기에 토큰이 저장돼 있습니다. 서버 인증 여부는 아직 확인되지 않았습니다.
-testerTokenMissing|Register a personal tester token before server translation.|使用服务器翻译前，请先注册个人测试令牌。|サーバー翻訳の前に個人用テスタートークンを登録してください。|서버 번역을 사용하려면 개인 테스터 토큰을 등록해 주세요.
-testerTokenRejected|The token was rejected or is no longer valid. Register a newly issued token.|令牌被拒绝或已失效，请注册新发放的令牌。|トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。|토큰이 거부됐거나 더 이상 유효하지 않습니다. 새로 발급받은 토큰을 등록해 주세요.
-testerTokenStorageError|Token storage could not be confirmed. Wait for pending work to finish, then retry Delete token before saving again.|无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。|トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。|토큰 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 토큰 삭제를 다시 시도하고, 삭제 확인 후 재등록해 주세요.
-testerTokenInvalid|Enter only the token value, without Bearer, spaces or line breaks.|请仅输入令牌值，不要包含 Bearer、空格或换行。|Bearer、空白、改行を含めず、トークンの値だけを入力してください。|Bearer, 공백, 줄바꿈 없이 토큰 값만 입력해 주세요.
-testerTokenAbsent|No token registered on this device.|此设备尚未注册令牌。|この端末にトークンは登録されていません。|이 기기에 등록된 토큰이 없습니다.
-testerTokenDeleted|Token deleted from this device.|已从此设备删除令牌。|この端末からトークンを削除しました。|이 기기에서 토큰을 삭제했습니다.
-testerTokenChecking|Checking saved token…|正在检查已保存的令牌…|保存済みトークンを確認中…|저장된 토큰 확인 중…
-testerTokenAudience|Server: {p0}|服务器：{p0}|サーバー: {p0}|서버: {p0}
-pairTitle|Translation server connection|翻译服务器连接|翻訳サーバー接続|번역 서버 연결
-pairHelp|Enter the 8-digit connection code issued by your home server.|请输入家庭服务器发放的8位连接码。|ホームサーバーが発行した8桁の接続コードを入力してください。|홈서버에서 발급받은 8자리 연결 코드를 입력하세요.
-pairCodeLabel|8-digit connection code|8位连接码|8桁の接続コード|8자리 연결 코드
-pairConnect|Connect|连接|接続する|연결하기
-pairConnecting|Connecting to the server…|正在连接服务器…|サーバーに接続中…|서버에 연결 중…
-pairConnected|Translation server connected|已连接翻译服务器|翻訳サーバーに接続済み|번역 서버 연결됨
-pairExpiresAt|Expires: {p0} (device time)|有效期至：{p0}（设备时间）|有効期限: {p0}（端末の時刻）|만료: {p0} (기기 시간)
-pairDisconnect|Disconnect|断开连接|接続を解除|연결 해제
-pairDisconnecting|Stopping local access and checking server revocation…|正在停止本机访问并确认服务器撤销状态…|端末での利用を停止し、サーバーの失効処理を確認中…|기기 내 사용을 중단하고 서버 폐기를 확인 중…
-pairChecking|Checking server connection…|正在检查服务器连接…|サーバー接続を確認中…|서버 연결 상태 확인 중…
-pairExpired|Authentication expired or was revoked. Connect with a new code.|认证已过期或被撤销，请使用新连接码重新连接。|認証の期限が切れたか失効しました。新しいコードで接続してください。|인증이 만료되었거나 폐기됐습니다. 새로운 코드로 연결해 주세요.
-pairLegacy|A previous tester token has no expiry information. Disconnect it before connecting with a code.|旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。|以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。|이전 테스터 인증에는 만료 정보가 없습니다. 연결 해제 후 코드로 연결해 주세요.
-pairLocallyStopped|Local translation access is stopped. Server revocation is unconfirmed. Retry disconnecting.|已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。|端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。|기기 내 번역 사용은 중단됐습니다. 서버 폐기는 확인되지 않았습니다. 연결 해제를 다시 시도해 주세요.
-pairRetryDisconnect|Retry disconnect|重试断开连接|接続解除を再試行|연결 해제 재시도
-pairForgetLocal|Clear this device's credentials only|仅清除本机认证信息|この端末の認証情報のみ削除|이 기기 인증정보만 지우기
-pairLocalWarning|This clears local credentials only. It does not confirm server revocation.|此操作仅清除本机认证信息，不代表服务器已撤销认证。|この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。|기기 인증정보만 지웁니다. 서버 폐기 완료를 의미하지 않습니다.
-pairStorageError|Secure storage could not be confirmed. Wait for pending work to finish, clear this device's credentials, then reconnect.|无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。|安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。|보안 저장 상태를 확인할 수 없습니다. 진행 중인 작업이 끝난 뒤 이 기기 인증정보를 지우고 다시 연결해 주세요.
-pairInvalidCode|The code is invalid, expired or already used. Request a new code.|连接码无效、已过期或已使用，请获取新连接码。|コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。|연결 코드가 올바르지 않거나 만료 또는 사용됐습니다. 새 코드를 발급받아 주세요.
-pairLimited|Please wait before trying again.|请稍后再试。|しばらく待ってから再試行してください。|잠시 후 다시 시도해 주세요.
-pairUnavailable|The translation server is unavailable. Try again later.|翻译服务器暂不可用，请稍后再试。|翻訳サーバーを利用できません。しばらくしてから再試行してください。|번역 서버를 사용할 수 없습니다. 잠시 후 다시 시도해 주세요.
-pairConnectionFailed|Could not connect to the translation server. Check your network.|无法连接翻译服务器，请检查网络。|翻訳サーバーに接続できません。ネットワークを確認してください。|번역 서버에 연결할 수 없습니다. 네트워크를 확인해 주세요.
-pairTimeout|The server response timed out. Check the connection state before retrying.|等待服务器响应超时，请确认连接状态后重试。|サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。|서버 응답 대기 시간이 초과됐습니다. 연결 상태를 확인하고 다시 시도해 주세요.
-pairInvalidResponse|The server response could not be verified. Please try again later.|无法确认服务器响应，请稍后再试。|サーバーの応答を確認できません。しばらくしてから再試行してください。|서버 응답을 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.
-pairRevokeFailed|Server disconnection was not confirmed. Local access is stopped; retry disconnecting.|尚未确认服务器断开连接。本机访问已停止，请重试断开连接。|サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。|서버 연결 해제를 확인하지 못했습니다. 기기 내 사용은 중단됐으며 연결 해제를 재시도할 수 있습니다.
-pairCancelled|Connection cancelled. Request a new code if the previous code was used.|连接已取消。如果原连接码已使用，请获取新连接码。|接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。|연결을 취소했습니다. 이전 코드가 사용됐다면 새 코드를 발급받아 주세요.
-pairDisconnected|Server connection revoked and this device's credentials deleted.|服务器认证已撤销，本机认证信息已删除。|サーバーの認証を失効させ、この端末の認証情報を削除しました。|서버 인증을 폐기하고 이 기기의 인증정보를 삭제했습니다.
-pairLocalCleared|Credentials removed from this device. Server revocation is not confirmed.|已清除本机认证信息，服务器撤销状态尚未确认。|この端末の認証情報を削除しました。サーバーの失効は未確認です。|이 기기의 인증정보를 지웠습니다. 서버 폐기는 확인되지 않았습니다.
-pairRemoteRevokedLocalError|Server connection revoked, but local cleanup is unconfirmed. Clear this device's credentials.|服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。|サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。|서버 인증은 폐기됐지만 기기 정보 삭제는 확인되지 않았습니다. 이 기기 인증정보를 지워 주세요.
-pairRequired|Connect to the translation server with an 8-digit code first.|请先使用8位连接码连接翻译服务器。|まず8桁のコードで翻訳サーバーに接続してください。|먼저 8자리 코드로 번역 서버에 연결해 주세요.

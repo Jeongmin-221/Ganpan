@@ -965,7 +965,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m321 => '韓国語 ↔ 英語';
 
   @override
-  String get m322 => '初回はWi-Fiで言語モデルを取得します。その後はオフラインで端末内翻訳できます。';
+  String get m322 => '端末にある HY-C GGUF を使います。翻訳文は端末内で処理し、モデルを自動取得しません。';
 
   @override
   String get m323 => '翻訳にはAndroidアプリが必要です。文字入力や端末の音声機能は使えますが、Webでは翻訳しません。';
@@ -1006,7 +1006,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m334 => '準備・翻訳中…';
 
   @override
-  String get m335 => 'Googleで翻訳';
+  String get m335 => 'HY-C で翻訳';
 
   @override
   String get m336 => '翻訳結果';
@@ -1698,7 +1698,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m564 => 'AIの看板例';
 
   @override
-  String get m565 => 'Google翻訳を使用';
+  String get m565 => 'Hy-MT2 · HY-C 端末内翻訳';
 
   @override
   String get m566 => 'Ganpan通訳';
@@ -1708,11 +1708,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get m568 =>
-      '翻訳はGoogle ML Kit、Flutterブリッジはflutter-ml.devによるものです。モデルはWi-Fiで取得し、文字は端末内で処理します。マイクは別の音声認識サービスを使います。';
+      '韓英翻訳は端末内で Hy-MT2 1.8B Q4_K_M と確認済みの用語を使います。既存の検証済み GGUF を選んでください。マイクは別の音声認識サービスを使います。';
 
   @override
-  String get m569 =>
-      '自動翻訳には誤りがあります。Googleは正確性、信頼性、商品性、特定目的への適合性、非侵害性を含む翻訳の保証を行いません。重要な表現を確認してください。';
+  String get m569 => '機械翻訳には誤りがあります。重要な表現、固有名詞、数量、否定、医療情報を確認してください。';
 
   @override
   String get m127 => '街角';
@@ -1940,7 +1939,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyTranslation =>
-      'Androidの韓英翻訳はGoogle ML Kitを使います。モデルはWi-Fiで取得し、取得後の文字は端末内で翻訳します。Webは非対応です。GoogleはSDKの診断で端末・アプリ情報、識別子、性能情報を扱うと説明しています。公開前に使用SDKと開示内容を確認してください。';
+      '韓英の文字翻訳にはローカルの HY-C（Hy-MT2 1.8B Q4_K_M）を使います。既存 GGUF を検証し、モデル取得や翻訳文のサーバー送信は行いません。音声認識と読み上げは別の端末サービスを使います。';
 
   @override
   String get privacySavedTitle => '保存表現とクリップボード';
@@ -1961,7 +1960,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyExternal =>
-      'モデル取得、一部の音声サービス、外部リンクには通信が必要です。緊急電話は番号確認後に電話アプリを開きます。Googleのリンクは押したときに外部サービスを開きます。提供元の処理には各ポリシーが適用されます。通信やSDKの診断送信が一切ないと証明する監査はしていません。';
+      '一部の音声サービスと外部リンクには通信が必要です。緊急電話は番号確認後に電話アプリを開きます。端末内翻訳にはサーバー接続がありません。プラットフォームと音声提供元の処理には各ポリシーが適用されます。';
 
   @override
   String get privacyReleaseTitle => '公開前の確認';
@@ -2069,7 +2068,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cRetry => '翻訳を再試行';
 
   @override
-  String get cFailed => '翻訳できませんでした。原文は保持されています。Wi-Fi と空き容量を確認して再試行してください。';
+  String get cFailed => '翻訳できませんでした。原文は保持されています。ローカルモデルと空き容量を確認して再試行してください。';
 
   @override
   String get cAutoSaveFailed => '自動再生の設定を保存できません。再試行してください。';
@@ -2082,211 +2081,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
-
-  @override
-  String get serverWaiting => '翻訳の送信待ち…';
-
-  @override
-  String get serverTranslating => '翻訳中 · サーバーの応答を待っています…';
-
-  @override
-  String get serverComplete => 'サーバー翻訳が完了しました。';
-
-  @override
-  String get serverNotConfigured => 'サーバー翻訳が設定されていません。';
-
-  @override
-  String get serverUnsupportedLanguage => 'サーバー翻訳は韓国語と英語のみ対応しています。';
-
-  @override
-  String get serverConnectionFailed =>
-      '翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。';
-
-  @override
-  String get serverTimeout => 'サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。';
-
-  @override
-  String get serverBusy => '翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。';
-
-  @override
-  String get serverInvalidResponse => '翻訳サーバーの応答が正しくありません。後でもう一度お試しください。';
-
-  @override
-  String get serverRejected => '翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。';
-
-  @override
-  String get serverAuthentication => '翻訳サーバーの認証に失敗しました。セッションを確認してください。';
-
-  @override
-  String get serverAuthenticationExpired => '翻訳サーバーのセッションが期限切れか、ログインが必要です。';
-
-  @override
-  String get serverAuthenticationRefreshFailed =>
-      '翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。';
-
-  @override
-  String get serverCancelled => 'サーバー翻訳をキャンセルしました。原文は保持されています。';
-
-  @override
-  String get serverOnline => 'サーバー翻訳';
-
-  @override
-  String get serverDevice => '端末内翻訳';
-
-  @override
-  String get serverPrivacy => '韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。';
-
-  @override
-  String get serverOfflineCaution =>
-      '端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。';
-
-  @override
-  String get serverUnverified => 'サーバーの機械翻訳 · 未確認';
-
-  @override
-  String get serverVerified => 'サーバーはこの翻訳を検証済みと報告しています。';
-
-  @override
-  String get serverCancel => 'サーバー翻訳をキャンセル';
-
-  @override
-  String get testerAuthTitle => 'テスター認証';
-
-  @override
-  String get testerAuthHelp => 'サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。';
-
-  @override
-  String get testerTokenLabel => '個人用サーバートークン';
-
-  @override
-  String get testerTokenRegister => 'トークンを保存';
-
-  @override
-  String get testerTokenDelete => 'トークンを削除';
-
-  @override
-  String get testerTokenSaved => 'トークンはこの端末に保存されています。サーバーでの検証は未実施です。';
-
-  @override
-  String get testerTokenMissing => 'サーバー翻訳の前に個人用テスタートークンを登録してください。';
-
-  @override
-  String get testerTokenRejected =>
-      'トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。';
-
-  @override
-  String get testerTokenStorageError =>
-      'トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。';
-
-  @override
-  String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';
-
-  @override
-  String get testerTokenAbsent => 'この端末にトークンは登録されていません。';
-
-  @override
-  String get testerTokenDeleted => 'この端末からトークンを削除しました。';
-
-  @override
-  String get testerTokenChecking => '保存済みトークンを確認中…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return 'サーバー: $p0';
-  }
-
-  @override
-  String get pairTitle => '翻訳サーバー接続';
-
-  @override
-  String get pairHelp => 'ホームサーバーが発行した8桁の接続コードを入力してください。';
-
-  @override
-  String get pairCodeLabel => '8桁の接続コード';
-
-  @override
-  String get pairConnect => '接続する';
-
-  @override
-  String get pairConnecting => 'サーバーに接続中…';
-
-  @override
-  String get pairConnected => '翻訳サーバーに接続済み';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有効期限: $p0（端末の時刻）';
-  }
-
-  @override
-  String get pairDisconnect => '接続を解除';
-
-  @override
-  String get pairDisconnecting => '端末での利用を停止し、サーバーの失効処理を確認中…';
-
-  @override
-  String get pairChecking => 'サーバー接続を確認中…';
-
-  @override
-  String get pairExpired => '認証の期限が切れたか失効しました。新しいコードで接続してください。';
-
-  @override
-  String get pairLegacy => '以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。';
-
-  @override
-  String get pairLocallyStopped =>
-      '端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。';
-
-  @override
-  String get pairRetryDisconnect => '接続解除を再試行';
-
-  @override
-  String get pairForgetLocal => 'この端末の認証情報のみ削除';
-
-  @override
-  String get pairLocalWarning => 'この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。';
-
-  @override
-  String get pairStorageError =>
-      '安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。';
-
-  @override
-  String get pairInvalidCode => 'コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。';
-
-  @override
-  String get pairLimited => 'しばらく待ってから再試行してください。';
-
-  @override
-  String get pairUnavailable => '翻訳サーバーを利用できません。しばらくしてから再試行してください。';
-
-  @override
-  String get pairConnectionFailed => '翻訳サーバーに接続できません。ネットワークを確認してください。';
-
-  @override
-  String get pairTimeout => 'サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。';
-
-  @override
-  String get pairInvalidResponse => 'サーバーの応答を確認できません。しばらくしてから再試行してください。';
-
-  @override
-  String get pairRevokeFailed =>
-      'サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。';
-
-  @override
-  String get pairCancelled => '接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。';
-
-  @override
-  String get pairDisconnected => 'サーバーの認証を失効させ、この端末の認証情報を削除しました。';
-
-  @override
-  String get pairLocalCleared => 'この端末の認証情報を削除しました。サーバーの失効は未確認です。';
-
-  @override
-  String get pairRemoteRevokedLocalError =>
-      'サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。';
-
-  @override
-  String get pairRequired => 'まず8桁のコードで翻訳サーバーに接続してください。';
 
   @override
   String get tVocabulary => '単語帳';
@@ -3221,6 +3015,100 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'はい、大丈夫です。';
+  @override
+  String get hyDevice => 'HY-C · 端末内';
+
+  @override
+  String get hyTitle => 'HY-C · 端末内翻訳';
+
+  @override
+  String get hyChecking => '既存の HY-C モデルを確認中…';
+
+  @override
+  String get hyLoading => '端末内で HY-C を読み込み中…';
+
+  @override
+  String get hyTranslating => '端末内で HY-C 翻訳中…';
+
+  @override
+  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+
+  @override
+  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+
+  @override
+  String get hyMissing =>
+      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+
+  @override
+  String get hyInvalid =>
+      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+
+  @override
+  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+
+  @override
+  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+
+  @override
+  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+
+  @override
+  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+
+  @override
+  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+
+  @override
+  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+
+  @override
+  String get hyLocalOnly =>
+      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+
+  @override
+  String get hyImporting => '既存モデルを確認またはコピー中…';
+
+  @override
+  String get hySelect => '既存の GGUF ファイルを選択';
+
+  @override
+  String get hyConfirm => '用語の意味を確認（任意）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+
+  @override
+  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+
+  @override
+  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+
+  @override
+  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+
+  @override
+  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+
+  @override
+  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+
+  @override
+  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+
+  @override
+  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+
+  @override
+  String get hyClose => '閉じる';
 }
 
 /// The translations for Japanese, as used in Japan (`ja_JP`).
@@ -4183,7 +4071,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m321 => '韓国語 ↔ 英語';
 
   @override
-  String get m322 => '初回はWi-Fiで言語モデルを取得します。その後はオフラインで端末内翻訳できます。';
+  String get m322 => '端末にある HY-C GGUF を使います。翻訳文は端末内で処理し、モデルを自動取得しません。';
 
   @override
   String get m323 => '翻訳にはAndroidアプリが必要です。文字入力や端末の音声機能は使えますが、Webでは翻訳しません。';
@@ -4224,7 +4112,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m334 => '準備・翻訳中…';
 
   @override
-  String get m335 => 'Googleで翻訳';
+  String get m335 => 'HY-C で翻訳';
 
   @override
   String get m336 => '翻訳結果';
@@ -4916,7 +4804,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m564 => 'AIの看板例';
 
   @override
-  String get m565 => 'Google翻訳を使用';
+  String get m565 => 'Hy-MT2 · HY-C 端末内翻訳';
 
   @override
   String get m566 => 'Ganpan通訳';
@@ -4926,11 +4814,10 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get m568 =>
-      '翻訳はGoogle ML Kit、Flutterブリッジはflutter-ml.devによるものです。モデルはWi-Fiで取得し、文字は端末内で処理します。マイクは別の音声認識サービスを使います。';
+      '韓英翻訳は端末内で Hy-MT2 1.8B Q4_K_M と確認済みの用語を使います。既存の検証済み GGUF を選んでください。マイクは別の音声認識サービスを使います。';
 
   @override
-  String get m569 =>
-      '自動翻訳には誤りがあります。Googleは正確性、信頼性、商品性、特定目的への適合性、非侵害性を含む翻訳の保証を行いません。重要な表現を確認してください。';
+  String get m569 => '機械翻訳には誤りがあります。重要な表現、固有名詞、数量、否定、医療情報を確認してください。';
 
   @override
   String get m127 => '街角';
@@ -5158,7 +5045,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get privacyTranslation =>
-      'Androidの韓英翻訳はGoogle ML Kitを使います。モデルはWi-Fiで取得し、取得後の文字は端末内で翻訳します。Webは非対応です。GoogleはSDKの診断で端末・アプリ情報、識別子、性能情報を扱うと説明しています。公開前に使用SDKと開示内容を確認してください。';
+      '韓英の文字翻訳にはローカルの HY-C（Hy-MT2 1.8B Q4_K_M）を使います。既存 GGUF を検証し、モデル取得や翻訳文のサーバー送信は行いません。音声認識と読み上げは別の端末サービスを使います。';
 
   @override
   String get privacySavedTitle => '保存表現とクリップボード';
@@ -5179,7 +5066,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get privacyExternal =>
-      'モデル取得、一部の音声サービス、外部リンクには通信が必要です。緊急電話は番号確認後に電話アプリを開きます。Googleのリンクは押したときに外部サービスを開きます。提供元の処理には各ポリシーが適用されます。通信やSDKの診断送信が一切ないと証明する監査はしていません。';
+      '一部の音声サービスと外部リンクには通信が必要です。緊急電話は番号確認後に電話アプリを開きます。端末内翻訳にはサーバー接続がありません。プラットフォームと音声提供元の処理には各ポリシーが適用されます。';
 
   @override
   String get privacyReleaseTitle => '公開前の確認';
@@ -5287,7 +5174,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get cRetry => '翻訳を再試行';
 
   @override
-  String get cFailed => '翻訳できませんでした。原文は保持されています。Wi-Fi と空き容量を確認して再試行してください。';
+  String get cFailed => '翻訳できませんでした。原文は保持されています。ローカルモデルと空き容量を確認して再試行してください。';
 
   @override
   String get cAutoSaveFailed => '自動再生の設定を保存できません。再試行してください。';
@@ -5300,211 +5187,6 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
-
-  @override
-  String get serverWaiting => '翻訳の送信待ち…';
-
-  @override
-  String get serverTranslating => '翻訳中 · サーバーの応答を待っています…';
-
-  @override
-  String get serverComplete => 'サーバー翻訳が完了しました。';
-
-  @override
-  String get serverNotConfigured => 'サーバー翻訳が設定されていません。';
-
-  @override
-  String get serverUnsupportedLanguage => 'サーバー翻訳は韓国語と英語のみ対応しています。';
-
-  @override
-  String get serverConnectionFailed =>
-      '翻訳サーバーに接続できません。原文は保持されています。オフラインの旅行表現は引き続き利用できます。';
-
-  @override
-  String get serverTimeout => 'サーバー翻訳がタイムアウトしました。原文は保持されています。後でもう一度お試しください。';
-
-  @override
-  String get serverBusy => '翻訳サーバーが混雑しています。原文は保持されています。しばらくしてからお試しください。';
-
-  @override
-  String get serverInvalidResponse => '翻訳サーバーの応答が正しくありません。後でもう一度お試しください。';
-
-  @override
-  String get serverRejected => '翻訳サーバーがリクエストを受け付けられませんでした。原文は保持されています。';
-
-  @override
-  String get serverAuthentication => '翻訳サーバーの認証に失敗しました。セッションを確認してください。';
-
-  @override
-  String get serverAuthenticationExpired => '翻訳サーバーのセッションが期限切れか、ログインが必要です。';
-
-  @override
-  String get serverAuthenticationRefreshFailed =>
-      '翻訳サーバーの認証を更新できませんでした。ログイン機能が利用できる場合は再ログインしてください。';
-
-  @override
-  String get serverCancelled => 'サーバー翻訳をキャンセルしました。原文は保持されています。';
-
-  @override
-  String get serverOnline => 'サーバー翻訳';
-
-  @override
-  String get serverDevice => '端末内翻訳';
-
-  @override
-  String get serverPrivacy => '韓国語 ⇄ 英語 · 入力文は翻訳サーバーに送信されます。';
-
-  @override
-  String get serverOfflineCaution =>
-      '端末内翻訳では意味が変わる場合があります。確認済みの旅行表現はオフラインでも利用できます。';
-
-  @override
-  String get serverUnverified => 'サーバーの機械翻訳 · 未確認';
-
-  @override
-  String get serverVerified => 'サーバーはこの翻訳を検証済みと報告しています。';
-
-  @override
-  String get serverCancel => 'サーバー翻訳をキャンセル';
-
-  @override
-  String get testerAuthTitle => 'テスター認証';
-
-  @override
-  String get testerAuthHelp => 'サーバー管理者が発行した個人トークンを登録してください。翻訳文として入力しないでください。';
-
-  @override
-  String get testerTokenLabel => '個人用サーバートークン';
-
-  @override
-  String get testerTokenRegister => 'トークンを保存';
-
-  @override
-  String get testerTokenDelete => 'トークンを削除';
-
-  @override
-  String get testerTokenSaved => 'トークンはこの端末に保存されています。サーバーでの検証は未実施です。';
-
-  @override
-  String get testerTokenMissing => 'サーバー翻訳の前に個人用テスタートークンを登録してください。';
-
-  @override
-  String get testerTokenRejected =>
-      'トークンが拒否されたか無効になりました。新しく発行されたトークンを登録してください。';
-
-  @override
-  String get testerTokenStorageError =>
-      'トークンの保存状態を確認できません。処理の終了を待ち、トークンの削除を再試行してから保存し直してください。';
-
-  @override
-  String get testerTokenInvalid => 'Bearer、空白、改行を含めず、トークンの値だけを入力してください。';
-
-  @override
-  String get testerTokenAbsent => 'この端末にトークンは登録されていません。';
-
-  @override
-  String get testerTokenDeleted => 'この端末からトークンを削除しました。';
-
-  @override
-  String get testerTokenChecking => '保存済みトークンを確認中…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return 'サーバー: $p0';
-  }
-
-  @override
-  String get pairTitle => '翻訳サーバー接続';
-
-  @override
-  String get pairHelp => 'ホームサーバーが発行した8桁の接続コードを入力してください。';
-
-  @override
-  String get pairCodeLabel => '8桁の接続コード';
-
-  @override
-  String get pairConnect => '接続する';
-
-  @override
-  String get pairConnecting => 'サーバーに接続中…';
-
-  @override
-  String get pairConnected => '翻訳サーバーに接続済み';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有効期限: $p0（端末の時刻）';
-  }
-
-  @override
-  String get pairDisconnect => '接続を解除';
-
-  @override
-  String get pairDisconnecting => '端末での利用を停止し、サーバーの失効処理を確認中…';
-
-  @override
-  String get pairChecking => 'サーバー接続を確認中…';
-
-  @override
-  String get pairExpired => '認証の期限が切れたか失効しました。新しいコードで接続してください。';
-
-  @override
-  String get pairLegacy => '以前のテスタートークンには有効期限情報がありません。接続を解除してからコードで接続してください。';
-
-  @override
-  String get pairLocallyStopped =>
-      '端末での翻訳利用は停止済みです。サーバーの失効は未確認です。接続解除を再試行してください。';
-
-  @override
-  String get pairRetryDisconnect => '接続解除を再試行';
-
-  @override
-  String get pairForgetLocal => 'この端末の認証情報のみ削除';
-
-  @override
-  String get pairLocalWarning => 'この操作は端末の認証情報のみ削除します。サーバーの失効完了を意味しません。';
-
-  @override
-  String get pairStorageError =>
-      '安全な保存状態を確認できません。処理の終了を待ち、端末の認証情報を削除してから再接続してください。';
-
-  @override
-  String get pairInvalidCode => 'コードが無効、期限切れ、または使用済みです。新しいコードを取得してください。';
-
-  @override
-  String get pairLimited => 'しばらく待ってから再試行してください。';
-
-  @override
-  String get pairUnavailable => '翻訳サーバーを利用できません。しばらくしてから再試行してください。';
-
-  @override
-  String get pairConnectionFailed => '翻訳サーバーに接続できません。ネットワークを確認してください。';
-
-  @override
-  String get pairTimeout => 'サーバーの応答がタイムアウトしました。接続状態を確認してから再試行してください。';
-
-  @override
-  String get pairInvalidResponse => 'サーバーの応答を確認できません。しばらくしてから再試行してください。';
-
-  @override
-  String get pairRevokeFailed =>
-      'サーバーの接続解除は未確認です。端末での利用は停止済みです。接続解除を再試行してください。';
-
-  @override
-  String get pairCancelled => '接続をキャンセルしました。以前のコードが使用済みの場合は新しいコードを取得してください。';
-
-  @override
-  String get pairDisconnected => 'サーバーの認証を失効させ、この端末の認証情報を削除しました。';
-
-  @override
-  String get pairLocalCleared => 'この端末の認証情報を削除しました。サーバーの失効は未確認です。';
-
-  @override
-  String get pairRemoteRevokedLocalError =>
-      'サーバーの認証は失効しましたが、端末の削除は未確認です。端末の認証情報を削除してください。';
-
-  @override
-  String get pairRequired => 'まず8桁のコードで翻訳サーバーに接続してください。';
 
   @override
   String get tVocabulary => '単語帳';
@@ -6439,4 +6121,98 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'はい、大丈夫です。';
+  @override
+  String get hyDevice => 'HY-C · 端末内';
+
+  @override
+  String get hyTitle => 'HY-C · 端末内翻訳';
+
+  @override
+  String get hyChecking => '既存の HY-C モデルを確認中…';
+
+  @override
+  String get hyLoading => '端末内で HY-C を読み込み中…';
+
+  @override
+  String get hyTranslating => '端末内で HY-C 翻訳中…';
+
+  @override
+  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+
+  @override
+  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+
+  @override
+  String get hyMissing =>
+      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+
+  @override
+  String get hyInvalid =>
+      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+
+  @override
+  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+
+  @override
+  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+
+  @override
+  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+
+  @override
+  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+
+  @override
+  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+
+  @override
+  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+
+  @override
+  String get hyLocalOnly =>
+      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+
+  @override
+  String get hyImporting => '既存モデルを確認またはコピー中…';
+
+  @override
+  String get hySelect => '既存の GGUF ファイルを選択';
+
+  @override
+  String get hyConfirm => '用語の意味を確認（任意）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+
+  @override
+  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+
+  @override
+  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+
+  @override
+  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+
+  @override
+  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+
+  @override
+  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+
+  @override
+  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+
+  @override
+  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+
+  @override
+  String get hyClose => '閉じる';
 }

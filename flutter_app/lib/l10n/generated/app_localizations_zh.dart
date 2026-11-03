@@ -964,7 +964,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m321 => '韩语 ↔ 英语';
 
   @override
-  String get m322 => '首次使用会通过Wi-Fi下载语言模型，之后可离线翻译。文本在设备上处理。';
+  String get m322 => '使用本机现有的 HY-C GGUF 文件。翻译文本在设备上处理，不自动下载模型。';
 
   @override
   String get m323 => '无法翻译：需要Android应用。仍可输入文字或使用设备语音工具，Web不会生成翻译。';
@@ -1005,7 +1005,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m334 => '准备 / 翻译中…';
 
   @override
-  String get m335 => '使用Google翻译';
+  String get m335 => '使用 HY-C 翻译';
 
   @override
   String get m336 => '翻译结果';
@@ -1696,7 +1696,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻译提供支持';
+  String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
   String get m566 => 'Ganpan翻译器';
@@ -1706,10 +1706,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get m568 =>
-      '翻译由Google ML Kit提供，Flutter桥接由flutter-ml.dev维护。模型通过Wi-Fi下载，文本在设备上处理。麦克风使用独立的设备语音服务。';
+      '韩英翻译在设备上使用 Hy-MT2 1.8B Q4_K_M 及已确认含义的术语。请选择现有的已验证 GGUF 文件。麦克风使用独立的语音提供者。';
 
   @override
-  String get m569 => '自动翻译可能有误。Google不对准确性、可靠性、适销性、特定用途适用性或不侵权作任何翻译保证。请核实重要表达。';
+  String get m569 => '机器翻译可能有误，请核对重要表达、姓名、数量、否定和医疗信息。';
 
   @override
   String get m127 => '街道';
@@ -1933,7 +1933,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyTranslation =>
-      'Android韩英文字翻译使用Google ML Kit，语言模型通过Wi-Fi下载，安装后文本在设备上处理。Web不提供翻译。Google说明SDK诊断涉及设备、应用、标识符和性能信息；发布前须核实所用SDK及其披露。';
+      '韩英文字翻译使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。应用验证现有 GGUF 文件，不下载模型，也不向服务器发送翻译文本。语音识别和朗读使用独立的设备服务。';
 
   @override
   String get privacySavedTitle => '保存的表达与剪贴板';
@@ -1954,7 +1954,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get privacyExternal =>
-      '模型下载、部分语音服务及外部链接可能联网。紧急电话在确认号码后打开拨号器，Google标识链接仅点击后打开外部服务。平台与提供者按其政策处理；本原型未经审计，不能证明无网络流量或SDK遥测。';
+      '部分语音服务和外部链接可能需要联网。紧急电话在确认号码后打开拨号器。设备内翻译器不连接服务器。平台和语音提供者按各自政策处理信息。';
 
   @override
   String get privacyReleaseTitle => '发布前确认';
@@ -2062,7 +2062,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cRetry => '重试翻译';
 
   @override
-  String get cFailed => '翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。';
+  String get cFailed => '翻译失败。原文已保留，请检查本地模型和存储空间后重试。';
 
   @override
   String get cAutoSaveFailed => '无法保存自动朗读设置。请重试。';
@@ -2075,203 +2075,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get cMachineNote => '机器翻译可能有误。';
-
-  @override
-  String get serverWaiting => '等待发送翻译…';
-
-  @override
-  String get serverTranslating => '正在翻译 · 等待服务器响应…';
-
-  @override
-  String get serverComplete => '服务器翻译完成。';
-
-  @override
-  String get serverNotConfigured => '服务器翻译尚未配置。';
-
-  @override
-  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
-
-  @override
-  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
-
-  @override
-  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
-
-  @override
-  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
-
-  @override
-  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
-
-  @override
-  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
-
-  @override
-  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
-
-  @override
-  String get serverCancelled => '服务器翻译已取消。原文已保留。';
-
-  @override
-  String get serverOnline => '服务器翻译';
-
-  @override
-  String get serverDevice => '设备端翻译';
-
-  @override
-  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
-
-  @override
-  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
-
-  @override
-  String get serverUnverified => '服务器机器翻译 · 未经审核';
-
-  @override
-  String get serverVerified => '服务器将此翻译标记为已验证。';
-
-  @override
-  String get serverCancel => '取消服务器翻译';
-
-  @override
-  String get testerAuthTitle => '测试者身份验证';
-
-  @override
-  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
-
-  @override
-  String get testerTokenLabel => '个人服务器令牌';
-
-  @override
-  String get testerTokenRegister => '保存令牌';
-
-  @override
-  String get testerTokenDelete => '删除令牌';
-
-  @override
-  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
-
-  @override
-  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
-
-  @override
-  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
-
-  @override
-  String get testerTokenStorageError =>
-      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
-
-  @override
-  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
-
-  @override
-  String get testerTokenAbsent => '此设备尚未注册令牌。';
-
-  @override
-  String get testerTokenDeleted => '已从此设备删除令牌。';
-
-  @override
-  String get testerTokenChecking => '正在检查已保存的令牌…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '服务器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻译服务器连接';
-
-  @override
-  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
-
-  @override
-  String get pairCodeLabel => '8位连接码';
-
-  @override
-  String get pairConnect => '连接';
-
-  @override
-  String get pairConnecting => '正在连接服务器…';
-
-  @override
-  String get pairConnected => '已连接翻译服务器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期至：$p0（设备时间）';
-  }
-
-  @override
-  String get pairDisconnect => '断开连接';
-
-  @override
-  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
-
-  @override
-  String get pairChecking => '正在检查服务器连接…';
-
-  @override
-  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
-
-  @override
-  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
-
-  @override
-  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
-
-  @override
-  String get pairRetryDisconnect => '重试断开连接';
-
-  @override
-  String get pairForgetLocal => '仅清除本机认证信息';
-
-  @override
-  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
-
-  @override
-  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
-
-  @override
-  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
-
-  @override
-  String get pairLimited => '请稍后再试。';
-
-  @override
-  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
-
-  @override
-  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
-
-  @override
-  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
-
-  @override
-  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
-
-  @override
-  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
-
-  @override
-  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
-
-  @override
-  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
-
-  @override
-  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
-
-  @override
-  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
 
   @override
   String get tVocabulary => '单词本';
@@ -3207,6 +3010,97 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -4168,7 +4062,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m321 => '韩语 ↔ 英语';
 
   @override
-  String get m322 => '首次使用会通过Wi-Fi下载语言模型，之后可离线翻译。文本在设备上处理。';
+  String get m322 => '使用本机现有的 HY-C GGUF 文件。翻译文本在设备上处理，不自动下载模型。';
 
   @override
   String get m323 => '无法翻译：需要Android应用。仍可输入文字或使用设备语音工具，Web不会生成翻译。';
@@ -4209,7 +4103,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m334 => '准备 / 翻译中…';
 
   @override
-  String get m335 => '使用Google翻译';
+  String get m335 => '使用 HY-C 翻译';
 
   @override
   String get m336 => '翻译结果';
@@ -4900,7 +4794,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻译提供支持';
+  String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
   String get m566 => 'Ganpan翻译器';
@@ -4910,10 +4804,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get m568 =>
-      '翻译由Google ML Kit提供，Flutter桥接由flutter-ml.dev维护。模型通过Wi-Fi下载，文本在设备上处理。麦克风使用独立的设备语音服务。';
+      '韩英翻译在设备上使用 Hy-MT2 1.8B Q4_K_M 及已确认含义的术语。请选择现有的已验证 GGUF 文件。麦克风使用独立的语音提供者。';
 
   @override
-  String get m569 => '自动翻译可能有误。Google不对准确性、可靠性、适销性、特定用途适用性或不侵权作任何翻译保证。请核实重要表达。';
+  String get m569 => '机器翻译可能有误，请核对重要表达、姓名、数量、否定和医疗信息。';
 
   @override
   String get m127 => '街道';
@@ -5137,7 +5031,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get privacyTranslation =>
-      'Android韩英文字翻译使用Google ML Kit，语言模型通过Wi-Fi下载，安装后文本在设备上处理。Web不提供翻译。Google说明SDK诊断涉及设备、应用、标识符和性能信息；发布前须核实所用SDK及其披露。';
+      '韩英文字翻译使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。应用验证现有 GGUF 文件，不下载模型，也不向服务器发送翻译文本。语音识别和朗读使用独立的设备服务。';
 
   @override
   String get privacySavedTitle => '保存的表达与剪贴板';
@@ -5158,7 +5052,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get privacyExternal =>
-      '模型下载、部分语音服务及外部链接可能联网。紧急电话在确认号码后打开拨号器，Google标识链接仅点击后打开外部服务。平台与提供者按其政策处理；本原型未经审计，不能证明无网络流量或SDK遥测。';
+      '部分语音服务和外部链接可能需要联网。紧急电话在确认号码后打开拨号器。设备内翻译器不连接服务器。平台和语音提供者按各自政策处理信息。';
 
   @override
   String get privacyReleaseTitle => '发布前确认';
@@ -5266,7 +5160,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get cRetry => '重试翻译';
 
   @override
-  String get cFailed => '翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。';
+  String get cFailed => '翻译失败。原文已保留，请检查本地模型和存储空间后重试。';
 
   @override
   String get cAutoSaveFailed => '无法保存自动朗读设置。请重试。';
@@ -5279,203 +5173,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '机器翻译可能有误。';
-
-  @override
-  String get serverWaiting => '等待发送翻译…';
-
-  @override
-  String get serverTranslating => '正在翻译 · 等待服务器响应…';
-
-  @override
-  String get serverComplete => '服务器翻译完成。';
-
-  @override
-  String get serverNotConfigured => '服务器翻译尚未配置。';
-
-  @override
-  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
-
-  @override
-  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
-
-  @override
-  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
-
-  @override
-  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
-
-  @override
-  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
-
-  @override
-  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
-
-  @override
-  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
-
-  @override
-  String get serverCancelled => '服务器翻译已取消。原文已保留。';
-
-  @override
-  String get serverOnline => '服务器翻译';
-
-  @override
-  String get serverDevice => '设备端翻译';
-
-  @override
-  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
-
-  @override
-  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
-
-  @override
-  String get serverUnverified => '服务器机器翻译 · 未经审核';
-
-  @override
-  String get serverVerified => '服务器将此翻译标记为已验证。';
-
-  @override
-  String get serverCancel => '取消服务器翻译';
-
-  @override
-  String get testerAuthTitle => '测试者身份验证';
-
-  @override
-  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
-
-  @override
-  String get testerTokenLabel => '个人服务器令牌';
-
-  @override
-  String get testerTokenRegister => '保存令牌';
-
-  @override
-  String get testerTokenDelete => '删除令牌';
-
-  @override
-  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
-
-  @override
-  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
-
-  @override
-  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
-
-  @override
-  String get testerTokenStorageError =>
-      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
-
-  @override
-  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
-
-  @override
-  String get testerTokenAbsent => '此设备尚未注册令牌。';
-
-  @override
-  String get testerTokenDeleted => '已从此设备删除令牌。';
-
-  @override
-  String get testerTokenChecking => '正在检查已保存的令牌…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '服务器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻译服务器连接';
-
-  @override
-  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
-
-  @override
-  String get pairCodeLabel => '8位连接码';
-
-  @override
-  String get pairConnect => '连接';
-
-  @override
-  String get pairConnecting => '正在连接服务器…';
-
-  @override
-  String get pairConnected => '已连接翻译服务器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期至：$p0（设备时间）';
-  }
-
-  @override
-  String get pairDisconnect => '断开连接';
-
-  @override
-  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
-
-  @override
-  String get pairChecking => '正在检查服务器连接…';
-
-  @override
-  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
-
-  @override
-  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
-
-  @override
-  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
-
-  @override
-  String get pairRetryDisconnect => '重试断开连接';
-
-  @override
-  String get pairForgetLocal => '仅清除本机认证信息';
-
-  @override
-  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
-
-  @override
-  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
-
-  @override
-  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
-
-  @override
-  String get pairLimited => '请稍后再试。';
-
-  @override
-  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
-
-  @override
-  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
-
-  @override
-  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
-
-  @override
-  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
-
-  @override
-  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
-
-  @override
-  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
-
-  @override
-  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
-
-  @override
-  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
-
-  @override
-  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
 
   @override
   String get tVocabulary => '单词本';
@@ -6411,6 +6108,97 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
 }
 
 /// The translations for Chinese, as used in China, using the Han script (`zh_Hans_CN`).
@@ -7372,7 +7160,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m321 => '韩语 ↔ 英语';
 
   @override
-  String get m322 => '首次使用会通过Wi-Fi下载语言模型，之后可离线翻译。文本在设备上处理。';
+  String get m322 => '使用本机现有的 HY-C GGUF 文件。翻译文本在设备上处理，不自动下载模型。';
 
   @override
   String get m323 => '无法翻译：需要Android应用。仍可输入文字或使用设备语音工具，Web不会生成翻译。';
@@ -7413,7 +7201,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m334 => '准备 / 翻译中…';
 
   @override
-  String get m335 => '使用Google翻译';
+  String get m335 => '使用 HY-C 翻译';
 
   @override
   String get m336 => '翻译结果';
@@ -8104,7 +7892,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻译提供支持';
+  String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
   String get m566 => 'Ganpan翻译器';
@@ -8114,10 +7902,10 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get m568 =>
-      '翻译由Google ML Kit提供，Flutter桥接由flutter-ml.dev维护。模型通过Wi-Fi下载，文本在设备上处理。麦克风使用独立的设备语音服务。';
+      '韩英翻译在设备上使用 Hy-MT2 1.8B Q4_K_M 及已确认含义的术语。请选择现有的已验证 GGUF 文件。麦克风使用独立的语音提供者。';
 
   @override
-  String get m569 => '自动翻译可能有误。Google不对准确性、可靠性、适销性、特定用途适用性或不侵权作任何翻译保证。请核实重要表达。';
+  String get m569 => '机器翻译可能有误，请核对重要表达、姓名、数量、否定和医疗信息。';
 
   @override
   String get m127 => '街道';
@@ -8341,7 +8129,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get privacyTranslation =>
-      'Android韩英文字翻译使用Google ML Kit，语言模型通过Wi-Fi下载，安装后文本在设备上处理。Web不提供翻译。Google说明SDK诊断涉及设备、应用、标识符和性能信息；发布前须核实所用SDK及其披露。';
+      '韩英文字翻译使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。应用验证现有 GGUF 文件，不下载模型，也不向服务器发送翻译文本。语音识别和朗读使用独立的设备服务。';
 
   @override
   String get privacySavedTitle => '保存的表达与剪贴板';
@@ -8362,7 +8150,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get privacyExternal =>
-      '模型下载、部分语音服务及外部链接可能联网。紧急电话在确认号码后打开拨号器，Google标识链接仅点击后打开外部服务。平台与提供者按其政策处理；本原型未经审计，不能证明无网络流量或SDK遥测。';
+      '部分语音服务和外部链接可能需要联网。紧急电话在确认号码后打开拨号器。设备内翻译器不连接服务器。平台和语音提供者按各自政策处理信息。';
 
   @override
   String get privacyReleaseTitle => '发布前确认';
@@ -8470,7 +8258,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get cRetry => '重试翻译';
 
   @override
-  String get cFailed => '翻译失败。原文已保留。请检查 Wi-Fi 和存储空间后重试。';
+  String get cFailed => '翻译失败。原文已保留，请检查本地模型和存储空间后重试。';
 
   @override
   String get cAutoSaveFailed => '无法保存自动朗读设置。请重试。';
@@ -8483,203 +8271,6 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '机器翻译可能有误。';
-
-  @override
-  String get serverWaiting => '等待发送翻译…';
-
-  @override
-  String get serverTranslating => '正在翻译 · 等待服务器响应…';
-
-  @override
-  String get serverComplete => '服务器翻译完成。';
-
-  @override
-  String get serverNotConfigured => '服务器翻译尚未配置。';
-
-  @override
-  String get serverUnsupportedLanguage => '服务器翻译仅支持韩语和英语。';
-
-  @override
-  String get serverConnectionFailed => '无法连接翻译服务器。原文已保留，仍可使用离线旅行表达。';
-
-  @override
-  String get serverTimeout => '服务器翻译超时。原文已保留，请稍后重试。';
-
-  @override
-  String get serverBusy => '翻译服务器繁忙。原文已保留，请稍后重试。';
-
-  @override
-  String get serverInvalidResponse => '翻译服务器返回了无效响应，请稍后重试。';
-
-  @override
-  String get serverRejected => '翻译服务器无法接受此请求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻译服务器身份验证失败，请检查会话。';
-
-  @override
-  String get serverAuthenticationExpired => '翻译服务器会话已过期或需要登录。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '无法更新翻译服务器身份验证，请在可用时重新登录。';
-
-  @override
-  String get serverCancelled => '服务器翻译已取消。原文已保留。';
-
-  @override
-  String get serverOnline => '服务器翻译';
-
-  @override
-  String get serverDevice => '设备端翻译';
-
-  @override
-  String get serverPrivacy => '韩语 ⇄ 英语 · 文本会发送至翻译服务器。';
-
-  @override
-  String get serverOfflineCaution => '设备端翻译可能改变原意。经审核的旅行表达仍可离线使用。';
-
-  @override
-  String get serverUnverified => '服务器机器翻译 · 未经审核';
-
-  @override
-  String get serverVerified => '服务器将此翻译标记为已验证。';
-
-  @override
-  String get serverCancel => '取消服务器翻译';
-
-  @override
-  String get testerAuthTitle => '测试者身份验证';
-
-  @override
-  String get testerAuthHelp => '请注册服务器管理员发放的个人令牌，切勿将其作为待译文本输入。';
-
-  @override
-  String get testerTokenLabel => '个人服务器令牌';
-
-  @override
-  String get testerTokenRegister => '保存令牌';
-
-  @override
-  String get testerTokenDelete => '删除令牌';
-
-  @override
-  String get testerTokenSaved => '令牌已保存在此设备，尚未经服务器验证。';
-
-  @override
-  String get testerTokenMissing => '使用服务器翻译前，请先注册个人测试令牌。';
-
-  @override
-  String get testerTokenRejected => '令牌被拒绝或已失效，请注册新发放的令牌。';
-
-  @override
-  String get testerTokenStorageError =>
-      '无法确认令牌存储状态。请等待未完成的操作结束，再重试删除令牌，之后重新保存。';
-
-  @override
-  String get testerTokenInvalid => '请仅输入令牌值，不要包含 Bearer、空格或换行。';
-
-  @override
-  String get testerTokenAbsent => '此设备尚未注册令牌。';
-
-  @override
-  String get testerTokenDeleted => '已从此设备删除令牌。';
-
-  @override
-  String get testerTokenChecking => '正在检查已保存的令牌…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '服务器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻译服务器连接';
-
-  @override
-  String get pairHelp => '请输入家庭服务器发放的8位连接码。';
-
-  @override
-  String get pairCodeLabel => '8位连接码';
-
-  @override
-  String get pairConnect => '连接';
-
-  @override
-  String get pairConnecting => '正在连接服务器…';
-
-  @override
-  String get pairConnected => '已连接翻译服务器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期至：$p0（设备时间）';
-  }
-
-  @override
-  String get pairDisconnect => '断开连接';
-
-  @override
-  String get pairDisconnecting => '正在停止本机访问并确认服务器撤销状态…';
-
-  @override
-  String get pairChecking => '正在检查服务器连接…';
-
-  @override
-  String get pairExpired => '认证已过期或被撤销，请使用新连接码重新连接。';
-
-  @override
-  String get pairLegacy => '旧测试令牌没有有效期信息，请先断开连接，再使用连接码连接。';
-
-  @override
-  String get pairLocallyStopped => '已停止本机翻译访问，服务器撤销状态尚未确认，请重试断开连接。';
-
-  @override
-  String get pairRetryDisconnect => '重试断开连接';
-
-  @override
-  String get pairForgetLocal => '仅清除本机认证信息';
-
-  @override
-  String get pairLocalWarning => '此操作仅清除本机认证信息，不代表服务器已撤销认证。';
-
-  @override
-  String get pairStorageError => '无法确认安全存储状态。请等待未完成操作结束，清除本机认证信息后重新连接。';
-
-  @override
-  String get pairInvalidCode => '连接码无效、已过期或已使用，请获取新连接码。';
-
-  @override
-  String get pairLimited => '请稍后再试。';
-
-  @override
-  String get pairUnavailable => '翻译服务器暂不可用，请稍后再试。';
-
-  @override
-  String get pairConnectionFailed => '无法连接翻译服务器，请检查网络。';
-
-  @override
-  String get pairTimeout => '等待服务器响应超时，请确认连接状态后重试。';
-
-  @override
-  String get pairInvalidResponse => '无法确认服务器响应，请稍后再试。';
-
-  @override
-  String get pairRevokeFailed => '尚未确认服务器断开连接。本机访问已停止，请重试断开连接。';
-
-  @override
-  String get pairCancelled => '连接已取消。如果原连接码已使用，请获取新连接码。';
-
-  @override
-  String get pairDisconnected => '服务器认证已撤销，本机认证信息已删除。';
-
-  @override
-  String get pairLocalCleared => '已清除本机认证信息，服务器撤销状态尚未确认。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '服务器认证已撤销，但本机清理尚未确认，请清除本机认证信息。';
-
-  @override
-  String get pairRequired => '请先使用8位连接码连接翻译服务器。';
 
   @override
   String get tVocabulary => '单词本';
@@ -9615,6 +9206,97 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -10576,7 +10258,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m321 => '韓語 ↔ 英語';
 
   @override
-  String get m322 => '首次使用會透過Wi-Fi下載語言模型，之後可離線翻譯。文字在裝置上處理。';
+  String get m322 => '使用本機現有的 HY-C GGUF 檔案。翻譯文字在裝置上處理，不自動下載模型。';
 
   @override
   String get m323 => '無法翻譯：需要Android應用。仍可輸入文字或使用裝置語音工具，Web不會生成翻譯。';
@@ -10617,7 +10299,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m334 => '準備 / 翻譯中…';
 
   @override
-  String get m335 => '使用Google翻譯';
+  String get m335 => '使用 HY-C 翻譯';
 
   @override
   String get m336 => '翻譯結果';
@@ -11308,7 +10990,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻譯提供支援';
+  String get m565 => 'Hy-MT2 · HY-C 裝置內翻譯';
 
   @override
   String get m566 => 'Ganpan翻譯器';
@@ -11318,10 +11000,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get m568 =>
-      '翻譯由Google ML Kit提供，Flutter橋接由flutter-ml.dev維護。模型透過Wi-Fi下載，文字在裝置上處理。麥克風使用獨立的裝置語音服務。';
+      '韓英翻譯在裝置上使用 Hy-MT2 1.8B Q4_K_M 及已確認含義的術語。請選擇現有的已驗證 GGUF 檔案。麥克風使用獨立的語音提供者。';
 
   @override
-  String get m569 => '自動翻譯可能有誤。Google不對準確性、可靠性、適銷性、特定用途適用性或不侵權作任何翻譯保證。請核實重要表達。';
+  String get m569 => '機器翻譯可能有誤，請核對重要表達、姓名、數量、否定和醫療資訊。';
 
   @override
   String get m127 => '街道';
@@ -11545,7 +11227,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get privacyTranslation =>
-      'Android韓英文字翻譯使用Google ML Kit，語言模型透過Wi-Fi下載，安裝後文字在裝置上處理。Web不提供翻譯。Google說明SDK診斷涉及裝置、應用、識別符號和效能資訊；釋出前須核實所用SDK及其披露。';
+      '韓英文字翻譯使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。應用驗證現有 GGUF 檔案，不下載模型，也不向伺服器傳送翻譯文字。語音識別和朗讀使用獨立的裝置服務。';
 
   @override
   String get privacySavedTitle => '儲存的表達與剪貼簿';
@@ -11566,7 +11248,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get privacyExternal =>
-      '模型下載、部分語音服務及外部連結可能聯網。緊急電話在確認號碼後開啟撥號器，Google標識連結僅點選後開啟外部服務。平臺與提供者按其政策處理；本原型未經審計，不能證明無網路流量或SDK遙測。';
+      '部分語音服務和外部連結可能需要聯網。緊急電話在確認號碼後開啟撥號器。裝置內翻譯器不連線伺服器。平臺和語音提供者按各自政策處理資訊。';
 
   @override
   String get privacyReleaseTitle => '釋出前確認';
@@ -11674,7 +11356,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cRetry => '重試翻譯';
 
   @override
-  String get cFailed => '翻譯失敗。原文已保留。請檢查 Wi-Fi 和儲存空間後重試。';
+  String get cFailed => '翻譯失敗。原文已保留，請檢查本地模型和儲存空間後重試。';
 
   @override
   String get cAutoSaveFailed => '無法儲存自動朗讀設定。請重試。';
@@ -11687,203 +11369,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '機器翻譯可能有誤。';
-
-  @override
-  String get serverWaiting => '等待傳送翻譯…';
-
-  @override
-  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
-
-  @override
-  String get serverComplete => '伺服器翻譯完成。';
-
-  @override
-  String get serverNotConfigured => '尚未設定伺服器翻譯。';
-
-  @override
-  String get serverUnsupportedLanguage => '伺服器翻譯僅支援韓文與英文。';
-
-  @override
-  String get serverConnectionFailed => '無法連線至翻譯伺服器。原文已保留，仍可使用離線旅行用語。';
-
-  @override
-  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
-
-  @override
-  String get serverBusy => '翻譯伺服器忙碌中。原文已保留，請稍後重試。';
-
-  @override
-  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
-
-  @override
-  String get serverRejected => '翻譯伺服器無法接受此請求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻譯伺服器驗證失敗，請確認工作階段。';
-
-  @override
-  String get serverAuthenticationExpired => '翻譯伺服器工作階段已到期，或需要登入。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
-
-  @override
-  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
-
-  @override
-  String get serverOnline => '伺服器翻譯';
-
-  @override
-  String get serverDevice => '裝置內翻譯';
-
-  @override
-  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
-
-  @override
-  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅行用語仍可離線使用。';
-
-  @override
-  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
-
-  @override
-  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
-
-  @override
-  String get serverCancel => '取消伺服器翻譯';
-
-  @override
-  String get testerAuthTitle => '測試者驗證';
-
-  @override
-  String get testerAuthHelp => '請登錄伺服器管理員發放的個人權杖，請勿將它當成待翻譯文字輸入。';
-
-  @override
-  String get testerTokenLabel => '個人伺服器權杖';
-
-  @override
-  String get testerTokenRegister => '儲存權杖';
-
-  @override
-  String get testerTokenDelete => '刪除權杖';
-
-  @override
-  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
-
-  @override
-  String get testerTokenMissing => '使用伺服器翻譯前，請先登錄個人測試權杖。';
-
-  @override
-  String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
-
-  @override
-  String get testerTokenStorageError =>
-      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
-
-  @override
-  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';
-
-  @override
-  String get testerTokenAbsent => '此裝置尚未登錄權杖。';
-
-  @override
-  String get testerTokenDeleted => '已從此裝置刪除權杖。';
-
-  @override
-  String get testerTokenChecking => '正在檢查已儲存的權杖…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '伺服器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻譯伺服器連線';
-
-  @override
-  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
-
-  @override
-  String get pairCodeLabel => '8位數連線碼';
-
-  @override
-  String get pairConnect => '連線';
-
-  @override
-  String get pairConnecting => '正在連接伺服器…';
-
-  @override
-  String get pairConnected => '已連接翻譯伺服器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期限：$p0（裝置時間）';
-  }
-
-  @override
-  String get pairDisconnect => '中斷連線';
-
-  @override
-  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
-
-  @override
-  String get pairChecking => '正在檢查伺服器連線…';
-
-  @override
-  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
-
-  @override
-  String get pairLegacy => '舊測試權杖沒有有效期限資訊，請先中斷連線，再使用連線碼連線。';
-
-  @override
-  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
-
-  @override
-  String get pairRetryDisconnect => '重試中斷連線';
-
-  @override
-  String get pairForgetLocal => '僅清除裝置驗證資訊';
-
-  @override
-  String get pairLocalWarning => '此操作僅清除裝置驗證資訊，不代表伺服器已撤銷驗證。';
-
-  @override
-  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資訊後重新連線。';
-
-  @override
-  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
-
-  @override
-  String get pairLimited => '請稍後再試。';
-
-  @override
-  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
-
-  @override
-  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網路。';
-
-  @override
-  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
-
-  @override
-  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
-
-  @override
-  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
-
-  @override
-  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
-
-  @override
-  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資訊已刪除。';
-
-  @override
-  String get pairLocalCleared => '已清除裝置驗證資訊，伺服器撤銷狀態尚未確認。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資訊。';
-
-  @override
-  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
 
   @override
   String get tVocabulary => '單字本';
@@ -12819,6 +12304,97 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 裝置內';
+
+  @override
+  String get hyTitle => 'HY-C · 裝置內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在裝置上載入 HY-C…';
+
+  @override
+  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+
+  @override
+  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+
+  @override
+  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 檔案';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+
+  @override
+  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法匯入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
 }
 
 /// The translations for Chinese, as used in Hong Kong, using the Han script (`zh_Hant_HK`).
@@ -13780,7 +13356,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m321 => '韓語 ↔ 英語';
 
   @override
-  String get m322 => '首次使用會通過Wi-Fi下載語言模型，之後可離線翻譯。文本在設備上處理。';
+  String get m322 => '使用本機現有的 HY-C GGUF 文件。翻譯文本在設備上處理，不自動下載模型。';
 
   @override
   String get m323 => '無法翻譯：需要Android應用。仍可輸入文字或使用設備語音工具，Web不會生成翻譯。';
@@ -13821,7 +13397,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m334 => '準備 / 翻譯中…';
 
   @override
-  String get m335 => '使用Google翻譯';
+  String get m335 => '使用 HY-C 翻譯';
 
   @override
   String get m336 => '翻譯結果';
@@ -14512,7 +14088,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻譯提供支持';
+  String get m565 => 'Hy-MT2 · HY-C 設備內翻譯';
 
   @override
   String get m566 => 'Ganpan翻譯器';
@@ -14522,10 +14098,10 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get m568 =>
-      '翻譯由Google ML Kit提供，Flutter橋接由flutter-ml.dev維護。模型通過Wi-Fi下載，文本在設備上處理。麥克風使用獨立的設備語音服務。';
+      '韓英翻譯在設備上使用 Hy-MT2 1.8B Q4_K_M 及已確認含義的術語。請選擇現有的已驗證 GGUF 文件。麥克風使用獨立的語音提供者。';
 
   @override
-  String get m569 => '自動翻譯可能有誤。Google不對準確性、可靠性、適銷性、特定用途適用性或不侵權作任何翻譯保證。請核實重要表達。';
+  String get m569 => '機器翻譯可能有誤，請核對重要表達、姓名、數量、否定和醫療信息。';
 
   @override
   String get m127 => '街道';
@@ -14749,7 +14325,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get privacyTranslation =>
-      'Android韓英文字翻譯使用Google ML Kit，語言模型通過Wi-Fi下載，安裝後文本在設備上處理。Web不提供翻譯。Google説明SDK診斷涉及設備、應用、標識符和性能信息；發佈前須核實所用SDK及其披露。';
+      '韓英文字翻譯使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。應用驗證現有 GGUF 文件，不下載模型，也不向服務器發送翻譯文本。語音識別和朗讀使用獨立的設備服務。';
 
   @override
   String get privacySavedTitle => '保存的表達與剪貼板';
@@ -14770,7 +14346,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get privacyExternal =>
-      '模型下載、部分語音服務及外部鏈接可能聯網。緊急電話在確認號碼後打開撥號器，Google標識鏈接僅點擊後打開外部服務。平台與提供者按其政策處理；本原型未經審計，不能證明無網絡流量或SDK遙測。';
+      '部分語音服務和外部鏈接可能需要聯網。緊急電話在確認號碼後打開撥號器。設備內翻譯器不連接服務器。平台和語音提供者按各自政策處理信息。';
 
   @override
   String get privacyReleaseTitle => '發佈前確認';
@@ -14878,7 +14454,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get cRetry => '重試翻譯';
 
   @override
-  String get cFailed => '翻譯失敗。原文已保留。請檢查 Wi-Fi 和存儲空間後重試。';
+  String get cFailed => '翻譯失敗。原文已保留，請檢查本地模型和存儲空間後重試。';
 
   @override
   String get cAutoSaveFailed => '無法保存自動朗讀設置。請重試。';
@@ -14891,203 +14467,6 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '機器翻譯可能有誤。';
-
-  @override
-  String get serverWaiting => '等待傳送翻譯…';
-
-  @override
-  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
-
-  @override
-  String get serverComplete => '伺服器翻譯完成。';
-
-  @override
-  String get serverNotConfigured => '尚未設定伺服器翻譯。';
-
-  @override
-  String get serverUnsupportedLanguage => '伺服器翻譯只支援韓文及英文。';
-
-  @override
-  String get serverConnectionFailed => '無法連接翻譯伺服器。原文已保留，仍可使用離線旅遊用語。';
-
-  @override
-  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
-
-  @override
-  String get serverBusy => '翻譯伺服器繁忙。原文已保留，請稍後重試。';
-
-  @override
-  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
-
-  @override
-  String get serverRejected => '翻譯伺服器無法接受此要求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻譯伺服器驗證失敗，請檢查連線階段。';
-
-  @override
-  String get serverAuthenticationExpired => '翻譯伺服器連線階段已到期，或需要登入。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
-
-  @override
-  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
-
-  @override
-  String get serverOnline => '伺服器翻譯';
-
-  @override
-  String get serverDevice => '裝置內翻譯';
-
-  @override
-  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
-
-  @override
-  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅遊用語仍可離線使用。';
-
-  @override
-  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
-
-  @override
-  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
-
-  @override
-  String get serverCancel => '取消伺服器翻譯';
-
-  @override
-  String get testerAuthTitle => '測試者驗證';
-
-  @override
-  String get testerAuthHelp => '請登記伺服器管理員發出的個人權杖，切勿將它當作待翻譯文字輸入。';
-
-  @override
-  String get testerTokenLabel => '個人伺服器權杖';
-
-  @override
-  String get testerTokenRegister => '儲存權杖';
-
-  @override
-  String get testerTokenDelete => '刪除權杖';
-
-  @override
-  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
-
-  @override
-  String get testerTokenMissing => '使用伺服器翻譯前，請先登記個人測試權杖。';
-
-  @override
-  String get testerTokenRejected => '權杖被拒或已失效，請登記新發出的權杖。';
-
-  @override
-  String get testerTokenStorageError =>
-      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
-
-  @override
-  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空格或換行。';
-
-  @override
-  String get testerTokenAbsent => '此裝置尚未登記權杖。';
-
-  @override
-  String get testerTokenDeleted => '已從此裝置刪除權杖。';
-
-  @override
-  String get testerTokenChecking => '正在檢查已儲存的權杖…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '伺服器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻譯伺服器連線';
-
-  @override
-  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
-
-  @override
-  String get pairCodeLabel => '8位數連線碼';
-
-  @override
-  String get pairConnect => '連線';
-
-  @override
-  String get pairConnecting => '正在連接伺服器…';
-
-  @override
-  String get pairConnected => '已連接翻譯伺服器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期限：$p0（裝置時間）';
-  }
-
-  @override
-  String get pairDisconnect => '中斷連線';
-
-  @override
-  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
-
-  @override
-  String get pairChecking => '正在檢查伺服器連線…';
-
-  @override
-  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
-
-  @override
-  String get pairLegacy => '舊測試權杖沒有有效期限資料，請先中斷連線，再使用連線碼連線。';
-
-  @override
-  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
-
-  @override
-  String get pairRetryDisconnect => '重試中斷連線';
-
-  @override
-  String get pairForgetLocal => '僅清除裝置驗證資料';
-
-  @override
-  String get pairLocalWarning => '此操作僅清除裝置驗證資料，不代表伺服器已撤銷驗證。';
-
-  @override
-  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資料後重新連線。';
-
-  @override
-  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
-
-  @override
-  String get pairLimited => '請稍後再試。';
-
-  @override
-  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
-
-  @override
-  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網絡。';
-
-  @override
-  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
-
-  @override
-  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
-
-  @override
-  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
-
-  @override
-  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
-
-  @override
-  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資料已刪除。';
-
-  @override
-  String get pairLocalCleared => '已清除裝置驗證資料，伺服器撤銷狀態尚未確認。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資料。';
-
-  @override
-  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
 
   @override
   String get tVocabulary => '詞彙簿';
@@ -16023,6 +15402,97 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 設備內';
+
+  @override
+  String get hyTitle => 'HY-C · 設備內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在設備上加載 HY-C…';
+
+  @override
+  String get hyTranslating => '正在設備上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支持韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請打開 HY-C 設置並選擇本機現有的 GGUF 文件。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 文件不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '無法加載 HY-C。請關閉佔用大量內存的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '設備內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消設備內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 設備。';
+
+  @override
+  String get hyFound => '已找到現有模型。加載前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有存儲，請選擇設備本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存儲空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法導入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法導入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -16984,7 +16454,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m321 => '韓語 ↔ 英語';
 
   @override
-  String get m322 => '首次使用會透過Wi-Fi下載語言模型，之後可離線翻譯。文字在裝置上處理。';
+  String get m322 => '使用本機現有的 HY-C GGUF 檔案。翻譯文字在裝置上處理，不自動下載模型。';
 
   @override
   String get m323 => '無法翻譯：需要Android應用。仍可輸入文字或使用裝置語音工具，Web不會生成翻譯。';
@@ -17025,7 +16495,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m334 => '準備 / 翻譯中…';
 
   @override
-  String get m335 => '使用Google翻譯';
+  String get m335 => '使用 HY-C 翻譯';
 
   @override
   String get m336 => '翻譯結果';
@@ -17716,7 +17186,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m564 => 'AI招牌示例';
 
   @override
-  String get m565 => '由Google翻譯提供支援';
+  String get m565 => 'Hy-MT2 · HY-C 裝置內翻譯';
 
   @override
   String get m566 => 'Ganpan翻譯器';
@@ -17726,10 +17196,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get m568 =>
-      '翻譯由Google ML Kit提供，Flutter橋接由flutter-ml.dev維護。模型透過Wi-Fi下載，文字在裝置上處理。麥克風使用獨立的裝置語音服務。';
+      '韓英翻譯在裝置上使用 Hy-MT2 1.8B Q4_K_M 及已確認含義的術語。請選擇現有的已驗證 GGUF 檔案。麥克風使用獨立的語音提供者。';
 
   @override
-  String get m569 => '自動翻譯可能有誤。Google不對準確性、可靠性、適銷性、特定用途適用性或不侵權作任何翻譯保證。請核實重要表達。';
+  String get m569 => '機器翻譯可能有誤，請核對重要表達、姓名、數量、否定和醫療資訊。';
 
   @override
   String get m127 => '街道';
@@ -17953,7 +17423,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get privacyTranslation =>
-      'Android韓英文字翻譯使用Google ML Kit，語言模型透過Wi-Fi下載，安裝後文字在裝置上處理。Web不提供翻譯。Google說明SDK診斷涉及裝置、應用、識別符號和效能資訊；釋出前須核實所用SDK及其披露。';
+      '韓英文字翻譯使用本地 HY-C（Hy-MT2 1.8B Q4_K_M）。應用驗證現有 GGUF 檔案，不下載模型，也不向伺服器傳送翻譯文字。語音識別和朗讀使用獨立的裝置服務。';
 
   @override
   String get privacySavedTitle => '儲存的表達與剪貼簿';
@@ -17974,7 +17444,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get privacyExternal =>
-      '模型下載、部分語音服務及外部連結可能聯網。緊急電話在確認號碼後開啟撥號器，Google標識連結僅點選後開啟外部服務。平臺與提供者按其政策處理；本原型未經審計，不能證明無網路流量或SDK遙測。';
+      '部分語音服務和外部連結可能需要聯網。緊急電話在確認號碼後開啟撥號器。裝置內翻譯器不連線伺服器。平臺和語音提供者按各自政策處理資訊。';
 
   @override
   String get privacyReleaseTitle => '釋出前確認';
@@ -18082,7 +17552,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get cRetry => '重試翻譯';
 
   @override
-  String get cFailed => '翻譯失敗。原文已保留。請檢查 Wi-Fi 和儲存空間後重試。';
+  String get cFailed => '翻譯失敗。原文已保留，請檢查本地模型和儲存空間後重試。';
 
   @override
   String get cAutoSaveFailed => '無法儲存自動朗讀設定。請重試。';
@@ -18095,203 +17565,6 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get cMachineNote => '機器翻譯可能有誤。';
-
-  @override
-  String get serverWaiting => '等待傳送翻譯…';
-
-  @override
-  String get serverTranslating => '翻譯中 · 等待伺服器回應…';
-
-  @override
-  String get serverComplete => '伺服器翻譯完成。';
-
-  @override
-  String get serverNotConfigured => '尚未設定伺服器翻譯。';
-
-  @override
-  String get serverUnsupportedLanguage => '伺服器翻譯僅支援韓文與英文。';
-
-  @override
-  String get serverConnectionFailed => '無法連線至翻譯伺服器。原文已保留，仍可使用離線旅行用語。';
-
-  @override
-  String get serverTimeout => '伺服器翻譯逾時。原文已保留，請稍後重試。';
-
-  @override
-  String get serverBusy => '翻譯伺服器忙碌中。原文已保留，請稍後重試。';
-
-  @override
-  String get serverInvalidResponse => '翻譯伺服器回應格式有誤，請稍後重試。';
-
-  @override
-  String get serverRejected => '翻譯伺服器無法接受此請求。原文已保留。';
-
-  @override
-  String get serverAuthentication => '翻譯伺服器驗證失敗，請確認工作階段。';
-
-  @override
-  String get serverAuthenticationExpired => '翻譯伺服器工作階段已到期，或需要登入。';
-
-  @override
-  String get serverAuthenticationRefreshFailed => '無法更新翻譯伺服器驗證，登入功能可用時請重新登入。';
-
-  @override
-  String get serverCancelled => '已取消伺服器翻譯。原文已保留。';
-
-  @override
-  String get serverOnline => '伺服器翻譯';
-
-  @override
-  String get serverDevice => '裝置內翻譯';
-
-  @override
-  String get serverPrivacy => '韓文 ⇄ 英文 · 文字會傳送至翻譯伺服器。';
-
-  @override
-  String get serverOfflineCaution => '裝置內翻譯可能改變原意。經審閱的旅行用語仍可離線使用。';
-
-  @override
-  String get serverUnverified => '伺服器機器翻譯 · 未經審閱';
-
-  @override
-  String get serverVerified => '伺服器將此翻譯標示為已驗證。';
-
-  @override
-  String get serverCancel => '取消伺服器翻譯';
-
-  @override
-  String get testerAuthTitle => '測試者驗證';
-
-  @override
-  String get testerAuthHelp => '請登錄伺服器管理員發放的個人權杖，請勿將它當成待翻譯文字輸入。';
-
-  @override
-  String get testerTokenLabel => '個人伺服器權杖';
-
-  @override
-  String get testerTokenRegister => '儲存權杖';
-
-  @override
-  String get testerTokenDelete => '刪除權杖';
-
-  @override
-  String get testerTokenSaved => '權杖已儲存在此裝置，尚未經伺服器驗證。';
-
-  @override
-  String get testerTokenMissing => '使用伺服器翻譯前，請先登錄個人測試權杖。';
-
-  @override
-  String get testerTokenRejected => '權杖遭拒或已失效，請登錄新核發的權杖。';
-
-  @override
-  String get testerTokenStorageError =>
-      '無法確認權杖儲存狀態。請等待未完成的操作結束，再重試刪除權杖，之後重新儲存。';
-
-  @override
-  String get testerTokenInvalid => '請只輸入權杖值，不要包含 Bearer、空白或換行。';
-
-  @override
-  String get testerTokenAbsent => '此裝置尚未登錄權杖。';
-
-  @override
-  String get testerTokenDeleted => '已從此裝置刪除權杖。';
-
-  @override
-  String get testerTokenChecking => '正在檢查已儲存的權杖…';
-
-  @override
-  String testerTokenAudience(String p0) {
-    return '伺服器：$p0';
-  }
-
-  @override
-  String get pairTitle => '翻譯伺服器連線';
-
-  @override
-  String get pairHelp => '請輸入家用伺服器發出的8位數連線碼。';
-
-  @override
-  String get pairCodeLabel => '8位數連線碼';
-
-  @override
-  String get pairConnect => '連線';
-
-  @override
-  String get pairConnecting => '正在連接伺服器…';
-
-  @override
-  String get pairConnected => '已連接翻譯伺服器';
-
-  @override
-  String pairExpiresAt(String p0) {
-    return '有效期限：$p0（裝置時間）';
-  }
-
-  @override
-  String get pairDisconnect => '中斷連線';
-
-  @override
-  String get pairDisconnecting => '正在停止裝置存取並確認伺服器撤銷狀態…';
-
-  @override
-  String get pairChecking => '正在檢查伺服器連線…';
-
-  @override
-  String get pairExpired => '驗證已過期或被撤銷，請使用新連線碼重新連線。';
-
-  @override
-  String get pairLegacy => '舊測試權杖沒有有效期限資訊，請先中斷連線，再使用連線碼連線。';
-
-  @override
-  String get pairLocallyStopped => '已停止裝置翻譯存取，伺服器撤銷狀態尚未確認，請重試中斷連線。';
-
-  @override
-  String get pairRetryDisconnect => '重試中斷連線';
-
-  @override
-  String get pairForgetLocal => '僅清除裝置驗證資訊';
-
-  @override
-  String get pairLocalWarning => '此操作僅清除裝置驗證資訊，不代表伺服器已撤銷驗證。';
-
-  @override
-  String get pairStorageError => '無法確認安全儲存狀態。請等待未完成的操作結束，清除裝置驗證資訊後重新連線。';
-
-  @override
-  String get pairInvalidCode => '連線碼無效、已過期或已使用，請取得新連線碼。';
-
-  @override
-  String get pairLimited => '請稍後再試。';
-
-  @override
-  String get pairUnavailable => '翻譯伺服器暫時無法使用，請稍後再試。';
-
-  @override
-  String get pairConnectionFailed => '無法連接翻譯伺服器，請檢查網路。';
-
-  @override
-  String get pairTimeout => '等待伺服器回應逾時，請確認連線狀態後重試。';
-
-  @override
-  String get pairInvalidResponse => '無法確認伺服器回應，請稍後再試。';
-
-  @override
-  String get pairRevokeFailed => '尚未確認伺服器中斷連線。裝置存取已停止，請重試中斷連線。';
-
-  @override
-  String get pairCancelled => '已取消連線。如原連線碼已使用，請取得新連線碼。';
-
-  @override
-  String get pairDisconnected => '伺服器驗證已撤銷，裝置驗證資訊已刪除。';
-
-  @override
-  String get pairLocalCleared => '已清除裝置驗證資訊，伺服器撤銷狀態尚未確認。';
-
-  @override
-  String get pairRemoteRevokedLocalError => '伺服器驗證已撤銷，但裝置清理尚未確認，請清除裝置驗證資訊。';
-
-  @override
-  String get pairRequired => '請先使用8位數連線碼連接翻譯伺服器。';
 
   @override
   String get tVocabulary => '單字本';
@@ -19227,4 +18500,95 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
+  @override
+  String get hyDevice => 'HY-C · 裝置內';
+
+  @override
+  String get hyTitle => 'HY-C · 裝置內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在裝置上載入 HY-C…';
+
+  @override
+  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+
+  @override
+  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+
+  @override
+  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 檔案';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+
+  @override
+  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法匯入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
 }

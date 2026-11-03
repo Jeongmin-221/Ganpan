@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <full-backup-content>
+    <exclude domain="file" path="translation-models/" />
     <!-- Also exclude credentials after a debug-to-release app update. -->
     <!-- All existing learning/settings backup remains unchanged. -->
     <exclude domain="sharedpref" path="traversation_tester_auth.xml" />
