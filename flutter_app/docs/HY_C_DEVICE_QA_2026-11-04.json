@@ -1,0 +1,117 @@
+{
+  "dateKst": "2026-11-04",
+  "package": "com.ganpan.ganpan",
+  "deviceModel": "Samsung SM-S938N",
+  "buildMode": "ARM64 debug",
+  "installedApkSha256": "6af14b2a5fb8c484774f6cea0af48ee8cdad1d7456e3e1b8f5a711715c4b89ea",
+  "matchesPreviouslyInstalledBuild": true,
+  "model": {
+    "privateModelBytes": 1133080448,
+    "privateModelSha256": "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699",
+    "validated": true,
+    "method": "approved ADB provisioning of the exact existing shared copy",
+    "manualPickerRequired": false,
+    "originalAndSharedCopyKept": true
+  },
+  "networkDuringGeneration": {
+    "wifi_on": "0",
+    "mobile_data": "0",
+    "airplane_mode_on": "0",
+    "defaultNetworkObservation": [
+      "Active default network: none"
+    ]
+  },
+  "generationCount": 2,
+  "results": [
+    {
+      "case": "en-ko",
+      "status": "PASS",
+      "message": {
+        "id": 1,
+        "source": "Where is the nearest subway station?",
+        "fromKorean": false,
+        "pending": false,
+        "failed": false,
+        "failure": null,
+        "engine": "hy-c",
+        "origin": "device",
+        "translated": "가장 가까운 지하철역은 어디인가요?",
+        "latencyMs": 3819.963
+      },
+      "defaultEngine": true,
+      "runtime": "LlamaHyRuntime",
+      "nativeEngine": "LlamaEngine",
+      "nativeReady": true,
+      "confirmedSenses": [],
+      "radioBefore": {
+        "wifi_on": "0",
+        "mobile_data": "0"
+      },
+      "radioAfter": {
+        "wifi_on": "0",
+        "mobile_data": "0"
+      },
+      "observedMaxPssKiB": 2314881,
+      "observedMaxRssKiB": 2407972
+    },
+    {
+      "case": "ko-en",
+      "status": "PASS",
+      "message": {
+        "id": 2,
+        "source": "계산서를 두 장으로 나눠 주시겠어요?",
+        "fromKorean": true,
+        "pending": false,
+        "failed": false,
+        "failure": null,
+        "engine": "hy-c",
+        "origin": "device",
+        "translated": "Could you split the invoice into two parts?",
+        "latencyMs": 950.336
+      },
+      "defaultEngine": true,
+      "runtime": "LlamaHyRuntime",
+      "nativeEngine": "LlamaEngine",
+      "nativeReady": true,
+      "confirmedSenses": [],
+      "radioBefore": {
+        "wifi_on": "0",
+        "mobile_data": "0"
+      },
+      "radioAfter": {
+        "wifi_on": "0",
+        "mobile_data": "0"
+      },
+      "observedMaxPssKiB": 2316788,
+      "observedMaxRssKiB": 2410316
+    }
+  ],
+  "modelMappedInAppProcess": true,
+  "existingData": {
+    "byteIdentical": true,
+    "keyCountBefore": 7,
+    "keyCountAfter": 7,
+    "status": "PASS"
+  },
+  "modelDetectedAfterProcessRestart": true,
+  "voiceQa": {
+    "status": "NOT RUN",
+    "reason": "Explicit user request to skip voice QA"
+  },
+  "importPickerQa": {
+    "status": "NOT RUN",
+    "reason": "Cancelled; user requested no manual file selection. Exact existing file provisioned via approved ADB."
+  },
+  "cleanup": {
+    "debuggerDetached": true,
+    "ownVmForwardsRemoved": 2,
+    "radiosRestored": true,
+    "persistentAutoTtsChanged": false
+  },
+  "limits": [
+    "Two real generation requests; not a complete translation quality evaluation.",
+    "Observed process-memory samples for the debug app; not exact peaks or release benchmarks.",
+    "This device is provisioned; APK alone does not contain or download the model for a new device.",
+    "No release APK or voice verification performed."
+  ]
+}
