@@ -1,0 +1,672 @@
+{
+  "dateKst": "2026-11-04",
+  "scope": "Production Flutter app review; no application source changes",
+  "device": {
+    "model": "Samsung SM-S938N",
+    "android": "16",
+    "package": "com.ganpan.ganpan",
+    "buildMode": "ARM64 debug",
+    "installedApkSha256": "6af14b2a5fb8c484774f6cea0af48ee8cdad1d7456e3e1b8f5a711715c4b89ea",
+    "normalWidthDp": 384,
+    "temporarySmallWidthDp": 320,
+    "temporaryFontScale": 2.0,
+    "landscapePixels": [
+      2340,
+      1080
+    ]
+  },
+  "overallStatus": "FAIL",
+  "overallMeaning": "Major checked device flows work; complete regression suite fails; release and new-device readiness unverified.",
+  "staticAnalysis": {
+    "status": "PASS",
+    "commands": [
+      {
+        "command": "dart analyze lib",
+        "exitCode": 0,
+        "result": "No issues found!"
+      },
+      {
+        "command": "dart analyze test",
+        "exitCode": 0,
+        "result": "No issues found!"
+      },
+      {
+        "command": "dart analyze tool",
+        "exitCode": 0,
+        "result": "No issues found!"
+      }
+    ],
+    "flutterWrapper": {
+      "command": "flutter analyze --no-pub",
+      "exitCode": 255,
+      "reason": "FormatException while initializing LSP in this Windows path; Dart CLI checks subsequently passed."
+    }
+  },
+  "automatedTests": {
+    "status": "FAIL",
+    "command": "flutter test --no-pub --reporter json --concurrency=2",
+    "wholeSuiteRunCount": 1,
+    "durationSeconds": 149.06,
+    "passed": 250,
+    "failed": 68,
+    "testFiles": 34,
+    "excludedSetupTeardown": 6,
+    "byFile": {
+      "category_navigation_test.dart": {
+        "error": 12,
+        "success": 1
+      },
+      "category_theme_test.dart": {
+        "success": 4
+      },
+      "content_stabilization_test.dart": {
+        "success": 4,
+        "error": 1
+      },
+      "conversation_test.dart": {
+        "success": 19
+      },
+      "conversation_ui_test.dart": {
+        "success": 18
+      },
+      "d13_translation_test.dart": {
+        "error": 2
+      },
+      "dashboard_facts_test.dart": {
+        "success": 6
+      },
+      "hy_c_integration_test.dart": {
+        "success": 9
+      },
+      "learning_scenery_test.dart": {
+        "success": 2
+      },
+      "learning_system_test.dart": {
+        "success": 12
+      },
+      "localization_test.dart": {
+        "success": 16,
+        "error": 8
+      },
+      "main_tabs_redesign_test.dart": {
+        "success": 2,
+        "error": 11
+      },
+      "mobile_test.dart": {
+        "success": 12,
+        "error": 2
+      },
+      "native_ui_test.dart": {
+        "error": 6,
+        "success": 3
+      },
+      "navigation_settings_ui_test.dart": {
+        "error": 11,
+        "success": 1
+      },
+      "p3_copy_stabilization_test.dart": {
+        "success": 4,
+        "error": 1
+      },
+      "path_store_test.dart": {
+        "success": 12
+      },
+      "path_ui_test.dart": {
+        "success": 7,
+        "error": 1
+      },
+      "qa_p1_p2_ui_test.dart": {
+        "success": 9
+      },
+      "reference_learning_controls_test.dart": {
+        "success": 5
+      },
+      "reference_localization_test.dart": {
+        "success": 4,
+        "error": 1
+      },
+      "reference_mobile_layout_test.dart": {
+        "success": 3
+      },
+      "reference_ui_test.dart": {
+        "success": 8
+      },
+      "settings_model_test.dart": {
+        "success": 12
+      },
+      "six_locales_test.dart": {
+        "success": 3,
+        "error": 2
+      },
+      "translation_test.dart": {
+        "success": 8
+      },
+      "travel_catalog_test.dart": {
+        "success": 4
+      },
+      "travel_practice_test.dart": {
+        "success": 7
+      },
+      "travel_store_test.dart": {
+        "success": 9
+      },
+      "tts_integration_test.dart": {
+        "success": 25,
+        "error": 1
+      },
+      "ui_refresh_test.dart": {
+        "success": 3
+      },
+      "unified_ui_test.dart": {
+        "error": 7,
+        "success": 1
+      },
+      "village_ui_test.dart": {
+        "success": 4,
+        "error": 1
+      },
+      "widget_test.dart": {
+        "success": 13,
+        "error": 1
+      }
+    },
+    "firstExceptionSymptoms": {
+      "indexRange": 32,
+      "noElement": 13,
+      "pendingTimer": 3
+    },
+    "note": "Symptoms are not a determination that 68 production features are broken. Many tests target replaced navigation widgets.",
+    "failures": [
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "five tab order and shared categories agree with the same source",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "vocabulary search stays in category, details play real TTS and save old IDs",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 1"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "sign detail goes to exact sign in step 2 and Back restores detail and list",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "reading steps are freely selectable and missing photos do not block sentences or dialogue",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "browsing the new structure preserves settings, stages and saved phrases byte for byte",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "unsupported Korean audio reports the real service failure",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "en reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "ko-KR reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/content_stabilization_test.dart",
+        "test": "D15 collection, quiz, detail and learning keep the same three sign IDs",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TextWidgetFinder:<Found 0 widgets with text \"커피\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "zh-CN reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "ja-JP reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "zh-TW reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/category_navigation_test.dart",
+        "test": "zh-HK reading and detail routes fit 320px at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/d13_translation_test.dart",
+        "test": "D13 mock contract: corpus reaches ML Kit unchanged and results are not semantically rewritten",
+        "firstException": ""
+      },
+      {
+        "file": "flutter_app/test/d13_translation_test.dart",
+        "test": "D13 UI contract: original, raw result, copy, explicit save and direction remain intact",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TextWidgetFinder:<Found 2 widgets with text \"I have a reservation under Kim.\": [\n            Text(\"I have a reservation under Kim.\", inherit: true, color: Color(alpha: 1.0000, red:\n0.1255, green: 0.2078, blue: 0.1843, colorSpace: ColorSpace.sRGB), family: Plus Jakarta Sans,\nfamilyFallback: [Noto Sans KR], size: 14.0, weight: 400, height: 1.4x, dependencies:\n[DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),\n            EditableText-[LabeledGlobalKey<EditableTextState>#346f5](controller:\nTextEditingController#e13d6(TextEditingValue(text: ┤I have a reservation under Kim.├, selection:\nTextSelection.invalid, composing: TextRange(start: -1, end: -1))), focusNode: FocusNode#9198a,\nautocorrect: true, debugLabel: ((englishLike bodyLarge 2021).merge((blackMountainView\nbodyLarge).apply)).merge(unknown), inherit: false, color: Color(alpha: 1.0000, red: 0.1137, green:\n0.1059, blue: 0.1255"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "en five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "ko-KR five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "carousel swipes and explicit controls select the actual shared category",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "zh-CN five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "accordion opens only one category and word audio and marks use original IDs",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 1"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "ja-JP five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "home resumes a real reading position across app restart without fabricating progress",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "zh-TW five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "resuming a sign lesson at offset zero stays at the top instead of jumping to the old anchor",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "zh-HK five tabs fit 320 at 2x and preserve records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "shared SOS returns to each tab and exact reading/detail route; cancelling never dials",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 0"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "device locale, all six menu choices, override and tab state survive",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 2"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "en sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/localization_test.dart",
+        "test": "changing language mid-stage preserves selected and submitted answers",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nA Timer is still pending even after the widget tree was disposed.\n'package:flutter_test/src/binding.dart':\nFailed assertion: line 2543 pos 12: '!timersPending'"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "ko-KR sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "zh-CN sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "ja-JP sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "zh-TW sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/main_tabs_redesign_test.dart",
+        "test": "zh-HK sign grid keeps three columns at 320px and 2x text",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "home has five destinations and Learn retains locked stages",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _WidgetPredicateWidgetFinder:<Found 0 widgets with widget matching predicate: []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "tab changes retain path scroll and Android Back returns to Home",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "Collection routes to free deck preview and Back keeps selected tab",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 1"
+      },
+      {
+        "file": "flutter_app/test/mobile_test.dart",
+        "test": "home offers resume and restored lesson opens at saved card",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "My opens settings without losing learning data or My selection",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "category search stays selected across tab navigation",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/mobile_test.dart",
+        "test": "full ten-card lesson completes and returns to root home",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/native_ui_test.dart",
+        "test": "review completion returns through Collection Review route and keeps saved state",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "travel hub opens the existing interpreter; draft and direction survive UI updates",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "Home and Collection open the same Review route and return without modifying progress",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "My volume and checkpoint controls persist and share the interpreter voice",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "en My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "ko-KR My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "zh-CN My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/p3_copy_stabilization_test.dart",
+        "test": "D07/D09 home code, full AX name, settings, persistence and narrow fallback",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TextWidgetFinder:<Found 0 widgets with text \"Learn Korean with sign examples\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "ja-JP My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "zh-TW My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "zh-HK My sections, offline policy, metadata and licenses at 320 and 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "data reset cancellation preserves user data",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/navigation_settings_ui_test.dart",
+        "test": "My language setting updates the whole app and persists without leaving My",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/path_ui_test.dart",
+        "test": "Collection learned photos, words and field filter retain old records at 2x",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nA Timer is still pending even after the widget tree was disposed.\n'package:flutter_test/src/binding.dart':\nFailed assertion: line 2543 pos 12: '!timersPending'"
+      },
+      {
+        "file": "flutter_app/test/reference_localization_test.dart",
+        "test": "D02 Korean category templates, sign details and translator hints are wired",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TextWidgetFinder:<Found 0 widgets with text \"기기에서 번역 · 한국어 ⇄ 영어\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/six_locales_test.dart",
+        "test": "English is the first-run UI even on a Japanese device",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 2"
+      },
+      {
+        "file": "flutter_app/test/six_locales_test.dart",
+        "test": "changing all six languages keeps the exact sign, step, Korean original and saved records",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 3"
+      },
+      {
+        "file": "flutter_app/test/tts_integration_test.dart",
+        "test": "Home playback state and tab navigation stop the shared engine",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 1"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "Home prioritizes learning and keeps compact honest travel tools",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TypeWidgetFinder:<Found 0 widgets with type \"TravelToolsHome\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "Home interpreter keeps keyboard, direction and the existing unsupported-platform message",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TypeWidgetFinder:<Found 0 widgets with type \"InterpreterPage\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "camera status route returns Home and its browse action opens Signs",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following TestFailure was thrown running a test:\nExpected: exactly one matching candidate\n  Actual: _TypeWidgetFinder:<Found 0 widgets with type \"CameraAvailabilityPage\": []>\n   Which: means none were found but one was expected"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "emergency flow requires confirmation, cancellation never opens the dialer, failure is honest",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "Home category shortcut opens its reading lesson immediately",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      },
+      {
+        "file": "flutter_app/test/village_ui_test.dart",
+        "test": "reduced motion settles without repeating animation or changing saved data",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nA Timer is still pending even after the widget tree was disposed.\n'package:flutter_test/src/binding.dart':\nFailed assertion: line 2543 pos 12: '!timersPending'"
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "legacy dashboard still continues the saved stage through Settings",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following IndexError was thrown running a test:\nRangeError (index): Index out of range: no indices are valid: 4"
+      },
+      {
+        "file": "flutter_app/test/widget_test.dart",
+        "test": "speech, emergency and progress screens fit 320px",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following assertion was thrown running a test:\nThe finder \"Found 0 widgets with widget matching predicate: []\" (used in a call to \"tap()\") could\nnot find any matching widgets."
+      },
+      {
+        "file": "flutter_app/test/unified_ui_test.dart",
+        "test": "Home scroll survives tab changes and stored learning progress is preserved",
+        "firstException": "══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════\nThe following StateError was thrown running a test:\nBad state: No element"
+      }
+    ]
+  },
+  "deviceFlows": [
+    {
+      "flow": "Startup, five tabs, Back, home bookmark resume",
+      "status": "PASS"
+    },
+    {
+      "flow": "Learning category previous/next and horizontal swipe",
+      "status": "PASS"
+    },
+    {
+      "flow": "Vocabulary search, zero-result guidance, word details",
+      "status": "PASS"
+    },
+    {
+      "flow": "Sign list, detail, exact sign learning route, four reading steps",
+      "status": "PASS"
+    },
+    {
+      "flow": "Romanization, speech-speed setting and reduced-motion setting toggles restored",
+      "status": "PASS"
+    },
+    {
+      "flow": "Six display-language setting screens and original Korean restored",
+      "status": "PASS"
+    },
+    {
+      "flow": "Stage, collection, review, voice-practice screen, saved phrases and history entry screens",
+      "status": "PASS"
+    },
+    {
+      "flow": "Emergency and reset confirmations cancelled without dialing or reset",
+      "status": "PASS"
+    },
+    {
+      "flow": "Privacy, About, camera coming-soon and alternative routes",
+      "status": "PASS"
+    },
+    {
+      "flow": "Keyboard text entry/send access at normal and 320dp / font 2.0; landscape scrolling",
+      "status": "PASS",
+      "limit": "Model label initially clipped at small size; scrolling exposes it. Landscape start is below initial viewport."
+    },
+    {
+      "flow": "Quiz answers, learning marks, review completion and actual data reset on real user data",
+      "status": "NOT RUN"
+    },
+    {
+      "flow": "Actual voice STT/TTS and TalkBack spoken output",
+      "status": "NOT RUN"
+    },
+    {
+      "flow": "Fresh-device install, release build and iOS",
+      "status": "NOT RUN"
+    }
+  ],
+  "hyC": {
+    "status": "PASS",
+    "evidenceReuse": "Same-date preceding real-device QA on the identical installed APK",
+    "evidenceFile": "flutter_app/docs/HY_C_DEVICE_QA_2026-11-04.json",
+    "newInferenceRequestsInThisReview": 0,
+    "results": [
+      {
+        "case": "en-ko",
+        "latencyMs": 3819.963
+      },
+      {
+        "case": "ko-en",
+        "latencyMs": 950.336
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "QA-01",
+      "priority": "P1",
+      "finding": "Full regression suite has 68 failures; replaced navigation finders and 3 pending-timer assertions require resolution."
+    },
+    {
+      "id": "QA-02",
+      "priority": "P1",
+      "finding": "APK alone does not provision HY-C on a new device; current phone was provisioned separately.",
+      "conditionalOn": "Distributing APK to another device rather than demonstrating the current phone"
+    },
+    {
+      "id": "UX-01",
+      "priority": "P2",
+      "finding": "Main vocabulary tab searches static catalog; saved translations are only exposed through a separate Settings practice screen."
+    },
+    {
+      "id": "UX-02",
+      "priority": "P2",
+      "finding": "SavedPhrase has no engine metadata, but old saved entries receive unconditional HY-C credit."
+    },
+    {
+      "id": "UX-03",
+      "priority": "P2",
+      "finding": "HY-C label initially extends below the viewport at 320dp / font 2.0 / keyboard open; scrolling remains possible."
+    },
+    {
+      "id": "UX-04",
+      "priority": "P2",
+      "finding": "Landscape learning scenery pushes the primary Start action well below the initial viewport."
+    },
+    {
+      "id": "UX-05",
+      "priority": "P2",
+      "finding": "Some Korean accessibility labels remain English; speech-speed buttons omit selected state."
+    },
+    {
+      "id": "UX-06",
+      "priority": "P2",
+      "finding": "Saved-phrase legacy page has dense text directly on scenery; secondary headers and draft privacy copy are inconsistent with final main screens."
+    }
+  ],
+  "contrastTokenPairs": [
+    {
+      "pair": "ink/paper",
+      "ratio": 13.03
+    },
+    {
+      "pair": "muted/paper",
+      "ratio": 5.79
+    },
+    {
+      "pair": "primary/paper",
+      "ratio": 6.35
+    },
+    {
+      "pair": "muted/cream",
+      "ratio": 5.54
+    }
+  ],
+  "dataPreservation": {
+    "preferencesByteIdenticalBeforeAndAfter": true,
+    "preferenceEntryCount": 7,
+    "qaBookmarkChangeRestored": true,
+    "originalDeviceSettingsRestored": true,
+    "existingTrackedDiffAndUntrackedStatusPreserved": true
+  },
+  "runtimeLogObservation": {
+    "matchedAppCrashOrFlutterExceptionLines": 0,
+    "patterns": []
+  },
+  "limitations": [
+    "One approved Android phone and a debug APK only.",
+    "No microphone, actual speech playback, TalkBack output, real call, reset or real-user quiz answers performed.",
+    "No frame-rate, battery, long-duration or complete translation-quality measurement.",
+    "Color-token measurements do not certify every translucent or image-backed surface.",
+    "Raw preference XML, user phrase screenshots and device logs stay local and are not included."
+  ]
+}
