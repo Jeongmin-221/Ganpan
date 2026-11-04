@@ -299,6 +299,45 @@ void main() {
   );
 
   testWidgets(
+    'saved shortcut keeps the home route when its snackbar survives translator exit',
+    (t) async {
+      final store = LearningStore(await SharedPreferences.getInstance());
+      await t.pumpWidget(GanpanApp(store: store));
+      await t.pumpAndSettle();
+      for (final leaveFirst in [false, true]) {
+        await tapVisible(t, mainTab(2));
+        await tapVisible(t, find.byKey(const ValueKey('home-interpreter')));
+        final translator = find.byType(ReferenceTranslator);
+        final openSaved = t
+            .widget<ReferenceTranslator>(translator)
+            .onShowSaved!;
+        ScaffoldMessenger.of(t.element(translator)).showSnackBar(
+          SnackBar(
+            content: const Text('Saved QA phrase'),
+            action: SnackBarAction(
+              label: 'View saved QA',
+              onPressed: openSaved,
+            ),
+          ),
+        );
+        await t.pumpAndSettle();
+        if (leaveFirst) {
+          await t.binding.handlePopRoute();
+          await t.pumpAndSettle();
+        }
+        await tapVisible(t, find.text('View saved QA'));
+        expect(mainTab(2), findsOneWidget);
+        expect(selectedMainTab(t), 1);
+        expect(find.byKey(const ValueKey('words-saved')), findsOneWidget);
+        expect(t.takeException(), isNull);
+      }
+      await t.pumpWidget(const SizedBox());
+      await t.pumpAndSettle();
+      store.dispose();
+    },
+  );
+
+  testWidgets(
     'leaving translator cancels its operation and late completion stays off the next route',
     (t) async {
       final prefs = await SharedPreferences.getInstance();

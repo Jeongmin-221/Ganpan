@@ -101,7 +101,10 @@ class _ReferenceHomeState extends State<ReferenceHome>
       voice: widget.voice,
       onShowSaved: () {
         if (!mounted) return;
-        Navigator.pop(context);
+        // Snackbars can outlive the translator route after Back is pressed.
+        final home = ModalRoute.of(context);
+        Navigator.of(context)
+            .popUntil((route) => route == home || route.isFirst);
         setState(() {
           tab = 1;
           savedRequest++;
