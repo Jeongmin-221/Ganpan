@@ -1,3 +1,7 @@
+import 'package:ganpan/reference/reference_home.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -447,23 +451,22 @@ void main() {
     await s.mark('coffee', 'known');
     await t.pumpWidget(GanpanApp(store: s));
     await t.pumpAndSettle();
-    await t.tap(find.byType(NavigationDestination).at(1));
+    await t.tap(mainTab(1));
     await t.pumpAndSettle();
-    await t.tap(find.byKey(const ValueKey('vocabulary-category-cafe')));
+    await tapVisible(t, find.byKey(const ValueKey('vocabulary-category-cafe')));
     await t.pumpAndSettle();
-    await t.ensureVisible(find.byTooltip('Listen to 커피'));
-    await t.tap(find.byTooltip('Listen to 커피'));
+    await tapVisible(t, find.byKey(const ValueKey('word-audio-coffee')));
     await t.pumpAndSettle();
-    expect(find.byTooltip('Stop Korean audio'), findsOneWidget);
+    final sharedVoice = t
+        .widget<ReferenceHome>(find.byType(ReferenceHome))
+        .voice;
+    expect(sharedVoice.speaking, isTrue);
+    expect(sharedVoice.activeText, '커피');
     final stops = getCalls('stop').length;
-    await t.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Learn',
-      ),
-    );
+    await t.tap(namedMainTab('Learn'));
     await t.pumpAndSettle();
     expect(getCalls('stop').length, greaterThan(stops));
-    expect(find.byTooltip('Stop Korean audio'), findsNothing);
+    expect(sharedVoice.speaking, isFalse);
   });
   testWidgets(
     'pronunciation page plays target then stops TTS before microphone without claiming accuracy',

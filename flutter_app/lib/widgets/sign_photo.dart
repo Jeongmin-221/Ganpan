@@ -2,6 +2,7 @@ import '../l10n/ui_messages.dart';
 import '../l10n/localization.dart';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../content.dart';
 import '../data/signs.dart';
@@ -46,6 +47,7 @@ class SignPhoto extends StatelessWidget {
         ? candidate
         : null;
     final description = ui(context, 'AI sign example. Korean text: ${card.ko}');
+    final vector = card.image?.endsWith('.svg') == true;
     return SizedBox(
       height: height,
       width: double.infinity,
@@ -55,6 +57,16 @@ class SignPhoto extends StatelessWidget {
           const ColoredBox(color: Color(0xffe4ebf2)),
           if (card.image == null || card.image!.isEmpty)
             fallback()
+          else if (vector)
+            SvgPicture.asset(
+              card.image!,
+              fit: fit,
+              semanticsLabel: ui(
+                context,
+                'Practice sign. Korean text: ${card.ko}',
+              ),
+              errorBuilder: (_, error, stack) => fallback(),
+            )
           else
             Image.asset(
               card.image!,
@@ -104,11 +116,11 @@ class SignPhoto extends StatelessWidget {
                   color: const Color(0xbb17324d),
                   borderRadius: BorderRadius.circular(6),
                 ),
-                child: const Padding(
+                child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 7, vertical: 4),
                   child: LText(
-                    UiMessages.m564,
-                    style: TextStyle(
+                    vector ? UiMessages.sOriginalArt : UiMessages.m564,
+                    style: const TextStyle(
                       color: Colors.white,
                       fontSize: 9,
                       letterSpacing: .8,

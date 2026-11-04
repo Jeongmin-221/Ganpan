@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 
 import '../data/travel_catalog.dart';
@@ -15,6 +13,8 @@ import '../widgets/sign_photo.dart';
 import '../widgets/travel_content.dart';
 import '../reading/reading_position.dart';
 import 'category_explorers.dart';
+import '../reference/reference_lesson.dart';
+import '../reference/reference_widgets.dart';
 
 enum ContentArea {
   learn('Learn', 'Choose a situation. Read, listen and understand.'),
@@ -415,6 +415,8 @@ class SignDetailPage extends StatelessWidget {
   }
 }
 
+/// Preserved entry point for legacy category routes. The actual reader is the
+/// same three-phase view used by the main tabs, so bookmarks have one meaning.
 class CategoryLessonPage extends StatefulWidget {
   final String categoryId;
   final String? initialSignId;
@@ -438,284 +440,35 @@ class CategoryLessonPage extends StatefulWidget {
 }
 
 class _CategoryLessonState extends State<CategoryLessonPage> {
-  int step = 0;
-  final scroll = ScrollController();
-  final signAnchor = GlobalKey();
-  ReadingPositionStore? reading;
-  bool initializedReading = false;
-  String? activeSign;
-  TravelCatalog get data => widget.catalog ?? travelCatalog;
-  static const steps = ['Words', 'Signs', 'Sentences', 'Conversation'];
-  @override
-  void initState() {
-    super.initState();
-    step = widget.initialStep.clamp(0, 3);
-    activeSign = widget.initialSignId;
-    if (widget.initialSignId != null) {
-      step = 1;
-      if (widget.initialOffset == null) {
-        WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted && signAnchor.currentContext != null) {
-            Scrollable.ensureVisible(
-              signAnchor.currentContext!,
-              alignment: .05,
-              duration: Duration.zero,
-            );
-          }
-        });
-      }
-    }
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final next = ReadingScope.of(context);
-    if (!initializedReading || reading != next) {
-      initializedReading = true;
-      reading = next;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (!mounted) return;
-        final initialOffset = widget.initialOffset;
-        if (initialOffset != null && scroll.hasClients) {
-          scroll.jumpTo(
-            initialOffset.clamp(0, scroll.position.maxScrollExtent),
-          );
-        }
-        remember();
-      });
-    }
-  }
-
-  void remember() {
-    if (data.category(widget.categoryId) != null) {
-      unawaited(
-        reading?.record(
-          ReadingPosition(
-            widget.categoryId,
-            step,
-            signId: step == 1 ? activeSign : null,
-            offset: scroll.hasClients
-                ? scroll.offset.clamp(0, double.infinity)
-                : 0,
-          ),
-        ),
-      );
-    }
-  }
-
+  ReadingPositionStore? _ownedReading;
   @override
   void dispose() {
-    scroll.dispose();
+    _ownedReading?.dispose();
     super.dispose();
-  }
-
-  void selectStep(int value) {
-    widget.voice.stop();
-    setState(() => step = value);
-    activeSign = null;
-    if (scroll.hasClients) scroll.jumpTo(0);
-    remember();
   }
 
   @override
   Widget build(BuildContext context) {
+    final data = widget.catalog ?? travelCatalog;
     final category = data.category(widget.categoryId);
-    final words = data.wordsFor(widget.categoryId);
-    final signs = data.signsFor(widget.categoryId);
-    final sentences = data.sentencesFor(widget.categoryId);
-    final dialogues = data.dialoguesFor(widget.categoryId);
-    return TravelPageFrame(
-      title: category == null
-          ? 'Content unavailable'
-          : categoryName(context, category),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-            child: Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              children: [
-                for (var i = 0; i < steps.length; i++)
-                  ChoiceChip(
-                    key: ValueKey('lesson-step-$i'),
-                    selected: step == i,
-                    label: Text('${i + 1} · ${ui(context, steps[i])}'),
-                    onSelected: (_) => selectStep(i),
-                  ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: NotificationListener<ScrollEndNotification>(
-              onNotification: (_) {
-                remember();
-                return false;
-              },
-              child: SingleChildScrollView(
-                controller: scroll,
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (category == null)
-                      const TravelEmpty('This category could not be found.')
-                    else ...[
-                      Text(
-                        uiKey(context, 'tStep', args: ['${step + 1}']),
-                        style: Theme.of(context).textTheme.labelLarge,
-                      ),
-                      LText(
-                        steps[step],
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      if (step == 0) ...[
-                        if (words.isEmpty)
-                          const TravelEmpty('No words in this category yet.'),
-                        for (final word in words) ...[
-                          ReadableWord(
-                            key: ValueKey('lesson-${word.id}'),
-                            word: word,
-                            store: widget.store,
-                            voice: widget.voice,
-                          ),
-                          const Divider(height: 1),
-                        ],
-                      ],
-                      if (step == 1) ...[
-                        if (widget.initialSignId != null &&
-                            data.sign(
-                                  widget.categoryId,
-                                  widget.initialSignId!,
-                                ) ==
-                                null)
-                          const TravelEmpty(
-                            'This sign is not available in this category.',
-                          ),
-                        if (signs.isEmpty)
-                          const TravelEmpty(
-                            'No sign images in this category yet. You can still explore its words and sentences.',
-                          ),
-                        for (final sign in signs)
-                          Padding(
-                            key: sign.id == widget.initialSignId
-                                ? signAnchor
-                                : ValueKey('lesson-${sign.id}'),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                SignPhoto(card: sign, height: 220),
-                                ReadableWord(
-                                  word: sign,
-                                  store: widget.store,
-                                  voice: widget.voice,
-                                ),
-                                Text(
-                                  contentText(
-                                    context,
-                                    sign.id,
-                                    'note',
-                                    sign.note,
-                                  ),
-                                ),
-                                const Divider(height: 24),
-                              ],
-                            ),
-                          ),
-                      ],
-                      if (step == 2) ...[
-                        if (sentences.isEmpty)
-                          const TravelEmpty(
-                            'No sentences in this category yet.',
-                          ),
-                        for (final sentence in sentences) ...[
-                          ReadableWord(
-                            word: sentence,
-                            store: widget.store,
-                            voice: widget.voice,
-                            sentence: true,
-                          ),
-                          const Divider(height: 1),
-                        ],
-                      ],
-                      if (step == 3) ...[
-                        const SizedBox(height: 12),
-                        const LText('Learning example dialogue'),
-                        if (dialogues.isEmpty)
-                          const TravelEmpty(
-                            'No conversations in this category yet.',
-                          ),
-                        for (final dialogue in dialogues) ...[
-                          CozySection(
-                            contentText(
-                              context,
-                              dialogue.id,
-                              'title',
-                              dialogue.title,
-                            ),
-                          ),
-                          for (final line in dialogue.lines)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: CozySurface(
-                                tint: line.speaker == 'Traveler'
-                                    ? CozyColors.sky
-                                    : CozyColors.mint,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    LText(
-                                      line.speaker,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelLarge,
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      data.lineText(line),
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium,
-                                    ),
-                                    Text(dialogueMeaning(context, line, data)),
-                                    Align(
-                                      alignment: Alignment.centerLeft,
-                                      child: KoreanAudioButton(
-                                        voice: widget.voice,
-                                        text: data.lineText(line),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                        ],
-                      ],
-                      AudioNotice(voice: widget.voice),
-                      const SizedBox(height: 12),
-                      if (step < 3)
-                        FilledButton(
-                          key: const ValueKey('lesson-next'),
-                          onPressed: () => selectStep(step + 1),
-                          child: LText(steps[step + 1]),
-                        ),
-                      if (step > 0)
-                        TextButton(
-                          onPressed: () => selectStep(step - 1),
-                          child: const LText('Previous step'),
-                        ),
-                    ],
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
+    if (category == null) {
+      return const RPage(
+        title: 'Learn',
+        child: Center(child: Text('No topic available.')),
+      );
+    }
+    final reading =
+        ReadingScope.of(context) ??
+        (_ownedReading ??= ReadingPositionStore(widget.store.prefs));
+    return ReferenceLesson(
+      category: category,
+      store: widget.store,
+      voice: widget.voice,
+      reading: reading,
+      catalog: data,
+      initialSignId: widget.initialSignId,
+      initialStep: widget.initialStep,
+      initialOffset: widget.initialOffset ?? 0,
     );
   }
 }

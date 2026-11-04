@@ -3585,6 +3585,11 @@
     "description": "Machine translation may contain mistakes.",
     "placeholders": {}
   },
+  "cAiTranslation": "AI translation",
+  "@cAiTranslation": {
+    "description": "AI translation",
+    "placeholders": {}
+  },
   "tVocabulary": "Vocabulary",
   "@tVocabulary": {
     "description": "Vocabulary",
@@ -4540,6 +4545,343 @@
       }
     }
   },
+  "hyDevice": "HY-C · On device",
+  "@hyDevice": {
+    "description": "HY-C · On device",
+    "placeholders": {}
+  },
+  "hyTitle": "HY-C · On-device translation",
+  "@hyTitle": {
+    "description": "HY-C · On-device translation",
+    "placeholders": {}
+  },
+  "hyChecking": "Checking the existing HY-C model…",
+  "@hyChecking": {
+    "description": "Checking the existing HY-C model…",
+    "placeholders": {}
+  },
+  "hyLoading": "Loading HY-C on this device…",
+  "@hyLoading": {
+    "description": "Loading HY-C on this device…",
+    "placeholders": {}
+  },
+  "hyTranslating": "Translating on this device with HY-C…",
+  "@hyTranslating": {
+    "description": "Translating on this device with HY-C…",
+    "placeholders": {}
+  },
+  "hyUnsupported": "Translation unavailable — HY-C requires the ARM64 Android app.",
+  "@hyUnsupported": {
+    "description": "Translation unavailable — HY-C requires the ARM64 Android app.",
+    "placeholders": {}
+  },
+  "hyLanguages": "HY-C supports Korean and English only.",
+  "@hyLanguages": {
+    "description": "HY-C supports Korean and English only.",
+    "placeholders": {}
+  },
+  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+  "@hyMissing": {
+    "description": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+    "placeholders": {}
+  },
+  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+  "@hyInvalid": {
+    "description": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+    "placeholders": {}
+  },
+  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+  "@hyLoadFailed": {
+    "description": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+    "placeholders": {}
+  },
+  "hyTimeout": "On-device translation timed out. Your original message is kept.",
+  "@hyTimeout": {
+    "description": "On-device translation timed out. Your original message is kept.",
+    "placeholders": {}
+  },
+  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
+  "@hyBusy": {
+    "description": "HY-C is finishing the previous operation. Please wait and retry.",
+    "placeholders": {}
+  },
+  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+  "@hyFailed": {
+    "description": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+    "placeholders": {}
+  },
+  "hyCancelled": "On-device translation cancelled. Your original message is kept.",
+  "@hyCancelled": {
+    "description": "On-device translation cancelled. Your original message is kept.",
+    "placeholders": {}
+  },
+  "hyRequired": "HY-C requires an ARM64 Android device.",
+  "@hyRequired": {
+    "description": "HY-C requires an ARM64 Android device.",
+    "placeholders": {}
+  },
+  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
+  "@hyFound": {
+    "description": "Existing model found. Its SHA-256 is checked before loading.",
+    "placeholders": {}
+  },
+  "hySelectMissing": "Model missing. Select the existing local GGUF file to use HY-C.",
+  "@hySelectMissing": {
+    "description": "Model missing. Select the existing local GGUF file to use HY-C.",
+    "placeholders": {}
+  },
+  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+  "@hyLocalOnly": {
+    "description": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+    "placeholders": {}
+  },
+  "hyImporting": "Checking or copying the existing model…",
+  "@hyImporting": {
+    "description": "Checking or copying the existing model…",
+    "placeholders": {}
+  },
+  "hySelect": "Select existing GGUF file",
+  "@hySelect": {
+    "description": "Select existing GGUF file",
+    "placeholders": {}
+  },
+  "hyConfirm": "Confirm terminology meanings (optional)",
+  "@hyConfirm": {
+    "description": "Confirm terminology meanings (optional)",
+    "placeholders": {}
+  },
+  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+  "@hyMeaningHelp": {
+    "description": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+    "placeholders": {}
+  },
+  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+  "@hyReview": {
+    "description": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+    "placeholders": {}
+  },
+  "hyHashError": "The file size or SHA-256 does not match the verified HY-C model.",
+  "@hyHashError": {
+    "description": "The file size or SHA-256 does not match the verified HY-C model.",
+    "placeholders": {}
+  },
+  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+  "@hyStorageError": {
+    "description": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+    "placeholders": {}
+  },
+  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
+  "@hyOperationBusy": {
+    "description": "A local model operation is still finishing. Please wait.",
+    "placeholders": {}
+  },
+  "hyImportError": "Could not import the local model. Your previous model is kept.",
+  "@hyImportError": {
+    "description": "Could not import the local model. Your previous model is kept.",
+    "placeholders": {}
+  },
+  "hyCheckError": "Could not check the local model.",
+  "@hyCheckError": {
+    "description": "Could not check the local model.",
+    "placeholders": {}
+  },
+  "hyImportFailed": "Could not import the local model.",
+  "@hyImportFailed": {
+    "description": "Could not import the local model.",
+    "placeholders": {}
+  },
+  "hyClose": "Close",
+  "@hyClose": {
+    "description": "Close",
+    "placeholders": {}
+  },
+  "sPhaseConversation": "Conversation",
+  "@sPhaseConversation": {
+    "description": "Conversation",
+    "placeholders": {}
+  },
+  "sGoWords": "Go to Words",
+  "@sGoWords": {
+    "description": "Go to Words",
+    "placeholders": {}
+  },
+  "sGoConversation": "Go to Conversation",
+  "@sGoConversation": {
+    "description": "Go to Conversation",
+    "placeholders": {}
+  },
+  "sKeyExpressions": "Key expressions",
+  "@sKeyExpressions": {
+    "description": "Key expressions",
+    "placeholders": {}
+  },
+  "sSituations": "Situational conversations",
+  "@sSituations": {
+    "description": "Situational conversations",
+    "placeholders": {}
+  },
+  "sFromSign": "From this sign: {p0}",
+  "@sFromSign": {
+    "description": "From this sign: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sStudyWords": "Study words",
+  "@sStudyWords": {
+    "description": "Study words",
+    "placeholders": {}
+  },
+  "sSavedTranslations": "Saved translations",
+  "@sSavedTranslations": {
+    "description": "Saved translations",
+    "placeholders": {}
+  },
+  "sSavedEmpty": "No saved translations yet.",
+  "@sSavedEmpty": {
+    "description": "No saved translations yet.",
+    "placeholders": {}
+  },
+  "sSaveHint": "Save a translation to find it here.",
+  "@sSaveHint": {
+    "description": "Save a translation to find it here.",
+    "placeholders": {}
+  },
+  "sOpenSaved": "View saved translations",
+  "@sOpenSaved": {
+    "description": "View saved translations",
+    "placeholders": {}
+  },
+  "sUnknownSource": "Translation source unknown",
+  "@sUnknownSource": {
+    "description": "Translation source unknown",
+    "placeholders": {}
+  },
+  "sEngineSource": "Translation engine: {p0}",
+  "@sEngineSource": {
+    "description": "Translation engine: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sDeviceSource": "Generated on this device",
+  "@sDeviceSource": {
+    "description": "Generated on this device",
+    "placeholders": {}
+  },
+  "sRemoteSource": "Server translation",
+  "@sRemoteSource": {
+    "description": "Server translation",
+    "placeholders": {}
+  },
+  "sOfflineReady": "Offline translation ready",
+  "@sOfflineReady": {
+    "description": "Offline translation ready",
+    "placeholders": {}
+  },
+  "sPrepareModel": "Prepare translation model",
+  "@sPrepareModel": {
+    "description": "Prepare translation model",
+    "placeholders": {}
+  },
+  "sModelNeeded": "Select an existing GGUF file before translating.",
+  "@sModelNeeded": {
+    "description": "Select an existing GGUF file before translating.",
+    "placeholders": {}
+  },
+  "sModelChecking": "Checking translation model…",
+  "@sModelChecking": {
+    "description": "Checking translation model…",
+    "placeholders": {}
+  },
+  "sModelFileSeparate": "The APK does not include the model. Transfer the matching GGUF file separately.",
+  "@sModelFileSeparate": {
+    "description": "The APK does not include the model. Transfer the matching GGUF file separately.",
+    "placeholders": {}
+  },
+  "sOriginalArt": "Original practice illustration",
+  "@sOriginalArt": {
+    "description": "Original practice illustration",
+    "placeholders": {}
+  },
+  "sPracticeSignAx": "Practice sign. Korean text: {p0}",
+  "@sPracticeSignAx": {
+    "description": "Practice sign. Korean text: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "sPharmacist": "Pharmacist",
+  "@sPharmacist": {
+    "description": "Pharmacist",
+    "placeholders": {}
+  },
+  "sSwapLanguages": "Swap languages",
+  "@sSwapLanguages": {
+    "description": "Swap languages",
+    "placeholders": {}
+  },
+  "sPlayTranslation": "Play translation",
+  "@sPlayTranslation": {
+    "description": "Play translation",
+    "placeholders": {}
+  },
+  "sSavePhrase": "Save phrase",
+  "@sSavePhrase": {
+    "description": "Save phrase",
+    "placeholders": {}
+  },
+  "sCloseEmergency": "Close emergency help",
+  "@sCloseEmergency": {
+    "description": "Close emergency help",
+    "placeholders": {}
+  },
+  "sPlayPhrase": "Play phrase",
+  "@sPlayPhrase": {
+    "description": "Play phrase",
+    "placeholders": {}
+  },
+  "sSosAx": "SOS — emergency help",
+  "@sSosAx": {
+    "description": "SOS — emergency help",
+    "placeholders": {}
+  },
+  "sTranslateText": "Translate text",
+  "@sTranslateText": {
+    "description": "Translate text",
+    "placeholders": {}
+  },
+  "sReadComplete": "Reading complete",
+  "@sReadComplete": {
+    "description": "Reading complete",
+    "placeholders": {}
+  },
+  "sFinishReading": "Finish lesson",
+  "@sFinishReading": {
+    "description": "Finish lesson",
+    "placeholders": {}
+  },
+  "sFinishReadingHint": "Save this lesson as read and return.",
+  "@sFinishReadingHint": {
+    "description": "Save this lesson as read and return.",
+    "placeholders": {}
+  },
+  "sPrivacyCurrent": "Privacy on this device",
+  "@sPrivacyCurrent": {
+    "description": "Privacy on this device",
+    "placeholders": {}
+  },
+  "sPrivacyIntro": "Your study records and settings are stored on this device. Speech services may need a network connection.",
+  "@sPrivacyIntro": {
+    "description": "Your study records and settings are stored on this device. Speech services may need a network connection.",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",
@@ -5195,154 +5537,1029 @@
     "description": "Yes, that is fine.",
     "placeholders": {}
   },
-  "hySelect": "Select existing GGUF file",
-  "@hyBusy": {
-    "description": "HY-C is finishing the previous operation. Please wait and retry.",
+  "content_vocab_rice_meaning": "Rice",
+  "@content_vocab_rice_meaning": {
+    "description": "Rice",
     "placeholders": {}
   },
-  "hyHashError": "The file size or SHA-256 does not match the verified HY-C model.",
-  "@hyRequired": {
-    "description": "HY-C requires an ARM64 Android device.",
+  "content_vocab_side_dish_meaning": "Side dish",
+  "@content_vocab_side_dish_meaning": {
+    "description": "Side dish",
     "placeholders": {}
   },
-  "hyImporting": "Checking or copying the existing model…",
-  "hyTitle": "HY-C · On-device translation",
-  "hyDevice": "HY-C · On device",
-  "hyLoading": "Loading HY-C on this device…",
-  "@hyFound": {
-    "description": "Existing model found. Its SHA-256 is checked before loading.",
+  "content_vocab_spoon_meaning": "Spoon",
+  "@content_vocab_spoon_meaning": {
+    "description": "Spoon",
     "placeholders": {}
   },
-  "hyConfirm": "Confirm terminology meanings (optional)",
-  "@hyCheckError": {
-    "description": "Could not check the local model.",
+  "content_vocab_chopsticks_meaning": "Chopsticks",
+  "@content_vocab_chopsticks_meaning": {
+    "description": "Chopsticks",
     "placeholders": {}
   },
-  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
-  "@hyChecking": {
-    "description": "Checking the existing HY-C model…",
+  "content_vocab_table_meaning": "Table",
+  "@content_vocab_table_meaning": {
+    "description": "Table",
     "placeholders": {}
   },
-  "@hyConfirm": {
-    "description": "Confirm terminology meanings (optional)",
+  "content_vocab_serving_meaning": "Serving for one person",
+  "@content_vocab_serving_meaning": {
+    "description": "Serving for one person",
     "placeholders": {}
   },
-  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
-  "@hyDevice": {
-    "description": "HY-C · On device",
+  "content_vocab_allergy_meaning": "Allergy",
+  "@content_vocab_allergy_meaning": {
+    "description": "Allergy",
     "placeholders": {}
   },
-  "@hyOperationBusy": {
-    "description": "A local model operation is still finishing. Please wait.",
+  "content_vocab_spicy_meaning": "To be spicy",
+  "@content_vocab_spicy_meaning": {
+    "description": "To be spicy",
     "placeholders": {}
   },
-  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
-  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
-  "hyRequired": "HY-C requires an ARM64 Android device.",
-  "@hyTitle": {
-    "description": "HY-C · On-device translation",
+  "content_vocab_tea_meaning": "Tea",
+  "@content_vocab_tea_meaning": {
+    "description": "Tea",
     "placeholders": {}
   },
-  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
-  "@hyInvalid": {
-    "description": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+  "content_vocab_latte_meaning": "Latte",
+  "@content_vocab_latte_meaning": {
+    "description": "Latte",
     "placeholders": {}
   },
-  "@hyImportFailed": {
-    "description": "Could not import the local model.",
+  "content_vocab_ice_meaning": "Ice",
+  "@content_vocab_ice_meaning": {
+    "description": "Ice",
     "placeholders": {}
   },
-  "@hyTimeout": {
-    "description": "On-device translation timed out. Your original message is kept.",
+  "content_vocab_hot_meaning": "To be hot",
+  "@content_vocab_hot_meaning": {
+    "description": "To be hot",
     "placeholders": {}
   },
-  "hyUnsupported": "Translation unavailable — HY-C requires the ARM64 Android app.",
-  "@hyLocalOnly": {
-    "description": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+  "content_vocab_cup_meaning": "Cup",
+  "@content_vocab_cup_meaning": {
+    "description": "Cup",
     "placeholders": {}
   },
-  "@hyFailed": {
-    "description": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+  "content_vocab_cup_size_meaning": "Size",
+  "@content_vocab_cup_size_meaning": {
+    "description": "Size",
     "placeholders": {}
   },
-  "@hyTranslating": {
-    "description": "Translating on this device with HY-C…",
+  "content_vocab_sugar_meaning": "Sugar",
+  "@content_vocab_sugar_meaning": {
+    "description": "Sugar",
     "placeholders": {}
   },
-  "@hyUnsupported": {
-    "description": "Translation unavailable — HY-C requires the ARM64 Android app.",
+  "content_vocab_milk_meaning": "Milk",
+  "@content_vocab_milk_meaning": {
+    "description": "Milk",
     "placeholders": {}
   },
-  "@hyStorageError": {
-    "description": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+  "content_vocab_straw_meaning": "Straw",
+  "@content_vocab_straw_meaning": {
+    "description": "Straw",
     "placeholders": {}
   },
-  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
-  "hyTimeout": "On-device translation timed out. Your original message is kept.",
-  "@hyLanguages": {
-    "description": "HY-C supports Korean and English only.",
+  "content_vocab_bus_meaning": "Bus",
+  "@content_vocab_bus_meaning": {
+    "description": "Bus",
     "placeholders": {}
   },
-  "hyImportError": "Could not import the local model. Your previous model is kept.",
-  "hyCheckError": "Could not check the local model.",
-  "@hyImportError": {
-    "description": "Could not import the local model. Your previous model is kept.",
+  "content_vocab_station_meaning": "Station",
+  "@content_vocab_station_meaning": {
+    "description": "Station",
     "placeholders": {}
   },
-  "@hyHashError": {
-    "description": "The file size or SHA-256 does not match the verified HY-C model.",
+  "content_vocab_platform_meaning": "Platform",
+  "@content_vocab_platform_meaning": {
+    "description": "Platform",
     "placeholders": {}
   },
-  "hyLanguages": "HY-C supports Korean and English only.",
-  "@hyReview": {
-    "description": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+  "content_vocab_transfer_meaning": "Transfer",
+  "@content_vocab_transfer_meaning": {
+    "description": "Transfer",
     "placeholders": {}
   },
-  "hyChecking": "Checking the existing HY-C model…",
-  "hyTranslating": "Translating on this device with HY-C…",
-  "@hyMissing": {
-    "description": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+  "content_vocab_transport_card_meaning": "Transport card",
+  "@content_vocab_transport_card_meaning": {
+    "description": "Transport card",
     "placeholders": {}
   },
-  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
-  "hyCancelled": "On-device translation cancelled. Your original message is kept.",
-  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
-  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
-  "@hyImporting": {
-    "description": "Checking or copying the existing model…",
+  "content_vocab_fare_meaning": "Fare",
+  "@content_vocab_fare_meaning": {
+    "description": "Fare",
     "placeholders": {}
   },
-  "hyImportFailed": "Could not import the local model.",
-  "hyClose": "Close",
-  "@hySelect": {
-    "description": "Select existing GGUF file",
+  "content_vocab_destination_meaning": "Destination",
+  "@content_vocab_destination_meaning": {
+    "description": "Destination",
     "placeholders": {}
   },
-  "hySelectMissing": "Model missing. Select the existing local GGUF file to use HY-C.",
-  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
-  "@hyClose": {
-    "description": "Close",
+  "content_vocab_route_meaning": "Route",
+  "@content_vocab_route_meaning": {
+    "description": "Route",
     "placeholders": {}
   },
-  "@hyCancelled": {
-    "description": "On-device translation cancelled. Your original message is kept.",
+  "content_vocab_first_train_meaning": "First service",
+  "@content_vocab_first_train_meaning": {
+    "description": "First service",
     "placeholders": {}
   },
-  "@hyLoadFailed": {
-    "description": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+  "content_vocab_last_train_meaning": "Last service",
+  "@content_vocab_last_train_meaning": {
+    "description": "Last service",
     "placeholders": {}
   },
-  "@hyMeaningHelp": {
-    "description": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+  "content_vocab_top_up_meaning": "Top-up",
+  "@content_vocab_top_up_meaning": {
+    "description": "Top-up",
     "placeholders": {}
   },
-  "@hyLoading": {
-    "description": "Loading HY-C on this device…",
+  "content_vocab_discount_meaning": "Discount",
+  "@content_vocab_discount_meaning": {
+    "description": "Discount",
     "placeholders": {}
   },
-  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
-  "@hySelectMissing": {
-    "description": "Model missing. Select the existing local GGUF file to use HY-C.",
+  "content_vocab_receipt_meaning": "Receipt",
+  "@content_vocab_receipt_meaning": {
+    "description": "Receipt",
+    "placeholders": {}
+  },
+  "content_vocab_exchange_meaning": "Exchange",
+  "@content_vocab_exchange_meaning": {
+    "description": "Exchange",
+    "placeholders": {}
+  },
+  "content_vocab_refund_meaning": "Refund",
+  "@content_vocab_refund_meaning": {
+    "description": "Refund",
+    "placeholders": {}
+  },
+  "content_vocab_cash_meaning": "Cash",
+  "@content_vocab_cash_meaning": {
+    "description": "Cash",
+    "placeholders": {}
+  },
+  "content_vocab_shopping_bag_meaning": "Bag",
+  "@content_vocab_shopping_bag_meaning": {
+    "description": "Bag",
+    "placeholders": {}
+  },
+  "content_vocab_clothing_size_meaning": "Clothing size",
+  "@content_vocab_clothing_size_meaning": {
+    "description": "Clothing size",
+    "placeholders": {}
+  },
+  "content_vocab_medicine_meaning": "Medicine",
+  "@content_vocab_medicine_meaning": {
+    "description": "Medicine",
+    "placeholders": {}
+  },
+  "content_vocab_prescription_meaning": "Prescription",
+  "@content_vocab_prescription_meaning": {
+    "description": "Prescription",
+    "placeholders": {}
+  },
+  "content_vocab_cold_meaning": "A cold",
+  "@content_vocab_cold_meaning": {
+    "description": "A cold",
+    "placeholders": {}
+  },
+  "content_vocab_headache_meaning": "Headache",
+  "@content_vocab_headache_meaning": {
+    "description": "Headache",
+    "placeholders": {}
+  },
+  "content_vocab_pharmacist_meaning": "Pharmacist",
+  "@content_vocab_pharmacist_meaning": {
+    "description": "Pharmacist",
+    "placeholders": {}
+  },
+  "content_vocab_hotel_meaning": "Hotel",
+  "@content_vocab_hotel_meaning": {
+    "description": "Hotel",
+    "placeholders": {}
+  },
+  "content_vocab_front_desk_meaning": "Front desk",
+  "@content_vocab_front_desk_meaning": {
+    "description": "Front desk",
+    "placeholders": {}
+  },
+  "content_vocab_check_in_meaning": "Check-in",
+  "@content_vocab_check_in_meaning": {
+    "description": "Check-in",
+    "placeholders": {}
+  },
+  "content_vocab_check_out_meaning": "Check-out",
+  "@content_vocab_check_out_meaning": {
+    "description": "Check-out",
+    "placeholders": {}
+  },
+  "content_vocab_floor_meaning": "Floor of a building",
+  "@content_vocab_floor_meaning": {
+    "description": "Floor of a building",
+    "placeholders": {}
+  },
+  "content_vocab_elevator_meaning": "Elevator",
+  "@content_vocab_elevator_meaning": {
+    "description": "Elevator",
+    "placeholders": {}
+  },
+  "content_vocab_towel_meaning": "Towel",
+  "@content_vocab_towel_meaning": {
+    "description": "Towel",
+    "placeholders": {}
+  },
+  "content_vocab_breakfast_meaning": "Breakfast",
+  "@content_vocab_breakfast_meaning": {
+    "description": "Breakfast",
+    "placeholders": {}
+  },
+  "content_vocab_wifi_meaning": "Wi-Fi",
+  "@content_vocab_wifi_meaning": {
+    "description": "Wi-Fi",
+    "placeholders": {}
+  },
+  "content_vocab_heating_meaning": "Heating",
+  "@content_vocab_heating_meaning": {
+    "description": "Heating",
+    "placeholders": {}
+  },
+  "content_vocab_air_conditioning_meaning": "Air conditioning",
+  "@content_vocab_air_conditioning_meaning": {
+    "description": "Air conditioning",
+    "placeholders": {}
+  },
+  "content_vocab_password_meaning": "Password",
+  "@content_vocab_password_meaning": {
+    "description": "Password",
+    "placeholders": {}
+  },
+  "content_vocab_left_meaning": "Left",
+  "@content_vocab_left_meaning": {
+    "description": "Left",
+    "placeholders": {}
+  },
+  "content_vocab_right_meaning": "Right",
+  "@content_vocab_right_meaning": {
+    "description": "Right",
+    "placeholders": {}
+  },
+  "content_vocab_straight_meaning": "Straight ahead",
+  "@content_vocab_straight_meaning": {
+    "description": "Straight ahead",
+    "placeholders": {}
+  },
+  "content_vocab_intersection_meaning": "Intersection",
+  "@content_vocab_intersection_meaning": {
+    "description": "Intersection",
+    "placeholders": {}
+  },
+  "content_vocab_crosswalk_meaning": "Crosswalk",
+  "@content_vocab_crosswalk_meaning": {
+    "description": "Crosswalk",
+    "placeholders": {}
+  },
+  "content_vocab_distance_meaning": "Distance",
+  "@content_vocab_distance_meaning": {
+    "description": "Distance",
+    "placeholders": {}
+  },
+  "content_vocab_nearby_meaning": "Nearby",
+  "@content_vocab_nearby_meaning": {
+    "description": "Nearby",
+    "placeholders": {}
+  },
+  "content_vocab_admission_meaning": "Admission fee",
+  "@content_vocab_admission_meaning": {
+    "description": "Admission fee",
+    "placeholders": {}
+  },
+  "content_vocab_opening_hours_meaning": "Opening hours",
+  "@content_vocab_opening_hours_meaning": {
+    "description": "Opening hours",
+    "placeholders": {}
+  },
+  "content_vocab_closed_day_meaning": "Closed day",
+  "@content_vocab_closed_day_meaning": {
+    "description": "Closed day",
+    "placeholders": {}
+  },
+  "content_vocab_ticket_office_meaning": "Ticket office",
+  "@content_vocab_ticket_office_meaning": {
+    "description": "Ticket office",
+    "placeholders": {}
+  },
+  "content_vocab_exhibition_meaning": "Exhibition",
+  "@content_vocab_exhibition_meaning": {
+    "description": "Exhibition",
+    "placeholders": {}
+  },
+  "content_vocab_guide_meaning": "Guide",
+  "@content_vocab_guide_meaning": {
+    "description": "Guide",
+    "placeholders": {}
+  },
+  "content_vocab_take_photo_meaning": "Taking photos",
+  "@content_vocab_take_photo_meaning": {
+    "description": "Taking photos",
+    "placeholders": {}
+  },
+  "content_vocab_flash_meaning": "Flash",
+  "@content_vocab_flash_meaning": {
+    "description": "Flash",
+    "placeholders": {}
+  },
+  "content_vocab_viewpoint_meaning": "Viewpoint",
+  "@content_vocab_viewpoint_meaning": {
+    "description": "Viewpoint",
+    "placeholders": {}
+  },
+  "content_vocab_park_meaning": "Park",
+  "@content_vocab_park_meaning": {
+    "description": "Park",
+    "placeholders": {}
+  },
+  "content_vocab_bench_meaning": "Bench",
+  "@content_vocab_bench_meaning": {
+    "description": "Bench",
+    "placeholders": {}
+  },
+  "content_vocab_information_meaning": "Information desk",
+  "@content_vocab_information_meaning": {
+    "description": "Information desk",
+    "placeholders": {}
+  },
+  "content_vocab_hospital_meaning": "Hospital",
+  "@content_vocab_hospital_meaning": {
+    "description": "Hospital",
+    "placeholders": {}
+  },
+  "content_vocab_police_meaning": "Police",
+  "@content_vocab_police_meaning": {
+    "description": "Police",
+    "placeholders": {}
+  },
+  "content_vocab_phone_meaning": "Phone",
+  "@content_vocab_phone_meaning": {
+    "description": "Phone",
+    "placeholders": {}
+  },
+  "content_vocab_address_meaning": "Address",
+  "@content_vocab_address_meaning": {
+    "description": "Address",
+    "placeholders": {}
+  },
+  "content_vocab_lost_item_meaning": "Lost item",
+  "@content_vocab_lost_item_meaning": {
+    "description": "Lost item",
+    "placeholders": {}
+  },
+  "content_vocab_help_desk_meaning": "Information / guidance",
+  "@content_vocab_help_desk_meaning": {
+    "description": "Information / guidance",
+    "placeholders": {}
+  },
+  "content_vocab_emergency_exit_meaning": "Emergency exit",
+  "@content_vocab_emergency_exit_meaning": {
+    "description": "Emergency exit",
+    "placeholders": {}
+  },
+  "content_vocab_belongings_meaning": "Belongings / item",
+  "@content_vocab_belongings_meaning": {
+    "description": "Belongings / item",
+    "placeholders": {}
+  },
+  "content_vocab_english_meaning": "English",
+  "@content_vocab_english_meaning": {
+    "description": "English",
+    "placeholders": {}
+  },
+  "content_vocab_korean_meaning": "Korean",
+  "@content_vocab_korean_meaning": {
+    "description": "Korean",
+    "placeholders": {}
+  },
+  "content_vocab_men_meaning": "Men / male",
+  "@content_vocab_men_meaning": {
+    "description": "Men / male",
+    "placeholders": {}
+  },
+  "content_vocab_women_meaning": "Women / female",
+  "@content_vocab_women_meaning": {
+    "description": "Women / female",
+    "placeholders": {}
+  },
+  "content_sign_restaurant_meaning": "Restaurant",
+  "@content_sign_restaurant_meaning": {
+    "description": "Restaurant",
+    "placeholders": {}
+  },
+  "content_sign_snack_shop_meaning": "Korean snack food",
+  "@content_sign_snack_shop_meaning": {
+    "description": "Korean snack food",
+    "placeholders": {}
+  },
+  "content_sign_dine_in_meaning": "Dine in",
+  "@content_sign_dine_in_meaning": {
+    "description": "Dine in",
+    "placeholders": {}
+  },
+  "content_sign_order_meaning": "Order here",
+  "@content_sign_order_meaning": {
+    "description": "Order here",
+    "placeholders": {}
+  },
+  "content_sign_self_service_meaning": "Self-service",
+  "@content_sign_self_service_meaning": {
+    "description": "Self-service",
+    "placeholders": {}
+  },
+  "content_sign_cafe_meaning": "Cafe",
+  "@content_sign_cafe_meaning": {
+    "description": "Cafe",
+    "placeholders": {}
+  },
+  "content_sign_order_counter_meaning": "Order counter",
+  "@content_sign_order_counter_meaning": {
+    "description": "Order counter",
+    "placeholders": {}
+  },
+  "content_sign_pickup_meaning": "Pick-up counter",
+  "@content_sign_pickup_meaning": {
+    "description": "Pick-up counter",
+    "placeholders": {}
+  },
+  "content_sign_decaf_meaning": "Decaffeinated",
+  "@content_sign_decaf_meaning": {
+    "description": "Decaffeinated",
+    "placeholders": {}
+  },
+  "content_sign_takeout_meaning": "Takeout",
+  "@content_sign_takeout_meaning": {
+    "description": "Takeout",
+    "placeholders": {}
+  },
+  "content_sign_subway_meaning": "Subway",
+  "@content_sign_subway_meaning": {
+    "description": "Subway",
+    "placeholders": {}
+  },
+  "content_sign_bus_stop_meaning": "Bus stop",
+  "@content_sign_bus_stop_meaning": {
+    "description": "Bus stop",
+    "placeholders": {}
+  },
+  "content_sign_platform_meaning": "Platform",
+  "@content_sign_platform_meaning": {
+    "description": "Platform",
+    "placeholders": {}
+  },
+  "content_sign_transfer_meaning": "Transfer",
+  "@content_sign_transfer_meaning": {
+    "description": "Transfer",
+    "placeholders": {}
+  },
+  "content_sign_ticket_office_meaning": "Ticket office",
+  "@content_sign_ticket_office_meaning": {
+    "description": "Ticket office",
+    "placeholders": {}
+  },
+  "content_sign_card_top_up_meaning": "Transport card top-up",
+  "@content_sign_card_top_up_meaning": {
+    "description": "Transport card top-up",
+    "placeholders": {}
+  },
+  "content_sign_taxi_stand_meaning": "Taxi stand",
+  "@content_sign_taxi_stand_meaning": {
+    "description": "Taxi stand",
+    "placeholders": {}
+  },
+  "content_sign_boarding_meaning": "Boarding area",
+  "@content_sign_boarding_meaning": {
+    "description": "Boarding area",
+    "placeholders": {}
+  },
+  "content_sign_discount_meaning": "Discount",
+  "@content_sign_discount_meaning": {
+    "description": "Discount",
+    "placeholders": {}
+  },
+  "content_sign_cashier_meaning": "Checkout counter",
+  "@content_sign_cashier_meaning": {
+    "description": "Checkout counter",
+    "placeholders": {}
+  },
+  "content_sign_exchange_meaning": "Exchange",
+  "@content_sign_exchange_meaning": {
+    "description": "Exchange",
+    "placeholders": {}
+  },
+  "content_sign_refund_meaning": "Refund",
+  "@content_sign_refund_meaning": {
+    "description": "Refund",
+    "placeholders": {}
+  },
+  "content_sign_tax_free_meaning": "Tax-free",
+  "@content_sign_tax_free_meaning": {
+    "description": "Tax-free",
+    "placeholders": {}
+  },
+  "content_sign_card_payment_meaning": "Card payment",
+  "@content_sign_card_payment_meaning": {
+    "description": "Card payment",
+    "placeholders": {}
+  },
+  "content_sign_hotel_meaning": "Hotel",
+  "@content_sign_hotel_meaning": {
+    "description": "Hotel",
+    "placeholders": {}
+  },
+  "content_sign_front_desk_meaning": "Front desk",
+  "@content_sign_front_desk_meaning": {
+    "description": "Front desk",
+    "placeholders": {}
+  },
+  "content_sign_check_in_meaning": "Check-in",
+  "@content_sign_check_in_meaning": {
+    "description": "Check-in",
+    "placeholders": {}
+  },
+  "content_sign_check_out_meaning": "Check-out",
+  "@content_sign_check_out_meaning": {
+    "description": "Check-out",
+    "placeholders": {}
+  },
+  "content_sign_guest_room_meaning": "Guest room",
+  "@content_sign_guest_room_meaning": {
+    "description": "Guest room",
+    "placeholders": {}
+  },
+  "content_sign_breakfast_meaning": "Breakfast",
+  "@content_sign_breakfast_meaning": {
+    "description": "Breakfast",
+    "placeholders": {}
+  },
+  "content_sign_elevator_meaning": "Elevator",
+  "@content_sign_elevator_meaning": {
+    "description": "Elevator",
+    "placeholders": {}
+  },
+  "content_sign_emergency_stairs_meaning": "Emergency stairs",
+  "@content_sign_emergency_stairs_meaning": {
+    "description": "Emergency stairs",
+    "placeholders": {}
+  },
+  "content_sign_wifi_meaning": "Wi-Fi",
+  "@content_sign_wifi_meaning": {
+    "description": "Wi-Fi",
+    "placeholders": {}
+  },
+  "content_sign_non_smoking_room_meaning": "Non-smoking room",
+  "@content_sign_non_smoking_room_meaning": {
+    "description": "Non-smoking room",
+    "placeholders": {}
+  },
+  "content_sign_entrance_meaning": "Entrance",
+  "@content_sign_entrance_meaning": {
+    "description": "Entrance",
+    "placeholders": {}
+  },
+  "content_sign_information_meaning": "Information",
+  "@content_sign_information_meaning": {
+    "description": "Information",
+    "placeholders": {}
+  },
+  "content_sign_crosswalk_meaning": "Crosswalk",
+  "@content_sign_crosswalk_meaning": {
+    "description": "Crosswalk",
+    "placeholders": {}
+  },
+  "content_sign_underpass_meaning": "Underpass",
+  "@content_sign_underpass_meaning": {
+    "description": "Underpass",
+    "placeholders": {}
+  },
+  "content_sign_this_way_meaning": "This way",
+  "@content_sign_this_way_meaning": {
+    "description": "This way",
+    "placeholders": {}
+  },
+  "content_sign_construction_meaning": "Under construction",
+  "@content_sign_construction_meaning": {
+    "description": "Under construction",
+    "placeholders": {}
+  },
+  "content_sign_tourist_information_meaning": "Tourist information",
+  "@content_sign_tourist_information_meaning": {
+    "description": "Tourist information",
+    "placeholders": {}
+  },
+  "content_sign_museum_meaning": "Museum",
+  "@content_sign_museum_meaning": {
+    "description": "Museum",
+    "placeholders": {}
+  },
+  "content_sign_admission_ticket_meaning": "Admission ticket",
+  "@content_sign_admission_ticket_meaning": {
+    "description": "Admission ticket",
+    "placeholders": {}
+  },
+  "content_sign_opening_hours_meaning": "Opening hours",
+  "@content_sign_opening_hours_meaning": {
+    "description": "Opening hours",
+    "placeholders": {}
+  },
+  "content_sign_closed_meaning": "Closed today",
+  "@content_sign_closed_meaning": {
+    "description": "Closed today",
+    "placeholders": {}
+  },
+  "content_sign_photos_allowed_meaning": "Photography allowed",
+  "@content_sign_photos_allowed_meaning": {
+    "description": "Photography allowed",
+    "placeholders": {}
+  },
+  "content_sign_no_photos_meaning": "No photography",
+  "@content_sign_no_photos_meaning": {
+    "description": "No photography",
+    "placeholders": {}
+  },
+  "content_sign_exhibition_meaning": "Exhibition room",
+  "@content_sign_exhibition_meaning": {
+    "description": "Exhibition room",
+    "placeholders": {}
+  },
+  "content_sign_park_meaning": "Park",
+  "@content_sign_park_meaning": {
+    "description": "Park",
+    "placeholders": {}
+  },
+  "content_sign_restroom_meaning": "Restroom",
+  "@content_sign_restroom_meaning": {
+    "description": "Restroom",
+    "placeholders": {}
+  },
+  "content_sign_men_meaning": "Men",
+  "@content_sign_men_meaning": {
+    "description": "Men",
+    "placeholders": {}
+  },
+  "content_sign_women_meaning": "Women",
+  "@content_sign_women_meaning": {
+    "description": "Women",
+    "placeholders": {}
+  },
+  "content_sign_occupied_meaning": "Occupied",
+  "@content_sign_occupied_meaning": {
+    "description": "Occupied",
+    "placeholders": {}
+  },
+  "content_sign_lost_property_meaning": "Lost property office",
+  "@content_sign_lost_property_meaning": {
+    "description": "Lost property office",
+    "placeholders": {}
+  },
+  "content_sign_police_station_meaning": "Police station",
+  "@content_sign_police_station_meaning": {
+    "description": "Police station",
+    "placeholders": {}
+  },
+  "content_sign_hospital_meaning": "Hospital",
+  "@content_sign_hospital_meaning": {
+    "description": "Hospital",
+    "placeholders": {}
+  },
+  "content_sign_emergency_exit_meaning": "Emergency exit",
+  "@content_sign_emergency_exit_meaning": {
+    "description": "Emergency exit",
+    "placeholders": {}
+  },
+  "content_sign_no_smoking_meaning": "No smoking",
+  "@content_sign_no_smoking_meaning": {
+    "description": "No smoking",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_dine_in_title": "A table for two",
+  "@content_dialogue_restaurant_dine_in_title": {
+    "description": "A table for two",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_dine_in_line_1_meaning": "Is there a table for two?",
+  "@content_dialogue_restaurant_dine_in_line_1_meaning": {
+    "description": "Is there a table for two?",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_dine_in_line_2_meaning": "Yes, please sit at this table.",
+  "@content_dialogue_restaurant_dine_in_line_2_meaning": {
+    "description": "Yes, please sit at this table.",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_dine_in_line_3_meaning": "Two bowls of rice, please.",
+  "@content_dialogue_restaurant_dine_in_line_3_meaning": {
+    "description": "Two bowls of rice, please.",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_allergy_title": "Checking ingredients",
+  "@content_dialogue_restaurant_allergy_title": {
+    "description": "Checking ingredients",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_allergy_line_1_meaning": "I have a peanut allergy. Does this dish contain peanuts?",
+  "@content_dialogue_restaurant_allergy_line_1_meaning": {
+    "description": "I have a peanut allergy. Does this dish contain peanuts?",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_allergy_line_2_meaning": "I will check with the kitchen.",
+  "@content_dialogue_restaurant_allergy_line_2_meaning": {
+    "description": "I will check with the kitchen.",
+    "placeholders": {}
+  },
+  "content_dialogue_restaurant_allergy_line_3_meaning": "Thank you. Could you make it not spicy?",
+  "@content_dialogue_restaurant_allergy_line_3_meaning": {
+    "description": "Thank you. Could you make it not spicy?",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_iced_latte_title": "Ordering an iced latte",
+  "@content_dialogue_cafe_iced_latte_title": {
+    "description": "Ordering an iced latte",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_iced_latte_line_1_meaning": "One iced latte, please.",
+  "@content_dialogue_cafe_iced_latte_line_1_meaning": {
+    "description": "One iced latte, please.",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_iced_latte_line_2_meaning": "What size would you like?",
+  "@content_dialogue_cafe_iced_latte_line_2_meaning": {
+    "description": "What size would you like?",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_iced_latte_line_3_meaning": "A small one. Just a little ice, please.",
+  "@content_dialogue_cafe_iced_latte_line_3_meaning": {
+    "description": "A small one. Just a little ice, please.",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_milk_title": "Milk and sugar",
+  "@content_dialogue_cafe_milk_title": {
+    "description": "Milk and sugar",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_milk_line_1_meaning": "Could I have the milk separately?",
+  "@content_dialogue_cafe_milk_line_1_meaning": {
+    "description": "Could I have the milk separately?",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_milk_line_2_meaning": "Yes. Would you also like sugar?",
+  "@content_dialogue_cafe_milk_line_2_meaning": {
+    "description": "Yes. Would you also like sugar?",
+    "placeholders": {}
+  },
+  "content_dialogue_cafe_milk_line_3_meaning": "No, thank you. To go, please.",
+  "@content_dialogue_cafe_milk_line_3_meaning": {
+    "description": "No, thank you. To go, please.",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_top_up_title": "Topping up a transport card",
+  "@content_dialogue_transport_top_up_title": {
+    "description": "Topping up a transport card",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_top_up_line_1_meaning": "I would like to top up my transport card.",
+  "@content_dialogue_transport_top_up_line_1_meaning": {
+    "description": "I would like to top up my transport card.",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_top_up_line_2_meaning": "How much would you like to add?",
+  "@content_dialogue_transport_top_up_line_2_meaning": {
+    "description": "How much would you like to add?",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_top_up_line_3_meaning": "Please add ten thousand won.",
+  "@content_dialogue_transport_top_up_line_3_meaning": {
+    "description": "Please add ten thousand won.",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_transfer_title": "Finding a transfer platform",
+  "@content_dialogue_transport_transfer_title": {
+    "description": "Finding a transfer platform",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_transfer_line_1_meaning": "Where should I go to transfer to Line 2?",
+  "@content_dialogue_transport_transfer_line_1_meaning": {
+    "description": "Where should I go to transfer to Line 2?",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_transfer_line_2_meaning": "Please follow the transfer signs.",
+  "@content_dialogue_transport_transfer_line_2_meaning": {
+    "description": "Please follow the transfer signs.",
+    "placeholders": {}
+  },
+  "content_dialogue_transport_transfer_line_3_meaning": "Thank you. Is the platform downstairs?",
+  "@content_dialogue_transport_transfer_line_3_meaning": {
+    "description": "Thank you. Is the platform downstairs?",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_exchange_title": "Exchanging a size",
+  "@content_dialogue_shopping_exchange_title": {
+    "description": "Exchanging a size",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_exchange_line_1_meaning": "Can I exchange this for another size?",
+  "@content_dialogue_shopping_exchange_line_1_meaning": {
+    "description": "Can I exchange this for another size?",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_exchange_line_2_meaning": "Could you show me the receipt?",
+  "@content_dialogue_shopping_exchange_line_2_meaning": {
+    "description": "Could you show me the receipt?",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_exchange_line_3_meaning": "Yes, here it is.",
+  "@content_dialogue_shopping_exchange_line_3_meaning": {
+    "description": "Yes, here it is.",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_pharmacy_title": "At a pharmacy",
+  "@content_dialogue_shopping_pharmacy_title": {
+    "description": "At a pharmacy",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_pharmacy_line_1_meaning": "Do you have medicine for a cold?",
+  "@content_dialogue_shopping_pharmacy_line_1_meaning": {
+    "description": "Do you have medicine for a cold?",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_pharmacy_line_2_meaning": "What symptoms do you have?",
+  "@content_dialogue_shopping_pharmacy_line_2_meaning": {
+    "description": "What symptoms do you have?",
+    "placeholders": {}
+  },
+  "content_dialogue_shopping_pharmacy_line_3_meaning": "I have a cough and a headache.",
+  "@content_dialogue_shopping_pharmacy_line_3_meaning": {
+    "description": "I have a cough and a headache.",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_check_in_title": "Checking in at the front desk",
+  "@content_dialogue_stay_check_in_title": {
+    "description": "Checking in at the front desk",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_check_in_line_1_meaning": "I would like to check in. I have a reservation.",
+  "@content_dialogue_stay_check_in_line_1_meaning": {
+    "description": "I would like to check in. I have a reservation.",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_check_in_line_2_meaning": "Please tell me the name on the reservation.",
+  "@content_dialogue_stay_check_in_line_2_meaning": {
+    "description": "Please tell me the name on the reservation.",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_check_in_line_3_meaning": "It is Kim Minsu. What floor is the room on?",
+  "@content_dialogue_stay_check_in_line_3_meaning": {
+    "description": "It is Kim Minsu. What floor is the room on?",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_wifi_towels_title": "Asking for room essentials",
+  "@content_dialogue_stay_wifi_towels_title": {
+    "description": "Asking for room essentials",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_wifi_towels_line_1_meaning": "Could I have one more towel?",
+  "@content_dialogue_stay_wifi_towels_line_1_meaning": {
+    "description": "Could I have one more towel?",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_wifi_towels_line_2_meaning": "Yes, I will bring one to you.",
+  "@content_dialogue_stay_wifi_towels_line_2_meaning": {
+    "description": "Yes, I will bring one to you.",
+    "placeholders": {}
+  },
+  "content_dialogue_stay_wifi_towels_line_3_meaning": "Thank you. Please also tell me the Wi-Fi password.",
+  "@content_dialogue_stay_wifi_towels_line_3_meaning": {
+    "description": "Thank you. Please also tell me the Wi-Fi password.",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_crosswalk_title": "Finding the crosswalk",
+  "@content_dialogue_directions_crosswalk_title": {
+    "description": "Finding the crosswalk",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_crosswalk_line_1_meaning": "I would like to cross the road. Where is the crosswalk?",
+  "@content_dialogue_directions_crosswalk_line_1_meaning": {
+    "description": "I would like to cross the road. Where is the crosswalk?",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_crosswalk_line_2_meaning": "Turn left at the intersection ahead.",
+  "@content_dialogue_directions_crosswalk_line_2_meaning": {
+    "description": "Turn left at the intersection ahead.",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_crosswalk_line_3_meaning": "Over there? Thank you.",
+  "@content_dialogue_directions_crosswalk_line_3_meaning": {
+    "description": "Over there? Thank you.",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_construction_title": "Walking around construction",
+  "@content_dialogue_directions_construction_title": {
+    "description": "Walking around construction",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_construction_line_1_meaning": "There is construction. Can I use this path?",
+  "@content_dialogue_directions_construction_line_1_meaning": {
+    "description": "There is construction. Can I use this path?",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_construction_line_2_meaning": "Please go around using the path on the right.",
+  "@content_dialogue_directions_construction_line_2_meaning": {
+    "description": "Please go around using the path on the right.",
+    "placeholders": {}
+  },
+  "content_dialogue_directions_construction_line_3_meaning": "Should I go straight after that?",
+  "@content_dialogue_directions_construction_line_3_meaning": {
+    "description": "Should I go straight after that?",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_tickets_title": "Buying museum tickets",
+  "@content_dialogue_sightseeing_tickets_title": {
+    "description": "Buying museum tickets",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_tickets_line_1_meaning": "Two tickets, please. How much is admission?",
+  "@content_dialogue_sightseeing_tickets_line_1_meaning": {
+    "description": "Two tickets, please. How much is admission?",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_tickets_line_2_meaning": "It is ten thousand won per adult.",
+  "@content_dialogue_sightseeing_tickets_line_2_meaning": {
+    "description": "It is ten thousand won per adult.",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_tickets_line_3_meaning": "Until what time are you open?",
+  "@content_dialogue_sightseeing_tickets_line_3_meaning": {
+    "description": "Until what time are you open?",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_photos_title": "Asking about photography",
+  "@content_dialogue_sightseeing_photos_title": {
+    "description": "Asking about photography",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_photos_line_1_meaning": "May I take photos in this exhibition room?",
+  "@content_dialogue_sightseeing_photos_line_1_meaning": {
+    "description": "May I take photos in this exhibition room?",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_photos_line_2_meaning": "Yes, but please do not use flash.",
+  "@content_dialogue_sightseeing_photos_line_2_meaning": {
+    "description": "Yes, but please do not use flash.",
+    "placeholders": {}
+  },
+  "content_dialogue_sightseeing_photos_line_3_meaning": "Understood. Thank you.",
+  "@content_dialogue_sightseeing_photos_line_3_meaning": {
+    "description": "Understood. Thank you.",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_lost_phone_title": "A lost phone",
+  "@content_dialogue_everyday_lost_phone_title": {
+    "description": "A lost phone",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_lost_phone_line_1_meaning": "I lost my phone. Where is the lost property office?",
+  "@content_dialogue_everyday_lost_phone_line_1_meaning": {
+    "description": "I lost my phone. Where is the lost property office?",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_lost_phone_line_2_meaning": "Please ask at the information desk.",
+  "@content_dialogue_everyday_lost_phone_line_2_meaning": {
+    "description": "Please ask at the information desk.",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_lost_phone_line_3_meaning": "Could you explain in English?",
+  "@content_dialogue_everyday_lost_phone_line_3_meaning": {
+    "description": "Could you explain in English?",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_restroom_title": "Finding an available restroom",
+  "@content_dialogue_everyday_restroom_title": {
+    "description": "Finding an available restroom",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_restroom_line_1_meaning": "Excuse me. May I use the restroom?",
+  "@content_dialogue_everyday_restroom_line_1_meaning": {
+    "description": "Excuse me. May I use the restroom?",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_restroom_line_2_meaning": "It is occupied now. Please wait a moment.",
+  "@content_dialogue_everyday_restroom_line_2_meaning": {
+    "description": "It is occupied now. Please wait a moment.",
+    "placeholders": {}
+  },
+  "content_dialogue_everyday_restroom_line_3_meaning": "All right. Thank you.",
+  "@content_dialogue_everyday_restroom_line_3_meaning": {
+    "description": "All right. Thank you.",
     "placeholders": {}
   }
 }

@@ -1,0 +1,214 @@
+{
+  "dateKst": "2026-11-04",
+  "wholeSuiteRuns": 1,
+  "baseline": {
+    "passed": 250,
+    "failed": 68
+  },
+  "final": {
+    "passed": 336,
+    "failed": 0,
+    "skipped": 0
+  },
+  "method": "One whole suite (334 ordinary cases), affected-file and affected-locale reruns, then the two newly identified legacy-practice edge cases plus related cases. Final counts merge the latest result for each ordinary case. No test deleted or skipped.",
+  "runs": [
+    {
+      "log": "flutter-full-final.jsonl",
+      "passed": 325,
+      "failed": 9,
+      "seconds": 198.203,
+      "successful": false
+    },
+    {
+      "log": "flutter-failed-scope.jsonl",
+      "passed": 48,
+      "failed": 3,
+      "seconds": 97.744,
+      "successful": false
+    },
+    {
+      "log": "flutter-failed-locales-final.jsonl",
+      "passed": 6,
+      "failed": 0,
+      "seconds": 18.786,
+      "successful": true
+    },
+    {
+      "log": "flutter-practice-final.jsonl",
+      "passed": 12,
+      "failed": 0,
+      "seconds": 21.392,
+      "successful": true
+    },
+    {
+      "log": "flutter-catalog-final.jsonl",
+      "passed": 13,
+      "failed": 0,
+      "seconds": 9.26,
+      "successful": true
+    }
+  ],
+  "byFile": {
+    "category_navigation_test.dart": {
+      "passed": 13,
+      "failed": 0
+    },
+    "category_theme_test.dart": {
+      "passed": 4,
+      "failed": 0
+    },
+    "content_stabilization_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "conversation_test.dart": {
+      "passed": 19,
+      "failed": 0
+    },
+    "conversation_ui_test.dart": {
+      "passed": 18,
+      "failed": 0
+    },
+    "d13_translation_test.dart": {
+      "passed": 2,
+      "failed": 0
+    },
+    "dashboard_facts_test.dart": {
+      "passed": 6,
+      "failed": 0
+    },
+    "hy_c_integration_test.dart": {
+      "passed": 9,
+      "failed": 0
+    },
+    "learning_scenery_test.dart": {
+      "passed": 2,
+      "failed": 0
+    },
+    "learning_system_test.dart": {
+      "passed": 12,
+      "failed": 0
+    },
+    "localization_test.dart": {
+      "passed": 24,
+      "failed": 0
+    },
+    "main_tabs_redesign_test.dart": {
+      "passed": 13,
+      "failed": 0
+    },
+    "mobile_test.dart": {
+      "passed": 14,
+      "failed": 0
+    },
+    "native_ui_test.dart": {
+      "passed": 9,
+      "failed": 0
+    },
+    "navigation_settings_ui_test.dart": {
+      "passed": 12,
+      "failed": 0
+    },
+    "p3_copy_stabilization_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "path_store_test.dart": {
+      "passed": 12,
+      "failed": 0
+    },
+    "path_ui_test.dart": {
+      "passed": 8,
+      "failed": 0
+    },
+    "qa_p1_p2_ui_test.dart": {
+      "passed": 9,
+      "failed": 0
+    },
+    "reference_learning_controls_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "reference_localization_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "reference_mobile_layout_test.dart": {
+      "passed": 3,
+      "failed": 0
+    },
+    "reference_ui_test.dart": {
+      "passed": 8,
+      "failed": 0
+    },
+    "settings_model_test.dart": {
+      "passed": 12,
+      "failed": 0
+    },
+    "six_locales_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "submission_content_test.dart": {
+      "passed": 13,
+      "failed": 0
+    },
+    "submission_ui_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "translation_test.dart": {
+      "passed": 8,
+      "failed": 0
+    },
+    "travel_catalog_test.dart": {
+      "passed": 4,
+      "failed": 0
+    },
+    "travel_practice_test.dart": {
+      "passed": 7,
+      "failed": 0
+    },
+    "travel_store_test.dart": {
+      "passed": 9,
+      "failed": 0
+    },
+    "tts_integration_test.dart": {
+      "passed": 26,
+      "failed": 0
+    },
+    "ui_refresh_test.dart": {
+      "passed": 3,
+      "failed": 0
+    },
+    "unified_ui_test.dart": {
+      "passed": 8,
+      "failed": 0
+    },
+    "village_ui_test.dart": {
+      "passed": 5,
+      "failed": 0
+    },
+    "widget_test.dart": {
+      "passed": 14,
+      "failed": 0
+    }
+  },
+  "newOrdinaryCases": 18,
+  "staticAnalysis": "PASS: dart analyze lib test tool; No issues found!",
+  "artwork": "58 original SVGs / 140116 bytes; representative Flutter render visually inspected",
+  "newApkDeviceQA": "NOT RUN",
+  "voiceQA": "NOT RUN: user requested skipping actual voice QA",
+  "releaseAndNewDevice": "NOT RUN",
+  "androidBuild": {
+    "status": "PASS",
+    "mode": "Android ARM64 debug",
+    "path": "flutter_app/build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 156337258,
+    "sha256": "5633e70ac753e233aa6dd652d5ddeb17c419e14f56cd9230b0bb1fc0ee8e1891",
+    "expandedSvgAssets": 58,
+    "modelFilesBundled": 0,
+    "installedOnDevice": false
+  },
+  "catalogAudit": "All 80 category/sign contexts lead to at least one linked word in that category; original content and photograph hashes remain unchanged."
+}

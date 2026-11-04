@@ -1,3 +1,11 @@
+import 'support/travel_navigation.dart';
+
+import 'package:ganpan/translation/hy_c_translation_engine.dart';
+import 'package:ganpan/translation/hy_runtime.dart';
+import 'package:ganpan/translation/hy_terminology.dart';
+
+import 'hy_c_integration_test.dart' show ExistingHyModel, RecordingHyRuntime;
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -28,12 +36,12 @@ class _Voice extends VoiceService {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const native = MethodChannel('google_mlkit_on_device_translator');
+  late RecordingHyRuntime runtime;
+  late HyCTranslationEngine engine;
   final corpus = (jsonDecode(
     File('test/fixtures/d13_travel_cases.json').readAsStringSync(),
   ) as List).map((row) => Map<String, dynamic>.from(row as Map)).toList();
-  final nativeCalls = <MethodCall>[];
-  String modelOutput = '';
+
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 
@@ -41,20 +49,29 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'ganpan.interpreter.autoTts.v1': false,
     });
-    nativeCalls.clear();
-    messenger.setMockMethodCallHandler(native, (call) async {
-      nativeCalls.add(call);
-      if (call.method == 'nlp#manageLanguageModelModels') return true;
-      if (call.method == 'nlp#startLanguageTranslator') return modelOutput;
-      return null;
-    });
+    runtime = RecordingHyRuntime();
+    engine = HyCTranslationEngine(
+      models: ExistingHyModel(),
+      runtimeFactory: () => runtime,
+      terminologyLoader: () async {
+        final glossary = jsonDecode(
+          File('assets/translation/hy-c-glossary.json').readAsStringSync(),
+        ) as Map;
+        return HyTerminology(
+          (glossary['terms'] as List)
+              .map((t) => Map<String, dynamic>.from(t as Map))
+              .toList(),
+        );
+      },
+    );
     messenger.setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
       (_) async => 1,
     );
   });
-  tearDown(() {
-    messenger.setMockMethodCallHandler(native, null);
+  tearDown(() async {
+    await engine.releaseModel();
+    engine.dispose();
     messenger.setMockMethodCallHandler(
       const MethodChannel('flutter_tts'),
       null,
@@ -62,9 +79,10 @@ void main() {
     messenger.setMockMethodCallHandler(SystemChannels.platform, null);
   });
 
-  test('D13 mock contract: corpus reaches ML Kit unchanged and results are not semantically rewritten', () async {
+  test('D13 mock contract: corpus reaches the HY-C runtime prompt unchanged and results are not semantically rewritten', () async {
     final voice = _Voice();
-    final controller = ConversationController(voice: voice)..autoTts = false;
+    final controller = ConversationController(voice: voice, engine: engine)
+      ..autoTts = false;
     addTearDown(controller.dispose);
     addTearDown(voice.dispose);
     for (final row in corpus) {
@@ -72,19 +90,15 @@ void main() {
           direction = row['fromKorean'] as bool;
       // These are deliberately NOT expected good translations. The first two
       // preserve observed bad outputs to detect hidden sentence/name rewrites.
-      modelOutput = switch (row['id']) {
+      final modelOutput = switch (row['id']) {
         'D13-A' => '  제발 가려고 할 수 있을까요?  ',
         'D13-B' => '  나는 kim 밑에서 예약이있다.  ',
         _ => '  SYNTHETIC MODEL OUTPUT ${row['id']}  ',
       };
+      runtime.output = HyOutput(modelOutput);
       await controller.send('  $source  ', fromKorean: direction);
-      final invocation = nativeCalls.lastWhere(
-        (call) => call.method == 'nlp#startLanguageTranslator',
-      );
-      expect(invocation.arguments['text'], source);
-      expect(invocation.arguments['source'], direction ? 'ko' : 'en');
-      expect(invocation.arguments['target'], direction ? 'en' : 'ko');
-      expect(nativeCalls.last.method, 'nlp#closeLanguageTranslator');
+      expect(runtime.prompts.last, contains(source));
+      expect(runtime.prompts.last, contains(direction ? 'English' : 'Korean'));
       final message = controller.messages.last;
       expect(message.source, source);
       expect(message.fromKorean, direction);
@@ -94,12 +108,8 @@ void main() {
       expect(message.failed, false);
     }
     expect(voice.readings, isEmpty);
-    expect(
-      nativeCalls
-          .where((c) => c.method == 'nlp#closeLanguageTranslator')
-          .length,
-      corpus.length,
-    );
+    expect(runtime.prompts.length, corpus.length);
+    expect(runtime.paths, hasLength(1));
     // Passing this test certifies the transport contract, NOT model quality.
   });
 
@@ -123,12 +133,12 @@ void main() {
       });
       await t.pumpWidget(
         MaterialApp(
-          home: ReferenceTranslator(store: store, voice: voice),
+          home: ReferenceTranslator(store: store, voice: voice, engine: engine),
         ),
       );
       await t.pumpAndSettle();
       Future<void> tap(Finder target) async {
-        await Scrollable.ensureVisible(t.element(target), alignment: .5);
+        await revealCurrent(t, target);
         await t.pumpAndSettle();
         await t.tap(target);
         await t.pumpAndSettle();
@@ -136,9 +146,9 @@ void main() {
 
       const source = 'I have a reservation under Kim.';
       const rawResult = '나는 kim 밑에서 예약이있다.';
-      modelOutput = rawResult;
+      runtime.output = const HyOutput(rawResult);
       await t.enterText(find.byKey(const ValueKey('translator-input')), source);
-      await tap(find.bySemanticsLabel('Translate'));
+      await tap(find.byKey(const ValueKey('translator-send')));
       expect(find.text(source), findsOneWidget);
       expect(find.text(rawResult), findsOneWidget);
       expect(TravelStore(prefs).saved, isEmpty);
@@ -148,18 +158,19 @@ void main() {
       final saved = TravelStore(prefs).saved.single;
       expect(saved.ko, rawResult);
       expect(saved.en, source);
-      await tap(find.bySemanticsLabel('Swap languages'));
-      modelOutput = 'Packed'; // Another bad model output, never a quality PASS.
+      expect(saved.engine, 'hy-c');
+      expect(saved.origin, 'device');
+      await tap(find.byKey(const ValueKey('translator-swap')));
+      runtime.output = const HyOutput(
+        'Packed',
+      ); // Another bad model output, never a quality PASS.
       await t.enterText(
         find.byKey(const ValueKey('translator-input')),
         '포장해 주세요.',
       );
-      await tap(find.bySemanticsLabel('Translate'));
-      final invocation = nativeCalls.lastWhere(
-        (c) => c.method == 'nlp#startLanguageTranslator',
-      );
-      expect(invocation.arguments['source'], 'ko');
-      expect(invocation.arguments['target'], 'en');
+      await tap(find.byKey(const ValueKey('translator-send')));
+      expect(runtime.prompts.last, contains('포장해 주세요.'));
+      expect(runtime.prompts.last, contains('English'));
       expect(find.text('포장해 주세요.'), findsOneWidget);
       expect(find.text('Packed'), findsOneWidget);
       await tap(find.bySemanticsLabel('Play translation').last);

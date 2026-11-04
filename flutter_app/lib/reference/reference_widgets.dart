@@ -21,8 +21,8 @@ abstract final class R {
       red = CozyColors.danger,
       redSoft = CozyColors.dangerSoft,
       outline = Color(0xffc6d3c8);
-  static const steps = ['Words', 'Signs', 'Sentences', 'Dialogue'];
-  static const stepIcons = ['word', 'sign', 'sentence', 'dialogue'];
+  static const steps = ['Signs', 'Words', 'Conversation'];
+  static const stepIcons = ['sign', 'word', 'dialogue'];
   static const korean = ['음식점', '카페', '교통', '쇼핑', '숙박', '길찾기', '관광', '일상 표현'];
   static const tints = CategoryVisuals.tints;
   static const accents = CategoryVisuals.accents;
@@ -51,12 +51,7 @@ String rLabel(BuildContext context, String text) {
 // Learning stages and the vocabulary tab share English words but not UI roles.
 String rStepLabel(BuildContext context, int step) => uiKey(
   context,
-  const [
-    'rLessonStepWords',
-    'rLessonStepSigns',
-    'rLessonStepSentences',
-    'rLessonStepDialogue',
-  ][step],
+  const ['rLessonStepSigns', 'rLessonStepWords', 'sPhaseConversation'][step],
 );
 
 class Rt extends StatelessWidget {

@@ -1,3 +1,5 @@
+import 'support/travel_navigation.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -62,7 +64,7 @@ void main() {
   }
 
   Future<void> tap(WidgetTester t, Finder f) async {
-    await Scrollable.ensureVisible(t.element(f), alignment: .5);
+    await revealCurrent(t, f);
     await t.pumpAndSettle();
     await t.tap(f);
     await t.pumpAndSettle();
@@ -95,7 +97,7 @@ void main() {
       await tap(t, find.byKey(const ValueKey('learn-category-restaurant')));
       expect(find.byType(ReferenceLesson), findsOneWidget);
       await t.scrollUntilVisible(
-        find.byKey(const ValueKey('lesson-next-word')),
+        find.byKey(const ValueKey('lesson-next-sign')),
         160,
         scrollable: find
             .descendant(
@@ -104,7 +106,7 @@ void main() {
             )
             .first,
       );
-      await tap(t, find.byKey(const ValueKey('lesson-next-word')));
+      await tap(t, find.byKey(const ValueKey('lesson-next-sign')));
       var saved = ReadingPositionStore(store.prefs);
       expect(saved.value!.categoryId, 'restaurant');
       expect(saved.value!.item, 1);
@@ -113,7 +115,7 @@ void main() {
       await tab(t, 2);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       expect(
-        find.text(travelCatalog.wordsFor('restaurant')[1].ko),
+        find.text(travelCatalog.signsFor('restaurant')[1].ko),
         findsOneWidget,
       );
       await tap(t, find.byKey(const ValueKey('lesson-step-1')));
@@ -165,36 +167,36 @@ void main() {
     },
   );
 
-  testWidgets(
-    'sign filters, empty state, save and contextual lesson keep IDs',
-    (t) async {
-      final store = await root(t);
-      await tab(t, 3);
-      await t.scrollUntilVisible(
-        find.byKey(const ValueKey('sign-filter-stay')),
-        180,
-        scrollable: find
-            .descendant(
-              of: find.byType(ReferenceSigns),
-              matching: find.byType(Scrollable),
-            )
-            .first,
-      );
-      await tap(t, find.byKey(const ValueKey('sign-filter-stay')));
-      expect(find.text('No signs for Stay yet'), findsOneWidget);
-      await tap(t, find.text('Show all signs'));
-      await tap(t, find.byKey(const ValueKey('browse-sign:open')));
-      expect(find.byType(ReferenceSignDetail), findsOneWidget);
-      await tap(t, find.bySemanticsLabel('Save sign'));
-      expect(TravelStore(store.prefs).saved.single.ko, '영업중');
-      await tap(t, find.text('Learn with Shopping'));
-      final saved = ReadingPositionStore(store.prefs);
-      expect(saved.value!.step, 1);
-      expect(saved.value!.signId, 'sign:open');
-      saved.dispose();
-      expect(t.takeException(), isNull);
-    },
-  );
+  testWidgets('sign filters, saved sign and contextual lesson keep IDs', (
+    t,
+  ) async {
+    final store = await root(t);
+    await tab(t, 3);
+    await t.scrollUntilVisible(
+      find.byKey(const ValueKey('sign-filter-stay')),
+      180,
+      scrollable: find
+          .descendant(
+            of: find.byType(ReferenceSigns),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tap(t, find.byKey(const ValueKey('sign-filter-stay')));
+    expect(find.text('10 signs'), findsOneWidget);
+    expect(find.byKey(const ValueKey('browse-sign:hotel')), findsOneWidget);
+    await tap(t, find.byKey(const ValueKey('sign-filter-all')));
+    await tap(t, find.byKey(const ValueKey('browse-sign:open')));
+    expect(find.byType(ReferenceSignDetail), findsOneWidget);
+    await tap(t, find.bySemanticsLabel('Save sign'));
+    expect(TravelStore(store.prefs).saved.single.ko, '영업중');
+    await tap(t, find.text('Learn with Shopping'));
+    final saved = ReadingPositionStore(store.prefs);
+    expect(saved.value!.step, 0);
+    expect(saved.value!.signId, 'sign:open');
+    saved.dispose();
+    expect(t.takeException(), isNull);
+  });
 
   testWidgets(
     'settings persist goal and language and the original six locales remain selectable',
@@ -257,7 +259,7 @@ void main() {
       find.byKey(const ValueKey('translator-input')),
       'Where is the subway station?',
     );
-    await tap(t, find.bySemanticsLabel('Translate'));
+    await tap(t, find.byKey(const ValueKey('translator-send')));
     expect(find.text('지하철역이 어디예요?'), findsOneWidget);
     await tap(t, find.bySemanticsLabel('Save phrase'));
     expect(TravelStore(prefs).saved.single.ko, '지하철역이 어디예요?');

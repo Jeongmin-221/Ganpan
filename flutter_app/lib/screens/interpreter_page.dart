@@ -153,7 +153,12 @@ class _InterpreterState extends State<InterpreterPage> {
     TravelStore? book;
     try {
       book = TravelStore(await SharedPreferences.getInstance());
-      final outcome = await book.add(result.ko, result.en);
+      final outcome = await book.add(
+        result.ko,
+        result.en,
+        engine: result.engine,
+        origin: result.origin.name,
+      );
       notice(
         outcome == PhraseSave.saved
             ? UiMessages.m314
@@ -275,19 +280,6 @@ class _InterpreterState extends State<InterpreterPage> {
           ],
         ),
         TranslationModeBar(conversation: conversation),
-        if (!conversation.engine.supported)
-          Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: CozyColors.yellow,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: LText(
-              UiMessages.cUnavailable,
-              style: TextStyle(fontSize: 12),
-            ),
-          ),
       ],
     ),
   );
@@ -644,11 +636,23 @@ class _InterpreterState extends State<InterpreterPage> {
                                       m.result?.origin ==
                                       TranslationOrigin.device,
                                 ))
-                                  const Padding(
-                                    padding: EdgeInsets.symmetric(
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
                                       horizontal: 8,
                                     ),
-                                    child: TranslationCredit(),
+                                    child: TranslationCredit(
+                                      engine: conversation.messages
+                                          .where((m) => m.result != null)
+                                          .last
+                                          .result!
+                                          .engine,
+                                      origin: conversation.messages
+                                          .where((m) => m.result != null)
+                                          .last
+                                          .result!
+                                          .origin
+                                          .name,
+                                    ),
                                   ),
                               ],
                             ],

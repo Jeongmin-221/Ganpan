@@ -30,7 +30,14 @@ class TravelPracticePage extends StatefulWidget {
 }
 
 class _TravelPracticeState extends State<TravelPracticePage> {
-  late List<Word> items = List.of(widget.items);
+  late List<Word> items = widget.items
+      .where(
+        (word) =>
+            widget.type != TravelExerciseType.expression ||
+            (word.example.trim().isNotEmpty &&
+                word.translation.trim().isNotEmpty),
+      )
+      .toList();
   final missed = <Word>[];
   int index = 0, correct = 0;
   String? selected;
@@ -39,6 +46,14 @@ class _TravelPracticeState extends State<TravelPracticePage> {
   bool get done => index >= items.length;
   TravelExercise get question =>
       TravelExercise(items[index], widget.type, widget.book.cards);
+  String choiceLabel(BuildContext context, TravelExercise q, String source) {
+    final id = q.optionId(source);
+    final word = q.choices.firstWhere((word) => word.id == id);
+    return widget.type == TravelExerciseType.expression
+        ? word.example
+        : wordMeaning(context, word);
+  }
+
   @override
   void dispose() {
     scroll.dispose();
@@ -158,7 +173,16 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                     }, style: Theme.of(context).textTheme.titleLarge),
                     const SizedBox(height: 16),
                     if (q?.word.id.startsWith('saved:') == true)
-                      const TranslationCredit(),
+                      TranslationCredit(
+                        engine: widget.book.saved
+                            .where((p) => p.id == q!.word.id)
+                            .firstOrNull
+                            ?.engine,
+                        origin: widget.book.saved
+                            .where((p) => p.id == q!.word.id)
+                            .firstOrNull
+                            ?.origin,
+                      ),
                     if (widget.type == TravelExerciseType.listening) ...[
                       OutlinedButton.icon(
                         onPressed: play,
@@ -179,9 +203,9 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                           style: Theme.of(context).textTheme.headlineSmall,
                         ),
                     ] else
-                      LText(
+                      Text(
                         widget.type == TravelExerciseType.expression
-                            ? q!.word.translation
+                            ? exampleMeaning(context, q!.word)
                             : q!.word.ko,
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
@@ -209,12 +233,7 @@ class _TravelPracticeState extends State<TravelPracticePage> {
                                 ? const Color(0xffffe5e2)
                                 : null,
                           ),
-                          child: LText(
-                            option,
-                            raw:
-                                q.word.id.startsWith('saved:') &&
-                                option == q.answer,
-                          ),
+                          child: Text(choiceLabel(context, q, option)),
                         ),
                       ),
                     if (widget.book.warning != null)

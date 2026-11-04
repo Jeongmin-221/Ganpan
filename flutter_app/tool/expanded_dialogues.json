@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "format": "titles: en,ko,ja,zh,zhTW,zhHK; lines: speaker,ko,en,ja,zh,zhTW,zhHK",
+  "dialogues": [
+    {
+      "id": "dialogue:restaurant-dine-in", "category": "restaurant",
+      "title": ["A table for two", "두 사람 자리", "二人分の席", "两人用餐", "兩人用餐", "兩位用餐"],
+      "signs": ["sign:restaurant", "sign:dine-in"], "words": ["vocab:table", "vocab:serving", "vocab:rice"],
+      "lines": [
+        ["Traveler", "두 명인데, 자리가 있나요?", "Is there a table for two?", "二人ですが、席はありますか？", "我们两个人，有位子吗？", "我們兩個人，有位子嗎？", "我們兩位，有位嗎？"],
+        ["Staff", "네, 이 테이블에 앉으세요.", "Yes, please sit at this table.", "はい、こちらのテーブルへどうぞ。", "有的，请坐这桌。", "有，請坐這一桌。", "有，請坐這張枱。"],
+        ["Traveler", "밥 두 공기 주세요.", "Two bowls of rice, please.", "ご飯を二膳ください。", "请给我们两碗米饭。", "請給我們兩碗白飯。", "請給我們兩碗白飯。"]
+      ]
+    },
+    {
+      "id": "dialogue:restaurant-allergy", "category": "restaurant",
+      "title": ["Checking ingredients", "재료 확인하기", "材料を確認する", "确认食材", "確認食材", "確認食材"],
+      "signs": ["sign:menu", "sign:order"], "words": ["vocab:allergy", "vocab:spicy", "menu"],
+      "lines": [
+        ["Traveler", "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?", "I have a peanut allergy. Does this dish contain peanuts?", "ピーナッツアレルギーがあります。この料理にピーナッツは入っていますか？", "我对花生过敏。这道菜里有花生吗？", "我對花生過敏。這道菜裡有花生嗎？", "我對花生敏感。這道菜有花生嗎？"],
+        ["Staff", "주방에 확인해 볼게요.", "I will check with the kitchen.", "厨房に確認します。", "我向厨房确认一下。", "我向廚房確認一下。", "我向廚房確認一下。"],
+        ["Traveler", "감사합니다. 맵지 않게 해 주실 수 있나요?", "Thank you. Could you make it not spicy?", "ありがとうございます。辛くしないでいただけますか？", "谢谢，可以做成不辣的吗？", "謝謝，可以做成不辣的嗎？", "謝謝，可以做成不辣的嗎？"]
+      ]
+    },
+    {
+      "id": "dialogue:cafe-iced-latte", "category": "cafe",
+      "title": ["Ordering an iced latte", "아이스 라테 주문하기", "アイスラテを注文する", "点冰拿铁", "點冰拿鐵", "點凍鮮奶咖啡"],
+      "signs": ["sign:order-counter", "sign:pickup"], "words": ["vocab:latte", "vocab:ice", "vocab:cup-size"],
+      "lines": [
+        ["Traveler", "아이스 라테 한 잔 주세요.", "One iced latte, please.", "アイスラテを一杯ください。", "请给我一杯冰拿铁。", "請給我一杯冰拿鐵。", "請給我一杯凍鮮奶咖啡。"],
+        ["Staff", "어떤 크기로 드릴까요?", "What size would you like?", "サイズはいかがなさいますか？", "您要什么大小？", "您要什麼尺寸？", "您要甚麼大小？"],
+        ["Traveler", "작은 걸로요. 얼음은 조금만 넣어 주세요.", "A small one. Just a little ice, please.", "小さいもので。氷は少なめにしてください。", "要小杯，少放一点冰。", "要小杯，請少放一點冰。", "要細杯，請少冰。"]
+      ]
+    },
+    {
+      "id": "dialogue:cafe-milk", "category": "cafe",
+      "title": ["Milk and sugar", "우유와 설탕", "ミルクと砂糖", "牛奶和糖", "牛奶與糖", "牛奶和糖"],
+      "signs": ["sign:cafe", "sign:takeout"], "words": ["vocab:milk", "vocab:sugar", "takeaway"],
+      "lines": [
+        ["Traveler", "우유를 따로 주실 수 있나요?", "Could I have the milk separately?", "ミルクを別にいただけますか？", "可以把牛奶另外给我吗？", "可以把牛奶另外給我嗎？", "可以另外給我牛奶嗎？"],
+        ["Staff", "네, 설탕도 필요하세요?", "Yes. Would you also like sugar?", "はい、砂糖も必要ですか？", "可以，还需要糖吗？", "可以，還需要糖嗎？", "可以，也需要糖嗎？"],
+        ["Traveler", "아니요, 괜찮아요. 포장해 주세요.", "No, thank you. To go, please.", "いいえ、大丈夫です。持ち帰りでお願いします。", "不用，谢谢。请帮我打包。", "不用，謝謝。請幫我外帶。", "不用，謝謝。請幫我打包。"]
+      ]
+    },
+    {
+      "id": "dialogue:transport-top-up", "category": "transport",
+      "title": ["Topping up a transport card", "교통카드 충전하기", "交通カードにチャージする", "给交通卡充值", "交通卡加值", "交通卡增值"],
+      "signs": ["sign:card-top-up"], "words": ["vocab:transport-card", "vocab:top-up", "vocab:fare"],
+      "lines": [
+        ["Traveler", "교통카드를 충전하고 싶어요.", "I would like to top up my transport card.", "交通カードにチャージしたいです。", "我想给交通卡充值。", "我想幫交通卡加值。", "我想為交通卡增值。"],
+        ["Staff", "얼마를 충전하시겠어요?", "How much would you like to add?", "いくらチャージしますか？", "您想充多少钱？", "您想加值多少錢？", "您想增值多少錢？"],
+        ["Traveler", "만 원 충전해 주세요.", "Please add ten thousand won.", "一万ウォン、チャージしてください。", "请充一万韩元。", "請加值一萬韓元。", "請增值一萬韓圜。"]
+      ]
+    },
+    {
+      "id": "dialogue:transport-transfer", "category": "transport",
+      "title": ["Finding a transfer platform", "환승 승강장 찾기", "乗り換えホームを探す", "寻找换乘站台", "尋找轉乘月台", "尋找轉車月台"],
+      "signs": ["sign:transfer", "sign:platform"], "words": ["vocab:transfer", "vocab:platform", "vocab:destination"],
+      "lines": [
+        ["Traveler", "2호선으로 환승하려면 어디로 가야 해요?", "Where should I go to transfer to Line 2?", "二号線に乗り換えるにはどちらへ行けばいいですか？", "换乘2号线应该往哪边走？", "轉乘二號線要往哪裡走？", "轉乘二號線要往哪邊走？"],
+        ["Staff", "환승 표지를 따라가세요.", "Please follow the transfer signs.", "乗り換えの表示に沿って進んでください。", "请沿着换乘标志走。", "請沿著轉乘標示走。", "請沿着轉車指示走。"],
+        ["Traveler", "감사합니다. 승강장은 아래층에 있나요?", "Thank you. Is the platform downstairs?", "ありがとうございます。ホームは下の階ですか？", "谢谢，站台在楼下吗？", "謝謝，月台在樓下嗎？", "謝謝，月台在樓下嗎？"]
+      ]
+    },
+    {
+      "id": "dialogue:shopping-exchange", "category": "shopping",
+      "title": ["Exchanging a size", "사이즈 교환하기", "サイズを交換する", "更换尺码", "更換尺寸", "更換尺碼"],
+      "signs": ["sign:exchange", "sign:cashier"], "words": ["vocab:exchange", "vocab:clothing-size", "vocab:receipt"],
+      "lines": [
+        ["Traveler", "이 옷을 다른 사이즈로 교환할 수 있나요?", "Can I exchange this for another size?", "この服を別のサイズに交換できますか？", "这件衣服可以换个尺码吗？", "這件衣服可以換個尺寸嗎？", "這件衫可以換另一個尺碼嗎？"],
+        ["Staff", "영수증을 보여 주시겠어요?", "Could you show me the receipt?", "レシートを見せていただけますか？", "可以出示一下收据吗？", "可以出示一下收據嗎？", "可以出示收據嗎？"],
+        ["Traveler", "네, 여기 있어요.", "Yes, here it is.", "はい、こちらです。", "好的，在这里。", "好的，在這裡。", "可以，在這裏。"]
+      ]
+    },
+    {
+      "id": "dialogue:shopping-pharmacy", "category": "shopping",
+      "title": ["At a pharmacy", "약국에서", "薬局で", "在药店", "在藥局", "在藥房"],
+      "signs": ["sign:pharmacy"], "words": ["vocab:medicine", "vocab:cold", "vocab:headache", "vocab:pharmacist", "vocab:prescription"],
+      "lines": [
+        ["Traveler", "감기약이 있나요?", "Do you have medicine for a cold?", "風邪薬はありますか？", "有感冒药吗？", "有感冒藥嗎？", "有傷風藥嗎？"],
+        ["Pharmacist", "어떤 증상이 있으세요?", "What symptoms do you have?", "どのような症状ですか？", "您有什么症状？", "您有什麼症狀？", "您有甚麼症狀？"],
+        ["Traveler", "기침이 나고 머리가 아파요.", "I have a cough and a headache.", "咳が出て、頭が痛いです。", "我咳嗽，还头疼。", "我咳嗽，還有頭痛。", "我有咳嗽和頭痛。"]
+      ]
+    },
+    {
+      "id": "dialogue:stay-check-in", "category": "stay",
+      "title": ["Checking in at the front desk", "프런트에서 체크인", "フロントでチェックイン", "在前台办理入住", "在櫃檯辦理入住", "在接待處辦理入住"],
+      "signs": ["sign:front-desk", "sign:check-in"], "words": ["reservation", "vocab:check-in", "vocab:front-desk", "vocab:floor"],
+      "lines": [
+        ["Traveler", "체크인하려고요. 예약했어요.", "I would like to check in. I have a reservation.", "チェックインをお願いします。予約しています。", "我想办理入住，已经预订了。", "我想辦理入住，已經預訂了。", "我想辦理入住，已經預訂了。"],
+        ["Staff", "예약하신 성함을 알려 주세요.", "Please tell me the name on the reservation.", "ご予約のお名前を教えてください。", "请告诉我预订时的姓名。", "請告訴我預訂時的姓名。", "請告訴我預訂時的姓名。"],
+        ["Traveler", "김민수예요. 방은 몇 층인가요?", "It is Kim Minsu. What floor is the room on?", "キム・ミンスです。部屋は何階ですか？", "我叫金敏秀。房间在几楼？", "我叫金敏秀。房間在幾樓？", "我叫金敏秀。房間在幾樓？"]
+      ]
+    },
+    {
+      "id": "dialogue:stay-wifi-towels", "category": "stay",
+      "title": ["Asking for room essentials", "객실에서 필요한 것 요청하기", "客室で必要な物を頼む", "询问客房用品", "詢問客房用品", "詢問客房用品"],
+      "signs": ["sign:guest-room", "sign:wifi"], "words": ["vocab:towel", "vocab:wifi", "vocab:password"],
+      "lines": [
+        ["Traveler", "수건 한 장 더 받을 수 있을까요?", "Could I have one more towel?", "タオルをもう一枚いただけますか？", "可以再给我一条毛巾吗？", "可以再給我一條毛巾嗎？", "可以多給我一條毛巾嗎？"],
+        ["Staff", "네, 가져다드릴게요.", "Yes, I will bring one to you.", "はい、お持ちします。", "好的，我给您送过去。", "好的，我送過去給您。", "可以，我會送過來。"],
+        ["Traveler", "감사합니다. 와이파이 비밀번호도 알려 주세요.", "Thank you. Please also tell me the Wi-Fi password.", "ありがとうございます。Wi-Fiのパスワードも教えてください。", "谢谢，也请告诉我无线网络密码。", "謝謝，也請告訴我無線網路密碼。", "謝謝，也請告訴我無線網絡密碼。"]
+      ]
+    },
+    {
+      "id": "dialogue:directions-crosswalk", "category": "directions",
+      "title": ["Finding the crosswalk", "횡단보도 찾기", "横断歩道を探す", "寻找人行横道", "尋找行人穿越道", "尋找行人過路處"],
+      "signs": ["sign:crosswalk", "sign:this-way"], "words": ["vocab:crosswalk", "vocab:left", "vocab:intersection"],
+      "lines": [
+        ["Traveler", "길을 건너고 싶은데, 횡단보도가 어디예요?", "I would like to cross the road. Where is the crosswalk?", "道を渡りたいのですが、横断歩道はどこですか？", "我想过马路，人行横道在哪里？", "我想過馬路，行人穿越道在哪裡？", "我想過馬路，行人過路處在哪裏？"],
+        ["Local", "앞 사거리에서 왼쪽으로 가세요.", "Turn left at the intersection ahead.", "前の交差点を左に曲がってください。", "在前面的十字路口往左走。", "在前面的十字路口往左走。", "在前面的十字路口向左走。"],
+        ["Traveler", "저쪽이요? 감사합니다.", "Over there? Thank you.", "あちらですか？ありがとうございます。", "是那边吗？谢谢。", "是那邊嗎？謝謝。", "是那邊嗎？謝謝。"]
+      ]
+    },
+    {
+      "id": "dialogue:directions-construction", "category": "directions",
+      "title": ["Walking around construction", "공사 구간 돌아가기", "工事区間を迂回する", "绕过施工路段", "繞過施工路段", "繞過工程路段"],
+      "signs": ["sign:construction", "sign:underpass"], "words": ["vocab:straight", "vocab:right", "vocab:nearby"],
+      "lines": [
+        ["Traveler", "공사 중인데, 이 길로 가도 되나요?", "There is construction. Can I use this path?", "工事中ですが、この道を通ってもいいですか？", "这里在施工，可以走这条路吗？", "這裡在施工，可以走這條路嗎？", "這裏正在施工，可以走這條路嗎？"],
+        ["Local", "오른쪽 길로 돌아가세요.", "Please go around using the path on the right.", "右の道を迂回してください。", "请从右边的路绕过去。", "請從右邊的路繞過去。", "請從右邊的路繞過去。"],
+        ["Traveler", "그다음에는 똑바로 가면 되나요?", "Should I go straight after that?", "その後はまっすぐ行けばいいですか？", "然后一直往前走就可以吗？", "然後一直往前走就可以嗎？", "之後直行就可以嗎？"]
+      ]
+    },
+    {
+      "id": "dialogue:sightseeing-tickets", "category": "sightseeing",
+      "title": ["Buying museum tickets", "박물관 입장권 사기", "博物館の入場券を買う", "购买博物馆门票", "購買博物館門票", "購買博物館門票"],
+      "signs": ["sign:museum", "sign:ticket-office", "sign:admission-ticket"], "words": ["museum", "vocab:admission", "vocab:opening-hours"],
+      "lines": [
+        ["Traveler", "입장권 두 장 주세요. 입장료가 얼마예요?", "Two tickets, please. How much is admission?", "入場券を二枚ください。入場料はいくらですか？", "请给我两张门票，门票多少钱？", "請給我兩張門票，入場費多少錢？", "請給我兩張門票，入場費多少錢？"],
+        ["Staff", "성인 한 분에 만 원이에요.", "It is ten thousand won per adult.", "大人一名、一万ウォンです。", "每位成人一万韩元。", "每位成人一萬韓元。", "每位成人一萬韓圜。"],
+        ["Traveler", "운영 시간은 몇 시까지예요?", "Until what time are you open?", "何時まで開いていますか？", "开放到几点？", "開放到幾點？", "開放至幾點？"]
+      ]
+    },
+    {
+      "id": "dialogue:sightseeing-photos", "category": "sightseeing",
+      "title": ["Asking about photography", "사진 촬영 확인하기", "写真撮影を確認する", "询问拍照规定", "詢問拍照規定", "詢問拍攝安排"],
+      "signs": ["sign:photos-allowed", "sign:no-photos", "sign:exhibition"], "words": ["photo", "vocab:flash", "vocab:exhibition"],
+      "lines": [
+        ["Traveler", "이 전시실에서 사진을 찍어도 되나요?", "May I take photos in this exhibition room?", "この展示室で写真を撮ってもいいですか？", "这个展厅可以拍照吗？", "這個展覽室可以拍照嗎？", "這個展覽廳可以影相嗎？"],
+        ["Staff", "네, 하지만 플래시는 사용하지 마세요.", "Yes, but please do not use flash.", "はい、ただしフラッシュは使わないでください。", "可以，但是请不要用闪光灯。", "可以，但是請不要使用閃光燈。", "可以，但請不要使用閃光燈。"],
+        ["Traveler", "알겠습니다. 감사합니다.", "Understood. Thank you.", "わかりました。ありがとうございます。", "明白了，谢谢。", "了解，謝謝。", "明白，謝謝。"]
+      ]
+    },
+    {
+      "id": "dialogue:everyday-lost-phone", "category": "everyday",
+      "title": ["A lost phone", "잃어버린 전화", "電話の落とし物", "手机遗失", "手機遺失", "遺失電話"],
+      "signs": ["sign:lost-property", "sign:police-station"], "words": ["vocab:lost-item", "vocab:phone", "vocab:belongings"],
+      "lines": [
+        ["Traveler", "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?", "I lost my phone. Where is the lost property office?", "携帯電話をなくしました。遺失物取扱所はどこですか？", "我的手机丢了，失物招领处在哪里？", "我的手機遺失了，失物招領處在哪裡？", "我遺失了手提電話，失物認領處在哪裏？"],
+        ["Staff", "안내 데스크에 물어보세요.", "Please ask at the information desk.", "案内デスクで聞いてください。", "请到服务台询问。", "請到服務台詢問。", "請到詢問處查詢。"],
+        ["Traveler", "영어로 설명해 주실 수 있나요?", "Could you explain in English?", "英語で説明していただけますか？", "可以用英语说明吗？", "可以用英語說明嗎？", "可以用英文解釋嗎？"]
+      ]
+    },
+    {
+      "id": "dialogue:everyday-restroom", "category": "everyday",
+      "title": ["Finding an available restroom", "이용 가능한 화장실 찾기", "使えるトイレを探す", "寻找可用的洗手间", "尋找可使用的洗手間", "尋找可用的洗手間"],
+      "signs": ["sign:restroom", "sign:occupied"], "words": ["restroom", "vocab:help-desk", "sorry"],
+      "lines": [
+        ["Traveler", "실례합니다. 화장실을 이용해도 되나요?", "Excuse me. May I use the restroom?", "すみません。トイレを使ってもいいですか？", "不好意思，可以用一下洗手间吗？", "不好意思，可以使用洗手間嗎？", "不好意思，可以使用洗手間嗎？"],
+        ["Staff", "지금은 사용 중이에요. 잠시 기다려 주세요.", "It is occupied now. Please wait a moment.", "今は使用中です。少しお待ちください。", "现在有人在用，请稍等。", "現在有人在使用，請稍等。", "現在有人使用，請稍等。"],
+        ["Traveler", "네, 감사합니다.", "All right. Thank you.", "はい、ありがとうございます。", "好的，谢谢。", "好的，謝謝。", "好的，謝謝。"]
+      ]
+    }
+  ]
+}

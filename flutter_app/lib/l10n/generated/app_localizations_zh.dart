@@ -2077,6 +2077,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cMachineNote => '机器翻译可能有误。';
 
   @override
+  String get cAiTranslation => 'AI 翻译';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -2618,6 +2621,209 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
+
+  @override
+  String get sPhaseConversation => '会话';
+
+  @override
+  String get sGoWords => '进入单词学习';
+
+  @override
+  String get sGoConversation => '进入会话学习';
+
+  @override
+  String get sKeyExpressions => '核心表达';
+
+  @override
+  String get sSituations => '情景对话';
+
+  @override
+  String sFromSign(String p0) {
+    return '相关标志：$p0';
+  }
+
+  @override
+  String get sStudyWords => '学习单词';
+
+  @override
+  String get sSavedTranslations => '已保存的表达';
+
+  @override
+  String get sSavedEmpty => '还没有保存的表达。';
+
+  @override
+  String get sSaveHint => '保存翻译后会显示在这里。';
+
+  @override
+  String get sOpenSaved => '查看已保存的表达';
+
+  @override
+  String get sUnknownSource => '翻译来源未确认';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻译引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此设备上生成的翻译';
+
+  @override
+  String get sRemoteSource => '服务器翻译';
+
+  @override
+  String get sOfflineReady => '离线翻译已就绪';
+
+  @override
+  String get sPrepareModel => '准备翻译模型';
+
+  @override
+  String get sModelNeeded => '翻译前请先选择已有的GGUF文件。';
+
+  @override
+  String get sModelChecking => '正在检查翻译模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK不包含模型，请另外传入匹配的GGUF文件。';
+
+  @override
+  String get sOriginalArt => '原创学习插图';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '学习用标志插图。韩语：$p0';
+  }
+
+  @override
+  String get sPharmacist => '药剂师';
+
+  @override
+  String get sSwapLanguages => '切换翻译方向';
+
+  @override
+  String get sPlayTranslation => '朗读译文';
+
+  @override
+  String get sSavePhrase => '保存表达';
+
+  @override
+  String get sCloseEmergency => '关闭紧急帮助';
+
+  @override
+  String get sPlayPhrase => '朗读表达';
+
+  @override
+  String get sSosAx => 'SOS 紧急帮助';
+
+  @override
+  String get sTranslateText => '翻译输入的文字';
+
+  @override
+  String get sReadComplete => '阅读完成';
+
+  @override
+  String get sFinishReading => '完成阅读';
+
+  @override
+  String get sFinishReadingHint => '保存为已读并返回。';
+
+  @override
+  String get sPrivacyCurrent => '此设备上的隐私';
+
+  @override
+  String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -3010,97 +3216,636 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 设备内';
 
   @override
-  String get hyTitle => 'HY-C · 设备内翻译';
+  String get content_vocab_rice_meaning => '米饭';
 
   @override
-  String get hyChecking => '正在检查现有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '配菜';
 
   @override
-  String get hyLoading => '正在设备上加载 HY-C…';
+  String get content_vocab_spoon_meaning => '勺子';
 
   @override
-  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+  String get content_vocab_table_meaning => '餐桌';
 
   @override
-  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+  String get content_vocab_serving_meaning => '一人份';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+  String get content_vocab_allergy_meaning => '过敏';
 
   @override
-  String get hyInvalid =>
-      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '设备内翻译超时。原文已保留。';
+  String get content_vocab_latte_meaning => '拿铁';
 
   @override
-  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+  String get content_vocab_ice_meaning => '冰块';
 
   @override
-  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+  String get content_vocab_hot_meaning => '烫';
 
   @override
-  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+  String get content_vocab_cup_meaning => '杯子';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+  String get content_vocab_cup_size_meaning => '大小';
 
   @override
-  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+  String get content_vocab_straw_meaning => '吸管';
 
   @override
-  String get hyImporting => '正在检查或复制现有模型…';
+  String get content_vocab_bus_meaning => '公交车';
 
   @override
-  String get hySelect => '选择现有 GGUF 文件';
+  String get content_vocab_station_meaning => '车站';
 
   @override
-  String get hyConfirm => '确认术语含义（可选）';
+  String get content_vocab_platform_meaning => '站台';
 
   @override
-  String get hyMeaningHelp =>
-      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+  String get content_vocab_transfer_meaning => '换乘';
 
   @override
-  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '票价';
 
   @override
-  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+  String get content_vocab_route_meaning => '路线';
 
   @override
-  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '首班车';
 
   @override
-  String get hyCheckError => '无法检查本地模型。';
+  String get content_vocab_last_train_meaning => '末班车';
 
   @override
-  String get hyImportFailed => '无法导入本地模型。';
+  String get content_vocab_top_up_meaning => '充值';
 
   @override
-  String get hyClose => '关闭';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收据';
+
+  @override
+  String get content_vocab_exchange_meaning => '换货';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '现金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋子';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺码';
+
+  @override
+  String get content_vocab_medicine_meaning => '药';
+
+  @override
+  String get content_vocab_prescription_meaning => '处方';
+
+  @override
+  String get content_vocab_cold_meaning => '感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '头痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '药剂师';
+
+  @override
+  String get content_vocab_hotel_meaning => '酒店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '前台';
+
+  @override
+  String get content_vocab_check_in_meaning => '办理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '办理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '楼层';
+
+  @override
+  String get content_vocab_elevator_meaning => '电梯';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '无线网络';
+
+  @override
+  String get content_vocab_heating_meaning => '暖气';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '空调';
+
+  @override
+  String get content_vocab_password_meaning => '密码';
+
+  @override
+  String get content_vocab_left_meaning => '左边';
+
+  @override
+  String get content_vocab_right_meaning => '右边';
+
+  @override
+  String get content_vocab_straight_meaning => '直走';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_vocab_distance_meaning => '距离';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '门票费';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_vocab_closed_day_meaning => '闭馆日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展览';
+
+  @override
+  String get content_vocab_guide_meaning => '引导员';
+
+  @override
+  String get content_vocab_take_photo_meaning => '拍照';
+
+  @override
+  String get content_vocab_flash_meaning => '闪光灯';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '观景台';
+
+  @override
+  String get content_vocab_park_meaning => '公园';
+
+  @override
+  String get content_vocab_bench_meaning => '长椅';
+
+  @override
+  String get content_vocab_information_meaning => '咨询处';
+
+  @override
+  String get content_vocab_hospital_meaning => '医院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '电话';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '指引';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物品';
+
+  @override
+  String get content_vocab_english_meaning => '英语';
+
+  @override
+  String get content_vocab_korean_meaning => '韩语';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '餐馆';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韩式小吃';
+
+  @override
+  String get content_sign_dine_in_meaning => '堂食';
+
+  @override
+  String get content_sign_order_meaning => '点餐';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡馆';
+
+  @override
+  String get content_sign_order_counter_meaning => '点单处';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐处';
+
+  @override
+  String get content_sign_decaf_meaning => '低因咖啡';
+
+  @override
+  String get content_sign_takeout_meaning => '打包带走';
+
+  @override
+  String get content_sign_subway_meaning => '地铁';
+
+  @override
+  String get content_sign_bus_stop_meaning => '公交站';
+
+  @override
+  String get content_sign_platform_meaning => '站台';
+
+  @override
+  String get content_sign_transfer_meaning => '换乘';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡充值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '出租车候车点';
+
+  @override
+  String get content_sign_boarding_meaning => '乘车处';
+
+  @override
+  String get content_sign_discount_meaning => '打折';
+
+  @override
+  String get content_sign_cashier_meaning => '收银台';
+
+  @override
+  String get content_sign_exchange_meaning => '换货';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免税';
+
+  @override
+  String get content_sign_card_payment_meaning => '刷卡支付';
+
+  @override
+  String get content_sign_hotel_meaning => '酒店';
+
+  @override
+  String get content_sign_front_desk_meaning => '前台';
+
+  @override
+  String get content_sign_check_in_meaning => '办理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '办理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '电梯';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '疏散楼梯';
+
+  @override
+  String get content_sign_wifi_meaning => '无线网络';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '无烟客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '指引';
+
+  @override
+  String get content_sign_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下通道';
+
+  @override
+  String get content_sign_this_way_meaning => '这边';
+
+  @override
+  String get content_sign_construction_meaning => '施工中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '游客咨询处';
+
+  @override
+  String get content_sign_museum_meaning => '博物馆';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入场券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_sign_closed_meaning => '闭馆';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以拍照';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍摄';
+
+  @override
+  String get content_sign_exhibition_meaning => '展厅';
+
+  @override
+  String get content_sign_park_meaning => '公园';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手间';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物招领处';
+
+  @override
+  String get content_sign_police_station_meaning => '派出所';
+
+  @override
+  String get content_sign_hospital_meaning => '医院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸烟';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '两人用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有的，请坐这桌。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '请给我们两碗米饭。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '确认食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我对花生过敏。这道菜里有花生吗？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向厨房确认一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '谢谢，可以做成不辣的吗？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '点冰拿铁';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '请给我一杯冰拿铁。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要什么大小？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要小杯，少放一点冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶和糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以把牛奶另外给我吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，还需要糖吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，谢谢。请帮我打包。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '给交通卡充值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想给交通卡充值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想充多少钱？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '请充一万韩元。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '寻找换乘站台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '换乘2号线应该往哪边走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '请沿着换乘标志走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '谢谢，站台在楼下吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更换尺码';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '这件衣服可以换个尺码吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示一下收据吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '好的，在这里。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在药店';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在前台办理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想办理入住，已经预订了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '请告诉我预订时的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房间在几楼？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '询问客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以再给我一条毛巾吗？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '好的，我给您送过去。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '谢谢，也请告诉我无线网络密码。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '寻找人行横道';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想过马路，人行横道在哪里？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口往左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那边吗？谢谢。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '绕过施工路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '这里在施工，可以走这条路吗？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '请从右边的路绕过去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '然后一直往前走就可以吗？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '购买博物馆门票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '请给我两张门票，门票多少钱？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一万韩元。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '开放到几点？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '询问拍照规定';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning => '这个展厅可以拍照吗？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但是请不要用闪光灯。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '明白了，谢谢。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '手机遗失';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我的手机丢了，失物招领处在哪里？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '请到服务台询问。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英语说明吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '寻找可用的洗手间';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以用一下洗手间吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning => '现在有人在用，请稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -5175,6 +5920,9 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get cMachineNote => '机器翻译可能有误。';
 
   @override
+  String get cAiTranslation => 'AI 翻译';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -5716,6 +6464,209 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
+
+  @override
+  String get sPhaseConversation => '会话';
+
+  @override
+  String get sGoWords => '进入单词学习';
+
+  @override
+  String get sGoConversation => '进入会话学习';
+
+  @override
+  String get sKeyExpressions => '核心表达';
+
+  @override
+  String get sSituations => '情景对话';
+
+  @override
+  String sFromSign(String p0) {
+    return '相关标志：$p0';
+  }
+
+  @override
+  String get sStudyWords => '学习单词';
+
+  @override
+  String get sSavedTranslations => '已保存的表达';
+
+  @override
+  String get sSavedEmpty => '还没有保存的表达。';
+
+  @override
+  String get sSaveHint => '保存翻译后会显示在这里。';
+
+  @override
+  String get sOpenSaved => '查看已保存的表达';
+
+  @override
+  String get sUnknownSource => '翻译来源未确认';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻译引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此设备上生成的翻译';
+
+  @override
+  String get sRemoteSource => '服务器翻译';
+
+  @override
+  String get sOfflineReady => '离线翻译已就绪';
+
+  @override
+  String get sPrepareModel => '准备翻译模型';
+
+  @override
+  String get sModelNeeded => '翻译前请先选择已有的GGUF文件。';
+
+  @override
+  String get sModelChecking => '正在检查翻译模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK不包含模型，请另外传入匹配的GGUF文件。';
+
+  @override
+  String get sOriginalArt => '原创学习插图';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '学习用标志插图。韩语：$p0';
+  }
+
+  @override
+  String get sPharmacist => '药剂师';
+
+  @override
+  String get sSwapLanguages => '切换翻译方向';
+
+  @override
+  String get sPlayTranslation => '朗读译文';
+
+  @override
+  String get sSavePhrase => '保存表达';
+
+  @override
+  String get sCloseEmergency => '关闭紧急帮助';
+
+  @override
+  String get sPlayPhrase => '朗读表达';
+
+  @override
+  String get sSosAx => 'SOS 紧急帮助';
+
+  @override
+  String get sTranslateText => '翻译输入的文字';
+
+  @override
+  String get sReadComplete => '阅读完成';
+
+  @override
+  String get sFinishReading => '完成阅读';
+
+  @override
+  String get sFinishReadingHint => '保存为已读并返回。';
+
+  @override
+  String get sPrivacyCurrent => '此设备上的隐私';
+
+  @override
+  String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -6108,97 +7059,636 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 设备内';
 
   @override
-  String get hyTitle => 'HY-C · 设备内翻译';
+  String get content_vocab_rice_meaning => '米饭';
 
   @override
-  String get hyChecking => '正在检查现有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '配菜';
 
   @override
-  String get hyLoading => '正在设备上加载 HY-C…';
+  String get content_vocab_spoon_meaning => '勺子';
 
   @override
-  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+  String get content_vocab_table_meaning => '餐桌';
 
   @override
-  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+  String get content_vocab_serving_meaning => '一人份';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+  String get content_vocab_allergy_meaning => '过敏';
 
   @override
-  String get hyInvalid =>
-      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '设备内翻译超时。原文已保留。';
+  String get content_vocab_latte_meaning => '拿铁';
 
   @override
-  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+  String get content_vocab_ice_meaning => '冰块';
 
   @override
-  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+  String get content_vocab_hot_meaning => '烫';
 
   @override
-  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+  String get content_vocab_cup_meaning => '杯子';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+  String get content_vocab_cup_size_meaning => '大小';
 
   @override
-  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+  String get content_vocab_straw_meaning => '吸管';
 
   @override
-  String get hyImporting => '正在检查或复制现有模型…';
+  String get content_vocab_bus_meaning => '公交车';
 
   @override
-  String get hySelect => '选择现有 GGUF 文件';
+  String get content_vocab_station_meaning => '车站';
 
   @override
-  String get hyConfirm => '确认术语含义（可选）';
+  String get content_vocab_platform_meaning => '站台';
 
   @override
-  String get hyMeaningHelp =>
-      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+  String get content_vocab_transfer_meaning => '换乘';
 
   @override
-  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '票价';
 
   @override
-  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+  String get content_vocab_route_meaning => '路线';
 
   @override
-  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '首班车';
 
   @override
-  String get hyCheckError => '无法检查本地模型。';
+  String get content_vocab_last_train_meaning => '末班车';
 
   @override
-  String get hyImportFailed => '无法导入本地模型。';
+  String get content_vocab_top_up_meaning => '充值';
 
   @override
-  String get hyClose => '关闭';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收据';
+
+  @override
+  String get content_vocab_exchange_meaning => '换货';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '现金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋子';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺码';
+
+  @override
+  String get content_vocab_medicine_meaning => '药';
+
+  @override
+  String get content_vocab_prescription_meaning => '处方';
+
+  @override
+  String get content_vocab_cold_meaning => '感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '头痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '药剂师';
+
+  @override
+  String get content_vocab_hotel_meaning => '酒店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '前台';
+
+  @override
+  String get content_vocab_check_in_meaning => '办理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '办理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '楼层';
+
+  @override
+  String get content_vocab_elevator_meaning => '电梯';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '无线网络';
+
+  @override
+  String get content_vocab_heating_meaning => '暖气';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '空调';
+
+  @override
+  String get content_vocab_password_meaning => '密码';
+
+  @override
+  String get content_vocab_left_meaning => '左边';
+
+  @override
+  String get content_vocab_right_meaning => '右边';
+
+  @override
+  String get content_vocab_straight_meaning => '直走';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_vocab_distance_meaning => '距离';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '门票费';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_vocab_closed_day_meaning => '闭馆日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展览';
+
+  @override
+  String get content_vocab_guide_meaning => '引导员';
+
+  @override
+  String get content_vocab_take_photo_meaning => '拍照';
+
+  @override
+  String get content_vocab_flash_meaning => '闪光灯';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '观景台';
+
+  @override
+  String get content_vocab_park_meaning => '公园';
+
+  @override
+  String get content_vocab_bench_meaning => '长椅';
+
+  @override
+  String get content_vocab_information_meaning => '咨询处';
+
+  @override
+  String get content_vocab_hospital_meaning => '医院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '电话';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '指引';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物品';
+
+  @override
+  String get content_vocab_english_meaning => '英语';
+
+  @override
+  String get content_vocab_korean_meaning => '韩语';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '餐馆';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韩式小吃';
+
+  @override
+  String get content_sign_dine_in_meaning => '堂食';
+
+  @override
+  String get content_sign_order_meaning => '点餐';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡馆';
+
+  @override
+  String get content_sign_order_counter_meaning => '点单处';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐处';
+
+  @override
+  String get content_sign_decaf_meaning => '低因咖啡';
+
+  @override
+  String get content_sign_takeout_meaning => '打包带走';
+
+  @override
+  String get content_sign_subway_meaning => '地铁';
+
+  @override
+  String get content_sign_bus_stop_meaning => '公交站';
+
+  @override
+  String get content_sign_platform_meaning => '站台';
+
+  @override
+  String get content_sign_transfer_meaning => '换乘';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡充值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '出租车候车点';
+
+  @override
+  String get content_sign_boarding_meaning => '乘车处';
+
+  @override
+  String get content_sign_discount_meaning => '打折';
+
+  @override
+  String get content_sign_cashier_meaning => '收银台';
+
+  @override
+  String get content_sign_exchange_meaning => '换货';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免税';
+
+  @override
+  String get content_sign_card_payment_meaning => '刷卡支付';
+
+  @override
+  String get content_sign_hotel_meaning => '酒店';
+
+  @override
+  String get content_sign_front_desk_meaning => '前台';
+
+  @override
+  String get content_sign_check_in_meaning => '办理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '办理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '电梯';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '疏散楼梯';
+
+  @override
+  String get content_sign_wifi_meaning => '无线网络';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '无烟客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '指引';
+
+  @override
+  String get content_sign_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下通道';
+
+  @override
+  String get content_sign_this_way_meaning => '这边';
+
+  @override
+  String get content_sign_construction_meaning => '施工中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '游客咨询处';
+
+  @override
+  String get content_sign_museum_meaning => '博物馆';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入场券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_sign_closed_meaning => '闭馆';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以拍照';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍摄';
+
+  @override
+  String get content_sign_exhibition_meaning => '展厅';
+
+  @override
+  String get content_sign_park_meaning => '公园';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手间';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物招领处';
+
+  @override
+  String get content_sign_police_station_meaning => '派出所';
+
+  @override
+  String get content_sign_hospital_meaning => '医院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸烟';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '两人用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有的，请坐这桌。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '请给我们两碗米饭。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '确认食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我对花生过敏。这道菜里有花生吗？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向厨房确认一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '谢谢，可以做成不辣的吗？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '点冰拿铁';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '请给我一杯冰拿铁。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要什么大小？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要小杯，少放一点冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶和糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以把牛奶另外给我吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，还需要糖吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，谢谢。请帮我打包。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '给交通卡充值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想给交通卡充值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想充多少钱？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '请充一万韩元。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '寻找换乘站台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '换乘2号线应该往哪边走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '请沿着换乘标志走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '谢谢，站台在楼下吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更换尺码';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '这件衣服可以换个尺码吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示一下收据吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '好的，在这里。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在药店';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在前台办理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想办理入住，已经预订了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '请告诉我预订时的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房间在几楼？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '询问客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以再给我一条毛巾吗？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '好的，我给您送过去。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '谢谢，也请告诉我无线网络密码。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '寻找人行横道';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想过马路，人行横道在哪里？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口往左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那边吗？谢谢。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '绕过施工路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '这里在施工，可以走这条路吗？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '请从右边的路绕过去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '然后一直往前走就可以吗？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '购买博物馆门票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '请给我两张门票，门票多少钱？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一万韩元。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '开放到几点？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '询问拍照规定';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning => '这个展厅可以拍照吗？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但是请不要用闪光灯。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '明白了，谢谢。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '手机遗失';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我的手机丢了，失物招领处在哪里？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '请到服务台询问。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英语说明吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '寻找可用的洗手间';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以用一下洗手间吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning => '现在有人在用，请稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
 }
 
 /// The translations for Chinese, as used in China, using the Han script (`zh_Hans_CN`).
@@ -8273,6 +9763,9 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get cMachineNote => '机器翻译可能有误。';
 
   @override
+  String get cAiTranslation => 'AI 翻译';
+
+  @override
   String get tVocabulary => '单词本';
 
   @override
@@ -8814,6 +10307,209 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   }
 
   @override
+  String get hyDevice => 'HY-C · 设备内';
+
+  @override
+  String get hyTitle => 'HY-C · 设备内翻译';
+
+  @override
+  String get hyChecking => '正在检查现有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在设备上加载 HY-C…';
+
+  @override
+  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+
+  @override
+  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+
+  @override
+  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+
+  @override
+  String get hyInvalid =>
+      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+
+  @override
+  String get hyTimeout => '设备内翻译超时。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+
+  @override
+  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+
+  @override
+  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+
+  @override
+  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在检查或复制现有模型…';
+
+  @override
+  String get hySelect => '选择现有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '确认术语含义（可选）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+
+  @override
+  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+
+  @override
+  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '无法检查本地模型。';
+
+  @override
+  String get hyImportFailed => '无法导入本地模型。';
+
+  @override
+  String get hyClose => '关闭';
+
+  @override
+  String get sPhaseConversation => '会话';
+
+  @override
+  String get sGoWords => '进入单词学习';
+
+  @override
+  String get sGoConversation => '进入会话学习';
+
+  @override
+  String get sKeyExpressions => '核心表达';
+
+  @override
+  String get sSituations => '情景对话';
+
+  @override
+  String sFromSign(String p0) {
+    return '相关标志：$p0';
+  }
+
+  @override
+  String get sStudyWords => '学习单词';
+
+  @override
+  String get sSavedTranslations => '已保存的表达';
+
+  @override
+  String get sSavedEmpty => '还没有保存的表达。';
+
+  @override
+  String get sSaveHint => '保存翻译后会显示在这里。';
+
+  @override
+  String get sOpenSaved => '查看已保存的表达';
+
+  @override
+  String get sUnknownSource => '翻译来源未确认';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻译引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此设备上生成的翻译';
+
+  @override
+  String get sRemoteSource => '服务器翻译';
+
+  @override
+  String get sOfflineReady => '离线翻译已就绪';
+
+  @override
+  String get sPrepareModel => '准备翻译模型';
+
+  @override
+  String get sModelNeeded => '翻译前请先选择已有的GGUF文件。';
+
+  @override
+  String get sModelChecking => '正在检查翻译模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK不包含模型，请另外传入匹配的GGUF文件。';
+
+  @override
+  String get sOriginalArt => '原创学习插图';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '学习用标志插图。韩语：$p0';
+  }
+
+  @override
+  String get sPharmacist => '药剂师';
+
+  @override
+  String get sSwapLanguages => '切换翻译方向';
+
+  @override
+  String get sPlayTranslation => '朗读译文';
+
+  @override
+  String get sSavePhrase => '保存表达';
+
+  @override
+  String get sCloseEmergency => '关闭紧急帮助';
+
+  @override
+  String get sPlayPhrase => '朗读表达';
+
+  @override
+  String get sSosAx => 'SOS 紧急帮助';
+
+  @override
+  String get sTranslateText => '翻译输入的文字';
+
+  @override
+  String get sReadComplete => '阅读完成';
+
+  @override
+  String get sFinishReading => '完成阅读';
+
+  @override
+  String get sFinishReadingHint => '保存为已读并返回。';
+
+  @override
+  String get sPrivacyCurrent => '此设备上的隐私';
+
+  @override
+  String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -9206,97 +10902,636 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 设备内';
 
   @override
-  String get hyTitle => 'HY-C · 设备内翻译';
+  String get content_vocab_rice_meaning => '米饭';
 
   @override
-  String get hyChecking => '正在检查现有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '配菜';
 
   @override
-  String get hyLoading => '正在设备上加载 HY-C…';
+  String get content_vocab_spoon_meaning => '勺子';
 
   @override
-  String get hyTranslating => '正在设备上使用 HY-C 翻译…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻译不可用 — HY-C 需要 ARM64 Android 应用。';
+  String get content_vocab_table_meaning => '餐桌';
 
   @override
-  String get hyLanguages => 'HY-C 仅支持韩语和英语。';
+  String get content_vocab_serving_meaning => '一人份';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。请打开 HY-C 设置并选择本机现有的 GGUF 文件。不会自动下载。';
+  String get content_vocab_allergy_meaning => '过敏';
 
   @override
-  String get hyInvalid =>
-      '模型与已验证的 HY-C 文件不符。请重新选择现有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '无法加载 HY-C。请关闭占用大量内存的应用后重试。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '设备内翻译超时。原文已保留。';
+  String get content_vocab_latte_meaning => '拿铁';
 
   @override
-  String get hyBusy => 'HY-C 正在结束上一项操作。请稍候重试。';
+  String get content_vocab_ice_meaning => '冰块';
 
   @override
-  String get hyFailed => '翻译失败或未完成。原文已保留，请重试。';
+  String get content_vocab_hot_meaning => '烫';
 
   @override
-  String get hyCancelled => '已取消设备内翻译。原文已保留。';
+  String get content_vocab_cup_meaning => '杯子';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 设备。';
+  String get content_vocab_cup_size_meaning => '大小';
 
   @override
-  String get hyFound => '已找到现有模型。加载前将验证 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。请选择本机现有的 GGUF 文件以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此处不会下载模型。Model Lab 使用独立的私有存储，请选择设备本地已有的文件。';
+  String get content_vocab_straw_meaning => '吸管';
 
   @override
-  String get hyImporting => '正在检查或复制现有模型…';
+  String get content_vocab_bus_meaning => '公交车';
 
   @override
-  String get hySelect => '选择现有 GGUF 文件';
+  String get content_vocab_station_meaning => '车站';
 
   @override
-  String get hyConfirm => '确认术语含义（可选）';
+  String get content_vocab_platform_meaning => '站台';
 
   @override
-  String get hyMeaningHelp =>
-      '不确定时请勿勾选。仅对匹配且由您确认含义的表达提供术语提示，不推测地点或情境。话题改变时请重新确认。';
+  String get content_vocab_transfer_meaning => '换乘';
 
   @override
-  String get hyReview => '机器翻译可能有误。请核对姓名、数量、否定和医疗信息。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '文件大小或 SHA-256 与验证过的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '票价';
 
   @override
-  String get hyStorageError => '存储空间不足，复制现有模型需要约 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在结束中，请稍候。';
+  String get content_vocab_route_meaning => '路线';
 
   @override
-  String get hyImportError => '无法导入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '首班车';
 
   @override
-  String get hyCheckError => '无法检查本地模型。';
+  String get content_vocab_last_train_meaning => '末班车';
 
   @override
-  String get hyImportFailed => '无法导入本地模型。';
+  String get content_vocab_top_up_meaning => '充值';
 
   @override
-  String get hyClose => '关闭';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收据';
+
+  @override
+  String get content_vocab_exchange_meaning => '换货';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '现金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋子';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺码';
+
+  @override
+  String get content_vocab_medicine_meaning => '药';
+
+  @override
+  String get content_vocab_prescription_meaning => '处方';
+
+  @override
+  String get content_vocab_cold_meaning => '感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '头痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '药剂师';
+
+  @override
+  String get content_vocab_hotel_meaning => '酒店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '前台';
+
+  @override
+  String get content_vocab_check_in_meaning => '办理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '办理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '楼层';
+
+  @override
+  String get content_vocab_elevator_meaning => '电梯';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '无线网络';
+
+  @override
+  String get content_vocab_heating_meaning => '暖气';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '空调';
+
+  @override
+  String get content_vocab_password_meaning => '密码';
+
+  @override
+  String get content_vocab_left_meaning => '左边';
+
+  @override
+  String get content_vocab_right_meaning => '右边';
+
+  @override
+  String get content_vocab_straight_meaning => '直走';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_vocab_distance_meaning => '距离';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '门票费';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_vocab_closed_day_meaning => '闭馆日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展览';
+
+  @override
+  String get content_vocab_guide_meaning => '引导员';
+
+  @override
+  String get content_vocab_take_photo_meaning => '拍照';
+
+  @override
+  String get content_vocab_flash_meaning => '闪光灯';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '观景台';
+
+  @override
+  String get content_vocab_park_meaning => '公园';
+
+  @override
+  String get content_vocab_bench_meaning => '长椅';
+
+  @override
+  String get content_vocab_information_meaning => '咨询处';
+
+  @override
+  String get content_vocab_hospital_meaning => '医院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '电话';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '指引';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物品';
+
+  @override
+  String get content_vocab_english_meaning => '英语';
+
+  @override
+  String get content_vocab_korean_meaning => '韩语';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '餐馆';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韩式小吃';
+
+  @override
+  String get content_sign_dine_in_meaning => '堂食';
+
+  @override
+  String get content_sign_order_meaning => '点餐';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡馆';
+
+  @override
+  String get content_sign_order_counter_meaning => '点单处';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐处';
+
+  @override
+  String get content_sign_decaf_meaning => '低因咖啡';
+
+  @override
+  String get content_sign_takeout_meaning => '打包带走';
+
+  @override
+  String get content_sign_subway_meaning => '地铁';
+
+  @override
+  String get content_sign_bus_stop_meaning => '公交站';
+
+  @override
+  String get content_sign_platform_meaning => '站台';
+
+  @override
+  String get content_sign_transfer_meaning => '换乘';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票处';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡充值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '出租车候车点';
+
+  @override
+  String get content_sign_boarding_meaning => '乘车处';
+
+  @override
+  String get content_sign_discount_meaning => '打折';
+
+  @override
+  String get content_sign_cashier_meaning => '收银台';
+
+  @override
+  String get content_sign_exchange_meaning => '换货';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免税';
+
+  @override
+  String get content_sign_card_payment_meaning => '刷卡支付';
+
+  @override
+  String get content_sign_hotel_meaning => '酒店';
+
+  @override
+  String get content_sign_front_desk_meaning => '前台';
+
+  @override
+  String get content_sign_check_in_meaning => '办理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '办理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '电梯';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '疏散楼梯';
+
+  @override
+  String get content_sign_wifi_meaning => '无线网络';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '无烟客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '指引';
+
+  @override
+  String get content_sign_crosswalk_meaning => '人行横道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下通道';
+
+  @override
+  String get content_sign_this_way_meaning => '这边';
+
+  @override
+  String get content_sign_construction_meaning => '施工中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '游客咨询处';
+
+  @override
+  String get content_sign_museum_meaning => '博物馆';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入场券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '开放时间';
+
+  @override
+  String get content_sign_closed_meaning => '闭馆';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以拍照';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍摄';
+
+  @override
+  String get content_sign_exhibition_meaning => '展厅';
+
+  @override
+  String get content_sign_park_meaning => '公园';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手间';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物招领处';
+
+  @override
+  String get content_sign_police_station_meaning => '派出所';
+
+  @override
+  String get content_sign_hospital_meaning => '医院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '紧急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸烟';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '两人用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有的，请坐这桌。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '请给我们两碗米饭。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '确认食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我对花生过敏。这道菜里有花生吗？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向厨房确认一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '谢谢，可以做成不辣的吗？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '点冰拿铁';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '请给我一杯冰拿铁。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要什么大小？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要小杯，少放一点冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶和糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以把牛奶另外给我吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，还需要糖吗？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，谢谢。请帮我打包。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '给交通卡充值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想给交通卡充值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想充多少钱？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '请充一万韩元。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '寻找换乘站台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '换乘2号线应该往哪边走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '请沿着换乘标志走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '谢谢，站台在楼下吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更换尺码';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '这件衣服可以换个尺码吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示一下收据吗？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '好的，在这里。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在药店';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在前台办理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想办理入住，已经预订了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '请告诉我预订时的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房间在几楼？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '询问客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以再给我一条毛巾吗？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '好的，我给您送过去。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '谢谢，也请告诉我无线网络密码。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '寻找人行横道';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想过马路，人行横道在哪里？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口往左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那边吗？谢谢。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '绕过施工路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '这里在施工，可以走这条路吗？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '请从右边的路绕过去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '然后一直往前走就可以吗？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '购买博物馆门票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '请给我两张门票，门票多少钱？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一万韩元。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '开放到几点？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '询问拍照规定';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning => '这个展厅可以拍照吗？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但是请不要用闪光灯。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '明白了，谢谢。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '手机遗失';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我的手机丢了，失物招领处在哪里？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '请到服务台询问。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英语说明吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '寻找可用的洗手间';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以用一下洗手间吗？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning => '现在有人在用，请稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -11371,6 +13606,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get cMachineNote => '機器翻譯可能有誤。';
 
   @override
+  String get cAiTranslation => 'AI 翻譯';
+
+  @override
   String get tVocabulary => '單字本';
 
   @override
@@ -11912,6 +14150,209 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
+  String get hyDevice => 'HY-C · 裝置內';
+
+  @override
+  String get hyTitle => 'HY-C · 裝置內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在裝置上載入 HY-C…';
+
+  @override
+  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+
+  @override
+  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+
+  @override
+  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 檔案';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+
+  @override
+  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法匯入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
+
+  @override
+  String get sPhaseConversation => '會話';
+
+  @override
+  String get sGoWords => '進入單字學習';
+
+  @override
+  String get sGoConversation => '進入會話學習';
+
+  @override
+  String get sKeyExpressions => '核心表達';
+
+  @override
+  String get sSituations => '情境對話';
+
+  @override
+  String sFromSign(String p0) {
+    return '相關招牌：$p0';
+  }
+
+  @override
+  String get sStudyWords => '學習單字';
+
+  @override
+  String get sSavedTranslations => '已儲存的表達';
+
+  @override
+  String get sSavedEmpty => '還沒有儲存的表達。';
+
+  @override
+  String get sSaveHint => '儲存翻譯後會顯示在這裡。';
+
+  @override
+  String get sOpenSaved => '查看已儲存的表達';
+
+  @override
+  String get sUnknownSource => '翻譯來源未確認';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻譯引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此裝置上產生的翻譯';
+
+  @override
+  String get sRemoteSource => '伺服器翻譯';
+
+  @override
+  String get sOfflineReady => '離線翻譯已就緒';
+
+  @override
+  String get sPrepareModel => '準備翻譯模型';
+
+  @override
+  String get sModelNeeded => '翻譯前請先選擇現有的 GGUF 檔案。';
+
+  @override
+  String get sModelChecking => '正在檢查翻譯模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK 不包含模型，請另外傳入相符的 GGUF 檔案。';
+
+  @override
+  String get sOriginalArt => '原創學習插圖';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '學習用招牌插圖。韓語：$p0';
+  }
+
+  @override
+  String get sPharmacist => '藥師';
+
+  @override
+  String get sSwapLanguages => '切換翻譯方向';
+
+  @override
+  String get sPlayTranslation => '朗讀譯文';
+
+  @override
+  String get sSavePhrase => '儲存表達';
+
+  @override
+  String get sCloseEmergency => '關閉緊急協助';
+
+  @override
+  String get sPlayPhrase => '朗讀表達';
+
+  @override
+  String get sSosAx => 'SOS 緊急協助';
+
+  @override
+  String get sTranslateText => '翻譯輸入的文字';
+
+  @override
+  String get sReadComplete => '閱讀完成';
+
+  @override
+  String get sFinishReading => '完成閱讀';
+
+  @override
+  String get sFinishReadingHint => '儲存為已讀並返回。';
+
+  @override
+  String get sPrivacyCurrent => '此裝置上的隱私';
+
+  @override
+  String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -12304,97 +14745,638 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 裝置內';
 
   @override
-  String get hyTitle => 'HY-C · 裝置內翻譯';
+  String get content_vocab_rice_meaning => '白飯';
 
   @override
-  String get hyChecking => '正在檢查現有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '配菜';
 
   @override
-  String get hyLoading => '正在裝置上載入 HY-C…';
+  String get content_vocab_spoon_meaning => '湯匙';
 
   @override
-  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+  String get content_vocab_table_meaning => '餐桌';
 
   @override
-  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+  String get content_vocab_serving_meaning => '一人份';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+  String get content_vocab_allergy_meaning => '過敏';
 
   @override
-  String get hyInvalid =>
-      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+  String get content_vocab_latte_meaning => '拿鐵';
 
   @override
-  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+  String get content_vocab_ice_meaning => '冰塊';
 
   @override
-  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+  String get content_vocab_hot_meaning => '燙';
 
   @override
-  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+  String get content_vocab_cup_meaning => '杯子';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+  String get content_vocab_cup_size_meaning => '尺寸';
 
   @override
-  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+  String get content_vocab_straw_meaning => '吸管';
 
   @override
-  String get hyImporting => '正在檢查或複製現有模型…';
+  String get content_vocab_bus_meaning => '公車';
 
   @override
-  String get hySelect => '選擇現有 GGUF 檔案';
+  String get content_vocab_station_meaning => '車站';
 
   @override
-  String get hyConfirm => '確認術語含義（可選）';
+  String get content_vocab_platform_meaning => '月台';
 
   @override
-  String get hyMeaningHelp =>
-      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+  String get content_vocab_transfer_meaning => '轉乘';
 
   @override
-  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '票價';
 
   @override
-  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+  String get content_vocab_route_meaning => '路線';
 
   @override
-  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '首班車';
 
   @override
-  String get hyCheckError => '無法檢查本地模型。';
+  String get content_vocab_last_train_meaning => '末班車';
 
   @override
-  String get hyImportFailed => '無法匯入本地模型。';
+  String get content_vocab_top_up_meaning => '加值';
 
   @override
-  String get hyClose => '關閉';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收據';
+
+  @override
+  String get content_vocab_exchange_meaning => '換貨';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '現金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋子';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺寸';
+
+  @override
+  String get content_vocab_medicine_meaning => '藥';
+
+  @override
+  String get content_vocab_prescription_meaning => '處方箋';
+
+  @override
+  String get content_vocab_cold_meaning => '感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '頭痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '藥師';
+
+  @override
+  String get content_vocab_hotel_meaning => '飯店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '櫃檯';
+
+  @override
+  String get content_vocab_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '樓層';
+
+  @override
+  String get content_vocab_elevator_meaning => '電梯';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '無線網路';
+
+  @override
+  String get content_vocab_heating_meaning => '暖氣';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '冷氣';
+
+  @override
+  String get content_vocab_password_meaning => '密碼';
+
+  @override
+  String get content_vocab_left_meaning => '左邊';
+
+  @override
+  String get content_vocab_right_meaning => '右邊';
+
+  @override
+  String get content_vocab_straight_meaning => '直走';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '行人穿越道';
+
+  @override
+  String get content_vocab_distance_meaning => '距離';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '入場費';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_vocab_closed_day_meaning => '休館日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展覽';
+
+  @override
+  String get content_vocab_guide_meaning => '導覽人員';
+
+  @override
+  String get content_vocab_take_photo_meaning => '拍照';
+
+  @override
+  String get content_vocab_flash_meaning => '閃光燈';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '觀景台';
+
+  @override
+  String get content_vocab_park_meaning => '公園';
+
+  @override
+  String get content_vocab_bench_meaning => '長椅';
+
+  @override
+  String get content_vocab_information_meaning => '服務中心';
+
+  @override
+  String get content_vocab_hospital_meaning => '醫院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '電話';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '遺失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '說明與指引';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物品';
+
+  @override
+  String get content_vocab_english_meaning => '英語';
+
+  @override
+  String get content_vocab_korean_meaning => '韓語';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '餐廳';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韓式小吃';
+
+  @override
+  String get content_sign_dine_in_meaning => '內用';
+
+  @override
+  String get content_sign_order_meaning => '點餐';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡廳';
+
+  @override
+  String get content_sign_order_counter_meaning => '點餐櫃檯';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐處';
+
+  @override
+  String get content_sign_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_sign_takeout_meaning => '外帶';
+
+  @override
+  String get content_sign_subway_meaning => '地鐵';
+
+  @override
+  String get content_sign_bus_stop_meaning => '公車站';
+
+  @override
+  String get content_sign_platform_meaning => '月台';
+
+  @override
+  String get content_sign_transfer_meaning => '轉乘';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡加值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '計程車招呼站';
+
+  @override
+  String get content_sign_boarding_meaning => '搭乘處';
+
+  @override
+  String get content_sign_discount_meaning => '特價';
+
+  @override
+  String get content_sign_cashier_meaning => '收銀台';
+
+  @override
+  String get content_sign_exchange_meaning => '換貨';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免稅';
+
+  @override
+  String get content_sign_card_payment_meaning => '刷卡付款';
+
+  @override
+  String get content_sign_hotel_meaning => '飯店';
+
+  @override
+  String get content_sign_front_desk_meaning => '櫃檯';
+
+  @override
+  String get content_sign_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '電梯';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '逃生樓梯';
+
+  @override
+  String get content_sign_wifi_meaning => '無線網路';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '禁菸客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '服務資訊';
+
+  @override
+  String get content_sign_crosswalk_meaning => '行人穿越道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下道';
+
+  @override
+  String get content_sign_this_way_meaning => '這邊';
+
+  @override
+  String get content_sign_construction_meaning => '施工中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '旅遊服務中心';
+
+  @override
+  String get content_sign_museum_meaning => '博物館';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_sign_closed_meaning => '休館';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以拍照';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍攝';
+
+  @override
+  String get content_sign_exhibition_meaning => '展覽室';
+
+  @override
+  String get content_sign_park_meaning => '公園';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手間';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物招領處';
+
+  @override
+  String get content_sign_police_station_meaning => '警察局';
+
+  @override
+  String get content_sign_hospital_meaning => '醫院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸菸';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '兩人用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '我們兩個人，有位子嗎？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有，請坐這一桌。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '請給我們兩碗白飯。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '確認食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我對花生過敏。這道菜裡有花生嗎？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向廚房確認一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '謝謝，可以做成不辣的嗎？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '點冰拿鐵';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '請給我一杯冰拿鐵。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要什麼尺寸？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要小杯，請少放一點冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶與糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以把牛奶另外給我嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，還需要糖嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，謝謝。請幫我外帶。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '交通卡加值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想幫交通卡加值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想加值多少錢？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '請加值一萬韓元。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '尋找轉乘月台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '轉乘二號線要往哪裡走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '請沿著轉乘標示走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '謝謝，月台在樓下嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更換尺寸';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '這件衣服可以換個尺寸嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示一下收據嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '好的，在這裡。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在藥局';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒藥嗎？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什麼症狀？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想辦理入住，已經預訂了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '請告訴我預訂時的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房間在幾樓？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '詢問客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以再給我一條毛巾嗎？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '好的，我送過去給您。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '謝謝，也請告訴我無線網路密碼。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '尋找行人穿越道';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想過馬路，行人穿越道在哪裡？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口往左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那邊嗎？謝謝。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '繞過施工路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '這裡在施工，可以走這條路嗎？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '請從右邊的路繞過去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '然後一直往前走就可以嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '購買博物館門票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '請給我兩張門票，入場費多少錢？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一萬韓元。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '開放到幾點？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '詢問拍照規定';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      '這個展覽室可以拍照嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但是請不要使用閃光燈。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '了解，謝謝。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '手機遺失';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我的手機遺失了，失物招領處在哪裡？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '請到服務台詢問。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英語說明嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '尋找可使用的洗手間';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以使用洗手間嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '現在有人在使用，請稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
 }
 
 /// The translations for Chinese, as used in Hong Kong, using the Han script (`zh_Hant_HK`).
@@ -14469,6 +17451,9 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get cMachineNote => '機器翻譯可能有誤。';
 
   @override
+  String get cAiTranslation => 'AI 翻譯';
+
+  @override
   String get tVocabulary => '詞彙簿';
 
   @override
@@ -15010,6 +17995,209 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   }
 
   @override
+  String get hyDevice => 'HY-C · 設備內';
+
+  @override
+  String get hyTitle => 'HY-C · 設備內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在設備上加載 HY-C…';
+
+  @override
+  String get hyTranslating => '正在設備上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支持韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請打開 HY-C 設置並選擇本機現有的 GGUF 文件。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 文件不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+
+  @override
+  String get hyLoadFailed => '無法加載 HY-C。請關閉佔用大量內存的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '設備內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消設備內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 設備。';
+
+  @override
+  String get hyFound => '已找到現有模型。加載前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 文件以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有存儲，請選擇設備本地已有的文件。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 文件';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療信息。';
+
+  @override
+  String get hyHashError => '文件大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '存儲空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法導入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法導入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
+
+  @override
+  String get sPhaseConversation => '會話';
+
+  @override
+  String get sGoWords => '進入詞彙學習';
+
+  @override
+  String get sGoConversation => '進入會話學習';
+
+  @override
+  String get sKeyExpressions => '常用表達';
+
+  @override
+  String get sSituations => '情境對話';
+
+  @override
+  String sFromSign(String p0) {
+    return '相關招牌：$p0';
+  }
+
+  @override
+  String get sStudyWords => '學習詞彙';
+
+  @override
+  String get sSavedTranslations => '已儲存的表達';
+
+  @override
+  String get sSavedEmpty => '尚未有已儲存的表達。';
+
+  @override
+  String get sSaveHint => '儲存翻譯後會顯示在這裏。';
+
+  @override
+  String get sOpenSaved => '查看已儲存的表達';
+
+  @override
+  String get sUnknownSource => '翻譯來源未確認';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻譯引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此裝置上產生的翻譯';
+
+  @override
+  String get sRemoteSource => '伺服器翻譯';
+
+  @override
+  String get sOfflineReady => '離線翻譯已準備好';
+
+  @override
+  String get sPrepareModel => '準備翻譯模型';
+
+  @override
+  String get sModelNeeded => '翻譯前請先選擇現有的 GGUF 檔案。';
+
+  @override
+  String get sModelChecking => '正在檢查翻譯模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK 不包含模型，請另外傳入相符的 GGUF 檔案。';
+
+  @override
+  String get sOriginalArt => '原創學習插圖';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '學習用招牌插圖。韓文：$p0';
+  }
+
+  @override
+  String get sPharmacist => '藥劑師';
+
+  @override
+  String get sSwapLanguages => '切換翻譯方向';
+
+  @override
+  String get sPlayTranslation => '朗讀譯文';
+
+  @override
+  String get sSavePhrase => '儲存表達';
+
+  @override
+  String get sCloseEmergency => '關閉緊急協助';
+
+  @override
+  String get sPlayPhrase => '朗讀表達';
+
+  @override
+  String get sSosAx => 'SOS 緊急協助';
+
+  @override
+  String get sTranslateText => '翻譯輸入的文字';
+
+  @override
+  String get sReadComplete => '閱讀完成';
+
+  @override
+  String get sFinishReading => '完成閱讀';
+
+  @override
+  String get sFinishReadingHint => '儲存為已讀並返回。';
+
+  @override
+  String get sPrivacyCurrent => '此裝置上的私隱';
+
+  @override
+  String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連線。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -15402,97 +18590,636 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 設備內';
 
   @override
-  String get hyTitle => 'HY-C · 設備內翻譯';
+  String get content_vocab_rice_meaning => '白飯';
 
   @override
-  String get hyChecking => '正在檢查現有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '餸菜';
 
   @override
-  String get hyLoading => '正在設備上加載 HY-C…';
+  String get content_vocab_spoon_meaning => '匙羹';
 
   @override
-  String get hyTranslating => '正在設備上使用 HY-C 翻譯…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+  String get content_vocab_table_meaning => '餐枱';
 
   @override
-  String get hyLanguages => 'HY-C 僅支持韓語和英語。';
+  String get content_vocab_serving_meaning => '一人份量';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。請打開 HY-C 設置並選擇本機現有的 GGUF 文件。不會自動下載。';
+  String get content_vocab_allergy_meaning => '敏感';
 
   @override
-  String get hyInvalid =>
-      '模型與已驗證的 HY-C 文件不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 文件。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '無法加載 HY-C。請關閉佔用大量內存的應用後重試。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '設備內翻譯超時。原文已保留。';
+  String get content_vocab_latte_meaning => '鮮奶咖啡';
 
   @override
-  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+  String get content_vocab_ice_meaning => '冰粒';
 
   @override
-  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+  String get content_vocab_hot_meaning => '熱';
 
   @override
-  String get hyCancelled => '已取消設備內翻譯。原文已保留。';
+  String get content_vocab_cup_meaning => '杯';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 設備。';
+  String get content_vocab_cup_size_meaning => '大小';
 
   @override
-  String get hyFound => '已找到現有模型。加載前將驗證 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 文件以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有存儲，請選擇設備本地已有的文件。';
+  String get content_vocab_straw_meaning => '飲管';
 
   @override
-  String get hyImporting => '正在檢查或複製現有模型…';
+  String get content_vocab_bus_meaning => '巴士';
 
   @override
-  String get hySelect => '選擇現有 GGUF 文件';
+  String get content_vocab_station_meaning => '車站';
 
   @override
-  String get hyConfirm => '確認術語含義（可選）';
+  String get content_vocab_platform_meaning => '月台';
 
   @override
-  String get hyMeaningHelp =>
-      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+  String get content_vocab_transfer_meaning => '轉車';
 
   @override
-  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療信息。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '文件大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '車費';
 
   @override
-  String get hyStorageError => '存儲空間不足，複製現有模型需要約 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+  String get content_vocab_route_meaning => '路線';
 
   @override
-  String get hyImportError => '無法導入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '頭班車';
 
   @override
-  String get hyCheckError => '無法檢查本地模型。';
+  String get content_vocab_last_train_meaning => '尾班車';
 
   @override
-  String get hyImportFailed => '無法導入本地模型。';
+  String get content_vocab_top_up_meaning => '增值';
 
   @override
-  String get hyClose => '關閉';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收據';
+
+  @override
+  String get content_vocab_exchange_meaning => '換貨';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '現金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '膠袋';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺碼';
+
+  @override
+  String get content_vocab_medicine_meaning => '藥';
+
+  @override
+  String get content_vocab_prescription_meaning => '醫生處方';
+
+  @override
+  String get content_vocab_cold_meaning => '傷風感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '頭痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '藥劑師';
+
+  @override
+  String get content_vocab_hotel_meaning => '酒店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '接待處';
+
+  @override
+  String get content_vocab_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '樓層';
+
+  @override
+  String get content_vocab_elevator_meaning => '升降機';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '無線網絡';
+
+  @override
+  String get content_vocab_heating_meaning => '暖氣';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '冷氣';
+
+  @override
+  String get content_vocab_password_meaning => '密碼';
+
+  @override
+  String get content_vocab_left_meaning => '左邊';
+
+  @override
+  String get content_vocab_right_meaning => '右邊';
+
+  @override
+  String get content_vocab_straight_meaning => '直行';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '行人過路處';
+
+  @override
+  String get content_vocab_distance_meaning => '距離';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '入場費';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_vocab_closed_day_meaning => '休館日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展覽';
+
+  @override
+  String get content_vocab_guide_meaning => '導賞員';
+
+  @override
+  String get content_vocab_take_photo_meaning => '影相';
+
+  @override
+  String get content_vocab_flash_meaning => '閃光燈';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '觀景台';
+
+  @override
+  String get content_vocab_park_meaning => '公園';
+
+  @override
+  String get content_vocab_bench_meaning => '長櫈';
+
+  @override
+  String get content_vocab_information_meaning => '詢問處';
+
+  @override
+  String get content_vocab_hospital_meaning => '醫院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '電話';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '指示及協助';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物件';
+
+  @override
+  String get content_vocab_english_meaning => '英語';
+
+  @override
+  String get content_vocab_korean_meaning => '韓文';
+
+  @override
+  String get content_vocab_men_meaning => '男士';
+
+  @override
+  String get content_vocab_women_meaning => '女士';
+
+  @override
+  String get content_sign_restaurant_meaning => '食肆';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韓式小食';
+
+  @override
+  String get content_sign_dine_in_meaning => '堂食';
+
+  @override
+  String get content_sign_order_meaning => '落單';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡店';
+
+  @override
+  String get content_sign_order_counter_meaning => '落單處';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐處';
+
+  @override
+  String get content_sign_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_sign_takeout_meaning => '外賣自取';
+
+  @override
+  String get content_sign_subway_meaning => '地鐵';
+
+  @override
+  String get content_sign_bus_stop_meaning => '巴士站';
+
+  @override
+  String get content_sign_platform_meaning => '月台';
+
+  @override
+  String get content_sign_transfer_meaning => '轉車';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡增值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '的士站';
+
+  @override
+  String get content_sign_boarding_meaning => '上車處';
+
+  @override
+  String get content_sign_discount_meaning => '減價';
+
+  @override
+  String get content_sign_cashier_meaning => '收銀處';
+
+  @override
+  String get content_sign_exchange_meaning => '換貨';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免稅';
+
+  @override
+  String get content_sign_card_payment_meaning => '信用卡付款';
+
+  @override
+  String get content_sign_hotel_meaning => '酒店';
+
+  @override
+  String get content_sign_front_desk_meaning => '接待處';
+
+  @override
+  String get content_sign_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '升降機';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '走火樓梯';
+
+  @override
+  String get content_sign_wifi_meaning => '無線網絡';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '禁煙客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '查詢資訊';
+
+  @override
+  String get content_sign_crosswalk_meaning => '行人過路處';
+
+  @override
+  String get content_sign_underpass_meaning => '行人隧道';
+
+  @override
+  String get content_sign_this_way_meaning => '這邊';
+
+  @override
+  String get content_sign_construction_meaning => '工程進行中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '旅客諮詢中心';
+
+  @override
+  String get content_sign_museum_meaning => '博物館';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_sign_closed_meaning => '休館';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以影相';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍攝';
+
+  @override
+  String get content_sign_exhibition_meaning => '展覽廳';
+
+  @override
+  String get content_sign_park_meaning => '公園';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手間';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物認領處';
+
+  @override
+  String get content_sign_police_station_meaning => '警署';
+
+  @override
+  String get content_sign_hospital_meaning => '醫院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸煙';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '兩位用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning => '我們兩位，有位嗎？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有，請坐這張枱。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '請給我們兩碗白飯。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '確認食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我對花生敏感。這道菜有花生嗎？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向廚房確認一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '謝謝，可以做成不辣的嗎？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '點凍鮮奶咖啡';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '請給我一杯凍鮮奶咖啡。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要甚麼大小？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要細杯，請少冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶和糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以另外給我牛奶嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，也需要糖嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，謝謝。請幫我打包。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '交通卡增值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想為交通卡增值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想增值多少錢？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '請增值一萬韓圜。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '尋找轉車月台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '轉乘二號線要往哪邊走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '請沿着轉車指示走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '謝謝，月台在樓下嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更換尺碼';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '這件衫可以換另一個尺碼嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示收據嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '可以，在這裏。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在藥房';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有傷風藥嗎？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有甚麼症狀？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我有咳嗽和頭痛。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在接待處辦理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想辦理入住，已經預訂了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '請告訴我預訂時的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房間在幾樓？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '詢問客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以多給我一條毛巾嗎？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '可以，我會送過來。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '謝謝，也請告訴我無線網絡密碼。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '尋找行人過路處';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想過馬路，行人過路處在哪裏？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口向左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那邊嗎？謝謝。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '繞過工程路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '這裏正在施工，可以走這條路嗎？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '請從右邊的路繞過去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '之後直行就可以嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '購買博物館門票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '請給我兩張門票，入場費多少錢？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一萬韓圜。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '開放至幾點？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '詢問拍攝安排';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      '這個展覽廳可以影相嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但請不要使用閃光燈。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '明白，謝謝。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '遺失電話';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我遺失了手提電話，失物認領處在哪裏？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '請到詢問處查詢。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英文解釋嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '尋找可用的洗手間';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以使用洗手間嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning => '現在有人使用，請稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -17567,6 +21294,9 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get cMachineNote => '機器翻譯可能有誤。';
 
   @override
+  String get cAiTranslation => 'AI 翻譯';
+
+  @override
   String get tVocabulary => '單字本';
 
   @override
@@ -18108,6 +21838,209 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   }
 
   @override
+  String get hyDevice => 'HY-C · 裝置內';
+
+  @override
+  String get hyTitle => 'HY-C · 裝置內翻譯';
+
+  @override
+  String get hyChecking => '正在檢查現有 HY-C 模型…';
+
+  @override
+  String get hyLoading => '正在裝置上載入 HY-C…';
+
+  @override
+  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+
+  @override
+  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+
+  @override
+  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+
+  @override
+  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+
+  @override
+  String get hyInvalid =>
+      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+
+  @override
+  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+
+  @override
+  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+
+  @override
+  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+
+  @override
+  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+
+  @override
+  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+
+  @override
+  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+
+  @override
+  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+
+  @override
+  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+
+  @override
+  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+
+  @override
+  String get hyImporting => '正在檢查或複製現有模型…';
+
+  @override
+  String get hySelect => '選擇現有 GGUF 檔案';
+
+  @override
+  String get hyConfirm => '確認術語含義（可選）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+
+  @override
+  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+
+  @override
+  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+
+  @override
+  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+
+  @override
+  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+
+  @override
+  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+
+  @override
+  String get hyCheckError => '無法檢查本地模型。';
+
+  @override
+  String get hyImportFailed => '無法匯入本地模型。';
+
+  @override
+  String get hyClose => '關閉';
+
+  @override
+  String get sPhaseConversation => '會話';
+
+  @override
+  String get sGoWords => '進入單字學習';
+
+  @override
+  String get sGoConversation => '進入會話學習';
+
+  @override
+  String get sKeyExpressions => '核心表達';
+
+  @override
+  String get sSituations => '情境對話';
+
+  @override
+  String sFromSign(String p0) {
+    return '相關招牌：$p0';
+  }
+
+  @override
+  String get sStudyWords => '學習單字';
+
+  @override
+  String get sSavedTranslations => '已儲存的表達';
+
+  @override
+  String get sSavedEmpty => '還沒有儲存的表達。';
+
+  @override
+  String get sSaveHint => '儲存翻譯後會顯示在這裡。';
+
+  @override
+  String get sOpenSaved => '查看已儲存的表達';
+
+  @override
+  String get sUnknownSource => '翻譯來源未確認';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻譯引擎：$p0';
+  }
+
+  @override
+  String get sDeviceSource => '在此裝置上產生的翻譯';
+
+  @override
+  String get sRemoteSource => '伺服器翻譯';
+
+  @override
+  String get sOfflineReady => '離線翻譯已就緒';
+
+  @override
+  String get sPrepareModel => '準備翻譯模型';
+
+  @override
+  String get sModelNeeded => '翻譯前請先選擇現有的 GGUF 檔案。';
+
+  @override
+  String get sModelChecking => '正在檢查翻譯模型…';
+
+  @override
+  String get sModelFileSeparate => 'APK 不包含模型，請另外傳入相符的 GGUF 檔案。';
+
+  @override
+  String get sOriginalArt => '原創學習插圖';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '學習用招牌插圖。韓語：$p0';
+  }
+
+  @override
+  String get sPharmacist => '藥師';
+
+  @override
+  String get sSwapLanguages => '切換翻譯方向';
+
+  @override
+  String get sPlayTranslation => '朗讀譯文';
+
+  @override
+  String get sSavePhrase => '儲存表達';
+
+  @override
+  String get sCloseEmergency => '關閉緊急協助';
+
+  @override
+  String get sPlayPhrase => '朗讀表達';
+
+  @override
+  String get sSosAx => 'SOS 緊急協助';
+
+  @override
+  String get sTranslateText => '翻譯輸入的文字';
+
+  @override
+  String get sReadComplete => '閱讀完成';
+
+  @override
+  String get sFinishReading => '完成閱讀';
+
+  @override
+  String get sFinishReadingHint => '儲存為已讀並返回。';
+
+  @override
+  String get sPrivacyCurrent => '此裝置上的隱私';
+
+  @override
+  String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -18500,95 +22433,636 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_photo_reply_meaning => '好的，可以。';
-  @override
-  String get hyDevice => 'HY-C · 裝置內';
 
   @override
-  String get hyTitle => 'HY-C · 裝置內翻譯';
+  String get content_vocab_rice_meaning => '白飯';
 
   @override
-  String get hyChecking => '正在檢查現有 HY-C 模型…';
+  String get content_vocab_side_dish_meaning => '配菜';
 
   @override
-  String get hyLoading => '正在裝置上載入 HY-C…';
+  String get content_vocab_spoon_meaning => '湯匙';
 
   @override
-  String get hyTranslating => '正在裝置上使用 HY-C 翻譯…';
+  String get content_vocab_chopsticks_meaning => '筷子';
 
   @override
-  String get hyUnsupported => '翻譯不可用 — HY-C 需要 ARM64 Android 應用。';
+  String get content_vocab_table_meaning => '餐桌';
 
   @override
-  String get hyLanguages => 'HY-C 僅支援韓語和英語。';
+  String get content_vocab_serving_meaning => '一人份';
 
   @override
-  String get hyMissing => '缺少 HY-C 模型。請開啟 HY-C 設定並選擇本機現有的 GGUF 檔案。不會自動下載。';
+  String get content_vocab_allergy_meaning => '過敏';
 
   @override
-  String get hyInvalid =>
-      '模型與已驗證的 HY-C 檔案不符。請重新選擇現有的 Hy-MT2 1.8B Q4_K_M GGUF 檔案。';
+  String get content_vocab_spicy_meaning => '辣';
 
   @override
-  String get hyLoadFailed => '無法載入 HY-C。請關閉佔用大量記憶體的應用後重試。原文已保留。';
+  String get content_vocab_tea_meaning => '茶';
 
   @override
-  String get hyTimeout => '裝置內翻譯超時。原文已保留。';
+  String get content_vocab_latte_meaning => '拿鐵';
 
   @override
-  String get hyBusy => 'HY-C 正在結束上一項操作。請稍候重試。';
+  String get content_vocab_ice_meaning => '冰塊';
 
   @override
-  String get hyFailed => '翻譯失敗或未完成。原文已保留，請重試。';
+  String get content_vocab_hot_meaning => '燙';
 
   @override
-  String get hyCancelled => '已取消裝置內翻譯。原文已保留。';
+  String get content_vocab_cup_meaning => '杯子';
 
   @override
-  String get hyRequired => 'HY-C 需要 ARM64 Android 裝置。';
+  String get content_vocab_cup_size_meaning => '尺寸';
 
   @override
-  String get hyFound => '已找到現有模型。載入前將驗證 SHA-256。';
+  String get content_vocab_sugar_meaning => '糖';
 
   @override
-  String get hySelectMissing => '缺少模型。請選擇本機現有的 GGUF 檔案以使用 HY-C。';
+  String get content_vocab_milk_meaning => '牛奶';
 
   @override
-  String get hyLocalOnly => '此處不會下載模型。Model Lab 使用獨立的私有儲存，請選擇裝置本地已有的檔案。';
+  String get content_vocab_straw_meaning => '吸管';
 
   @override
-  String get hyImporting => '正在檢查或複製現有模型…';
+  String get content_vocab_bus_meaning => '公車';
 
   @override
-  String get hySelect => '選擇現有 GGUF 檔案';
+  String get content_vocab_station_meaning => '車站';
 
   @override
-  String get hyConfirm => '確認術語含義（可選）';
+  String get content_vocab_platform_meaning => '月台';
 
   @override
-  String get hyMeaningHelp =>
-      '不確定時請勿勾選。僅對匹配且由您確認含義的表達提供術語提示，不推測地點或情境。話題改變時請重新確認。';
+  String get content_vocab_transfer_meaning => '轉乘';
 
   @override
-  String get hyReview => '機器翻譯可能有誤。請核對姓名、數量、否定和醫療資訊。';
+  String get content_vocab_transport_card_meaning => '交通卡';
 
   @override
-  String get hyHashError => '檔案大小或 SHA-256 與驗證過的 HY-C 模型不符。';
+  String get content_vocab_fare_meaning => '票價';
 
   @override
-  String get hyStorageError => '儲存空間不足，複製現有模型需要約 1.2 GB。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => '本地模型操作仍在結束中，請稍候。';
+  String get content_vocab_route_meaning => '路線';
 
   @override
-  String get hyImportError => '無法匯入本地模型。原有模型已保留。';
+  String get content_vocab_first_train_meaning => '首班車';
 
   @override
-  String get hyCheckError => '無法檢查本地模型。';
+  String get content_vocab_last_train_meaning => '末班車';
 
   @override
-  String get hyImportFailed => '無法匯入本地模型。';
+  String get content_vocab_top_up_meaning => '加值';
 
   @override
-  String get hyClose => '關閉';
+  String get content_vocab_discount_meaning => '折扣';
+
+  @override
+  String get content_vocab_receipt_meaning => '收據';
+
+  @override
+  String get content_vocab_exchange_meaning => '換貨';
+
+  @override
+  String get content_vocab_refund_meaning => '退款';
+
+  @override
+  String get content_vocab_cash_meaning => '現金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋子';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '尺寸';
+
+  @override
+  String get content_vocab_medicine_meaning => '藥';
+
+  @override
+  String get content_vocab_prescription_meaning => '處方箋';
+
+  @override
+  String get content_vocab_cold_meaning => '感冒';
+
+  @override
+  String get content_vocab_headache_meaning => '頭痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '藥師';
+
+  @override
+  String get content_vocab_hotel_meaning => '飯店';
+
+  @override
+  String get content_vocab_front_desk_meaning => '櫃檯';
+
+  @override
+  String get content_vocab_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_vocab_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_vocab_floor_meaning => '樓層';
+
+  @override
+  String get content_vocab_elevator_meaning => '電梯';
+
+  @override
+  String get content_vocab_towel_meaning => '毛巾';
+
+  @override
+  String get content_vocab_breakfast_meaning => '早餐';
+
+  @override
+  String get content_vocab_wifi_meaning => '無線網路';
+
+  @override
+  String get content_vocab_heating_meaning => '暖氣';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '冷氣';
+
+  @override
+  String get content_vocab_password_meaning => '密碼';
+
+  @override
+  String get content_vocab_left_meaning => '左邊';
+
+  @override
+  String get content_vocab_right_meaning => '右邊';
+
+  @override
+  String get content_vocab_straight_meaning => '直走';
+
+  @override
+  String get content_vocab_intersection_meaning => '十字路口';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '行人穿越道';
+
+  @override
+  String get content_vocab_distance_meaning => '距離';
+
+  @override
+  String get content_vocab_nearby_meaning => '附近';
+
+  @override
+  String get content_vocab_admission_meaning => '入場費';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_vocab_closed_day_meaning => '休館日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展覽';
+
+  @override
+  String get content_vocab_guide_meaning => '導覽人員';
+
+  @override
+  String get content_vocab_take_photo_meaning => '拍照';
+
+  @override
+  String get content_vocab_flash_meaning => '閃光燈';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '觀景台';
+
+  @override
+  String get content_vocab_park_meaning => '公園';
+
+  @override
+  String get content_vocab_bench_meaning => '長椅';
+
+  @override
+  String get content_vocab_information_meaning => '服務中心';
+
+  @override
+  String get content_vocab_hospital_meaning => '醫院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '電話';
+
+  @override
+  String get content_vocab_address_meaning => '地址';
+
+  @override
+  String get content_vocab_lost_item_meaning => '遺失物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '說明與指引';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_vocab_belongings_meaning => '物品';
+
+  @override
+  String get content_vocab_english_meaning => '英語';
+
+  @override
+  String get content_vocab_korean_meaning => '韓語';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '餐廳';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韓式小吃';
+
+  @override
+  String get content_sign_dine_in_meaning => '內用';
+
+  @override
+  String get content_sign_order_meaning => '點餐';
+
+  @override
+  String get content_sign_self_service_meaning => '自助';
+
+  @override
+  String get content_sign_cafe_meaning => '咖啡廳';
+
+  @override
+  String get content_sign_order_counter_meaning => '點餐櫃檯';
+
+  @override
+  String get content_sign_pickup_meaning => '取餐處';
+
+  @override
+  String get content_sign_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_sign_takeout_meaning => '外帶';
+
+  @override
+  String get content_sign_subway_meaning => '地鐵';
+
+  @override
+  String get content_sign_bus_stop_meaning => '公車站';
+
+  @override
+  String get content_sign_platform_meaning => '月台';
+
+  @override
+  String get content_sign_transfer_meaning => '轉乘';
+
+  @override
+  String get content_sign_ticket_office_meaning => '售票處';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通卡加值';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '計程車招呼站';
+
+  @override
+  String get content_sign_boarding_meaning => '搭乘處';
+
+  @override
+  String get content_sign_discount_meaning => '特價';
+
+  @override
+  String get content_sign_cashier_meaning => '收銀台';
+
+  @override
+  String get content_sign_exchange_meaning => '換貨';
+
+  @override
+  String get content_sign_refund_meaning => '退款';
+
+  @override
+  String get content_sign_tax_free_meaning => '免稅';
+
+  @override
+  String get content_sign_card_payment_meaning => '刷卡付款';
+
+  @override
+  String get content_sign_hotel_meaning => '飯店';
+
+  @override
+  String get content_sign_front_desk_meaning => '櫃檯';
+
+  @override
+  String get content_sign_check_in_meaning => '辦理入住';
+
+  @override
+  String get content_sign_check_out_meaning => '辦理退房';
+
+  @override
+  String get content_sign_guest_room_meaning => '客房';
+
+  @override
+  String get content_sign_breakfast_meaning => '早餐';
+
+  @override
+  String get content_sign_elevator_meaning => '電梯';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '逃生樓梯';
+
+  @override
+  String get content_sign_wifi_meaning => '無線網路';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '禁菸客房';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '服務資訊';
+
+  @override
+  String get content_sign_crosswalk_meaning => '行人穿越道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下道';
+
+  @override
+  String get content_sign_this_way_meaning => '這邊';
+
+  @override
+  String get content_sign_construction_meaning => '施工中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '旅遊服務中心';
+
+  @override
+  String get content_sign_museum_meaning => '博物館';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '開放時間';
+
+  @override
+  String get content_sign_closed_meaning => '休館';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '可以拍照';
+
+  @override
+  String get content_sign_no_photos_meaning => '禁止拍攝';
+
+  @override
+  String get content_sign_exhibition_meaning => '展覽室';
+
+  @override
+  String get content_sign_park_meaning => '公園';
+
+  @override
+  String get content_sign_restroom_meaning => '洗手間';
+
+  @override
+  String get content_sign_men_meaning => '男士';
+
+  @override
+  String get content_sign_women_meaning => '女士';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '失物招領處';
+
+  @override
+  String get content_sign_police_station_meaning => '警察局';
+
+  @override
+  String get content_sign_hospital_meaning => '醫院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '緊急出口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁止吸菸';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '兩人用餐';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '我們兩個人，有位子嗎？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning => '有，請坐這一桌。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => '請給我們兩碗白飯。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '確認食材';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '我對花生過敏。這道菜裡有花生嗎？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '我向廚房確認一下。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '謝謝，可以做成不辣的嗎？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '點冰拿鐵';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => '請給我一杯冰拿鐵。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '您要什麼尺寸？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning => '要小杯，請少放一點冰。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '牛奶與糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '可以把牛奶另外給我嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '可以，還需要糖嗎？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '不用，謝謝。請幫我外帶。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '交通卡加值';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning => '我想幫交通卡加值。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '您想加值多少錢？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '請加值一萬韓元。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '尋找轉乘月台';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '轉乘二號線要往哪裡走？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning => '請沿著轉乘標示走。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning => '謝謝，月台在樓下嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '更換尺寸';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '這件衣服可以換個尺寸嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning => '可以出示一下收據嗎？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '好的，在這裡。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '在藥局';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒藥嗎？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什麼症狀？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '我想辦理入住，已經預訂了。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning => '請告訴我預訂時的姓名。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning => '我叫金敏秀。房間在幾樓？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '詢問客房用品';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning => '可以再給我一條毛巾嗎？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '好的，我送過去給您。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '謝謝，也請告訴我無線網路密碼。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '尋找行人穿越道';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '我想過馬路，行人穿越道在哪裡？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '在前面的十字路口往左走。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning => '是那邊嗎？謝謝。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '繞過施工路段';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '這裡在施工，可以走這條路嗎？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '請從右邊的路繞過去。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '然後一直往前走就可以嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '購買博物館門票';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '請給我兩張門票，入場費多少錢？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning => '每位成人一萬韓元。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning => '開放到幾點？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '詢問拍照規定';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      '這個展覽室可以拍照嗎？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '可以，但是請不要使用閃光燈。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning => '了解，謝謝。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '手機遺失';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '我的手機遺失了，失物招領處在哪裡？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning => '請到服務台詢問。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning => '可以用英語說明嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '尋找可使用的洗手間';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '不好意思，可以使用洗手間嗎？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '現在有人在使用，請稍等。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
 }

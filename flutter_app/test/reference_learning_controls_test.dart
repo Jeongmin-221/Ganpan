@@ -1,3 +1,5 @@
+import 'support/travel_navigation.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -58,7 +60,7 @@ void main() {
   }
 
   Future<void> tap(WidgetTester t, Finder target) async {
-    await Scrollable.ensureVisible(t.element(target), alignment: .5);
+    await revealCurrent(t, target);
     await t.pumpAndSettle();
     await t.tap(target);
     await t.pumpAndSettle();
@@ -69,7 +71,7 @@ void main() {
     LearningStore store,
     ReadingPositionStore reading,
     _Voice voice, {
-    int step = 0,
+    int step = 1,
     Locale locale = const Locale('ko', 'KR'),
     double scale = 1,
   }) async {
@@ -110,7 +112,7 @@ void main() {
   }
 
   void selected(WidgetTester t, String prefix, int active) {
-    for (var i = 0; i < 4; i++) {
+    for (var i = 0; i < 3; i++) {
       final node = t
           .getSemantics(find.byKey(ValueKey('$prefix-$i')))
           .getSemanticsData();
@@ -169,7 +171,7 @@ void main() {
       addTearDown(voice.dispose);
       final words = travelCatalog.wordsFor('restaurant');
       await direct(t, store, reading, voice);
-      selected(t, 'lesson-step', 0);
+      selected(t, 'lesson-step', 1);
       expect(
         t
             .getSemantics(find.bySemanticsLabel('이전 단어'))
@@ -192,15 +194,16 @@ void main() {
       );
       // Jump only the bookmark to the last card; do not synthesize completion.
       await reading.record(
-        ReadingPosition('restaurant', 0, item: words.length - 1),
+        ReadingPosition('restaurant', 1, item: words.length - 1),
       );
       await direct(t, store, reading, voice);
       final next = find.byKey(const ValueKey('lesson-next-word'));
       await t.ensureVisible(next);
       await t.pumpAndSettle();
-      expect(t.getSemantics(next).label, '간판 학습으로');
+      expect(t.getSemantics(next).label, '회화 학습으로');
       await tap(t, next);
-      selected(t, 'lesson-step', 1);
+      selected(t, 'lesson-step', 2);
+      await tap(t, find.byKey(const ValueKey('lesson-step-0')));
       final signs = travelCatalog.signsFor('restaurant');
       for (var i = 0; i < signs.length; i++) {
         final signNext = find.byKey(const ValueKey('lesson-next-sign'));
@@ -209,11 +212,12 @@ void main() {
         await t.pumpAndSettle();
         expect(
           t.getSemantics(signNext).label,
-          i + 1 < signs.length ? '다음 간판' : '문장 학습으로',
+          i + 1 < signs.length ? '다음 간판' : '단어 학습으로',
         );
         await tap(t, signNext);
       }
-      await tap(t, find.byKey(const ValueKey('lesson-step-3')));
+      await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
       await tap(t, find.bySemanticsLabel('대화 전체 듣기').first);
       final dialogue = travelCatalog.dialoguesFor('restaurant').first;
       expect(
@@ -223,13 +227,13 @@ void main() {
       expect(find.text('학습 마치기'), findsOneWidget);
       expect(
         t.getSemantics(find.byKey(const ValueKey('lesson-next-step'))).label,
-        '학습 화면을 닫고 읽기 위치 유지',
+        '읽기 완료로 저장하고 돌아갑니다.',
       );
       final beforeFinish = prefs.getString(PathStore.key);
       await tap(t, find.byKey(const ValueKey('lesson-next-step')));
       expect(find.byType(ReferenceLesson), findsNothing);
       expect(prefs.getString(PathStore.key), beforeFinish);
-      expect(reading.value!.step, 3);
+      expect(reading.value!.step, 2);
       expect(t.takeException(), isNull);
     },
   );
@@ -264,15 +268,17 @@ void main() {
       selected(t, 'home-position', 0);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       selected(t, 'lesson-step', 0);
-      await tap(t, find.byKey(const ValueKey('lesson-step-3')));
-      selected(t, 'lesson-step', 3);
+      await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
+      selected(t, 'lesson-step', 2);
       await tap(t, find.byKey(const ValueKey('lesson-step-0')));
       selected(t, 'lesson-step', 0);
-      await tap(t, find.byKey(const ValueKey('lesson-step-3')));
+      await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
-      expect(find.text('Reading position: Dialogue'), findsOneWidget);
-      selected(t, 'home-position', 3);
+      expect(find.text('Reading position: Conversation'), findsOneWidget);
+      selected(t, 'home-position', 2);
       await tap(t, find.byKey(const ValueKey('reference-tab-0')));
       await t.scrollUntilVisible(
         find.byKey(const ValueKey('learn-position-0')),
@@ -284,7 +290,7 @@ void main() {
             )
             .first,
       );
-      selected(t, 'learn-position', 3);
+      selected(t, 'learn-position', 2);
       expect(
         find.descendant(
           of: find.byType(ReferenceLearn),
@@ -378,7 +384,7 @@ void main() {
           scale: example.$2,
         );
         final context = t.element(find.byType(ReferenceLesson));
-        expect(find.text(rLabel(context, 'Go to Signs')), findsWidgets);
+        expect(find.byKey(const ValueKey('lesson-next-step')), findsOneWidget);
         await t.scrollUntilVisible(
           find.byKey(const ValueKey('lesson-mark-known')),
           200,
@@ -402,16 +408,21 @@ void main() {
           t.getRect(find.byKey(const ValueKey('lesson-next-word'))).right,
           lessThanOrEqualTo(320),
         );
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 3; i++) {
           expect(
             t.getSemantics(find.byKey(ValueKey('lesson-step-$i'))).label,
             rStepLabel(context, i),
           );
         }
-        await tap(t, find.byKey(const ValueKey('lesson-step-3')));
-        selected(t, 'lesson-step', 3);
+        await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+        await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
+        selected(t, 'lesson-step', 2);
         await t.scrollUntilVisible(
-          find.text(rLabel(context, 'Play whole dialogue')).first,
+          find.byKey(
+            ValueKey(
+              'dialogue-play-${travelCatalog.dialoguesFor('restaurant').first.id}',
+            ),
+          ),
           200,
           scrollable: find
               .descendant(

@@ -1,3 +1,7 @@
+import 'package:ganpan/reference/reference_home.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -260,19 +264,7 @@ void main() {
     final restored = await store();
     await tester.pumpWidget(GanpanApp(store: restored));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Signs',
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(OutlinedButton, 'Free practice decks'),
-    );
-    await tester.tap(
-      find.widgetWithText(OutlinedButton, 'Free practice decks'),
-    );
-    await tester.pumpAndSettle();
+    await openLegacyCollection(tester);
     await tester.scrollUntilVisible(
       find.text('Free practice decks'),
       150,
@@ -334,11 +326,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Learn',
-      ),
-    );
+    await tester.tap(find.byType(NavigationDestination).at(0));
     await tester.pumpAndSettle();
     expect(
       find.byKey(const ValueKey('learn-category-restaurant')),
@@ -346,11 +334,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Settings',
-      ),
-    );
+    await tester.tap(find.byType(NavigationDestination).at(4));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -361,19 +345,7 @@ void main() {
     await s.setSetting('onboarded', true);
     await tester.pumpWidget(GanpanApp(store: s));
     await tester.pumpAndSettle();
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Signs',
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(OutlinedButton, 'Free practice decks'),
-    );
-    await tester.tap(
-      find.widgetWithText(OutlinedButton, 'Free practice decks'),
-    );
-    await tester.pumpAndSettle();
+    await openLegacyCollection(tester);
     await tester.scrollUntilVisible(
       find.text('Free practice decks'),
       120,
@@ -413,7 +385,7 @@ void main() {
     expect(s.unfinished, isEmpty);
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    expect(find.byType(SignHome), findsOneWidget);
+    expect(find.byType(ReferenceHome), findsOneWidget);
     expect(find.text('Signs'), findsWidgets);
     expect(tester.takeException(), isNull);
   });

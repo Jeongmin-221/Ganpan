@@ -227,10 +227,7 @@ void main() {
             args: [languageNames[id]!],
           ),
         );
-        expect(
-          find.text(AppLocalizations.of(context).rHomeSignIntro),
-          findsOneWidget,
-        );
+        expect(find.byKey(const ValueKey('home-continue')), findsOneWidget);
         expect(find.text('Learn Korean from real signs'), findsNothing);
         final restored = LocaleController(prefs);
         expect(restored.selected, locale);
@@ -286,10 +283,13 @@ void main() {
           store: store,
           voice: voice,
           reading: reading,
-          initialStep: 3,
+          initialStep: 2,
         ),
         locale: locale,
       );
+      await reveal(t, find.byKey(const ValueKey('conversation-dialogues')));
+      await t.tap(find.byKey(const ValueKey('conversation-dialogues')));
+      await t.pumpAndSettle();
       await reveal(t, find.text('我预订了房间。'));
       expect(find.text('您预订房间了吗？'), findsOneWidget);
       expect(find.text('예약하셨어요?'), findsOneWidget);
@@ -355,12 +355,12 @@ void main() {
           onLearn: (_, {resume, signId}) {},
         ),
       );
-      expect(find.text('10 signs'), findsOneWidget);
+      expect(find.text('68 signs'), findsOneWidget);
       final stay = find.byKey(const ValueKey('sign-filter-stay'));
       await reveal(t, stay);
       await t.tap(stay);
       await t.pumpAndSettle();
-      expect(find.text('0 signs'), findsOneWidget);
+      expect(find.text('10 signs'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

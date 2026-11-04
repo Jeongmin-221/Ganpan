@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../content.dart';
+import '../data/expanded_content.dart';
 import '../learning_store.dart';
 
 const extraTravelWords = [
@@ -44,18 +45,28 @@ const extraTravelWords = [
     'I would like to go to the airport.',
   ),
 ];
-final travelBasics = [...words, ...extraTravelWords];
+final travelBasics = [...words, ...extraTravelWords, ...expandedVocabulary];
 
 class SavedPhrase {
   final String id, ko, en;
   final DateTime savedAt;
-  const SavedPhrase(this.id, this.ko, this.en, this.savedAt);
+  final String? engine, origin;
+  const SavedPhrase(
+    this.id,
+    this.ko,
+    this.en,
+    this.savedAt, {
+    this.engine,
+    this.origin,
+  });
   Word get word => Word(id, ko, en, '', 'Saved translations', ko, en);
   Map<String, dynamic> toJson() => {
     'id': id,
     'ko': ko,
     'en': en,
     'savedAt': savedAt.toIso8601String(),
+    if (engine != null) 'engine': engine,
+    if (origin != null) 'origin': origin,
   };
 }
 
@@ -103,7 +114,22 @@ class TravelStore extends ChangeNotifier {
           throw const FormatException('Duplicate phrase');
         }
         loaded.add(
-          SavedPhrase(id, ko, en, DateTime.parse(v['savedAt'] as String)),
+          SavedPhrase(
+            id,
+            ko,
+            en,
+            DateTime.parse(v['savedAt'] as String),
+            engine:
+                v['engine'] is String &&
+                    (v['engine'] as String).trim().isNotEmpty
+                ? v['engine'] as String
+                : null,
+            origin:
+                v['origin'] is String &&
+                    (v['origin'] as String).trim().isNotEmpty
+                ? v['origin'] as String
+                : null,
+          ),
         );
       }
       final loadedStates = <String, Map<String, dynamic>>{};
@@ -206,7 +232,12 @@ class TravelStore extends ChangeNotifier {
     return pending.then((_) => ok);
   }
 
-  Future<PhraseSave> add(String ko, String en) async {
+  Future<PhraseSave> add(
+    String ko,
+    String en, {
+    String? engine,
+    String? origin,
+  }) async {
     ko = ko.trim();
     en = en.trim();
     if (ko.isEmpty || en.isEmpty || ko.length > 4000 || en.length > 4000) {
@@ -224,6 +255,8 @@ class TravelStore extends ChangeNotifier {
             ko,
             en,
             date,
+            engine: engine,
+            origin: origin,
           ),
         );
       }

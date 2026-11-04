@@ -1,0 +1,36 @@
+# key|English|Korean|Japanese|Simplified Chinese|Taiwan Traditional|Hong Kong Traditional
+sPhaseConversation|Conversation|회화|会話|会话|會話|會話
+sGoWords|Go to Words|단어 학습으로|単語学習へ|进入单词学习|進入單字學習|進入詞彙學習
+sGoConversation|Go to Conversation|회화 학습으로|会話学習へ|进入会话学习|進入會話學習|進入會話學習
+sKeyExpressions|Key expressions|핵심 표현|重要表現|核心表达|核心表達|常用表達
+sSituations|Situational conversations|상황별 대화|場面別の会話|情景对话|情境對話|情境對話
+sFromSign|From this sign: {p0}|관련 간판: {p0}|関連する看板：{p0}|相关标志：{p0}|相關招牌：{p0}|相關招牌：{p0}
+sStudyWords|Study words|학습 단어|学習単語|学习单词|學習單字|學習詞彙
+sSavedTranslations|Saved translations|저장한 표현|保存した表現|已保存的表达|已儲存的表達|已儲存的表達
+sSavedEmpty|No saved translations yet.|아직 저장한 표현이 없어요.|保存した表現はまだありません。|还没有保存的表达。|還沒有儲存的表達。|尚未有已儲存的表達。
+sSaveHint|Save a translation to find it here.|통역 결과를 저장하면 여기에 표시돼요.|翻訳を保存すると、ここに表示されます。|保存翻译后会显示在这里。|儲存翻譯後會顯示在這裡。|儲存翻譯後會顯示在這裏。
+sOpenSaved|View saved translations|저장한 표현 보기|保存した表現を見る|查看已保存的表达|查看已儲存的表達|查看已儲存的表達
+sUnknownSource|Translation source unknown|번역 출처 미확인|翻訳元のエンジンは不明|翻译来源未确认|翻譯來源未確認|翻譯來源未確認
+sEngineSource|Translation engine: {p0}|번역 엔진: {p0}|翻訳エンジン：{p0}|翻译引擎：{p0}|翻譯引擎：{p0}|翻譯引擎：{p0}
+sDeviceSource|Generated on this device|기기에서 생성한 번역|この端末で生成した翻訳|在此设备上生成的翻译|在此裝置上產生的翻譯|在此裝置上產生的翻譯
+sRemoteSource|Server translation|서버에서 생성한 번역|サーバーで生成した翻訳|服务器翻译|伺服器翻譯|伺服器翻譯
+sOfflineReady|Offline translation ready|오프라인 번역 준비 완료|オフライン翻訳の準備完了|离线翻译已就绪|離線翻譯已就緒|離線翻譯已準備好
+sPrepareModel|Prepare translation model|번역 모델 준비하기|翻訳モデルを準備する|准备翻译模型|準備翻譯模型|準備翻譯模型
+sModelNeeded|Select an existing GGUF file before translating.|번역하려면 기존 GGUF 파일을 먼저 등록해 주세요.|翻訳する前に、既存のGGUFファイルを選択してください。|翻译前请先选择已有的GGUF文件。|翻譯前請先選擇現有的 GGUF 檔案。|翻譯前請先選擇現有的 GGUF 檔案。
+sModelChecking|Checking translation model…|번역 모델 확인 중…|翻訳モデルを確認中…|正在检查翻译模型…|正在檢查翻譯模型…|正在檢查翻譯模型…
+sModelFileSeparate|The APK does not include the model. Transfer the matching GGUF file separately.|APK에는 모델이 없습니다. 일치하는 GGUF 파일을 별도로 전달받아 주세요.|APKにモデルは含まれません。対応するGGUFファイルを別途用意してください。|APK不包含模型，请另外传入匹配的GGUF文件。|APK 不包含模型，請另外傳入相符的 GGUF 檔案。|APK 不包含模型，請另外傳入相符的 GGUF 檔案。
+sOriginalArt|Original practice illustration|직접 제작한 학습용 일러스트|学習用のオリジナルイラスト|原创学习插图|原創學習插圖|原創學習插圖
+sPracticeSignAx|Practice sign. Korean text: {p0}|학습용 간판 일러스트. 한국어: {p0}|学習用看板イラスト。韓国語：{p0}|学习用标志插图。韩语：{p0}|學習用招牌插圖。韓語：{p0}|學習用招牌插圖。韓文：{p0}
+sPharmacist|Pharmacist|약사|薬剤師|药剂师|藥師|藥劑師
+sSwapLanguages|Swap languages|언어 방향 전환|翻訳方向を切り替える|切换翻译方向|切換翻譯方向|切換翻譯方向
+sPlayTranslation|Play translation|번역문 듣기|翻訳を読み上げる|朗读译文|朗讀譯文|朗讀譯文
+sSavePhrase|Save phrase|표현 저장|表現を保存|保存表达|儲存表達|儲存表達
+sCloseEmergency|Close emergency help|긴급 도움 닫기|緊急ヘルプを閉じる|关闭紧急帮助|關閉緊急協助|關閉緊急協助
+sPlayPhrase|Play phrase|표현 듣기|表現を聞く|朗读表达|朗讀表達|朗讀表達
+sSosAx|SOS — emergency help|SOS 긴급 도움|SOS・緊急ヘルプ|SOS 紧急帮助|SOS 緊急協助|SOS 緊急協助
+sTranslateText|Translate text|입력한 문장 번역하기|入力した文を翻訳する|翻译输入的文字|翻譯輸入的文字|翻譯輸入的文字
+sReadComplete|Reading complete|읽기 완료|学習完了|阅读完成|閱讀完成|閱讀完成
+sFinishReading|Finish lesson|읽기 완료|学習を完了|完成阅读|完成閱讀|完成閱讀
+sFinishReadingHint|Save this lesson as read and return.|읽기 완료로 저장하고 돌아갑니다.|学習済みとして保存して戻ります。|保存为已读并返回。|儲存為已讀並返回。|儲存為已讀並返回。
+sPrivacyCurrent|Privacy on this device|이 기기의 개인정보|この端末のプライバシー|此设备上的隐私|此裝置上的隱私|此裝置上的私隱
+sPrivacyIntro|Your study records and settings are stored on this device. Speech services may need a network connection.|학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.|学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。|学习记录和设置保存在此设备上。语音服务可能需要联网。|學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。|學習紀錄和設定儲存在此裝置上。語音服務可能需要連線。

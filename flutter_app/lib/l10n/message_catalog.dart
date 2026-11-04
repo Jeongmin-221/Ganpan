@@ -350,6 +350,8 @@ final messages = <String, Message>{
   "WORDS FOR YOUR JOURNEY": (l, a) => l.m319,
   "A little understanding": (l, a) => l.m320,
   "Korean ↔ English": (l, a) => l.m321,
+  "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.":
+      (l, a) => l.m322,
   "Translation unavailable — Android app required. Text input and device speech tools remain available; no translation is generated on Web.":
       (l, a) => l.m323,
   "Korean → English": (l, a) => l.m324,
@@ -364,6 +366,7 @@ final messages = <String, Message>{
   "Microphone input uses your device speech provider and may require permission and internet.":
       (l, a) => l.m333,
   "Preparing / translating…": (l, a) => l.m334,
+  "Translate with HY-C": (l, a) => l.m335,
   "Translation": (l, a) => l.m336,
   "Save expression": (l, a) => l.m337,
   "Read translation": (l, a) => l.m338,
@@ -603,7 +606,7 @@ final messages = <String, Message>{
   "I will pay by card.": (l, a) => l.m545,
   "I would like to go to the airport": (l, a) => l.m546,
   "I would like to go to the airport.": (l, a) => l.m548,
-  "Saved translations": (l, a) => l.m549,
+  "Saved translations": (l, a) => l.sSavedTranslations,
   "Travel records could not be read. Existing data is preserved; saving is disabled.":
       (l, a) => l.m555,
   "Could not save travel records. Please retry.": (l, a) => l.m557,
@@ -614,8 +617,13 @@ final messages = <String, Message>{
   "AI sign example. Korean text: {p0}": (l, a) => l.m562(a[0]),
   "Photo unavailable": (l, a) => l.m563,
   "AI SIGN EXAMPLE": (l, a) => l.m564,
+  "Hy-MT2 · HY-C on-device translation": (l, a) => l.m565,
   "Ganpan Interpreter": (l, a) => l.m566,
   "On-device translation": (l, a) => l.m567,
+  "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.":
+      (l, a) => l.m568,
+  "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.":
+      (l, a) => l.m569,
   "Street": (l, a) => l.m127,
   "BUS": (l, a) => l.xa308a9a7de,
   "next {p0}": (l, a) => l.xa4baf2fca0(a[0]),
@@ -682,6 +690,8 @@ final messages = <String, Message>{
   "Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.":
       (l, a) => l.privacyVoice,
   "Translation and model downloads": (l, a) => l.privacyTranslationTitle,
+  "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.":
+      (l, a) => l.privacyTranslation,
   "Saved expressions and clipboard": (l, a) => l.privacySavedTitle,
   "Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.":
       (l, a) => l.privacySaved,
@@ -689,6 +699,8 @@ final messages = <String, Message>{
   "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.":
       (l, a) => l.privacyDelete,
   "External services and internet": (l, a) => l.privacyExternalTitle,
+  "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.":
+      (l, a) => l.privacyExternal,
   "Before release": (l, a) => l.privacyReleaseTitle,
   "Confirm the operator/contact, legal basis and jurisdiction, retention/deletion commitments, platform backups, exact SDK versions and provider policies, store privacy disclosures, and reviewed translations. Do not publish this draft as a final legal policy without that review.":
       (l, a) => l.privacyRelease,
@@ -732,11 +744,14 @@ final messages = <String, Message>{
   "Stop recording": (l, a) => l.cFinish,
   "Stop audio and microphone": (l, a) => l.cStop,
   "Retry translation": (l, a) => l.cRetry,
+  "Translation failed. Your original message is kept. Check the local model and storage, then retry.":
+      (l, a) => l.cFailed,
   "Could not save auto-play setting. Please retry.": (l, a) =>
       l.cAutoSaveFailed,
   "Read original": (l, a) => l.cReadSource,
   "Type a short message": (l, a) => l.cTextHint,
   "Machine translation may contain mistakes.": (l, a) => l.cMachineNote,
+  "AI translation": (l, a) => l.cAiTranslation,
   "Vocabulary": (l, a) => l.tVocabulary,
   "Directions": (l, a) => l.tDirections,
   "Order food and understand the menu.": (l, a) => l.tRestaurantDescription,
@@ -775,7 +790,7 @@ final messages = <String, Message>{
   "This sign is not available in this category.": (l, a) => l.tSignMissing,
   "Learn this sign": (l, a) => l.tLearnSign,
   "Sentences": (l, a) => l.tSentences,
-  "Conversation": (l, a) => l.tConversation,
+  "Conversation": (l, a) => l.sPhaseConversation,
   "Learning example dialogue": (l, a) => l.tSampleDialogue,
   "Previous step": (l, a) => l.tPreviousStep,
   "Staff": (l, a) => l.tStaff,
@@ -832,20 +847,6 @@ final messages = <String, Message>{
   "Next category": (l, a) => l.uNextCategory,
   "Category {p0} of {p1}": (l, a) => l.uCategoryPosition(a[0], a[1]),
   "Learning position could not be saved.": (l, a) => l.uPositionSaveFailed,
-  "Use the existing local HY-C GGUF file. Translation text is processed on this device. No automatic model download.":
-      (l, a) => l.m322,
-  "Translate with HY-C": (l, a) => l.m335,
-  "Hy-MT2 · HY-C on-device translation": (l, a) => l.m565,
-  "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.":
-      (l, a) => l.m568,
-  "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.":
-      (l, a) => l.m569,
-  "Korean–English text translation uses local HY-C (Hy-MT2 1.8B Q4_K_M). The app checks an existing GGUF file and does not download models or send translation text to a server. Microphone recognition and speech playback use separate device providers.":
-      (l, a) => l.privacyTranslation,
-  "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.":
-      (l, a) => l.privacyExternal,
-  "Translation failed. Your original message is kept. Check the local model and storage, then retry.":
-      (l, a) => l.cFailed,
   "HY-C · On device": (l, a) => l.hyDevice,
   "HY-C · On-device translation": (l, a) => l.hyTitle,
   "Checking the existing HY-C model…": (l, a) => l.hyChecking,
@@ -895,6 +896,41 @@ final messages = <String, Message>{
   "Could not check the local model.": (l, a) => l.hyCheckError,
   "Could not import the local model.": (l, a) => l.hyImportFailed,
   "Close": (l, a) => l.hyClose,
+  "Go to Words": (l, a) => l.sGoWords,
+  "Go to Conversation": (l, a) => l.sGoConversation,
+  "Key expressions": (l, a) => l.sKeyExpressions,
+  "Situational conversations": (l, a) => l.sSituations,
+  "From this sign: {p0}": (l, a) => l.sFromSign(a[0]),
+  "Study words": (l, a) => l.sStudyWords,
+  "No saved translations yet.": (l, a) => l.sSavedEmpty,
+  "Save a translation to find it here.": (l, a) => l.sSaveHint,
+  "View saved translations": (l, a) => l.sOpenSaved,
+  "Translation source unknown": (l, a) => l.sUnknownSource,
+  "Translation engine: {p0}": (l, a) => l.sEngineSource(a[0]),
+  "Generated on this device": (l, a) => l.sDeviceSource,
+  "Server translation": (l, a) => l.sRemoteSource,
+  "Offline translation ready": (l, a) => l.sOfflineReady,
+  "Prepare translation model": (l, a) => l.sPrepareModel,
+  "Select an existing GGUF file before translating.": (l, a) => l.sModelNeeded,
+  "Checking translation model…": (l, a) => l.sModelChecking,
+  "The APK does not include the model. Transfer the matching GGUF file separately.":
+      (l, a) => l.sModelFileSeparate,
+  "Original practice illustration": (l, a) => l.sOriginalArt,
+  "Practice sign. Korean text: {p0}": (l, a) => l.sPracticeSignAx(a[0]),
+  "Pharmacist": (l, a) => l.sPharmacist,
+  "Swap languages": (l, a) => l.sSwapLanguages,
+  "Play translation": (l, a) => l.sPlayTranslation,
+  "Save phrase": (l, a) => l.sSavePhrase,
+  "Close emergency help": (l, a) => l.sCloseEmergency,
+  "Play phrase": (l, a) => l.sPlayPhrase,
+  "SOS — emergency help": (l, a) => l.sSosAx,
+  "Translate text": (l, a) => l.sTranslateText,
+  "Reading complete": (l, a) => l.sReadComplete,
+  "Finish lesson": (l, a) => l.sFinishReading,
+  "Save this lesson as read and return.": (l, a) => l.sFinishReadingHint,
+  "Privacy on this device": (l, a) => l.sPrivacyCurrent,
+  "Your study records and settings are stored on this device. Speech services may need a network connection.":
+      (l, a) => l.sPrivacyIntro,
 };
 final messagesByKey = <String, Message>{
   "m000": (l, a) => l.m000,
@@ -1534,6 +1570,7 @@ final messagesByKey = <String, Message>{
   "cReadSource": (l, a) => l.cReadSource,
   "cTextHint": (l, a) => l.cTextHint,
   "cMachineNote": (l, a) => l.cMachineNote,
+  "cAiTranslation": (l, a) => l.cAiTranslation,
   "tVocabulary": (l, a) => l.tVocabulary,
   "tDirections": (l, a) => l.tDirections,
   "tRestaurantDescription": (l, a) => l.tRestaurantDescription,
@@ -1701,6 +1738,71 @@ final messagesByKey = <String, Message>{
   "rWordListen": (l, a) => l.rWordListen(a[0]),
   "rDevelopment": (l, a) => l.rDevelopment,
   "rActiveScenery": (l, a) => l.rActiveScenery(a[0]),
+  "hyDevice": (l, a) => l.hyDevice,
+  "hyTitle": (l, a) => l.hyTitle,
+  "hyChecking": (l, a) => l.hyChecking,
+  "hyLoading": (l, a) => l.hyLoading,
+  "hyTranslating": (l, a) => l.hyTranslating,
+  "hyUnsupported": (l, a) => l.hyUnsupported,
+  "hyLanguages": (l, a) => l.hyLanguages,
+  "hyMissing": (l, a) => l.hyMissing,
+  "hyInvalid": (l, a) => l.hyInvalid,
+  "hyLoadFailed": (l, a) => l.hyLoadFailed,
+  "hyTimeout": (l, a) => l.hyTimeout,
+  "hyBusy": (l, a) => l.hyBusy,
+  "hyFailed": (l, a) => l.hyFailed,
+  "hyCancelled": (l, a) => l.hyCancelled,
+  "hyRequired": (l, a) => l.hyRequired,
+  "hyFound": (l, a) => l.hyFound,
+  "hySelectMissing": (l, a) => l.hySelectMissing,
+  "hyLocalOnly": (l, a) => l.hyLocalOnly,
+  "hyImporting": (l, a) => l.hyImporting,
+  "hySelect": (l, a) => l.hySelect,
+  "hyConfirm": (l, a) => l.hyConfirm,
+  "hyMeaningHelp": (l, a) => l.hyMeaningHelp,
+  "hyReview": (l, a) => l.hyReview,
+  "hyHashError": (l, a) => l.hyHashError,
+  "hyStorageError": (l, a) => l.hyStorageError,
+  "hyOperationBusy": (l, a) => l.hyOperationBusy,
+  "hyImportError": (l, a) => l.hyImportError,
+  "hyCheckError": (l, a) => l.hyCheckError,
+  "hyImportFailed": (l, a) => l.hyImportFailed,
+  "hyClose": (l, a) => l.hyClose,
+  "sPhaseConversation": (l, a) => l.sPhaseConversation,
+  "sGoWords": (l, a) => l.sGoWords,
+  "sGoConversation": (l, a) => l.sGoConversation,
+  "sKeyExpressions": (l, a) => l.sKeyExpressions,
+  "sSituations": (l, a) => l.sSituations,
+  "sFromSign": (l, a) => l.sFromSign(a[0]),
+  "sStudyWords": (l, a) => l.sStudyWords,
+  "sSavedTranslations": (l, a) => l.sSavedTranslations,
+  "sSavedEmpty": (l, a) => l.sSavedEmpty,
+  "sSaveHint": (l, a) => l.sSaveHint,
+  "sOpenSaved": (l, a) => l.sOpenSaved,
+  "sUnknownSource": (l, a) => l.sUnknownSource,
+  "sEngineSource": (l, a) => l.sEngineSource(a[0]),
+  "sDeviceSource": (l, a) => l.sDeviceSource,
+  "sRemoteSource": (l, a) => l.sRemoteSource,
+  "sOfflineReady": (l, a) => l.sOfflineReady,
+  "sPrepareModel": (l, a) => l.sPrepareModel,
+  "sModelNeeded": (l, a) => l.sModelNeeded,
+  "sModelChecking": (l, a) => l.sModelChecking,
+  "sModelFileSeparate": (l, a) => l.sModelFileSeparate,
+  "sOriginalArt": (l, a) => l.sOriginalArt,
+  "sPracticeSignAx": (l, a) => l.sPracticeSignAx(a[0]),
+  "sPharmacist": (l, a) => l.sPharmacist,
+  "sSwapLanguages": (l, a) => l.sSwapLanguages,
+  "sPlayTranslation": (l, a) => l.sPlayTranslation,
+  "sSavePhrase": (l, a) => l.sSavePhrase,
+  "sCloseEmergency": (l, a) => l.sCloseEmergency,
+  "sPlayPhrase": (l, a) => l.sPlayPhrase,
+  "sSosAx": (l, a) => l.sSosAx,
+  "sTranslateText": (l, a) => l.sTranslateText,
+  "sReadComplete": (l, a) => l.sReadComplete,
+  "sFinishReading": (l, a) => l.sFinishReading,
+  "sFinishReadingHint": (l, a) => l.sFinishReadingHint,
+  "sPrivacyCurrent": (l, a) => l.sPrivacyCurrent,
+  "sPrivacyIntro": (l, a) => l.sPrivacyIntro,
   "content_coffee_meaning": (l, a) => l.content_coffee_meaning,
   "content_coffee_exampleMeaning": (l, a) => l.content_coffee_exampleMeaning,
   "content_takeaway_meaning": (l, a) => l.content_takeaway_meaning,
@@ -1876,36 +1978,326 @@ final messagesByKey = <String, Message>{
       l.content_dialogue_directions_reply_meaning,
   "content_dialogue_photo_reply_meaning": (l, a) =>
       l.content_dialogue_photo_reply_meaning,
-  "hyDevice": (l, a) => l.hyDevice,
-  "hyTitle": (l, a) => l.hyTitle,
-  "hyChecking": (l, a) => l.hyChecking,
-  "hyLoading": (l, a) => l.hyLoading,
-  "hyTranslating": (l, a) => l.hyTranslating,
-  "hyUnsupported": (l, a) => l.hyUnsupported,
-  "hyLanguages": (l, a) => l.hyLanguages,
-  "hyMissing": (l, a) => l.hyMissing,
-  "hyInvalid": (l, a) => l.hyInvalid,
-  "hyLoadFailed": (l, a) => l.hyLoadFailed,
-  "hyTimeout": (l, a) => l.hyTimeout,
-  "hyBusy": (l, a) => l.hyBusy,
-  "hyFailed": (l, a) => l.hyFailed,
-  "hyCancelled": (l, a) => l.hyCancelled,
-  "hyRequired": (l, a) => l.hyRequired,
-  "hyFound": (l, a) => l.hyFound,
-  "hySelectMissing": (l, a) => l.hySelectMissing,
-  "hyLocalOnly": (l, a) => l.hyLocalOnly,
-  "hyImporting": (l, a) => l.hyImporting,
-  "hySelect": (l, a) => l.hySelect,
-  "hyConfirm": (l, a) => l.hyConfirm,
-  "hyMeaningHelp": (l, a) => l.hyMeaningHelp,
-  "hyReview": (l, a) => l.hyReview,
-  "hyHashError": (l, a) => l.hyHashError,
-  "hyStorageError": (l, a) => l.hyStorageError,
-  "hyOperationBusy": (l, a) => l.hyOperationBusy,
-  "hyImportError": (l, a) => l.hyImportError,
-  "hyCheckError": (l, a) => l.hyCheckError,
-  "hyImportFailed": (l, a) => l.hyImportFailed,
-  "hyClose": (l, a) => l.hyClose,
+  "content_vocab_rice_meaning": (l, a) => l.content_vocab_rice_meaning,
+  "content_vocab_side_dish_meaning": (l, a) =>
+      l.content_vocab_side_dish_meaning,
+  "content_vocab_spoon_meaning": (l, a) => l.content_vocab_spoon_meaning,
+  "content_vocab_chopsticks_meaning": (l, a) =>
+      l.content_vocab_chopsticks_meaning,
+  "content_vocab_table_meaning": (l, a) => l.content_vocab_table_meaning,
+  "content_vocab_serving_meaning": (l, a) => l.content_vocab_serving_meaning,
+  "content_vocab_allergy_meaning": (l, a) => l.content_vocab_allergy_meaning,
+  "content_vocab_spicy_meaning": (l, a) => l.content_vocab_spicy_meaning,
+  "content_vocab_tea_meaning": (l, a) => l.content_vocab_tea_meaning,
+  "content_vocab_latte_meaning": (l, a) => l.content_vocab_latte_meaning,
+  "content_vocab_ice_meaning": (l, a) => l.content_vocab_ice_meaning,
+  "content_vocab_hot_meaning": (l, a) => l.content_vocab_hot_meaning,
+  "content_vocab_cup_meaning": (l, a) => l.content_vocab_cup_meaning,
+  "content_vocab_cup_size_meaning": (l, a) => l.content_vocab_cup_size_meaning,
+  "content_vocab_sugar_meaning": (l, a) => l.content_vocab_sugar_meaning,
+  "content_vocab_milk_meaning": (l, a) => l.content_vocab_milk_meaning,
+  "content_vocab_straw_meaning": (l, a) => l.content_vocab_straw_meaning,
+  "content_vocab_bus_meaning": (l, a) => l.content_vocab_bus_meaning,
+  "content_vocab_station_meaning": (l, a) => l.content_vocab_station_meaning,
+  "content_vocab_platform_meaning": (l, a) => l.content_vocab_platform_meaning,
+  "content_vocab_transfer_meaning": (l, a) => l.content_vocab_transfer_meaning,
+  "content_vocab_transport_card_meaning": (l, a) =>
+      l.content_vocab_transport_card_meaning,
+  "content_vocab_fare_meaning": (l, a) => l.content_vocab_fare_meaning,
+  "content_vocab_destination_meaning": (l, a) =>
+      l.content_vocab_destination_meaning,
+  "content_vocab_route_meaning": (l, a) => l.content_vocab_route_meaning,
+  "content_vocab_first_train_meaning": (l, a) =>
+      l.content_vocab_first_train_meaning,
+  "content_vocab_last_train_meaning": (l, a) =>
+      l.content_vocab_last_train_meaning,
+  "content_vocab_top_up_meaning": (l, a) => l.content_vocab_top_up_meaning,
+  "content_vocab_discount_meaning": (l, a) => l.content_vocab_discount_meaning,
+  "content_vocab_receipt_meaning": (l, a) => l.content_vocab_receipt_meaning,
+  "content_vocab_exchange_meaning": (l, a) => l.content_vocab_exchange_meaning,
+  "content_vocab_refund_meaning": (l, a) => l.content_vocab_refund_meaning,
+  "content_vocab_cash_meaning": (l, a) => l.content_vocab_cash_meaning,
+  "content_vocab_shopping_bag_meaning": (l, a) =>
+      l.content_vocab_shopping_bag_meaning,
+  "content_vocab_clothing_size_meaning": (l, a) =>
+      l.content_vocab_clothing_size_meaning,
+  "content_vocab_medicine_meaning": (l, a) => l.content_vocab_medicine_meaning,
+  "content_vocab_prescription_meaning": (l, a) =>
+      l.content_vocab_prescription_meaning,
+  "content_vocab_cold_meaning": (l, a) => l.content_vocab_cold_meaning,
+  "content_vocab_headache_meaning": (l, a) => l.content_vocab_headache_meaning,
+  "content_vocab_pharmacist_meaning": (l, a) =>
+      l.content_vocab_pharmacist_meaning,
+  "content_vocab_hotel_meaning": (l, a) => l.content_vocab_hotel_meaning,
+  "content_vocab_front_desk_meaning": (l, a) =>
+      l.content_vocab_front_desk_meaning,
+  "content_vocab_check_in_meaning": (l, a) => l.content_vocab_check_in_meaning,
+  "content_vocab_check_out_meaning": (l, a) =>
+      l.content_vocab_check_out_meaning,
+  "content_vocab_floor_meaning": (l, a) => l.content_vocab_floor_meaning,
+  "content_vocab_elevator_meaning": (l, a) => l.content_vocab_elevator_meaning,
+  "content_vocab_towel_meaning": (l, a) => l.content_vocab_towel_meaning,
+  "content_vocab_breakfast_meaning": (l, a) =>
+      l.content_vocab_breakfast_meaning,
+  "content_vocab_wifi_meaning": (l, a) => l.content_vocab_wifi_meaning,
+  "content_vocab_heating_meaning": (l, a) => l.content_vocab_heating_meaning,
+  "content_vocab_air_conditioning_meaning": (l, a) =>
+      l.content_vocab_air_conditioning_meaning,
+  "content_vocab_password_meaning": (l, a) => l.content_vocab_password_meaning,
+  "content_vocab_left_meaning": (l, a) => l.content_vocab_left_meaning,
+  "content_vocab_right_meaning": (l, a) => l.content_vocab_right_meaning,
+  "content_vocab_straight_meaning": (l, a) => l.content_vocab_straight_meaning,
+  "content_vocab_intersection_meaning": (l, a) =>
+      l.content_vocab_intersection_meaning,
+  "content_vocab_crosswalk_meaning": (l, a) =>
+      l.content_vocab_crosswalk_meaning,
+  "content_vocab_distance_meaning": (l, a) => l.content_vocab_distance_meaning,
+  "content_vocab_nearby_meaning": (l, a) => l.content_vocab_nearby_meaning,
+  "content_vocab_admission_meaning": (l, a) =>
+      l.content_vocab_admission_meaning,
+  "content_vocab_opening_hours_meaning": (l, a) =>
+      l.content_vocab_opening_hours_meaning,
+  "content_vocab_closed_day_meaning": (l, a) =>
+      l.content_vocab_closed_day_meaning,
+  "content_vocab_ticket_office_meaning": (l, a) =>
+      l.content_vocab_ticket_office_meaning,
+  "content_vocab_exhibition_meaning": (l, a) =>
+      l.content_vocab_exhibition_meaning,
+  "content_vocab_guide_meaning": (l, a) => l.content_vocab_guide_meaning,
+  "content_vocab_take_photo_meaning": (l, a) =>
+      l.content_vocab_take_photo_meaning,
+  "content_vocab_flash_meaning": (l, a) => l.content_vocab_flash_meaning,
+  "content_vocab_viewpoint_meaning": (l, a) =>
+      l.content_vocab_viewpoint_meaning,
+  "content_vocab_park_meaning": (l, a) => l.content_vocab_park_meaning,
+  "content_vocab_bench_meaning": (l, a) => l.content_vocab_bench_meaning,
+  "content_vocab_information_meaning": (l, a) =>
+      l.content_vocab_information_meaning,
+  "content_vocab_hospital_meaning": (l, a) => l.content_vocab_hospital_meaning,
+  "content_vocab_police_meaning": (l, a) => l.content_vocab_police_meaning,
+  "content_vocab_phone_meaning": (l, a) => l.content_vocab_phone_meaning,
+  "content_vocab_address_meaning": (l, a) => l.content_vocab_address_meaning,
+  "content_vocab_lost_item_meaning": (l, a) =>
+      l.content_vocab_lost_item_meaning,
+  "content_vocab_help_desk_meaning": (l, a) =>
+      l.content_vocab_help_desk_meaning,
+  "content_vocab_emergency_exit_meaning": (l, a) =>
+      l.content_vocab_emergency_exit_meaning,
+  "content_vocab_belongings_meaning": (l, a) =>
+      l.content_vocab_belongings_meaning,
+  "content_vocab_english_meaning": (l, a) => l.content_vocab_english_meaning,
+  "content_vocab_korean_meaning": (l, a) => l.content_vocab_korean_meaning,
+  "content_vocab_men_meaning": (l, a) => l.content_vocab_men_meaning,
+  "content_vocab_women_meaning": (l, a) => l.content_vocab_women_meaning,
+  "content_sign_restaurant_meaning": (l, a) =>
+      l.content_sign_restaurant_meaning,
+  "content_sign_snack_shop_meaning": (l, a) =>
+      l.content_sign_snack_shop_meaning,
+  "content_sign_dine_in_meaning": (l, a) => l.content_sign_dine_in_meaning,
+  "content_sign_order_meaning": (l, a) => l.content_sign_order_meaning,
+  "content_sign_self_service_meaning": (l, a) =>
+      l.content_sign_self_service_meaning,
+  "content_sign_cafe_meaning": (l, a) => l.content_sign_cafe_meaning,
+  "content_sign_order_counter_meaning": (l, a) =>
+      l.content_sign_order_counter_meaning,
+  "content_sign_pickup_meaning": (l, a) => l.content_sign_pickup_meaning,
+  "content_sign_decaf_meaning": (l, a) => l.content_sign_decaf_meaning,
+  "content_sign_takeout_meaning": (l, a) => l.content_sign_takeout_meaning,
+  "content_sign_subway_meaning": (l, a) => l.content_sign_subway_meaning,
+  "content_sign_bus_stop_meaning": (l, a) => l.content_sign_bus_stop_meaning,
+  "content_sign_platform_meaning": (l, a) => l.content_sign_platform_meaning,
+  "content_sign_transfer_meaning": (l, a) => l.content_sign_transfer_meaning,
+  "content_sign_ticket_office_meaning": (l, a) =>
+      l.content_sign_ticket_office_meaning,
+  "content_sign_card_top_up_meaning": (l, a) =>
+      l.content_sign_card_top_up_meaning,
+  "content_sign_taxi_stand_meaning": (l, a) =>
+      l.content_sign_taxi_stand_meaning,
+  "content_sign_boarding_meaning": (l, a) => l.content_sign_boarding_meaning,
+  "content_sign_discount_meaning": (l, a) => l.content_sign_discount_meaning,
+  "content_sign_cashier_meaning": (l, a) => l.content_sign_cashier_meaning,
+  "content_sign_exchange_meaning": (l, a) => l.content_sign_exchange_meaning,
+  "content_sign_refund_meaning": (l, a) => l.content_sign_refund_meaning,
+  "content_sign_tax_free_meaning": (l, a) => l.content_sign_tax_free_meaning,
+  "content_sign_card_payment_meaning": (l, a) =>
+      l.content_sign_card_payment_meaning,
+  "content_sign_hotel_meaning": (l, a) => l.content_sign_hotel_meaning,
+  "content_sign_front_desk_meaning": (l, a) =>
+      l.content_sign_front_desk_meaning,
+  "content_sign_check_in_meaning": (l, a) => l.content_sign_check_in_meaning,
+  "content_sign_check_out_meaning": (l, a) => l.content_sign_check_out_meaning,
+  "content_sign_guest_room_meaning": (l, a) =>
+      l.content_sign_guest_room_meaning,
+  "content_sign_breakfast_meaning": (l, a) => l.content_sign_breakfast_meaning,
+  "content_sign_elevator_meaning": (l, a) => l.content_sign_elevator_meaning,
+  "content_sign_emergency_stairs_meaning": (l, a) =>
+      l.content_sign_emergency_stairs_meaning,
+  "content_sign_wifi_meaning": (l, a) => l.content_sign_wifi_meaning,
+  "content_sign_non_smoking_room_meaning": (l, a) =>
+      l.content_sign_non_smoking_room_meaning,
+  "content_sign_entrance_meaning": (l, a) => l.content_sign_entrance_meaning,
+  "content_sign_information_meaning": (l, a) =>
+      l.content_sign_information_meaning,
+  "content_sign_crosswalk_meaning": (l, a) => l.content_sign_crosswalk_meaning,
+  "content_sign_underpass_meaning": (l, a) => l.content_sign_underpass_meaning,
+  "content_sign_this_way_meaning": (l, a) => l.content_sign_this_way_meaning,
+  "content_sign_construction_meaning": (l, a) =>
+      l.content_sign_construction_meaning,
+  "content_sign_tourist_information_meaning": (l, a) =>
+      l.content_sign_tourist_information_meaning,
+  "content_sign_museum_meaning": (l, a) => l.content_sign_museum_meaning,
+  "content_sign_admission_ticket_meaning": (l, a) =>
+      l.content_sign_admission_ticket_meaning,
+  "content_sign_opening_hours_meaning": (l, a) =>
+      l.content_sign_opening_hours_meaning,
+  "content_sign_closed_meaning": (l, a) => l.content_sign_closed_meaning,
+  "content_sign_photos_allowed_meaning": (l, a) =>
+      l.content_sign_photos_allowed_meaning,
+  "content_sign_no_photos_meaning": (l, a) => l.content_sign_no_photos_meaning,
+  "content_sign_exhibition_meaning": (l, a) =>
+      l.content_sign_exhibition_meaning,
+  "content_sign_park_meaning": (l, a) => l.content_sign_park_meaning,
+  "content_sign_restroom_meaning": (l, a) => l.content_sign_restroom_meaning,
+  "content_sign_men_meaning": (l, a) => l.content_sign_men_meaning,
+  "content_sign_women_meaning": (l, a) => l.content_sign_women_meaning,
+  "content_sign_occupied_meaning": (l, a) => l.content_sign_occupied_meaning,
+  "content_sign_lost_property_meaning": (l, a) =>
+      l.content_sign_lost_property_meaning,
+  "content_sign_police_station_meaning": (l, a) =>
+      l.content_sign_police_station_meaning,
+  "content_sign_hospital_meaning": (l, a) => l.content_sign_hospital_meaning,
+  "content_sign_emergency_exit_meaning": (l, a) =>
+      l.content_sign_emergency_exit_meaning,
+  "content_sign_no_smoking_meaning": (l, a) =>
+      l.content_sign_no_smoking_meaning,
+  "content_dialogue_restaurant_dine_in_title": (l, a) =>
+      l.content_dialogue_restaurant_dine_in_title,
+  "content_dialogue_restaurant_dine_in_line_1_meaning": (l, a) =>
+      l.content_dialogue_restaurant_dine_in_line_1_meaning,
+  "content_dialogue_restaurant_dine_in_line_2_meaning": (l, a) =>
+      l.content_dialogue_restaurant_dine_in_line_2_meaning,
+  "content_dialogue_restaurant_dine_in_line_3_meaning": (l, a) =>
+      l.content_dialogue_restaurant_dine_in_line_3_meaning,
+  "content_dialogue_restaurant_allergy_title": (l, a) =>
+      l.content_dialogue_restaurant_allergy_title,
+  "content_dialogue_restaurant_allergy_line_1_meaning": (l, a) =>
+      l.content_dialogue_restaurant_allergy_line_1_meaning,
+  "content_dialogue_restaurant_allergy_line_2_meaning": (l, a) =>
+      l.content_dialogue_restaurant_allergy_line_2_meaning,
+  "content_dialogue_restaurant_allergy_line_3_meaning": (l, a) =>
+      l.content_dialogue_restaurant_allergy_line_3_meaning,
+  "content_dialogue_cafe_iced_latte_title": (l, a) =>
+      l.content_dialogue_cafe_iced_latte_title,
+  "content_dialogue_cafe_iced_latte_line_1_meaning": (l, a) =>
+      l.content_dialogue_cafe_iced_latte_line_1_meaning,
+  "content_dialogue_cafe_iced_latte_line_2_meaning": (l, a) =>
+      l.content_dialogue_cafe_iced_latte_line_2_meaning,
+  "content_dialogue_cafe_iced_latte_line_3_meaning": (l, a) =>
+      l.content_dialogue_cafe_iced_latte_line_3_meaning,
+  "content_dialogue_cafe_milk_title": (l, a) =>
+      l.content_dialogue_cafe_milk_title,
+  "content_dialogue_cafe_milk_line_1_meaning": (l, a) =>
+      l.content_dialogue_cafe_milk_line_1_meaning,
+  "content_dialogue_cafe_milk_line_2_meaning": (l, a) =>
+      l.content_dialogue_cafe_milk_line_2_meaning,
+  "content_dialogue_cafe_milk_line_3_meaning": (l, a) =>
+      l.content_dialogue_cafe_milk_line_3_meaning,
+  "content_dialogue_transport_top_up_title": (l, a) =>
+      l.content_dialogue_transport_top_up_title,
+  "content_dialogue_transport_top_up_line_1_meaning": (l, a) =>
+      l.content_dialogue_transport_top_up_line_1_meaning,
+  "content_dialogue_transport_top_up_line_2_meaning": (l, a) =>
+      l.content_dialogue_transport_top_up_line_2_meaning,
+  "content_dialogue_transport_top_up_line_3_meaning": (l, a) =>
+      l.content_dialogue_transport_top_up_line_3_meaning,
+  "content_dialogue_transport_transfer_title": (l, a) =>
+      l.content_dialogue_transport_transfer_title,
+  "content_dialogue_transport_transfer_line_1_meaning": (l, a) =>
+      l.content_dialogue_transport_transfer_line_1_meaning,
+  "content_dialogue_transport_transfer_line_2_meaning": (l, a) =>
+      l.content_dialogue_transport_transfer_line_2_meaning,
+  "content_dialogue_transport_transfer_line_3_meaning": (l, a) =>
+      l.content_dialogue_transport_transfer_line_3_meaning,
+  "content_dialogue_shopping_exchange_title": (l, a) =>
+      l.content_dialogue_shopping_exchange_title,
+  "content_dialogue_shopping_exchange_line_1_meaning": (l, a) =>
+      l.content_dialogue_shopping_exchange_line_1_meaning,
+  "content_dialogue_shopping_exchange_line_2_meaning": (l, a) =>
+      l.content_dialogue_shopping_exchange_line_2_meaning,
+  "content_dialogue_shopping_exchange_line_3_meaning": (l, a) =>
+      l.content_dialogue_shopping_exchange_line_3_meaning,
+  "content_dialogue_shopping_pharmacy_title": (l, a) =>
+      l.content_dialogue_shopping_pharmacy_title,
+  "content_dialogue_shopping_pharmacy_line_1_meaning": (l, a) =>
+      l.content_dialogue_shopping_pharmacy_line_1_meaning,
+  "content_dialogue_shopping_pharmacy_line_2_meaning": (l, a) =>
+      l.content_dialogue_shopping_pharmacy_line_2_meaning,
+  "content_dialogue_shopping_pharmacy_line_3_meaning": (l, a) =>
+      l.content_dialogue_shopping_pharmacy_line_3_meaning,
+  "content_dialogue_stay_check_in_title": (l, a) =>
+      l.content_dialogue_stay_check_in_title,
+  "content_dialogue_stay_check_in_line_1_meaning": (l, a) =>
+      l.content_dialogue_stay_check_in_line_1_meaning,
+  "content_dialogue_stay_check_in_line_2_meaning": (l, a) =>
+      l.content_dialogue_stay_check_in_line_2_meaning,
+  "content_dialogue_stay_check_in_line_3_meaning": (l, a) =>
+      l.content_dialogue_stay_check_in_line_3_meaning,
+  "content_dialogue_stay_wifi_towels_title": (l, a) =>
+      l.content_dialogue_stay_wifi_towels_title,
+  "content_dialogue_stay_wifi_towels_line_1_meaning": (l, a) =>
+      l.content_dialogue_stay_wifi_towels_line_1_meaning,
+  "content_dialogue_stay_wifi_towels_line_2_meaning": (l, a) =>
+      l.content_dialogue_stay_wifi_towels_line_2_meaning,
+  "content_dialogue_stay_wifi_towels_line_3_meaning": (l, a) =>
+      l.content_dialogue_stay_wifi_towels_line_3_meaning,
+  "content_dialogue_directions_crosswalk_title": (l, a) =>
+      l.content_dialogue_directions_crosswalk_title,
+  "content_dialogue_directions_crosswalk_line_1_meaning": (l, a) =>
+      l.content_dialogue_directions_crosswalk_line_1_meaning,
+  "content_dialogue_directions_crosswalk_line_2_meaning": (l, a) =>
+      l.content_dialogue_directions_crosswalk_line_2_meaning,
+  "content_dialogue_directions_crosswalk_line_3_meaning": (l, a) =>
+      l.content_dialogue_directions_crosswalk_line_3_meaning,
+  "content_dialogue_directions_construction_title": (l, a) =>
+      l.content_dialogue_directions_construction_title,
+  "content_dialogue_directions_construction_line_1_meaning": (l, a) =>
+      l.content_dialogue_directions_construction_line_1_meaning,
+  "content_dialogue_directions_construction_line_2_meaning": (l, a) =>
+      l.content_dialogue_directions_construction_line_2_meaning,
+  "content_dialogue_directions_construction_line_3_meaning": (l, a) =>
+      l.content_dialogue_directions_construction_line_3_meaning,
+  "content_dialogue_sightseeing_tickets_title": (l, a) =>
+      l.content_dialogue_sightseeing_tickets_title,
+  "content_dialogue_sightseeing_tickets_line_1_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_tickets_line_1_meaning,
+  "content_dialogue_sightseeing_tickets_line_2_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_tickets_line_2_meaning,
+  "content_dialogue_sightseeing_tickets_line_3_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_tickets_line_3_meaning,
+  "content_dialogue_sightseeing_photos_title": (l, a) =>
+      l.content_dialogue_sightseeing_photos_title,
+  "content_dialogue_sightseeing_photos_line_1_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_photos_line_1_meaning,
+  "content_dialogue_sightseeing_photos_line_2_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_photos_line_2_meaning,
+  "content_dialogue_sightseeing_photos_line_3_meaning": (l, a) =>
+      l.content_dialogue_sightseeing_photos_line_3_meaning,
+  "content_dialogue_everyday_lost_phone_title": (l, a) =>
+      l.content_dialogue_everyday_lost_phone_title,
+  "content_dialogue_everyday_lost_phone_line_1_meaning": (l, a) =>
+      l.content_dialogue_everyday_lost_phone_line_1_meaning,
+  "content_dialogue_everyday_lost_phone_line_2_meaning": (l, a) =>
+      l.content_dialogue_everyday_lost_phone_line_2_meaning,
+  "content_dialogue_everyday_lost_phone_line_3_meaning": (l, a) =>
+      l.content_dialogue_everyday_lost_phone_line_3_meaning,
+  "content_dialogue_everyday_restroom_title": (l, a) =>
+      l.content_dialogue_everyday_restroom_title,
+  "content_dialogue_everyday_restroom_line_1_meaning": (l, a) =>
+      l.content_dialogue_everyday_restroom_line_1_meaning,
+  "content_dialogue_everyday_restroom_line_2_meaning": (l, a) =>
+      l.content_dialogue_everyday_restroom_line_2_meaning,
+  "content_dialogue_everyday_restroom_line_3_meaning": (l, a) =>
+      l.content_dialogue_everyday_restroom_line_3_meaning,
 };
 const englishMessagesByKey = <String, String>{
   "m000": "Restaurant",
@@ -2549,6 +2941,7 @@ const englishMessagesByKey = <String, String>{
   "cReadSource": "Read original",
   "cTextHint": "Type a short message",
   "cMachineNote": "Machine translation may contain mistakes.",
+  "cAiTranslation": "AI translation",
   "tVocabulary": "Vocabulary",
   "tDirections": "Directions",
   "tRestaurantDescription": "Order food and understand the menu.",
@@ -2718,6 +3111,77 @@ const englishMessagesByKey = <String, String>{
   "rWordListen": "Listen to {p0}",
   "rDevelopment": "Developer tools",
   "rActiveScenery": "Scenery · {p0}",
+  "hyDevice": "HY-C · On device",
+  "hyTitle": "HY-C · On-device translation",
+  "hyChecking": "Checking the existing HY-C model…",
+  "hyLoading": "Loading HY-C on this device…",
+  "hyTranslating": "Translating on this device with HY-C…",
+  "hyUnsupported":
+      "Translation unavailable — HY-C requires the ARM64 Android app.",
+  "hyLanguages": "HY-C supports Korean and English only.",
+  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
+  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
+  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
+  "hyTimeout":
+      "On-device translation timed out. Your original message is kept.",
+  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
+  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
+  "hyCancelled":
+      "On-device translation cancelled. Your original message is kept.",
+  "hyRequired": "HY-C requires an ARM64 Android device.",
+  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
+  "hySelectMissing":
+      "Model missing. Select the existing local GGUF file to use HY-C.",
+  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
+  "hyImporting": "Checking or copying the existing model…",
+  "hySelect": "Select existing GGUF file",
+  "hyConfirm": "Confirm terminology meanings (optional)",
+  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
+  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
+  "hyHashError":
+      "The file size or SHA-256 does not match the verified HY-C model.",
+  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
+  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
+  "hyImportError":
+      "Could not import the local model. Your previous model is kept.",
+  "hyCheckError": "Could not check the local model.",
+  "hyImportFailed": "Could not import the local model.",
+  "hyClose": "Close",
+  "sPhaseConversation": "Conversation",
+  "sGoWords": "Go to Words",
+  "sGoConversation": "Go to Conversation",
+  "sKeyExpressions": "Key expressions",
+  "sSituations": "Situational conversations",
+  "sFromSign": "From this sign: {p0}",
+  "sStudyWords": "Study words",
+  "sSavedTranslations": "Saved translations",
+  "sSavedEmpty": "No saved translations yet.",
+  "sSaveHint": "Save a translation to find it here.",
+  "sOpenSaved": "View saved translations",
+  "sUnknownSource": "Translation source unknown",
+  "sEngineSource": "Translation engine: {p0}",
+  "sDeviceSource": "Generated on this device",
+  "sRemoteSource": "Server translation",
+  "sOfflineReady": "Offline translation ready",
+  "sPrepareModel": "Prepare translation model",
+  "sModelNeeded": "Select an existing GGUF file before translating.",
+  "sModelChecking": "Checking translation model…",
+  "sModelFileSeparate": "The APK does not include the model. Transfer the matching GGUF file separately.",
+  "sOriginalArt": "Original practice illustration",
+  "sPracticeSignAx": "Practice sign. Korean text: {p0}",
+  "sPharmacist": "Pharmacist",
+  "sSwapLanguages": "Swap languages",
+  "sPlayTranslation": "Play translation",
+  "sSavePhrase": "Save phrase",
+  "sCloseEmergency": "Close emergency help",
+  "sPlayPhrase": "Play phrase",
+  "sSosAx": "SOS — emergency help",
+  "sTranslateText": "Translate text",
+  "sReadComplete": "Reading complete",
+  "sFinishReading": "Finish lesson",
+  "sFinishReadingHint": "Save this lesson as read and return.",
+  "sPrivacyCurrent": "Privacy on this device",
+  "sPrivacyIntro": "Your study records and settings are stored on this device. Speech services may need a network connection.",
   "content_coffee_meaning": "Coffee",
   "content_coffee_exampleMeaning": "One coffee, please.",
   "content_takeaway_meaning": "Takeaway / to go",
@@ -2854,42 +3318,256 @@ const englishMessagesByKey = <String, String>{
   "content_dialogue_stay_prompt_meaning": "Do you have a reservation?",
   "content_dialogue_directions_reply_meaning": "It is over there.",
   "content_dialogue_photo_reply_meaning": "Yes, that is fine.",
-  "hyDevice": "HY-C · On device",
-  "hyTitle": "HY-C · On-device translation",
-  "hyChecking": "Checking the existing HY-C model…",
-  "hyLoading": "Loading HY-C on this device…",
-  "hyTranslating": "Translating on this device with HY-C…",
-  "hyUnsupported":
-      "Translation unavailable — HY-C requires the ARM64 Android app.",
-  "hyLanguages": "HY-C supports Korean and English only.",
-  "hyMissing": "HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.",
-  "hyInvalid": "This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.",
-  "hyLoadFailed": "Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.",
-  "hyTimeout":
-      "On-device translation timed out. Your original message is kept.",
-  "hyBusy": "HY-C is finishing the previous operation. Please wait and retry.",
-  "hyFailed": "Translation failed or was incomplete. Your original message is kept. Please retry.",
-  "hyCancelled":
-      "On-device translation cancelled. Your original message is kept.",
-  "hyRequired": "HY-C requires an ARM64 Android device.",
-  "hyFound": "Existing model found. Its SHA-256 is checked before loading.",
-  "hySelectMissing":
-      "Model missing. Select the existing local GGUF file to use HY-C.",
-  "hyLocalOnly": "No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.",
-  "hyImporting": "Checking or copying the existing model…",
-  "hySelect": "Select existing GGUF file",
-  "hyConfirm": "Confirm terminology meanings (optional)",
-  "hyMeaningHelp": "Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.",
-  "hyReview": "Machine translation may contain mistakes. Check names, quantities, negation and medical information.",
-  "hyHashError":
-      "The file size or SHA-256 does not match the verified HY-C model.",
-  "hyStorageError": "Not enough storage to copy the existing model. About 1.2 GB is required.",
-  "hyOperationBusy": "A local model operation is still finishing. Please wait.",
-  "hyImportError":
-      "Could not import the local model. Your previous model is kept.",
-  "hyCheckError": "Could not check the local model.",
-  "hyImportFailed": "Could not import the local model.",
-  "hyClose": "Close",
+  "content_vocab_rice_meaning": "Rice",
+  "content_vocab_side_dish_meaning": "Side dish",
+  "content_vocab_spoon_meaning": "Spoon",
+  "content_vocab_chopsticks_meaning": "Chopsticks",
+  "content_vocab_table_meaning": "Table",
+  "content_vocab_serving_meaning": "Serving for one person",
+  "content_vocab_allergy_meaning": "Allergy",
+  "content_vocab_spicy_meaning": "To be spicy",
+  "content_vocab_tea_meaning": "Tea",
+  "content_vocab_latte_meaning": "Latte",
+  "content_vocab_ice_meaning": "Ice",
+  "content_vocab_hot_meaning": "To be hot",
+  "content_vocab_cup_meaning": "Cup",
+  "content_vocab_cup_size_meaning": "Size",
+  "content_vocab_sugar_meaning": "Sugar",
+  "content_vocab_milk_meaning": "Milk",
+  "content_vocab_straw_meaning": "Straw",
+  "content_vocab_bus_meaning": "Bus",
+  "content_vocab_station_meaning": "Station",
+  "content_vocab_platform_meaning": "Platform",
+  "content_vocab_transfer_meaning": "Transfer",
+  "content_vocab_transport_card_meaning": "Transport card",
+  "content_vocab_fare_meaning": "Fare",
+  "content_vocab_destination_meaning": "Destination",
+  "content_vocab_route_meaning": "Route",
+  "content_vocab_first_train_meaning": "First service",
+  "content_vocab_last_train_meaning": "Last service",
+  "content_vocab_top_up_meaning": "Top-up",
+  "content_vocab_discount_meaning": "Discount",
+  "content_vocab_receipt_meaning": "Receipt",
+  "content_vocab_exchange_meaning": "Exchange",
+  "content_vocab_refund_meaning": "Refund",
+  "content_vocab_cash_meaning": "Cash",
+  "content_vocab_shopping_bag_meaning": "Bag",
+  "content_vocab_clothing_size_meaning": "Clothing size",
+  "content_vocab_medicine_meaning": "Medicine",
+  "content_vocab_prescription_meaning": "Prescription",
+  "content_vocab_cold_meaning": "A cold",
+  "content_vocab_headache_meaning": "Headache",
+  "content_vocab_pharmacist_meaning": "Pharmacist",
+  "content_vocab_hotel_meaning": "Hotel",
+  "content_vocab_front_desk_meaning": "Front desk",
+  "content_vocab_check_in_meaning": "Check-in",
+  "content_vocab_check_out_meaning": "Check-out",
+  "content_vocab_floor_meaning": "Floor of a building",
+  "content_vocab_elevator_meaning": "Elevator",
+  "content_vocab_towel_meaning": "Towel",
+  "content_vocab_breakfast_meaning": "Breakfast",
+  "content_vocab_wifi_meaning": "Wi-Fi",
+  "content_vocab_heating_meaning": "Heating",
+  "content_vocab_air_conditioning_meaning": "Air conditioning",
+  "content_vocab_password_meaning": "Password",
+  "content_vocab_left_meaning": "Left",
+  "content_vocab_right_meaning": "Right",
+  "content_vocab_straight_meaning": "Straight ahead",
+  "content_vocab_intersection_meaning": "Intersection",
+  "content_vocab_crosswalk_meaning": "Crosswalk",
+  "content_vocab_distance_meaning": "Distance",
+  "content_vocab_nearby_meaning": "Nearby",
+  "content_vocab_admission_meaning": "Admission fee",
+  "content_vocab_opening_hours_meaning": "Opening hours",
+  "content_vocab_closed_day_meaning": "Closed day",
+  "content_vocab_ticket_office_meaning": "Ticket office",
+  "content_vocab_exhibition_meaning": "Exhibition",
+  "content_vocab_guide_meaning": "Guide",
+  "content_vocab_take_photo_meaning": "Taking photos",
+  "content_vocab_flash_meaning": "Flash",
+  "content_vocab_viewpoint_meaning": "Viewpoint",
+  "content_vocab_park_meaning": "Park",
+  "content_vocab_bench_meaning": "Bench",
+  "content_vocab_information_meaning": "Information desk",
+  "content_vocab_hospital_meaning": "Hospital",
+  "content_vocab_police_meaning": "Police",
+  "content_vocab_phone_meaning": "Phone",
+  "content_vocab_address_meaning": "Address",
+  "content_vocab_lost_item_meaning": "Lost item",
+  "content_vocab_help_desk_meaning": "Information / guidance",
+  "content_vocab_emergency_exit_meaning": "Emergency exit",
+  "content_vocab_belongings_meaning": "Belongings / item",
+  "content_vocab_english_meaning": "English",
+  "content_vocab_korean_meaning": "Korean",
+  "content_vocab_men_meaning": "Men / male",
+  "content_vocab_women_meaning": "Women / female",
+  "content_sign_restaurant_meaning": "Restaurant",
+  "content_sign_snack_shop_meaning": "Korean snack food",
+  "content_sign_dine_in_meaning": "Dine in",
+  "content_sign_order_meaning": "Order here",
+  "content_sign_self_service_meaning": "Self-service",
+  "content_sign_cafe_meaning": "Cafe",
+  "content_sign_order_counter_meaning": "Order counter",
+  "content_sign_pickup_meaning": "Pick-up counter",
+  "content_sign_decaf_meaning": "Decaffeinated",
+  "content_sign_takeout_meaning": "Takeout",
+  "content_sign_subway_meaning": "Subway",
+  "content_sign_bus_stop_meaning": "Bus stop",
+  "content_sign_platform_meaning": "Platform",
+  "content_sign_transfer_meaning": "Transfer",
+  "content_sign_ticket_office_meaning": "Ticket office",
+  "content_sign_card_top_up_meaning": "Transport card top-up",
+  "content_sign_taxi_stand_meaning": "Taxi stand",
+  "content_sign_boarding_meaning": "Boarding area",
+  "content_sign_discount_meaning": "Discount",
+  "content_sign_cashier_meaning": "Checkout counter",
+  "content_sign_exchange_meaning": "Exchange",
+  "content_sign_refund_meaning": "Refund",
+  "content_sign_tax_free_meaning": "Tax-free",
+  "content_sign_card_payment_meaning": "Card payment",
+  "content_sign_hotel_meaning": "Hotel",
+  "content_sign_front_desk_meaning": "Front desk",
+  "content_sign_check_in_meaning": "Check-in",
+  "content_sign_check_out_meaning": "Check-out",
+  "content_sign_guest_room_meaning": "Guest room",
+  "content_sign_breakfast_meaning": "Breakfast",
+  "content_sign_elevator_meaning": "Elevator",
+  "content_sign_emergency_stairs_meaning": "Emergency stairs",
+  "content_sign_wifi_meaning": "Wi-Fi",
+  "content_sign_non_smoking_room_meaning": "Non-smoking room",
+  "content_sign_entrance_meaning": "Entrance",
+  "content_sign_information_meaning": "Information",
+  "content_sign_crosswalk_meaning": "Crosswalk",
+  "content_sign_underpass_meaning": "Underpass",
+  "content_sign_this_way_meaning": "This way",
+  "content_sign_construction_meaning": "Under construction",
+  "content_sign_tourist_information_meaning": "Tourist information",
+  "content_sign_museum_meaning": "Museum",
+  "content_sign_admission_ticket_meaning": "Admission ticket",
+  "content_sign_opening_hours_meaning": "Opening hours",
+  "content_sign_closed_meaning": "Closed today",
+  "content_sign_photos_allowed_meaning": "Photography allowed",
+  "content_sign_no_photos_meaning": "No photography",
+  "content_sign_exhibition_meaning": "Exhibition room",
+  "content_sign_park_meaning": "Park",
+  "content_sign_restroom_meaning": "Restroom",
+  "content_sign_men_meaning": "Men",
+  "content_sign_women_meaning": "Women",
+  "content_sign_occupied_meaning": "Occupied",
+  "content_sign_lost_property_meaning": "Lost property office",
+  "content_sign_police_station_meaning": "Police station",
+  "content_sign_hospital_meaning": "Hospital",
+  "content_sign_emergency_exit_meaning": "Emergency exit",
+  "content_sign_no_smoking_meaning": "No smoking",
+  "content_dialogue_restaurant_dine_in_title": "A table for two",
+  "content_dialogue_restaurant_dine_in_line_1_meaning":
+      "Is there a table for two?",
+  "content_dialogue_restaurant_dine_in_line_2_meaning":
+      "Yes, please sit at this table.",
+  "content_dialogue_restaurant_dine_in_line_3_meaning":
+      "Two bowls of rice, please.",
+  "content_dialogue_restaurant_allergy_title": "Checking ingredients",
+  "content_dialogue_restaurant_allergy_line_1_meaning":
+      "I have a peanut allergy. Does this dish contain peanuts?",
+  "content_dialogue_restaurant_allergy_line_2_meaning":
+      "I will check with the kitchen.",
+  "content_dialogue_restaurant_allergy_line_3_meaning":
+      "Thank you. Could you make it not spicy?",
+  "content_dialogue_cafe_iced_latte_title": "Ordering an iced latte",
+  "content_dialogue_cafe_iced_latte_line_1_meaning": "One iced latte, please.",
+  "content_dialogue_cafe_iced_latte_line_2_meaning":
+      "What size would you like?",
+  "content_dialogue_cafe_iced_latte_line_3_meaning":
+      "A small one. Just a little ice, please.",
+  "content_dialogue_cafe_milk_title": "Milk and sugar",
+  "content_dialogue_cafe_milk_line_1_meaning":
+      "Could I have the milk separately?",
+  "content_dialogue_cafe_milk_line_2_meaning":
+      "Yes. Would you also like sugar?",
+  "content_dialogue_cafe_milk_line_3_meaning": "No, thank you. To go, please.",
+  "content_dialogue_transport_top_up_title": "Topping up a transport card",
+  "content_dialogue_transport_top_up_line_1_meaning":
+      "I would like to top up my transport card.",
+  "content_dialogue_transport_top_up_line_2_meaning":
+      "How much would you like to add?",
+  "content_dialogue_transport_top_up_line_3_meaning":
+      "Please add ten thousand won.",
+  "content_dialogue_transport_transfer_title": "Finding a transfer platform",
+  "content_dialogue_transport_transfer_line_1_meaning":
+      "Where should I go to transfer to Line 2?",
+  "content_dialogue_transport_transfer_line_2_meaning":
+      "Please follow the transfer signs.",
+  "content_dialogue_transport_transfer_line_3_meaning":
+      "Thank you. Is the platform downstairs?",
+  "content_dialogue_shopping_exchange_title": "Exchanging a size",
+  "content_dialogue_shopping_exchange_line_1_meaning":
+      "Can I exchange this for another size?",
+  "content_dialogue_shopping_exchange_line_2_meaning":
+      "Could you show me the receipt?",
+  "content_dialogue_shopping_exchange_line_3_meaning": "Yes, here it is.",
+  "content_dialogue_shopping_pharmacy_title": "At a pharmacy",
+  "content_dialogue_shopping_pharmacy_line_1_meaning":
+      "Do you have medicine for a cold?",
+  "content_dialogue_shopping_pharmacy_line_2_meaning":
+      "What symptoms do you have?",
+  "content_dialogue_shopping_pharmacy_line_3_meaning":
+      "I have a cough and a headache.",
+  "content_dialogue_stay_check_in_title": "Checking in at the front desk",
+  "content_dialogue_stay_check_in_line_1_meaning":
+      "I would like to check in. I have a reservation.",
+  "content_dialogue_stay_check_in_line_2_meaning":
+      "Please tell me the name on the reservation.",
+  "content_dialogue_stay_check_in_line_3_meaning":
+      "It is Kim Minsu. What floor is the room on?",
+  "content_dialogue_stay_wifi_towels_title": "Asking for room essentials",
+  "content_dialogue_stay_wifi_towels_line_1_meaning":
+      "Could I have one more towel?",
+  "content_dialogue_stay_wifi_towels_line_2_meaning":
+      "Yes, I will bring one to you.",
+  "content_dialogue_stay_wifi_towels_line_3_meaning":
+      "Thank you. Please also tell me the Wi-Fi password.",
+  "content_dialogue_directions_crosswalk_title": "Finding the crosswalk",
+  "content_dialogue_directions_crosswalk_line_1_meaning":
+      "I would like to cross the road. Where is the crosswalk?",
+  "content_dialogue_directions_crosswalk_line_2_meaning":
+      "Turn left at the intersection ahead.",
+  "content_dialogue_directions_crosswalk_line_3_meaning":
+      "Over there? Thank you.",
+  "content_dialogue_directions_construction_title":
+      "Walking around construction",
+  "content_dialogue_directions_construction_line_1_meaning":
+      "There is construction. Can I use this path?",
+  "content_dialogue_directions_construction_line_2_meaning":
+      "Please go around using the path on the right.",
+  "content_dialogue_directions_construction_line_3_meaning":
+      "Should I go straight after that?",
+  "content_dialogue_sightseeing_tickets_title": "Buying museum tickets",
+  "content_dialogue_sightseeing_tickets_line_1_meaning":
+      "Two tickets, please. How much is admission?",
+  "content_dialogue_sightseeing_tickets_line_2_meaning":
+      "It is ten thousand won per adult.",
+  "content_dialogue_sightseeing_tickets_line_3_meaning":
+      "Until what time are you open?",
+  "content_dialogue_sightseeing_photos_title": "Asking about photography",
+  "content_dialogue_sightseeing_photos_line_1_meaning":
+      "May I take photos in this exhibition room?",
+  "content_dialogue_sightseeing_photos_line_2_meaning":
+      "Yes, but please do not use flash.",
+  "content_dialogue_sightseeing_photos_line_3_meaning":
+      "Understood. Thank you.",
+  "content_dialogue_everyday_lost_phone_title": "A lost phone",
+  "content_dialogue_everyday_lost_phone_line_1_meaning":
+      "I lost my phone. Where is the lost property office?",
+  "content_dialogue_everyday_lost_phone_line_2_meaning":
+      "Please ask at the information desk.",
+  "content_dialogue_everyday_lost_phone_line_3_meaning":
+      "Could you explain in English?",
+  "content_dialogue_everyday_restroom_title": "Finding an available restroom",
+  "content_dialogue_everyday_restroom_line_1_meaning":
+      "Excuse me. May I use the restroom?",
+  "content_dialogue_everyday_restroom_line_2_meaning":
+      "It is occupied now. Please wait a moment.",
+  "content_dialogue_everyday_restroom_line_3_meaning": "All right. Thank you.",
 };
 const numericCountTemplates = <String>{
   "{p0} words",

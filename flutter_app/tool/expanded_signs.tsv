@@ -1,0 +1,59 @@
+# Stable ID|categories (comma separated)|Korean original|romanization|English|Korean meaning|Japanese|Simplified Chinese|Taiwan Traditional|Hong Kong Traditional|illustration kind|related vocabulary IDs
+sign:restaurant|restaurant|식당|sikdang|Restaurant|음식을 만들어 파는 곳|食堂|餐馆|餐廳|食肆|storefront|vocab:table,vocab:serving,menu
+sign:snack-shop|restaurant|분식|bunsik|Korean snack food|김밥이나 떡볶이 같은 간단한 음식|韓国の軽食|韩式小吃|韓式小吃|韓式小食|storefront|gimbap,vocab:spicy,vocab:serving
+sign:dine-in|restaurant|매장 식사|maejang siksa|Dine in|가게 안에서 음식을 먹음|店内飲食|堂食|內用|堂食|menu|vocab:table,vocab:spoon,vocab:chopsticks
+sign:order|restaurant|주문|jumun|Order here|먹을 음식을 고르는 절차|注文|点餐|點餐|落單|counter|menu,vocab:serving,vocab:rice
+sign:self-service|restaurant|셀프|selpeu|Self-service|필요한 것을 직접 가져가는 방식|セルフサービス|自助|自助|自助|notice|water,vocab:spoon,vocab:chopsticks
+sign:cafe|cafe|카페|kape|Cafe|커피나 차를 마시는 가게|カフェ|咖啡馆|咖啡廳|咖啡店|storefront|coffee,vocab:tea,vocab:latte
+sign:order-counter|cafe|주문하는 곳|jumunhaneun got|Order counter|음료나 음식을 주문하는 자리|注文カウンター|点单处|點餐櫃檯|落單處|counter|menu,vocab:cup-size,vocab:milk
+sign:pickup|cafe|픽업|pigeop|Pick-up counter|주문한 음료나 음식을 받는 자리|受け取り口|取餐处|取餐處|取餐處|counter|vocab:cup,vocab:straw,coffee
+sign:decaf|cafe|디카페인|dikapein|Decaffeinated|카페인을 줄인 커피 종류|カフェインレス|低因咖啡|低咖啡因|低咖啡因|menu|coffee,vocab:milk,vocab:sugar
+sign:takeout|cafe|테이크아웃|teikeuaut|Takeout|음료나 음식을 가지고 나감|テイクアウト|打包带走|外帶|外賣自取|window|takeaway,vocab:cup,vocab:straw
+sign:subway|transport|지하철|jihacheol|Subway|도시 안을 다니는 철도 교통|地下鉄|地铁|地鐵|地鐵|transit|subway,vocab:station,vocab:route
+sign:bus-stop|transport|버스 정류장|beoseu jeongnyujang|Bus stop|버스를 타고 내리는 곳|バス停|公交站|公車站|巴士站|bus|vocab:bus,vocab:route,vocab:destination
+sign:platform|transport|승강장|seunggangjang|Platform|열차나 버스를 타고 내리는 장소|ホーム|站台|月台|月台|transit|vocab:platform,vocab:destination,vocab:fare
+sign:transfer|transport|환승|hwanseung|Transfer|다른 노선이나 교통수단으로 갈아탐|乗り換え|换乘|轉乘|轉車|wayfinding|vocab:transfer,vocab:route,subway
+sign:ticket-office|transport,sightseeing|매표소|maepyoso|Ticket office|표나 입장권을 파는 곳|切符売り場|售票处|售票處|售票處|ticket|ticket,vocab:fare,vocab:ticket-office,vocab:admission
+sign:card-top-up|transport|교통카드 충전|gyotongkadeu chungjeon|Transport card top-up|교통카드에 금액을 더 넣는 곳|交通カードチャージ|交通卡充值|交通卡加值|交通卡增值|machine|vocab:transport-card,vocab:top-up,vocab:fare
+sign:taxi-stand|transport|택시 승강장|taeksi seunggangjang|Taxi stand|택시를 기다리고 타는 곳|タクシー乗り場|出租车候车点|計程車招呼站|的士站|wayfinding|vocab:destination,vocab:fare,vocab:platform
+sign:boarding|transport|타는 곳|taneun got|Boarding area|교통수단에 올라타는 장소|乗り場|乘车处|搭乘處|上車處|transit|vocab:platform,vocab:first-train,vocab:last-train
+sign:discount|shopping|할인|harin|Discount|정가보다 낮은 가격으로 판매함|割引|打折|特價|減價|window|vocab:discount,price,vocab:clothing-size
+sign:cashier|shopping|계산대|gyesandae|Checkout counter|물건값을 내는 자리|レジ|收银台|收銀台|收銀處|counter|checkout,vocab:receipt,vocab:cash
+sign:exchange|shopping|교환|gyohwan|Exchange|구입한 물건을 다른 것으로 바꿈|交換|换货|換貨|換貨|notice|vocab:exchange,vocab:receipt,vocab:clothing-size
+sign:refund|shopping|환불|hwanbul|Refund|구입한 물건의 돈을 돌려받음|返金|退款|退款|退款|notice|vocab:refund,vocab:receipt,vocab:shopping-bag
+sign:tax-free|shopping|면세|myeonse|Tax-free|일정한 세금이 면제되는 판매|免税|免税|免稅|免稅|window|price,vocab:receipt,vocab:cash
+sign:card-payment|shopping|카드 결제|kadeu gyeolje|Card payment|카드로 물건값을 냄|カード決済|刷卡支付|刷卡付款|信用卡付款|counter|travel:card,vocab:receipt,checkout
+sign:hotel|stay|호텔|hotel|Hotel|여행 중 머무는 숙소|ホテル|酒店|飯店|酒店|hotel|vocab:hotel,reservation,room
+sign:front-desk|stay|프런트|peureonteu|Front desk|숙소의 안내와 접수를 담당하는 곳|フロント|前台|櫃檯|接待處|counter|vocab:front-desk,reservation,key
+sign:check-in|stay|체크인|chekeuin|Check-in|숙소에 도착해 입실하는 절차|チェックイン|办理入住|辦理入住|辦理入住|hotel|vocab:check-in,reservation,vocab:front-desk
+sign:check-out|stay|체크아웃|chekeuaut|Check-out|숙소 이용을 마치고 퇴실하는 절차|チェックアウト|办理退房|辦理退房|辦理退房|hotel|vocab:check-out,luggage,key
+sign:guest-room|stay|객실|gaeksil|Guest room|손님이 숙박하는 방|客室|客房|客房|客房|door|room,vocab:floor,vocab:heating
+sign:breakfast|stay|조식|josik|Breakfast|숙소에서 제공하는 아침 식사|朝食|早餐|早餐|早餐|menu|vocab:breakfast,vocab:front-desk,vocab:floor
+sign:elevator|stay|엘리베이터|ellibeiteo|Elevator|다른 층으로 이동하는 장치|エレベーター|电梯|電梯|升降機|wayfinding|vocab:elevator,vocab:floor,room
+sign:emergency-stairs|stay|비상계단|bisanggyedan|Emergency stairs|비상시에 이용하는 계단|非常階段|疏散楼梯|逃生樓梯|走火樓梯|safety|vocab:floor,key,room
+sign:wifi|stay|와이파이|waipai|Wi-Fi|무선 인터넷 연결|Wi-Fi|无线网络|無線網路|無線網絡|notice|vocab:wifi,vocab:password,vocab:front-desk
+sign:non-smoking-room|stay|금연 객실|geumyeon gaeksil|Non-smoking room|담배를 피울 수 없는 객실|禁煙ルーム|无烟客房|禁菸客房|禁煙客房|door|room,vocab:air-conditioning,vocab:towel
+sign:entrance|directions|입구|ipgu|Entrance|안으로 들어가는 곳|入口|入口|入口|入口|wayfinding|entrance,vocab:nearby,vocab:straight
+sign:information|directions,everyday|안내|annae|Information|위치나 이용 방법을 알려줌|案内|指引|服務資訊|查詢資訊|public|map,vocab:distance,vocab:nearby,vocab:help-desk,vocab:address
+sign:crosswalk|directions|횡단보도|hoengdanbodo|Crosswalk|보행자가 길을 건너는 곳|横断歩道|人行横道|行人穿越道|行人過路處|wayfinding|vocab:crosswalk,vocab:left,vocab:right
+sign:underpass|directions|지하도|jihado|Underpass|땅 아래로 이어지는 통로|地下道|地下通道|地下道|行人隧道|wayfinding|vocab:straight,vocab:distance,exit
+sign:this-way|directions|이쪽|ijjok|This way|가리키는 방향|こちら|这边|這邊|這邊|wayfinding|vocab:left,vocab:right,vocab:intersection
+sign:construction|directions|공사 중|gongsa jung|Under construction|시설이나 길을 고치는 중|工事中|施工中|施工中|工程進行中|notice|vocab:crosswalk,vocab:nearby,vocab:straight
+sign:tourist-information|sightseeing|관광 안내소|gwangwang annaeso|Tourist information|여행 정보를 안내하는 곳|観光案内所|游客咨询处|旅遊服務中心|旅客諮詢中心|public|vocab:information,map,vocab:guide
+sign:museum|sightseeing|박물관|bangmulgwan|Museum|유물이나 자료를 전시하는 곳|博物館|博物馆|博物館|博物館|public|museum,vocab:exhibition,vocab:opening-hours
+sign:admission-ticket|sightseeing|입장권|ipjanggwon|Admission ticket|시설에 들어갈 수 있는 표|入場券|入场券|入場券|入場券|ticket|vocab:admission,vocab:ticket-office,entrance
+sign:opening-hours|sightseeing|운영 시간|unyeong sigan|Opening hours|시설을 이용할 수 있는 시간|営業時間|开放时间|開放時間|開放時間|notice|vocab:opening-hours,vocab:closed-day,vocab:guide
+sign:closed|sightseeing|휴관|hyugwan|Closed today|시설이 문을 열지 않음|休館|闭馆|休館|休館|door|vocab:closed-day,vocab:opening-hours,museum
+sign:photos-allowed|sightseeing|사진 촬영 가능|sajin chwaryeong ganeung|Photography allowed|사진을 찍어도 되는 곳|写真撮影可|可以拍照|可以拍照|可以影相|notice|photo,vocab:take-photo,vocab:flash
+sign:no-photos|sightseeing|촬영 금지|chwaryeong geumji|No photography|사진이나 영상을 찍을 수 없음|撮影禁止|禁止拍摄|禁止拍攝|禁止拍攝|notice|photo,vocab:flash,vocab:exhibition
+sign:exhibition|sightseeing|전시실|jeonsisil|Exhibition room|작품이나 전시물을 보는 공간|展示室|展厅|展覽室|展覽廳|public|vocab:exhibition,vocab:guide,vocab:admission
+sign:park|sightseeing|공원|gongwon|Park|산책하고 쉬는 공공 공간|公園|公园|公園|公園|wayfinding|vocab:park,vocab:bench,vocab:viewpoint
+sign:restroom|everyday|화장실|hwajangsil|Restroom|용변을 보는 공간|トイレ|洗手间|洗手間|洗手間|public|restroom,vocab:men,vocab:women
+sign:men|everyday|남자|namja|Men|남성이 이용하는 시설 표시|男性用|男士|男士|男士|door|vocab:men,restroom,vocab:help-desk
+sign:women|everyday|여자|yeoja|Women|여성이 이용하는 시설 표시|女性用|女士|女士|女士|door|vocab:women,restroom,vocab:help-desk
+sign:occupied|everyday|사용 중|sayong jung|Occupied|다른 사람이 이용하고 있음|使用中|使用中|使用中|使用中|door|restroom,sorry,vocab:belongings
+sign:lost-property|everyday|분실물 센터|bunsilmul senteo|Lost property office|잃어버린 물건을 찾는 곳|遺失物取扱所|失物招领处|失物招領處|失物認領處|public|vocab:lost-item,vocab:phone,vocab:belongings
+sign:police-station|everyday|경찰서|gyeongchalseo|Police station|경찰이 업무를 보는 곳|警察署|派出所|警察局|警署|public|vocab:police,vocab:address,travel:help
+sign:hospital|everyday|병원|byeongwon|Hospital|진료를 받는 곳|病院|医院|醫院|醫院|clinic|vocab:hospital,vocab:phone,travel:help
+sign:emergency-exit|everyday|비상구|bisanggu|Emergency exit|비상시에 대피하는 출구|非常口|紧急出口|緊急出口|緊急出口|safety|vocab:emergency-exit,travel:help,vocab:address
+sign:no-smoking|everyday|금연|geumyeon|No smoking|담배를 피울 수 없음|禁煙|禁止吸烟|禁止吸菸|禁止吸煙|notice|sorry,thanks,vocab:korean

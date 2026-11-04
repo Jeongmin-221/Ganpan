@@ -8,6 +8,7 @@ import 'translation_configuration.dart';
 import 'translation_messages.dart';
 import 'translation_service.dart';
 import 'hy_terminology.dart';
+import 'hy_c_translation_engine.dart';
 
 /// Transient conversation only. Saving a phrase remains an explicit TravelStore action.
 class ConversationMessage {
@@ -37,6 +38,7 @@ class ConversationController extends ChangeNotifier {
        _ownsEngine = engine == null,
        canSpeak = canSpeak ?? (() => true) {
     voice.addListener(_onVoice);
+    unawaited(refreshModelAvailability());
   }
 
   final List<ConversationMessage> _messages = [];
@@ -48,6 +50,35 @@ class ConversationController extends ChangeNotifier {
   int _recognitionBaseline = 0;
   int? playingId;
   String status = '';
+  bool modelReady = true, modelChecking = false;
+  Future<void>? _modelCheck;
+  bool get requiresModel => engine is HyCTranslationEngine;
+  bool get canTranslate =>
+      engine.supported && modelReady && !modelChecking && !busy;
+  Future<void> refreshModelAvailability() {
+    if (_disposed || !requiresModel) return Future.value();
+    if (_modelCheck != null) return _modelCheck!;
+    modelChecking = true;
+    modelReady = false;
+    _notify();
+    final current = engine as HyCTranslationEngine;
+    final job = () async {
+      try {
+        final ready = current.models.supported && await current.models.exists();
+        if (!_disposed) modelReady = ready;
+      } catch (_) {
+        if (!_disposed) modelReady = false;
+      } finally {
+        if (!_disposed) {
+          modelChecking = false;
+          _notify();
+        }
+      }
+    }();
+    _modelCheck = job;
+    return job.whenComplete(() => _modelCheck = null);
+  }
+
   ConversationMessage? _activeMessage;
   final Set<String> _confirmedSenses = {};
   Set<String> get confirmedTermSenses => Set.unmodifiable(_confirmedSenses);
@@ -103,6 +134,7 @@ class ConversationController extends ChangeNotifier {
 
   void setEnabled(bool value) {
     enabled = value;
+    if (value) unawaited(refreshModelAvailability());
     if (!value) {
       cancelTranslation();
       unawaited(stopAudio());
@@ -195,6 +227,15 @@ class ConversationController extends ChangeNotifier {
       );
       _notify();
       return false;
+    }
+    if (requiresModel) {
+      if (_modelCheck != null) await _modelCheck;
+      if (_disposed || busy || !enabled) return false;
+      if (!modelReady) {
+        status = UiMessages.sModelNeeded;
+        _notify();
+        return false;
+      }
     }
     final message = ConversationMessage(
       ++_nextId,

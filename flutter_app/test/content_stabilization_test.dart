@@ -429,9 +429,9 @@ void main() {
           same(focus[i]),
         );
         await mount(t, ReferenceSignArt(word: focus[i]));
-        expect(find.text(focus[i].ko), findsOneWidget);
+        expect(t.widget<SignPhoto>(find.byType(SignPhoto)).card, same(focus[i]));
         expect(
-          find.bySemanticsLabel(RegExp('^${focus[i].ko} · ')),
+          find.bySemanticsLabel(RegExp('Korean text: ${focus[i].ko}')),
           findsOneWidget,
         );
       }

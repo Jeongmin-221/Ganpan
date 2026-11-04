@@ -1,3 +1,7 @@
+import 'package:ganpan/reference/reference_lesson.dart';
+
+import 'support/travel_navigation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +14,6 @@ import 'package:ganpan/l10n/generated/app_localizations.dart';
 import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/path/path_store.dart';
-import 'package:ganpan/screens/category_pages.dart';
 import 'package:ganpan/travel/travel_store.dart';
 
 void main() {
@@ -34,7 +37,7 @@ void main() {
     );
   });
   Future<void> tap(WidgetTester t, Finder target) async {
-    await t.ensureVisible(target);
+    await revealCurrent(t, target);
     await t.pumpAndSettle();
     await t.tap(target);
     await t.pumpAndSettle();
@@ -133,14 +136,7 @@ void main() {
     final store = LearningStore(await SharedPreferences.getInstance());
     await t.pumpWidget(GanpanApp(store: store));
     await t.pumpAndSettle();
-    expect(
-      t
-          .widget<NavigationDestination>(
-            find.byType(NavigationDestination).at(2),
-          )
-          .label,
-      'Home',
-    );
+    expect(t.getSemantics(mainTab(2)).label, 'Home');
     expect(store.prefs.get(LocaleController.key), isNull);
   });
 
@@ -159,41 +155,39 @@ void main() {
       };
       await t.pumpWidget(GanpanApp(store: store));
       await t.pumpAndSettle();
-      await tap(t, find.byType(NavigationDestination).at(3));
-      await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+      await tap(t, mainTab(3));
+      await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
       await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
       await tap(t, find.byKey(const ValueKey('learn-this-sign')));
-      final before = t.state(find.byType(CategoryLessonPage));
+      final before = t.state(find.byType(ReferenceLesson));
       for (final locale in uiLocales) {
         final controller = LocaleScope.of(
-          t.element(find.byType(CategoryLessonPage)),
+          t.element(find.byType(ReferenceLesson)),
         )!;
         expect(await controller.select(locale), isTrue);
         await t.pumpAndSettle();
         expect(
-          identical(t.state(find.byType(CategoryLessonPage)), before),
+          identical(t.state(find.byType(ReferenceLesson)), before),
           isTrue,
         );
-        final lesson = t.widget<CategoryLessonPage>(
-          find.byType(CategoryLessonPage),
-        );
-        expect(lesson.categoryId, 'cafe');
+        final lesson = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
+        expect(lesson.category.id, 'cafe');
         expect(lesson.initialSignId, 'sign:takeaway');
         expect(
           t
-              .widget<ChoiceChip>(find.byKey(const ValueKey('lesson-step-1')))
-              .selected,
+              .getSemantics(find.byKey(const ValueKey('lesson-step-0')))
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull(),
           isTrue,
         );
         expect(find.text('포장'), findsOneWidget);
-        if (locale.languageCode == 'ko') {
-          expect(find.text('뜻'), findsWidgets);
-        }
+
         expect(localeId(LocaleController(prefs).selected), localeId(locale));
         for (final entry in original.entries) {
           expect(prefs.getString(entry.key), entry.value);
         }
-        final ctx = t.element(find.byType(CategoryLessonPage));
+        final ctx = t.element(find.byType(ReferenceLesson));
         final word = travelCatalog.word('takeaway')!;
         expect(word.ko, '포장');
         expect(wordMeaning(ctx, word), isNotEmpty);
@@ -203,8 +197,15 @@ void main() {
         );
       }
       // The shared service is still given Korean, regardless of Traditional Chinese UI.
-      await tap(t, find.byKey(const ValueKey('lesson-step-0')));
-      final listen = find.byType(OutlinedButton).first;
+      await tap(t, find.byKey(const ValueKey('lesson-step-1')));
+      final listen = find
+          .bySemanticsLabel(
+            translate(
+              await AppLocalizations.delegate.load(uiLocales.last),
+              'Listen',
+            ),
+          )
+          .first;
       await tap(t, listen);
       expect(
         calls.where((c) => c.method == 'setLanguage').last.arguments,
@@ -212,7 +213,11 @@ void main() {
       );
       expect(
         calls.where((c) => c.method == 'speak').last.arguments,
-        travelCatalog.wordsFor('cafe').first.ko,
+        travelCatalog
+            .relatedWordsForSign('sign:takeaway')
+            .where((w) => travelCatalog.contains('cafe', w.id))
+            .first
+            .ko,
       );
       book.dispose();
     },

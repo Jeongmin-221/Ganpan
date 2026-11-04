@@ -1,3 +1,5 @@
+import 'support/travel_navigation.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -284,11 +286,10 @@ void main() {
           ),
         ),
       );
-      await t.ensureVisible(find.byKey(const ValueKey('sign-filter-stay')));
+      await revealCurrent(t, find.byKey(const ValueKey('sign-filter-stay')));
       await tap(t, find.byKey(const ValueKey('sign-filter-stay')));
-      expect(find.text('아직 숙박 주제의 간판이 없어요'), findsOneWidget);
-      await tap(t, find.text('숙박 주제 학습하기'));
-      expect(learned, 'stay');
+      expect(find.text('간판 10개'), findsOneWidget);
+      expect(find.byKey(const ValueKey('browse-sign:hotel')), findsOneWidget);
       await mount(
         t,
         uiLocales[1],
@@ -309,7 +310,7 @@ void main() {
         uiLocales[1],
         ReferenceTranslator(store: store, voice: voice, engine: _Engine()),
       );
-      expect(find.text('기기에서 번역 · 한국어 ⇄ 영어'), findsOneWidget);
+      expect(find.text('오프라인 번역 준비 완료'), findsOneWidget);
       expect(
         t
             .widget<TextField>(find.byKey(const ValueKey('translator-input')))

@@ -2139,6 +2139,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cMachineNote => 'Machine translation may contain mistakes.';
 
   @override
+  String get cAiTranslation => 'AI translation';
+
+  @override
   String get tVocabulary => 'Vocabulary';
 
   @override
@@ -2760,6 +2763,226 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hyDevice => 'HY-C · On device';
+
+  @override
+  String get hyTitle => 'HY-C · On-device translation';
+
+  @override
+  String get hyChecking => 'Checking the existing HY-C model…';
+
+  @override
+  String get hyLoading => 'Loading HY-C on this device…';
+
+  @override
+  String get hyTranslating => 'Translating on this device with HY-C…';
+
+  @override
+  String get hyUnsupported =>
+      'Translation unavailable — HY-C requires the ARM64 Android app.';
+
+  @override
+  String get hyLanguages => 'HY-C supports Korean and English only.';
+
+  @override
+  String get hyMissing =>
+      'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.';
+
+  @override
+  String get hyInvalid =>
+      'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.';
+
+  @override
+  String get hyLoadFailed =>
+      'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.';
+
+  @override
+  String get hyTimeout =>
+      'On-device translation timed out. Your original message is kept.';
+
+  @override
+  String get hyBusy =>
+      'HY-C is finishing the previous operation. Please wait and retry.';
+
+  @override
+  String get hyFailed =>
+      'Translation failed or was incomplete. Your original message is kept. Please retry.';
+
+  @override
+  String get hyCancelled =>
+      'On-device translation cancelled. Your original message is kept.';
+
+  @override
+  String get hyRequired => 'HY-C requires an ARM64 Android device.';
+
+  @override
+  String get hyFound =>
+      'Existing model found. Its SHA-256 is checked before loading.';
+
+  @override
+  String get hySelectMissing =>
+      'Model missing. Select the existing local GGUF file to use HY-C.';
+
+  @override
+  String get hyLocalOnly =>
+      'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.';
+
+  @override
+  String get hyImporting => 'Checking or copying the existing model…';
+
+  @override
+  String get hySelect => 'Select existing GGUF file';
+
+  @override
+  String get hyConfirm => 'Confirm terminology meanings (optional)';
+
+  @override
+  String get hyMeaningHelp =>
+      'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.';
+
+  @override
+  String get hyReview =>
+      'Machine translation may contain mistakes. Check names, quantities, negation and medical information.';
+
+  @override
+  String get hyHashError =>
+      'The file size or SHA-256 does not match the verified HY-C model.';
+
+  @override
+  String get hyStorageError =>
+      'Not enough storage to copy the existing model. About 1.2 GB is required.';
+
+  @override
+  String get hyOperationBusy =>
+      'A local model operation is still finishing. Please wait.';
+
+  @override
+  String get hyImportError =>
+      'Could not import the local model. Your previous model is kept.';
+
+  @override
+  String get hyCheckError => 'Could not check the local model.';
+
+  @override
+  String get hyImportFailed => 'Could not import the local model.';
+
+  @override
+  String get hyClose => 'Close';
+
+  @override
+  String get sPhaseConversation => 'Conversation';
+
+  @override
+  String get sGoWords => 'Go to Words';
+
+  @override
+  String get sGoConversation => 'Go to Conversation';
+
+  @override
+  String get sKeyExpressions => 'Key expressions';
+
+  @override
+  String get sSituations => 'Situational conversations';
+
+  @override
+  String sFromSign(String p0) {
+    return 'From this sign: $p0';
+  }
+
+  @override
+  String get sStudyWords => 'Study words';
+
+  @override
+  String get sSavedTranslations => 'Saved translations';
+
+  @override
+  String get sSavedEmpty => 'No saved translations yet.';
+
+  @override
+  String get sSaveHint => 'Save a translation to find it here.';
+
+  @override
+  String get sOpenSaved => 'View saved translations';
+
+  @override
+  String get sUnknownSource => 'Translation source unknown';
+
+  @override
+  String sEngineSource(String p0) {
+    return 'Translation engine: $p0';
+  }
+
+  @override
+  String get sDeviceSource => 'Generated on this device';
+
+  @override
+  String get sRemoteSource => 'Server translation';
+
+  @override
+  String get sOfflineReady => 'Offline translation ready';
+
+  @override
+  String get sPrepareModel => 'Prepare translation model';
+
+  @override
+  String get sModelNeeded => 'Select an existing GGUF file before translating.';
+
+  @override
+  String get sModelChecking => 'Checking translation model…';
+
+  @override
+  String get sModelFileSeparate =>
+      'The APK does not include the model. Transfer the matching GGUF file separately.';
+
+  @override
+  String get sOriginalArt => 'Original practice illustration';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return 'Practice sign. Korean text: $p0';
+  }
+
+  @override
+  String get sPharmacist => 'Pharmacist';
+
+  @override
+  String get sSwapLanguages => 'Swap languages';
+
+  @override
+  String get sPlayTranslation => 'Play translation';
+
+  @override
+  String get sSavePhrase => 'Save phrase';
+
+  @override
+  String get sCloseEmergency => 'Close emergency help';
+
+  @override
+  String get sPlayPhrase => 'Play phrase';
+
+  @override
+  String get sSosAx => 'SOS — emergency help';
+
+  @override
+  String get sTranslateText => 'Translate text';
+
+  @override
+  String get sReadComplete => 'Reading complete';
+
+  @override
+  String get sFinishReading => 'Finish lesson';
+
+  @override
+  String get sFinishReadingHint => 'Save this lesson as read and return.';
+
+  @override
+  String get sPrivacyCurrent => 'Privacy on this device';
+
+  @override
+  String get sPrivacyIntro =>
+      'Your study records and settings are stored on this device. Speech services may need a network connection.';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override
@@ -3176,110 +3399,677 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'Yes, that is fine.';
-  @override
-  String get hyDevice => 'HY-C · On device';
 
   @override
-  String get hyTitle => 'HY-C · On-device translation';
+  String get content_vocab_rice_meaning => 'Rice';
 
   @override
-  String get hyChecking => 'Checking the existing HY-C model…';
+  String get content_vocab_side_dish_meaning => 'Side dish';
 
   @override
-  String get hyLoading => 'Loading HY-C on this device…';
+  String get content_vocab_spoon_meaning => 'Spoon';
 
   @override
-  String get hyTranslating => 'Translating on this device with HY-C…';
+  String get content_vocab_chopsticks_meaning => 'Chopsticks';
 
   @override
-  String get hyUnsupported =>
-      'Translation unavailable — HY-C requires the ARM64 Android app.';
+  String get content_vocab_table_meaning => 'Table';
 
   @override
-  String get hyLanguages => 'HY-C supports Korean and English only.';
+  String get content_vocab_serving_meaning => 'Serving for one person';
 
   @override
-  String get hyMissing =>
-      'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.';
+  String get content_vocab_allergy_meaning => 'Allergy';
 
   @override
-  String get hyInvalid =>
-      'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.';
+  String get content_vocab_spicy_meaning => 'To be spicy';
 
   @override
-  String get hyLoadFailed =>
-      'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.';
+  String get content_vocab_tea_meaning => 'Tea';
 
   @override
-  String get hyTimeout =>
-      'On-device translation timed out. Your original message is kept.';
+  String get content_vocab_latte_meaning => 'Latte';
 
   @override
-  String get hyBusy =>
-      'HY-C is finishing the previous operation. Please wait and retry.';
+  String get content_vocab_ice_meaning => 'Ice';
 
   @override
-  String get hyFailed =>
-      'Translation failed or was incomplete. Your original message is kept. Please retry.';
+  String get content_vocab_hot_meaning => 'To be hot';
 
   @override
-  String get hyCancelled =>
-      'On-device translation cancelled. Your original message is kept.';
+  String get content_vocab_cup_meaning => 'Cup';
 
   @override
-  String get hyRequired => 'HY-C requires an ARM64 Android device.';
+  String get content_vocab_cup_size_meaning => 'Size';
 
   @override
-  String get hyFound =>
-      'Existing model found. Its SHA-256 is checked before loading.';
+  String get content_vocab_sugar_meaning => 'Sugar';
 
   @override
-  String get hySelectMissing =>
-      'Model missing. Select the existing local GGUF file to use HY-C.';
+  String get content_vocab_milk_meaning => 'Milk';
 
   @override
-  String get hyLocalOnly =>
-      'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.';
+  String get content_vocab_straw_meaning => 'Straw';
 
   @override
-  String get hyImporting => 'Checking or copying the existing model…';
+  String get content_vocab_bus_meaning => 'Bus';
 
   @override
-  String get hySelect => 'Select existing GGUF file';
+  String get content_vocab_station_meaning => 'Station';
 
   @override
-  String get hyConfirm => 'Confirm terminology meanings (optional)';
+  String get content_vocab_platform_meaning => 'Platform';
 
   @override
-  String get hyMeaningHelp =>
-      'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.';
+  String get content_vocab_transfer_meaning => 'Transfer';
 
   @override
-  String get hyReview =>
-      'Machine translation may contain mistakes. Check names, quantities, negation and medical information.';
+  String get content_vocab_transport_card_meaning => 'Transport card';
 
   @override
-  String get hyHashError =>
-      'The file size or SHA-256 does not match the verified HY-C model.';
+  String get content_vocab_fare_meaning => 'Fare';
 
   @override
-  String get hyStorageError =>
-      'Not enough storage to copy the existing model. About 1.2 GB is required.';
+  String get content_vocab_destination_meaning => 'Destination';
 
   @override
-  String get hyOperationBusy =>
-      'A local model operation is still finishing. Please wait.';
+  String get content_vocab_route_meaning => 'Route';
 
   @override
-  String get hyImportError =>
-      'Could not import the local model. Your previous model is kept.';
+  String get content_vocab_first_train_meaning => 'First service';
 
   @override
-  String get hyCheckError => 'Could not check the local model.';
+  String get content_vocab_last_train_meaning => 'Last service';
 
   @override
-  String get hyImportFailed => 'Could not import the local model.';
+  String get content_vocab_top_up_meaning => 'Top-up';
 
   @override
-  String get hyClose => 'Close';
+  String get content_vocab_discount_meaning => 'Discount';
+
+  @override
+  String get content_vocab_receipt_meaning => 'Receipt';
+
+  @override
+  String get content_vocab_exchange_meaning => 'Exchange';
+
+  @override
+  String get content_vocab_refund_meaning => 'Refund';
+
+  @override
+  String get content_vocab_cash_meaning => 'Cash';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => 'Bag';
+
+  @override
+  String get content_vocab_clothing_size_meaning => 'Clothing size';
+
+  @override
+  String get content_vocab_medicine_meaning => 'Medicine';
+
+  @override
+  String get content_vocab_prescription_meaning => 'Prescription';
+
+  @override
+  String get content_vocab_cold_meaning => 'A cold';
+
+  @override
+  String get content_vocab_headache_meaning => 'Headache';
+
+  @override
+  String get content_vocab_pharmacist_meaning => 'Pharmacist';
+
+  @override
+  String get content_vocab_hotel_meaning => 'Hotel';
+
+  @override
+  String get content_vocab_front_desk_meaning => 'Front desk';
+
+  @override
+  String get content_vocab_check_in_meaning => 'Check-in';
+
+  @override
+  String get content_vocab_check_out_meaning => 'Check-out';
+
+  @override
+  String get content_vocab_floor_meaning => 'Floor of a building';
+
+  @override
+  String get content_vocab_elevator_meaning => 'Elevator';
+
+  @override
+  String get content_vocab_towel_meaning => 'Towel';
+
+  @override
+  String get content_vocab_breakfast_meaning => 'Breakfast';
+
+  @override
+  String get content_vocab_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_vocab_heating_meaning => 'Heating';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => 'Air conditioning';
+
+  @override
+  String get content_vocab_password_meaning => 'Password';
+
+  @override
+  String get content_vocab_left_meaning => 'Left';
+
+  @override
+  String get content_vocab_right_meaning => 'Right';
+
+  @override
+  String get content_vocab_straight_meaning => 'Straight ahead';
+
+  @override
+  String get content_vocab_intersection_meaning => 'Intersection';
+
+  @override
+  String get content_vocab_crosswalk_meaning => 'Crosswalk';
+
+  @override
+  String get content_vocab_distance_meaning => 'Distance';
+
+  @override
+  String get content_vocab_nearby_meaning => 'Nearby';
+
+  @override
+  String get content_vocab_admission_meaning => 'Admission fee';
+
+  @override
+  String get content_vocab_opening_hours_meaning => 'Opening hours';
+
+  @override
+  String get content_vocab_closed_day_meaning => 'Closed day';
+
+  @override
+  String get content_vocab_ticket_office_meaning => 'Ticket office';
+
+  @override
+  String get content_vocab_exhibition_meaning => 'Exhibition';
+
+  @override
+  String get content_vocab_guide_meaning => 'Guide';
+
+  @override
+  String get content_vocab_take_photo_meaning => 'Taking photos';
+
+  @override
+  String get content_vocab_flash_meaning => 'Flash';
+
+  @override
+  String get content_vocab_viewpoint_meaning => 'Viewpoint';
+
+  @override
+  String get content_vocab_park_meaning => 'Park';
+
+  @override
+  String get content_vocab_bench_meaning => 'Bench';
+
+  @override
+  String get content_vocab_information_meaning => 'Information desk';
+
+  @override
+  String get content_vocab_hospital_meaning => 'Hospital';
+
+  @override
+  String get content_vocab_police_meaning => 'Police';
+
+  @override
+  String get content_vocab_phone_meaning => 'Phone';
+
+  @override
+  String get content_vocab_address_meaning => 'Address';
+
+  @override
+  String get content_vocab_lost_item_meaning => 'Lost item';
+
+  @override
+  String get content_vocab_help_desk_meaning => 'Information / guidance';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => 'Emergency exit';
+
+  @override
+  String get content_vocab_belongings_meaning => 'Belongings / item';
+
+  @override
+  String get content_vocab_english_meaning => 'English';
+
+  @override
+  String get content_vocab_korean_meaning => 'Korean';
+
+  @override
+  String get content_vocab_men_meaning => 'Men / male';
+
+  @override
+  String get content_vocab_women_meaning => 'Women / female';
+
+  @override
+  String get content_sign_restaurant_meaning => 'Restaurant';
+
+  @override
+  String get content_sign_snack_shop_meaning => 'Korean snack food';
+
+  @override
+  String get content_sign_dine_in_meaning => 'Dine in';
+
+  @override
+  String get content_sign_order_meaning => 'Order here';
+
+  @override
+  String get content_sign_self_service_meaning => 'Self-service';
+
+  @override
+  String get content_sign_cafe_meaning => 'Cafe';
+
+  @override
+  String get content_sign_order_counter_meaning => 'Order counter';
+
+  @override
+  String get content_sign_pickup_meaning => 'Pick-up counter';
+
+  @override
+  String get content_sign_decaf_meaning => 'Decaffeinated';
+
+  @override
+  String get content_sign_takeout_meaning => 'Takeout';
+
+  @override
+  String get content_sign_subway_meaning => 'Subway';
+
+  @override
+  String get content_sign_bus_stop_meaning => 'Bus stop';
+
+  @override
+  String get content_sign_platform_meaning => 'Platform';
+
+  @override
+  String get content_sign_transfer_meaning => 'Transfer';
+
+  @override
+  String get content_sign_ticket_office_meaning => 'Ticket office';
+
+  @override
+  String get content_sign_card_top_up_meaning => 'Transport card top-up';
+
+  @override
+  String get content_sign_taxi_stand_meaning => 'Taxi stand';
+
+  @override
+  String get content_sign_boarding_meaning => 'Boarding area';
+
+  @override
+  String get content_sign_discount_meaning => 'Discount';
+
+  @override
+  String get content_sign_cashier_meaning => 'Checkout counter';
+
+  @override
+  String get content_sign_exchange_meaning => 'Exchange';
+
+  @override
+  String get content_sign_refund_meaning => 'Refund';
+
+  @override
+  String get content_sign_tax_free_meaning => 'Tax-free';
+
+  @override
+  String get content_sign_card_payment_meaning => 'Card payment';
+
+  @override
+  String get content_sign_hotel_meaning => 'Hotel';
+
+  @override
+  String get content_sign_front_desk_meaning => 'Front desk';
+
+  @override
+  String get content_sign_check_in_meaning => 'Check-in';
+
+  @override
+  String get content_sign_check_out_meaning => 'Check-out';
+
+  @override
+  String get content_sign_guest_room_meaning => 'Guest room';
+
+  @override
+  String get content_sign_breakfast_meaning => 'Breakfast';
+
+  @override
+  String get content_sign_elevator_meaning => 'Elevator';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => 'Emergency stairs';
+
+  @override
+  String get content_sign_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => 'Non-smoking room';
+
+  @override
+  String get content_sign_entrance_meaning => 'Entrance';
+
+  @override
+  String get content_sign_information_meaning => 'Information';
+
+  @override
+  String get content_sign_crosswalk_meaning => 'Crosswalk';
+
+  @override
+  String get content_sign_underpass_meaning => 'Underpass';
+
+  @override
+  String get content_sign_this_way_meaning => 'This way';
+
+  @override
+  String get content_sign_construction_meaning => 'Under construction';
+
+  @override
+  String get content_sign_tourist_information_meaning => 'Tourist information';
+
+  @override
+  String get content_sign_museum_meaning => 'Museum';
+
+  @override
+  String get content_sign_admission_ticket_meaning => 'Admission ticket';
+
+  @override
+  String get content_sign_opening_hours_meaning => 'Opening hours';
+
+  @override
+  String get content_sign_closed_meaning => 'Closed today';
+
+  @override
+  String get content_sign_photos_allowed_meaning => 'Photography allowed';
+
+  @override
+  String get content_sign_no_photos_meaning => 'No photography';
+
+  @override
+  String get content_sign_exhibition_meaning => 'Exhibition room';
+
+  @override
+  String get content_sign_park_meaning => 'Park';
+
+  @override
+  String get content_sign_restroom_meaning => 'Restroom';
+
+  @override
+  String get content_sign_men_meaning => 'Men';
+
+  @override
+  String get content_sign_women_meaning => 'Women';
+
+  @override
+  String get content_sign_occupied_meaning => 'Occupied';
+
+  @override
+  String get content_sign_lost_property_meaning => 'Lost property office';
+
+  @override
+  String get content_sign_police_station_meaning => 'Police station';
+
+  @override
+  String get content_sign_hospital_meaning => 'Hospital';
+
+  @override
+  String get content_sign_emergency_exit_meaning => 'Emergency exit';
+
+  @override
+  String get content_sign_no_smoking_meaning => 'No smoking';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => 'A table for two';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      'Is there a table for two?';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning =>
+      'Yes, please sit at this table.';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning =>
+      'Two bowls of rice, please.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title =>
+      'Checking ingredients';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      'I have a peanut allergy. Does this dish contain peanuts?';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning =>
+      'I will check with the kitchen.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      'Thank you. Could you make it not spicy?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => 'Ordering an iced latte';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning =>
+      'One iced latte, please.';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning =>
+      'What size would you like?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning =>
+      'A small one. Just a little ice, please.';
+
+  @override
+  String get content_dialogue_cafe_milk_title => 'Milk and sugar';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning =>
+      'Could I have the milk separately?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning =>
+      'Yes. Would you also like sugar?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning =>
+      'No, thank you. To go, please.';
+
+  @override
+  String get content_dialogue_transport_top_up_title =>
+      'Topping up a transport card';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning =>
+      'I would like to top up my transport card.';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning =>
+      'How much would you like to add?';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning =>
+      'Please add ten thousand won.';
+
+  @override
+  String get content_dialogue_transport_transfer_title =>
+      'Finding a transfer platform';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      'Where should I go to transfer to Line 2?';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning =>
+      'Please follow the transfer signs.';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning =>
+      'Thank you. Is the platform downstairs?';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => 'Exchanging a size';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      'Can I exchange this for another size?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning =>
+      'Could you show me the receipt?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning =>
+      'Yes, here it is.';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => 'At a pharmacy';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning =>
+      'Do you have medicine for a cold?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning =>
+      'What symptoms do you have?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning =>
+      'I have a cough and a headache.';
+
+  @override
+  String get content_dialogue_stay_check_in_title =>
+      'Checking in at the front desk';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning =>
+      'I would like to check in. I have a reservation.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning =>
+      'Please tell me the name on the reservation.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning =>
+      'It is Kim Minsu. What floor is the room on?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title =>
+      'Asking for room essentials';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning =>
+      'Could I have one more towel?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning =>
+      'Yes, I will bring one to you.';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      'Thank you. Please also tell me the Wi-Fi password.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title =>
+      'Finding the crosswalk';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      'I would like to cross the road. Where is the crosswalk?';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      'Turn left at the intersection ahead.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning =>
+      'Over there? Thank you.';
+
+  @override
+  String get content_dialogue_directions_construction_title =>
+      'Walking around construction';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      'There is construction. Can I use this path?';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      'Please go around using the path on the right.';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      'Should I go straight after that?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title =>
+      'Buying museum tickets';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      'Two tickets, please. How much is admission?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning =>
+      'It is ten thousand won per adult.';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning =>
+      'Until what time are you open?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title =>
+      'Asking about photography';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      'May I take photos in this exhibition room?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      'Yes, but please do not use flash.';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning =>
+      'Understood. Thank you.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => 'A lost phone';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      'I lost my phone. Where is the lost property office?';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning =>
+      'Please ask at the information desk.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning =>
+      'Could you explain in English?';
+
+  @override
+  String get content_dialogue_everyday_restroom_title =>
+      'Finding an available restroom';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      'Excuse me. May I use the restroom?';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      'It is occupied now. Please wait a moment.';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning =>
+      'All right. Thank you.';
 }

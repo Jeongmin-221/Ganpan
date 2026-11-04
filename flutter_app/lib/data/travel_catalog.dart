@@ -1,6 +1,8 @@
 import '../content.dart';
 import '../travel/travel_store.dart';
 import 'signs.dart';
+import 'expanded_content.dart';
+import 'expanded_dialogues.dart';
 
 /// Stable IDs belong to navigation, never to translated labels or legacy fields.
 /// The old datasets and their IDs remain unchanged for persisted learning records.
@@ -37,7 +39,7 @@ const travelCategories = [
 ];
 
 // Many-to-many references; a shared expression is never copied into new Word data.
-const travelMemberships = <String, List<String>>{
+const legacyTravelMemberships = <String, List<String>>{
   'coffee': ['cafe'],
   'takeaway': ['restaurant', 'cafe'],
   'gimbap': ['restaurant'],
@@ -102,7 +104,7 @@ class TravelDialogue {
 
 // Small, explicitly labelled learning examples. These are not recorded dialogues.
 // Responses reuse existing sentences; only short contextual prompts are added.
-const travelDialogues = [
+const legacyTravelDialogues = [
   TravelDialogue('dialogue:takeaway', 'restaurant', 'Ordering to go', [
     DialogueLine(
       'Staff',
@@ -183,8 +185,8 @@ class TravelCatalog {
     this.categories = travelCategories,
     required this.vocabulary,
     this.signs = signCards,
-    this.memberships = travelMemberships,
-    this.dialogues = travelDialogues,
+    this.memberships = legacyTravelMemberships,
+    this.dialogues = legacyTravelDialogues,
   });
   TravelCategory? category(String id) =>
       categories.where((c) => c.id == id).firstOrNull;
@@ -196,6 +198,10 @@ class TravelCatalog {
   List<Word> signsFor(String id) =>
       signs.where((w) => contains(id, w.id)).toList();
   Word? word(String id) => vocabulary.where((w) => w.id == id).firstOrNull;
+  List<Word> relatedWordsForSign(String signId) => [
+    for (final id in signVocabularyLinks[signId] ?? const <String>[])
+      if (word(id) case final Word value) value,
+  ];
   Word? sign(String categoryId, String signId) =>
       signsFor(categoryId).where((w) => w.id == signId).firstOrNull;
   List<Word> sentencesFor(String id) {
@@ -214,4 +220,18 @@ class TravelCatalog {
       word(line.wordId ?? '')?.translation ?? line.meaning;
 }
 
-final travelCatalog = TravelCatalog(vocabulary: travelBasics);
+final travelMemberships = <String, List<String>>{
+  ...legacyTravelMemberships,
+  for (final entry in expandedTravelMemberships.entries)
+    entry.key: {
+      ...?legacyTravelMemberships[entry.key],
+      ...entry.value,
+    }.toList(),
+};
+final travelDialogues = [...legacyTravelDialogues, ...expandedDialogues];
+final travelCatalog = TravelCatalog(
+  vocabulary: travelBasics,
+  signs: [...signCards, ...expandedSigns],
+  memberships: travelMemberships,
+  dialogues: travelDialogues,
+);

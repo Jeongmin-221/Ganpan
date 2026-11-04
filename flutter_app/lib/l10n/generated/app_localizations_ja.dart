@@ -2083,6 +2083,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
 
   @override
+  String get cAiTranslation => 'AI翻訳';
+
+  @override
   String get tVocabulary => '単語帳';
 
   @override
@@ -2624,6 +2627,212 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get hyDevice => 'HY-C · 端末内';
+
+  @override
+  String get hyTitle => 'HY-C · 端末内翻訳';
+
+  @override
+  String get hyChecking => '既存の HY-C モデルを確認中…';
+
+  @override
+  String get hyLoading => '端末内で HY-C を読み込み中…';
+
+  @override
+  String get hyTranslating => '端末内で HY-C 翻訳中…';
+
+  @override
+  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+
+  @override
+  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+
+  @override
+  String get hyMissing =>
+      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+
+  @override
+  String get hyInvalid =>
+      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+
+  @override
+  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+
+  @override
+  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+
+  @override
+  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+
+  @override
+  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+
+  @override
+  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+
+  @override
+  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+
+  @override
+  String get hyLocalOnly =>
+      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+
+  @override
+  String get hyImporting => '既存モデルを確認またはコピー中…';
+
+  @override
+  String get hySelect => '既存の GGUF ファイルを選択';
+
+  @override
+  String get hyConfirm => '用語の意味を確認（任意）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+
+  @override
+  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+
+  @override
+  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+
+  @override
+  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+
+  @override
+  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+
+  @override
+  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+
+  @override
+  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+
+  @override
+  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+
+  @override
+  String get hyClose => '閉じる';
+
+  @override
+  String get sPhaseConversation => '会話';
+
+  @override
+  String get sGoWords => '単語学習へ';
+
+  @override
+  String get sGoConversation => '会話学習へ';
+
+  @override
+  String get sKeyExpressions => '重要表現';
+
+  @override
+  String get sSituations => '場面別の会話';
+
+  @override
+  String sFromSign(String p0) {
+    return '関連する看板：$p0';
+  }
+
+  @override
+  String get sStudyWords => '学習単語';
+
+  @override
+  String get sSavedTranslations => '保存した表現';
+
+  @override
+  String get sSavedEmpty => '保存した表現はまだありません。';
+
+  @override
+  String get sSaveHint => '翻訳を保存すると、ここに表示されます。';
+
+  @override
+  String get sOpenSaved => '保存した表現を見る';
+
+  @override
+  String get sUnknownSource => '翻訳元のエンジンは不明';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻訳エンジン：$p0';
+  }
+
+  @override
+  String get sDeviceSource => 'この端末で生成した翻訳';
+
+  @override
+  String get sRemoteSource => 'サーバーで生成した翻訳';
+
+  @override
+  String get sOfflineReady => 'オフライン翻訳の準備完了';
+
+  @override
+  String get sPrepareModel => '翻訳モデルを準備する';
+
+  @override
+  String get sModelNeeded => '翻訳する前に、既存のGGUFファイルを選択してください。';
+
+  @override
+  String get sModelChecking => '翻訳モデルを確認中…';
+
+  @override
+  String get sModelFileSeparate => 'APKにモデルは含まれません。対応するGGUFファイルを別途用意してください。';
+
+  @override
+  String get sOriginalArt => '学習用のオリジナルイラスト';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '学習用看板イラスト。韓国語：$p0';
+  }
+
+  @override
+  String get sPharmacist => '薬剤師';
+
+  @override
+  String get sSwapLanguages => '翻訳方向を切り替える';
+
+  @override
+  String get sPlayTranslation => '翻訳を読み上げる';
+
+  @override
+  String get sSavePhrase => '表現を保存';
+
+  @override
+  String get sCloseEmergency => '緊急ヘルプを閉じる';
+
+  @override
+  String get sPlayPhrase => '表現を聞く';
+
+  @override
+  String get sSosAx => 'SOS・緊急ヘルプ';
+
+  @override
+  String get sTranslateText => '入力した文を翻訳する';
+
+  @override
+  String get sReadComplete => '学習完了';
+
+  @override
+  String get sFinishReading => '学習を完了';
+
+  @override
+  String get sFinishReadingHint => '学習済みとして保存して戻ります。';
+
+  @override
+  String get sPrivacyCurrent => 'この端末のプライバシー';
+
+  @override
+  String get sPrivacyIntro => '学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -3015,100 +3224,659 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'はい、大丈夫です。';
-  @override
-  String get hyDevice => 'HY-C · 端末内';
 
   @override
-  String get hyTitle => 'HY-C · 端末内翻訳';
+  String get content_vocab_rice_meaning => 'ご飯';
 
   @override
-  String get hyChecking => '既存の HY-C モデルを確認中…';
+  String get content_vocab_side_dish_meaning => 'おかず';
 
   @override
-  String get hyLoading => '端末内で HY-C を読み込み中…';
+  String get content_vocab_spoon_meaning => 'スプーン';
 
   @override
-  String get hyTranslating => '端末内で HY-C 翻訳中…';
+  String get content_vocab_chopsticks_meaning => '箸';
 
   @override
-  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+  String get content_vocab_table_meaning => 'テーブル';
 
   @override
-  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+  String get content_vocab_serving_meaning => '一人前';
 
   @override
-  String get hyMissing =>
-      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+  String get content_vocab_allergy_meaning => 'アレルギー';
 
   @override
-  String get hyInvalid =>
-      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+  String get content_vocab_spicy_meaning => '辛い';
 
   @override
-  String get hyLoadFailed =>
-      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+  String get content_vocab_tea_meaning => 'お茶';
 
   @override
-  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+  String get content_vocab_latte_meaning => 'ラテ';
 
   @override
-  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+  String get content_vocab_ice_meaning => '氷';
 
   @override
-  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+  String get content_vocab_hot_meaning => '熱い';
 
   @override
-  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+  String get content_vocab_cup_meaning => 'カップ';
 
   @override
-  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+  String get content_vocab_cup_size_meaning => 'サイズ';
 
   @override
-  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+  String get content_vocab_sugar_meaning => '砂糖';
 
   @override
-  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+  String get content_vocab_milk_meaning => '牛乳';
 
   @override
-  String get hyLocalOnly =>
-      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+  String get content_vocab_straw_meaning => 'ストロー';
 
   @override
-  String get hyImporting => '既存モデルを確認またはコピー中…';
+  String get content_vocab_bus_meaning => 'バス';
 
   @override
-  String get hySelect => '既存の GGUF ファイルを選択';
+  String get content_vocab_station_meaning => '駅';
 
   @override
-  String get hyConfirm => '用語の意味を確認（任意）';
+  String get content_vocab_platform_meaning => 'ホーム';
 
   @override
-  String get hyMeaningHelp =>
-      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+  String get content_vocab_transfer_meaning => '乗り換え';
 
   @override
-  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+  String get content_vocab_transport_card_meaning => '交通カード';
 
   @override
-  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+  String get content_vocab_fare_meaning => '運賃';
 
   @override
-  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+  String get content_vocab_route_meaning => '路線';
 
   @override
-  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+  String get content_vocab_first_train_meaning => '始発';
 
   @override
-  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+  String get content_vocab_last_train_meaning => '終電・最終便';
 
   @override
-  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+  String get content_vocab_top_up_meaning => 'チャージ';
 
   @override
-  String get hyClose => '閉じる';
+  String get content_vocab_discount_meaning => '割引';
+
+  @override
+  String get content_vocab_receipt_meaning => 'レシート';
+
+  @override
+  String get content_vocab_exchange_meaning => '交換';
+
+  @override
+  String get content_vocab_refund_meaning => '返金';
+
+  @override
+  String get content_vocab_cash_meaning => '現金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '服のサイズ';
+
+  @override
+  String get content_vocab_medicine_meaning => '薬';
+
+  @override
+  String get content_vocab_prescription_meaning => '処方箋';
+
+  @override
+  String get content_vocab_cold_meaning => '風邪';
+
+  @override
+  String get content_vocab_headache_meaning => '頭痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '薬剤師';
+
+  @override
+  String get content_vocab_hotel_meaning => 'ホテル';
+
+  @override
+  String get content_vocab_front_desk_meaning => 'フロント';
+
+  @override
+  String get content_vocab_check_in_meaning => 'チェックイン';
+
+  @override
+  String get content_vocab_check_out_meaning => 'チェックアウト';
+
+  @override
+  String get content_vocab_floor_meaning => '階';
+
+  @override
+  String get content_vocab_elevator_meaning => 'エレベーター';
+
+  @override
+  String get content_vocab_towel_meaning => 'タオル';
+
+  @override
+  String get content_vocab_breakfast_meaning => '朝食';
+
+  @override
+  String get content_vocab_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_vocab_heating_meaning => '暖房';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => 'エアコン';
+
+  @override
+  String get content_vocab_password_meaning => 'パスワード';
+
+  @override
+  String get content_vocab_left_meaning => '左';
+
+  @override
+  String get content_vocab_right_meaning => '右';
+
+  @override
+  String get content_vocab_straight_meaning => 'まっすぐ';
+
+  @override
+  String get content_vocab_intersection_meaning => '交差点';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '横断歩道';
+
+  @override
+  String get content_vocab_distance_meaning => '距離';
+
+  @override
+  String get content_vocab_nearby_meaning => '近く';
+
+  @override
+  String get content_vocab_admission_meaning => '入場料';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '営業時間';
+
+  @override
+  String get content_vocab_closed_day_meaning => '休館日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => 'チケット売り場';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展示';
+
+  @override
+  String get content_vocab_guide_meaning => '案内係';
+
+  @override
+  String get content_vocab_take_photo_meaning => '写真撮影';
+
+  @override
+  String get content_vocab_flash_meaning => 'フラッシュ';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '展望台';
+
+  @override
+  String get content_vocab_park_meaning => '公園';
+
+  @override
+  String get content_vocab_bench_meaning => 'ベンチ';
+
+  @override
+  String get content_vocab_information_meaning => '案内所';
+
+  @override
+  String get content_vocab_hospital_meaning => '病院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '電話';
+
+  @override
+  String get content_vocab_address_meaning => '住所';
+
+  @override
+  String get content_vocab_lost_item_meaning => '落とし物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '案内';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '非常口';
+
+  @override
+  String get content_vocab_belongings_meaning => '持ち物';
+
+  @override
+  String get content_vocab_english_meaning => '英語';
+
+  @override
+  String get content_vocab_korean_meaning => '韓国語';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '食堂';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韓国の軽食';
+
+  @override
+  String get content_sign_dine_in_meaning => '店内飲食';
+
+  @override
+  String get content_sign_order_meaning => '注文';
+
+  @override
+  String get content_sign_self_service_meaning => 'セルフサービス';
+
+  @override
+  String get content_sign_cafe_meaning => 'カフェ';
+
+  @override
+  String get content_sign_order_counter_meaning => '注文カウンター';
+
+  @override
+  String get content_sign_pickup_meaning => '受け取り口';
+
+  @override
+  String get content_sign_decaf_meaning => 'カフェインレス';
+
+  @override
+  String get content_sign_takeout_meaning => 'テイクアウト';
+
+  @override
+  String get content_sign_subway_meaning => '地下鉄';
+
+  @override
+  String get content_sign_bus_stop_meaning => 'バス停';
+
+  @override
+  String get content_sign_platform_meaning => 'ホーム';
+
+  @override
+  String get content_sign_transfer_meaning => '乗り換え';
+
+  @override
+  String get content_sign_ticket_office_meaning => '切符売り場';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通カードチャージ';
+
+  @override
+  String get content_sign_taxi_stand_meaning => 'タクシー乗り場';
+
+  @override
+  String get content_sign_boarding_meaning => '乗り場';
+
+  @override
+  String get content_sign_discount_meaning => '割引';
+
+  @override
+  String get content_sign_cashier_meaning => 'レジ';
+
+  @override
+  String get content_sign_exchange_meaning => '交換';
+
+  @override
+  String get content_sign_refund_meaning => '返金';
+
+  @override
+  String get content_sign_tax_free_meaning => '免税';
+
+  @override
+  String get content_sign_card_payment_meaning => 'カード決済';
+
+  @override
+  String get content_sign_hotel_meaning => 'ホテル';
+
+  @override
+  String get content_sign_front_desk_meaning => 'フロント';
+
+  @override
+  String get content_sign_check_in_meaning => 'チェックイン';
+
+  @override
+  String get content_sign_check_out_meaning => 'チェックアウト';
+
+  @override
+  String get content_sign_guest_room_meaning => '客室';
+
+  @override
+  String get content_sign_breakfast_meaning => '朝食';
+
+  @override
+  String get content_sign_elevator_meaning => 'エレベーター';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '非常階段';
+
+  @override
+  String get content_sign_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '禁煙ルーム';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '案内';
+
+  @override
+  String get content_sign_crosswalk_meaning => '横断歩道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下道';
+
+  @override
+  String get content_sign_this_way_meaning => 'こちら';
+
+  @override
+  String get content_sign_construction_meaning => '工事中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '観光案内所';
+
+  @override
+  String get content_sign_museum_meaning => '博物館';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '営業時間';
+
+  @override
+  String get content_sign_closed_meaning => '休館';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '写真撮影可';
+
+  @override
+  String get content_sign_no_photos_meaning => '撮影禁止';
+
+  @override
+  String get content_sign_exhibition_meaning => '展示室';
+
+  @override
+  String get content_sign_park_meaning => '公園';
+
+  @override
+  String get content_sign_restroom_meaning => 'トイレ';
+
+  @override
+  String get content_sign_men_meaning => '男性用';
+
+  @override
+  String get content_sign_women_meaning => '女性用';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '遺失物取扱所';
+
+  @override
+  String get content_sign_police_station_meaning => '警察署';
+
+  @override
+  String get content_sign_hospital_meaning => '病院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '非常口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁煙';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '二人分の席';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '二人ですが、席はありますか？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning =>
+      'はい、こちらのテーブルへどうぞ。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => 'ご飯を二膳ください。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '材料を確認する';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      'ピーナッツアレルギーがあります。この料理にピーナッツは入っていますか？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '厨房に確認します。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      'ありがとうございます。辛くしないでいただけますか？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => 'アイスラテを注文する';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => 'アイスラテを一杯ください。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning =>
+      'サイズはいかがなさいますか？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning =>
+      '小さいもので。氷は少なめにしてください。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => 'ミルクと砂糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => 'ミルクを別にいただけますか？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => 'はい、砂糖も必要ですか？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning =>
+      'いいえ、大丈夫です。持ち帰りでお願いします。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '交通カードにチャージする';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning =>
+      '交通カードにチャージしたいです。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => 'いくらチャージしますか？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning =>
+      '一万ウォン、チャージしてください。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '乗り換えホームを探す';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '二号線に乗り換えるにはどちらへ行けばいいですか？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning =>
+      '乗り換えの表示に沿って進んでください。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning =>
+      'ありがとうございます。ホームは下の階ですか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => 'サイズを交換する';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      'この服を別のサイズに交換できますか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning =>
+      'レシートを見せていただけますか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => 'はい、こちらです。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '薬局で';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '風邪薬はありますか？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => 'どのような症状ですか？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning =>
+      '咳が出て、頭が痛いです。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning =>
+      'チェックインをお願いします。予約しています。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning =>
+      'ご予約のお名前を教えてください。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning =>
+      'キム・ミンスです。部屋は何階ですか？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '客室で必要な物を頼む';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning =>
+      'タオルをもう一枚いただけますか？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => 'はい、お持ちします。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      'ありがとうございます。Wi-Fiのパスワードも教えてください。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '横断歩道を探す';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '道を渡りたいのですが、横断歩道はどこですか？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '前の交差点を左に曲がってください。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning =>
+      'あちらですか？ありがとうございます。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '工事区間を迂回する';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '工事中ですが、この道を通ってもいいですか？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '右の道を迂回してください。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      'その後はまっすぐ行けばいいですか？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '博物館の入場券を買う';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '入場券を二枚ください。入場料はいくらですか？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning =>
+      '大人一名、一万ウォンです。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning =>
+      '何時まで開いていますか？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '写真撮影を確認する';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      'この展示室で写真を撮ってもいいですか？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      'はい、ただしフラッシュは使わないでください。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning =>
+      'わかりました。ありがとうございます。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '電話の落とし物';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '携帯電話をなくしました。遺失物取扱所はどこですか？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning =>
+      '案内デスクで聞いてください。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning =>
+      '英語で説明していただけますか？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '使えるトイレを探す';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      'すみません。トイレを使ってもいいですか？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '今は使用中です。少しお待ちください。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning =>
+      'はい、ありがとうございます。';
 }
 
 /// The translations for Japanese, as used in Japan (`ja_JP`).
@@ -5189,6 +5957,9 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get cMachineNote => '機械翻訳には誤りが含まれる場合があります。';
 
   @override
+  String get cAiTranslation => 'AI翻訳';
+
+  @override
   String get tVocabulary => '単語帳';
 
   @override
@@ -5730,6 +6501,212 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   }
 
   @override
+  String get hyDevice => 'HY-C · 端末内';
+
+  @override
+  String get hyTitle => 'HY-C · 端末内翻訳';
+
+  @override
+  String get hyChecking => '既存の HY-C モデルを確認中…';
+
+  @override
+  String get hyLoading => '端末内で HY-C を読み込み中…';
+
+  @override
+  String get hyTranslating => '端末内で HY-C 翻訳中…';
+
+  @override
+  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+
+  @override
+  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+
+  @override
+  String get hyMissing =>
+      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+
+  @override
+  String get hyInvalid =>
+      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+
+  @override
+  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+
+  @override
+  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+
+  @override
+  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+
+  @override
+  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+
+  @override
+  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+
+  @override
+  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+
+  @override
+  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+
+  @override
+  String get hyLocalOnly =>
+      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+
+  @override
+  String get hyImporting => '既存モデルを確認またはコピー中…';
+
+  @override
+  String get hySelect => '既存の GGUF ファイルを選択';
+
+  @override
+  String get hyConfirm => '用語の意味を確認（任意）';
+
+  @override
+  String get hyMeaningHelp =>
+      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+
+  @override
+  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+
+  @override
+  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+
+  @override
+  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+
+  @override
+  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+
+  @override
+  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+
+  @override
+  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+
+  @override
+  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+
+  @override
+  String get hyClose => '閉じる';
+
+  @override
+  String get sPhaseConversation => '会話';
+
+  @override
+  String get sGoWords => '単語学習へ';
+
+  @override
+  String get sGoConversation => '会話学習へ';
+
+  @override
+  String get sKeyExpressions => '重要表現';
+
+  @override
+  String get sSituations => '場面別の会話';
+
+  @override
+  String sFromSign(String p0) {
+    return '関連する看板：$p0';
+  }
+
+  @override
+  String get sStudyWords => '学習単語';
+
+  @override
+  String get sSavedTranslations => '保存した表現';
+
+  @override
+  String get sSavedEmpty => '保存した表現はまだありません。';
+
+  @override
+  String get sSaveHint => '翻訳を保存すると、ここに表示されます。';
+
+  @override
+  String get sOpenSaved => '保存した表現を見る';
+
+  @override
+  String get sUnknownSource => '翻訳元のエンジンは不明';
+
+  @override
+  String sEngineSource(String p0) {
+    return '翻訳エンジン：$p0';
+  }
+
+  @override
+  String get sDeviceSource => 'この端末で生成した翻訳';
+
+  @override
+  String get sRemoteSource => 'サーバーで生成した翻訳';
+
+  @override
+  String get sOfflineReady => 'オフライン翻訳の準備完了';
+
+  @override
+  String get sPrepareModel => '翻訳モデルを準備する';
+
+  @override
+  String get sModelNeeded => '翻訳する前に、既存のGGUFファイルを選択してください。';
+
+  @override
+  String get sModelChecking => '翻訳モデルを確認中…';
+
+  @override
+  String get sModelFileSeparate => 'APKにモデルは含まれません。対応するGGUFファイルを別途用意してください。';
+
+  @override
+  String get sOriginalArt => '学習用のオリジナルイラスト';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '学習用看板イラスト。韓国語：$p0';
+  }
+
+  @override
+  String get sPharmacist => '薬剤師';
+
+  @override
+  String get sSwapLanguages => '翻訳方向を切り替える';
+
+  @override
+  String get sPlayTranslation => '翻訳を読み上げる';
+
+  @override
+  String get sSavePhrase => '表現を保存';
+
+  @override
+  String get sCloseEmergency => '緊急ヘルプを閉じる';
+
+  @override
+  String get sPlayPhrase => '表現を聞く';
+
+  @override
+  String get sSosAx => 'SOS・緊急ヘルプ';
+
+  @override
+  String get sTranslateText => '入力した文を翻訳する';
+
+  @override
+  String get sReadComplete => '学習完了';
+
+  @override
+  String get sFinishReading => '学習を完了';
+
+  @override
+  String get sFinishReadingHint => '学習済みとして保存して戻ります。';
+
+  @override
+  String get sPrivacyCurrent => 'この端末のプライバシー';
+
+  @override
+  String get sPrivacyIntro => '学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -6121,98 +7098,657 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get content_dialogue_photo_reply_meaning => 'はい、大丈夫です。';
-  @override
-  String get hyDevice => 'HY-C · 端末内';
 
   @override
-  String get hyTitle => 'HY-C · 端末内翻訳';
+  String get content_vocab_rice_meaning => 'ご飯';
 
   @override
-  String get hyChecking => '既存の HY-C モデルを確認中…';
+  String get content_vocab_side_dish_meaning => 'おかず';
 
   @override
-  String get hyLoading => '端末内で HY-C を読み込み中…';
+  String get content_vocab_spoon_meaning => 'スプーン';
 
   @override
-  String get hyTranslating => '端末内で HY-C 翻訳中…';
+  String get content_vocab_chopsticks_meaning => '箸';
 
   @override
-  String get hyUnsupported => '翻訳は利用できません。HY-C には ARM64 Android アプリが必要です。';
+  String get content_vocab_table_meaning => 'テーブル';
 
   @override
-  String get hyLanguages => 'HY-C は韓国語と英語に対応しています。';
+  String get content_vocab_serving_meaning => '一人前';
 
   @override
-  String get hyMissing =>
-      'HY-C モデルがありません。HY-C 設定で端末にある GGUF ファイルを選んでください。自動ダウンロードは行いません。';
+  String get content_vocab_allergy_meaning => 'アレルギー';
 
   @override
-  String get hyInvalid =>
-      '検証済み HY-C ファイルと一致しません。既存の Hy-MT2 1.8B Q4_K_M GGUF を選び直してください。';
+  String get content_vocab_spicy_meaning => '辛い';
 
   @override
-  String get hyLoadFailed =>
-      'HY-C を読み込めません。メモリを多く使うアプリを閉じて再試行してください。原文は保持されています。';
+  String get content_vocab_tea_meaning => 'お茶';
 
   @override
-  String get hyTimeout => '端末内翻訳がタイムアウトしました。原文は保持されています。';
+  String get content_vocab_latte_meaning => 'ラテ';
 
   @override
-  String get hyBusy => 'HY-C が前の処理を終了中です。しばらくしてから再試行してください。';
+  String get content_vocab_ice_meaning => '氷';
 
   @override
-  String get hyFailed => '翻訳に失敗したか、途中で終了しました。原文は保持されています。再試行してください。';
+  String get content_vocab_hot_meaning => '熱い';
 
   @override
-  String get hyCancelled => '端末内翻訳をキャンセルしました。原文は保持されています。';
+  String get content_vocab_cup_meaning => 'カップ';
 
   @override
-  String get hyRequired => 'HY-C には ARM64 Android 端末が必要です。';
+  String get content_vocab_cup_size_meaning => 'サイズ';
 
   @override
-  String get hyFound => '既存モデルが見つかりました。読み込み前に SHA-256 を確認します。';
+  String get content_vocab_sugar_meaning => '砂糖';
 
   @override
-  String get hySelectMissing => 'モデルがありません。端末にある GGUF ファイルを選んで HY-C を利用してください。';
+  String get content_vocab_milk_meaning => '牛乳';
 
   @override
-  String get hyLocalOnly =>
-      'ここではモデルを取得しません。Model Lab の保存領域は別なので、端末にある既存ファイルを選んでください。';
+  String get content_vocab_straw_meaning => 'ストロー';
 
   @override
-  String get hyImporting => '既存モデルを確認またはコピー中…';
+  String get content_vocab_bus_meaning => 'バス';
 
   @override
-  String get hySelect => '既存の GGUF ファイルを選択';
+  String get content_vocab_station_meaning => '駅';
 
   @override
-  String get hyConfirm => '用語の意味を確認（任意）';
+  String get content_vocab_platform_meaning => 'ホーム';
 
   @override
-  String get hyMeaningHelp =>
-      '不明な項目は選ばないでください。一致する表現で、確認した意味だけを用語指示に含めます。場所や状況は推測しません。話題が変わったら見直してください。';
+  String get content_vocab_transfer_meaning => '乗り換え';
 
   @override
-  String get hyReview => '機械翻訳には誤りがあります。固有名詞、数量、否定、医療情報を確認してください。';
+  String get content_vocab_transport_card_meaning => '交通カード';
 
   @override
-  String get hyHashError => 'ファイルサイズまたは SHA-256 が検証済み HY-C モデルと一致しません。';
+  String get content_vocab_fare_meaning => '運賃';
 
   @override
-  String get hyStorageError => '既存モデルのコピーに必要な空き容量が不足しています。約 1.2 GB 必要です。';
+  String get content_vocab_destination_meaning => '目的地';
 
   @override
-  String get hyOperationBusy => 'ローカルモデルの処理を終了中です。お待ちください。';
+  String get content_vocab_route_meaning => '路線';
 
   @override
-  String get hyImportError => 'ローカルモデルを取り込めませんでした。以前のモデルは保持されています。';
+  String get content_vocab_first_train_meaning => '始発';
 
   @override
-  String get hyCheckError => 'ローカルモデルを確認できませんでした。';
+  String get content_vocab_last_train_meaning => '終電・最終便';
 
   @override
-  String get hyImportFailed => 'ローカルモデルを取り込めませんでした。';
+  String get content_vocab_top_up_meaning => 'チャージ';
 
   @override
-  String get hyClose => '閉じる';
+  String get content_vocab_discount_meaning => '割引';
+
+  @override
+  String get content_vocab_receipt_meaning => 'レシート';
+
+  @override
+  String get content_vocab_exchange_meaning => '交換';
+
+  @override
+  String get content_vocab_refund_meaning => '返金';
+
+  @override
+  String get content_vocab_cash_meaning => '現金';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '袋';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '服のサイズ';
+
+  @override
+  String get content_vocab_medicine_meaning => '薬';
+
+  @override
+  String get content_vocab_prescription_meaning => '処方箋';
+
+  @override
+  String get content_vocab_cold_meaning => '風邪';
+
+  @override
+  String get content_vocab_headache_meaning => '頭痛';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '薬剤師';
+
+  @override
+  String get content_vocab_hotel_meaning => 'ホテル';
+
+  @override
+  String get content_vocab_front_desk_meaning => 'フロント';
+
+  @override
+  String get content_vocab_check_in_meaning => 'チェックイン';
+
+  @override
+  String get content_vocab_check_out_meaning => 'チェックアウト';
+
+  @override
+  String get content_vocab_floor_meaning => '階';
+
+  @override
+  String get content_vocab_elevator_meaning => 'エレベーター';
+
+  @override
+  String get content_vocab_towel_meaning => 'タオル';
+
+  @override
+  String get content_vocab_breakfast_meaning => '朝食';
+
+  @override
+  String get content_vocab_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_vocab_heating_meaning => '暖房';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => 'エアコン';
+
+  @override
+  String get content_vocab_password_meaning => 'パスワード';
+
+  @override
+  String get content_vocab_left_meaning => '左';
+
+  @override
+  String get content_vocab_right_meaning => '右';
+
+  @override
+  String get content_vocab_straight_meaning => 'まっすぐ';
+
+  @override
+  String get content_vocab_intersection_meaning => '交差点';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '横断歩道';
+
+  @override
+  String get content_vocab_distance_meaning => '距離';
+
+  @override
+  String get content_vocab_nearby_meaning => '近く';
+
+  @override
+  String get content_vocab_admission_meaning => '入場料';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '営業時間';
+
+  @override
+  String get content_vocab_closed_day_meaning => '休館日';
+
+  @override
+  String get content_vocab_ticket_office_meaning => 'チケット売り場';
+
+  @override
+  String get content_vocab_exhibition_meaning => '展示';
+
+  @override
+  String get content_vocab_guide_meaning => '案内係';
+
+  @override
+  String get content_vocab_take_photo_meaning => '写真撮影';
+
+  @override
+  String get content_vocab_flash_meaning => 'フラッシュ';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '展望台';
+
+  @override
+  String get content_vocab_park_meaning => '公園';
+
+  @override
+  String get content_vocab_bench_meaning => 'ベンチ';
+
+  @override
+  String get content_vocab_information_meaning => '案内所';
+
+  @override
+  String get content_vocab_hospital_meaning => '病院';
+
+  @override
+  String get content_vocab_police_meaning => '警察';
+
+  @override
+  String get content_vocab_phone_meaning => '電話';
+
+  @override
+  String get content_vocab_address_meaning => '住所';
+
+  @override
+  String get content_vocab_lost_item_meaning => '落とし物';
+
+  @override
+  String get content_vocab_help_desk_meaning => '案内';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '非常口';
+
+  @override
+  String get content_vocab_belongings_meaning => '持ち物';
+
+  @override
+  String get content_vocab_english_meaning => '英語';
+
+  @override
+  String get content_vocab_korean_meaning => '韓国語';
+
+  @override
+  String get content_vocab_men_meaning => '男性';
+
+  @override
+  String get content_vocab_women_meaning => '女性';
+
+  @override
+  String get content_sign_restaurant_meaning => '食堂';
+
+  @override
+  String get content_sign_snack_shop_meaning => '韓国の軽食';
+
+  @override
+  String get content_sign_dine_in_meaning => '店内飲食';
+
+  @override
+  String get content_sign_order_meaning => '注文';
+
+  @override
+  String get content_sign_self_service_meaning => 'セルフサービス';
+
+  @override
+  String get content_sign_cafe_meaning => 'カフェ';
+
+  @override
+  String get content_sign_order_counter_meaning => '注文カウンター';
+
+  @override
+  String get content_sign_pickup_meaning => '受け取り口';
+
+  @override
+  String get content_sign_decaf_meaning => 'カフェインレス';
+
+  @override
+  String get content_sign_takeout_meaning => 'テイクアウト';
+
+  @override
+  String get content_sign_subway_meaning => '地下鉄';
+
+  @override
+  String get content_sign_bus_stop_meaning => 'バス停';
+
+  @override
+  String get content_sign_platform_meaning => 'ホーム';
+
+  @override
+  String get content_sign_transfer_meaning => '乗り換え';
+
+  @override
+  String get content_sign_ticket_office_meaning => '切符売り場';
+
+  @override
+  String get content_sign_card_top_up_meaning => '交通カードチャージ';
+
+  @override
+  String get content_sign_taxi_stand_meaning => 'タクシー乗り場';
+
+  @override
+  String get content_sign_boarding_meaning => '乗り場';
+
+  @override
+  String get content_sign_discount_meaning => '割引';
+
+  @override
+  String get content_sign_cashier_meaning => 'レジ';
+
+  @override
+  String get content_sign_exchange_meaning => '交換';
+
+  @override
+  String get content_sign_refund_meaning => '返金';
+
+  @override
+  String get content_sign_tax_free_meaning => '免税';
+
+  @override
+  String get content_sign_card_payment_meaning => 'カード決済';
+
+  @override
+  String get content_sign_hotel_meaning => 'ホテル';
+
+  @override
+  String get content_sign_front_desk_meaning => 'フロント';
+
+  @override
+  String get content_sign_check_in_meaning => 'チェックイン';
+
+  @override
+  String get content_sign_check_out_meaning => 'チェックアウト';
+
+  @override
+  String get content_sign_guest_room_meaning => '客室';
+
+  @override
+  String get content_sign_breakfast_meaning => '朝食';
+
+  @override
+  String get content_sign_elevator_meaning => 'エレベーター';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '非常階段';
+
+  @override
+  String get content_sign_wifi_meaning => 'Wi-Fi';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '禁煙ルーム';
+
+  @override
+  String get content_sign_entrance_meaning => '入口';
+
+  @override
+  String get content_sign_information_meaning => '案内';
+
+  @override
+  String get content_sign_crosswalk_meaning => '横断歩道';
+
+  @override
+  String get content_sign_underpass_meaning => '地下道';
+
+  @override
+  String get content_sign_this_way_meaning => 'こちら';
+
+  @override
+  String get content_sign_construction_meaning => '工事中';
+
+  @override
+  String get content_sign_tourist_information_meaning => '観光案内所';
+
+  @override
+  String get content_sign_museum_meaning => '博物館';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_sign_opening_hours_meaning => '営業時間';
+
+  @override
+  String get content_sign_closed_meaning => '休館';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '写真撮影可';
+
+  @override
+  String get content_sign_no_photos_meaning => '撮影禁止';
+
+  @override
+  String get content_sign_exhibition_meaning => '展示室';
+
+  @override
+  String get content_sign_park_meaning => '公園';
+
+  @override
+  String get content_sign_restroom_meaning => 'トイレ';
+
+  @override
+  String get content_sign_men_meaning => '男性用';
+
+  @override
+  String get content_sign_women_meaning => '女性用';
+
+  @override
+  String get content_sign_occupied_meaning => '使用中';
+
+  @override
+  String get content_sign_lost_property_meaning => '遺失物取扱所';
+
+  @override
+  String get content_sign_police_station_meaning => '警察署';
+
+  @override
+  String get content_sign_hospital_meaning => '病院';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '非常口';
+
+  @override
+  String get content_sign_no_smoking_meaning => '禁煙';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '二人分の席';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '二人ですが、席はありますか？';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning =>
+      'はい、こちらのテーブルへどうぞ。';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning => 'ご飯を二膳ください。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '材料を確認する';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      'ピーナッツアレルギーがあります。この料理にピーナッツは入っていますか？';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning => '厨房に確認します。';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      'ありがとうございます。辛くしないでいただけますか？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => 'アイスラテを注文する';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning => 'アイスラテを一杯ください。';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning =>
+      'サイズはいかがなさいますか？';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning =>
+      '小さいもので。氷は少なめにしてください。';
+
+  @override
+  String get content_dialogue_cafe_milk_title => 'ミルクと砂糖';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => 'ミルクを別にいただけますか？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => 'はい、砂糖も必要ですか？';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning =>
+      'いいえ、大丈夫です。持ち帰りでお願いします。';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '交通カードにチャージする';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning =>
+      '交通カードにチャージしたいです。';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => 'いくらチャージしますか？';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning =>
+      '一万ウォン、チャージしてください。';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '乗り換えホームを探す';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '二号線に乗り換えるにはどちらへ行けばいいですか？';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning =>
+      '乗り換えの表示に沿って進んでください。';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning =>
+      'ありがとうございます。ホームは下の階ですか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => 'サイズを交換する';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      'この服を別のサイズに交換できますか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning =>
+      'レシートを見せていただけますか？';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => 'はい、こちらです。';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '薬局で';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '風邪薬はありますか？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => 'どのような症状ですか？';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning =>
+      '咳が出て、頭が痛いです。';
+
+  @override
+  String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning =>
+      'チェックインをお願いします。予約しています。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning =>
+      'ご予約のお名前を教えてください。';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning =>
+      'キム・ミンスです。部屋は何階ですか？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '客室で必要な物を頼む';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning =>
+      'タオルをもう一枚いただけますか？';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => 'はい、お持ちします。';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      'ありがとうございます。Wi-Fiのパスワードも教えてください。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '横断歩道を探す';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '道を渡りたいのですが、横断歩道はどこですか？';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '前の交差点を左に曲がってください。';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning =>
+      'あちらですか？ありがとうございます。';
+
+  @override
+  String get content_dialogue_directions_construction_title => '工事区間を迂回する';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '工事中ですが、この道を通ってもいいですか？';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '右の道を迂回してください。';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      'その後はまっすぐ行けばいいですか？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '博物館の入場券を買う';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '入場券を二枚ください。入場料はいくらですか？';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning =>
+      '大人一名、一万ウォンです。';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning =>
+      '何時まで開いていますか？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '写真撮影を確認する';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      'この展示室で写真を撮ってもいいですか？';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      'はい、ただしフラッシュは使わないでください。';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning =>
+      'わかりました。ありがとうございます。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '電話の落とし物';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '携帯電話をなくしました。遺失物取扱所はどこですか？';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning =>
+      '案内デスクで聞いてください。';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning =>
+      '英語で説明していただけますか？';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '使えるトイレを探す';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      'すみません。トイレを使ってもいいですか？';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '今は使用中です。少しお待ちください。';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning =>
+      'はい、ありがとうございます。';
 }

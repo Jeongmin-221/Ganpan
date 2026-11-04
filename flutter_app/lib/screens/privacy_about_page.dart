@@ -3,25 +3,26 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import '../l10n/localization.dart';
 import '../l10n/ui_messages.dart';
+import '../reference/reference_widgets.dart';
 
 class PolicyLayout extends StatelessWidget {
   final String title;
   final List<Widget> children;
   const PolicyLayout({super.key, required this.title, required this.children});
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: GanpanAppBar(context: context, title: LText(title)),
-    body: SafeArea(
-      top: false,
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 680),
-          child: ListView(
-            padding: const EdgeInsets.all(20),
+  Widget build(BuildContext context) => RPage(
+    title: title,
+    child: ListView(
+      padding: const EdgeInsets.all(20),
+      children: [
+        RSurface(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: children,
           ),
         ),
-      ),
+      ],
     ),
   );
 }
@@ -33,11 +34,11 @@ class PrivacyPolicyPage extends StatelessWidget {
     title: UiMessages.privacyTitle,
     children: [
       LText(
-        UiMessages.privacyDraft,
+        UiMessages.sPrivacyCurrent,
         style: Theme.of(context).textTheme.titleLarge,
       ),
       const SizedBox(height: 12),
-      const LText(UiMessages.privacyIntro),
+      const LText(UiMessages.sPrivacyIntro),
       for (final section in const [
         (UiMessages.privacyLocalTitle, UiMessages.privacyLocal),
         (UiMessages.privacyMicTitle, UiMessages.privacyMic),
@@ -46,7 +47,6 @@ class PrivacyPolicyPage extends StatelessWidget {
         (UiMessages.privacySavedTitle, UiMessages.privacySaved),
         (UiMessages.privacyDeleteTitle, UiMessages.privacyDelete),
         (UiMessages.privacyExternalTitle, UiMessages.privacyExternal),
-        (UiMessages.privacyReleaseTitle, UiMessages.privacyRelease),
       ]) ...[
         const SizedBox(height: 24),
         LText(section.$1, style: Theme.of(context).textTheme.titleMedium),

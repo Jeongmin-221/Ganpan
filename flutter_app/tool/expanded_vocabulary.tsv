@@ -1,0 +1,84 @@
+# Stable ID|category|Korean original|romanization|English meaning|Korean meaning|Japanese|Simplified Chinese|Taiwan Traditional|Hong Kong Traditional
+vocab:rice|restaurant|밥|bap|Rice|익힌 쌀밥|ご飯|米饭|白飯|白飯
+vocab:side-dish|restaurant|반찬|banchan|Side dish|밥과 함께 먹는 음식|おかず|配菜|配菜|餸菜
+vocab:spoon|restaurant|숟가락|sutgarak|Spoon|국이나 밥을 떠먹는 도구|スプーン|勺子|湯匙|匙羹
+vocab:chopsticks|restaurant|젓가락|jeotgarak|Chopsticks|음식을 집는 두 개의 막대|箸|筷子|筷子|筷子
+vocab:table|restaurant|테이블|teibeul|Table|음식을 놓고 먹는 탁자|テーブル|餐桌|餐桌|餐枱
+vocab:serving|restaurant|인분|inbun|Serving for one person|한 사람이 먹을 음식의 양|一人前|一人份|一人份|一人份量
+vocab:allergy|restaurant|알레르기|allereugi|Allergy|특정 물질에 대한 몸의 과민 반응|アレルギー|过敏|過敏|敏感
+vocab:spicy|restaurant|맵다|maepda|To be spicy|고추처럼 얼얼한 맛이 나다|辛い|辣|辣|辣
+vocab:tea|cafe|차|cha|Tea|찻잎 등을 우려낸 음료|お茶|茶|茶|茶
+vocab:latte|cafe|라테|rate|Latte|우유를 넣은 커피|ラテ|拿铁|拿鐵|鮮奶咖啡
+vocab:ice|cafe|얼음|eoreum|Ice|물이 얼어 굳어진 것|氷|冰块|冰塊|冰粒
+vocab:hot|cafe|뜨겁다|tteugeopda|To be hot|온도가 매우 높다|熱い|烫|燙|熱
+vocab:cup|cafe|컵|keop|Cup|음료를 담는 그릇|カップ|杯子|杯子|杯
+vocab:cup-size|cafe|크기|keugi|Size|물건이 크거나 작은 정도|サイズ|大小|尺寸|大小
+vocab:sugar|cafe|설탕|seoltang|Sugar|단맛을 내는 가루|砂糖|糖|糖|糖
+vocab:milk|cafe|우유|uyu|Milk|소에서 얻는 마시는 식품|牛乳|牛奶|牛奶|牛奶
+vocab:straw|cafe|빨대|ppaldae|Straw|음료를 빨아 마시는 가는 관|ストロー|吸管|吸管|飲管
+vocab:bus|transport|버스|beoseu|Bus|여러 사람이 함께 타는 대중교통|バス|公交车|公車|巴士
+vocab:station|transport|역|yeok|Station|기차나 지하철을 타고 내리는 곳|駅|车站|車站|車站
+vocab:platform|transport|승강장|seunggangjang|Platform|열차 등을 타고 내리는 장소|ホーム|站台|月台|月台
+vocab:transfer|transport|환승|hwanseung|Transfer|다른 교통수단으로 갈아탐|乗り換え|换乘|轉乘|轉車
+vocab:transport-card|transport|교통카드|gyotongkadeu|Transport card|대중교통 요금을 내는 카드|交通カード|交通卡|交通卡|交通卡
+vocab:fare|transport|요금|yogeum|Fare|교통수단 등을 이용할 때 내는 돈|運賃|票价|票價|車費
+vocab:destination|transport|목적지|mokjeokji|Destination|가려고 하는 곳|目的地|目的地|目的地|目的地
+vocab:route|transport|노선|noseon|Route|버스나 열차가 다니는 길|路線|路线|路線|路線
+vocab:first-train|transport|첫차|cheotcha|First service|하루 중 가장 먼저 출발하는 차|始発|首班车|首班車|頭班車
+vocab:last-train|transport|막차|makcha|Last service|하루 중 가장 늦게 출발하는 차|終電・最終便|末班车|末班車|尾班車
+vocab:top-up|transport|충전|chungjeon|Top-up|카드 등에 사용할 금액을 더 넣음|チャージ|充值|加值|增值
+vocab:discount|shopping|할인|harin|Discount|정해진 가격에서 값을 깎음|割引|折扣|折扣|折扣
+vocab:receipt|shopping|영수증|yeongsujeung|Receipt|돈을 낸 내용을 적은 종이|レシート|收据|收據|收據
+vocab:exchange|shopping|교환|gyohwan|Exchange|산 물건을 다른 물건으로 바꿈|交換|换货|換貨|換貨
+vocab:refund|shopping|환불|hwanbul|Refund|낸 돈을 돌려받음|返金|退款|退款|退款
+vocab:cash|shopping|현금|hyeongeum|Cash|지폐나 동전으로 된 돈|現金|现金|現金|現金
+vocab:shopping-bag|shopping|봉투|bongtu|Bag|물건을 담는 봉지|袋|袋子|袋子|膠袋
+vocab:clothing-size|shopping|사이즈|saijeu|Clothing size|옷이나 신발의 크기|服のサイズ|尺码|尺寸|尺碼
+vocab:medicine|shopping|약|yak|Medicine|아픈 증상을 치료하거나 덜기 위한 것|薬|药|藥|藥
+vocab:prescription|shopping|처방전|cheobangjeon|Prescription|의사가 약의 종류와 용법을 적은 문서|処方箋|处方|處方箋|醫生處方
+vocab:cold|shopping|감기|gamgi|A cold|기침이나 콧물 등이 나는 흔한 질환|風邪|感冒|感冒|傷風感冒
+vocab:headache|shopping|두통|dutong|Headache|머리가 아픈 증상|頭痛|头痛|頭痛|頭痛
+vocab:pharmacist|shopping|약사|yaksa|Pharmacist|약을 조제하고 설명하는 전문가|薬剤師|药剂师|藥師|藥劑師
+vocab:hotel|stay|호텔|hotel|Hotel|여행자가 돈을 내고 머무는 숙소|ホテル|酒店|飯店|酒店
+vocab:front-desk|stay|프런트|peureonteu|Front desk|숙소에서 손님을 안내하는 곳|フロント|前台|櫃檯|接待處
+vocab:check-in|stay|체크인|chekeuin|Check-in|숙소에 도착해 입실 절차를 밟음|チェックイン|办理入住|辦理入住|辦理入住
+vocab:check-out|stay|체크아웃|chekeuaut|Check-out|숙소를 떠나기 위해 퇴실 절차를 밟음|チェックアウト|办理退房|辦理退房|辦理退房
+vocab:floor|stay|층|cheung|Floor of a building|건물의 높이를 나누는 단위|階|楼层|樓層|樓層
+vocab:elevator|stay|엘리베이터|ellibeiteo|Elevator|사람을 다른 층으로 옮기는 장치|エレベーター|电梯|電梯|升降機
+vocab:towel|stay|수건|sugeon|Towel|몸이나 물기를 닦는 천|タオル|毛巾|毛巾|毛巾
+vocab:breakfast|stay|조식|josik|Breakfast|아침에 먹는 식사|朝食|早餐|早餐|早餐
+vocab:wifi|stay|와이파이|waipai|Wi-Fi|무선으로 인터넷에 연결하는 방식|Wi-Fi|无线网络|無線網路|無線網絡
+vocab:heating|stay|난방|nanbang|Heating|실내를 따뜻하게 함|暖房|暖气|暖氣|暖氣
+vocab:air-conditioning|stay|에어컨|eeokeon|Air conditioning|실내를 시원하게 하는 장치|エアコン|空调|冷氣|冷氣
+vocab:password|stay|비밀번호|bimilbeonho|Password|연결이나 출입에 사용하는 비밀 번호|パスワード|密码|密碼|密碼
+vocab:left|directions|왼쪽|oenjjok|Left|왼손이 있는 방향|左|左边|左邊|左邊
+vocab:right|directions|오른쪽|oreunjjok|Right|오른손이 있는 방향|右|右边|右邊|右邊
+vocab:straight|directions|똑바로|ttokbaro|Straight ahead|방향을 바꾸지 않고 앞으로|まっすぐ|直走|直走|直行
+vocab:intersection|directions|사거리|sageori|Intersection|네 방향의 길이 만나는 곳|交差点|十字路口|十字路口|十字路口
+vocab:crosswalk|directions|횡단보도|hoengdanbodo|Crosswalk|사람이 차도를 건너는 표시된 길|横断歩道|人行横道|行人穿越道|行人過路處
+vocab:distance|directions|거리|geori|Distance|두 곳 사이의 떨어진 정도|距離|距离|距離|距離
+vocab:nearby|directions|근처|geuncheo|Nearby|가까운 주변|近く|附近|附近|附近
+vocab:admission|sightseeing|입장료|ipjangnyo|Admission fee|안으로 들어갈 때 내는 돈|入場料|门票费|入場費|入場費
+vocab:opening-hours|sightseeing|운영 시간|unyeong sigan|Opening hours|시설을 이용할 수 있는 시간|営業時間|开放时间|開放時間|開放時間
+vocab:closed-day|sightseeing|휴관일|hyugwanil|Closed day|시설이 문을 열지 않는 날|休館日|闭馆日|休館日|休館日
+vocab:ticket-office|sightseeing|매표소|maepyoso|Ticket office|입장권이나 표를 파는 곳|チケット売り場|售票处|售票處|售票處
+vocab:exhibition|sightseeing|전시|jeonsi|Exhibition|작품이나 물건을 보여주는 행사|展示|展览|展覽|展覽
+vocab:guide|sightseeing|안내원|annaewon|Guide|방문객에게 이용 방법을 알려주는 사람|案内係|引导员|導覽人員|導賞員
+vocab:take-photo|sightseeing|사진 촬영|sajin chwaryeong|Taking photos|사진을 찍는 일|写真撮影|拍照|拍照|影相
+vocab:flash|sightseeing|플래시|peullaesi|Flash|사진을 찍을 때 밝게 터지는 빛|フラッシュ|闪光灯|閃光燈|閃光燈
+vocab:viewpoint|sightseeing|전망대|jeonmangdae|Viewpoint|멀리 경치를 볼 수 있는 곳|展望台|观景台|觀景台|觀景台
+vocab:park|sightseeing|공원|gongwon|Park|쉬거나 산책하도록 마련한 공간|公園|公园|公園|公園
+vocab:bench|sightseeing|벤치|benchi|Bench|여러 사람이 앉는 긴 의자|ベンチ|长椅|長椅|長櫈
+vocab:information|sightseeing|안내소|annaeso|Information desk|방문객에게 정보를 알려주는 곳|案内所|咨询处|服務中心|詢問處
+vocab:hospital|everyday|병원|byeongwon|Hospital|진료와 치료를 받는 곳|病院|医院|醫院|醫院
+vocab:police|everyday|경찰|gyeongchal|Police|사람들의 안전과 질서를 지키는 기관|警察|警察|警察|警察
+vocab:phone|everyday|전화|jeonhwa|Phone|멀리 있는 사람과 말하는 기기나 방법|電話|电话|電話|電話
+vocab:address|everyday|주소|juso|Address|사는 곳이나 건물의 위치를 나타내는 정보|住所|地址|地址|地址
+vocab:lost-item|everyday|분실물|bunsilmul|Lost item|잃어버린 물건|落とし物|失物|遺失物|失物
+vocab:help-desk|everyday|안내|annae|Information / guidance|이용 방법이나 위치를 알려줌|案内|指引|說明與指引|指示及協助
+vocab:emergency-exit|everyday|비상구|bisanggu|Emergency exit|비상시에 밖으로 나가는 문|非常口|紧急出口|緊急出口|緊急出口
+vocab:belongings|everyday|물건|mulgeon|Belongings / item|사용하거나 가지고 있는 것|持ち物|物品|物品|物件
+vocab:english|everyday|영어|yeongeo|English|영어라는 언어|英語|英语|英語|英語
+vocab:korean|everyday|한국어|hangugeo|Korean|한국에서 사용하는 언어|韓国語|韩语|韓語|韓文
+vocab:men|everyday|남자|namja|Men / male|남성인 사람|男性|男性|男性|男士
+vocab:women|everyday|여자|yeoja|Women / female|여성인 사람|女性|女性|女性|女士

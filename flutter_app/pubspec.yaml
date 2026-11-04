@@ -75,6 +75,7 @@ flutter:
     - assets/translation/hy-c-glossary.json
     - assets/licenses/hy-c/
     - assets/signs/
+    - assets/signs/expanded/
     - assets/reference/
     - assets/learning_scenes/
     - assets/learning_scenes/layers/

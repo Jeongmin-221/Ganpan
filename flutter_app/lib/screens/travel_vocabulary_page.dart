@@ -163,7 +163,9 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                               'Saved ${book.saved.firstWhere((p) => p.id == word.id).savedAt.toLocal().toString().split(' ').first}',
                             ),
                           if (word.id.startsWith('saved:'))
-                            const TranslationCredit(),
+                            TranslationCredit.forPhrase(
+                              book.saved.firstWhere((p) => p.id == word.id),
+                            ),
                         ],
                       ),
                       trailing: KoreanAudioButton(
@@ -192,7 +194,11 @@ class _TravelVocabularyState extends State<TravelVocabularyPage> {
                                   raw: word.id.startsWith('saved:'),
                                 ),
                                 if (word.id.startsWith('saved:'))
-                                  const TranslationCredit(),
+                                  TranslationCredit.forPhrase(
+                                    book.saved.firstWhere(
+                                      (p) => p.id == word.id,
+                                    ),
+                                  ),
                                 KoreanAudioButton(
                                   voice: widget.voice,
                                   text: word.ko,

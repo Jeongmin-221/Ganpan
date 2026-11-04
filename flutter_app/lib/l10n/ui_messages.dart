@@ -638,6 +638,7 @@ abstract final class UiMessages {
   static const cReadSource = "Read original";
   static const cTextHint = "Type a short message";
   static const cMachineNote = "Machine translation may contain mistakes.";
+  static const cAiTranslation = "AI translation";
   static const tVocabulary = "Vocabulary";
   static const tDirections = "Directions";
   static const tRestaurantDescription = "Order food and understand the menu.";
@@ -780,4 +781,39 @@ abstract final class UiMessages {
   static const hyCheckError = "Could not check the local model.";
   static const hyImportFailed = "Could not import the local model.";
   static const hyClose = "Close";
+  static const sPhaseConversation = "Conversation";
+  static const sGoWords = "Go to Words";
+  static const sGoConversation = "Go to Conversation";
+  static const sKeyExpressions = "Key expressions";
+  static const sSituations = "Situational conversations";
+  static const sStudyWords = "Study words";
+  static const sSavedTranslations = "Saved translations";
+  static const sSavedEmpty = "No saved translations yet.";
+  static const sSaveHint = "Save a translation to find it here.";
+  static const sOpenSaved = "View saved translations";
+  static const sUnknownSource = "Translation source unknown";
+  static const sDeviceSource = "Generated on this device";
+  static const sRemoteSource = "Server translation";
+  static const sOfflineReady = "Offline translation ready";
+  static const sPrepareModel = "Prepare translation model";
+  static const sModelNeeded =
+      "Select an existing GGUF file before translating.";
+  static const sModelChecking = "Checking translation model…";
+  static const sModelFileSeparate =
+      "The APK does not include the model. Transfer the matching GGUF file separately.";
+  static const sOriginalArt = "Original practice illustration";
+  static const sPharmacist = "Pharmacist";
+  static const sSwapLanguages = "Swap languages";
+  static const sPlayTranslation = "Play translation";
+  static const sSavePhrase = "Save phrase";
+  static const sCloseEmergency = "Close emergency help";
+  static const sPlayPhrase = "Play phrase";
+  static const sSosAx = "SOS — emergency help";
+  static const sTranslateText = "Translate text";
+  static const sReadComplete = "Reading complete";
+  static const sFinishReading = "Finish lesson";
+  static const sFinishReadingHint = "Save this lesson as read and return.";
+  static const sPrivacyCurrent = "Privacy on this device";
+  static const sPrivacyIntro =
+      "Your study records and settings are stored on this device. Speech services may need a network connection.";
 }

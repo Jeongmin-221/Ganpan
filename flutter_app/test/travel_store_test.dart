@@ -43,11 +43,14 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() => SharedPreferences.setMockInitialValues({}));
   Future<SharedPreferences> prefs() => SharedPreferences.getInstance();
-  test('30 basics reuse all 26 original IDs without changing content', () {
-    expect(travelBasics.length, 30);
-    expect(travelBasics.map((w) => w.id).toSet().length, 30);
-    expect(travelBasics.take(26), words);
-  });
+  test(
+    'expanded basics reuse all 26 original IDs without changing content',
+    () {
+      expect(travelBasics.length, 113);
+      expect(travelBasics.map((w) => w.id).toSet().length, 113);
+      expect(travelBasics.take(26), words);
+    },
+  );
   test(
     'canonical translations deduplicate concurrent saves and restore timestamp',
     () async {

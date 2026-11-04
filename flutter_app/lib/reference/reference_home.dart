@@ -27,6 +27,7 @@ class ReferenceHome extends StatefulWidget {
 class _ReferenceHomeState extends State<ReferenceHome>
     with WidgetsBindingObserver {
   int tab = 2;
+  int savedRequest = 0;
   late final fallbackReading = ReadingPositionStore(widget.store.prefs);
   ReadingPositionStore get reading =>
       ReadingScope.of(context) ?? fallbackReading;
@@ -88,14 +89,26 @@ class _ReferenceHomeState extends State<ReferenceHome>
           store: widget.store,
           voice: widget.voice,
           reading: reading,
-          initialStep: signId == null ? resume?.step ?? 0 : 1,
+          initialStep: signId == null ? resume?.step ?? 0 : 0,
           initialSignId: signId ?? resume?.signId,
           initialOffset: resume?.offset ?? 0,
         ),
       );
 
-  void translator() =>
-      open(ReferenceTranslator(store: widget.store, voice: widget.voice));
+  void translator() => open(
+    ReferenceTranslator(
+      store: widget.store,
+      voice: widget.voice,
+      onShowSaved: () {
+        if (!mounted) return;
+        Navigator.pop(context);
+        setState(() {
+          tab = 1;
+          savedRequest++;
+        });
+      },
+    ),
+  );
   void camera() => open(
     ReferenceCamera(
       onSigns: () {
@@ -183,6 +196,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                         store: widget.store,
                         voice: widget.voice,
                         onTranslate: translator,
+                        openSavedRequest: savedRequest,
                       ),
                       _HomeBody(
                         store: widget.store,
@@ -446,13 +460,19 @@ class _HomeBody extends StatelessWidget {
                       const SizedBox(height: 12),
                       Row(
                         children: [
-                          for (var i = 0; i < 4; i++) ...[
+                          for (var i = 0; i < 3; i++) ...[
                             if (i > 0) const SizedBox(width: 8),
                             Expanded(
                               child: Semantics(
                                 key: ValueKey('home-position-$i'),
                                 container: true,
                                 label: rStepLabel(context, i),
+                                hint:
+                                    reading
+                                        .completedPhases(position.categoryId)
+                                        .contains(i)
+                                    ? uiKey(context, 'sReadComplete')
+                                    : null,
                                 selected: i == position.step,
                                 child: ExcludeSemantics(
                                   child: Container(
@@ -465,7 +485,13 @@ class _HomeBody extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: Ri(
-                                      R.stepIcons[i],
+                                      reading
+                                              .completedPhases(
+                                                position.categoryId,
+                                              )
+                                              .contains(i)
+                                          ? 'check'
+                                          : R.stepIcons[i],
                                       size: 20,
                                       color: i == position.step
                                           ? Colors.white

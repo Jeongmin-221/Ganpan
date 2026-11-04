@@ -18,6 +18,20 @@ class SignPhotoRegion {
 }
 
 const signPhotoRegions = <String, SignPhotoRegion>{
+  'sign:menu': SignPhotoRegion(
+    'assets/signs/sign-1.jpg',
+    left: 335,
+    top: 350,
+    width: 120,
+    height: 60,
+  ),
+  'sign:open': SignPhotoRegion(
+    'assets/signs/sign-2.jpg',
+    left: 282,
+    top: 387,
+    width: 84,
+    height: 56,
+  ),
   'sign:takeaway': SignPhotoRegion(
     'assets/signs/sign-0.jpg',
     left: 145,

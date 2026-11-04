@@ -20,15 +20,35 @@ class TranslationModeBar extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Align(
-    alignment: Alignment.centerLeft,
-    child: TextButton.icon(
-      key: const ValueKey('hy-c-settings'),
-      onPressed: () => showHyModelSettings(context, conversation),
-      icon: const Icon(Icons.offline_bolt_outlined, size: 18),
-      label: const LText('HY-C · On device'),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final status = !conversation.engine.supported
+        ? ui(context, UiMessages.cUnavailable)
+        : ui(
+            context,
+            conversation.modelChecking
+                ? UiMessages.sModelChecking
+                : conversation.modelReady
+                ? UiMessages.sOfflineReady
+                : UiMessages.sPrepareModel,
+          );
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Tooltip(
+        message: status,
+        child: TextButton.icon(
+          key: const ValueKey('hy-c-settings'),
+          onPressed: () async {
+            await showHyModelSettings(context, conversation);
+            await conversation.refreshModelAvailability();
+          },
+          icon: const Icon(Icons.offline_bolt_outlined, size: 18),
+          label: compact && conversation.modelReady
+              ? const SizedBox.shrink()
+              : Text(status),
+        ),
+      ),
+    );
+  }
 }
 
 Future<void> showHyModelSettings(

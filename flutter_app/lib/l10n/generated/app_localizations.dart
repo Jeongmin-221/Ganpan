@@ -3945,6 +3945,12 @@ abstract class AppLocalizations {
   /// **'Machine translation may contain mistakes.'**
   String get cMachineNote;
 
+  /// AI translation
+  ///
+  /// In en, this message translates to:
+  /// **'AI translation'**
+  String get cAiTranslation;
+
   /// Vocabulary
   ///
   /// In en, this message translates to:
@@ -4923,6 +4929,396 @@ abstract class AppLocalizations {
   /// **'Scenery · {p0}'**
   String rActiveScenery(String p0);
 
+  /// HY-C · On device
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C · On device'**
+  String get hyDevice;
+
+  /// HY-C · On-device translation
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C · On-device translation'**
+  String get hyTitle;
+
+  /// Checking the existing HY-C model…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the existing HY-C model…'**
+  String get hyChecking;
+
+  /// Loading HY-C on this device…
+  ///
+  /// In en, this message translates to:
+  /// **'Loading HY-C on this device…'**
+  String get hyLoading;
+
+  /// Translating on this device with HY-C…
+  ///
+  /// In en, this message translates to:
+  /// **'Translating on this device with HY-C…'**
+  String get hyTranslating;
+
+  /// Translation unavailable — HY-C requires the ARM64 Android app.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation unavailable — HY-C requires the ARM64 Android app.'**
+  String get hyUnsupported;
+
+  /// HY-C supports Korean and English only.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C supports Korean and English only.'**
+  String get hyLanguages;
+
+  /// HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.'**
+  String get hyMissing;
+
+  /// This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.
+  ///
+  /// In en, this message translates to:
+  /// **'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.'**
+  String get hyInvalid;
+
+  /// Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.'**
+  String get hyLoadFailed;
+
+  /// On-device translation timed out. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation timed out. Your original message is kept.'**
+  String get hyTimeout;
+
+  /// HY-C is finishing the previous operation. Please wait and retry.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C is finishing the previous operation. Please wait and retry.'**
+  String get hyBusy;
+
+  /// Translation failed or was incomplete. Your original message is kept. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation failed or was incomplete. Your original message is kept. Please retry.'**
+  String get hyFailed;
+
+  /// On-device translation cancelled. Your original message is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device translation cancelled. Your original message is kept.'**
+  String get hyCancelled;
+
+  /// HY-C requires an ARM64 Android device.
+  ///
+  /// In en, this message translates to:
+  /// **'HY-C requires an ARM64 Android device.'**
+  String get hyRequired;
+
+  /// Existing model found. Its SHA-256 is checked before loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing model found. Its SHA-256 is checked before loading.'**
+  String get hyFound;
+
+  /// Model missing. Select the existing local GGUF file to use HY-C.
+  ///
+  /// In en, this message translates to:
+  /// **'Model missing. Select the existing local GGUF file to use HY-C.'**
+  String get hySelectMissing;
+
+  /// No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.
+  ///
+  /// In en, this message translates to:
+  /// **'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.'**
+  String get hyLocalOnly;
+
+  /// Checking or copying the existing model…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking or copying the existing model…'**
+  String get hyImporting;
+
+  /// Select existing GGUF file
+  ///
+  /// In en, this message translates to:
+  /// **'Select existing GGUF file'**
+  String get hySelect;
+
+  /// Confirm terminology meanings (optional)
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm terminology meanings (optional)'**
+  String get hyConfirm;
+
+  /// Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.'**
+  String get hyMeaningHelp;
+
+  /// Machine translation may contain mistakes. Check names, quantities, negation and medical information.
+  ///
+  /// In en, this message translates to:
+  /// **'Machine translation may contain mistakes. Check names, quantities, negation and medical information.'**
+  String get hyReview;
+
+  /// The file size or SHA-256 does not match the verified HY-C model.
+  ///
+  /// In en, this message translates to:
+  /// **'The file size or SHA-256 does not match the verified HY-C model.'**
+  String get hyHashError;
+
+  /// Not enough storage to copy the existing model. About 1.2 GB is required.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage to copy the existing model. About 1.2 GB is required.'**
+  String get hyStorageError;
+
+  /// A local model operation is still finishing. Please wait.
+  ///
+  /// In en, this message translates to:
+  /// **'A local model operation is still finishing. Please wait.'**
+  String get hyOperationBusy;
+
+  /// Could not import the local model. Your previous model is kept.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the local model. Your previous model is kept.'**
+  String get hyImportError;
+
+  /// Could not check the local model.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not check the local model.'**
+  String get hyCheckError;
+
+  /// Could not import the local model.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not import the local model.'**
+  String get hyImportFailed;
+
+  /// Close
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get hyClose;
+
+  /// Conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation'**
+  String get sPhaseConversation;
+
+  /// Go to Words
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Words'**
+  String get sGoWords;
+
+  /// Go to Conversation
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Conversation'**
+  String get sGoConversation;
+
+  /// Key expressions
+  ///
+  /// In en, this message translates to:
+  /// **'Key expressions'**
+  String get sKeyExpressions;
+
+  /// Situational conversations
+  ///
+  /// In en, this message translates to:
+  /// **'Situational conversations'**
+  String get sSituations;
+
+  /// From this sign: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'From this sign: {p0}'**
+  String sFromSign(String p0);
+
+  /// Study words
+  ///
+  /// In en, this message translates to:
+  /// **'Study words'**
+  String get sStudyWords;
+
+  /// Saved translations
+  ///
+  /// In en, this message translates to:
+  /// **'Saved translations'**
+  String get sSavedTranslations;
+
+  /// No saved translations yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved translations yet.'**
+  String get sSavedEmpty;
+
+  /// Save a translation to find it here.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a translation to find it here.'**
+  String get sSaveHint;
+
+  /// View saved translations
+  ///
+  /// In en, this message translates to:
+  /// **'View saved translations'**
+  String get sOpenSaved;
+
+  /// Translation source unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Translation source unknown'**
+  String get sUnknownSource;
+
+  /// Translation engine: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Translation engine: {p0}'**
+  String sEngineSource(String p0);
+
+  /// Generated on this device
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on this device'**
+  String get sDeviceSource;
+
+  /// Server translation
+  ///
+  /// In en, this message translates to:
+  /// **'Server translation'**
+  String get sRemoteSource;
+
+  /// Offline translation ready
+  ///
+  /// In en, this message translates to:
+  /// **'Offline translation ready'**
+  String get sOfflineReady;
+
+  /// Prepare translation model
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare translation model'**
+  String get sPrepareModel;
+
+  /// Select an existing GGUF file before translating.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an existing GGUF file before translating.'**
+  String get sModelNeeded;
+
+  /// Checking translation model…
+  ///
+  /// In en, this message translates to:
+  /// **'Checking translation model…'**
+  String get sModelChecking;
+
+  /// The APK does not include the model. Transfer the matching GGUF file separately.
+  ///
+  /// In en, this message translates to:
+  /// **'The APK does not include the model. Transfer the matching GGUF file separately.'**
+  String get sModelFileSeparate;
+
+  /// Original practice illustration
+  ///
+  /// In en, this message translates to:
+  /// **'Original practice illustration'**
+  String get sOriginalArt;
+
+  /// Practice sign. Korean text: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Practice sign. Korean text: {p0}'**
+  String sPracticeSignAx(String p0);
+
+  /// Pharmacist
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacist'**
+  String get sPharmacist;
+
+  /// Swap languages
+  ///
+  /// In en, this message translates to:
+  /// **'Swap languages'**
+  String get sSwapLanguages;
+
+  /// Play translation
+  ///
+  /// In en, this message translates to:
+  /// **'Play translation'**
+  String get sPlayTranslation;
+
+  /// Save phrase
+  ///
+  /// In en, this message translates to:
+  /// **'Save phrase'**
+  String get sSavePhrase;
+
+  /// Close emergency help
+  ///
+  /// In en, this message translates to:
+  /// **'Close emergency help'**
+  String get sCloseEmergency;
+
+  /// Play phrase
+  ///
+  /// In en, this message translates to:
+  /// **'Play phrase'**
+  String get sPlayPhrase;
+
+  /// SOS — emergency help
+  ///
+  /// In en, this message translates to:
+  /// **'SOS — emergency help'**
+  String get sSosAx;
+
+  /// Translate text
+  ///
+  /// In en, this message translates to:
+  /// **'Translate text'**
+  String get sTranslateText;
+
+  /// Reading complete
+  ///
+  /// In en, this message translates to:
+  /// **'Reading complete'**
+  String get sReadComplete;
+
+  /// Finish lesson
+  ///
+  /// In en, this message translates to:
+  /// **'Finish lesson'**
+  String get sFinishReading;
+
+  /// Save this lesson as read and return.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this lesson as read and return.'**
+  String get sFinishReadingHint;
+
+  /// Privacy on this device
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy on this device'**
+  String get sPrivacyCurrent;
+
+  /// Your study records and settings are stored on this device. Speech services may need a network connection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your study records and settings are stored on this device. Speech services may need a network connection.'**
+  String get sPrivacyIntro;
+
   /// Coffee
   ///
   /// In en, this message translates to:
@@ -5709,185 +6105,1235 @@ abstract class AppLocalizations {
   /// **'Yes, that is fine.'**
   String get content_dialogue_photo_reply_meaning;
 
-  /// HY-C · On device
+  /// Rice
   ///
   /// In en, this message translates to:
-  /// **'HY-C · On device'**
-  String get hyDevice;
+  /// **'Rice'**
+  String get content_vocab_rice_meaning;
 
-  /// HY-C · On-device translation
+  /// Side dish
   ///
   /// In en, this message translates to:
-  /// **'HY-C · On-device translation'**
-  String get hyTitle;
+  /// **'Side dish'**
+  String get content_vocab_side_dish_meaning;
 
-  /// Checking the existing HY-C model…
+  /// Spoon
   ///
   /// In en, this message translates to:
-  /// **'Checking the existing HY-C model…'**
-  String get hyChecking;
+  /// **'Spoon'**
+  String get content_vocab_spoon_meaning;
 
-  /// Loading HY-C on this device…
+  /// Chopsticks
   ///
   /// In en, this message translates to:
-  /// **'Loading HY-C on this device…'**
-  String get hyLoading;
+  /// **'Chopsticks'**
+  String get content_vocab_chopsticks_meaning;
 
-  /// Translating on this device with HY-C…
+  /// Table
   ///
   /// In en, this message translates to:
-  /// **'Translating on this device with HY-C…'**
-  String get hyTranslating;
+  /// **'Table'**
+  String get content_vocab_table_meaning;
 
-  /// Translation unavailable — HY-C requires the ARM64 Android app.
+  /// Serving for one person
   ///
   /// In en, this message translates to:
-  /// **'Translation unavailable — HY-C requires the ARM64 Android app.'**
-  String get hyUnsupported;
+  /// **'Serving for one person'**
+  String get content_vocab_serving_meaning;
 
-  /// HY-C supports Korean and English only.
+  /// Allergy
   ///
   /// In en, this message translates to:
-  /// **'HY-C supports Korean and English only.'**
-  String get hyLanguages;
+  /// **'Allergy'**
+  String get content_vocab_allergy_meaning;
 
-  /// HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.
+  /// To be spicy
   ///
   /// In en, this message translates to:
-  /// **'HY-C model is missing. Open HY-C model settings and select your existing local GGUF file. No download starts automatically.'**
-  String get hyMissing;
+  /// **'To be spicy'**
+  String get content_vocab_spicy_meaning;
 
-  /// This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.
+  /// Tea
   ///
   /// In en, this message translates to:
-  /// **'This model does not match the verified HY-C file. Select the existing Hy-MT2 1.8B Q4_K_M GGUF file again.'**
-  String get hyInvalid;
+  /// **'Tea'**
+  String get content_vocab_tea_meaning;
 
-  /// Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.
+  /// Latte
   ///
   /// In en, this message translates to:
-  /// **'Could not load HY-C. Close other memory-heavy apps and retry. Your original message is kept.'**
-  String get hyLoadFailed;
+  /// **'Latte'**
+  String get content_vocab_latte_meaning;
 
-  /// On-device translation timed out. Your original message is kept.
+  /// Ice
   ///
   /// In en, this message translates to:
-  /// **'On-device translation timed out. Your original message is kept.'**
-  String get hyTimeout;
+  /// **'Ice'**
+  String get content_vocab_ice_meaning;
 
-  /// HY-C is finishing the previous operation. Please wait and retry.
+  /// To be hot
   ///
   /// In en, this message translates to:
-  /// **'HY-C is finishing the previous operation. Please wait and retry.'**
-  String get hyBusy;
+  /// **'To be hot'**
+  String get content_vocab_hot_meaning;
 
-  /// Translation failed or was incomplete. Your original message is kept. Please retry.
+  /// Cup
   ///
   /// In en, this message translates to:
-  /// **'Translation failed or was incomplete. Your original message is kept. Please retry.'**
-  String get hyFailed;
+  /// **'Cup'**
+  String get content_vocab_cup_meaning;
 
-  /// On-device translation cancelled. Your original message is kept.
+  /// Size
   ///
   /// In en, this message translates to:
-  /// **'On-device translation cancelled. Your original message is kept.'**
-  String get hyCancelled;
+  /// **'Size'**
+  String get content_vocab_cup_size_meaning;
 
-  /// HY-C requires an ARM64 Android device.
+  /// Sugar
   ///
   /// In en, this message translates to:
-  /// **'HY-C requires an ARM64 Android device.'**
-  String get hyRequired;
+  /// **'Sugar'**
+  String get content_vocab_sugar_meaning;
 
-  /// Existing model found. Its SHA-256 is checked before loading.
+  /// Milk
   ///
   /// In en, this message translates to:
-  /// **'Existing model found. Its SHA-256 is checked before loading.'**
-  String get hyFound;
+  /// **'Milk'**
+  String get content_vocab_milk_meaning;
 
-  /// Model missing. Select the existing local GGUF file to use HY-C.
+  /// Straw
   ///
   /// In en, this message translates to:
-  /// **'Model missing. Select the existing local GGUF file to use HY-C.'**
-  String get hySelectMissing;
+  /// **'Straw'**
+  String get content_vocab_straw_meaning;
 
-  /// No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.
+  /// Bus
   ///
   /// In en, this message translates to:
-  /// **'No model download starts here. Model Lab has separate private storage; use an existing file from local device storage.'**
-  String get hyLocalOnly;
+  /// **'Bus'**
+  String get content_vocab_bus_meaning;
 
-  /// Checking or copying the existing model…
+  /// Station
   ///
   /// In en, this message translates to:
-  /// **'Checking or copying the existing model…'**
-  String get hyImporting;
+  /// **'Station'**
+  String get content_vocab_station_meaning;
 
-  /// Select existing GGUF file
+  /// Platform
   ///
   /// In en, this message translates to:
-  /// **'Select existing GGUF file'**
-  String get hySelect;
+  /// **'Platform'**
+  String get content_vocab_platform_meaning;
 
-  /// Confirm terminology meanings (optional)
+  /// Transfer
   ///
   /// In en, this message translates to:
-  /// **'Confirm terminology meanings (optional)'**
-  String get hyConfirm;
+  /// **'Transfer'**
+  String get content_vocab_transfer_meaning;
 
-  /// Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.
+  /// Transport card
   ///
   /// In en, this message translates to:
-  /// **'Leave unchecked when unsure. Only matching expressions with a meaning you confirm are included. No place or situation is guessed. Review these choices when the topic changes.'**
-  String get hyMeaningHelp;
+  /// **'Transport card'**
+  String get content_vocab_transport_card_meaning;
 
-  /// Machine translation may contain mistakes. Check names, quantities, negation and medical information.
+  /// Fare
   ///
   /// In en, this message translates to:
-  /// **'Machine translation may contain mistakes. Check names, quantities, negation and medical information.'**
-  String get hyReview;
+  /// **'Fare'**
+  String get content_vocab_fare_meaning;
 
-  /// The file size or SHA-256 does not match the verified HY-C model.
+  /// Destination
   ///
   /// In en, this message translates to:
-  /// **'The file size or SHA-256 does not match the verified HY-C model.'**
-  String get hyHashError;
+  /// **'Destination'**
+  String get content_vocab_destination_meaning;
 
-  /// Not enough storage to copy the existing model. About 1.2 GB is required.
+  /// Route
   ///
   /// In en, this message translates to:
-  /// **'Not enough storage to copy the existing model. About 1.2 GB is required.'**
-  String get hyStorageError;
+  /// **'Route'**
+  String get content_vocab_route_meaning;
 
-  /// A local model operation is still finishing. Please wait.
+  /// First service
   ///
   /// In en, this message translates to:
-  /// **'A local model operation is still finishing. Please wait.'**
-  String get hyOperationBusy;
+  /// **'First service'**
+  String get content_vocab_first_train_meaning;
 
-  /// Could not import the local model. Your previous model is kept.
+  /// Last service
   ///
   /// In en, this message translates to:
-  /// **'Could not import the local model. Your previous model is kept.'**
-  String get hyImportError;
+  /// **'Last service'**
+  String get content_vocab_last_train_meaning;
 
-  /// Could not check the local model.
+  /// Top-up
   ///
   /// In en, this message translates to:
-  /// **'Could not check the local model.'**
-  String get hyCheckError;
+  /// **'Top-up'**
+  String get content_vocab_top_up_meaning;
 
-  /// Could not import the local model.
+  /// Discount
   ///
   /// In en, this message translates to:
-  /// **'Could not import the local model.'**
-  String get hyImportFailed;
+  /// **'Discount'**
+  String get content_vocab_discount_meaning;
 
-  /// Close
+  /// Receipt
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get hyClose;
+  /// **'Receipt'**
+  String get content_vocab_receipt_meaning;
+
+  /// Exchange
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get content_vocab_exchange_meaning;
+
+  /// Refund
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get content_vocab_refund_meaning;
+
+  /// Cash
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get content_vocab_cash_meaning;
+
+  /// Bag
+  ///
+  /// In en, this message translates to:
+  /// **'Bag'**
+  String get content_vocab_shopping_bag_meaning;
+
+  /// Clothing size
+  ///
+  /// In en, this message translates to:
+  /// **'Clothing size'**
+  String get content_vocab_clothing_size_meaning;
+
+  /// Medicine
+  ///
+  /// In en, this message translates to:
+  /// **'Medicine'**
+  String get content_vocab_medicine_meaning;
+
+  /// Prescription
+  ///
+  /// In en, this message translates to:
+  /// **'Prescription'**
+  String get content_vocab_prescription_meaning;
+
+  /// A cold
+  ///
+  /// In en, this message translates to:
+  /// **'A cold'**
+  String get content_vocab_cold_meaning;
+
+  /// Headache
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get content_vocab_headache_meaning;
+
+  /// Pharmacist
+  ///
+  /// In en, this message translates to:
+  /// **'Pharmacist'**
+  String get content_vocab_pharmacist_meaning;
+
+  /// Hotel
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel'**
+  String get content_vocab_hotel_meaning;
+
+  /// Front desk
+  ///
+  /// In en, this message translates to:
+  /// **'Front desk'**
+  String get content_vocab_front_desk_meaning;
+
+  /// Check-in
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get content_vocab_check_in_meaning;
+
+  /// Check-out
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out'**
+  String get content_vocab_check_out_meaning;
+
+  /// Floor of a building
+  ///
+  /// In en, this message translates to:
+  /// **'Floor of a building'**
+  String get content_vocab_floor_meaning;
+
+  /// Elevator
+  ///
+  /// In en, this message translates to:
+  /// **'Elevator'**
+  String get content_vocab_elevator_meaning;
+
+  /// Towel
+  ///
+  /// In en, this message translates to:
+  /// **'Towel'**
+  String get content_vocab_towel_meaning;
+
+  /// Breakfast
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get content_vocab_breakfast_meaning;
+
+  /// Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get content_vocab_wifi_meaning;
+
+  /// Heating
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get content_vocab_heating_meaning;
+
+  /// Air conditioning
+  ///
+  /// In en, this message translates to:
+  /// **'Air conditioning'**
+  String get content_vocab_air_conditioning_meaning;
+
+  /// Password
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get content_vocab_password_meaning;
+
+  /// Left
+  ///
+  /// In en, this message translates to:
+  /// **'Left'**
+  String get content_vocab_left_meaning;
+
+  /// Right
+  ///
+  /// In en, this message translates to:
+  /// **'Right'**
+  String get content_vocab_right_meaning;
+
+  /// Straight ahead
+  ///
+  /// In en, this message translates to:
+  /// **'Straight ahead'**
+  String get content_vocab_straight_meaning;
+
+  /// Intersection
+  ///
+  /// In en, this message translates to:
+  /// **'Intersection'**
+  String get content_vocab_intersection_meaning;
+
+  /// Crosswalk
+  ///
+  /// In en, this message translates to:
+  /// **'Crosswalk'**
+  String get content_vocab_crosswalk_meaning;
+
+  /// Distance
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get content_vocab_distance_meaning;
+
+  /// Nearby
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get content_vocab_nearby_meaning;
+
+  /// Admission fee
+  ///
+  /// In en, this message translates to:
+  /// **'Admission fee'**
+  String get content_vocab_admission_meaning;
+
+  /// Opening hours
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get content_vocab_opening_hours_meaning;
+
+  /// Closed day
+  ///
+  /// In en, this message translates to:
+  /// **'Closed day'**
+  String get content_vocab_closed_day_meaning;
+
+  /// Ticket office
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket office'**
+  String get content_vocab_ticket_office_meaning;
+
+  /// Exhibition
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition'**
+  String get content_vocab_exhibition_meaning;
+
+  /// Guide
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get content_vocab_guide_meaning;
+
+  /// Taking photos
+  ///
+  /// In en, this message translates to:
+  /// **'Taking photos'**
+  String get content_vocab_take_photo_meaning;
+
+  /// Flash
+  ///
+  /// In en, this message translates to:
+  /// **'Flash'**
+  String get content_vocab_flash_meaning;
+
+  /// Viewpoint
+  ///
+  /// In en, this message translates to:
+  /// **'Viewpoint'**
+  String get content_vocab_viewpoint_meaning;
+
+  /// Park
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get content_vocab_park_meaning;
+
+  /// Bench
+  ///
+  /// In en, this message translates to:
+  /// **'Bench'**
+  String get content_vocab_bench_meaning;
+
+  /// Information desk
+  ///
+  /// In en, this message translates to:
+  /// **'Information desk'**
+  String get content_vocab_information_meaning;
+
+  /// Hospital
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get content_vocab_hospital_meaning;
+
+  /// Police
+  ///
+  /// In en, this message translates to:
+  /// **'Police'**
+  String get content_vocab_police_meaning;
+
+  /// Phone
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get content_vocab_phone_meaning;
+
+  /// Address
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get content_vocab_address_meaning;
+
+  /// Lost item
+  ///
+  /// In en, this message translates to:
+  /// **'Lost item'**
+  String get content_vocab_lost_item_meaning;
+
+  /// Information / guidance
+  ///
+  /// In en, this message translates to:
+  /// **'Information / guidance'**
+  String get content_vocab_help_desk_meaning;
+
+  /// Emergency exit
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency exit'**
+  String get content_vocab_emergency_exit_meaning;
+
+  /// Belongings / item
+  ///
+  /// In en, this message translates to:
+  /// **'Belongings / item'**
+  String get content_vocab_belongings_meaning;
+
+  /// English
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get content_vocab_english_meaning;
+
+  /// Korean
+  ///
+  /// In en, this message translates to:
+  /// **'Korean'**
+  String get content_vocab_korean_meaning;
+
+  /// Men / male
+  ///
+  /// In en, this message translates to:
+  /// **'Men / male'**
+  String get content_vocab_men_meaning;
+
+  /// Women / female
+  ///
+  /// In en, this message translates to:
+  /// **'Women / female'**
+  String get content_vocab_women_meaning;
+
+  /// Restaurant
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get content_sign_restaurant_meaning;
+
+  /// Korean snack food
+  ///
+  /// In en, this message translates to:
+  /// **'Korean snack food'**
+  String get content_sign_snack_shop_meaning;
+
+  /// Dine in
+  ///
+  /// In en, this message translates to:
+  /// **'Dine in'**
+  String get content_sign_dine_in_meaning;
+
+  /// Order here
+  ///
+  /// In en, this message translates to:
+  /// **'Order here'**
+  String get content_sign_order_meaning;
+
+  /// Self-service
+  ///
+  /// In en, this message translates to:
+  /// **'Self-service'**
+  String get content_sign_self_service_meaning;
+
+  /// Cafe
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get content_sign_cafe_meaning;
+
+  /// Order counter
+  ///
+  /// In en, this message translates to:
+  /// **'Order counter'**
+  String get content_sign_order_counter_meaning;
+
+  /// Pick-up counter
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-up counter'**
+  String get content_sign_pickup_meaning;
+
+  /// Decaffeinated
+  ///
+  /// In en, this message translates to:
+  /// **'Decaffeinated'**
+  String get content_sign_decaf_meaning;
+
+  /// Takeout
+  ///
+  /// In en, this message translates to:
+  /// **'Takeout'**
+  String get content_sign_takeout_meaning;
+
+  /// Subway
+  ///
+  /// In en, this message translates to:
+  /// **'Subway'**
+  String get content_sign_subway_meaning;
+
+  /// Bus stop
+  ///
+  /// In en, this message translates to:
+  /// **'Bus stop'**
+  String get content_sign_bus_stop_meaning;
+
+  /// Platform
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get content_sign_platform_meaning;
+
+  /// Transfer
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get content_sign_transfer_meaning;
+
+  /// Ticket office
+  ///
+  /// In en, this message translates to:
+  /// **'Ticket office'**
+  String get content_sign_ticket_office_meaning;
+
+  /// Transport card top-up
+  ///
+  /// In en, this message translates to:
+  /// **'Transport card top-up'**
+  String get content_sign_card_top_up_meaning;
+
+  /// Taxi stand
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi stand'**
+  String get content_sign_taxi_stand_meaning;
+
+  /// Boarding area
+  ///
+  /// In en, this message translates to:
+  /// **'Boarding area'**
+  String get content_sign_boarding_meaning;
+
+  /// Discount
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get content_sign_discount_meaning;
+
+  /// Checkout counter
+  ///
+  /// In en, this message translates to:
+  /// **'Checkout counter'**
+  String get content_sign_cashier_meaning;
+
+  /// Exchange
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange'**
+  String get content_sign_exchange_meaning;
+
+  /// Refund
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get content_sign_refund_meaning;
+
+  /// Tax-free
+  ///
+  /// In en, this message translates to:
+  /// **'Tax-free'**
+  String get content_sign_tax_free_meaning;
+
+  /// Card payment
+  ///
+  /// In en, this message translates to:
+  /// **'Card payment'**
+  String get content_sign_card_payment_meaning;
+
+  /// Hotel
+  ///
+  /// In en, this message translates to:
+  /// **'Hotel'**
+  String get content_sign_hotel_meaning;
+
+  /// Front desk
+  ///
+  /// In en, this message translates to:
+  /// **'Front desk'**
+  String get content_sign_front_desk_meaning;
+
+  /// Check-in
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get content_sign_check_in_meaning;
+
+  /// Check-out
+  ///
+  /// In en, this message translates to:
+  /// **'Check-out'**
+  String get content_sign_check_out_meaning;
+
+  /// Guest room
+  ///
+  /// In en, this message translates to:
+  /// **'Guest room'**
+  String get content_sign_guest_room_meaning;
+
+  /// Breakfast
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get content_sign_breakfast_meaning;
+
+  /// Elevator
+  ///
+  /// In en, this message translates to:
+  /// **'Elevator'**
+  String get content_sign_elevator_meaning;
+
+  /// Emergency stairs
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency stairs'**
+  String get content_sign_emergency_stairs_meaning;
+
+  /// Wi-Fi
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi'**
+  String get content_sign_wifi_meaning;
+
+  /// Non-smoking room
+  ///
+  /// In en, this message translates to:
+  /// **'Non-smoking room'**
+  String get content_sign_non_smoking_room_meaning;
+
+  /// Entrance
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance'**
+  String get content_sign_entrance_meaning;
+
+  /// Information
+  ///
+  /// In en, this message translates to:
+  /// **'Information'**
+  String get content_sign_information_meaning;
+
+  /// Crosswalk
+  ///
+  /// In en, this message translates to:
+  /// **'Crosswalk'**
+  String get content_sign_crosswalk_meaning;
+
+  /// Underpass
+  ///
+  /// In en, this message translates to:
+  /// **'Underpass'**
+  String get content_sign_underpass_meaning;
+
+  /// This way
+  ///
+  /// In en, this message translates to:
+  /// **'This way'**
+  String get content_sign_this_way_meaning;
+
+  /// Under construction
+  ///
+  /// In en, this message translates to:
+  /// **'Under construction'**
+  String get content_sign_construction_meaning;
+
+  /// Tourist information
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist information'**
+  String get content_sign_tourist_information_meaning;
+
+  /// Museum
+  ///
+  /// In en, this message translates to:
+  /// **'Museum'**
+  String get content_sign_museum_meaning;
+
+  /// Admission ticket
+  ///
+  /// In en, this message translates to:
+  /// **'Admission ticket'**
+  String get content_sign_admission_ticket_meaning;
+
+  /// Opening hours
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get content_sign_opening_hours_meaning;
+
+  /// Closed today
+  ///
+  /// In en, this message translates to:
+  /// **'Closed today'**
+  String get content_sign_closed_meaning;
+
+  /// Photography allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Photography allowed'**
+  String get content_sign_photos_allowed_meaning;
+
+  /// No photography
+  ///
+  /// In en, this message translates to:
+  /// **'No photography'**
+  String get content_sign_no_photos_meaning;
+
+  /// Exhibition room
+  ///
+  /// In en, this message translates to:
+  /// **'Exhibition room'**
+  String get content_sign_exhibition_meaning;
+
+  /// Park
+  ///
+  /// In en, this message translates to:
+  /// **'Park'**
+  String get content_sign_park_meaning;
+
+  /// Restroom
+  ///
+  /// In en, this message translates to:
+  /// **'Restroom'**
+  String get content_sign_restroom_meaning;
+
+  /// Men
+  ///
+  /// In en, this message translates to:
+  /// **'Men'**
+  String get content_sign_men_meaning;
+
+  /// Women
+  ///
+  /// In en, this message translates to:
+  /// **'Women'**
+  String get content_sign_women_meaning;
+
+  /// Occupied
+  ///
+  /// In en, this message translates to:
+  /// **'Occupied'**
+  String get content_sign_occupied_meaning;
+
+  /// Lost property office
+  ///
+  /// In en, this message translates to:
+  /// **'Lost property office'**
+  String get content_sign_lost_property_meaning;
+
+  /// Police station
+  ///
+  /// In en, this message translates to:
+  /// **'Police station'**
+  String get content_sign_police_station_meaning;
+
+  /// Hospital
+  ///
+  /// In en, this message translates to:
+  /// **'Hospital'**
+  String get content_sign_hospital_meaning;
+
+  /// Emergency exit
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency exit'**
+  String get content_sign_emergency_exit_meaning;
+
+  /// No smoking
+  ///
+  /// In en, this message translates to:
+  /// **'No smoking'**
+  String get content_sign_no_smoking_meaning;
+
+  /// A table for two
+  ///
+  /// In en, this message translates to:
+  /// **'A table for two'**
+  String get content_dialogue_restaurant_dine_in_title;
+
+  /// Is there a table for two?
+  ///
+  /// In en, this message translates to:
+  /// **'Is there a table for two?'**
+  String get content_dialogue_restaurant_dine_in_line_1_meaning;
+
+  /// Yes, please sit at this table.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, please sit at this table.'**
+  String get content_dialogue_restaurant_dine_in_line_2_meaning;
+
+  /// Two bowls of rice, please.
+  ///
+  /// In en, this message translates to:
+  /// **'Two bowls of rice, please.'**
+  String get content_dialogue_restaurant_dine_in_line_3_meaning;
+
+  /// Checking ingredients
+  ///
+  /// In en, this message translates to:
+  /// **'Checking ingredients'**
+  String get content_dialogue_restaurant_allergy_title;
+
+  /// I have a peanut allergy. Does this dish contain peanuts?
+  ///
+  /// In en, this message translates to:
+  /// **'I have a peanut allergy. Does this dish contain peanuts?'**
+  String get content_dialogue_restaurant_allergy_line_1_meaning;
+
+  /// I will check with the kitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'I will check with the kitchen.'**
+  String get content_dialogue_restaurant_allergy_line_2_meaning;
+
+  /// Thank you. Could you make it not spicy?
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Could you make it not spicy?'**
+  String get content_dialogue_restaurant_allergy_line_3_meaning;
+
+  /// Ordering an iced latte
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering an iced latte'**
+  String get content_dialogue_cafe_iced_latte_title;
+
+  /// One iced latte, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One iced latte, please.'**
+  String get content_dialogue_cafe_iced_latte_line_1_meaning;
+
+  /// What size would you like?
+  ///
+  /// In en, this message translates to:
+  /// **'What size would you like?'**
+  String get content_dialogue_cafe_iced_latte_line_2_meaning;
+
+  /// A small one. Just a little ice, please.
+  ///
+  /// In en, this message translates to:
+  /// **'A small one. Just a little ice, please.'**
+  String get content_dialogue_cafe_iced_latte_line_3_meaning;
+
+  /// Milk and sugar
+  ///
+  /// In en, this message translates to:
+  /// **'Milk and sugar'**
+  String get content_dialogue_cafe_milk_title;
+
+  /// Could I have the milk separately?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I have the milk separately?'**
+  String get content_dialogue_cafe_milk_line_1_meaning;
+
+  /// Yes. Would you also like sugar?
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Would you also like sugar?'**
+  String get content_dialogue_cafe_milk_line_2_meaning;
+
+  /// No, thank you. To go, please.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thank you. To go, please.'**
+  String get content_dialogue_cafe_milk_line_3_meaning;
+
+  /// Topping up a transport card
+  ///
+  /// In en, this message translates to:
+  /// **'Topping up a transport card'**
+  String get content_dialogue_transport_top_up_title;
+
+  /// I would like to top up my transport card.
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to top up my transport card.'**
+  String get content_dialogue_transport_top_up_line_1_meaning;
+
+  /// How much would you like to add?
+  ///
+  /// In en, this message translates to:
+  /// **'How much would you like to add?'**
+  String get content_dialogue_transport_top_up_line_2_meaning;
+
+  /// Please add ten thousand won.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add ten thousand won.'**
+  String get content_dialogue_transport_top_up_line_3_meaning;
+
+  /// Finding a transfer platform
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a transfer platform'**
+  String get content_dialogue_transport_transfer_title;
+
+  /// Where should I go to transfer to Line 2?
+  ///
+  /// In en, this message translates to:
+  /// **'Where should I go to transfer to Line 2?'**
+  String get content_dialogue_transport_transfer_line_1_meaning;
+
+  /// Please follow the transfer signs.
+  ///
+  /// In en, this message translates to:
+  /// **'Please follow the transfer signs.'**
+  String get content_dialogue_transport_transfer_line_2_meaning;
+
+  /// Thank you. Is the platform downstairs?
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Is the platform downstairs?'**
+  String get content_dialogue_transport_transfer_line_3_meaning;
+
+  /// Exchanging a size
+  ///
+  /// In en, this message translates to:
+  /// **'Exchanging a size'**
+  String get content_dialogue_shopping_exchange_title;
+
+  /// Can I exchange this for another size?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I exchange this for another size?'**
+  String get content_dialogue_shopping_exchange_line_1_meaning;
+
+  /// Could you show me the receipt?
+  ///
+  /// In en, this message translates to:
+  /// **'Could you show me the receipt?'**
+  String get content_dialogue_shopping_exchange_line_2_meaning;
+
+  /// Yes, here it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, here it is.'**
+  String get content_dialogue_shopping_exchange_line_3_meaning;
+
+  /// At a pharmacy
+  ///
+  /// In en, this message translates to:
+  /// **'At a pharmacy'**
+  String get content_dialogue_shopping_pharmacy_title;
+
+  /// Do you have medicine for a cold?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have medicine for a cold?'**
+  String get content_dialogue_shopping_pharmacy_line_1_meaning;
+
+  /// What symptoms do you have?
+  ///
+  /// In en, this message translates to:
+  /// **'What symptoms do you have?'**
+  String get content_dialogue_shopping_pharmacy_line_2_meaning;
+
+  /// I have a cough and a headache.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a cough and a headache.'**
+  String get content_dialogue_shopping_pharmacy_line_3_meaning;
+
+  /// Checking in at the front desk
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in at the front desk'**
+  String get content_dialogue_stay_check_in_title;
+
+  /// I would like to check in. I have a reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to check in. I have a reservation.'**
+  String get content_dialogue_stay_check_in_line_1_meaning;
+
+  /// Please tell me the name on the reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please tell me the name on the reservation.'**
+  String get content_dialogue_stay_check_in_line_2_meaning;
+
+  /// It is Kim Minsu. What floor is the room on?
+  ///
+  /// In en, this message translates to:
+  /// **'It is Kim Minsu. What floor is the room on?'**
+  String get content_dialogue_stay_check_in_line_3_meaning;
+
+  /// Asking for room essentials
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for room essentials'**
+  String get content_dialogue_stay_wifi_towels_title;
+
+  /// Could I have one more towel?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I have one more towel?'**
+  String get content_dialogue_stay_wifi_towels_line_1_meaning;
+
+  /// Yes, I will bring one to you.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, I will bring one to you.'**
+  String get content_dialogue_stay_wifi_towels_line_2_meaning;
+
+  /// Thank you. Please also tell me the Wi-Fi password.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Please also tell me the Wi-Fi password.'**
+  String get content_dialogue_stay_wifi_towels_line_3_meaning;
+
+  /// Finding the crosswalk
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the crosswalk'**
+  String get content_dialogue_directions_crosswalk_title;
+
+  /// I would like to cross the road. Where is the crosswalk?
+  ///
+  /// In en, this message translates to:
+  /// **'I would like to cross the road. Where is the crosswalk?'**
+  String get content_dialogue_directions_crosswalk_line_1_meaning;
+
+  /// Turn left at the intersection ahead.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn left at the intersection ahead.'**
+  String get content_dialogue_directions_crosswalk_line_2_meaning;
+
+  /// Over there? Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'Over there? Thank you.'**
+  String get content_dialogue_directions_crosswalk_line_3_meaning;
+
+  /// Walking around construction
+  ///
+  /// In en, this message translates to:
+  /// **'Walking around construction'**
+  String get content_dialogue_directions_construction_title;
+
+  /// There is construction. Can I use this path?
+  ///
+  /// In en, this message translates to:
+  /// **'There is construction. Can I use this path?'**
+  String get content_dialogue_directions_construction_line_1_meaning;
+
+  /// Please go around using the path on the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Please go around using the path on the right.'**
+  String get content_dialogue_directions_construction_line_2_meaning;
+
+  /// Should I go straight after that?
+  ///
+  /// In en, this message translates to:
+  /// **'Should I go straight after that?'**
+  String get content_dialogue_directions_construction_line_3_meaning;
+
+  /// Buying museum tickets
+  ///
+  /// In en, this message translates to:
+  /// **'Buying museum tickets'**
+  String get content_dialogue_sightseeing_tickets_title;
+
+  /// Two tickets, please. How much is admission?
+  ///
+  /// In en, this message translates to:
+  /// **'Two tickets, please. How much is admission?'**
+  String get content_dialogue_sightseeing_tickets_line_1_meaning;
+
+  /// It is ten thousand won per adult.
+  ///
+  /// In en, this message translates to:
+  /// **'It is ten thousand won per adult.'**
+  String get content_dialogue_sightseeing_tickets_line_2_meaning;
+
+  /// Until what time are you open?
+  ///
+  /// In en, this message translates to:
+  /// **'Until what time are you open?'**
+  String get content_dialogue_sightseeing_tickets_line_3_meaning;
+
+  /// Asking about photography
+  ///
+  /// In en, this message translates to:
+  /// **'Asking about photography'**
+  String get content_dialogue_sightseeing_photos_title;
+
+  /// May I take photos in this exhibition room?
+  ///
+  /// In en, this message translates to:
+  /// **'May I take photos in this exhibition room?'**
+  String get content_dialogue_sightseeing_photos_line_1_meaning;
+
+  /// Yes, but please do not use flash.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, but please do not use flash.'**
+  String get content_dialogue_sightseeing_photos_line_2_meaning;
+
+  /// Understood. Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'Understood. Thank you.'**
+  String get content_dialogue_sightseeing_photos_line_3_meaning;
+
+  /// A lost phone
+  ///
+  /// In en, this message translates to:
+  /// **'A lost phone'**
+  String get content_dialogue_everyday_lost_phone_title;
+
+  /// I lost my phone. Where is the lost property office?
+  ///
+  /// In en, this message translates to:
+  /// **'I lost my phone. Where is the lost property office?'**
+  String get content_dialogue_everyday_lost_phone_line_1_meaning;
+
+  /// Please ask at the information desk.
+  ///
+  /// In en, this message translates to:
+  /// **'Please ask at the information desk.'**
+  String get content_dialogue_everyday_lost_phone_line_2_meaning;
+
+  /// Could you explain in English?
+  ///
+  /// In en, this message translates to:
+  /// **'Could you explain in English?'**
+  String get content_dialogue_everyday_lost_phone_line_3_meaning;
+
+  /// Finding an available restroom
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an available restroom'**
+  String get content_dialogue_everyday_restroom_title;
+
+  /// Excuse me. May I use the restroom?
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse me. May I use the restroom?'**
+  String get content_dialogue_everyday_restroom_line_1_meaning;
+
+  /// It is occupied now. Please wait a moment.
+  ///
+  /// In en, this message translates to:
+  /// **'It is occupied now. Please wait a moment.'**
+  String get content_dialogue_everyday_restroom_line_2_meaning;
+
+  /// All right. Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'All right. Thank you.'**
+  String get content_dialogue_everyday_restroom_line_3_meaning;
 }
 
 class _AppLocalizationsDelegate

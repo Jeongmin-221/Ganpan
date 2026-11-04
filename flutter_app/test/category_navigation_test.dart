@@ -1,3 +1,6 @@
+import 'package:ganpan/reference/reference_widgets.dart';
+import 'package:ganpan/reference/reference_lesson.dart';
+import 'package:ganpan/reference/reference_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -14,7 +17,6 @@ import 'package:ganpan/screens/category_pages.dart';
 import 'package:ganpan/theme/app_theme.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
-import 'package:ganpan/screens/category_explorers.dart';
 
 import 'support/travel_navigation.dart';
 
@@ -48,14 +50,13 @@ void main() {
   }
 
   Future<void> tap(WidgetTester t, Finder target) async {
-    await t.ensureVisible(target);
+    await revealCurrent(t, target);
     await t.pumpAndSettle();
     await t.tap(target);
     await t.pumpAndSettle();
   }
 
-  Future<void> tab(WidgetTester t, int index) =>
-      tap(t, find.byType(NavigationDestination).at(index));
+  Future<void> tab(WidgetTester t, int index) => tap(t, mainTab(index));
   Future<void> back(WidgetTester t) async {
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
@@ -70,36 +71,51 @@ void main() {
     'five tab order and shared categories agree with the same source',
     (t) async {
       await root(t);
-      final nav = t.widget<NavigationBar>(find.byType(NavigationBar));
-      expect(nav.selectedIndex, 2);
-      expect(
-        nav.destinations.cast<NavigationDestination>().map((d) => d.label),
-        ['Learn', 'Vocabulary', 'Home', 'Signs', 'Settings'],
-      );
-      for (final entry in [(0, 'learn'), (1, 'vocabulary'), (3, 'signs')]) {
+      expect(selectedMainTab(t), 2);
+      expect(mainTabLabels(t), ['Learn', 'Words', 'Home', 'Signs', 'Settings']);
+      for (final entry in [
+        (0, 'learn'),
+        (1, 'vocabulary'),
+        (3, 'sign-filter'),
+      ]) {
         await tab(t, entry.$1);
         if (entry.$1 == 0) {
           expect(
-            t
-                .widget<LearningCarousel>(find.byType(LearningCarousel))
-                .catalog
-                .categories
-                .map((category) => category.id),
+            travelCatalog.categories.map((category) => category.id),
             travelCategories.map((category) => category.id),
+          );
+        }
+        if (entry.$1 == 1) {
+          await tap(
+            t,
+            find.byKey(const ValueKey('vocabulary-category-restaurant')),
           );
         }
         for (final category
             in entry.$1 == 0 ? <TravelCategory>[] : travelCategories) {
+          await revealCurrent(
+            t,
+            find.byKey(
+              ValueKey(
+                entry.$1 == 3
+                    ? 'sign-filter-${category.id}'
+                    : 'vocabulary-category-${category.id}',
+              ),
+            ),
+          );
           expect(
-            find.byKey(ValueKey('${entry.$2}-category-${category.id}')),
+            find.byKey(
+              ValueKey(
+                entry.$1 == 3
+                    ? 'sign-filter-${category.id}'
+                    : 'vocabulary-category-${category.id}',
+              ),
+            ),
             findsOneWidget,
           );
         }
         await back(t);
-        expect(
-          t.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-          2,
-        );
+        expect(selectedMainTab(t), 2);
       }
     },
   );
@@ -120,19 +136,16 @@ void main() {
       expect(find.byKey(const ValueKey('browse-coffee')), findsOneWidget);
       expect(find.byKey(const ValueKey('browse-gimbap')), findsNothing);
       await tap(t, find.byKey(const ValueKey('browse-coffee')));
-      expect(find.text('keopi'), findsOneWidget);
-      await tap(
-        t,
-        find.widgetWithText(OutlinedButton, 'Listen in Korean').first,
-      );
+      expect(find.text('keopi'), findsWidgets);
+      await tap(t, find.widgetWithText(RButton, 'Listen').first);
       expect(
         calls.any((c) => c.method == 'speak' && c.arguments == '커피'),
         isTrue,
       );
-      await tap(t, find.widgetWithText(FilledButton, 'Mark as learned'));
-      expect(TravelStore(store.prefs).state('coffee')['learned'], isTrue);
-      expect(store.prefs.getString(LearningStore.key), original);
-      await back(t);
+      await tap(t, find.widgetWithText(RButton, 'I know'));
+      expect(store.isLearned('coffee'), isTrue);
+      expect(store.marks['sign:coffee'], 'known');
+      expect(store.prefs.getString(LearningStore.currentKey), isNot(original));
       expect(
         t.widget<EditableText>(find.byType(EditableText)).controller.text,
         'coffee',
@@ -140,43 +153,43 @@ void main() {
       await back(t);
       await tab(t, 1);
       expect(
-        find.byKey(const ValueKey('vocabulary-category-cafe')),
-        findsOneWidget,
+        t.widget<EditableText>(find.byType(EditableText)).controller.text,
+        'coffee',
       );
     },
   );
 
   testWidgets(
-    'sign detail goes to exact sign in step 2 and Back restores detail and list',
+    'sign detail goes to exact sign in step 1 and Back restores detail and list',
     (t) async {
       await root(t);
       await tab(t, 3);
-      await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+      await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
       await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
-      expect(find.byType(SignDetailPage), findsOneWidget);
-      await tap(t, find.widgetWithText(OutlinedButton, 'Listen in Korean'));
+      expect(find.byType(ReferenceSignDetail), findsOneWidget);
+      await tap(t, find.byKey(const ValueKey('sign-detail-audio')));
       expect(
         calls.any((c) => c.method == 'speak' && c.arguments == '포장'),
         isTrue,
       );
       await tap(t, find.byKey(const ValueKey('learn-this-sign')));
-      final lesson = t.widget<CategoryLessonPage>(
-        find.byType(CategoryLessonPage),
-      );
-      expect(lesson.categoryId, 'cafe');
+      final lesson = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
+      expect(lesson.category.id, 'cafe');
       expect(lesson.initialSignId, 'sign:takeaway');
       expect(
         t
-            .widget<ChoiceChip>(find.byKey(const ValueKey('lesson-step-1')))
-            .selected,
+            .getSemantics(find.byKey(const ValueKey('lesson-step-0')))
+            .flagsCollection
+            .isSelected
+            .toBoolOrNull(),
         isTrue,
       );
       final position = t.getTopLeft(find.text('포장').last).dy;
       expect(position, greaterThan(0));
       expect(position, lessThan(t.view.physicalSize.height));
-      expect(find.byType(NavigationBar), findsOneWidget);
+      expect(mainTab(2), findsNothing);
       await back(t);
-      expect(find.byType(SignDetailPage), findsOneWidget);
+      expect(find.byType(ReferenceSignDetail), findsOneWidget);
       await back(t);
       expect(
         find.byKey(const ValueKey('browse-sign:takeaway')),
@@ -184,7 +197,7 @@ void main() {
       );
       await back(t);
       await tab(t, 3);
-      expect(find.byKey(const ValueKey('signs-category-cafe')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sign-filter-cafe')), findsOneWidget);
     },
   );
 
@@ -194,24 +207,32 @@ void main() {
       await root(t);
       await tab(t, 0);
       await chooseLearningCategory(t, 'stay');
-      expect(find.text('예약'), findsOneWidget);
+      expect(find.text('호텔'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('lesson-step-1')));
-      expect(find.textContaining('No sign images'), findsOneWidget);
+      expect(
+        find.text(
+          travelCatalog
+              .relatedWordsForSign(travelCatalog.signsFor('stay').first.id)
+              .first
+              .ko,
+        ),
+        findsOneWidget,
+      );
       await tap(t, find.byKey(const ValueKey('lesson-step-2')));
       expect(find.text('예약했어요.'), findsOneWidget);
-      await tap(t, find.byKey(const ValueKey('lesson-step-3')));
+      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
       expect(find.text('예약하셨어요?'), findsOneWidget);
-      expect(find.text('Traveler'), findsOneWidget);
+      expect(find.text('Traveler'), findsWidgets);
       await tap(
         t,
-        find.widgetWithText(OutlinedButton, 'Listen in Korean').first,
+        find.byKey(const ValueKey('dialogue-line-dialogue:stay:prompt')),
       );
       expect(
         calls.any((c) => c.method == 'speak' && c.arguments == '예약하셨어요?'),
         isTrue,
       );
       await tap(t, find.byKey(const ValueKey('lesson-step-0')));
-      expect(find.text('예약'), findsOneWidget);
+      expect(find.text('호텔'), findsOneWidget);
     },
   );
 
@@ -231,9 +252,18 @@ void main() {
           catalog: empty,
         ),
       );
-      for (var i = 0; i < 4; i++) {
+      for (var i = 0; i < 3; i++) {
         await tap(t, find.byKey(ValueKey('lesson-step-$i')));
-        expect(find.text('Nothing here yet'), findsOneWidget);
+        expect(
+          find.text(
+            i == 0
+                ? 'No signs in this topic yet.'
+                : i == 1
+                ? 'No words in this topic yet.'
+                : 'Nothing here yet',
+          ),
+          findsOneWidget,
+        );
         expect(t.takeException(), isNull);
       }
       await page(
@@ -255,7 +285,7 @@ void main() {
         t,
         CategoryLessonPage(categoryId: 'bad', store: store, voice: voice),
       );
-      expect(find.text('This category could not be found.'), findsOneWidget);
+      expect(find.text('No topic available.'), findsOneWidget);
       for (final image in [null, 'assets/missing.jpg']) {
         await page(
           t,
@@ -307,9 +337,10 @@ void main() {
     available = false;
     await root(t);
     await tab(t, 3);
-    await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+    await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
     await tap(t, find.byKey(const ValueKey('browse-sign:coffee')));
-    await tap(t, find.widgetWithText(OutlinedButton, 'Listen in Korean'));
+    await tap(t, find.byKey(const ValueKey('sign-detail-audio')));
+    await revealCurrent(t, find.textContaining('Korean voice is unavailable'));
     expect(find.textContaining('Korean voice is unavailable'), findsOneWidget);
     expect(calls.where((c) => c.method == 'speak'), isEmpty);
   });
@@ -330,17 +361,19 @@ void main() {
         await root(t);
         await tab(t, 0);
         await chooseLearningCategory(t, 'stay');
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < 3; i++) {
           await tap(t, find.byKey(ValueKey('lesson-step-$i')));
           expect(t.takeException(), isNull, reason: 'step $i');
         }
         await back(t);
         await tab(t, 3);
-        await tap(t, find.byKey(const ValueKey('signs-category-cafe')));
+        await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
         await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
         expect(t.takeException(), isNull, reason: 'sign detail');
         await tap(t, find.byKey(const ValueKey('learn-this-sign')));
         expect(t.takeException(), isNull, reason: 'sign lesson');
+        await back(t);
+        await back(t);
         await tab(t, 1);
         await tap(t, find.byKey(const ValueKey('vocabulary-category-stay')));
         await tap(t, find.byKey(const ValueKey('browse-reservation')));

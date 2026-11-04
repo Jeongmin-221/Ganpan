@@ -314,6 +314,7 @@ class ReferenceSettings extends StatelessWidget {
                           Expanded(
                             child: RButton(
                               label: option.$2,
+                              selected: (speed - option.$1).abs() < .01,
                               height: 40,
                               radius: 9,
                               padding: EdgeInsets.zero,
@@ -348,7 +349,8 @@ class ReferenceSettings extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Rt('Volume'),
+                      const Expanded(child: Rt('Volume')),
+                      const SizedBox(width: 8),
                       Rt(
                         '${(volume * 100).round()}%',
                         raw: true,

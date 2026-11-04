@@ -21,6 +21,7 @@ class ReferenceLesson extends StatefulWidget {
   final int initialStep;
   final String? initialSignId;
   final double initialOffset;
+  final TravelCatalog? catalog;
   const ReferenceLesson({
     super.key,
     required this.category,
@@ -30,23 +31,38 @@ class ReferenceLesson extends StatefulWidget {
     this.initialStep = 0,
     this.initialSignId,
     this.initialOffset = 0,
+    this.catalog,
   });
   @override
   State<ReferenceLesson> createState() => _ReferenceLessonState();
 }
 
 class _ReferenceLessonState extends State<ReferenceLesson> {
-  late int step = widget.initialStep.clamp(0, 3);
+  late int step = widget.initialStep.clamp(0, 2);
   late final book = TravelStore(widget.store.prefs, legacy: widget.store);
   final scroll = ScrollController();
   int item = 0;
   bool marking = false;
   String get id => widget.category.id;
-  List<Word> get wordList => travelCatalog.wordsFor(id);
-  List<Word> get signList => travelCatalog.signsFor(id);
-  String get nextStepLabel => step == 3
-      ? 'Finish lesson'
-      : ['Go to Signs', 'Go to Sentences', 'Go to Dialogue'][step];
+  TravelCatalog get data => widget.catalog ?? travelCatalog;
+  String conversationSection = 'expressions';
+  String? sourceSignId;
+  List<Word> get wordList {
+    final all = data.wordsFor(id);
+    if (sourceSignId == null) return all;
+    final related = data
+        .relatedWordsForSign(sourceSignId!)
+        .where((word) => data.contains(id, word.id))
+        .toList();
+    return [
+      ...related,
+      ...all.where((word) => !related.any((r) => r.id == word.id)),
+    ];
+  }
+
+  List<Word> get signList => data.signsFor(id);
+  String get nextStepLabel =>
+      step == 2 ? 'Finish lesson' : ['Go to Words', 'Go to Conversation'][step];
 
   Widget itemForward(String label, VoidCallback onTap, {Key? key}) => SizedBox(
     width: 88,
@@ -75,7 +91,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     String label,
     VoidCallback onTap, {
     bool outlined = false,
+    Key? key,
   }) => RButton(
+    key: key,
     label: label,
     onTap: onTap,
     height: 64,
@@ -103,14 +121,19 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
   void initState() {
     super.initState();
     final saved = widget.reading.value;
-    if (saved?.categoryId == id && saved?.step == step) item = saved!.item;
+    if (saved?.categoryId == id && saved?.step == step) {
+      item = saved!.item;
+      conversationSection = saved.conversationSection;
+      sourceSignId = saved.sourceSignId;
+    }
     if (widget.initialSignId != null) {
-      step = 1;
+      step = 0;
       item = signList.indexWhere((w) => w.id == widget.initialSignId);
+      sourceSignId = widget.initialSignId;
     }
     item = item.clamp(
       0,
-      ((step == 1 ? signList : wordList).length - 1).clamp(0, 999),
+      ((step == 0 ? signList : wordList).length - 1).clamp(0, 999),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
@@ -130,9 +153,11 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
           id,
           step,
           item: item,
-          signId: step == 1 && signList.isNotEmpty
+          signId: step == 0 && signList.isNotEmpty
               ? signList[item.clamp(0, signList.length - 1)].id
               : null,
+          sourceSignId: sourceSignId,
+          conversationSection: conversationSection,
           offset: scroll.hasClients
               ? scroll.offset.clamp(0, double.infinity)
               : 0,
@@ -143,20 +168,33 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
 
   void changeStep(int next) {
     widget.voice.stop();
+    if (step == 0 && next == 1 && signList.isNotEmpty) {
+      sourceSignId = signList[item.clamp(0, signList.length - 1)].id;
+    }
     setState(() {
-      step = next.clamp(0, 3);
+      step = next.clamp(0, 2);
       item = 0;
     });
     if (scroll.hasClients) scroll.jumpTo(0);
+    resetScrollAfterLayout();
     remember();
+  }
+
+  void resetScrollAfterLayout() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !scroll.hasClients) return;
+      scroll.jumpTo(0);
+      remember();
+    });
   }
 
   void changeItem(int next) {
     widget.voice.stop();
-    final list = step == 1 ? signList : wordList;
+    final list = step == 0 ? signList : wordList;
     if (next < 0 || next >= list.length) return;
     setState(() => item = next);
     if (scroll.hasClients) scroll.jumpTo(0);
+    resetScrollAfterLayout();
     remember();
   }
 
@@ -177,10 +215,12 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     }
     if (!mounted) return;
     marking = false;
-    final list = step == 1 ? signList : wordList;
+    final list = step == 0 ? signList : wordList;
     if (item + 1 < list.length) {
       changeItem(item + 1);
     } else {
+      if (!await widget.reading.completePhase(id, step)) return;
+      if (!mounted) return;
       changeStep(step + 1);
     }
   }
@@ -221,14 +261,20 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
             Expanded(
               child: RButton(
                 key: const ValueKey('lesson-next-step'),
-                label: step == 3
-                    ? uiKey(context, 'rFinishLessonHint')
+                label: step == 2
+                    ? uiKey(context, 'sFinishReadingHint')
                     : rLabel(context, nextStepLabel),
                 rawLabel: true,
                 height: 56,
                 radius: 16,
-                onTap: () {
-                  if (step == 3) {
+                onTap: () async {
+                  final saved = await widget.reading.completePhase(id, step);
+                  if (!context.mounted) return;
+                  if (!saved) {
+                    setState(() {});
+                    return;
+                  }
+                  if (step == 2) {
                     remember();
                     Navigator.pop(context);
                   } else {
@@ -239,7 +285,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Ri(
-                      step == 3 ? 'flag' : R.stepIcons[step + 1],
+                      step == 2 ? 'flag' : R.stepIcons[step + 1],
                       size: 22,
                       color: Colors.white,
                     ),
@@ -273,7 +319,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               ),
               child: Row(
                 children: [
-                  for (var i = 0; i < 4; i++) ...[
+                  for (var i = 0; i < 3; i++) ...[
                     if (i > 0) const SizedBox(width: 6),
                     Expanded(
                       child: RButton(
@@ -283,11 +329,34 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                         selected: i == step,
                         onTap: () => changeStep(i),
                         height: 48,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 4,
+                          vertical: 6,
+                        ),
                         radius: 12,
                         color: i == step ? Colors.white : Colors.transparent,
-                        child: Ri(
-                          R.stepIcons[i],
-                          color: i == step ? R.blue : R.muted,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            if (MediaQuery.textScalerOf(context).scale(1) <=
+                                1.35) ...[
+                              Ri(
+                                R.stepIcons[i],
+                                size: 18,
+                                color: i == step ? R.blue : R.muted,
+                              ),
+                              const SizedBox(width: 4),
+                            ],
+                            Flexible(
+                              child: Rt(
+                                rStepLabel(context, i),
+                                raw: true,
+                                size: 12,
+                                align: TextAlign.center,
+                                color: i == step ? R.blue : R.muted,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
@@ -306,10 +375,44 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                 controller: scroll,
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
                 children: [
-                  if (step == 0) ..._words(context),
-                  if (step == 1) ..._signs(context),
-                  if (step == 2) ..._sentences(context),
-                  if (step == 3) ..._dialogues(context),
+                  if (step == 0) ..._signs(context),
+                  if (step == 1) ..._words(context),
+                  if (step == 2) ...[
+                    Row(
+                      children: [
+                        for (final option in [
+                          ('expressions', 'Key expressions'),
+                          ('dialogues', 'Situational conversations'),
+                        ])
+                          Expanded(
+                            child: RButton(
+                              key: ValueKey('conversation-${option.$1}'),
+                              selected: conversationSection == option.$1,
+                              color: conversationSection == option.$1
+                                  ? R.soft
+                                  : Colors.white,
+                              onTap: () {
+                                widget.voice.stop();
+                                setState(() => conversationSection = option.$1);
+                                if (scroll.hasClients) scroll.jumpTo(0);
+                                resetScrollAfterLayout();
+                                remember();
+                              },
+                              child: Rt(
+                                option.$2,
+                                size: 12,
+                                align: TextAlign.center,
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    if (conversationSection == 'expressions')
+                      ..._sentences(context)
+                    else
+                      ..._dialogues(context),
+                  ],
                   ListenableBuilder(
                     listenable: widget.voice,
                     builder: (context, _) => widget.voice.hasError
@@ -343,6 +446,15 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     if (list.isEmpty) return [const Rt('No words in this topic yet.')];
     final word = list[item];
     return [
+      if (sourceSignId != null && data.sign(id, sourceSignId!) != null) ...[
+        Rt(
+          uiKey(context, 'sFromSign', args: [data.sign(id, sourceSignId!)!.ko]),
+          raw: true,
+          size: 13,
+          color: R.blue,
+        ),
+        const SizedBox(height: 8),
+      ],
       Rt(
         uiKey(
           context,
@@ -513,10 +625,10 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
           ),
           const SizedBox(width: 10),
           itemForward(
-            item + 1 < list.length ? 'Next word' : 'Go to Signs',
+            item + 1 < list.length ? 'Next word' : 'Go to Conversation',
             item + 1 < list.length
                 ? () => changeItem(item + 1)
-                : () => changeStep(1),
+                : () => changeStep(2),
             key: const ValueKey('lesson-next-word'),
           ),
         ],
@@ -536,8 +648,8 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               const Rt('No signs in this topic yet.', align: TextAlign.center),
               const SizedBox(height: 16),
               RButton(
-                onTap: () => changeStep(2),
-                child: const Rt('Go to Sentences', color: Colors.white),
+                onTap: () => changeStep(1),
+                child: const Rt('Go to Words', color: Colors.white),
               ),
             ],
           ),
@@ -589,7 +701,7 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
           const Ri('navSigns', color: R.muted),
           const SizedBox(width: 10),
           for (final c in travelCategories.where(
-            (c) => travelCatalog.contains(c.id, word.id),
+            (c) => data.contains(c.id, word.id),
           )) ...[
             rCategoryIcon(c, size: 44, iconSize: 22, radius: 13),
             const SizedBox(width: 8),
@@ -614,10 +726,10 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
               color: R.muted,
             ),
             itemForward(
-              item + 1 < signList.length ? 'Next sign' : 'Go to Sentences',
+              item + 1 < signList.length ? 'Next sign' : 'Go to Words',
               item + 1 < signList.length
                   ? () => changeItem(item + 1)
-                  : () => changeStep(2),
+                  : () => changeStep(1),
               key: const ValueKey('lesson-next-sign'),
             ),
           ],
@@ -627,7 +739,8 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
   }
 
   List<Widget> _sentences(BuildContext context) => [
-    for (final word in travelCatalog.sentencesFor(id)) ...[
+    if (data.sentencesFor(id).isEmpty) const Rt('Nothing here yet'),
+    for (final word in data.sentencesFor(id)) ...[
       RSurface(
         radius: 20,
         padding: const EdgeInsets.all(14),
@@ -672,7 +785,15 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     ],
   ];
   List<Widget> _dialogues(BuildContext context) => [
-    for (final dialogue in travelCatalog.dialoguesFor(id)) ...[
+    if (data.dialoguesFor(id).isEmpty) const Rt('Nothing here yet'),
+    for (final dialogue in data.dialoguesFor(id)) ...[
+      Rt(
+        contentText(context, dialogue.id, 'title', dialogue.title),
+        raw: true,
+        size: 17,
+        weight: FontWeight.w800,
+      ),
+      const SizedBox(height: 10),
       for (final line in dialogue.lines)
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -708,24 +829,56 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Rt(
+                              line.speaker,
+                              size: 11,
+                              color: line.speaker == 'Traveler'
+                                  ? Colors.white
+                                  : R.blue,
+                            ),
+                          ),
+                          rIconButton(
+                            'audio',
+                            () => widget.voice.say(data.lineText(line)),
+                            key: ValueKey(
+                              'dialogue-line-${line.id ?? line.wordId}',
+                            ),
+                            label: 'Play phrase',
+                            size: 48,
+                            color: line.speaker == 'Traveler'
+                                ? R.blue
+                                : Colors.white,
+                            foreground: line.speaker == 'Traveler'
+                                ? Colors.white
+                                : R.blue,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
                       Rt(
-                        travelCatalog.lineText(line),
+                        data.lineText(line),
                         raw: true,
                         size: 17,
                         color: line.speaker == 'Traveler'
                             ? Colors.white
                             : R.ink,
                       ),
-                      const SizedBox(height: 4),
-                      Rt(
-                        dialogueMeaning(context, line, travelCatalog),
-                        raw: true,
-                        size: 13,
-                        weight: FontWeight.w400,
-                        color: line.speaker == 'Traveler'
-                            ? Colors.white.withValues(alpha: .85)
-                            : R.muted,
-                      ),
+                      if (dialogueMeaning(context, line, data) !=
+                          data.lineText(line)) ...[
+                        const SizedBox(height: 4),
+                        Rt(
+                          dialogueMeaning(context, line, data),
+                          raw: true,
+                          size: 13,
+                          weight: FontWeight.w400,
+                          color: line.speaker == 'Traveler'
+                              ? Colors.white.withValues(alpha: .85)
+                              : R.muted,
+                        ),
+                      ],
                     ],
                   ),
                 ),
@@ -741,9 +894,8 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
           child: soundButton(
             'audio',
             'Play whole dialogue',
-            () => widget.voice.say(
-              dialogue.lines.map(travelCatalog.lineText).join(' '),
-            ),
+            () => widget.voice.say(dialogue.lines.map(data.lineText).join(' ')),
+            key: ValueKey('dialogue-play-${dialogue.id}'),
           ),
         ),
       ),

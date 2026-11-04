@@ -1,0 +1,391 @@
+{
+  "source": "Original content before submission expansion; stable IDs and Korean preserved.",
+  "items": [
+    {
+      "id": "coffee",
+      "ko": "커피",
+      "en": "Coffee",
+      "roman": "keopi",
+      "category": "Restaurant",
+      "example": "커피 한 잔 주세요.",
+      "translation": "One coffee, please."
+    },
+    {
+      "id": "takeaway",
+      "ko": "포장",
+      "en": "Takeaway / to go",
+      "roman": "pojang",
+      "category": "Restaurant",
+      "example": "포장해 주세요.",
+      "translation": "To go, please."
+    },
+    {
+      "id": "gimbap",
+      "ko": "김밥",
+      "en": "Gimbap",
+      "roman": "gimbap",
+      "category": "Restaurant",
+      "example": "김밥 하나 주세요.",
+      "translation": "One gimbap, please."
+    },
+    {
+      "id": "menu",
+      "ko": "메뉴",
+      "en": "Menu",
+      "roman": "menyu",
+      "category": "Restaurant",
+      "example": "메뉴 좀 볼 수 있을까요?",
+      "translation": "Could I see the menu?"
+    },
+    {
+      "id": "water",
+      "ko": "물",
+      "en": "Water",
+      "roman": "mul",
+      "category": "Restaurant",
+      "example": "물 좀 주세요.",
+      "translation": "Some water, please."
+    },
+    {
+      "id": "exit",
+      "ko": "출구",
+      "en": "Exit",
+      "roman": "chulgu",
+      "category": "Transport",
+      "example": "출구가 어디예요?",
+      "translation": "Where is the exit?"
+    },
+    {
+      "id": "parking",
+      "ko": "주차",
+      "en": "Parking",
+      "roman": "jucha",
+      "category": "Transport",
+      "example": "여기에 주차해도 돼요?",
+      "translation": "Can I park here?"
+    },
+    {
+      "id": "subway",
+      "ko": "지하철",
+      "en": "Subway",
+      "roman": "jihacheol",
+      "category": "Transport",
+      "example": "지하철역이 어디예요?",
+      "translation": "Where is the subway station?"
+    },
+    {
+      "id": "ticket",
+      "ko": "표",
+      "en": "Ticket",
+      "roman": "pyo",
+      "category": "Transport",
+      "example": "표 한 장 주세요.",
+      "translation": "One ticket, please."
+    },
+    {
+      "id": "reservation",
+      "ko": "예약",
+      "en": "Reservation",
+      "roman": "yeyak",
+      "category": "Stay",
+      "example": "예약했어요.",
+      "translation": "I have a reservation."
+    },
+    {
+      "id": "room",
+      "ko": "방",
+      "en": "Room",
+      "roman": "bang",
+      "category": "Stay",
+      "example": "빈방이 있어요?",
+      "translation": "Do you have a room available?"
+    },
+    {
+      "id": "luggage",
+      "ko": "짐",
+      "en": "Luggage",
+      "roman": "jim",
+      "category": "Stay",
+      "example": "짐을 맡길 수 있을까요?",
+      "translation": "Could I leave my luggage here?"
+    },
+    {
+      "id": "key",
+      "ko": "열쇠",
+      "en": "Key",
+      "roman": "yeolsoe",
+      "category": "Stay",
+      "example": "열쇠를 잃어버렸어요.",
+      "translation": "I lost my key."
+    },
+    {
+      "id": "pharmacy",
+      "ko": "약국",
+      "en": "Pharmacy",
+      "roman": "yakguk",
+      "category": "Shopping",
+      "example": "근처에 약국이 있어요?",
+      "translation": "Is there a pharmacy nearby?"
+    },
+    {
+      "id": "open",
+      "ko": "영업중",
+      "en": "Open for business",
+      "roman": "yeongeopjung",
+      "category": "Shopping",
+      "example": "지금 영업중이에요.",
+      "translation": "We are open now."
+    },
+    {
+      "id": "store",
+      "ko": "편의점",
+      "en": "Convenience store",
+      "roman": "pyeonuijeom",
+      "category": "Shopping",
+      "example": "편의점에 가요.",
+      "translation": "I am going to the convenience store."
+    },
+    {
+      "id": "checkout",
+      "ko": "계산",
+      "en": "Payment / checkout",
+      "roman": "gyesan",
+      "category": "Shopping",
+      "example": "계산해 주세요.",
+      "translation": "I would like to pay, please."
+    },
+    {
+      "id": "price",
+      "ko": "가격",
+      "en": "Price",
+      "roman": "gagyeok",
+      "category": "Shopping",
+      "example": "얼마예요?",
+      "translation": "How much is it?"
+    },
+    {
+      "id": "entrance",
+      "ko": "입구",
+      "en": "Entrance",
+      "roman": "ipgu",
+      "category": "Sightseeing",
+      "example": "입구가 어디예요?",
+      "translation": "Where is the entrance?"
+    },
+    {
+      "id": "photo",
+      "ko": "사진",
+      "en": "Photo",
+      "roman": "sajin",
+      "category": "Sightseeing",
+      "example": "사진을 찍어도 돼요?",
+      "translation": "May I take a photo?"
+    },
+    {
+      "id": "museum",
+      "ko": "박물관",
+      "en": "Museum",
+      "roman": "bangmulgwan",
+      "category": "Sightseeing",
+      "example": "박물관에 가고 싶어요.",
+      "translation": "I would like to go to the museum."
+    },
+    {
+      "id": "map",
+      "ko": "지도",
+      "en": "Map",
+      "roman": "jido",
+      "category": "Sightseeing",
+      "example": "지도 좀 볼 수 있을까요?",
+      "translation": "Could I see a map?"
+    },
+    {
+      "id": "hello",
+      "ko": "안녕하세요",
+      "en": "Hello",
+      "roman": "annyeonghaseyo",
+      "category": "Everyday",
+      "example": "안녕하세요.",
+      "translation": "Hello."
+    },
+    {
+      "id": "thanks",
+      "ko": "감사합니다",
+      "en": "Thank you",
+      "roman": "gamsahamnida",
+      "category": "Everyday",
+      "example": "감사합니다.",
+      "translation": "Thank you."
+    },
+    {
+      "id": "sorry",
+      "ko": "죄송합니다",
+      "en": "I am sorry",
+      "roman": "joesonghamnida",
+      "category": "Everyday",
+      "example": "죄송합니다.",
+      "translation": "I am sorry."
+    },
+    {
+      "id": "restroom",
+      "ko": "화장실",
+      "en": "Restroom",
+      "roman": "hwajangsil",
+      "category": "Everyday",
+      "example": "화장실이 어디예요?",
+      "translation": "Where is the restroom?"
+    },
+    {
+      "id": "travel:help",
+      "ko": "도와주세요",
+      "en": "Please help me",
+      "roman": "dowajuseyo",
+      "category": "Everyday",
+      "example": "도와주세요.",
+      "translation": "Please help me."
+    },
+    {
+      "id": "travel:slowly",
+      "ko": "천천히 말해 주세요",
+      "en": "Please speak slowly",
+      "roman": "cheoncheonhi malhae juseyo",
+      "category": "Everyday",
+      "example": "천천히 말해 주세요.",
+      "translation": "Please speak slowly."
+    },
+    {
+      "id": "travel:card",
+      "ko": "카드로 결제할게요",
+      "en": "I will pay by card",
+      "roman": "kadeuro gyeoljehalgeyo",
+      "category": "Shopping",
+      "example": "카드로 결제할게요.",
+      "translation": "I will pay by card."
+    },
+    {
+      "id": "travel:airport",
+      "ko": "공항에 가고 싶어요",
+      "en": "I would like to go to the airport",
+      "roman": "gonghange gago sipeoyo",
+      "category": "Transport",
+      "example": "공항에 가고 싶어요.",
+      "translation": "I would like to go to the airport."
+    },
+    {
+      "id": "sign:coffee",
+      "ko": "커피",
+      "en": "Coffee",
+      "roman": "keopi",
+      "category": "Cafe",
+      "example": "커피 한 잔 주세요.",
+      "translation": "One coffee, please."
+    },
+    {
+      "id": "sign:takeaway",
+      "ko": "포장",
+      "en": "Takeaway / to go",
+      "roman": "pojang",
+      "category": "Cafe",
+      "example": "포장해 주세요.",
+      "translation": "To go, please."
+    },
+    {
+      "id": "sign:gimbap",
+      "ko": "김밥",
+      "en": "Gimbap",
+      "roman": "gimbap",
+      "category": "Food",
+      "example": "김밥 하나 주세요.",
+      "translation": "One gimbap, please."
+    },
+    {
+      "id": "sign:menu",
+      "ko": "메뉴",
+      "en": "Menu",
+      "roman": "menyu",
+      "category": "Food",
+      "example": "메뉴 좀 볼 수 있을까요?",
+      "translation": "Could I see the menu?"
+    },
+    {
+      "id": "sign:pharmacy",
+      "ko": "약국",
+      "en": "Pharmacy",
+      "roman": "yakguk",
+      "category": "Shopping",
+      "example": "근처에 약국이 있어요?",
+      "translation": "Is there a pharmacy nearby?"
+    },
+    {
+      "id": "sign:open",
+      "ko": "영업중",
+      "en": "Open for business",
+      "roman": "yeongeopjung",
+      "category": "Shopping",
+      "example": "지금 영업중이에요.",
+      "translation": "We are open now."
+    },
+    {
+      "id": "sign:store",
+      "ko": "편의점",
+      "en": "Convenience store",
+      "roman": "pyeonuijeom",
+      "category": "Convenience",
+      "example": "편의점에 가요.",
+      "translation": "I’m going to the convenience store."
+    },
+    {
+      "id": "sign:checkout",
+      "ko": "계산",
+      "en": "Payment / checkout",
+      "roman": "gyesan",
+      "category": "Convenience",
+      "example": "계산해 주세요.",
+      "translation": "I’d like to pay, please."
+    },
+    {
+      "id": "sign:exit",
+      "ko": "출구",
+      "en": "Exit",
+      "roman": "chulgu",
+      "category": "Transport",
+      "example": "출구가 어디예요?",
+      "translation": "Where is the exit?"
+    },
+    {
+      "id": "sign:parking",
+      "ko": "주차",
+      "en": "Parking",
+      "roman": "jucha",
+      "category": "Street",
+      "example": "여기에 주차해도 돼요?",
+      "translation": "Can I park here?"
+    }
+  ],
+  "photos": [
+    {
+      "path": "assets/signs/sign-0.jpg",
+      "sha256": "567fc2b78c5e6976a2d58bac448ab26d1210f2f9cbad8c75ba95f0f713d675df"
+    },
+    {
+      "path": "assets/signs/sign-1.jpg",
+      "sha256": "4eacaf1b613828af5e5b438333719f5d55313a31047cd5d82c8cc69946172a47"
+    },
+    {
+      "path": "assets/signs/sign-2.jpg",
+      "sha256": "9211206a99c01fa7ad233e5e30b660374c620e9f280650c2babd3333884cae7a"
+    },
+    {
+      "path": "assets/signs/sign-3.jpg",
+      "sha256": "b16c6412e526c19ba89ef51c68083436d76920b2a04d08a4f6c3a9567d244e21"
+    },
+    {
+      "path": "assets/signs/sign-4.jpg",
+      "sha256": "d5db4228e2389364fbe2ea5ed86530132701ac37b6602bbed29786e7dc46fd51"
+    },
+    {
+      "path": "assets/signs/sign-5.jpg",
+      "sha256": "53bbfce975ced67cfda16a37479fd7956ca13a9569213663de381a2b2626b41b"
+    }
+  ]
+}

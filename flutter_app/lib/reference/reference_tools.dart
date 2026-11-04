@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../learning_store.dart';
 import '../l10n/localization.dart';
+import '../l10n/ui_messages.dart';
 import '../translation/conversation_controller.dart';
 import '../translation/translation_service.dart';
 import '../translation/translation_messages.dart';
@@ -21,11 +22,13 @@ class ReferenceTranslator extends StatefulWidget {
   final LearningStore store;
   final VoiceService voice;
   final TranslationEngine? engine;
+  final VoidCallback? onShowSaved;
   const ReferenceTranslator({
     super.key,
     required this.store,
     required this.voice,
     this.engine,
+    this.onShowSaved,
   });
   @override
   State<ReferenceTranslator> createState() => _ReferenceTranslatorState();
@@ -128,24 +131,44 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
     final result = m.result;
     if (result == null) return;
     final store = TravelStore(widget.store.prefs, legacy: widget.store);
-    final status = await store.add(result.ko, result.en);
+    final status = await store.add(
+      result.ko,
+      result.en,
+      engine: result.engine,
+      origin: result.origin.name,
+    );
     store.dispose();
     if (mounted) {
-      notice(
-        status == PhraseSave.saved
-            ? 'Phrase saved.'
-            : status == PhraseSave.duplicate
-            ? 'Already saved.'
-            : 'Could not save this phrase.',
+      final message = status == PhraseSave.saved
+          ? 'Phrase saved.'
+          : status == PhraseSave.duplicate
+          ? 'Already saved.'
+          : 'Could not save this phrase.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Rt(message, color: Colors.white),
+          action: status == PhraseSave.failed || widget.onShowSaved == null
+              ? null
+              : SnackBarAction(
+                  label: rLabel(context, 'View saved translations'),
+                  onPressed: widget.onShowSaved!,
+                ),
+        ),
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final enabled = conversation.engine.supported;
+    final enabled = conversation.canTranslate;
     final fromKo = conversation.fromKorean;
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final last = conversation.messages.lastOrNull;
+    final statusInMessage =
+        last != null &&
+        last.failed &&
+        last.failure != null &&
+        translationFailureMessage(last.failure!) == conversation.status;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) conversation.stopAudio();
@@ -182,9 +205,9 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   const SizedBox(width: 8),
                   rIconButton(
                     'send',
-                    conversation.busy ? null : send,
+                    enabled ? send : null,
                     key: const ValueKey('translator-send'),
-                    label: 'Translate',
+                    label: 'Translate text',
                     size: 48,
                     color: R.blue,
                     foreground: Colors.white,
@@ -194,7 +217,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
               ),
               if (!keyboardOpen) ...[
                 const SizedBox(height: 10),
-                _microphones(enabled),
+                _microphone(enabled),
               ],
             ],
           ),
@@ -208,6 +231,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
               child: Column(
                 children: [
                   RSurface(
+                    color: Colors.white,
                     radius: 16,
                     padding: const EdgeInsets.all(6),
                     child: Row(
@@ -263,170 +287,135 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                     ),
                   ),
                   const SizedBox(height: 10),
-                  _translationInfo(enabled),
-                  const SizedBox(height: 6),
-                  TranslationModeBar(conversation: conversation),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: TranslationModeBar(
+                          conversation: conversation,
+                          compact: keyboardOpen && conversation.modelReady,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      _autoReadToggle(),
+                    ],
+                  ),
+                  if (conversation.requiresModel &&
+                      conversation.engine.supported &&
+                      !conversation.modelReady &&
+                      !conversation.modelChecking) ...[
+                    const SizedBox(height: 6),
+                    const LText(UiMessages.sModelNeeded),
+                    const SizedBox(height: 4),
+                    const LText(UiMessages.sModelFileSeparate),
+                  ],
                 ],
               ),
             ),
             const SizedBox(height: 4),
             if (keyboardOpen) ...[
-              _microphones(enabled),
+              _microphone(enabled),
               const SizedBox(height: 10),
             ],
-            if (conversation.messages.isEmpty)
-              const Padding(
-                padding: EdgeInsets.symmetric(vertical: 60, horizontal: 20),
-                child: Column(
-                  children: [
-                    Ri('translate', size: 48, color: R.teal),
-                    SizedBox(height: 16),
-                    Rt(
-                      'Ready for a conversation',
-                      size: 18,
-                      weight: FontWeight.w800,
-                      align: TextAlign.center,
-                    ),
-                    SizedBox(height: 8),
-                    Rt(
-                      'Tap either microphone, or type a message.',
-                      size: 14,
-                      weight: FontWeight.w400,
-                      color: R.muted,
-                      align: TextAlign.center,
-                    ),
-                  ],
-                ),
-              ),
             for (final m in conversation.messages) ...[
               _message(m),
               const SizedBox(height: 14),
             ],
-            if (conversation.status.isNotEmpty)
-              Rt(
-                conversation.status,
-                size: 12,
-                weight: FontWeight.w400,
-                color: conversation.messages.any((m) => m.failed)
-                    ? R.red
-                    : R.muted,
-              ),
-            if (conversation.recording)
-              RButton(
-                onTap: conversation.finishMic,
-                color: R.teal,
-                child: const Rt('Stop recording', color: Colors.white),
+            if (conversation.status.isNotEmpty && !statusInMessage)
+              ColoredBox(
+                color: R.ground,
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Semantics(
+                    liveRegion: true,
+                    child: Rt(
+                      conversation.status,
+                      size: 12,
+                      weight: FontWeight.w400,
+                      color: last?.failed == true ? R.red : R.muted,
+                    ),
+                  ),
+                ),
               ),
             if (conversation.messages.isNotEmpty &&
                 conversation.messages.any(
                   (m) => m.result?.origin == TranslationOrigin.device,
                 ))
-              const Padding(
-                padding: EdgeInsets.only(top: 12),
-                child: TranslationCredit(),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _microphones(bool enabled) => LayoutBuilder(
-    builder: (context, bounds) {
-      final stacked = MediaQuery.textScalerOf(context).scale(15) > 20;
-      return Flex(
-        direction: stacked ? Axis.vertical : Axis.horizontal,
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: stacked
-            ? CrossAxisAlignment.stretch
-            : CrossAxisAlignment.center,
-        children: [
-          for (final ko in [false, true]) ...[
-            if (ko) SizedBox(width: stacked ? 0 : 10, height: stacked ? 10 : 0),
-            Flexible(
-              flex: stacked ? 0 : 1,
-              fit: FlexFit.tight,
-              child: RButton(
-                key: ValueKey('translator-mic-${ko ? 'ko' : 'en'}'),
-                height: 56,
-                radius: 16,
-                onTap: enabled && !conversation.busy
-                    ? () => conversation.startMic(ko)
-                    : null,
-                color: ko ? R.tealSoft : R.soft,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Ri('mic', color: ko ? R.teal : R.blue, size: 20),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Rt(
-                        ko ? '한국어로 말하기' : 'Speak English',
-                        raw: ko,
-                        size: 15,
-                        weight: FontWeight.w800,
-                        color: ko ? R.teal : R.blue,
-                        align: TextAlign.center,
-                      ),
-                    ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: TranslationCredit(
+                  engine: last?.result?.engine,
+                  origin: last?.result?.origin.name,
                 ),
               ),
-            ),
           ],
-        ],
-      );
-    },
-  );
-
-  Widget _translationInfo(bool enabled) {
-    final info = Rt(
-      enabled
-          ? 'HY-C · On device'
-          : 'Translation unavailable · Android app required.',
-      size: 12,
-      weight: FontWeight.w700,
-      color: enabled ? R.teal : R.muted,
-    );
-    final autoRead = Semantics(
-      toggled: conversation.autoTts,
-      child: RButton(
-        height: 44,
-        radius: 999,
-        color: conversation.autoTts ? R.ink : Colors.white,
-        border: conversation.autoTts ? R.ink : R.outline,
-        onTap: auto,
-        child: Rt(
-          conversation.autoTts ? 'Auto-read on' : 'Auto-read off',
-          size: 12,
-          weight: FontWeight.w800,
-          color: conversation.autoTts ? Colors.white : R.ink,
         ),
       ),
     );
-    return LayoutBuilder(
-      builder: (context, bounds) {
-        if (bounds.maxWidth < 328 ||
-            MediaQuery.textScalerOf(context).scale(12) > 16) {
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              info,
-              const SizedBox(height: 8),
-              Align(alignment: Alignment.centerRight, child: autoRead),
-            ],
-          );
-        }
-        return Row(
-          children: [
-            Expanded(child: info),
-            const SizedBox(width: 8),
-            autoRead,
-          ],
-        );
-      },
+  }
+
+  Widget _microphone(bool enabled) {
+    final fromKo = conversation.fromKorean;
+    final recording = conversation.recording;
+    final label = recording
+        ? 'Stop recording'
+        : fromKo
+        ? UiMessages.cSpeakKo
+        : UiMessages.cSpeakEn;
+    return RButton(
+      key: const ValueKey('translator-mic'),
+      label: label,
+      height: 56,
+      radius: 16,
+      onTap: enabled && !conversation.busy
+          ? recording
+                ? conversation.finishMic
+                : () => conversation.startMic(fromKo)
+          : null,
+      color: R.teal,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (recording)
+            const Icon(Icons.stop_rounded, color: Colors.white, size: 24)
+          else
+            const Ri('mic', color: Colors.white, size: 24),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Rt(
+              label,
+              size: 15,
+              color: Colors.white,
+              align: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
     );
   }
+
+  Widget _autoReadToggle() => Semantics(
+    toggled: conversation.autoTts,
+    child: IconButton(
+      key: const ValueKey('translator-auto-read'),
+      tooltip: rLabel(
+        context,
+        conversation.autoTts ? 'Auto-read on' : 'Auto-read off',
+      ),
+      onPressed: auto,
+      icon: Icon(
+        conversation.autoTts
+            ? Icons.volume_up_outlined
+            : Icons.volume_off_outlined,
+      ),
+      style: IconButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        backgroundColor: conversation.autoTts ? R.ink : Colors.white,
+        foregroundColor: conversation.autoTts ? Colors.white : R.ink,
+        side: BorderSide(color: conversation.autoTts ? R.ink : R.outline),
+      ),
+    ),
+  );
 
   Widget _message(ConversationMessage m) {
     final outgoing = !m.fromKorean;
@@ -435,16 +424,10 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
           ? CrossAxisAlignment.end
           : CrossAxisAlignment.start,
       children: [
-        Rt(
-          m.fromKorean ? '한국어 → English' : 'English → 한국어',
-          raw: true,
-          size: 11,
-          color: R.muted,
-        ),
-        const SizedBox(height: 6),
         FractionallySizedBox(
           widthFactor: .88,
           child: RSurface(
+            color: Colors.white,
             radius: 20,
             border: outgoing
                 ? const Color(0xffbbcdf3)
@@ -458,12 +441,24 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                     horizontal: 14,
                     vertical: 12,
                   ),
-                  child: Rt(
-                    m.source,
-                    raw: true,
-                    size: 14,
-                    weight: FontWeight.w400,
-                    color: const Color(0xff3a4a5e),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Rt(
+                        m.fromKorean ? '한국어 → English' : 'English → 한국어',
+                        raw: true,
+                        size: 11,
+                        color: R.muted,
+                      ),
+                      const SizedBox(height: 6),
+                      Rt(
+                        m.source,
+                        raw: true,
+                        size: 14,
+                        weight: FontWeight.w400,
+                        color: R.ink,
+                      ),
+                    ],
                   ),
                 ),
                 Padding(
@@ -481,6 +476,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                           raw: m.result != null,
                           size: 20,
                           weight: FontWeight.w800,
+                          color: m.failed ? R.red : R.ink,
                           height: 1.35,
                         ),
                 ),

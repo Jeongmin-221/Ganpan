@@ -1,0 +1,469 @@
+{
+  "source": "Original project-authored vectors; Korean paths from existing Noto Sans KR (OFL).",
+  "assets": [
+    {
+      "id": "sign:restaurant",
+      "korean": "식당",
+      "kind": "storefront",
+      "asset": "assets/signs/expanded/restaurant.svg",
+      "bytes": 2501,
+      "sha256": "4c29b0e380dc34ff7bdcca906fa974e013920402268ee45317d40ec7d97c3da9"
+    },
+    {
+      "id": "sign:snack-shop",
+      "korean": "분식",
+      "kind": "storefront",
+      "asset": "assets/signs/expanded/snack-shop.svg",
+      "bytes": 1989,
+      "sha256": "ee10877ab6f87afd7baac6ff983d1aaf037fe015cc17a9874bbf412ecd49406c"
+    },
+    {
+      "id": "sign:dine-in",
+      "korean": "매장 식사",
+      "kind": "menu",
+      "asset": "assets/signs/expanded/dine-in.svg",
+      "bytes": 2794,
+      "sha256": "8269dbe78ae02f7aacdcc547ea897505a83882a1c32d475ed4839a0eb2a279ea"
+    },
+    {
+      "id": "sign:order",
+      "korean": "주문",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/order.svg",
+      "bytes": 1611,
+      "sha256": "a72c89a480ac03041537ab0134318bf5a40e2a497b56aa9fc45ad6bfd0a9f9a4"
+    },
+    {
+      "id": "sign:self-service",
+      "korean": "셀프",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/self-service.svg",
+      "bytes": 1468,
+      "sha256": "568cb88f62046e5782577dc0f2713195a46f5a0381b092814389d933c641a2c9"
+    },
+    {
+      "id": "sign:cafe",
+      "korean": "카페",
+      "kind": "storefront",
+      "asset": "assets/signs/expanded/cafe.svg",
+      "bytes": 2024,
+      "sha256": "548a3abcae1c40ecb9db2d98946f36b9a6ca6250b0e90430a85357a0c111178a"
+    },
+    {
+      "id": "sign:order-counter",
+      "korean": "주문하는 곳",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/order-counter.svg",
+      "bytes": 2992,
+      "sha256": "16799cf311ee8d3a12e5e56067132e431dd3f4d06b8e985aea2db6117e81cce0"
+    },
+    {
+      "id": "sign:pickup",
+      "korean": "픽업",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/pickup.svg",
+      "bytes": 1800,
+      "sha256": "f5d5e6c008f139816e6a852a9998b9f799fef576af0990c105e26d550a779f72"
+    },
+    {
+      "id": "sign:decaf",
+      "korean": "디카페인",
+      "kind": "menu",
+      "asset": "assets/signs/expanded/decaf.svg",
+      "bytes": 2395,
+      "sha256": "102b82297e5e8caa8207bcddd9f3a4cde237d14fb03afe26e4e9733e7cb34d69"
+    },
+    {
+      "id": "sign:takeout",
+      "korean": "테이크아웃",
+      "kind": "window",
+      "asset": "assets/signs/expanded/takeout.svg",
+      "bytes": 4002,
+      "sha256": "d146c4be84b0f3d8c8a8a5f791839ca6720bfe0c447d191202a63e8ea6234b38"
+    },
+    {
+      "id": "sign:subway",
+      "korean": "지하철",
+      "kind": "transit",
+      "asset": "assets/signs/expanded/subway.svg",
+      "bytes": 2465,
+      "sha256": "60475038ef641f666676fa725c11ec1c019fe065022cf66ec551a8bed6a72fe4"
+    },
+    {
+      "id": "sign:bus-stop",
+      "korean": "버스 정류장",
+      "kind": "bus",
+      "asset": "assets/signs/expanded/bus-stop.svg",
+      "bytes": 3665,
+      "sha256": "a3877762930b256199b81c529eec46f42d3f55813ff13c0af1d02b883fe407c2"
+    },
+    {
+      "id": "sign:platform",
+      "korean": "승강장",
+      "kind": "transit",
+      "asset": "assets/signs/expanded/platform.svg",
+      "bytes": 3296,
+      "sha256": "441128df7b6280bd88a87b0e4afea3ad007bd13a230b522b72282e89c786d93f"
+    },
+    {
+      "id": "sign:transfer",
+      "korean": "환승",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/transfer.svg",
+      "bytes": 2373,
+      "sha256": "7cfdbcdb57f42b013c90c9157bb5f9862f26c697f4ef5567992b4f4b713624fc"
+    },
+    {
+      "id": "sign:ticket-office",
+      "korean": "매표소",
+      "kind": "ticket",
+      "asset": "assets/signs/expanded/ticket-office.svg",
+      "bytes": 1790,
+      "sha256": "bd655317fe03bfbae31739eee174b7faec950b3e7555137c22b7223aedc373ee"
+    },
+    {
+      "id": "sign:card-top-up",
+      "korean": "교통카드 충전",
+      "kind": "machine",
+      "asset": "assets/signs/expanded/card-top-up.svg",
+      "bytes": 3356,
+      "sha256": "8b6753da439aed99ad87864629ed0281f095bf9e053d4720b32e312db63dcb30"
+    },
+    {
+      "id": "sign:taxi-stand",
+      "korean": "택시 승강장",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/taxi-stand.svg",
+      "bytes": 4103,
+      "sha256": "05ec656031eaedec4300a6ff36803c9291288fc5f4d7291adb52efbacb7147ed"
+    },
+    {
+      "id": "sign:boarding",
+      "korean": "타는 곳",
+      "kind": "transit",
+      "asset": "assets/signs/expanded/boarding.svg",
+      "bytes": 1876,
+      "sha256": "c02b1eed8a853610e4e73ff45267a4beea8a6f917b97ad8546dc94ddfc18b1c6"
+    },
+    {
+      "id": "sign:discount",
+      "korean": "할인",
+      "kind": "window",
+      "asset": "assets/signs/expanded/discount.svg",
+      "bytes": 2460,
+      "sha256": "92fe8406954ea4871012386612b1adfd68c1f0825035e48aee96e47f9122269d"
+    },
+    {
+      "id": "sign:cashier",
+      "korean": "계산대",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/cashier.svg",
+      "bytes": 1909,
+      "sha256": "a9fa9f31ba7679bbbf5fe9523319ba194afe08cbd0e0a6f729f01710a619db4d"
+    },
+    {
+      "id": "sign:exchange",
+      "korean": "교환",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/exchange.svg",
+      "bytes": 1742,
+      "sha256": "3c8e45b602e043441e6b5ea938fe3436dfc89347508afbd592077c5634164dbc"
+    },
+    {
+      "id": "sign:refund",
+      "korean": "환불",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/refund.svg",
+      "bytes": 1708,
+      "sha256": "d955bd7cc0601acc94b4e8f762634db3459017cc7c0be95b9b1d1ff349425a80"
+    },
+    {
+      "id": "sign:tax-free",
+      "korean": "면세",
+      "kind": "window",
+      "asset": "assets/signs/expanded/tax-free.svg",
+      "bytes": 2046,
+      "sha256": "3d4b03a6e889b9a1ca5aba8abb84064798b34110837e1c5ba2854229f7ded5d2"
+    },
+    {
+      "id": "sign:card-payment",
+      "korean": "카드 결제",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/card-payment.svg",
+      "bytes": 2134,
+      "sha256": "ebaf63c6b3eae16e6a297e09dc9e49d6210d38537ba268ed355d7e97fa3fe7a0"
+    },
+    {
+      "id": "sign:hotel",
+      "korean": "호텔",
+      "kind": "hotel",
+      "asset": "assets/signs/expanded/hotel.svg",
+      "bytes": 1866,
+      "sha256": "7ac470adc4a57f2eb37592d4a49b454a1c208c56f932c96faa342ec8d3fd1c1f"
+    },
+    {
+      "id": "sign:front-desk",
+      "korean": "프런트",
+      "kind": "counter",
+      "asset": "assets/signs/expanded/front-desk.svg",
+      "bytes": 1524,
+      "sha256": "d7c0fa29c863b030329721cc54b10ac490c8cdf583bcf9636546cf51ae55f52e"
+    },
+    {
+      "id": "sign:check-in",
+      "korean": "체크인",
+      "kind": "hotel",
+      "asset": "assets/signs/expanded/check-in.svg",
+      "bytes": 2253,
+      "sha256": "ee12f454e054ba8729ea837f6bd9a2e7b8f808656bd59af48d1632a346272862"
+    },
+    {
+      "id": "sign:check-out",
+      "korean": "체크아웃",
+      "kind": "hotel",
+      "asset": "assets/signs/expanded/check-out.svg",
+      "bytes": 3153,
+      "sha256": "f511b2cdeb9da4bfb733a31b5f9fd2759fbbfebfcdc9635c9b7295c44137de41"
+    },
+    {
+      "id": "sign:guest-room",
+      "korean": "객실",
+      "kind": "door",
+      "asset": "assets/signs/expanded/guest-room.svg",
+      "bytes": 1672,
+      "sha256": "a79b13eee9376111a3f5b590d0c30b2a49ba7da277bb6d877da2c16de29cac63"
+    },
+    {
+      "id": "sign:breakfast",
+      "korean": "조식",
+      "kind": "menu",
+      "asset": "assets/signs/expanded/breakfast.svg",
+      "bytes": 1849,
+      "sha256": "312c46652905eeb21386baecc262d5f6b56710e37c6cc1b62efd89652da80b63"
+    },
+    {
+      "id": "sign:elevator",
+      "korean": "엘리베이터",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/elevator.svg",
+      "bytes": 2800,
+      "sha256": "c1261c21d89fea348fd56a6ffe26653e6ad73287e5d296c66aa1dc76290c6b0a"
+    },
+    {
+      "id": "sign:emergency-stairs",
+      "korean": "비상계단",
+      "kind": "safety",
+      "asset": "assets/signs/expanded/emergency-stairs.svg",
+      "bytes": 2469,
+      "sha256": "d6ea3ec29b9250c19c22be75bc249bfe322f69fd15df6115fb5bc3fa7f45be8b"
+    },
+    {
+      "id": "sign:wifi",
+      "korean": "와이파이",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/wifi.svg",
+      "bytes": 2979,
+      "sha256": "9430dc94ecd7f08c027fbd93c1e22448386e37cd00f93d2b35fc4f88eeb3806f"
+    },
+    {
+      "id": "sign:non-smoking-room",
+      "korean": "금연 객실",
+      "kind": "door",
+      "asset": "assets/signs/expanded/non-smoking-room.svg",
+      "bytes": 2575,
+      "sha256": "621186aeb1566164681d39d1ce20e92ac161a3d7f38ce0a8458e55bb77d1129a"
+    },
+    {
+      "id": "sign:entrance",
+      "korean": "입구",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/entrance.svg",
+      "bytes": 1690,
+      "sha256": "2b4bfe754843dcedeecb352f1a53acf70d5e231360fa7a3ba3f0aad031560393"
+    },
+    {
+      "id": "sign:information",
+      "korean": "안내",
+      "kind": "public",
+      "asset": "assets/signs/expanded/information.svg",
+      "bytes": 1688,
+      "sha256": "b19e7827c6b8d45b05ff52c4816636f2b092b60ebc2138ee302bd8cdcd437df2"
+    },
+    {
+      "id": "sign:crosswalk",
+      "korean": "횡단보도",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/crosswalk.svg",
+      "bytes": 2451,
+      "sha256": "b712682a7900cfc316d936215819644d09081f0d656b95a715fe397f6cf4ff8d"
+    },
+    {
+      "id": "sign:underpass",
+      "korean": "지하도",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/underpass.svg",
+      "bytes": 2076,
+      "sha256": "d692ced6b393396a4619f328ec83d7c3220da097fff19043f7c4aab7728d4e01"
+    },
+    {
+      "id": "sign:this-way",
+      "korean": "이쪽",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/this-way.svg",
+      "bytes": 2111,
+      "sha256": "abb885cb791f427bc0834025f66ddf7f57d75c234513d8529c034e5206b6173d"
+    },
+    {
+      "id": "sign:construction",
+      "korean": "공사 중",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/construction.svg",
+      "bytes": 2910,
+      "sha256": "6dd21fc37f86e144b6c39d6e124d47b4e40e295773eabe8b38cc650ded59b72e"
+    },
+    {
+      "id": "sign:tourist-information",
+      "korean": "관광 안내소",
+      "kind": "public",
+      "asset": "assets/signs/expanded/tourist-information.svg",
+      "bytes": 3434,
+      "sha256": "cf46f614397e5e2c9ddc24aa88d5762d88f90ce84492d569694720db3320e3fd"
+    },
+    {
+      "id": "sign:museum",
+      "korean": "박물관",
+      "kind": "public",
+      "asset": "assets/signs/expanded/museum.svg",
+      "bytes": 1671,
+      "sha256": "0ade03911a98ac9fbb45b881f65cab321f49075f52ce36db15670356be4955f6"
+    },
+    {
+      "id": "sign:admission-ticket",
+      "korean": "입장권",
+      "kind": "ticket",
+      "asset": "assets/signs/expanded/admission-ticket.svg",
+      "bytes": 2747,
+      "sha256": "4c643b451491a32c4e0a4a649f0de1b9a1e24df47601689f24ef927f19651ed5"
+    },
+    {
+      "id": "sign:opening-hours",
+      "korean": "운영 시간",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/opening-hours.svg",
+      "bytes": 3248,
+      "sha256": "ffe37da5ede1b2b5257257f0aeb73a108949398c0befcc2738057fb29c2e3d03"
+    },
+    {
+      "id": "sign:closed",
+      "korean": "휴관",
+      "kind": "door",
+      "asset": "assets/signs/expanded/closed.svg",
+      "bytes": 1772,
+      "sha256": "091eebb041ef64cab7a0b12f94628b9d43459d65611dcd2350549a355ae381c7"
+    },
+    {
+      "id": "sign:photos-allowed",
+      "korean": "사진 촬영 가능",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/photos-allowed.svg",
+      "bytes": 4220,
+      "sha256": "7a07731a55a614bd4e8e4619dad233a384bff7445f60a43bca199e017130612a"
+    },
+    {
+      "id": "sign:no-photos",
+      "korean": "촬영 금지",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/no-photos.svg",
+      "bytes": 3241,
+      "sha256": "b69bebeb3c5c5f00dfe6c9a37eb144e85cf054b846b7ab237aa94e089c690e82"
+    },
+    {
+      "id": "sign:exhibition",
+      "korean": "전시실",
+      "kind": "public",
+      "asset": "assets/signs/expanded/exhibition.svg",
+      "bytes": 2229,
+      "sha256": "6be182054bc0835fa5f53f83738c688922ab0bbedf7e674cc9daba7c8f98009c"
+    },
+    {
+      "id": "sign:park",
+      "korean": "공원",
+      "kind": "wayfinding",
+      "asset": "assets/signs/expanded/park.svg",
+      "bytes": 2220,
+      "sha256": "3c0939d97978357bd8a9131ee7f0790f13fef9879ba5b83fe2e9446becca68f6"
+    },
+    {
+      "id": "sign:restroom",
+      "korean": "화장실",
+      "kind": "public",
+      "asset": "assets/signs/expanded/restroom.svg",
+      "bytes": 2856,
+      "sha256": "4f01808891bc6d98e3992e3a4a099d4391640c25d5f5a72f224118b6a7565bc0"
+    },
+    {
+      "id": "sign:men",
+      "korean": "남자",
+      "kind": "door",
+      "asset": "assets/signs/expanded/men.svg",
+      "bytes": 1621,
+      "sha256": "de14cd60f0a6193cc2b6e2da267aa37f5dad8616ac1dbeb083db0b3f2dd3687f"
+    },
+    {
+      "id": "sign:women",
+      "korean": "여자",
+      "kind": "door",
+      "asset": "assets/signs/expanded/women.svg",
+      "bytes": 1948,
+      "sha256": "3cf26b22a7fa634d2237d1f56c9517268a23011bb7678a1dd3bf39900f14c4f1"
+    },
+    {
+      "id": "sign:occupied",
+      "korean": "사용 중",
+      "kind": "door",
+      "asset": "assets/signs/expanded/occupied.svg",
+      "bytes": 3247,
+      "sha256": "fbf001ee44810f233cd8a8945a9a11d05c9bb9cbca9b5c6d0126bdb9f22361ab"
+    },
+    {
+      "id": "sign:lost-property",
+      "korean": "분실물 센터",
+      "kind": "public",
+      "asset": "assets/signs/expanded/lost-property.svg",
+      "bytes": 2509,
+      "sha256": "cca16d13223321ec7139748c7878728034664b7cf97b10633036988dd9a1fab5"
+    },
+    {
+      "id": "sign:police-station",
+      "korean": "경찰서",
+      "kind": "public",
+      "asset": "assets/signs/expanded/police-station.svg",
+      "bytes": 2538,
+      "sha256": "b0734fc815c71e4ac9b7fc04120e9c58535f38fc45376f2123fc15c1b8f4f2bc"
+    },
+    {
+      "id": "sign:hospital",
+      "korean": "병원",
+      "kind": "clinic",
+      "asset": "assets/signs/expanded/hospital.svg",
+      "bytes": 2252,
+      "sha256": "cddd7280360f5cd8d67b5aa8cef063159f1591847173fec6a21dc2a7868ab5f3"
+    },
+    {
+      "id": "sign:emergency-exit",
+      "korean": "비상구",
+      "kind": "safety",
+      "asset": "assets/signs/expanded/emergency-exit.svg",
+      "bytes": 2088,
+      "sha256": "6e480d5a253bc09cfcd4acddb7d996c7f299fc2d324a40dcb5e2fb7db90a4e7e"
+    },
+    {
+      "id": "sign:no-smoking",
+      "korean": "금연",
+      "kind": "notice",
+      "asset": "assets/signs/expanded/no-smoking.svg",
+      "bytes": 1710,
+      "sha256": "2f3bd66ef6b6d79788156020c1593d9bf4b663ee9cb83f41528555ecaba8925c"
+    }
+  ]
+}

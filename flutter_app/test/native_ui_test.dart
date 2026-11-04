@@ -14,18 +14,8 @@ import 'package:ganpan/screens/photo_lesson.dart';
 import 'package:ganpan/data/signs.dart';
 import 'package:ganpan/voice_service.dart';
 
-Finder nav(String label) => find.byWidgetPredicate(
-  (w) =>
-      w is NavigationDestination &&
-      w.label ==
-          (label == 'My'
-              ? 'Settings'
-              : label == 'Collection'
-              ? 'Vocabulary'
-              : label == 'Interpreter'
-              ? 'Signs'
-              : label),
-);
+Finder nav(String label) => namedMainTab(label);
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
@@ -53,13 +43,7 @@ void main() {
     }
     expect(find.byType(PageView), findsNothing);
     expect(find.text('TODAY’S LESSON'), findsNothing);
-    await tester.tap(nav('Learn'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.byKey(const ValueKey('open-stage-practice')),
-    );
-    await tester.tap(find.byKey(const ValueKey('open-stage-practice')));
-    await tester.pumpAndSettle();
+    await openStagePractice(tester);
     expect(find.byKey(const ValueKey('stage-food:sign')), findsOneWidget);
     expect(find.byKey(const ValueKey('stage-food:word')), findsOneWidget);
     expect(
@@ -86,10 +70,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        2,
-      );
+      expect(selectedMainTab(tester), 2);
       await tester.tap(nav('Learn'));
       await tester.pumpAndSettle();
       expect(tester.widget<PageView>(scroll).controller!.page, position);
@@ -119,22 +100,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Start 2-card lesson'), findsOneWidget);
       expect(find.byType(SignPhoto), findsWidgets);
-      await tester.pageBack();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      if (find.byType(NavigationBar).evaluate().isEmpty) {
-        await tester.pageBack();
+      if (mainTab(2).evaluate().isEmpty) {
+        await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
       }
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
-      );
-      expect(
-        find.byKey(const ValueKey('vocabulary-category-cafe')),
-        findsOneWidget,
-      );
+      await returnToMain(tester);
+      expect(selectedMainTab(tester), 4);
+      await revealCurrent(tester, find.byKey(const ValueKey('settings-language')));
+      expect(find.byKey(const ValueKey('settings-language')), findsOneWidget);
     },
   );
   testWidgets(
@@ -146,19 +123,13 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(nav('My'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('settings-learning')));
-      await tester.pumpAndSettle();
-      expect(find.text('Romanization'), findsOneWidget);
-      await tester.tap(find.byType(SwitchListTile).first);
+      expect(find.text('Show romanization'), findsOneWidget);
+      await tester.tap(find.byType(Switch).first);
       await tester.pumpAndSettle();
       expect(s.settings['roman'], false);
       expect(s.known, 1);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        4,
-      );
+      await returnToMain(tester);
+      expect(selectedMainTab(tester), 4);
       expect((await store()).settings['roman'], false);
     },
   );
@@ -169,7 +140,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(nav('Collection'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('vocabulary-category-cafe')));
+    await tapVisible(
+      tester,
+      find.byKey(const ValueKey('vocabulary-category-cafe')),
+    );
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const ValueKey('category-search')),
@@ -212,7 +186,14 @@ void main() {
           'Interpreter',
           'My',
         ]) {
-          await tester.tap(nav(label));
+          final index = [
+            'Learn',
+            'Collection',
+            'Home',
+            'Interpreter',
+            'My',
+          ].indexOf(label);
+          await tester.tap(find.byType(NavigationDestination).at(index));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         }
@@ -277,17 +258,7 @@ void main() {
       await s.mark('sign:coffee', 'review');
       await tester.pumpWidget(GanpanApp(store: s));
       await tester.pumpAndSettle();
-      await tester.tap(nav('My'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('settings-advanced')));
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(
-        find.widgetWithText(ListTile, 'Review list and filters'),
-      );
-      await tester.tap(
-        find.widgetWithText(ListTile, 'Review list and filters'),
-      );
-      await tester.pumpAndSettle();
+      await openPracticeEntry(tester, 'Review');
       await tester.tap(find.widgetWithText(FilledButton, 'Start review'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('I know'));
@@ -295,16 +266,14 @@ void main() {
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
       expect(find.byType(ReviewPage), findsOneWidget);
-      await tester.pageBack();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      if (find.byType(NavigationBar).evaluate().isEmpty) {
-        await tester.pageBack();
+      if (mainTab(2).evaluate().isEmpty) {
+        await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
       }
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        4,
-      );
+      await returnToMain(tester);
+      expect(selectedMainTab(tester), 4);
       expect(s.progress['sign:coffee']!.status, LearningStatus.reviewCompleted);
       expect((await store()).marks['sign:coffee'], 'known');
     },
@@ -326,7 +295,7 @@ void main() {
       await tester.tap(find.byTooltip('Practice this sentence'));
       await tester.pumpAndSettle();
       expect(find.text(signCards.first.example), findsOneWidget);
-      await tester.pageBack();
+      await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.text('1 of 1'), findsOneWidget);
       expect(s.marks, isEmpty);

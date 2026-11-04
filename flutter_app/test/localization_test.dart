@@ -1,3 +1,5 @@
+import 'support/travel_navigation.dart';
+
 import 'dart:io';
 
 import 'package:ganpan/screens/settings_panel.dart';
@@ -122,24 +124,16 @@ void main() {
         final store = LearningStore(prefs);
         await tester.pumpWidget(GanpanApp(store: store));
         await tester.pumpAndSettle();
-        final bar = find.byType(NavigationBar);
+
         for (final scale in [1.0, 2.0]) {
           tester.platformDispatcher.textScaleFactorTestValue = scale;
           await tester.pumpAndSettle();
           for (var i = 0; i < 5; i++) {
-            final destination = find
-                .descendant(
-                  of: bar,
-                  matching: find.byType(NavigationDestination),
-                )
-                .at(i);
+            final destination = mainTab(i);
             await tester.tap(destination);
             await tester.pumpAndSettle();
             expect(tester.takeException(), isNull, reason: 'tab $i');
-            expect(
-              find.byKey(const ValueKey('ui-language-menu')),
-              findsOneWidget,
-            );
+            expect(mainTab(i), findsOneWidget);
           }
         }
         await tester.pumpWidget(const SizedBox());
@@ -174,34 +168,20 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GanpanApp(store: LearningStore(prefs)));
       await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<NavigationDestination>(
-              find.byType(NavigationDestination).at(2),
-            )
-            .label,
-        'Home',
-      );
-      await tester.tap(find.byType(NavigationDestination).last);
+      expect(tester.getSemantics(mainTab(2)).label, 'Home');
+      await tester.tap(mainTab(4));
       await tester.pumpAndSettle();
       for (final locale in uiLocales) {
-        await tester.tap(find.byKey(const ValueKey('ui-language-menu')));
+        await tester.tap(find.byKey(const ValueKey('settings-language')));
         await tester.pumpAndSettle();
-        expect(find.byType(CheckedPopupMenuItem<Locale>), findsNWidgets(6));
+        expect(find.byType(ListTile), findsNWidgets(6));
         await tester.tap(
-          find.byWidgetPredicate(
-            (w) => w is CheckedPopupMenuItem<Locale> && w.value == locale,
-          ),
+          find.widgetWithText(ListTile, languageNames[localeId(locale)]!),
         );
         await tester.pumpAndSettle();
         expect(prefs.getString(LocaleController.key), localeId(locale));
-        expect(
-          tester
-              .widget<NavigationBar>(find.byType(NavigationBar))
-              .selectedIndex,
-          4,
-        );
-        final context = tester.element(find.byType(NavigationBar));
+        expect(selectedMainTab(tester), 4);
+        final context = tester.element(mainTab(4));
         expect(
           Localizations.localeOf(context).languageCode,
           locale.languageCode,

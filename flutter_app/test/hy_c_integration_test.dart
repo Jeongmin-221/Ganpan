@@ -1,3 +1,5 @@
+import 'package:ganpan/reference/reference_widgets.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -367,7 +369,15 @@ void main() {
       );
       await t.tap(find.byKey(const ValueKey('translator-send')));
       await t.pumpAndSettle();
-      expect(find.textContaining('HY-C model is missing'), findsWidgets);
+      expect(
+        find.text('Select an existing GGUF file before translating.'),
+        findsOneWidget,
+      );
+      expect(
+        t.widget<RButton>(find.byKey(const ValueKey('translator-send'))).onTap,
+        isNull,
+      );
+      expect(models.verifications, 0);
       expect(find.byKey(const ValueKey('hy-c-settings')), findsOneWidget);
       expect(runtime.prompts, isEmpty);
       expect(voice.readings, isEmpty);

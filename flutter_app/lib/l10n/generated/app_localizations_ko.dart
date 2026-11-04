@@ -2096,6 +2096,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cMachineNote => '기계 번역에는 오류가 있을 수 있습니다.';
 
   @override
+  String get cAiTranslation => 'AI 번역';
+
+  @override
   String get tVocabulary => '단어장';
 
   @override
@@ -2638,6 +2641,214 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get hyDevice => 'HY-C · 기기 내 번역';
+
+  @override
+  String get hyTitle => 'HY-C · 온디바이스 번역';
+
+  @override
+  String get hyChecking => '기존 HY-C 모델 확인 중…';
+
+  @override
+  String get hyLoading => '기기에서 HY-C 모델 불러오는 중…';
+
+  @override
+  String get hyTranslating => '기기에서 HY-C로 번역 중…';
+
+  @override
+  String get hyUnsupported => '번역 미지원 — HY-C는 ARM64 Android 앱이 필요합니다.';
+
+  @override
+  String get hyLanguages => 'HY-C는 한국어와 영어만 지원합니다.';
+
+  @override
+  String get hyMissing =>
+      'HY-C 모델이 없습니다. HY-C 설정에서 기기에 있는 기존 GGUF 파일을 선택해 주세요. 자동 다운로드는 하지 않습니다.';
+
+  @override
+  String get hyInvalid =>
+      '검증된 HY-C 파일과 일치하지 않습니다. 기존 Hy-MT2 1.8B Q4_K_M GGUF 파일을 다시 선택해 주세요.';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C를 불러오지 못했습니다. 메모리를 많이 쓰는 앱을 닫고 다시 시도해 주세요. 원문은 보관됩니다.';
+
+  @override
+  String get hyTimeout => '기기 내 번역 시간이 초과됐습니다. 원문은 보관됩니다.';
+
+  @override
+  String get hyBusy => 'HY-C가 이전 작업을 마무리하고 있습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get hyFailed => '번역이 실패했거나 완료되지 않았습니다. 원문은 보관됩니다. 다시 시도해 주세요.';
+
+  @override
+  String get hyCancelled => '기기 내 번역을 취소했습니다. 원문은 보관됩니다.';
+
+  @override
+  String get hyRequired => 'HY-C는 ARM64 Android 기기가 필요합니다.';
+
+  @override
+  String get hyFound => '기존 모델을 찾았습니다. 불러오기 전에 SHA-256을 검사합니다.';
+
+  @override
+  String get hySelectMissing => '모델이 없습니다. 기기에 있는 기존 GGUF 파일을 선택해 주세요.';
+
+  @override
+  String get hyLocalOnly =>
+      '모델을 다운로드하지 않습니다. Model Lab은 저장소가 별도이므로 기기에 있는 기존 파일을 선택해 주세요.';
+
+  @override
+  String get hyImporting => '기존 모델 확인 또는 복사 중…';
+
+  @override
+  String get hySelect => '기존 GGUF 파일 선택';
+
+  @override
+  String get hyConfirm => '용어 의미 확인 (선택)';
+
+  @override
+  String get hyMeaningHelp =>
+      '확실하지 않으면 선택하지 마세요. 일치하는 표현 중 직접 확인한 의미만 용어 지시에 넣습니다. 장소나 상황을 추정하지 않습니다. 주제가 바뀌면 선택을 다시 확인해 주세요.';
+
+  @override
+  String get hyReview => '기계 번역에는 오류가 있을 수 있습니다. 고유명사·수량·부정·의료 정보를 확인하세요.';
+
+  @override
+  String get hyHashError => '파일 크기 또는 SHA-256이 검증된 HY-C 모델과 일치하지 않습니다.';
+
+  @override
+  String get hyStorageError => '기존 모델을 복사할 저장 공간이 부족합니다. 약 1.2 GB가 필요합니다.';
+
+  @override
+  String get hyOperationBusy => '로컬 모델 작업을 마무리하고 있습니다. 잠시 기다려 주세요.';
+
+  @override
+  String get hyImportError => '로컬 모델을 가져오지 못했습니다. 이전 모델은 보존됩니다.';
+
+  @override
+  String get hyCheckError => '로컬 모델을 확인하지 못했습니다.';
+
+  @override
+  String get hyImportFailed => '로컬 모델을 가져오지 못했습니다.';
+
+  @override
+  String get hyClose => '닫기';
+
+  @override
+  String get sPhaseConversation => '회화';
+
+  @override
+  String get sGoWords => '단어 학습으로';
+
+  @override
+  String get sGoConversation => '회화 학습으로';
+
+  @override
+  String get sKeyExpressions => '핵심 표현';
+
+  @override
+  String get sSituations => '상황별 대화';
+
+  @override
+  String sFromSign(String p0) {
+    return '관련 간판: $p0';
+  }
+
+  @override
+  String get sStudyWords => '학습 단어';
+
+  @override
+  String get sSavedTranslations => '저장한 표현';
+
+  @override
+  String get sSavedEmpty => '아직 저장한 표현이 없어요.';
+
+  @override
+  String get sSaveHint => '통역 결과를 저장하면 여기에 표시돼요.';
+
+  @override
+  String get sOpenSaved => '저장한 표현 보기';
+
+  @override
+  String get sUnknownSource => '번역 출처 미확인';
+
+  @override
+  String sEngineSource(String p0) {
+    return '번역 엔진: $p0';
+  }
+
+  @override
+  String get sDeviceSource => '기기에서 생성한 번역';
+
+  @override
+  String get sRemoteSource => '서버에서 생성한 번역';
+
+  @override
+  String get sOfflineReady => '오프라인 번역 준비 완료';
+
+  @override
+  String get sPrepareModel => '번역 모델 준비하기';
+
+  @override
+  String get sModelNeeded => '번역하려면 기존 GGUF 파일을 먼저 등록해 주세요.';
+
+  @override
+  String get sModelChecking => '번역 모델 확인 중…';
+
+  @override
+  String get sModelFileSeparate =>
+      'APK에는 모델이 없습니다. 일치하는 GGUF 파일을 별도로 전달받아 주세요.';
+
+  @override
+  String get sOriginalArt => '직접 제작한 학습용 일러스트';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '학습용 간판 일러스트. 한국어: $p0';
+  }
+
+  @override
+  String get sPharmacist => '약사';
+
+  @override
+  String get sSwapLanguages => '언어 방향 전환';
+
+  @override
+  String get sPlayTranslation => '번역문 듣기';
+
+  @override
+  String get sSavePhrase => '표현 저장';
+
+  @override
+  String get sCloseEmergency => '긴급 도움 닫기';
+
+  @override
+  String get sPlayPhrase => '표현 듣기';
+
+  @override
+  String get sSosAx => 'SOS 긴급 도움';
+
+  @override
+  String get sTranslateText => '입력한 문장 번역하기';
+
+  @override
+  String get sReadComplete => '읽기 완료';
+
+  @override
+  String get sFinishReading => '읽기 완료';
+
+  @override
+  String get sFinishReadingHint => '읽기 완료로 저장하고 돌아갑니다.';
+
+  @override
+  String get sPrivacyCurrent => '이 기기의 개인정보';
+
+  @override
+  String get sPrivacyIntro =>
+      '학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -3039,100 +3250,658 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get content_dialogue_photo_reply_meaning => '네, 괜찮아요.';
-  @override
-  String get hyDevice => 'HY-C · 기기 내 번역';
 
   @override
-  String get hyTitle => 'HY-C · 온디바이스 번역';
+  String get content_vocab_rice_meaning => '익힌 쌀밥';
 
   @override
-  String get hyChecking => '기존 HY-C 모델 확인 중…';
+  String get content_vocab_side_dish_meaning => '밥과 함께 먹는 음식';
 
   @override
-  String get hyLoading => '기기에서 HY-C 모델 불러오는 중…';
+  String get content_vocab_spoon_meaning => '국이나 밥을 떠먹는 도구';
 
   @override
-  String get hyTranslating => '기기에서 HY-C로 번역 중…';
+  String get content_vocab_chopsticks_meaning => '음식을 집는 두 개의 막대';
 
   @override
-  String get hyUnsupported => '번역 미지원 — HY-C는 ARM64 Android 앱이 필요합니다.';
+  String get content_vocab_table_meaning => '음식을 놓고 먹는 탁자';
 
   @override
-  String get hyLanguages => 'HY-C는 한국어와 영어만 지원합니다.';
+  String get content_vocab_serving_meaning => '한 사람이 먹을 음식의 양';
 
   @override
-  String get hyMissing =>
-      'HY-C 모델이 없습니다. HY-C 설정에서 기기에 있는 기존 GGUF 파일을 선택해 주세요. 자동 다운로드는 하지 않습니다.';
+  String get content_vocab_allergy_meaning => '특정 물질에 대한 몸의 과민 반응';
 
   @override
-  String get hyInvalid =>
-      '검증된 HY-C 파일과 일치하지 않습니다. 기존 Hy-MT2 1.8B Q4_K_M GGUF 파일을 다시 선택해 주세요.';
+  String get content_vocab_spicy_meaning => '고추처럼 얼얼한 맛이 나다';
 
   @override
-  String get hyLoadFailed =>
-      'HY-C를 불러오지 못했습니다. 메모리를 많이 쓰는 앱을 닫고 다시 시도해 주세요. 원문은 보관됩니다.';
+  String get content_vocab_tea_meaning => '찻잎 등을 우려낸 음료';
 
   @override
-  String get hyTimeout => '기기 내 번역 시간이 초과됐습니다. 원문은 보관됩니다.';
+  String get content_vocab_latte_meaning => '우유를 넣은 커피';
 
   @override
-  String get hyBusy => 'HY-C가 이전 작업을 마무리하고 있습니다. 잠시 후 다시 시도해 주세요.';
+  String get content_vocab_ice_meaning => '물이 얼어 굳어진 것';
 
   @override
-  String get hyFailed => '번역이 실패했거나 완료되지 않았습니다. 원문은 보관됩니다. 다시 시도해 주세요.';
+  String get content_vocab_hot_meaning => '온도가 매우 높다';
 
   @override
-  String get hyCancelled => '기기 내 번역을 취소했습니다. 원문은 보관됩니다.';
+  String get content_vocab_cup_meaning => '음료를 담는 그릇';
 
   @override
-  String get hyRequired => 'HY-C는 ARM64 Android 기기가 필요합니다.';
+  String get content_vocab_cup_size_meaning => '물건이 크거나 작은 정도';
 
   @override
-  String get hyFound => '기존 모델을 찾았습니다. 불러오기 전에 SHA-256을 검사합니다.';
+  String get content_vocab_sugar_meaning => '단맛을 내는 가루';
 
   @override
-  String get hySelectMissing => '모델이 없습니다. 기기에 있는 기존 GGUF 파일을 선택해 주세요.';
+  String get content_vocab_milk_meaning => '소에서 얻는 마시는 식품';
 
   @override
-  String get hyLocalOnly =>
-      '모델을 다운로드하지 않습니다. Model Lab은 저장소가 별도이므로 기기에 있는 기존 파일을 선택해 주세요.';
+  String get content_vocab_straw_meaning => '음료를 빨아 마시는 가는 관';
 
   @override
-  String get hyImporting => '기존 모델 확인 또는 복사 중…';
+  String get content_vocab_bus_meaning => '여러 사람이 함께 타는 대중교통';
 
   @override
-  String get hySelect => '기존 GGUF 파일 선택';
+  String get content_vocab_station_meaning => '기차나 지하철을 타고 내리는 곳';
 
   @override
-  String get hyConfirm => '용어 의미 확인 (선택)';
+  String get content_vocab_platform_meaning => '열차 등을 타고 내리는 장소';
 
   @override
-  String get hyMeaningHelp =>
-      '확실하지 않으면 선택하지 마세요. 일치하는 표현 중 직접 확인한 의미만 용어 지시에 넣습니다. 장소나 상황을 추정하지 않습니다. 주제가 바뀌면 선택을 다시 확인해 주세요.';
+  String get content_vocab_transfer_meaning => '다른 교통수단으로 갈아탐';
 
   @override
-  String get hyReview => '기계 번역에는 오류가 있을 수 있습니다. 고유명사·수량·부정·의료 정보를 확인하세요.';
+  String get content_vocab_transport_card_meaning => '대중교통 요금을 내는 카드';
 
   @override
-  String get hyHashError => '파일 크기 또는 SHA-256이 검증된 HY-C 모델과 일치하지 않습니다.';
+  String get content_vocab_fare_meaning => '교통수단 등을 이용할 때 내는 돈';
 
   @override
-  String get hyStorageError => '기존 모델을 복사할 저장 공간이 부족합니다. 약 1.2 GB가 필요합니다.';
+  String get content_vocab_destination_meaning => '가려고 하는 곳';
 
   @override
-  String get hyOperationBusy => '로컬 모델 작업을 마무리하고 있습니다. 잠시 기다려 주세요.';
+  String get content_vocab_route_meaning => '버스나 열차가 다니는 길';
 
   @override
-  String get hyImportError => '로컬 모델을 가져오지 못했습니다. 이전 모델은 보존됩니다.';
+  String get content_vocab_first_train_meaning => '하루 중 가장 먼저 출발하는 차';
 
   @override
-  String get hyCheckError => '로컬 모델을 확인하지 못했습니다.';
+  String get content_vocab_last_train_meaning => '하루 중 가장 늦게 출발하는 차';
 
   @override
-  String get hyImportFailed => '로컬 모델을 가져오지 못했습니다.';
+  String get content_vocab_top_up_meaning => '카드 등에 사용할 금액을 더 넣음';
 
   @override
-  String get hyClose => '닫기';
+  String get content_vocab_discount_meaning => '정해진 가격에서 값을 깎음';
+
+  @override
+  String get content_vocab_receipt_meaning => '돈을 낸 내용을 적은 종이';
+
+  @override
+  String get content_vocab_exchange_meaning => '산 물건을 다른 물건으로 바꿈';
+
+  @override
+  String get content_vocab_refund_meaning => '낸 돈을 돌려받음';
+
+  @override
+  String get content_vocab_cash_meaning => '지폐나 동전으로 된 돈';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '물건을 담는 봉지';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '옷이나 신발의 크기';
+
+  @override
+  String get content_vocab_medicine_meaning => '아픈 증상을 치료하거나 덜기 위한 것';
+
+  @override
+  String get content_vocab_prescription_meaning => '의사가 약의 종류와 용법을 적은 문서';
+
+  @override
+  String get content_vocab_cold_meaning => '기침이나 콧물 등이 나는 흔한 질환';
+
+  @override
+  String get content_vocab_headache_meaning => '머리가 아픈 증상';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '약을 조제하고 설명하는 전문가';
+
+  @override
+  String get content_vocab_hotel_meaning => '여행자가 돈을 내고 머무는 숙소';
+
+  @override
+  String get content_vocab_front_desk_meaning => '숙소에서 손님을 안내하는 곳';
+
+  @override
+  String get content_vocab_check_in_meaning => '숙소에 도착해 입실 절차를 밟음';
+
+  @override
+  String get content_vocab_check_out_meaning => '숙소를 떠나기 위해 퇴실 절차를 밟음';
+
+  @override
+  String get content_vocab_floor_meaning => '건물의 높이를 나누는 단위';
+
+  @override
+  String get content_vocab_elevator_meaning => '사람을 다른 층으로 옮기는 장치';
+
+  @override
+  String get content_vocab_towel_meaning => '몸이나 물기를 닦는 천';
+
+  @override
+  String get content_vocab_breakfast_meaning => '아침에 먹는 식사';
+
+  @override
+  String get content_vocab_wifi_meaning => '무선으로 인터넷에 연결하는 방식';
+
+  @override
+  String get content_vocab_heating_meaning => '실내를 따뜻하게 함';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '실내를 시원하게 하는 장치';
+
+  @override
+  String get content_vocab_password_meaning => '연결이나 출입에 사용하는 비밀 번호';
+
+  @override
+  String get content_vocab_left_meaning => '왼손이 있는 방향';
+
+  @override
+  String get content_vocab_right_meaning => '오른손이 있는 방향';
+
+  @override
+  String get content_vocab_straight_meaning => '방향을 바꾸지 않고 앞으로';
+
+  @override
+  String get content_vocab_intersection_meaning => '네 방향의 길이 만나는 곳';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '사람이 차도를 건너는 표시된 길';
+
+  @override
+  String get content_vocab_distance_meaning => '두 곳 사이의 떨어진 정도';
+
+  @override
+  String get content_vocab_nearby_meaning => '가까운 주변';
+
+  @override
+  String get content_vocab_admission_meaning => '안으로 들어갈 때 내는 돈';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '시설을 이용할 수 있는 시간';
+
+  @override
+  String get content_vocab_closed_day_meaning => '시설이 문을 열지 않는 날';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '입장권이나 표를 파는 곳';
+
+  @override
+  String get content_vocab_exhibition_meaning => '작품이나 물건을 보여주는 행사';
+
+  @override
+  String get content_vocab_guide_meaning => '방문객에게 이용 방법을 알려주는 사람';
+
+  @override
+  String get content_vocab_take_photo_meaning => '사진을 찍는 일';
+
+  @override
+  String get content_vocab_flash_meaning => '사진을 찍을 때 밝게 터지는 빛';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '멀리 경치를 볼 수 있는 곳';
+
+  @override
+  String get content_vocab_park_meaning => '쉬거나 산책하도록 마련한 공간';
+
+  @override
+  String get content_vocab_bench_meaning => '여러 사람이 앉는 긴 의자';
+
+  @override
+  String get content_vocab_information_meaning => '방문객에게 정보를 알려주는 곳';
+
+  @override
+  String get content_vocab_hospital_meaning => '진료와 치료를 받는 곳';
+
+  @override
+  String get content_vocab_police_meaning => '사람들의 안전과 질서를 지키는 기관';
+
+  @override
+  String get content_vocab_phone_meaning => '멀리 있는 사람과 말하는 기기나 방법';
+
+  @override
+  String get content_vocab_address_meaning => '사는 곳이나 건물의 위치를 나타내는 정보';
+
+  @override
+  String get content_vocab_lost_item_meaning => '잃어버린 물건';
+
+  @override
+  String get content_vocab_help_desk_meaning => '이용 방법이나 위치를 알려줌';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '비상시에 밖으로 나가는 문';
+
+  @override
+  String get content_vocab_belongings_meaning => '사용하거나 가지고 있는 것';
+
+  @override
+  String get content_vocab_english_meaning => '영어라는 언어';
+
+  @override
+  String get content_vocab_korean_meaning => '한국에서 사용하는 언어';
+
+  @override
+  String get content_vocab_men_meaning => '남성인 사람';
+
+  @override
+  String get content_vocab_women_meaning => '여성인 사람';
+
+  @override
+  String get content_sign_restaurant_meaning => '음식을 만들어 파는 곳';
+
+  @override
+  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식';
+
+  @override
+  String get content_sign_dine_in_meaning => '가게 안에서 음식을 먹음';
+
+  @override
+  String get content_sign_order_meaning => '먹을 음식을 고르는 절차';
+
+  @override
+  String get content_sign_self_service_meaning => '필요한 것을 직접 가져가는 방식';
+
+  @override
+  String get content_sign_cafe_meaning => '커피나 차를 마시는 가게';
+
+  @override
+  String get content_sign_order_counter_meaning => '음료나 음식을 주문하는 자리';
+
+  @override
+  String get content_sign_pickup_meaning => '주문한 음료나 음식을 받는 자리';
+
+  @override
+  String get content_sign_decaf_meaning => '카페인을 줄인 커피 종류';
+
+  @override
+  String get content_sign_takeout_meaning => '음료나 음식을 가지고 나감';
+
+  @override
+  String get content_sign_subway_meaning => '도시 안을 다니는 철도 교통';
+
+  @override
+  String get content_sign_bus_stop_meaning => '버스를 타고 내리는 곳';
+
+  @override
+  String get content_sign_platform_meaning => '열차나 버스를 타고 내리는 장소';
+
+  @override
+  String get content_sign_transfer_meaning => '다른 노선이나 교통수단으로 갈아탐';
+
+  @override
+  String get content_sign_ticket_office_meaning => '표나 입장권을 파는 곳';
+
+  @override
+  String get content_sign_card_top_up_meaning => '교통카드에 금액을 더 넣는 곳';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '택시를 기다리고 타는 곳';
+
+  @override
+  String get content_sign_boarding_meaning => '교통수단에 올라타는 장소';
+
+  @override
+  String get content_sign_discount_meaning => '정가보다 낮은 가격으로 판매함';
+
+  @override
+  String get content_sign_cashier_meaning => '물건값을 내는 자리';
+
+  @override
+  String get content_sign_exchange_meaning => '구입한 물건을 다른 것으로 바꿈';
+
+  @override
+  String get content_sign_refund_meaning => '구입한 물건의 돈을 돌려받음';
+
+  @override
+  String get content_sign_tax_free_meaning => '일정한 세금이 면제되는 판매';
+
+  @override
+  String get content_sign_card_payment_meaning => '카드로 물건값을 냄';
+
+  @override
+  String get content_sign_hotel_meaning => '여행 중 머무는 숙소';
+
+  @override
+  String get content_sign_front_desk_meaning => '숙소의 안내와 접수를 담당하는 곳';
+
+  @override
+  String get content_sign_check_in_meaning => '숙소에 도착해 입실하는 절차';
+
+  @override
+  String get content_sign_check_out_meaning => '숙소 이용을 마치고 퇴실하는 절차';
+
+  @override
+  String get content_sign_guest_room_meaning => '손님이 숙박하는 방';
+
+  @override
+  String get content_sign_breakfast_meaning => '숙소에서 제공하는 아침 식사';
+
+  @override
+  String get content_sign_elevator_meaning => '다른 층으로 이동하는 장치';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '비상시에 이용하는 계단';
+
+  @override
+  String get content_sign_wifi_meaning => '무선 인터넷 연결';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '담배를 피울 수 없는 객실';
+
+  @override
+  String get content_sign_entrance_meaning => '안으로 들어가는 곳';
+
+  @override
+  String get content_sign_information_meaning => '위치나 이용 방법을 알려줌';
+
+  @override
+  String get content_sign_crosswalk_meaning => '보행자가 길을 건너는 곳';
+
+  @override
+  String get content_sign_underpass_meaning => '땅 아래로 이어지는 통로';
+
+  @override
+  String get content_sign_this_way_meaning => '가리키는 방향';
+
+  @override
+  String get content_sign_construction_meaning => '시설이나 길을 고치는 중';
+
+  @override
+  String get content_sign_tourist_information_meaning => '여행 정보를 안내하는 곳';
+
+  @override
+  String get content_sign_museum_meaning => '유물이나 자료를 전시하는 곳';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '시설에 들어갈 수 있는 표';
+
+  @override
+  String get content_sign_opening_hours_meaning => '시설을 이용할 수 있는 시간';
+
+  @override
+  String get content_sign_closed_meaning => '시설이 문을 열지 않음';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '사진을 찍어도 되는 곳';
+
+  @override
+  String get content_sign_no_photos_meaning => '사진이나 영상을 찍을 수 없음';
+
+  @override
+  String get content_sign_exhibition_meaning => '작품이나 전시물을 보는 공간';
+
+  @override
+  String get content_sign_park_meaning => '산책하고 쉬는 공공 공간';
+
+  @override
+  String get content_sign_restroom_meaning => '용변을 보는 공간';
+
+  @override
+  String get content_sign_men_meaning => '남성이 이용하는 시설 표시';
+
+  @override
+  String get content_sign_women_meaning => '여성이 이용하는 시설 표시';
+
+  @override
+  String get content_sign_occupied_meaning => '다른 사람이 이용하고 있음';
+
+  @override
+  String get content_sign_lost_property_meaning => '잃어버린 물건을 찾는 곳';
+
+  @override
+  String get content_sign_police_station_meaning => '경찰이 업무를 보는 곳';
+
+  @override
+  String get content_sign_hospital_meaning => '진료를 받는 곳';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '비상시에 대피하는 출구';
+
+  @override
+  String get content_sign_no_smoking_meaning => '담배를 피울 수 없음';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '두 사람 자리';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '두 명인데, 자리가 있나요?';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning =>
+      '네, 이 테이블에 앉으세요.';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning =>
+      '밥 두 공기 주세요.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '재료 확인하기';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning =>
+      '주방에 확인해 볼게요.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '감사합니다. 맵지 않게 해 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '아이스 라테 주문하기';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning =>
+      '아이스 라테 한 잔 주세요.';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '어떤 크기로 드릴까요?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning =>
+      '작은 걸로요. 얼음은 조금만 넣어 주세요.';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '우유와 설탕';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '우유를 따로 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '네, 설탕도 필요하세요?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '아니요, 괜찮아요. 포장해 주세요.';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '교통카드 충전하기';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning =>
+      '교통카드를 충전하고 싶어요.';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '얼마를 충전하시겠어요?';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '만 원 충전해 주세요.';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '환승 승강장 찾기';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '2호선으로 환승하려면 어디로 가야 해요?';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning =>
+      '환승 표지를 따라가세요.';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning =>
+      '감사합니다. 승강장은 아래층에 있나요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '사이즈 교환하기';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '이 옷을 다른 사이즈로 교환할 수 있나요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning =>
+      '영수증을 보여 주시겠어요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '네, 여기 있어요.';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '약국에서';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '감기약이 있나요?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning =>
+      '어떤 증상이 있으세요?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning =>
+      '기침이 나고 머리가 아파요.';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '프런트에서 체크인';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '체크인하려고요. 예약했어요.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning =>
+      '예약하신 성함을 알려 주세요.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning =>
+      '김민수예요. 방은 몇 층인가요?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '객실에서 필요한 것 요청하기';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning =>
+      '수건 한 장 더 받을 수 있을까요?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '네, 가져다드릴게요.';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '감사합니다. 와이파이 비밀번호도 알려 주세요.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '횡단보도 찾기';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '길을 건너고 싶은데, 횡단보도가 어디예요?';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '앞 사거리에서 왼쪽으로 가세요.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning =>
+      '저쪽이요? 감사합니다.';
+
+  @override
+  String get content_dialogue_directions_construction_title => '공사 구간 돌아가기';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '공사 중인데, 이 길로 가도 되나요?';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '오른쪽 길로 돌아가세요.';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '그다음에는 똑바로 가면 되나요?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '박물관 입장권 사기';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '입장권 두 장 주세요. 입장료가 얼마예요?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning =>
+      '성인 한 분에 만 원이에요.';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning =>
+      '운영 시간은 몇 시까지예요?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '사진 촬영 확인하기';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      '이 전시실에서 사진을 찍어도 되나요?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '네, 하지만 플래시는 사용하지 마세요.';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning =>
+      '알겠습니다. 감사합니다.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '잃어버린 전화';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning =>
+      '안내 데스크에 물어보세요.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning =>
+      '영어로 설명해 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '이용 가능한 화장실 찾기';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '실례합니다. 화장실을 이용해도 되나요?';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '지금은 사용 중이에요. 잠시 기다려 주세요.';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '네, 감사합니다.';
 }
 
 /// The translations for Korean, as used in Republic of Korea (`ko_KR`).
@@ -5226,6 +5995,9 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get cMachineNote => '기계 번역에는 오류가 있을 수 있습니다.';
 
   @override
+  String get cAiTranslation => 'AI 번역';
+
+  @override
   String get tVocabulary => '단어장';
 
   @override
@@ -5768,6 +6540,214 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   }
 
   @override
+  String get hyDevice => 'HY-C · 기기 내 번역';
+
+  @override
+  String get hyTitle => 'HY-C · 온디바이스 번역';
+
+  @override
+  String get hyChecking => '기존 HY-C 모델 확인 중…';
+
+  @override
+  String get hyLoading => '기기에서 HY-C 모델 불러오는 중…';
+
+  @override
+  String get hyTranslating => '기기에서 HY-C로 번역 중…';
+
+  @override
+  String get hyUnsupported => '번역 미지원 — HY-C는 ARM64 Android 앱이 필요합니다.';
+
+  @override
+  String get hyLanguages => 'HY-C는 한국어와 영어만 지원합니다.';
+
+  @override
+  String get hyMissing =>
+      'HY-C 모델이 없습니다. HY-C 설정에서 기기에 있는 기존 GGUF 파일을 선택해 주세요. 자동 다운로드는 하지 않습니다.';
+
+  @override
+  String get hyInvalid =>
+      '검증된 HY-C 파일과 일치하지 않습니다. 기존 Hy-MT2 1.8B Q4_K_M GGUF 파일을 다시 선택해 주세요.';
+
+  @override
+  String get hyLoadFailed =>
+      'HY-C를 불러오지 못했습니다. 메모리를 많이 쓰는 앱을 닫고 다시 시도해 주세요. 원문은 보관됩니다.';
+
+  @override
+  String get hyTimeout => '기기 내 번역 시간이 초과됐습니다. 원문은 보관됩니다.';
+
+  @override
+  String get hyBusy => 'HY-C가 이전 작업을 마무리하고 있습니다. 잠시 후 다시 시도해 주세요.';
+
+  @override
+  String get hyFailed => '번역이 실패했거나 완료되지 않았습니다. 원문은 보관됩니다. 다시 시도해 주세요.';
+
+  @override
+  String get hyCancelled => '기기 내 번역을 취소했습니다. 원문은 보관됩니다.';
+
+  @override
+  String get hyRequired => 'HY-C는 ARM64 Android 기기가 필요합니다.';
+
+  @override
+  String get hyFound => '기존 모델을 찾았습니다. 불러오기 전에 SHA-256을 검사합니다.';
+
+  @override
+  String get hySelectMissing => '모델이 없습니다. 기기에 있는 기존 GGUF 파일을 선택해 주세요.';
+
+  @override
+  String get hyLocalOnly =>
+      '모델을 다운로드하지 않습니다. Model Lab은 저장소가 별도이므로 기기에 있는 기존 파일을 선택해 주세요.';
+
+  @override
+  String get hyImporting => '기존 모델 확인 또는 복사 중…';
+
+  @override
+  String get hySelect => '기존 GGUF 파일 선택';
+
+  @override
+  String get hyConfirm => '용어 의미 확인 (선택)';
+
+  @override
+  String get hyMeaningHelp =>
+      '확실하지 않으면 선택하지 마세요. 일치하는 표현 중 직접 확인한 의미만 용어 지시에 넣습니다. 장소나 상황을 추정하지 않습니다. 주제가 바뀌면 선택을 다시 확인해 주세요.';
+
+  @override
+  String get hyReview => '기계 번역에는 오류가 있을 수 있습니다. 고유명사·수량·부정·의료 정보를 확인하세요.';
+
+  @override
+  String get hyHashError => '파일 크기 또는 SHA-256이 검증된 HY-C 모델과 일치하지 않습니다.';
+
+  @override
+  String get hyStorageError => '기존 모델을 복사할 저장 공간이 부족합니다. 약 1.2 GB가 필요합니다.';
+
+  @override
+  String get hyOperationBusy => '로컬 모델 작업을 마무리하고 있습니다. 잠시 기다려 주세요.';
+
+  @override
+  String get hyImportError => '로컬 모델을 가져오지 못했습니다. 이전 모델은 보존됩니다.';
+
+  @override
+  String get hyCheckError => '로컬 모델을 확인하지 못했습니다.';
+
+  @override
+  String get hyImportFailed => '로컬 모델을 가져오지 못했습니다.';
+
+  @override
+  String get hyClose => '닫기';
+
+  @override
+  String get sPhaseConversation => '회화';
+
+  @override
+  String get sGoWords => '단어 학습으로';
+
+  @override
+  String get sGoConversation => '회화 학습으로';
+
+  @override
+  String get sKeyExpressions => '핵심 표현';
+
+  @override
+  String get sSituations => '상황별 대화';
+
+  @override
+  String sFromSign(String p0) {
+    return '관련 간판: $p0';
+  }
+
+  @override
+  String get sStudyWords => '학습 단어';
+
+  @override
+  String get sSavedTranslations => '저장한 표현';
+
+  @override
+  String get sSavedEmpty => '아직 저장한 표현이 없어요.';
+
+  @override
+  String get sSaveHint => '통역 결과를 저장하면 여기에 표시돼요.';
+
+  @override
+  String get sOpenSaved => '저장한 표현 보기';
+
+  @override
+  String get sUnknownSource => '번역 출처 미확인';
+
+  @override
+  String sEngineSource(String p0) {
+    return '번역 엔진: $p0';
+  }
+
+  @override
+  String get sDeviceSource => '기기에서 생성한 번역';
+
+  @override
+  String get sRemoteSource => '서버에서 생성한 번역';
+
+  @override
+  String get sOfflineReady => '오프라인 번역 준비 완료';
+
+  @override
+  String get sPrepareModel => '번역 모델 준비하기';
+
+  @override
+  String get sModelNeeded => '번역하려면 기존 GGUF 파일을 먼저 등록해 주세요.';
+
+  @override
+  String get sModelChecking => '번역 모델 확인 중…';
+
+  @override
+  String get sModelFileSeparate =>
+      'APK에는 모델이 없습니다. 일치하는 GGUF 파일을 별도로 전달받아 주세요.';
+
+  @override
+  String get sOriginalArt => '직접 제작한 학습용 일러스트';
+
+  @override
+  String sPracticeSignAx(String p0) {
+    return '학습용 간판 일러스트. 한국어: $p0';
+  }
+
+  @override
+  String get sPharmacist => '약사';
+
+  @override
+  String get sSwapLanguages => '언어 방향 전환';
+
+  @override
+  String get sPlayTranslation => '번역문 듣기';
+
+  @override
+  String get sSavePhrase => '표현 저장';
+
+  @override
+  String get sCloseEmergency => '긴급 도움 닫기';
+
+  @override
+  String get sPlayPhrase => '표현 듣기';
+
+  @override
+  String get sSosAx => 'SOS 긴급 도움';
+
+  @override
+  String get sTranslateText => '입력한 문장 번역하기';
+
+  @override
+  String get sReadComplete => '읽기 완료';
+
+  @override
+  String get sFinishReading => '읽기 완료';
+
+  @override
+  String get sFinishReadingHint => '읽기 완료로 저장하고 돌아갑니다.';
+
+  @override
+  String get sPrivacyCurrent => '이 기기의 개인정보';
+
+  @override
+  String get sPrivacyIntro =>
+      '학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -6169,98 +7149,656 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get content_dialogue_photo_reply_meaning => '네, 괜찮아요.';
-  @override
-  String get hyDevice => 'HY-C · 기기 내 번역';
 
   @override
-  String get hyTitle => 'HY-C · 온디바이스 번역';
+  String get content_vocab_rice_meaning => '익힌 쌀밥';
 
   @override
-  String get hyChecking => '기존 HY-C 모델 확인 중…';
+  String get content_vocab_side_dish_meaning => '밥과 함께 먹는 음식';
 
   @override
-  String get hyLoading => '기기에서 HY-C 모델 불러오는 중…';
+  String get content_vocab_spoon_meaning => '국이나 밥을 떠먹는 도구';
 
   @override
-  String get hyTranslating => '기기에서 HY-C로 번역 중…';
+  String get content_vocab_chopsticks_meaning => '음식을 집는 두 개의 막대';
 
   @override
-  String get hyUnsupported => '번역 미지원 — HY-C는 ARM64 Android 앱이 필요합니다.';
+  String get content_vocab_table_meaning => '음식을 놓고 먹는 탁자';
 
   @override
-  String get hyLanguages => 'HY-C는 한국어와 영어만 지원합니다.';
+  String get content_vocab_serving_meaning => '한 사람이 먹을 음식의 양';
 
   @override
-  String get hyMissing =>
-      'HY-C 모델이 없습니다. HY-C 설정에서 기기에 있는 기존 GGUF 파일을 선택해 주세요. 자동 다운로드는 하지 않습니다.';
+  String get content_vocab_allergy_meaning => '특정 물질에 대한 몸의 과민 반응';
 
   @override
-  String get hyInvalid =>
-      '검증된 HY-C 파일과 일치하지 않습니다. 기존 Hy-MT2 1.8B Q4_K_M GGUF 파일을 다시 선택해 주세요.';
+  String get content_vocab_spicy_meaning => '고추처럼 얼얼한 맛이 나다';
 
   @override
-  String get hyLoadFailed =>
-      'HY-C를 불러오지 못했습니다. 메모리를 많이 쓰는 앱을 닫고 다시 시도해 주세요. 원문은 보관됩니다.';
+  String get content_vocab_tea_meaning => '찻잎 등을 우려낸 음료';
 
   @override
-  String get hyTimeout => '기기 내 번역 시간이 초과됐습니다. 원문은 보관됩니다.';
+  String get content_vocab_latte_meaning => '우유를 넣은 커피';
 
   @override
-  String get hyBusy => 'HY-C가 이전 작업을 마무리하고 있습니다. 잠시 후 다시 시도해 주세요.';
+  String get content_vocab_ice_meaning => '물이 얼어 굳어진 것';
 
   @override
-  String get hyFailed => '번역이 실패했거나 완료되지 않았습니다. 원문은 보관됩니다. 다시 시도해 주세요.';
+  String get content_vocab_hot_meaning => '온도가 매우 높다';
 
   @override
-  String get hyCancelled => '기기 내 번역을 취소했습니다. 원문은 보관됩니다.';
+  String get content_vocab_cup_meaning => '음료를 담는 그릇';
 
   @override
-  String get hyRequired => 'HY-C는 ARM64 Android 기기가 필요합니다.';
+  String get content_vocab_cup_size_meaning => '물건이 크거나 작은 정도';
 
   @override
-  String get hyFound => '기존 모델을 찾았습니다. 불러오기 전에 SHA-256을 검사합니다.';
+  String get content_vocab_sugar_meaning => '단맛을 내는 가루';
 
   @override
-  String get hySelectMissing => '모델이 없습니다. 기기에 있는 기존 GGUF 파일을 선택해 주세요.';
+  String get content_vocab_milk_meaning => '소에서 얻는 마시는 식품';
 
   @override
-  String get hyLocalOnly =>
-      '모델을 다운로드하지 않습니다. Model Lab은 저장소가 별도이므로 기기에 있는 기존 파일을 선택해 주세요.';
+  String get content_vocab_straw_meaning => '음료를 빨아 마시는 가는 관';
 
   @override
-  String get hyImporting => '기존 모델 확인 또는 복사 중…';
+  String get content_vocab_bus_meaning => '여러 사람이 함께 타는 대중교통';
 
   @override
-  String get hySelect => '기존 GGUF 파일 선택';
+  String get content_vocab_station_meaning => '기차나 지하철을 타고 내리는 곳';
 
   @override
-  String get hyConfirm => '용어 의미 확인 (선택)';
+  String get content_vocab_platform_meaning => '열차 등을 타고 내리는 장소';
 
   @override
-  String get hyMeaningHelp =>
-      '확실하지 않으면 선택하지 마세요. 일치하는 표현 중 직접 확인한 의미만 용어 지시에 넣습니다. 장소나 상황을 추정하지 않습니다. 주제가 바뀌면 선택을 다시 확인해 주세요.';
+  String get content_vocab_transfer_meaning => '다른 교통수단으로 갈아탐';
 
   @override
-  String get hyReview => '기계 번역에는 오류가 있을 수 있습니다. 고유명사·수량·부정·의료 정보를 확인하세요.';
+  String get content_vocab_transport_card_meaning => '대중교통 요금을 내는 카드';
 
   @override
-  String get hyHashError => '파일 크기 또는 SHA-256이 검증된 HY-C 모델과 일치하지 않습니다.';
+  String get content_vocab_fare_meaning => '교통수단 등을 이용할 때 내는 돈';
 
   @override
-  String get hyStorageError => '기존 모델을 복사할 저장 공간이 부족합니다. 약 1.2 GB가 필요합니다.';
+  String get content_vocab_destination_meaning => '가려고 하는 곳';
 
   @override
-  String get hyOperationBusy => '로컬 모델 작업을 마무리하고 있습니다. 잠시 기다려 주세요.';
+  String get content_vocab_route_meaning => '버스나 열차가 다니는 길';
 
   @override
-  String get hyImportError => '로컬 모델을 가져오지 못했습니다. 이전 모델은 보존됩니다.';
+  String get content_vocab_first_train_meaning => '하루 중 가장 먼저 출발하는 차';
 
   @override
-  String get hyCheckError => '로컬 모델을 확인하지 못했습니다.';
+  String get content_vocab_last_train_meaning => '하루 중 가장 늦게 출발하는 차';
 
   @override
-  String get hyImportFailed => '로컬 모델을 가져오지 못했습니다.';
+  String get content_vocab_top_up_meaning => '카드 등에 사용할 금액을 더 넣음';
 
   @override
-  String get hyClose => '닫기';
+  String get content_vocab_discount_meaning => '정해진 가격에서 값을 깎음';
+
+  @override
+  String get content_vocab_receipt_meaning => '돈을 낸 내용을 적은 종이';
+
+  @override
+  String get content_vocab_exchange_meaning => '산 물건을 다른 물건으로 바꿈';
+
+  @override
+  String get content_vocab_refund_meaning => '낸 돈을 돌려받음';
+
+  @override
+  String get content_vocab_cash_meaning => '지폐나 동전으로 된 돈';
+
+  @override
+  String get content_vocab_shopping_bag_meaning => '물건을 담는 봉지';
+
+  @override
+  String get content_vocab_clothing_size_meaning => '옷이나 신발의 크기';
+
+  @override
+  String get content_vocab_medicine_meaning => '아픈 증상을 치료하거나 덜기 위한 것';
+
+  @override
+  String get content_vocab_prescription_meaning => '의사가 약의 종류와 용법을 적은 문서';
+
+  @override
+  String get content_vocab_cold_meaning => '기침이나 콧물 등이 나는 흔한 질환';
+
+  @override
+  String get content_vocab_headache_meaning => '머리가 아픈 증상';
+
+  @override
+  String get content_vocab_pharmacist_meaning => '약을 조제하고 설명하는 전문가';
+
+  @override
+  String get content_vocab_hotel_meaning => '여행자가 돈을 내고 머무는 숙소';
+
+  @override
+  String get content_vocab_front_desk_meaning => '숙소에서 손님을 안내하는 곳';
+
+  @override
+  String get content_vocab_check_in_meaning => '숙소에 도착해 입실 절차를 밟음';
+
+  @override
+  String get content_vocab_check_out_meaning => '숙소를 떠나기 위해 퇴실 절차를 밟음';
+
+  @override
+  String get content_vocab_floor_meaning => '건물의 높이를 나누는 단위';
+
+  @override
+  String get content_vocab_elevator_meaning => '사람을 다른 층으로 옮기는 장치';
+
+  @override
+  String get content_vocab_towel_meaning => '몸이나 물기를 닦는 천';
+
+  @override
+  String get content_vocab_breakfast_meaning => '아침에 먹는 식사';
+
+  @override
+  String get content_vocab_wifi_meaning => '무선으로 인터넷에 연결하는 방식';
+
+  @override
+  String get content_vocab_heating_meaning => '실내를 따뜻하게 함';
+
+  @override
+  String get content_vocab_air_conditioning_meaning => '실내를 시원하게 하는 장치';
+
+  @override
+  String get content_vocab_password_meaning => '연결이나 출입에 사용하는 비밀 번호';
+
+  @override
+  String get content_vocab_left_meaning => '왼손이 있는 방향';
+
+  @override
+  String get content_vocab_right_meaning => '오른손이 있는 방향';
+
+  @override
+  String get content_vocab_straight_meaning => '방향을 바꾸지 않고 앞으로';
+
+  @override
+  String get content_vocab_intersection_meaning => '네 방향의 길이 만나는 곳';
+
+  @override
+  String get content_vocab_crosswalk_meaning => '사람이 차도를 건너는 표시된 길';
+
+  @override
+  String get content_vocab_distance_meaning => '두 곳 사이의 떨어진 정도';
+
+  @override
+  String get content_vocab_nearby_meaning => '가까운 주변';
+
+  @override
+  String get content_vocab_admission_meaning => '안으로 들어갈 때 내는 돈';
+
+  @override
+  String get content_vocab_opening_hours_meaning => '시설을 이용할 수 있는 시간';
+
+  @override
+  String get content_vocab_closed_day_meaning => '시설이 문을 열지 않는 날';
+
+  @override
+  String get content_vocab_ticket_office_meaning => '입장권이나 표를 파는 곳';
+
+  @override
+  String get content_vocab_exhibition_meaning => '작품이나 물건을 보여주는 행사';
+
+  @override
+  String get content_vocab_guide_meaning => '방문객에게 이용 방법을 알려주는 사람';
+
+  @override
+  String get content_vocab_take_photo_meaning => '사진을 찍는 일';
+
+  @override
+  String get content_vocab_flash_meaning => '사진을 찍을 때 밝게 터지는 빛';
+
+  @override
+  String get content_vocab_viewpoint_meaning => '멀리 경치를 볼 수 있는 곳';
+
+  @override
+  String get content_vocab_park_meaning => '쉬거나 산책하도록 마련한 공간';
+
+  @override
+  String get content_vocab_bench_meaning => '여러 사람이 앉는 긴 의자';
+
+  @override
+  String get content_vocab_information_meaning => '방문객에게 정보를 알려주는 곳';
+
+  @override
+  String get content_vocab_hospital_meaning => '진료와 치료를 받는 곳';
+
+  @override
+  String get content_vocab_police_meaning => '사람들의 안전과 질서를 지키는 기관';
+
+  @override
+  String get content_vocab_phone_meaning => '멀리 있는 사람과 말하는 기기나 방법';
+
+  @override
+  String get content_vocab_address_meaning => '사는 곳이나 건물의 위치를 나타내는 정보';
+
+  @override
+  String get content_vocab_lost_item_meaning => '잃어버린 물건';
+
+  @override
+  String get content_vocab_help_desk_meaning => '이용 방법이나 위치를 알려줌';
+
+  @override
+  String get content_vocab_emergency_exit_meaning => '비상시에 밖으로 나가는 문';
+
+  @override
+  String get content_vocab_belongings_meaning => '사용하거나 가지고 있는 것';
+
+  @override
+  String get content_vocab_english_meaning => '영어라는 언어';
+
+  @override
+  String get content_vocab_korean_meaning => '한국에서 사용하는 언어';
+
+  @override
+  String get content_vocab_men_meaning => '남성인 사람';
+
+  @override
+  String get content_vocab_women_meaning => '여성인 사람';
+
+  @override
+  String get content_sign_restaurant_meaning => '음식을 만들어 파는 곳';
+
+  @override
+  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식';
+
+  @override
+  String get content_sign_dine_in_meaning => '가게 안에서 음식을 먹음';
+
+  @override
+  String get content_sign_order_meaning => '먹을 음식을 고르는 절차';
+
+  @override
+  String get content_sign_self_service_meaning => '필요한 것을 직접 가져가는 방식';
+
+  @override
+  String get content_sign_cafe_meaning => '커피나 차를 마시는 가게';
+
+  @override
+  String get content_sign_order_counter_meaning => '음료나 음식을 주문하는 자리';
+
+  @override
+  String get content_sign_pickup_meaning => '주문한 음료나 음식을 받는 자리';
+
+  @override
+  String get content_sign_decaf_meaning => '카페인을 줄인 커피 종류';
+
+  @override
+  String get content_sign_takeout_meaning => '음료나 음식을 가지고 나감';
+
+  @override
+  String get content_sign_subway_meaning => '도시 안을 다니는 철도 교통';
+
+  @override
+  String get content_sign_bus_stop_meaning => '버스를 타고 내리는 곳';
+
+  @override
+  String get content_sign_platform_meaning => '열차나 버스를 타고 내리는 장소';
+
+  @override
+  String get content_sign_transfer_meaning => '다른 노선이나 교통수단으로 갈아탐';
+
+  @override
+  String get content_sign_ticket_office_meaning => '표나 입장권을 파는 곳';
+
+  @override
+  String get content_sign_card_top_up_meaning => '교통카드에 금액을 더 넣는 곳';
+
+  @override
+  String get content_sign_taxi_stand_meaning => '택시를 기다리고 타는 곳';
+
+  @override
+  String get content_sign_boarding_meaning => '교통수단에 올라타는 장소';
+
+  @override
+  String get content_sign_discount_meaning => '정가보다 낮은 가격으로 판매함';
+
+  @override
+  String get content_sign_cashier_meaning => '물건값을 내는 자리';
+
+  @override
+  String get content_sign_exchange_meaning => '구입한 물건을 다른 것으로 바꿈';
+
+  @override
+  String get content_sign_refund_meaning => '구입한 물건의 돈을 돌려받음';
+
+  @override
+  String get content_sign_tax_free_meaning => '일정한 세금이 면제되는 판매';
+
+  @override
+  String get content_sign_card_payment_meaning => '카드로 물건값을 냄';
+
+  @override
+  String get content_sign_hotel_meaning => '여행 중 머무는 숙소';
+
+  @override
+  String get content_sign_front_desk_meaning => '숙소의 안내와 접수를 담당하는 곳';
+
+  @override
+  String get content_sign_check_in_meaning => '숙소에 도착해 입실하는 절차';
+
+  @override
+  String get content_sign_check_out_meaning => '숙소 이용을 마치고 퇴실하는 절차';
+
+  @override
+  String get content_sign_guest_room_meaning => '손님이 숙박하는 방';
+
+  @override
+  String get content_sign_breakfast_meaning => '숙소에서 제공하는 아침 식사';
+
+  @override
+  String get content_sign_elevator_meaning => '다른 층으로 이동하는 장치';
+
+  @override
+  String get content_sign_emergency_stairs_meaning => '비상시에 이용하는 계단';
+
+  @override
+  String get content_sign_wifi_meaning => '무선 인터넷 연결';
+
+  @override
+  String get content_sign_non_smoking_room_meaning => '담배를 피울 수 없는 객실';
+
+  @override
+  String get content_sign_entrance_meaning => '안으로 들어가는 곳';
+
+  @override
+  String get content_sign_information_meaning => '위치나 이용 방법을 알려줌';
+
+  @override
+  String get content_sign_crosswalk_meaning => '보행자가 길을 건너는 곳';
+
+  @override
+  String get content_sign_underpass_meaning => '땅 아래로 이어지는 통로';
+
+  @override
+  String get content_sign_this_way_meaning => '가리키는 방향';
+
+  @override
+  String get content_sign_construction_meaning => '시설이나 길을 고치는 중';
+
+  @override
+  String get content_sign_tourist_information_meaning => '여행 정보를 안내하는 곳';
+
+  @override
+  String get content_sign_museum_meaning => '유물이나 자료를 전시하는 곳';
+
+  @override
+  String get content_sign_admission_ticket_meaning => '시설에 들어갈 수 있는 표';
+
+  @override
+  String get content_sign_opening_hours_meaning => '시설을 이용할 수 있는 시간';
+
+  @override
+  String get content_sign_closed_meaning => '시설이 문을 열지 않음';
+
+  @override
+  String get content_sign_photos_allowed_meaning => '사진을 찍어도 되는 곳';
+
+  @override
+  String get content_sign_no_photos_meaning => '사진이나 영상을 찍을 수 없음';
+
+  @override
+  String get content_sign_exhibition_meaning => '작품이나 전시물을 보는 공간';
+
+  @override
+  String get content_sign_park_meaning => '산책하고 쉬는 공공 공간';
+
+  @override
+  String get content_sign_restroom_meaning => '용변을 보는 공간';
+
+  @override
+  String get content_sign_men_meaning => '남성이 이용하는 시설 표시';
+
+  @override
+  String get content_sign_women_meaning => '여성이 이용하는 시설 표시';
+
+  @override
+  String get content_sign_occupied_meaning => '다른 사람이 이용하고 있음';
+
+  @override
+  String get content_sign_lost_property_meaning => '잃어버린 물건을 찾는 곳';
+
+  @override
+  String get content_sign_police_station_meaning => '경찰이 업무를 보는 곳';
+
+  @override
+  String get content_sign_hospital_meaning => '진료를 받는 곳';
+
+  @override
+  String get content_sign_emergency_exit_meaning => '비상시에 대피하는 출구';
+
+  @override
+  String get content_sign_no_smoking_meaning => '담배를 피울 수 없음';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_title => '두 사람 자리';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_1_meaning =>
+      '두 명인데, 자리가 있나요?';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_2_meaning =>
+      '네, 이 테이블에 앉으세요.';
+
+  @override
+  String get content_dialogue_restaurant_dine_in_line_3_meaning =>
+      '밥 두 공기 주세요.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_title => '재료 확인하기';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_1_meaning =>
+      '땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_2_meaning =>
+      '주방에 확인해 볼게요.';
+
+  @override
+  String get content_dialogue_restaurant_allergy_line_3_meaning =>
+      '감사합니다. 맵지 않게 해 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_title => '아이스 라테 주문하기';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_1_meaning =>
+      '아이스 라테 한 잔 주세요.';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_2_meaning => '어떤 크기로 드릴까요?';
+
+  @override
+  String get content_dialogue_cafe_iced_latte_line_3_meaning =>
+      '작은 걸로요. 얼음은 조금만 넣어 주세요.';
+
+  @override
+  String get content_dialogue_cafe_milk_title => '우유와 설탕';
+
+  @override
+  String get content_dialogue_cafe_milk_line_1_meaning => '우유를 따로 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_2_meaning => '네, 설탕도 필요하세요?';
+
+  @override
+  String get content_dialogue_cafe_milk_line_3_meaning => '아니요, 괜찮아요. 포장해 주세요.';
+
+  @override
+  String get content_dialogue_transport_top_up_title => '교통카드 충전하기';
+
+  @override
+  String get content_dialogue_transport_top_up_line_1_meaning =>
+      '교통카드를 충전하고 싶어요.';
+
+  @override
+  String get content_dialogue_transport_top_up_line_2_meaning => '얼마를 충전하시겠어요?';
+
+  @override
+  String get content_dialogue_transport_top_up_line_3_meaning => '만 원 충전해 주세요.';
+
+  @override
+  String get content_dialogue_transport_transfer_title => '환승 승강장 찾기';
+
+  @override
+  String get content_dialogue_transport_transfer_line_1_meaning =>
+      '2호선으로 환승하려면 어디로 가야 해요?';
+
+  @override
+  String get content_dialogue_transport_transfer_line_2_meaning =>
+      '환승 표지를 따라가세요.';
+
+  @override
+  String get content_dialogue_transport_transfer_line_3_meaning =>
+      '감사합니다. 승강장은 아래층에 있나요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_title => '사이즈 교환하기';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_1_meaning =>
+      '이 옷을 다른 사이즈로 교환할 수 있나요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_2_meaning =>
+      '영수증을 보여 주시겠어요?';
+
+  @override
+  String get content_dialogue_shopping_exchange_line_3_meaning => '네, 여기 있어요.';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_title => '약국에서';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_1_meaning => '감기약이 있나요?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_2_meaning =>
+      '어떤 증상이 있으세요?';
+
+  @override
+  String get content_dialogue_shopping_pharmacy_line_3_meaning =>
+      '기침이 나고 머리가 아파요.';
+
+  @override
+  String get content_dialogue_stay_check_in_title => '프런트에서 체크인';
+
+  @override
+  String get content_dialogue_stay_check_in_line_1_meaning => '체크인하려고요. 예약했어요.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_2_meaning =>
+      '예약하신 성함을 알려 주세요.';
+
+  @override
+  String get content_dialogue_stay_check_in_line_3_meaning =>
+      '김민수예요. 방은 몇 층인가요?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_title => '객실에서 필요한 것 요청하기';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_1_meaning =>
+      '수건 한 장 더 받을 수 있을까요?';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_2_meaning => '네, 가져다드릴게요.';
+
+  @override
+  String get content_dialogue_stay_wifi_towels_line_3_meaning =>
+      '감사합니다. 와이파이 비밀번호도 알려 주세요.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_title => '횡단보도 찾기';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_1_meaning =>
+      '길을 건너고 싶은데, 횡단보도가 어디예요?';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_2_meaning =>
+      '앞 사거리에서 왼쪽으로 가세요.';
+
+  @override
+  String get content_dialogue_directions_crosswalk_line_3_meaning =>
+      '저쪽이요? 감사합니다.';
+
+  @override
+  String get content_dialogue_directions_construction_title => '공사 구간 돌아가기';
+
+  @override
+  String get content_dialogue_directions_construction_line_1_meaning =>
+      '공사 중인데, 이 길로 가도 되나요?';
+
+  @override
+  String get content_dialogue_directions_construction_line_2_meaning =>
+      '오른쪽 길로 돌아가세요.';
+
+  @override
+  String get content_dialogue_directions_construction_line_3_meaning =>
+      '그다음에는 똑바로 가면 되나요?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_title => '박물관 입장권 사기';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_1_meaning =>
+      '입장권 두 장 주세요. 입장료가 얼마예요?';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_2_meaning =>
+      '성인 한 분에 만 원이에요.';
+
+  @override
+  String get content_dialogue_sightseeing_tickets_line_3_meaning =>
+      '운영 시간은 몇 시까지예요?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_title => '사진 촬영 확인하기';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_1_meaning =>
+      '이 전시실에서 사진을 찍어도 되나요?';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_2_meaning =>
+      '네, 하지만 플래시는 사용하지 마세요.';
+
+  @override
+  String get content_dialogue_sightseeing_photos_line_3_meaning =>
+      '알겠습니다. 감사합니다.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_title => '잃어버린 전화';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_1_meaning =>
+      '휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_2_meaning =>
+      '안내 데스크에 물어보세요.';
+
+  @override
+  String get content_dialogue_everyday_lost_phone_line_3_meaning =>
+      '영어로 설명해 주실 수 있나요?';
+
+  @override
+  String get content_dialogue_everyday_restroom_title => '이용 가능한 화장실 찾기';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_1_meaning =>
+      '실례합니다. 화장실을 이용해도 되나요?';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_2_meaning =>
+      '지금은 사용 중이에요. 잠시 기다려 주세요.';
+
+  @override
+  String get content_dialogue_everyday_restroom_line_3_meaning => '네, 감사합니다.';
 }

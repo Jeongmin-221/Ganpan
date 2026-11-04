@@ -1,3 +1,5 @@
+import 'support/travel_navigation.dart';
+
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -226,31 +228,13 @@ void main() {
       expect(tester.takeException(), isNull);
     }
     await tester.pumpWidget(GanpanApp(store: await store()));
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Settings',
-      ),
-    );
+    await tester.tap(namedMainTab('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('settings-learning')));
-    await tester.pumpAndSettle();
-    expect(find.text('Romanization'), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
+    expect(find.text('Show romanization'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(
-      find.byWidgetPredicate(
-        (w) => w is NavigationDestination && w.label == 'Settings',
-      ),
-    );
+    await tester.tap(namedMainTab('Settings'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('settings-advanced')));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(
-      find.widgetWithText(ListTile, 'Review list and filters'),
-    );
-    await tester.tap(find.widgetWithText(ListTile, 'Review list and filters'));
-    await tester.pumpAndSettle();
+    await openPracticeEntry(tester, 'Review');
     expect(find.textContaining('Nothing to review yet'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

@@ -1,39 +1,124 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/data/travel_catalog.dart';
+import 'package:ganpan/reference/reference_catalog.dart';
 import 'package:ganpan/screens/category_explorers.dart';
 
-Future<void> openLegacyCollection(WidgetTester tester) async {
-  await tester.tap(find.byType(NavigationDestination).at(1));
-  await tester.pumpAndSettle();
-  final action = find.byKey(const ValueKey('open-learning-collection'));
-  await tester.ensureVisible(action);
-  await tester.pumpAndSettle();
-  await tester.tap(action);
+Finder mainTab(int index) => find.byKey(ValueKey('reference-tab-$index'));
+Finder namedMainTab(String label) => mainTab(switch (label) {
+  'Learn' => 0,
+  'Words' || 'Vocabulary' || 'Collection' => 1,
+  'Home' || 'ホーム' => 2,
+  'Signs' || 'Interpreter' => 3,
+  'Settings' || 'My' => 4,
+  _ => throw ArgumentError.value(label),
+});
+int selectedMainTab(WidgetTester tester) =>
+    List.generate(5, (i) => i).firstWhere(
+      (i) =>
+          tester
+              .getSemantics(mainTab(i))
+              .flagsCollection
+              .isSelected
+              .toBoolOrNull() ==
+          true,
+    );
+List<String> mainTabLabels(WidgetTester tester) => [
+  for (var i = 0; i < 5; i++) tester.getSemantics(mainTab(i)).label,
+];
+Future<void> tapVisible(WidgetTester tester, Finder target) async {
+  await revealCurrent(tester, target);
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
 
-Future<void> openLearningDashboard(WidgetTester tester) async {
-  await tester.tap(find.byType(NavigationDestination).at(4));
-  await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const ValueKey('settings-advanced')));
-  await tester.pumpAndSettle();
-  final action = find.widgetWithText(ListTile, 'Learning dashboard');
-  await tester.ensureVisible(action);
-  await tester.pumpAndSettle();
-  await tester.tap(action);
+Future<void> revealCurrent(WidgetTester tester, Finder target) async {
+  if (target.evaluate().isEmpty) {
+    final horizontal = target.toString().contains('sign-filter-');
+    final lists = find.byWidgetPredicate(
+      (widget) =>
+          widget is ListView &&
+          widget.scrollDirection ==
+              (horizontal ? Axis.horizontal : Axis.vertical),
+    );
+    final list = lists.evaluate().lastOrNull;
+    if (list != null) {
+      final scrollable = find
+          .descendant(
+            of: find.byWidget(list.widget),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      tester.state<ScrollableState>(scrollable).position.jumpTo(0);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        target,
+        400,
+        scrollable: find
+            .descendant(
+              of: find.byWidget(list.widget),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        maxScrolls: 30,
+      );
+    }
+  }
+  await Scrollable.ensureVisible(tester.element(target), alignment: .5);
   await tester.pumpAndSettle();
 }
+
+Future<void> openMorePractice(WidgetTester tester) async {
+  await tapVisible(tester, mainTab(4));
+  await tapVisible(tester, find.byKey(const ValueKey('settings-practice')));
+}
+
+Future<void> openPracticeEntry(WidgetTester tester, String title) async {
+  await openMorePractice(tester);
+  await tapVisible(tester, find.widgetWithText(ListTile, title));
+}
+
+Future<void> openLegacyCollection(WidgetTester tester) async {
+  if (find.byType(NavigationDestination).evaluate().isNotEmpty) {
+    await tapVisible(tester, find.byType(NavigationDestination).at(1));
+    await tapVisible(
+      tester,
+      find.byKey(const ValueKey('open-learning-collection')),
+    );
+    return;
+  }
+  await openPracticeEntry(tester, 'Photo cards');
+}
+
+Future<void> openLearningDashboard(WidgetTester tester) =>
+    openPracticeEntry(tester, 'Learning history');
+Future<void> openStagePractice(WidgetTester tester) =>
+    openPracticeEntry(tester, 'Stage practice');
 
 Future<void> chooseLearningCategory(WidgetTester tester, String id) async {
-  final carousel = find.byType(LearningCarousel);
-  final data = tester.widget<LearningCarousel>(carousel).catalog;
-  final index = data.categories.indexWhere((category) => category.id == id);
-  final page = tester.widget<PageView>(
-    find.descendant(of: carousel, matching: find.byType(PageView)),
+  final legacy = find.byType(LearningCarousel);
+  final carousel = legacy.evaluate().isNotEmpty
+      ? find.descendant(of: legacy, matching: find.byType(PageView))
+      : find.byKey(const ValueKey('learning-carousel'));
+  final categories = legacy.evaluate().isNotEmpty
+      ? tester.widget<LearningCarousel>(legacy).catalog.categories
+      : travelCategories;
+  expect(
+    find.byType(ReferenceLearn).evaluate().isNotEmpty ||
+        legacy.evaluate().isNotEmpty,
+    isTrue,
   );
-  page.controller!.jumpToPage(index);
+  final index = categories.indexWhere((category) => category.id == id);
+  expect(index, greaterThanOrEqualTo(0));
+  tester.widget<PageView>(carousel).controller!.jumpToPage(index);
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.byKey(ValueKey('learn-category-$id')));
-  await tester.tap(find.byKey(ValueKey('learn-category-$id')));
-  await tester.pumpAndSettle();
+  await tapVisible(tester, find.byKey(ValueKey('learn-category-$id')));
+}
+
+Future<void> returnToMain(WidgetTester tester) async {
+  for (var i = 0; i < 6 && mainTab(2).evaluate().isEmpty; i++) {
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+  }
+  expect(mainTab(2), findsOneWidget);
 }

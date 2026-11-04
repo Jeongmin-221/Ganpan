@@ -11,6 +11,7 @@ import '../voice_service.dart';
 import '../theme/category_theme.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
+import 'reference_saved.dart';
 
 class ReferenceLearn extends StatefulWidget {
   final int initialCategory;
@@ -57,16 +58,69 @@ class ReferenceLearnState extends State<ReferenceLearn> {
     final c = travelCategories[index];
     final p = widget.reading.value;
     final step = p?.categoryId == c.id ? p!.step : -1;
+    final completed = widget.reading.completedPhases(c.id);
     return LayoutBuilder(
       builder: (context, bounds) {
-        final sceneryHeight =
-            (bounds.maxHeight * .49).clamp(260.0, 360.0) +
+        final compact = bounds.maxHeight < 480;
+        final start = RButton(
+          key: ValueKey('learn-category-${c.id}'),
+          height: 56,
+          radius: 18,
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          onTap: () => widget.onStart(c),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Ri('play', size: 22, color: Colors.white),
+              const SizedBox(width: 10),
+              Flexible(
+                child: Rt(
+                  step < 0 ? 'Start' : 'Resume',
+                  size: 18,
+                  color: Colors.white,
+                  align: TextAlign.center,
+                ),
+              ),
+            ],
+          ),
+        );
+        var sceneryHeight =
+            (compact ? 120.0 : (bounds.maxHeight * .42).clamp(180.0, 330.0)) +
             (MediaQuery.textScalerOf(context).scale(26) - 26) * 2;
+        // The category title must fit even when a narrow screen and large
+        // system text wrap it onto several lines. Keep Start first in landscape.
+        for (final category in travelCategories) {
+          final painter =
+              TextPainter(
+                text: TextSpan(
+                  text: categoryName(context, category),
+                  style: const TextStyle(
+                    fontFamily: 'Plus Jakarta Sans',
+                    fontFamilyFallback: ['Noto Sans KR'],
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                    height: 1.25,
+                  ),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: MediaQuery.textScalerOf(context),
+                locale: Localizations.localeOf(context),
+              )..layout(
+                maxWidth: (bounds.maxWidth - 104).clamp(48, double.infinity),
+              );
+          final needed =
+              painter.height +
+              MediaQuery.textScalerOf(context).scale(16) * 1.5 +
+              64;
+          if (needed > sceneryHeight) sceneryHeight = needed;
+          painter.dispose();
+        }
         return ListView(
           primary: false,
           key: const PageStorageKey('reference-learn'),
           padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
           children: [
+            if (compact) ...[start, const SizedBox(height: 12)],
             SizedBox(
               height: sceneryHeight,
               child: PageView.builder(
@@ -197,13 +251,16 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      for (var i = 0; i < 4; i++)
+                      for (var i = 0; i < 3; i++)
                         Expanded(
                           child: Semantics(
                             key: ValueKey('learn-position-$i'),
                             container: true,
                             selected: i == step,
                             label: rStepLabel(context, i),
+                            hint: completed.contains(i)
+                                ? uiKey(context, 'sReadComplete')
+                                : null,
                             child: ExcludeSemantics(
                               child: Column(
                                 children: [
@@ -216,7 +273,9 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Ri(
-                                      R.stepIcons[i],
+                                      completed.contains(i)
+                                          ? 'check'
+                                          : R.stepIcons[i],
                                       color: i == step ? Colors.white : R.blue,
                                     ),
                                   ),
@@ -242,28 +301,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
               ),
             ),
             const SizedBox(height: 24),
-            RButton(
-              key: ValueKey('learn-category-${c.id}'),
-              height: 56,
-              radius: 18,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              onTap: () => widget.onStart(c),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Ri('play', size: 22, color: Colors.white),
-                  const SizedBox(width: 10),
-                  Flexible(
-                    child: Rt(
-                      step < 0 ? 'Start' : 'Resume',
-                      size: 18,
-                      color: Colors.white,
-                      align: TextAlign.center,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            if (!compact) start,
           ],
         );
       },
@@ -275,11 +313,13 @@ class ReferenceWords extends StatefulWidget {
   final LearningStore store;
   final VoiceService voice;
   final VoidCallback onTranslate;
+  final int openSavedRequest;
   const ReferenceWords({
     super.key,
     required this.store,
     required this.voice,
     required this.onTranslate,
+    this.openSavedRequest = 0,
   });
   @override
   State<ReferenceWords> createState() => _ReferenceWordsState();
@@ -288,8 +328,51 @@ class ReferenceWords extends StatefulWidget {
 class _ReferenceWordsState extends State<ReferenceWords> {
   String? expanded = 'restaurant';
   String query = '';
+  late bool showSaved = widget.openSavedRequest > 0;
+  @override
+  void didUpdateWidget(covariant ReferenceWords oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.openSavedRequest != widget.openSavedRequest) showSaved = true;
+  }
+
   @override
   Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+          child: Row(
+            children: [
+              for (final option in [
+                (false, 'Study words'),
+                (true, 'Saved translations'),
+              ])
+                Expanded(
+                  child: RButton(
+                    key: ValueKey(option.$1 ? 'words-saved' : 'words-study'),
+                    selected: showSaved == option.$1,
+                    color: showSaved == option.$1 ? R.soft : Colors.white,
+                    onTap: () => setState(() => showSaved = option.$1),
+                    child: Rt(option.$2, size: 13, align: TextAlign.center),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: showSaved
+              ? SavedExpressions(
+                  store: widget.store,
+                  voice: widget.voice,
+                  onTranslate: widget.onTranslate,
+                )
+              : _studyWords(context),
+        ),
+      ],
+    );
+  }
+
+  Widget _studyWords(BuildContext context) {
     final q = query.trim().toLowerCase();
     final results = travelCatalog.vocabulary
         .where(
@@ -563,16 +646,18 @@ Future<void> showReferenceWord(
                     Rt(w.roman, raw: true, color: R.blue),
                   const SizedBox(height: 8),
                   Rt(wordMeaning(context, w), raw: true, size: 20),
-                  const SizedBox(height: 20),
-                  Rt(w.example, raw: true, size: 21),
-                  const SizedBox(height: 6),
-                  Rt(
-                    exampleMeaning(context, w),
-                    raw: true,
-                    size: 14,
-                    weight: FontWeight.w400,
-                    color: R.muted,
-                  ),
+                  if (w.example.isNotEmpty) ...[
+                    const SizedBox(height: 20),
+                    Rt(w.example, raw: true, size: 21),
+                    const SizedBox(height: 6),
+                    Rt(
+                      exampleMeaning(context, w),
+                      raw: true,
+                      size: 14,
+                      weight: FontWeight.w400,
+                      color: R.muted,
+                    ),
+                  ],
                   const SizedBox(height: 20),
                   RButton(
                     onTap: () => voice.say(w.ko),
@@ -806,7 +891,6 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                                       store: widget.store,
                                       voice: widget.voice,
                                       onLearn: () {
-                                        Navigator.pop(context);
                                         final id =
                                             categoryId ??
                                             travelMemberships[w.id]!.first;
@@ -938,6 +1022,7 @@ class ReferenceSignDetail extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: RButton(
+                key: const ValueKey('learn-this-sign'),
                 onTap: onLearn,
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -980,128 +1065,141 @@ class ReferenceSignDetail extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Rt(
-            uiKey(context, 'rSignPhotoCaption'),
+            word.image?.endsWith('.svg') == true
+                ? uiKey(context, 'sOriginalArt')
+                : uiKey(context, 'rSignPhotoCaption'),
             raw: true,
             size: 11,
             weight: FontWeight.w600,
             color: R.muted,
           ),
-          const SizedBox(height: 14),
-          RSurface(
-            radius: 20,
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Rt(
-                            word.ko,
-                            raw: true,
-                            size: 32,
-                            weight: FontWeight.w800,
-                          ),
-                          if (store.settings['roman'] == true)
+          if (word.example.isNotEmpty) ...[
+            const SizedBox(height: 14),
+            RSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
                             Rt(
-                              word.roman,
+                              word.ko,
                               raw: true,
-                              size: 15,
-                              weight: FontWeight.w600,
-                              color: R.blue,
+                              size: 32,
+                              weight: FontWeight.w800,
                             ),
-                        ],
-                      ),
-                    ),
-                    rIconButton(
-                      'audio',
-                      () => voice.say(word.ko),
-                      key: const ValueKey('sign-detail-audio'),
-                      label: 'Listen',
-                      size: 56,
-                      color: R.blue,
-                      foreground: Colors.white,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 10),
-                Rt(
-                  wordMeaning(context, word),
-                  raw: true,
-                  size: 20,
-                  weight: FontWeight.w800,
-                ),
-                const SizedBox(height: 10),
-                Rt(
-                  contentText(context, word.id, 'note', word.note),
-                  raw: true,
-                  size: 15,
-                  weight: FontWeight.w400,
-                  color: const Color(0xff3a4a5e),
-                  height: 1.55,
-                ),
-                const SizedBox(height: 14),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (final c in categories)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: R.tints[R.index(c)],
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Rt(
-                          c.id == 'cafe' ? 'Café' : c.name,
-                          size: 12,
-                          color: R.accents[R.index(c)],
+                            if (store.settings['roman'] == true)
+                              Rt(
+                                word.roman,
+                                raw: true,
+                                size: 15,
+                                weight: FontWeight.w600,
+                                color: R.blue,
+                              ),
+                          ],
                         ),
                       ),
-                  ],
-                ),
-              ],
+                      rIconButton(
+                        'audio',
+                        () => voice.say(word.ko),
+                        key: const ValueKey('sign-detail-audio'),
+                        label: 'Listen',
+                        size: 56,
+                        color: R.blue,
+                        foreground: Colors.white,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Rt(
+                    wordMeaning(context, word),
+                    raw: true,
+                    size: 20,
+                    weight: FontWeight.w800,
+                  ),
+                  ListenableBuilder(
+                    listenable: voice,
+                    builder: (context, _) => voice.hasError
+                        ? Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: Rt(voice.status, size: 13, color: R.red),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                  const SizedBox(height: 10),
+                  Rt(
+                    contentText(context, word.id, 'note', word.note),
+                    raw: true,
+                    size: 15,
+                    weight: FontWeight.w400,
+                    color: const Color(0xff3a4a5e),
+                    height: 1.55,
+                  ),
+                  const SizedBox(height: 14),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    children: [
+                      for (final c in categories)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: R.tints[R.index(c)],
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Rt(
+                            c.id == 'cafe' ? 'Café' : c.name,
+                            size: 12,
+                            color: R.accents[R.index(c)],
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: 14),
-          RSurface(
-            radius: 20,
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Rt(
-                  word.id == 'sign:open' ? 'OPPOSITE SIGN' : 'EXAMPLE',
-                  size: 12,
-                  weight: FontWeight.w800,
-                  color: R.muted,
-                  spacing: 1,
-                ),
-                const SizedBox(height: 6),
-                Rt(
-                  word.id == 'sign:open' ? '영업 종료' : word.example,
-                  raw: true,
-                  size: 18,
-                  weight: FontWeight.w800,
-                ),
-                const SizedBox(height: 6),
-                Rt(
-                  word.id == 'sign:open'
-                      ? 'Closed'
-                      : exampleMeaning(context, word),
-                  size: 14,
-                  weight: FontWeight.w400,
-                  color: R.muted,
-                ),
-              ],
+            const SizedBox(height: 14),
+            RSurface(
+              radius: 20,
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Rt(
+                    word.id == 'sign:open' ? 'OPPOSITE SIGN' : 'EXAMPLE',
+                    size: 12,
+                    weight: FontWeight.w800,
+                    color: R.muted,
+                    spacing: 1,
+                  ),
+                  const SizedBox(height: 6),
+                  Rt(
+                    word.id == 'sign:open' ? '영업 종료' : word.example,
+                    raw: true,
+                    size: 18,
+                    weight: FontWeight.w800,
+                  ),
+                  const SizedBox(height: 6),
+                  Rt(
+                    word.id == 'sign:open'
+                        ? 'Closed'
+                        : exampleMeaning(context, word),
+                    size: 14,
+                    weight: FontWeight.w400,
+                    color: R.muted,
+                  ),
+                ],
+              ),
             ),
-          ),
+          ],
         ],
       ),
     );

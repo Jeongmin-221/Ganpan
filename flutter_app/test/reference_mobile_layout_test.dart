@@ -359,8 +359,8 @@ void main() {
         expect(t.getRect(send).bottom, lessThanOrEqualTo(keyboardTop));
         expect(field.bottom, lessThanOrEqualTo(keyboardTop));
         // Auxiliary controls remain scroll-reachable, not deleted in compact mode.
-        await reveal(t, find.byKey(const ValueKey('translator-mic-ko')));
-        target48(t, find.byKey(const ValueKey('translator-mic-ko')));
+        await reveal(t, find.byKey(const ValueKey('translator-mic')));
+        target48(t, find.byKey(const ValueKey('translator-mic')));
         expect(t.getRect(send).bottom, lessThanOrEqualTo(keyboardTop));
         debugPrint(
           'D14 320dp scale=2 IME=300: keyboardTop=$keyboardTop '
@@ -371,7 +371,7 @@ void main() {
         await t.pumpAndSettle();
         expect(t.widget<TextField>(input).controller!.text, draft);
         expect(
-          t.getRect(find.byKey(const ValueKey('translator-mic-ko'))).top,
+          t.getRect(find.byKey(const ValueKey('translator-mic'))).top,
           greaterThan(t.getRect(input).bottom),
         );
         await t.showKeyboard(input);

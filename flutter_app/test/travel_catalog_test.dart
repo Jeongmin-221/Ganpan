@@ -11,8 +11,8 @@ void main() {
     () {
       final categoryIds = travelCatalog.categories.map((c) => c.id).toSet();
       expect(categoryIds.length, travelCategories.length);
-      expect(travelCatalog.vocabulary, hasLength(30));
-      expect(travelCatalog.signs, hasLength(10));
+      expect(travelCatalog.vocabulary, hasLength(113));
+      expect(travelCatalog.signs, hasLength(68));
       for (final item in [...travelBasics, ...signCards]) {
         final memberships = travelMemberships[item.id]!;
         expect(memberships, isNotEmpty, reason: item.id);
@@ -65,11 +65,11 @@ void main() {
     expect(travelCatalog.dialoguesFor('unknown'), isEmpty);
     expect(travelCatalog.sign('stay', 'sign:coffee'), isNull);
     expect(travelCatalog.sign('cafe', 'unknown'), isNull);
-    expect(travelCatalog.signsFor('stay'), isEmpty);
+    expect(travelCatalog.signsFor('stay'), hasLength(10));
   });
 
   test(
-    'new category, dialogue and navigation text works in all four UI languages',
+    'new category, dialogue and navigation text works in all six UI languages',
     () async {
       for (final locale in uiLocales) {
         final l = await AppLocalizations.delegate.load(locale);
@@ -82,7 +82,7 @@ void main() {
           'Camera · coming soon',
           'Ready to explore Korea?',
           ...travelCategories.expand((c) => [c.name, c.description]),
-          ...travelDialogues.expand(
+          ...legacyTravelDialogues.expand(
             (d) => [
               d.title,
               ...d.lines.expand(

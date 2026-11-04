@@ -800,6 +800,7 @@ rSignPhotoCaption|AI 生成的範例照片|AI 生成的示例相片
 rWordListen|聆聽 {p0} 的發音|聽 {p0} 嘅發音
 rDevelopment|開發者工具|開發者工具
 rActiveScenery|旅行風景 · {p0}|旅遊風景 · {p0}
+cAiTranslation|AI 翻譯|AI 翻譯
 hyBusy|HY-C 正在結束上一項操作。請稍候重試。|HY-C 正在結束上一項操作。請稍候重試。
 hyCancelled|已取消裝置內翻譯。原文已保留。|已取消設備內翻譯。原文已保留。
 hyCheckError|無法檢查本地模型。|無法檢查本地模型。
