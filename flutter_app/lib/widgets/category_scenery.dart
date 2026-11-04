@@ -13,6 +13,12 @@ class CategoryCanvas extends StatelessWidget {
   final Widget child;
   const CategoryCanvas({super.key, required this.child});
 
+  // Keep the category key on the world, but let AnimatedSwitcher assign its
+  // unique entry number to each fade. Its default keyed FadeTransition makes
+  // two still-outgoing visits to the same world collide in the layout Stack.
+  static Widget _fade(Widget child, Animation<double> animation) =>
+      FadeTransition(opacity: animation, child: child);
+
   @override
   Widget build(BuildContext context) {
     final visual = CategoryThemeScope.visualOf(context);
@@ -28,6 +34,7 @@ class CategoryCanvas extends StatelessWidget {
             child: ExcludeSemantics(
               child: IgnorePointer(
                 child: AnimatedSwitcher(
+                  transitionBuilder: _fade,
                   duration: MediaQuery.disableAnimationsOf(context)
                       ? Duration.zero
                       : const Duration(milliseconds: 220),
