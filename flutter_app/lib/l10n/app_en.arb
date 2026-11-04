@@ -4882,6 +4882,36 @@
     "description": "Your study records and settings are stored on this device. Speech services may need a network connection.",
     "placeholders": {}
   },
+  "qDeleteSaved": "Delete saved phrase",
+  "@qDeleteSaved": {
+    "description": "Delete saved phrase",
+    "placeholders": {}
+  },
+  "qDeleteConfirm": "Delete this saved phrase?",
+  "@qDeleteConfirm": {
+    "description": "Delete this saved phrase?",
+    "placeholders": {}
+  },
+  "qDeleteBody": "Only this phrase and its learning status will be removed.",
+  "@qDeleteBody": {
+    "description": "Only this phrase and its learning status will be removed.",
+    "placeholders": {}
+  },
+  "qDelete": "Delete",
+  "@qDelete": {
+    "description": "Delete",
+    "placeholders": {}
+  },
+  "qDeleteFailed": "Could not delete this phrase. Please retry.",
+  "@qDeleteFailed": {
+    "description": "Could not delete this phrase. Please retry.",
+    "placeholders": {}
+  },
+  "qCancelTranslation": "Cancel translation",
+  "@qCancelTranslation": {
+    "description": "Cancel translation",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

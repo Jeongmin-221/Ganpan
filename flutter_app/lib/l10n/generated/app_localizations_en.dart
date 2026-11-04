@@ -2983,6 +2983,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your study records and settings are stored on this device. Speech services may need a network connection.';
 
   @override
+  String get qDeleteSaved => 'Delete saved phrase';
+
+  @override
+  String get qDeleteConfirm => 'Delete this saved phrase?';
+
+  @override
+  String get qDeleteBody =>
+      'Only this phrase and its learning status will be removed.';
+
+  @override
+  String get qDelete => 'Delete';
+
+  @override
+  String get qDeleteFailed => 'Could not delete this phrase. Please retry.';
+
+  @override
+  String get qCancelTranslation => 'Cancel translation';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

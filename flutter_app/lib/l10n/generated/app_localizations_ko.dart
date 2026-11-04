@@ -2849,6 +2849,24 @@ class AppLocalizationsKo extends AppLocalizations {
       '학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.';
 
   @override
+  String get qDeleteSaved => '저장한 표현 삭제';
+
+  @override
+  String get qDeleteConfirm => '이 저장한 표현을 삭제할까요?';
+
+  @override
+  String get qDeleteBody => '이 표현과 해당 학습 상태만 삭제합니다.';
+
+  @override
+  String get qDelete => '삭제';
+
+  @override
+  String get qDeleteFailed => '표현을 삭제하지 못했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get qCancelTranslation => '번역 중지';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -6746,6 +6764,24 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   @override
   String get sPrivacyIntro =>
       '학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.';
+
+  @override
+  String get qDeleteSaved => '저장한 표현 삭제';
+
+  @override
+  String get qDeleteConfirm => '이 저장한 표현을 삭제할까요?';
+
+  @override
+  String get qDeleteBody => '이 표현과 해당 학습 상태만 삭제합니다.';
+
+  @override
+  String get qDelete => '삭제';
+
+  @override
+  String get qDeleteFailed => '표현을 삭제하지 못했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get qCancelTranslation => '번역 중지';
 
   @override
   String get content_coffee_meaning => '커피 음료';

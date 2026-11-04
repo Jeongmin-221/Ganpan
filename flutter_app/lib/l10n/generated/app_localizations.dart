@@ -5319,6 +5319,42 @@ abstract class AppLocalizations {
   /// **'Your study records and settings are stored on this device. Speech services may need a network connection.'**
   String get sPrivacyIntro;
 
+  /// Delete saved phrase
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved phrase'**
+  String get qDeleteSaved;
+
+  /// Delete this saved phrase?
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this saved phrase?'**
+  String get qDeleteConfirm;
+
+  /// Only this phrase and its learning status will be removed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this phrase and its learning status will be removed.'**
+  String get qDeleteBody;
+
+  /// Delete
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get qDelete;
+
+  /// Could not delete this phrase. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete this phrase. Please retry.'**
+  String get qDeleteFailed;
+
+  /// Cancel translation
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel translation'**
+  String get qCancelTranslation;
+
   /// Coffee
   ///
   /// In en, this message translates to:

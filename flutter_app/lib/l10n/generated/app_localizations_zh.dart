@@ -2824,6 +2824,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
 
   @override
+  String get qDeleteSaved => '删除已保存短语';
+
+  @override
+  String get qDeleteConfirm => '删除这条已保存短语？';
+
+  @override
+  String get qDeleteBody => '仅删除这条短语及其学习状态。';
+
+  @override
+  String get qDelete => '删除';
+
+  @override
+  String get qDeleteFailed => '无法删除短语，请重试。';
+
+  @override
+  String get qCancelTranslation => '停止翻译';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -6665,6 +6683,24 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
+
+  @override
+  String get qDeleteSaved => '删除已保存短语';
+
+  @override
+  String get qDeleteConfirm => '删除这条已保存短语？';
+
+  @override
+  String get qDeleteBody => '仅删除这条短语及其学习状态。';
+
+  @override
+  String get qDelete => '删除';
+
+  @override
+  String get qDeleteFailed => '无法删除短语，请重试。';
+
+  @override
+  String get qCancelTranslation => '停止翻译';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -10510,6 +10546,24 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get sPrivacyIntro => '学习记录和设置保存在此设备上。语音服务可能需要联网。';
 
   @override
+  String get qDeleteSaved => '删除已保存短语';
+
+  @override
+  String get qDeleteConfirm => '删除这条已保存短语？';
+
+  @override
+  String get qDeleteBody => '仅删除这条短语及其学习状态。';
+
+  @override
+  String get qDelete => '删除';
+
+  @override
+  String get qDeleteFailed => '无法删除短语，请重试。';
+
+  @override
+  String get qCancelTranslation => '停止翻译';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -14351,6 +14405,24 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。';
+
+  @override
+  String get qDeleteSaved => '刪除已儲存的短語';
+
+  @override
+  String get qDeleteConfirm => '要刪除這個已儲存的短語嗎？';
+
+  @override
+  String get qDeleteBody => '只會刪除此短語及其學習狀態。';
+
+  @override
+  String get qDelete => '刪除';
+
+  @override
+  String get qDeleteFailed => '無法刪除短語，請再試一次。';
+
+  @override
+  String get qCancelTranslation => '停止翻譯';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -18198,6 +18270,24 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連線。';
 
   @override
+  String get qDeleteSaved => '刪除已儲存語句';
+
+  @override
+  String get qDeleteConfirm => '刪除這句已儲存語句？';
+
+  @override
+  String get qDeleteBody => '只會刪除此語句及其學習狀態。';
+
+  @override
+  String get qDelete => '刪除';
+
+  @override
+  String get qDeleteFailed => '未能刪除語句，請重試。';
+
+  @override
+  String get qCancelTranslation => '停止翻譯';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -22039,6 +22129,24 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get sPrivacyIntro => '學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。';
+
+  @override
+  String get qDeleteSaved => '刪除已儲存的短語';
+
+  @override
+  String get qDeleteConfirm => '要刪除這個已儲存的短語嗎？';
+
+  @override
+  String get qDeleteBody => '只會刪除此短語及其學習狀態。';
+
+  @override
+  String get qDelete => '刪除';
+
+  @override
+  String get qDeleteFailed => '無法刪除短語，請再試一次。';
+
+  @override
+  String get qCancelTranslation => '停止翻譯';
 
   @override
   String get content_coffee_meaning => '咖啡';

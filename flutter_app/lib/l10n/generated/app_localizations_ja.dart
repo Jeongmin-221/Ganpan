@@ -2833,6 +2833,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sPrivacyIntro => '学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。';
 
   @override
+  String get qDeleteSaved => '保存したフレーズを削除';
+
+  @override
+  String get qDeleteConfirm => 'このフレーズを削除しますか？';
+
+  @override
+  String get qDeleteBody => 'このフレーズとその学習状態だけを削除します。';
+
+  @override
+  String get qDelete => '削除';
+
+  @override
+  String get qDeleteFailed => '削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get qCancelTranslation => '翻訳を中止';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -6705,6 +6723,24 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get sPrivacyIntro => '学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。';
+
+  @override
+  String get qDeleteSaved => '保存したフレーズを削除';
+
+  @override
+  String get qDeleteConfirm => 'このフレーズを削除しますか？';
+
+  @override
+  String get qDeleteBody => 'このフレーズとその学習状態だけを削除します。';
+
+  @override
+  String get qDelete => '削除';
+
+  @override
+  String get qDeleteFailed => '削除できませんでした。もう一度お試しください。';
+
+  @override
+  String get qCancelTranslation => '翻訳を中止';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

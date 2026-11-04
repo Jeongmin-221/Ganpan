@@ -34,3 +34,9 @@ sFinishReading|Finish lesson|읽기 완료|学習を完了|完成阅读|完成�
 sFinishReadingHint|Save this lesson as read and return.|읽기 완료로 저장하고 돌아갑니다.|学習済みとして保存して戻ります。|保存为已读并返回。|儲存為已讀並返回。|儲存為已讀並返回。
 sPrivacyCurrent|Privacy on this device|이 기기의 개인정보|この端末のプライバシー|此设备上的隐私|此裝置上的隱私|此裝置上的私隱
 sPrivacyIntro|Your study records and settings are stored on this device. Speech services may need a network connection.|학습 기록과 설정은 이 기기에 저장됩니다. 음성 서비스는 인터넷 연결이 필요할 수 있습니다.|学習記録と設定はこの端末に保存されます。音声サービスにはネット接続が必要な場合があります。|学习记录和设置保存在此设备上。语音服务可能需要联网。|學習紀錄和設定儲存在此裝置上。語音服務可能需要連網。|學習紀錄和設定儲存在此裝置上。語音服務可能需要連線。
+qDeleteSaved|Delete saved phrase|저장한 표현 삭제|保存したフレーズを削除|删除已保存短语|刪除已儲存的短語|刪除已儲存語句
+qDeleteConfirm|Delete this saved phrase?|이 저장한 표현을 삭제할까요?|このフレーズを削除しますか？|删除这条已保存短语？|要刪除這個已儲存的短語嗎？|刪除這句已儲存語句？
+qDeleteBody|Only this phrase and its learning status will be removed.|이 표현과 해당 학습 상태만 삭제합니다.|このフレーズとその学習状態だけを削除します。|仅删除这条短语及其学习状态。|只會刪除此短語及其學習狀態。|只會刪除此語句及其學習狀態。
+qDelete|Delete|삭제|削除|删除|刪除|刪除
+qDeleteFailed|Could not delete this phrase. Please retry.|표현을 삭제하지 못했습니다. 다시 시도해 주세요.|削除できませんでした。もう一度お試しください。|无法删除短语，请重试。|無法刪除短語，請再試一次。|未能刪除語句，請重試。
+qCancelTranslation|Cancel translation|번역 중지|翻訳を中止|停止翻译|停止翻譯|停止翻譯

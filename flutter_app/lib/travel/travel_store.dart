@@ -172,14 +172,14 @@ class TravelStore extends ChangeNotifier {
     if (!_disposed) notifyListeners();
   }
 
-  Future<bool> _mutate(void Function() change) {
+  Future<bool> _mutate(void Function() change, {bool Function()? canApply}) {
     var ok = false;
     final previous = _pendingWrite;
     Future<void> run() async {
       // Read the latest shared cache under the queue, preserving other keys.
       // A late screen save must not overwrite another screen's new phrase.
       _read();
-      if (_blocked) return;
+      if (_blocked || (canApply != null && !canApply())) return;
       final oldSaved = List<SavedPhrase>.of(saved),
           oldStates = {
             for (final e in states.entries)
@@ -272,6 +272,14 @@ class TravelStore extends ChangeNotifier {
       _mutate(() {
         states[id] = {...state(id), 'learned': learned, 'review': review};
       });
+  Future<bool> removeSaved(String id) {
+    if (!id.startsWith('saved:')) return Future.value(false);
+    return _mutate(() {
+      saved.removeWhere((phrase) => phrase.id == id);
+      states.remove(id);
+    }, canApply: () => saved.any((phrase) => phrase.id == id));
+  }
+
   Future<bool> answer(String id, bool correct) => _mutate(() {
     final before = state(id);
     states[id] = {

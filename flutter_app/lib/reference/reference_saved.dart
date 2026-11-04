@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../learning_store.dart';
+import '../l10n/localization.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
 import '../widgets/translation_credit.dart';
@@ -23,6 +24,47 @@ class SavedExpressions extends StatefulWidget {
 
 class _SavedExpressionsState extends State<SavedExpressions> {
   late var book = TravelStore(widget.store.prefs, legacy: widget.store);
+  final deleting = <String>{};
+  Future<void> remove(SavedPhrase phrase) async {
+    if (deleting.contains(phrase.id)) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        scrollable: true,
+        title: Text(uiKey(dialog, 'qDeleteConfirm')),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(phrase.ko),
+            const SizedBox(height: 12),
+            Text(uiKey(dialog, 'qDeleteBody')),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialog, false),
+            child: Text(rLabel(dialog, 'Cancel')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialog, true),
+            child: Text(uiKey(dialog, 'qDelete')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    setState(() => deleting.add(phrase.id));
+    final removed = await book.removeSaved(phrase.id);
+    if (!mounted) return;
+    setState(() => deleting.remove(phrase.id));
+    if (!removed) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(uiKey(context, 'qDeleteFailed'))));
+    }
+  }
+
   @override
   void didUpdateWidget(covariant SavedExpressions oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -76,7 +118,29 @@ class _SavedExpressionsState extends State<SavedExpressions> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Rt(phrase.ko, raw: true, size: 21, weight: FontWeight.w800),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Rt(
+                        phrase.ko,
+                        raw: true,
+                        size: 21,
+                        weight: FontWeight.w800,
+                      ),
+                    ),
+                    IconButton(
+                      key: ValueKey('delete-saved-${phrase.id}'),
+                      tooltip: uiKey(context, 'qDeleteSaved'),
+                      style: IconButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      onPressed: deleting.contains(phrase.id)
+                          ? null
+                          : () => remove(phrase),
+                      icon: const Icon(Icons.delete_outline, size: 22),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 6),
                 Rt(phrase.en, raw: true, size: 15, weight: FontWeight.w400),
                 TranslationCredit.forPhrase(phrase),

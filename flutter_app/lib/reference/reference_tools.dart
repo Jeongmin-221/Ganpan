@@ -45,6 +45,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   final scroll = ScrollController();
   Future<void> autoWrites = Future.value();
   bool queued = false;
+  int submission = 0;
   @override
   void initState() {
     super.initState();
@@ -107,6 +108,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   }
 
   Future<void> send() async {
+    final ticket = ++submission;
     final draft = input.text;
     final result = conversation.send(input.text);
     final submitted = conversation.messages.lastOrNull;
@@ -115,6 +117,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
       FocusManager.instance.primaryFocus?.unfocus();
     }
     await result;
+    if (!mounted || ticket != submission) return;
     if (mounted &&
         submitted != null &&
         conversation.messages.contains(submitted) &&
@@ -161,6 +164,8 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   @override
   Widget build(BuildContext context) {
     final enabled = conversation.canTranslate;
+    final canCancel =
+        conversation.busy && conversation.engine is ManagedTranslationEngine;
     final fromKo = conversation.fromKorean;
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
     final last = conversation.messages.lastOrNull;
@@ -204,10 +209,14 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   ),
                   const SizedBox(width: 8),
                   rIconButton(
-                    'send',
-                    enabled ? send : null,
+                    canCancel ? 'close' : 'send',
+                    canCancel
+                        ? conversation.cancelTranslation
+                        : enabled
+                        ? send
+                        : null,
                     key: const ValueKey('translator-send'),
-                    label: 'Translate text',
+                    label: canCancel ? 'Cancel translation' : 'Translate text',
                     size: 48,
                     color: R.blue,
                     foreground: Colors.white,
