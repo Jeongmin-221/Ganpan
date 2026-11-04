@@ -9,7 +9,7 @@ class VoiceNavigationObserver extends NavigatorObserver {
   final services = <VoiceService>{};
   void stop() {
     for (final service in services.toList()) {
-      service.stop();
+      service.stopOnExit();
     }
   }
 
@@ -25,5 +25,5 @@ class VoiceNavigationObserver extends NavigatorObserver {
 /// A popped/replaced screen can dispose after the next route starts playing.
 /// When the app observer manages transitions, its immediate stop owns cleanup.
 void stopVoiceOnExit(VoiceService voice) {
-  if (!voiceNavigation.services.contains(voice)) voice.stop();
+  if (!voiceNavigation.services.contains(voice)) voice.stopOnExit();
 }

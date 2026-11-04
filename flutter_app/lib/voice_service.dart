@@ -76,8 +76,43 @@ class VoiceService extends ChangeNotifier {
 
   bool _stale(int id) => _disposed || id != _generation;
   bool _failed(dynamic value) => value == false || value == 0 || value == -1;
-  Future<T> _bounded<T>(Future<T> call) =>
-      call.timeout(const Duration(seconds: 8));
+  final _pendingBounds = <void Function()>{};
+  Future<T> _bounded<T>(Future<T> call) {
+    final result = Completer<T>();
+    late Timer deadline;
+    late void Function() cancel;
+    void clear() {
+      deadline.cancel();
+      _pendingBounds.remove(cancel);
+    }
+    cancel = () {
+      clear();
+      if (!result.isCompleted) {
+        result.completeError(StateError('Voice operation was superseded.'));
+      }
+    };
+    deadline = Timer(const Duration(seconds: 8), () {
+      clear();
+      if (!result.isCompleted) {
+        result.completeError(TimeoutException('Device voice operation timed out.'));
+      }
+    });
+    _pendingBounds.add(cancel);
+    call.then((value) {
+      clear();
+      if (!result.isCompleted) result.complete(value);
+    }, onError: (Object error, StackTrace stack) {
+      clear();
+      if (!result.isCompleted) result.completeError(error, stack);
+    });
+    return result.future;
+  }
+
+  void _cancelBounds() {
+    for (final cancel in _pendingBounds.toList()) {
+      cancel();
+    }
+  }
 
   // Plugin maps native 0..1 rates; web forwards to SpeechSynthesis (normal=1).
   static double engineRate(double saved, {required bool web}) =>
@@ -453,9 +488,10 @@ class VoiceService extends ChangeNotifier {
     }
   }
 
-  Future<bool> _stopTts() async {
+  Future<bool> _stopTts({bool bounded = true}) async {
     try {
-      return !_failed(await _bounded(tts.stop()));
+      final call = tts.stop();
+      return !_failed(await (bounded ? _bounded(call) : call));
     } on MissingPluginException {
       return true; // No native engine exists to stop on this platform.
     } catch (_) {
@@ -463,8 +499,16 @@ class VoiceService extends ChangeNotifier {
     }
   }
 
-  Future<void> stop() async {
+  Future<void> stop() => _disposed ? Future.value() : _stop(bounded: true);
+
+  /// Route disposal must not create a new deadline that outlives its owner.
+  /// Invalidate playback synchronously, send both native stop requests, and
+  /// ignore stale completions. Explicit Stop still waits with a bounded timeout.
+  void stopOnExit() => unawaited(_stop(bounded: false));
+
+  Future<void> _stop({required bool bounded}) async {
     final id = ++_generation;
+    _cancelBounds();
     _recognitionDeadline?.cancel();
     _recognitionDeadline = null;
     recognitionPhase = RecognitionPhase.idle;
@@ -479,9 +523,12 @@ class VoiceService extends ChangeNotifier {
     status = 'Audio and microphone stopped.';
     // Failure of one plugin must not prevent the other from stopping.
     final stopped = await Future.wait([
-      _stopTts(),
+      _stopTts(bounded: bounded),
       if (cancelMic)
-        _bounded(stt.cancel()).then((_) => true, onError: (Object _) => false),
+        (bounded ? _bounded(stt.cancel()) : stt.cancel()).then(
+          (_) => true,
+          onError: (Object _) => false,
+        ),
     ]);
     if (!_stale(id)) {
       stopFailed = stopped.any((value) => !value);
@@ -493,7 +540,7 @@ class VoiceService extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    unawaited(stop());
+    stopOnExit();
     super.dispose();
   }
 }
