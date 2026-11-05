@@ -255,7 +255,6 @@ const words = <Word>[
     'Where is the restroom?',
   ),
 ];
-Word wordById(String id) => words.firstWhere((w) => w.id == id);
 String normalizeSpeech(String text) =>
     text.toLowerCase().replaceAll(RegExp(r'[\s.,!?。！？]'), '');
 

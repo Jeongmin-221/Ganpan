@@ -20,3 +20,7 @@ output/playwright/
 .env.*
 !.env.example
 node_modules/
+
+# 로컬 QA 원본과 기기 데이터 (개인정보·대용량 포함)
+output/
+model_lab/android/

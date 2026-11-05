@@ -1,5 +1,7 @@
 # Traversation Model Lab 실기기 실행 안내
 
+> 보관 기록: 이 문서가 링크하는 `model_lab/`·`translation-lab/` 실험 코드는 2026-11-05 정리에서 제거했다. 실측 결과는 `model_lab/verification/`에 있고, 코드는 커밋 `9e98fe3`에서 볼 수 있다.
+
 갱신일 **2026-11-02 KST**. 기존 승인 Galaxy에서 독립 Lab 설치·모델 준비·추론·오프라인 실측을 진행했다. 실제 결과는 [실기기 보고서](ON_DEVICE_MODEL_RESULTS_2026-11-02.md), 권리 범위는 [호환성](ON_DEVICE_MODEL_COMPATIBILITY.md)에 기록한다. 아래는 재현 절차이며 청취·제품 승인·장시간 시험 완료를 뜻하지 않는다.
 
 ## 0. 현재 자동화 경로

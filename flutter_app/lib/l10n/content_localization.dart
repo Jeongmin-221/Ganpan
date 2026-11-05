@@ -24,13 +24,6 @@ String exampleMeaning(BuildContext context, Word word) =>
     contentText(context, word.id, 'exampleMeaning', word.translation);
 String categoryName(BuildContext context, TravelCategory category) =>
     contentText(context, 'category:${category.id}', 'name', category.name);
-String categoryDescription(BuildContext context, TravelCategory category) =>
-    contentText(
-      context,
-      'category:${category.id}',
-      'description',
-      category.description,
-    );
 String dialogueMeaning(
   BuildContext context,
   DialogueLine line,

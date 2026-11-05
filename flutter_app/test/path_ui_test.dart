@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 
-import 'support/travel_navigation.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/learning_store.dart';
-import 'package:ganpan/screens/sign_home.dart';
+import 'package:ganpan/screens/collection_page.dart';
 import 'package:ganpan/screens/learning_panels.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/path/curriculum.dart';
@@ -229,6 +228,8 @@ void main() {
       for (final w in allContent) {
         await s.learning.mark(w.id, 'known');
       }
+      final voice = VoiceService();
+      addTearDown(voice.dispose);
       await t.pumpWidget(
         MaterialApp(
           builder: (c, child) => MediaQuery(
@@ -236,11 +237,12 @@ void main() {
                 .copyWith(textScaler: const TextScaler.linear(2)),
             child: child!,
           ),
-          home: SignHome(store: s.learning),
+          home: Scaffold(
+            body: CollectionPage(store: s.learning, voice: voice),
+          ),
         ),
       );
       await t.pumpAndSettle();
-      await openLegacyCollection(t);
       await t.scrollUntilVisible(
         find.text('36 items'),
         120,

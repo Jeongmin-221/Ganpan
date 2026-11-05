@@ -8,7 +8,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/learning_store.dart';
-import 'package:ganpan/screens/sign_home.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
 import 'package:ganpan/screens/photo_lesson.dart';
 import 'package:ganpan/data/signs.dart';
@@ -157,49 +156,6 @@ void main() {
     expect(find.byKey(const ValueKey('browse-coffee')), findsOneWidget);
     expect(find.byKey(const ValueKey('browse-menu')), findsNothing);
   });
-  testWidgets(
-    'all root tabs fit 320 390 428px with enlarged text and safe insets',
-    (tester) async {
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final s = await store();
-      for (final width in [320.0, 390.0, 428.0]) {
-        tester.view.physicalSize = Size(width, 780);
-        tester.view.devicePixelRatio = 1;
-        await tester.pumpWidget(
-          MaterialApp(
-            builder: (c, child) => MediaQuery(
-              data: MediaQuery.of(c).copyWith(
-                textScaler: const TextScaler.linear(2),
-                padding: const EdgeInsets.only(top: 24, bottom: 20),
-              ),
-              child: child!,
-            ),
-            home: SignHome(key: ValueKey(width), store: s),
-          ),
-        );
-        await tester.pumpAndSettle();
-        for (final label in [
-          'Learn',
-          'Collection',
-          'Home',
-          'Interpreter',
-          'My',
-        ]) {
-          final index = [
-            'Learn',
-            'Collection',
-            'Home',
-            'Interpreter',
-            'My',
-          ].indexOf(label);
-          await tester.tap(find.byType(NavigationDestination).at(index));
-          await tester.pumpAndSettle();
-          expect(tester.takeException(), isNull);
-        }
-      }
-    },
-  );
   testWidgets(
     'immersive lesson keeps photo large and judgments reachable at 2x text',
     (tester) async {

@@ -1,5 +1,7 @@
 # Traversation Model Lab 실제 Android 결과 — 2026-11-02
 
+> 보관 기록: 이 문서가 링크하는 `model_lab/`·`translation-lab/` 실험 코드는 2026-11-05 정리에서 제거했다. 실측 결과는 `model_lab/verification/`에 있고, 코드는 커밋 `9e98fe3`에서 볼 수 있다.
+
 이 문서는 공개 자료의 성능 추정과 구별되는 **이번 Galaxy 실행 기록**이다. 정식 Traversation은 변경하지 않았다. 품질 점수와 가중 종합 순위는 사람 검토 전까지 비워 둔다.
 
 **ML Kit·Mozilla·Hy-MT2·TranslateGemma 모두 공통41입력 전체와 동일 입력5회 반복을 성공했다. Google·Supertonic3도 공통16입력 전체+5회 반복 WAV 생성에 성공했다.** Samsung은 private engine 접근 거부로 실패했고 Google 대체 음성을 Samsung으로 기록하지 않았다. 실제299개 journal 행(초기 실패·취소 포함),36개 SHA 검증 WAV와 검토용 CSV를 보존했다.

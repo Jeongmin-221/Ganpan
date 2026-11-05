@@ -1,5 +1,7 @@
 # Traversation — 온디바이스 번역 및 TTS 모델 종합 조사
 
+> 보관 기록: 이 문서가 링크하는 `model_lab/`·`translation-lab/` 실험 코드는 2026-11-05 정리에서 제거했다. 실측 결과는 `model_lab/verification/`에 있고, 코드는 커밋 `9e98fe3`에서 볼 수 있다.
+
 2026-11-03 제품 결정: 정식 앱은 **HY-C 온디바이스 전용**으로 전환했다. 아래는 조사 당시 기록이며, 현재 구현과 검증 범위는 [HY-C 정식 통합](HY_C_ON_DEVICE_INTEGRATION.md)을 따른다. Model Lab의 원본 결과와 비교 자료는 보존한다.
 
 조사·확인일: **2026-11-02 KST**. **1–11절은 최초 조사, 12절은 초기 코드/빌드 체크포인트를 보존한 기록**이다. 현재의 실제 Android 통합·출력·성능은 **13절**과 [실기기 결과](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)에 기록한다. [호환성](ON_DEVICE_MODEL_COMPATIBILITY.md), [재현 안내](ON_DEVICE_BENCHMARK_GUIDE.md)도 함께 갱신했다. 과거 NOT RUN 표시는 해당 체크포인트 당시 상태다.

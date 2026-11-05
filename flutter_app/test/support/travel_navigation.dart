@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
-import 'package:ganpan/screens/category_explorers.dart';
 
 Finder mainTab(int index) => find.byKey(ValueKey('reference-tab-$index'));
 Finder namedMainTab(String label) => mainTab(switch (label) {
@@ -79,14 +78,6 @@ Future<void> openPracticeEntry(WidgetTester tester, String title) async {
 }
 
 Future<void> openLegacyCollection(WidgetTester tester) async {
-  if (find.byType(NavigationDestination).evaluate().isNotEmpty) {
-    await tapVisible(tester, find.byType(NavigationDestination).at(1));
-    await tapVisible(
-      tester,
-      find.byKey(const ValueKey('open-learning-collection')),
-    );
-    return;
-  }
   await openPracticeEntry(tester, 'Photo cards');
 }
 
@@ -96,18 +87,9 @@ Future<void> openStagePractice(WidgetTester tester) =>
     openPracticeEntry(tester, 'Stage practice');
 
 Future<void> chooseLearningCategory(WidgetTester tester, String id) async {
-  final legacy = find.byType(LearningCarousel);
-  final carousel = legacy.evaluate().isNotEmpty
-      ? find.descendant(of: legacy, matching: find.byType(PageView))
-      : find.byKey(const ValueKey('learning-carousel'));
-  final categories = legacy.evaluate().isNotEmpty
-      ? tester.widget<LearningCarousel>(legacy).catalog.categories
-      : travelCategories;
-  expect(
-    find.byType(ReferenceLearn).evaluate().isNotEmpty ||
-        legacy.evaluate().isNotEmpty,
-    isTrue,
-  );
+  final carousel = find.byKey(const ValueKey('learning-carousel'));
+  const categories = travelCategories;
+  expect(find.byType(ReferenceLearn), findsWidgets);
   final index = categories.indexWhere((category) => category.id == id);
   expect(index, greaterThanOrEqualTo(0));
   tester.widget<PageView>(carousel).controller!.jumpToPage(index);

@@ -14,7 +14,6 @@ import 'package:ganpan/reading/reading_position.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
 import 'package:ganpan/reference/reference_lesson.dart';
 import 'package:ganpan/screens/card_preview.dart';
-import 'package:ganpan/screens/category_pages.dart';
 import 'package:ganpan/screens/collection_page.dart';
 import 'package:ganpan/screens/quiz_page.dart';
 import 'package:ganpan/theme/app_theme.dart';
@@ -414,20 +413,6 @@ void main() {
         );
         expect(session.optionId(i, focus[i].en), focus[i].id);
         expect(session.answers, everyElement(isNull));
-        await mount(
-          t,
-          SignDetailPage(
-            categoryId: i == 0 ? 'cafe' : 'restaurant',
-            signId: focus[i].id,
-            catalog: travelCatalog,
-            store: store,
-            voice: voice,
-          ),
-        );
-        expect(
-          t.widget<SignPhoto>(find.byType(SignPhoto)).card,
-          same(focus[i]),
-        );
         await mount(t, ReferenceSignArt(word: focus[i]));
         expect(t.widget<SignPhoto>(find.byType(SignPhoto)).card, same(focus[i]));
         expect(

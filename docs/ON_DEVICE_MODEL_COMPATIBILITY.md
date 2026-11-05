@@ -1,5 +1,7 @@
 # Traversation 온디바이스 모델 도입 가능성
 
+> 보관 기록: 이 문서가 링크하는 `model_lab/`·`translation-lab/` 실험 코드는 2026-11-05 정리에서 제거했다. 실측 결과는 `model_lab/verification/`에 있고, 코드는 커밋 `9e98fe3`에서 볼 수 있다.
+
 확인일 **2026-11-02 KST**. [기존 조사](TRANSLATION_TTS_MODEL_RESEARCH.md)의 11개 번역 / 12개 TTS를 재검토한 뒤 독립 Model Lab의 실제 Android 실행을 진행했다. **현재의 실행 수치·출력·오류는 [실기기 결과 보고서](ON_DEVICE_MODEL_RESULTS_2026-11-02.md)가 기준**이다. APK 빌드와 실제 추론을 구별하며 청취·장시간 시험·제품 승인까지 완료했다고 보지 않는다.
 
 ## 0. 실기기 통합 이후의 현재 상태

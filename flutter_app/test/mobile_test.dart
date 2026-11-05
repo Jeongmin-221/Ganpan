@@ -14,7 +14,7 @@ import 'package:ganpan/data/signs.dart';
 import 'package:ganpan/data/decks.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/voice_service.dart';
-import 'package:ganpan/screens/sign_home.dart';
+import 'package:ganpan/screens/deck_page.dart';
 import 'package:ganpan/screens/photo_lesson.dart';
 import 'package:ganpan/screens/settings_panel.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
@@ -305,38 +305,6 @@ void main() {
     expect((await store()).sessions[session.id]!.index, 0);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-  });
-  testWidgets('home categories and settings fit enlarged system text', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(320, 740);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final s = await store();
-    await s.setSetting('onboarded', true);
-    await tester.pumpWidget(
-      MaterialApp(
-        builder: (c, child) => MediaQuery(
-          data: MediaQuery.of(c)
-              .copyWith(textScaler: const TextScaler.linear(1.5)),
-          child: child!,
-        ),
-        home: SignHome(store: s),
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(NavigationDestination).at(0));
-    await tester.pumpAndSettle();
-    expect(
-      find.byKey(const ValueKey('learn-category-restaurant')),
-      findsOneWidget,
-    );
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
-    await tester.tap(find.byType(NavigationDestination).at(4));
-    await tester.pumpAndSettle();
-    expect(tester.takeException(), isNull);
   });
   testWidgets('full ten-card lesson completes and returns to root home', (
     tester,

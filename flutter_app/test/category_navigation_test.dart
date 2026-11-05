@@ -1,5 +1,6 @@
 import 'package:ganpan/reference/reference_widgets.dart';
 import 'package:ganpan/reference/reference_lesson.dart';
+import 'package:ganpan/reading/reading_position.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -13,7 +14,6 @@ import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/path/path_store.dart';
 import 'package:ganpan/path/curriculum.dart';
 import 'package:ganpan/travel/travel_store.dart';
-import 'package:ganpan/screens/category_pages.dart';
 import 'package:ganpan/theme/app_theme.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
@@ -237,18 +237,21 @@ void main() {
   );
 
   testWidgets(
-    'empty datasets, bad IDs and missing image paths render safe messages',
+    'empty datasets and missing image paths render safe messages',
     (t) async {
       final store = LearningStore(await SharedPreferences.getInstance());
       final voice = VoiceService();
       addTearDown(voice.dispose);
       final empty = TravelCatalog(vocabulary: [], signs: [], dialogues: []);
+      final reading = ReadingPositionStore(store.prefs);
+      addTearDown(reading.dispose);
       await page(
         t,
-        CategoryLessonPage(
-          categoryId: 'stay',
+        ReferenceLesson(
+          category: travelCatalog.category('stay')!,
           store: store,
           voice: voice,
+          reading: reading,
           catalog: empty,
         ),
       );
@@ -266,26 +269,6 @@ void main() {
         );
         expect(t.takeException(), isNull);
       }
-      await page(
-        t,
-        SignDetailPage(
-          categoryId: 'stay',
-          signId: 'sign:coffee',
-          store: store,
-          voice: voice,
-          catalog: travelCatalog,
-        ),
-      );
-      expect(find.byKey(const ValueKey('learn-this-sign')), findsNothing);
-      expect(
-        find.textContaining('not available in this category'),
-        findsOneWidget,
-      );
-      await page(
-        t,
-        CategoryLessonPage(categoryId: 'bad', store: store, voice: voice),
-      );
-      expect(find.text('No topic available.'), findsOneWidget);
       for (final image in [null, 'assets/missing.jpg']) {
         await page(
           t,
