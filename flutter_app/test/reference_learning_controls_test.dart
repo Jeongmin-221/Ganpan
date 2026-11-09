@@ -160,7 +160,7 @@ void main() {
   );
 
   testWidgets(
-    'D03 known, next word, last-word stage and audio controls match their actions',
+    'D03 quick check, next word, last-word stage and audio controls match their actions',
     (t) async {
       viewport(t);
       final prefs = await SharedPreferences.getInstance();
@@ -187,11 +187,16 @@ void main() {
       await tap(t, find.byKey(const ValueKey('lesson-next-word')));
       expect(reading.value!.item, 1);
       expect(store.marks, isEmpty);
-      await tap(t, find.byKey(const ValueKey('lesson-mark-known')));
+      await tap(t, find.byKey(const ValueKey('lesson-check')));
+      await tap(
+        t,
+        find.byKey(ValueKey('answer-restaurant/1/words/${words[1].id}')),
+      );
       expect(
-        TravelStore(prefs, legacy: store).state(words[1].id)['learned'],
+        reading.collection.acquired.any((c) => c.contentId == words[1].id),
         true,
       );
+      expect(store.marks, isEmpty);
       // Jump only the bookmark to the last card; do not synthesize completion.
       await reading.record(
         ReadingPosition('restaurant', 1, item: words.length - 1),
@@ -227,7 +232,7 @@ void main() {
       expect(find.text('학습 마치기'), findsOneWidget);
       expect(
         t.getSemantics(find.byKey(const ValueKey('lesson-next-step'))).label,
-        '읽기 완료로 저장하고 돌아갑니다.',
+        '학습 마치기',
       );
       final beforeFinish = prefs.getString(PathStore.key);
       await tap(t, find.byKey(const ValueKey('lesson-next-step')));
@@ -346,9 +351,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text(
-          'Reading word 2 of ${travelCatalog.wordsFor('restaurant').length}',
-        ),
+        find.text('2 / ${travelCatalog.wordsFor('restaurant').length}'),
         findsOneWidget,
       );
       expect(reading.value!.item, 1);
@@ -385,23 +388,14 @@ void main() {
         );
         final context = t.element(find.byType(ReferenceLesson));
         expect(find.byKey(const ValueKey('lesson-next-step')), findsOneWidget);
-        await t.scrollUntilVisible(
-          find.byKey(const ValueKey('lesson-mark-known')),
-          200,
-          scrollable: find
-              .descendant(
-                of: find.byType(ReferenceLesson),
-                matching: find.byType(Scrollable),
-              )
-              .first,
-        );
+        await t.ensureVisible(find.byKey(const ValueKey('lesson-check')));
         await t.pumpAndSettle();
         expect(
-          t.getSemantics(find.byKey(const ValueKey('lesson-mark-known'))).label,
-          rLabel(context, 'Mark as known and continue'),
+          t.getSemantics(find.byKey(const ValueKey('lesson-check'))).label,
+          uiKey(context, 'cQuickCheck'),
         );
         expect(
-          t.getRect(find.byKey(const ValueKey('lesson-mark-known'))).right,
+          t.getRect(find.byKey(const ValueKey('lesson-check'))).right,
           lessThanOrEqualTo(320),
         );
         expect(
@@ -417,19 +411,12 @@ void main() {
         await tap(t, find.byKey(const ValueKey('lesson-step-2')));
         await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
         selected(t, 'lesson-step', 2);
-        await t.scrollUntilVisible(
+        await t.ensureVisible(
           find.byKey(
             ValueKey(
               'dialogue-play-${travelCatalog.dialoguesFor('restaurant').first.id}',
             ),
           ),
-          200,
-          scrollable: find
-              .descendant(
-                of: find.byType(ReferenceLesson),
-                matching: find.byType(Scrollable),
-              )
-              .first,
         );
         expect(
           t.getRect(find.byKey(const ValueKey('lesson-next-step'))).right,

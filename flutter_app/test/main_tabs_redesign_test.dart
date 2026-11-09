@@ -170,11 +170,12 @@ void main() {
       await tap(t, find.byKey(const ValueKey('home-continue')));
       await chooseLearningCategory(t, 'cafe');
       await tap(t, find.byKey(const ValueKey('lesson-step-2')));
+      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
       await t.drag(
         find
             .descendant(
               of: find.byType(ReferenceLesson),
-              matching: find.byType(ListView),
+              matching: find.byType(SingleChildScrollView),
             )
             .first,
         const Offset(0, -220),
@@ -196,11 +197,11 @@ void main() {
       expect(page.category.id, 'cafe');
       expect(page.initialStep, 2);
       expect(page.initialOffset, offset);
-      final body = t.widget<ListView>(
+      final body = t.widget<SingleChildScrollView>(
         find
             .descendant(
               of: find.byType(ReferenceLesson),
-              matching: find.byType(ListView),
+              matching: find.byType(SingleChildScrollView),
             )
             .first,
       );
@@ -227,11 +228,11 @@ void main() {
       bookmark.dispose();
       await root(t);
       await tap(t, find.byKey(const ValueKey('home-continue')));
-      final body = t.widget<ListView>(
+      final body = t.widget<SingleChildScrollView>(
         find
             .descendant(
               of: find.byType(ReferenceLesson),
-              matching: find.byType(ListView),
+              matching: find.byType(SingleChildScrollView),
             )
             .first,
       );

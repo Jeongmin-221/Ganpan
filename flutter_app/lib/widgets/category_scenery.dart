@@ -37,7 +37,7 @@ class CategoryCanvas extends StatelessWidget {
                   transitionBuilder: _fade,
                   duration: MediaQuery.disableAnimationsOf(context)
                       ? Duration.zero
-                      : const Duration(milliseconds: 220),
+                      : const Duration(milliseconds: 320),
                   child: RepaintBoundary(
                     key: ValueKey('world-${visual.id}'),
                     child: WorldScenery(visual: visual),

@@ -12,6 +12,8 @@ import '../theme/category_theme.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 import 'reference_saved.dart';
+import 'reference_learning_widgets.dart';
+import 'reference_collection.dart';
 
 class ReferenceLearn extends StatefulWidget {
   final int initialCategory;
@@ -38,7 +40,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
       } else {
         pages.animateToPage(
           next,
-          duration: const Duration(milliseconds: 240),
+          duration: const Duration(milliseconds: 320),
           curve: Curves.easeOut,
         );
       }
@@ -56,7 +58,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
   @override
   Widget build(BuildContext context) {
     final c = travelCategories[index];
-    final p = widget.reading.value;
+    final p = widget.reading.forCategory(c.id);
     final step = p?.categoryId == c.id ? p!.step : -1;
     final completed = widget.reading.completedPhases(c.id);
     return LayoutBuilder(
@@ -248,54 +250,10 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                     ),
                     const SizedBox(height: 12),
                   ],
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (var i = 0; i < 3; i++)
-                        Expanded(
-                          child: Semantics(
-                            key: ValueKey('learn-position-$i'),
-                            container: true,
-                            selected: i == step,
-                            label: rStepLabel(context, i),
-                            hint: completed.contains(i)
-                                ? uiKey(context, 'sReadComplete')
-                                : null,
-                            child: ExcludeSemantics(
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 48,
-                                    height: 48,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: i == step ? R.blue : R.soft,
-                                      borderRadius: BorderRadius.circular(16),
-                                    ),
-                                    child: Ri(
-                                      completed.contains(i)
-                                          ? 'check'
-                                          : R.stepIcons[i],
-                                      color: i == step ? Colors.white : R.blue,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 8),
-                                  Rt(
-                                    rStepLabel(context, i),
-                                    raw: true,
-                                    size: 12,
-                                    weight: i == step
-                                        ? FontWeight.w800
-                                        : FontWeight.w600,
-                                    color: i == step ? R.blue : R.muted,
-                                    align: TextAlign.center,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                    ],
+                  LessonPhaseFlow(
+                    current: step < 0 ? 0 : step,
+                    completed: completed,
+                    keyPrefix: 'learn-position',
                   ),
                 ],
               ),
@@ -357,6 +315,35 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                   ),
                 ),
             ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+          child: RButton(
+            key: const ValueKey('words-collection'),
+            color: R.tealSoft,
+            onTap: () async {
+              final reading = ReadingScope.of(context);
+              if (reading == null) return;
+              await widget.voice.stop();
+              if (!context.mounted) return;
+              await Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => ReferenceCollection(
+                    collection: reading.collection,
+                    voice: widget.voice,
+                  ),
+                ),
+              );
+              widget.voice.stop();
+            },
+            child: Rt(
+              uiKey(context, 'cCollection'),
+              raw: true,
+              size: 13,
+              color: R.teal,
+            ),
           ),
         ),
         Expanded(

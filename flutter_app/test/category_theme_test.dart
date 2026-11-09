@@ -262,7 +262,8 @@ void main() {
       await reading.record(const ReadingPosition('cafe', 0));
       reading.dispose();
       await root(t);
-      expect(find.text('Scenery · Transport'), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.text('Cafe'), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       final lesson = t.state(find.byType(ReferenceLesson));
       expect(

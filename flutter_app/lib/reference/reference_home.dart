@@ -11,6 +11,7 @@ import '../widgets/emergency_access.dart';
 import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
+import 'reference_learning_widgets.dart';
 import 'reference_settings.dart';
 import 'reference_tools.dart';
 import 'reference_widgets.dart';
@@ -190,9 +191,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                         reading: reading,
                         onStart: (c) => lesson(
                           c,
-                          resume: reading.value?.categoryId == c.id
-                              ? reading.value
-                              : null,
+                          resume: reading.forCategory(c.id),
                         ),
                       ),
                       ReferenceWords(
@@ -391,147 +390,53 @@ class _HomeBody extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         RSurface(
-          color: visual.soft.withValues(alpha: .92),
-          border: Colors.transparent,
+          key: const ValueKey('home-learning-card'),
+          color: Colors.white.withValues(alpha: .76),
           radius: 24,
+          padding: const EdgeInsets.all(18),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Rt(
-                    uiKey(
-                      context,
-                      'rActiveScenery',
-                      args: [categoryName(context, visual.category)],
-                    ),
-                    raw: true,
-                    size: 13,
-                    color: visual.accent,
-                  ),
-                ),
+              Rt(
+                categoryName(context, category ?? visual.category),
+                raw: true,
+                size: 24,
+                weight: FontWeight.w800,
               ),
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+              const SizedBox(height: 6),
+              if (position != null)
+                Rt(
+                  uiKey(
+                    context,
+                    'rReadingStage',
+                    args: [rStepLabel(context, position.step)],
+                  ),
+                  raw: true,
+                  size: 13,
+                  color: R.muted,
+                ),
+              const SizedBox(height: 12),
+              LessonPhaseFlow(
+                current: position?.step ?? 0,
+                completed: reading.completedPhases(category?.id ?? visual.id),
+                keyPrefix: 'home-position',
+              ),
+              const SizedBox(height: 16),
+              RButton(
+                key: const ValueKey('home-continue'),
+                onTap: category == null ? onLearn : onContinue,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (category == null) ...[
-                      Rt(
-                        uiKey(context, 'rHomeChooseTopic'),
-                        raw: true,
-                        size: 18,
-                      ),
-                      const SizedBox(height: 16),
-                    ] else ...[
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Rt(
-                                  categoryName(context, category),
-                                  raw: true,
-                                  size: 24,
-                                  weight: FontWeight.w800,
-                                ),
-                                const SizedBox(height: 4),
-                                Rt(
-                                  R.korean[R.index(category)],
-                                  raw: true,
-                                  size: 14,
-                                  color: R.accents[R.index(category)],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Rt(
-                        uiKey(
-                          context,
-                          'rReadingStage',
-                          args: [rStepLabel(context, position!.step)],
-                        ),
-                        raw: true,
-                        size: 13,
-                        color: R.muted,
-                      ),
-                      const SizedBox(height: 12),
-                      Row(
-                        children: [
-                          for (var i = 0; i < 3; i++) ...[
-                            if (i > 0) const SizedBox(width: 8),
-                            Expanded(
-                              child: Semantics(
-                                key: ValueKey('home-position-$i'),
-                                container: true,
-                                label: rStepLabel(context, i),
-                                hint:
-                                    reading
-                                        .completedPhases(position.categoryId)
-                                        .contains(i)
-                                    ? uiKey(context, 'sReadComplete')
-                                    : null,
-                                selected: i == position.step,
-                                child: ExcludeSemantics(
-                                  child: Container(
-                                    height: 40,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      color: i == position.step
-                                          ? R.blue
-                                          : Colors.white,
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    child: Ri(
-                                      reading
-                                              .completedPhases(
-                                                position.categoryId,
-                                              )
-                                              .contains(i)
-                                          ? 'check'
-                                          : R.stepIcons[i],
-                                      size: 20,
-                                      color: i == position.step
-                                          ? Colors.white
-                                          : R.muted,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-                    RButton(
-                      key: const ValueKey('home-continue'),
-                      onTap: category == null ? onLearn : onContinue,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Flexible(
-                            child: Rt(
-                              category == null ? 'Start' : 'Resume',
-                              color: Colors.white,
-                              size: 16,
-                              align: TextAlign.center,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          const Ri('arrow', color: Colors.white, size: 20),
-                        ],
+                    Flexible(
+                      child: Rt(
+                        category == null ? 'Start' : 'Resume',
+                        color: Colors.white,
+                        size: 16,
                       ),
                     ),
+                    const SizedBox(width: 8),
+                    const Ri('arrow', color: Colors.white, size: 20),
                   ],
                 ),
               ),
@@ -552,34 +457,61 @@ class _HomeBody extends StatelessWidget {
             ),
           ),
         const SizedBox(height: 16),
-        _LearningStats(store: store, onReview: onReview),
+        _LearningStats(store: store, reading: reading, onReview: onReview),
         const SizedBox(height: 28),
         const Rt('Travel tools', size: 18, weight: FontWeight.w800),
         const SizedBox(height: 12),
-        _TravelTool(
-          key: const ValueKey('home-interpreter'),
-          title: 'Translator',
-          icon: 'translate',
-          color: R.soft,
-          onTap: onTranslate,
-        ),
-        const SizedBox(height: 8),
-        _TravelTool(
-          key: const ValueKey('home-camera'),
-          title: 'Sign camera',
-          icon: 'scan',
-          subtitle: 'Coming soon',
-          color: R.tints[2],
-          onTap: onScan,
-        ),
-        const SizedBox(height: 8),
-        _TravelTool(
-          key: const ValueKey('home-emergency'),
-          title: 'Emergency help',
-          icon: 'phone',
-          color: R.redSoft,
-          foreground: R.red,
-          onTap: EmergencyAccess.of(context),
+        RSurface(
+          key: const ValueKey('home-travel-tools'),
+          radius: 20,
+          child: IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: _TravelTool(
+                    key: const ValueKey('home-interpreter'),
+                    title: 'Translator',
+                    icon: 'translate',
+                    color: R.soft,
+                    onTap: onTranslate,
+                  ),
+                ),
+                const VerticalDivider(
+                  width: 1,
+                  indent: 16,
+                  endIndent: 16,
+                  color: R.line,
+                ),
+                Expanded(
+                  child: _TravelTool(
+                    key: const ValueKey('home-camera'),
+                    title: 'Sign camera',
+                    icon: 'scan',
+                    subtitle: 'Coming soon',
+                    color: R.tints[2],
+                    onTap: onScan,
+                  ),
+                ),
+                const VerticalDivider(
+                  width: 1,
+                  indent: 16,
+                  endIndent: 16,
+                  color: R.line,
+                ),
+                Expanded(
+                  child: _TravelTool(
+                    key: const ValueKey('home-emergency'),
+                    title: 'Emergency help',
+                    icon: 'phone',
+                    color: R.redSoft,
+                    foreground: R.red,
+                    onTap: EmergencyAccess.of(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );
@@ -588,8 +520,13 @@ class _HomeBody extends StatelessWidget {
 
 class _LearningStats extends StatelessWidget {
   final LearningStore store;
+  final ReadingPositionStore reading;
   final VoidCallback onReview;
-  const _LearningStats({required this.store, required this.onReview});
+  const _LearningStats({
+    required this.store,
+    required this.reading,
+    required this.onReview,
+  });
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, bounds) {
@@ -656,7 +593,8 @@ class _LearningStats extends StatelessWidget {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: '${store.todayCount}',
+                      text:
+                          '${store.todayCount + reading.collection.todayCount}',
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,
@@ -714,44 +652,36 @@ class _TravelTool extends StatelessWidget {
     this.foreground = R.blue,
   });
   @override
-  Widget build(BuildContext context) => RSurface(
-    radius: 18,
-    child: InkWell(
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        child: Row(
-          children: [
-            Container(
-              width: 44,
-              height: 44,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                color: color,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Ri(icon, color: foreground),
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 14),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(14),
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Rt(title, size: 15),
-                  if (subtitle != null)
-                    Rt(
-                      subtitle!,
-                      size: 12,
-                      weight: FontWeight.w400,
-                      color: R.muted,
-                    ),
-                ],
-              ),
+            child: Ri(icon, color: foreground),
+          ),
+          const SizedBox(height: 8),
+          Rt(title, size: 12, align: TextAlign.center),
+          if (subtitle != null) ...[
+            const SizedBox(height: 4),
+            Rt(
+              subtitle!,
+              size: 10,
+              weight: FontWeight.w400,
+              color: R.muted,
+              align: TextAlign.center,
             ),
-            const SizedBox(width: 8),
-            const Ri('right', size: 18, color: R.muted),
           ],
-        ),
+        ],
       ),
     ),
   );
