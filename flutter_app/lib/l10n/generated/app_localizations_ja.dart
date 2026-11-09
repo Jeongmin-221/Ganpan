@@ -2851,6 +2851,67 @@ class AppLocalizationsJa extends AppLocalizations {
   String get qCancelTranslation => '翻訳を中止';
 
   @override
+  String get cCollection => '学習コレクション';
+
+  @override
+  String get cCollectionEmpty => '確認問題に正解して最初のカードを集めましょう。';
+
+  @override
+  String get cCollectionDescription => '理解して集めたカードです。保存した翻訳とは別に保管されます。';
+
+  @override
+  String get cCollected => '獲得済み';
+
+  @override
+  String cCollectedCount(String p0) {
+    return 'コレクション · $p0';
+  }
+
+  @override
+  String get cInProgress => '学習中';
+
+  @override
+  String get cNotStarted => '未開始';
+
+  @override
+  String get cNoCards => 'このステップにはまだカードがありません。';
+
+  @override
+  String get cQuickCheck => '確認問題';
+
+  @override
+  String get cMeaningQuestion => 'この表現の意味を選んでください。';
+
+  @override
+  String get cSignQuestion => 'この看板はどんな意味ですか？';
+
+  @override
+  String get cSituationQuestion => 'この会話はどんな場面で使いますか？';
+
+  @override
+  String get cCorrect => '正解です！';
+
+  @override
+  String cWrong(String p0) {
+    return '正解は「$p0」です。もう一度見てみましょう。';
+  }
+
+  @override
+  String get cStudyAgain => 'もう一度学習';
+
+  @override
+  String get cSaveFailed => '回答を保存できませんでした。選択肢を押して再試行してください。';
+
+  @override
+  String get cSwipeHint => '横にスワイプ';
+
+  @override
+  String get cCheckUnavailable => 'このカードの確認問題は準備中です。';
+
+  @override
+  String get qTranslationPair => '韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -6741,6 +6802,67 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get qCancelTranslation => '翻訳を中止';
+
+  @override
+  String get cCollection => '学習コレクション';
+
+  @override
+  String get cCollectionEmpty => '確認問題に正解して最初のカードを集めましょう。';
+
+  @override
+  String get cCollectionDescription => '理解して集めたカードです。保存した翻訳とは別に保管されます。';
+
+  @override
+  String get cCollected => '獲得済み';
+
+  @override
+  String cCollectedCount(String p0) {
+    return 'コレクション · $p0';
+  }
+
+  @override
+  String get cInProgress => '学習中';
+
+  @override
+  String get cNotStarted => '未開始';
+
+  @override
+  String get cNoCards => 'このステップにはまだカードがありません。';
+
+  @override
+  String get cQuickCheck => '確認問題';
+
+  @override
+  String get cMeaningQuestion => 'この表現の意味を選んでください。';
+
+  @override
+  String get cSignQuestion => 'この看板はどんな意味ですか？';
+
+  @override
+  String get cSituationQuestion => 'この会話はどんな場面で使いますか？';
+
+  @override
+  String get cCorrect => '正解です！';
+
+  @override
+  String cWrong(String p0) {
+    return '正解は「$p0」です。もう一度見てみましょう。';
+  }
+
+  @override
+  String get cStudyAgain => 'もう一度学習';
+
+  @override
+  String get cSaveFailed => '回答を保存できませんでした。選択肢を押して再試行してください。';
+
+  @override
+  String get cSwipeHint => '横にスワイプ';
+
+  @override
+  String get cCheckUnavailable => 'このカードの確認問題は準備中です。';
+
+  @override
+  String get qTranslationPair => '韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

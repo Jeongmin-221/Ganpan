@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/travel_catalog.dart';
+import 'lesson_collection.dart';
 
 /// Reading navigation and explicit reading completion. Legacy word marks,
 /// graded stages and quiz records are never modified by this store.
@@ -39,16 +40,72 @@ class ReadingPosition {
 class ReadingPositionStore extends ChangeNotifier {
   static const key = 'ganpan.reading.position.v1';
   static const progressKey = 'ganpan.reading.progress.v2';
+  static const bookmarksKey = 'ganpan.reading.bookmarks.v1';
   final SharedPreferences prefs;
+  late final collection = LessonCollection(prefs);
   ReadingPosition? value;
   bool saveFailed = false;
   bool _disposed = false;
   bool _progressBlocked = false;
+  bool _bookmarksBlocked = false;
+  final Map<String, ReadingPosition> _positions = {};
+  ReadingPosition? forCategory(String category) =>
+      value?.categoryId == category ? value : _positions[category];
   Future<void> _writes = Future.value();
   final Map<String, Set<int>> _completed = {};
-  Set<int> completedPhases(String category) =>
-      Set.unmodifiable(_completed[category] ?? const <int>{});
+  Set<int> completedPhases(String category) => Set.unmodifiable({
+    ...?_completed[category],
+    for (var i = 0; i < 3; i++)
+      if (collection.phaseComplete(category, i)) i,
+  });
   ReadingPositionStore(this.prefs) {
+    collection.addListener(_collectionChanged);
+    try {
+      final raw = prefs.get(bookmarksKey);
+      if (raw != null) {
+        final data = jsonDecode(raw as String) as Map;
+        if (data['version'] != 1 || data['categories'] is! Map) {
+          throw const FormatException();
+        }
+        for (final entry in (data['categories'] as Map).entries) {
+          final p = entry.value as Map;
+          final category = entry.key as String;
+          final phase = p['step'] as int;
+          if (travelCatalog.category(category) == null ||
+              p['categoryId'] != category ||
+              phase < 0 ||
+              phase > 2 ||
+              p['version'] != 2) {
+            throw const FormatException();
+          }
+          _positions[category] = ReadingPosition(
+            category,
+            phase,
+            item: (p['item'] as int? ?? 0).clamp(0, 99999),
+            offset: p['offset'] is num && (p['offset'] as num).isFinite
+                ? (p['offset'] as num).toDouble().clamp(0, double.infinity)
+                : 0,
+            signId:
+                phase == 0 &&
+                    p['signId'] is String &&
+                    travelCatalog.sign(category, p['signId']) != null
+                ? p['signId'] as String
+                : null,
+            sourceSignId:
+                p['sourceSignId'] is String &&
+                    travelCatalog.sign(category, p['sourceSignId']) != null
+                ? p['sourceSignId'] as String
+                : null,
+            conversationSection: p['conversationSection'] == 'dialogues'
+                ? 'dialogues'
+                : 'expressions',
+          );
+        }
+      }
+    } catch (_) {
+      _positions.clear();
+      _bookmarksBlocked = true;
+    }
     try {
       final raw = prefs.getString(progressKey);
       if (raw != null) {
@@ -135,6 +192,7 @@ class ReadingPositionStore extends ChangeNotifier {
             ? data['sourceSignId'] as String
             : sign,
       );
+      _positions.putIfAbsent(category, () => value!);
     } catch (_) {
       // A malformed optional bookmark must not modify the user's stored data.
     }
@@ -158,11 +216,26 @@ class ReadingPositionStore extends ChangeNotifier {
       return Future.value(false);
     }
     value = next;
+    _positions[next.categoryId] = next;
+    final positions = {..._positions};
     if (!_disposed) notifyListeners();
     var ok = false;
     _writes = _writes.then((_) async {
       try {
         ok = await prefs.setString(key, jsonEncode(next.toJson()));
+        if (ok && !_bookmarksBlocked) {
+          ok = await prefs.setString(
+            bookmarksKey,
+            jsonEncode({
+              'version': 1,
+              'categories': {
+                for (final e in positions.entries) e.key: e.value.toJson(),
+              },
+            }),
+          );
+        } else if (_bookmarksBlocked) {
+          ok = false;
+        }
       } catch (_) {
         ok = false;
       }
@@ -224,7 +297,15 @@ class ReadingPositionStore extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    collection.removeListener(_collectionChanged);
+    collection.dispose();
     super.dispose();
+  }
+
+  Future<void> get pendingWrites => _writes;
+
+  void _collectionChanged() {
+    if (!_disposed) notifyListeners();
   }
 }
 

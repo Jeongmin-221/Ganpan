@@ -40,3 +40,22 @@ qDeleteBody|Only this phrase and its learning status will be removed.|이 표현
 qDelete|Delete|삭제|削除|删除|刪除|刪除
 qDeleteFailed|Could not delete this phrase. Please retry.|표현을 삭제하지 못했습니다. 다시 시도해 주세요.|削除できませんでした。もう一度お試しください。|无法删除短语，请重试。|無法刪除短語，請再試一次。|未能刪除語句，請重試。
 qCancelTranslation|Cancel translation|번역 중지|翻訳を中止|停止翻译|停止翻譯|停止翻譯
+cCollection|Learning collection|학습 컬렉션|学習コレクション|学习收藏|學習收藏|學習收藏
+cCollectionEmpty|Pass a quick check to collect your first card.|짧은 확인 문제를 풀고 첫 카드를 모아 보세요.|確認問題に正解して最初のカードを集めましょう。|答对一道确认题，收集第一张卡片。|答對一道確認題，收集第一張卡片。|答對一道確認題，收集第一張卡片。
+cCollectionDescription|Cards you understood and collected. Your saved translations stay separate.|이해하고 획득한 카드예요. 직접 저장한 번역과는 별도로 보관돼요.|理解して集めたカードです。保存した翻訳とは別に保管されます。|这里是你理解并收集的卡片，与手动保存的翻译分开存放。|這裡是你理解並收集的卡片，與手動儲存的翻譯分開存放。|這裡是你理解並收集的卡片，與手動儲存的翻譯分開存放。
+cCollected|Collected|획득 완료|獲得済み|已收集|已收集|已收集
+cCollectedCount|Collection · {p0}|컬렉션 · {p0}|コレクション · {p0}|收藏 · {p0}|收藏 · {p0}|收藏 · {p0}
+cInProgress|In progress|진행 중|学習中|进行中|進行中|進行中
+cNotStarted|Not started|시작 전|未開始|未开始|未開始|未開始
+cNoCards|No cards in this step yet.|이 단계에는 아직 카드가 없어요.|このステップにはまだカードがありません。|这一步还没有卡片。|這一步還沒有卡片。|這一步還沒有卡片。
+cQuickCheck|Quick check|짧은 확인 문제|確認問題|快速确认|快速確認|快速確認
+cMeaningQuestion|Choose the meaning of this expression.|이 표현의 뜻을 골라 보세요.|この表現の意味を選んでください。|请选择这个表达的意思。|請選擇這個表達的意思。|請選擇這個表達的意思。
+cSignQuestion|What does this sign mean?|이 간판은 무슨 뜻일까요?|この看板はどんな意味ですか？|这个招牌是什么意思？|這個招牌是甚麼意思？|這個招牌是甚麼意思？
+cSituationQuestion|Which situation matches this conversation?|이 대화는 어떤 상황에서 쓰일까요?|この会話はどんな場面で使いますか？|这段对话适用于哪种情境？|這段對話適用於哪種情境？|這段對話適用於哪種情境？
+cCorrect|You got it!|잘 이해했어요!|正解です！|答对了！|答對了！|答對了！
+cWrong|The answer is {p0}. Take another look.|정답은 {p0}예요. 다시 살펴보세요.|正解は「{p0}」です。もう一度見てみましょう。|正确答案是{p0}。再看一遍吧。|正確答案是{p0}。再看一遍吧。|正確答案是{p0}。再看一遍吧。
+cStudyAgain|Learn again|다시 학습하기|もう一度学習|重新学习|重新學習|重新學習
+cSaveFailed|Could not save this answer. Tap your choice to retry.|답을 저장하지 못했어요. 선택지를 눌러 다시 시도해 주세요.|回答を保存できませんでした。選択肢を押して再試行してください。|无法保存答案。请再次点击选项重试。|無法儲存答案。請再次點選選項重試。|無法儲存答案。請再次點選選項重試。
+cSwipeHint|Swipe to explore|옆으로 넘겨 보세요|横にスワイプ|左右滑动|左右滑動|左右滑動
+cCheckUnavailable|A check is not available for this card yet.|이 카드의 확인 문제는 아직 준비 중이에요.|このカードの確認問題は準備中です。|这张卡片的确认题尚未准备好。|這張卡片的確認題尚未準備好。|這張卡片的確認題尚未準備好。
+qTranslationPair|Korean ↔ English · Hy-MT2 1.8B Q4_K_M|한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M|韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M|韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M|韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M|韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M

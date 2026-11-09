@@ -4912,6 +4912,109 @@
     "description": "Cancel translation",
     "placeholders": {}
   },
+  "cCollection": "Learning collection",
+  "@cCollection": {
+    "description": "Learning collection",
+    "placeholders": {}
+  },
+  "cCollectionEmpty": "Pass a quick check to collect your first card.",
+  "@cCollectionEmpty": {
+    "description": "Pass a quick check to collect your first card.",
+    "placeholders": {}
+  },
+  "cCollectionDescription": "Cards you understood and collected. Your saved translations stay separate.",
+  "@cCollectionDescription": {
+    "description": "Cards you understood and collected. Your saved translations stay separate.",
+    "placeholders": {}
+  },
+  "cCollected": "Collected",
+  "@cCollected": {
+    "description": "Collected",
+    "placeholders": {}
+  },
+  "cCollectedCount": "Collection · {p0}",
+  "@cCollectedCount": {
+    "description": "Collection · {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "cInProgress": "In progress",
+  "@cInProgress": {
+    "description": "In progress",
+    "placeholders": {}
+  },
+  "cNotStarted": "Not started",
+  "@cNotStarted": {
+    "description": "Not started",
+    "placeholders": {}
+  },
+  "cNoCards": "No cards in this step yet.",
+  "@cNoCards": {
+    "description": "No cards in this step yet.",
+    "placeholders": {}
+  },
+  "cQuickCheck": "Quick check",
+  "@cQuickCheck": {
+    "description": "Quick check",
+    "placeholders": {}
+  },
+  "cMeaningQuestion": "Choose the meaning of this expression.",
+  "@cMeaningQuestion": {
+    "description": "Choose the meaning of this expression.",
+    "placeholders": {}
+  },
+  "cSignQuestion": "What does this sign mean?",
+  "@cSignQuestion": {
+    "description": "What does this sign mean?",
+    "placeholders": {}
+  },
+  "cSituationQuestion": "Which situation matches this conversation?",
+  "@cSituationQuestion": {
+    "description": "Which situation matches this conversation?",
+    "placeholders": {}
+  },
+  "cCorrect": "You got it!",
+  "@cCorrect": {
+    "description": "You got it!",
+    "placeholders": {}
+  },
+  "cWrong": "The answer is {p0}. Take another look.",
+  "@cWrong": {
+    "description": "The answer is {p0}. Take another look.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "cStudyAgain": "Learn again",
+  "@cStudyAgain": {
+    "description": "Learn again",
+    "placeholders": {}
+  },
+  "cSaveFailed": "Could not save this answer. Tap your choice to retry.",
+  "@cSaveFailed": {
+    "description": "Could not save this answer. Tap your choice to retry.",
+    "placeholders": {}
+  },
+  "cSwipeHint": "Swipe to explore",
+  "@cSwipeHint": {
+    "description": "Swipe to explore",
+    "placeholders": {}
+  },
+  "cCheckUnavailable": "A check is not available for this card yet.",
+  "@cCheckUnavailable": {
+    "description": "A check is not available for this card yet.",
+    "placeholders": {}
+  },
+  "qTranslationPair": "Korean ↔ English · Hy-MT2 1.8B Q4_K_M",
+  "@qTranslationPair": {
+    "description": "Korean ↔ English · Hy-MT2 1.8B Q4_K_M",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

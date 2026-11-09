@@ -3002,6 +3002,70 @@ class AppLocalizationsEn extends AppLocalizations {
   String get qCancelTranslation => 'Cancel translation';
 
   @override
+  String get cCollection => 'Learning collection';
+
+  @override
+  String get cCollectionEmpty =>
+      'Pass a quick check to collect your first card.';
+
+  @override
+  String get cCollectionDescription =>
+      'Cards you understood and collected. Your saved translations stay separate.';
+
+  @override
+  String get cCollected => 'Collected';
+
+  @override
+  String cCollectedCount(String p0) {
+    return 'Collection · $p0';
+  }
+
+  @override
+  String get cInProgress => 'In progress';
+
+  @override
+  String get cNotStarted => 'Not started';
+
+  @override
+  String get cNoCards => 'No cards in this step yet.';
+
+  @override
+  String get cQuickCheck => 'Quick check';
+
+  @override
+  String get cMeaningQuestion => 'Choose the meaning of this expression.';
+
+  @override
+  String get cSignQuestion => 'What does this sign mean?';
+
+  @override
+  String get cSituationQuestion => 'Which situation matches this conversation?';
+
+  @override
+  String get cCorrect => 'You got it!';
+
+  @override
+  String cWrong(String p0) {
+    return 'The answer is $p0. Take another look.';
+  }
+
+  @override
+  String get cStudyAgain => 'Learn again';
+
+  @override
+  String get cSaveFailed =>
+      'Could not save this answer. Tap your choice to retry.';
+
+  @override
+  String get cSwipeHint => 'Swipe to explore';
+
+  @override
+  String get cCheckUnavailable => 'A check is not available for this card yet.';
+
+  @override
+  String get qTranslationPair => 'Korean ↔ English · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

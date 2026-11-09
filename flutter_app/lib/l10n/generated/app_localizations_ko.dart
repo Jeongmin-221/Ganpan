@@ -2867,6 +2867,67 @@ class AppLocalizationsKo extends AppLocalizations {
   String get qCancelTranslation => '번역 중지';
 
   @override
+  String get cCollection => '학습 컬렉션';
+
+  @override
+  String get cCollectionEmpty => '짧은 확인 문제를 풀고 첫 카드를 모아 보세요.';
+
+  @override
+  String get cCollectionDescription => '이해하고 획득한 카드예요. 직접 저장한 번역과는 별도로 보관돼요.';
+
+  @override
+  String get cCollected => '획득 완료';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '컬렉션 · $p0';
+  }
+
+  @override
+  String get cInProgress => '진행 중';
+
+  @override
+  String get cNotStarted => '시작 전';
+
+  @override
+  String get cNoCards => '이 단계에는 아직 카드가 없어요.';
+
+  @override
+  String get cQuickCheck => '짧은 확인 문제';
+
+  @override
+  String get cMeaningQuestion => '이 표현의 뜻을 골라 보세요.';
+
+  @override
+  String get cSignQuestion => '이 간판은 무슨 뜻일까요?';
+
+  @override
+  String get cSituationQuestion => '이 대화는 어떤 상황에서 쓰일까요?';
+
+  @override
+  String get cCorrect => '잘 이해했어요!';
+
+  @override
+  String cWrong(String p0) {
+    return '정답은 $p0예요. 다시 살펴보세요.';
+  }
+
+  @override
+  String get cStudyAgain => '다시 학습하기';
+
+  @override
+  String get cSaveFailed => '답을 저장하지 못했어요. 선택지를 눌러 다시 시도해 주세요.';
+
+  @override
+  String get cSwipeHint => '옆으로 넘겨 보세요';
+
+  @override
+  String get cCheckUnavailable => '이 카드의 확인 문제는 아직 준비 중이에요.';
+
+  @override
+  String get qTranslationPair => '한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -6782,6 +6843,67 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get qCancelTranslation => '번역 중지';
+
+  @override
+  String get cCollection => '학습 컬렉션';
+
+  @override
+  String get cCollectionEmpty => '짧은 확인 문제를 풀고 첫 카드를 모아 보세요.';
+
+  @override
+  String get cCollectionDescription => '이해하고 획득한 카드예요. 직접 저장한 번역과는 별도로 보관돼요.';
+
+  @override
+  String get cCollected => '획득 완료';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '컬렉션 · $p0';
+  }
+
+  @override
+  String get cInProgress => '진행 중';
+
+  @override
+  String get cNotStarted => '시작 전';
+
+  @override
+  String get cNoCards => '이 단계에는 아직 카드가 없어요.';
+
+  @override
+  String get cQuickCheck => '짧은 확인 문제';
+
+  @override
+  String get cMeaningQuestion => '이 표현의 뜻을 골라 보세요.';
+
+  @override
+  String get cSignQuestion => '이 간판은 무슨 뜻일까요?';
+
+  @override
+  String get cSituationQuestion => '이 대화는 어떤 상황에서 쓰일까요?';
+
+  @override
+  String get cCorrect => '잘 이해했어요!';
+
+  @override
+  String cWrong(String p0) {
+    return '정답은 $p0예요. 다시 살펴보세요.';
+  }
+
+  @override
+  String get cStudyAgain => '다시 학습하기';
+
+  @override
+  String get cSaveFailed => '답을 저장하지 못했어요. 선택지를 눌러 다시 시도해 주세요.';
+
+  @override
+  String get cSwipeHint => '옆으로 넘겨 보세요';
+
+  @override
+  String get cCheckUnavailable => '이 카드의 확인 문제는 아직 준비 중이에요.';
+
+  @override
+  String get qTranslationPair => '한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M';
 
   @override
   String get content_coffee_meaning => '커피 음료';

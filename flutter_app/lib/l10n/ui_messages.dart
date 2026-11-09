@@ -720,4 +720,21 @@ abstract final class UiMessages {
   static const qDelete = "Delete";
   static const qDeleteFailed = "Could not delete this phrase. Please retry.";
   static const qCancelTranslation = "Cancel translation";
+  static const cCollection = "Learning collection";
+  static const cCollectionEmpty = "Pass a quick check to collect your first card.";
+  static const cCollectionDescription = "Cards you understood and collected. Your saved translations stay separate.";
+  static const cCollected = "Collected";
+  static const cInProgress = "In progress";
+  static const cNotStarted = "Not started";
+  static const cNoCards = "No cards in this step yet.";
+  static const cQuickCheck = "Quick check";
+  static const cMeaningQuestion = "Choose the meaning of this expression.";
+  static const cSignQuestion = "What does this sign mean?";
+  static const cSituationQuestion = "Which situation matches this conversation?";
+  static const cCorrect = "You got it!";
+  static const cStudyAgain = "Learn again";
+  static const cSaveFailed = "Could not save this answer. Tap your choice to retry.";
+  static const cSwipeHint = "Swipe to explore";
+  static const cCheckUnavailable = "A check is not available for this card yet.";
+  static const qTranslationPair = "Korean ↔ English · Hy-MT2 1.8B Q4_K_M";
 }

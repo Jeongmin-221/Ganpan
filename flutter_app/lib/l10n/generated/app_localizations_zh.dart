@@ -2842,6 +2842,67 @@ class AppLocalizationsZh extends AppLocalizations {
   String get qCancelTranslation => '停止翻译';
 
   @override
+  String get cCollection => '学习收藏';
+
+  @override
+  String get cCollectionEmpty => '答对一道确认题，收集第一张卡片。';
+
+  @override
+  String get cCollectionDescription => '这里是你理解并收集的卡片，与手动保存的翻译分开存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '进行中';
+
+  @override
+  String get cNotStarted => '未开始';
+
+  @override
+  String get cNoCards => '这一步还没有卡片。';
+
+  @override
+  String get cQuickCheck => '快速确认';
+
+  @override
+  String get cMeaningQuestion => '请选择这个表达的意思。';
+
+  @override
+  String get cSignQuestion => '这个招牌是什么意思？';
+
+  @override
+  String get cSituationQuestion => '这段对话适用于哪种情境？';
+
+  @override
+  String get cCorrect => '答对了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正确答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新学习';
+
+  @override
+  String get cSaveFailed => '无法保存答案。请再次点击选项重试。';
+
+  @override
+  String get cSwipeHint => '左右滑动';
+
+  @override
+  String get cCheckUnavailable => '这张卡片的确认题尚未准备好。';
+
+  @override
+  String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -6701,6 +6762,67 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get qCancelTranslation => '停止翻译';
+
+  @override
+  String get cCollection => '学习收藏';
+
+  @override
+  String get cCollectionEmpty => '答对一道确认题，收集第一张卡片。';
+
+  @override
+  String get cCollectionDescription => '这里是你理解并收集的卡片，与手动保存的翻译分开存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '进行中';
+
+  @override
+  String get cNotStarted => '未开始';
+
+  @override
+  String get cNoCards => '这一步还没有卡片。';
+
+  @override
+  String get cQuickCheck => '快速确认';
+
+  @override
+  String get cMeaningQuestion => '请选择这个表达的意思。';
+
+  @override
+  String get cSignQuestion => '这个招牌是什么意思？';
+
+  @override
+  String get cSituationQuestion => '这段对话适用于哪种情境？';
+
+  @override
+  String get cCorrect => '答对了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正确答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新学习';
+
+  @override
+  String get cSaveFailed => '无法保存答案。请再次点击选项重试。';
+
+  @override
+  String get cSwipeHint => '左右滑动';
+
+  @override
+  String get cCheckUnavailable => '这张卡片的确认题尚未准备好。';
+
+  @override
+  String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -10564,6 +10686,67 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get qCancelTranslation => '停止翻译';
 
   @override
+  String get cCollection => '学习收藏';
+
+  @override
+  String get cCollectionEmpty => '答对一道确认题，收集第一张卡片。';
+
+  @override
+  String get cCollectionDescription => '这里是你理解并收集的卡片，与手动保存的翻译分开存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '进行中';
+
+  @override
+  String get cNotStarted => '未开始';
+
+  @override
+  String get cNoCards => '这一步还没有卡片。';
+
+  @override
+  String get cQuickCheck => '快速确认';
+
+  @override
+  String get cMeaningQuestion => '请选择这个表达的意思。';
+
+  @override
+  String get cSignQuestion => '这个招牌是什么意思？';
+
+  @override
+  String get cSituationQuestion => '这段对话适用于哪种情境？';
+
+  @override
+  String get cCorrect => '答对了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正确答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新学习';
+
+  @override
+  String get cSaveFailed => '无法保存答案。请再次点击选项重试。';
+
+  @override
+  String get cSwipeHint => '左右滑动';
+
+  @override
+  String get cCheckUnavailable => '这张卡片的确认题尚未准备好。';
+
+  @override
+  String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -14423,6 +14606,67 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get qCancelTranslation => '停止翻譯';
+
+  @override
+  String get cCollection => '學習收藏';
+
+  @override
+  String get cCollectionEmpty => '答對一道確認題，收集第一張卡片。';
+
+  @override
+  String get cCollectionDescription => '這裡是你理解並收集的卡片，與手動儲存的翻譯分開存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '進行中';
+
+  @override
+  String get cNotStarted => '未開始';
+
+  @override
+  String get cNoCards => '這一步還沒有卡片。';
+
+  @override
+  String get cQuickCheck => '快速確認';
+
+  @override
+  String get cMeaningQuestion => '請選擇這個表達的意思。';
+
+  @override
+  String get cSignQuestion => '這個招牌是甚麼意思？';
+
+  @override
+  String get cSituationQuestion => '這段對話適用於哪種情境？';
+
+  @override
+  String get cCorrect => '答對了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正確答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新學習';
+
+  @override
+  String get cSaveFailed => '無法儲存答案。請再次點選選項重試。';
+
+  @override
+  String get cSwipeHint => '左右滑動';
+
+  @override
+  String get cCheckUnavailable => '這張卡片的確認題尚未準備好。';
+
+  @override
+  String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -18288,6 +18532,67 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get qCancelTranslation => '停止翻譯';
 
   @override
+  String get cCollection => '學習收藏';
+
+  @override
+  String get cCollectionEmpty => '答對一道確認題，收集第一張卡片。';
+
+  @override
+  String get cCollectionDescription => '這裡是你理解並收集的卡片，與手動儲存的翻譯分開存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '進行中';
+
+  @override
+  String get cNotStarted => '未開始';
+
+  @override
+  String get cNoCards => '這一步還沒有卡片。';
+
+  @override
+  String get cQuickCheck => '快速確認';
+
+  @override
+  String get cMeaningQuestion => '請選擇這個表達的意思。';
+
+  @override
+  String get cSignQuestion => '這個招牌是甚麼意思？';
+
+  @override
+  String get cSituationQuestion => '這段對話適用於哪種情境？';
+
+  @override
+  String get cCorrect => '答對了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正確答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新學習';
+
+  @override
+  String get cSaveFailed => '無法儲存答案。請再次點選選項重試。';
+
+  @override
+  String get cSwipeHint => '左右滑動';
+
+  @override
+  String get cCheckUnavailable => '這張卡片的確認題尚未準備好。';
+
+  @override
+  String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -22147,6 +22452,67 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get qCancelTranslation => '停止翻譯';
+
+  @override
+  String get cCollection => '學習收藏';
+
+  @override
+  String get cCollectionEmpty => '答對一道確認題，收集第一張卡片。';
+
+  @override
+  String get cCollectionDescription => '這裡是你理解並收集的卡片，與手動儲存的翻譯分開存放。';
+
+  @override
+  String get cCollected => '已收集';
+
+  @override
+  String cCollectedCount(String p0) {
+    return '收藏 · $p0';
+  }
+
+  @override
+  String get cInProgress => '進行中';
+
+  @override
+  String get cNotStarted => '未開始';
+
+  @override
+  String get cNoCards => '這一步還沒有卡片。';
+
+  @override
+  String get cQuickCheck => '快速確認';
+
+  @override
+  String get cMeaningQuestion => '請選擇這個表達的意思。';
+
+  @override
+  String get cSignQuestion => '這個招牌是甚麼意思？';
+
+  @override
+  String get cSituationQuestion => '這段對話適用於哪種情境？';
+
+  @override
+  String get cCorrect => '答對了！';
+
+  @override
+  String cWrong(String p0) {
+    return '正確答案是$p0。再看一遍吧。';
+  }
+
+  @override
+  String get cStudyAgain => '重新學習';
+
+  @override
+  String get cSaveFailed => '無法儲存答案。請再次點選選項重試。';
+
+  @override
+  String get cSwipeHint => '左右滑動';
+
+  @override
+  String get cCheckUnavailable => '這張卡片的確認題尚未準備好。';
+
+  @override
+  String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
 
   @override
   String get content_coffee_meaning => '咖啡';

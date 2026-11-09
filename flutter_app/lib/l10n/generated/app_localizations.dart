@@ -5355,6 +5355,120 @@ abstract class AppLocalizations {
   /// **'Cancel translation'**
   String get qCancelTranslation;
 
+  /// Learning collection
+  ///
+  /// In en, this message translates to:
+  /// **'Learning collection'**
+  String get cCollection;
+
+  /// Pass a quick check to collect your first card.
+  ///
+  /// In en, this message translates to:
+  /// **'Pass a quick check to collect your first card.'**
+  String get cCollectionEmpty;
+
+  /// Cards you understood and collected. Your saved translations stay separate.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards you understood and collected. Your saved translations stay separate.'**
+  String get cCollectionDescription;
+
+  /// Collected
+  ///
+  /// In en, this message translates to:
+  /// **'Collected'**
+  String get cCollected;
+
+  /// Collection · {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Collection · {p0}'**
+  String cCollectedCount(String p0);
+
+  /// In progress
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get cInProgress;
+
+  /// Not started
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get cNotStarted;
+
+  /// No cards in this step yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No cards in this step yet.'**
+  String get cNoCards;
+
+  /// Quick check
+  ///
+  /// In en, this message translates to:
+  /// **'Quick check'**
+  String get cQuickCheck;
+
+  /// Choose the meaning of this expression.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the meaning of this expression.'**
+  String get cMeaningQuestion;
+
+  /// What does this sign mean?
+  ///
+  /// In en, this message translates to:
+  /// **'What does this sign mean?'**
+  String get cSignQuestion;
+
+  /// Which situation matches this conversation?
+  ///
+  /// In en, this message translates to:
+  /// **'Which situation matches this conversation?'**
+  String get cSituationQuestion;
+
+  /// You got it!
+  ///
+  /// In en, this message translates to:
+  /// **'You got it!'**
+  String get cCorrect;
+
+  /// The answer is {p0}. Take another look.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is {p0}. Take another look.'**
+  String cWrong(String p0);
+
+  /// Learn again
+  ///
+  /// In en, this message translates to:
+  /// **'Learn again'**
+  String get cStudyAgain;
+
+  /// Could not save this answer. Tap your choice to retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this answer. Tap your choice to retry.'**
+  String get cSaveFailed;
+
+  /// Swipe to explore
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe to explore'**
+  String get cSwipeHint;
+
+  /// A check is not available for this card yet.
+  ///
+  /// In en, this message translates to:
+  /// **'A check is not available for this card yet.'**
+  String get cCheckUnavailable;
+
+  /// Korean ↔ English · Hy-MT2 1.8B Q4_K_M
+  ///
+  /// In en, this message translates to:
+  /// **'Korean ↔ English · Hy-MT2 1.8B Q4_K_M'**
+  String get qTranslationPair;
+
   /// Coffee
   ///
   /// In en, this message translates to:
