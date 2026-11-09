@@ -31,6 +31,7 @@ class ReferenceCategoryTest extends StatefulWidget {
 class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
     with SingleTickerProviderStateMixin {
   bool busy = false;
+  final feedbackKey = GlobalKey();
   late final acquisition = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 420),
@@ -380,11 +381,33 @@ class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
     ),
   );
 
+  /// The answer feedback sits under the choices; on short screens it would
+  /// otherwise stay below the fold, hidden behind the Next button.
+  void revealFeedback() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = feedbackKey.currentContext;
+      if (!mounted || target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 200),
+      );
+    });
+  }
+
   Widget question(IntegratedQuestion q, CategoryTest test) {
-    final options = q.localized((c) => label(q, c));
-    if (options == null) {
+    final localized = q.localized((c) => label(q, c));
+    if (localized == null) {
       return Rt(uiKey(context, 'uTestUnavailable'), raw: true);
     }
+    // A retry round shows the same question with its choices in a new order,
+    // so the answer cannot be picked from its remembered position.
+    final retryRound = test.queue.length < widget.study.questions(id).length;
+    final choices = localized.options;
+    final shift = retryRound && choices.length > 1 ? 1 : 0;
+    final options = (options: [...choices.skip(shift), ...choices.take(shift)]);
     return RSurface(
       radius: 24,
       child: Column(
@@ -458,8 +481,14 @@ class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
                       selected: test.choice == choice.key,
                       onTap: busy || test.choice != null
                           ? null
-                          : () =>
-                                run(() => widget.study.submit(id, choice.key)),
+                          : () => run(() async {
+                              final ok = await widget.study.submit(
+                                id,
+                                choice.key,
+                              );
+                              revealFeedback();
+                              return ok;
+                            }),
                       color: test.choice != null && q.correct(choice.key)
                           ? R.tealSoft
                           : test.choice == choice.key
@@ -491,6 +520,7 @@ class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
                   ),
                 if (test.choice != null)
                   Semantics(
+                    key: feedbackKey,
                     liveRegion: true,
                     child: Rt(
                       uiKey(

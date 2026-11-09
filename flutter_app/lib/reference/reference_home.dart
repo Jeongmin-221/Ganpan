@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../data/travel_catalog.dart';
@@ -180,6 +182,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                         store: widget.store,
                         voice: widget.voice,
                         onTranslate: translator,
+                        onLearn: () => select(0),
                         openSavedRequest: savedRequest,
                       ),
                       _HomeBody(
@@ -187,17 +190,14 @@ class _ReferenceHomeState extends State<ReferenceHome>
                         reading: reading,
                         onLearn: () => select(0),
                         onContinue: () {
-                          final category =
-                              reading.integrated.lastCategory ??
-                              reading.value?.categoryId;
-                          if (category == null ||
-                              travelCatalog.category(category) == null) {
+                          final category = homeCategory(reading);
+                          if (category == null) {
                             select(0);
                             return;
                           }
                           lesson(
-                            travelCatalog.category(category)!,
-                            resume: reading.forCategory(category),
+                            category,
+                            resume: reading.forCategory(category.id),
                           );
                         },
                         onReview: () => select(1),
@@ -224,6 +224,27 @@ class _ReferenceHomeState extends State<ReferenceHome>
       ),
     ),
   );
+}
+
+/// The category Home offers to continue. Once a category's cards are all
+/// collected, Home moves on to the next category that is not finished yet.
+TravelCategory? homeCategory(ReadingPositionStore reading) {
+  final study = reading.integrated;
+  final current = travelCatalog.category(
+    study.lastCategory ?? reading.value?.categoryId ?? '',
+  );
+  if (current == null) return null;
+  bool finished(TravelCategory c) =>
+      study.cards(c.id).isNotEmpty &&
+      study.earned(c.id).length >= study.cards(c.id).length;
+  if (!finished(current)) return current;
+  final list = travelCatalog.categories;
+  final start = list.indexWhere((c) => c.id == current.id);
+  for (var step = 1; step < list.length; step++) {
+    final next = list[(start + step) % list.length];
+    if (!finished(next)) return next;
+  }
+  return current;
 }
 
 class _MainNav extends StatelessWidget {
@@ -263,18 +284,23 @@ class _MainNav extends StatelessWidget {
           preferred.add((painter.width + 8).clamp(52, double.infinity));
           painter.dispose();
         }
+        final available = bounds.maxWidth.isFinite
+            ? math.max(0.0, bounds.maxWidth)
+            : 0.0;
         final total = preferred.fold(0.0, (a, b) => a + b);
-        final equal = preferred.every((width) => width <= bounds.maxWidth / 5);
+        final equal = preferred.every((width) => width <= available / 5);
         final widths = [
           for (final width in preferred)
-            if (equal)
-              bounds.maxWidth / 5
-            else if (total <= bounds.maxWidth)
-              width + (bounds.maxWidth - total) / 5
+            if (equal || available <= 240)
+              // The first Android frame can report a near-zero width. Any
+              // width below five 48dp targets is shared equally, never negative.
+              available / 5
+            else if (total <= available)
+              width + (available - total) / 5
             else
               // Preserve all five touch targets; only abbreviate visible text
               // when full labels at the requested font size cannot all fit.
-              48 + (width - 48) * (bounds.maxWidth - 240) / (total - 240),
+              48 + (width - 48) * (available - 240) / (total - 240),
         ];
         return Row(
           children: [
@@ -361,9 +387,7 @@ class _HomeBody extends StatelessWidget {
     final visual = CategoryThemeScope.visualOf(context);
     final position = reading.value;
     final study = reading.integrated;
-    final category = travelCatalog.category(
-      study.lastCategory ?? reading.value?.categoryId ?? '',
-    );
+    final category = homeCategory(reading);
     return ListView(
       primary: false,
       key: const PageStorageKey('reference-home'),
@@ -593,7 +617,7 @@ class _LearningStats extends StatelessWidget {
                   children: [
                     TextSpan(
                       text:
-                          '${store.todayCount + reading.collection.todayCount}',
+                          '${store.todayCount + reading.collection.todayCount + reading.integrated.todayCount}',
                       style: const TextStyle(
                         fontSize: 22,
                         fontWeight: FontWeight.w800,

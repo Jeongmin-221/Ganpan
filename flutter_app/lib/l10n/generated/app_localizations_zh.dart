@@ -2990,6 +2990,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uNextCard => '下一张卡片';
 
   @override
+  String get sSignSource => '从招牌保存的表达';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '还剩 $p0 张卡片，学完即可开始综合测试。';
+  }
+
+  @override
+  String get uCollectionStart => '去学习';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -6997,6 +7008,17 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uNextCard => '下一张卡片';
+
+  @override
+  String get sSignSource => '从招牌保存的表达';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '还剩 $p0 张卡片，学完即可开始综合测试。';
+  }
+
+  @override
+  String get uCollectionStart => '去学习';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -11008,6 +11030,17 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get uNextCard => '下一张卡片';
 
   @override
+  String get sSignSource => '从招牌保存的表达';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '还剩 $p0 张卡片，学完即可开始综合测试。';
+  }
+
+  @override
+  String get uCollectionStart => '去学习';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -15015,6 +15048,17 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get uNextCard => '下一張卡片';
+
+  @override
+  String get sSignSource => '從招牌儲存的表達';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '還剩 $p0 張卡片，學完即可開始綜合測驗。';
+  }
+
+  @override
+  String get uCollectionStart => '去學習';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -19028,6 +19072,17 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get uNextCard => '下一張卡片';
 
   @override
+  String get sSignSource => '從招牌儲存的表達';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '仲有 $p0 張卡，學完就可以開始綜合測驗。';
+  }
+
+  @override
+  String get uCollectionStart => '去學習';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -23035,6 +23090,17 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get uNextCard => '下一張卡片';
+
+  @override
+  String get sSignSource => '從招牌儲存的表達';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '還剩 $p0 張卡片，學完即可開始綜合測驗。';
+  }
+
+  @override
+  String get uCollectionStart => '去學習';
 
   @override
   String get content_coffee_meaning => '咖啡';

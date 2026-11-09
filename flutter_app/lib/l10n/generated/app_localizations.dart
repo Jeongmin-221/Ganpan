@@ -5625,6 +5625,24 @@ abstract class AppLocalizations {
   /// **'Next card'**
   String get uNextCard;
 
+  /// Saved from a sign
+  ///
+  /// In en, this message translates to:
+  /// **'Saved from a sign'**
+  String get sSignSource;
+
+  /// {p0} cards left. Finish them to open the category test.
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} cards left. Finish them to open the category test.'**
+  String uCardsLeft(String p0);
+
+  /// Go to Learn
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Learn'**
+  String get uCollectionStart;
+
   /// Coffee
   ///
   /// In en, this message translates to:

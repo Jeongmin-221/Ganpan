@@ -19,20 +19,21 @@ class ReferenceCollection extends StatelessWidget {
   final LessonCollection collection;
   final VoiceService voice;
   final CategoryLearningStore? integrated;
+
+  /// Opens the Learn tab when the collection is still empty.
+  final VoidCallback? onLearn;
   const ReferenceCollection({
     super.key,
     required this.collection,
     required this.voice,
     this.integrated,
+    this.onLearn,
   });
   @override
   Widget build(BuildContext context) => RPage(
     title: uiKey(context, 'cCollection'),
     child: ListenableBuilder(
-      listenable: Listenable.merge([
-        collection,
-        ?integrated,
-      ]),
+      listenable: Listenable.merge([collection, ?integrated]),
       builder: (context, _) {
         final cards = collection.acquired.reversed.toList();
         final unified = [
@@ -54,6 +55,21 @@ class ReferenceCollection extends StatelessWidget {
               raw: true,
               size: 14,
             ),
+            if (cards.isEmpty && unified.isEmpty && onLearn != null) ...[
+              const SizedBox(height: 16),
+              RButton(
+                key: const ValueKey('collection-start-learning'),
+                onTap: () {
+                  Navigator.pop(context);
+                  onLearn!();
+                },
+                child: Rt(
+                  uiKey(context, 'uCollectionStart'),
+                  raw: true,
+                  color: Colors.white,
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             for (final card in unified)
               Padding(
@@ -84,6 +100,23 @@ class ReferenceCollection extends StatelessWidget {
                         raw: true,
                         size: 12,
                         color: R.muted,
+                      ),
+                      const SizedBox(height: 6),
+                      Rt(
+                        card.dialogue != null
+                            ? contentText(
+                                context,
+                                card.dialogue!.id,
+                                'title',
+                                card.dialogue!.title,
+                              )
+                            : wordMeaning(
+                                context,
+                                card.sign ?? card.words.first,
+                              ),
+                        raw: true,
+                        size: 14,
+                        weight: FontWeight.w400,
                       ),
                       rIconButton(
                         'audio',

@@ -3014,6 +3014,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get uNextCard => '다음 카드';
 
   @override
+  String get sSignSource => '간판에서 저장한 표현';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '남은 카드 $p0장을 완료하면 종합 테스트가 열려요.';
+  }
+
+  @override
+  String get uCollectionStart => '학습하러 가기';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -7076,6 +7087,17 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get uNextCard => '다음 카드';
+
+  @override
+  String get sSignSource => '간판에서 저장한 표현';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '남은 카드 $p0장을 완료하면 종합 테스트가 열려요.';
+  }
+
+  @override
+  String get uCollectionStart => '학습하러 가기';
 
   @override
   String get content_coffee_meaning => '커피 음료';

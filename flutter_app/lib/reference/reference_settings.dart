@@ -216,7 +216,8 @@ class ReferenceSettings extends StatelessWidget {
       return ListView(
         primary: false,
         key: const PageStorageKey('reference-settings'),
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        // Leave room so the first section label is not tucked under the header.
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
         children: [
           section('GENERAL', [
             row(

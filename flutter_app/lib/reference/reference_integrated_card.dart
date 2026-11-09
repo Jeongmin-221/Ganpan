@@ -220,12 +220,15 @@ class IntegratedCardContent extends StatelessWidget {
                             ],
                           ),
                           Rt(catalog.lineText(line), raw: true, size: 19),
-                          Rt(
-                            dialogueMeaning(context, line, catalog),
-                            raw: true,
-                            size: 14,
-                            weight: FontWeight.w400,
-                          ),
+                          // In the Korean UI the meaning is the line itself.
+                          if (dialogueMeaning(context, line, catalog).trim() !=
+                              catalog.lineText(line).trim())
+                            Rt(
+                              dialogueMeaning(context, line, catalog),
+                              raw: true,
+                              size: 14,
+                              weight: FontWeight.w400,
+                            ),
                         ],
                       ),
                     ),

@@ -46,6 +46,15 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   Future<void> autoWrites = Future.value();
   bool queued = false;
   int submission = 0;
+
+  /// The send button turns into Cancel at the same spot while translating.
+  /// A second tap of a double-tap must not cancel the request it just sent,
+  /// so Cancel only becomes active a moment after translation starts.
+  static const cancelDelay = Duration(milliseconds: 700);
+  bool cancelArmed = false;
+  bool wasBusy = false;
+  Timer? armCancel;
+  final savedMessages = <int>{};
   @override
   void initState() {
     super.initState();
@@ -53,11 +62,26 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
     conversation.autoTts =
         widget.store.prefs.getBool('ganpan.interpreter.autoTts.v1') ?? true;
     conversation.addListener(changed);
+    input.addListener(conversation.clearInputWarning);
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  void trackBusy() {
+    if (conversation.busy == wasBusy) return;
+    wasBusy = conversation.busy;
+    armCancel?.cancel();
+    cancelArmed = false;
+    if (wasBusy) {
+      armCancel = Timer(cancelDelay, () {
+        if (!mounted) return;
+        setState(() => cancelArmed = true);
+      });
+    }
   }
 
   void changed() {
     if (!mounted) return;
+    trackBusy();
     if (SchedulerBinding.instance.schedulerPhase ==
         SchedulerPhase.persistentCallbacks) {
       if (!queued) {
@@ -80,6 +104,8 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    armCancel?.cancel();
+    input.removeListener(conversation.clearInputWarning);
     conversation.removeListener(changed);
     conversation.dispose();
     input.dispose();
@@ -87,9 +113,19 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
     super.dispose();
   }
 
-  void notice(String value) =>
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Rt(value, color: Colors.white)));
+  void notice(String value) => ScaffoldMessenger.of(context)
+    ..removeCurrentSnackBar()
+    ..showSnackBar(SnackBar(content: Rt(value, color: Colors.white)));
+
+  /// Retrying a failed card succeeds with the same text that was restored to
+  /// the input after the failure; clear it so it is not sent twice.
+  Future<void> retry(ConversationMessage m) async {
+    await conversation.retry(m);
+    if (mounted && m.result != null && input.text.trim() == m.source.trim()) {
+      input.clear();
+    }
+  }
+
   void auto() {
     final next = !conversation.autoTts;
     conversation.setAutoTts(next);
@@ -147,17 +183,24 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
           : status == PhraseSave.duplicate
           ? 'Already saved.'
           : 'Could not save this phrase.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Rt(message, color: Colors.white),
-          action: status == PhraseSave.failed || widget.onShowSaved == null
-              ? null
-              : SnackBarAction(
-                  label: rLabel(context, 'View saved translations'),
-                  onPressed: widget.onShowSaved!,
-                ),
-        ),
-      );
+      if (status != PhraseSave.failed) setState(() => savedMessages.add(m.id));
+      // Flutter keeps a snackbar with an action until it is dismissed, and
+      // repeated saves would queue more of them over the bottom tabs.
+      ScaffoldMessenger.of(context)
+        ..removeCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            persist: false,
+            duration: const Duration(seconds: 4),
+            content: Rt(message, color: Colors.white),
+            action: status == PhraseSave.failed || widget.onShowSaved == null
+                ? null
+                : SnackBarAction(
+                    label: rLabel(context, 'View saved translations'),
+                    onPressed: widget.onShowSaved!,
+                  ),
+          ),
+        );
     }
   }
 
@@ -211,7 +254,9 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   rIconButton(
                     canCancel ? 'close' : 'send',
                     canCancel
-                        ? conversation.cancelTranslation
+                        ? cancelArmed
+                              ? conversation.cancelTranslation
+                              : null
                         : enabled
                         ? send
                         : null,
@@ -493,7 +538,7 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                   Padding(
                     padding: const EdgeInsets.all(8),
                     child: RButton(
-                      onTap: () => conversation.retry(m),
+                      onTap: () => retry(m),
                       child: const Rt('Retry', color: Colors.white),
                     ),
                   ),
@@ -531,11 +576,19 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                         ),
                         const SizedBox(width: 4),
                         rIconButton(
-                          'bookmark',
+                          savedMessages.contains(m.id) ? 'check' : 'bookmark',
                           () => save(m),
-                          label: 'Save phrase',
+                          label: savedMessages.contains(m.id)
+                              ? 'Already saved.'
+                              : 'Save phrase',
                           size: 44,
                           radius: 12,
+                          color: savedMessages.contains(m.id)
+                              ? R.tealSoft
+                              : Colors.white,
+                          foreground: savedMessages.contains(m.id)
+                              ? R.teal
+                              : R.ink,
                         ),
                       ],
                     ),

@@ -3156,6 +3156,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uNextCard => 'Next card';
 
   @override
+  String get sSignSource => 'Saved from a sign';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '$p0 cards left. Finish them to open the category test.';
+  }
+
+  @override
+  String get uCollectionStart => 'Go to Learn';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

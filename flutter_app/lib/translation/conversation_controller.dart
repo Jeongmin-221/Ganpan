@@ -213,11 +213,20 @@ class ConversationController extends ChangeNotifier {
     }
   }
 
+  static const inputLengthMessage = 'Enter 1–1000 characters.';
+
+  /// Clears a stale input-length warning once the user edits the text.
+  void clearInputWarning() {
+    if (status != inputLengthMessage) return;
+    status = '';
+    _notify();
+  }
+
   Future<bool> send(String raw, {bool? fromKorean}) async {
     if (_disposed || busy || !enabled) return false;
     final text = raw.trim();
     if (text.isEmpty || text.length > 1000) {
-      status = 'Enter 1–1000 characters.';
+      status = inputLengthMessage;
       _notify();
       return false;
     }

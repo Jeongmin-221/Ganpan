@@ -759,4 +759,6 @@ abstract final class UiMessages {
   static const uCollectionEmpty = "Finish studying a category and pass its test to collect cards.";
   static const uPreviousCard = "Previous card";
   static const uNextCard = "Next card";
+  static const sSignSource = "Saved from a sign";
+  static const uCollectionStart = "Go to Learn";
 }

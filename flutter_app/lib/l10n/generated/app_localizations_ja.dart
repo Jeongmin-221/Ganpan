@@ -2998,6 +2998,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uNextCard => '次のカード';
 
   @override
+  String get sSignSource => '看板から保存した表現';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '残り$p0枚を学習すると総合テストが始められます。';
+  }
+
+  @override
+  String get uCollectionStart => '学習へ';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -7035,6 +7046,17 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get uNextCard => '次のカード';
+
+  @override
+  String get sSignSource => '看板から保存した表現';
+
+  @override
+  String uCardsLeft(String p0) {
+    return '残り$p0枚を学習すると総合テストが始められます。';
+  }
+
+  @override
+  String get uCollectionStart => '学習へ';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

@@ -115,6 +115,32 @@ List<IntegratedQuestion> integratedQuestions(
     for (final c in catalog.categories.where((c) => c.id != category))
       ...lessonCards(catalog, c.id, phase, section: section),
   ];
+  String? primaryLink(Word? word) => word == null || !word.isSign
+      ? null
+      : catalog.relatedWordsForSign(word.id).firstOrNull?.id;
+  // Distractors start at a different point in the category for each target,
+  // so the same two cards are not the wrong answers to every question. Signs
+  // whose main linked word is the same (for example 포장 and 테이크아웃) mean
+  // nearly the same thing and are never offered as each other's distractor.
+  List<LessonCard> varied(LessonCard target, List<LessonCard> options) {
+    final link = primaryLink(target.word);
+    final usable = [
+      for (final c in options)
+        if (link == null || primaryLink(c.word) != link) c,
+    ];
+    final own = [
+      for (final c in usable)
+        if (c.categoryId == category) c,
+    ];
+    final rest = [
+      for (final c in usable)
+        if (c.categoryId != category) c,
+    ];
+    if (own.isEmpty) return rest;
+    final shift = target.key.codeUnits.fold(0, (a, b) => a + b) % own.length;
+    return [...own.skip(shift), ...own.take(shift), ...rest];
+  }
+
   void add(
     String id,
     IntegratedCard card,
@@ -128,7 +154,7 @@ List<IntegratedQuestion> integratedQuestions(
       card.id,
       kind,
       target,
-      options,
+      varied(target, options),
       situation: situation,
     );
     if (q.localized(q.english) != null) result.add(q);

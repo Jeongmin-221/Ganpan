@@ -190,7 +190,10 @@ class HomeDashboard extends StatelessWidget {
                     SizedBox(
                       width: MediaQuery.textScalerOf(c).scale(1) > 1.4
                           ? box.maxWidth
-                          : (box.maxWidth - 24) / 3,
+                          : ((box.maxWidth - 24) / 3).clamp(
+                              0.0,
+                              double.infinity,
+                            ),
                       child: CozyMetric(
                         value: metric.$1,
                         label: metric.$2,

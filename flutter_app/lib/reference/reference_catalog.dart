@@ -215,12 +215,14 @@ class ReferenceWords extends StatefulWidget {
   final LearningStore store;
   final VoiceService voice;
   final VoidCallback onTranslate;
+  final VoidCallback? onLearn;
   final int openSavedRequest;
   const ReferenceWords({
     super.key,
     required this.store,
     required this.voice,
     required this.onTranslate,
+    this.onLearn,
     this.openSavedRequest = 0,
   });
   @override
@@ -253,7 +255,7 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                   child: RButton(
                     key: ValueKey(option.$1 ? 'words-saved' : 'words-study'),
                     selected: showSaved == option.$1,
-                    color: showSaved == option.$1 ? R.soft : Colors.white,
+                    color: showSaved == option.$1 ? Colors.white : R.soft,
                     onTap: () => setState(() => showSaved = option.$1),
                     child: Rt(option.$2, size: 13, align: TextAlign.center),
                   ),
@@ -278,6 +280,7 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                     collection: reading.collection,
                     integrated: reading.integrated,
                     voice: widget.voice,
+                    onLearn: widget.onLearn,
                   ),
                 ),
               );
@@ -802,7 +805,11 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
               else
                 LayoutBuilder(
                   builder: (context, bounds) {
-                    final width = (bounds.maxWidth - 20) / 3;
+                    // Never negative, even on the near-zero first Android frame.
+                    final width = ((bounds.maxWidth - 20) / 3).clamp(
+                      0.0,
+                      double.infinity,
+                    );
                     return Wrap(
                       spacing: 10,
                       runSpacing: 14,
@@ -913,24 +920,39 @@ class ReferenceSignDetail extends StatelessWidget {
     required this.voice,
     required this.onLearn,
   });
-  Future<void> save(BuildContext context) async {
+  bool savedAlready() {
     final travel = TravelStore(store.prefs, legacy: store);
-    final result = await travel.add(word.ko, word.en);
+    final found = travel.saved.any(
+      (p) =>
+          p.ko.trim() == word.ko.trim() &&
+          p.en.trim().toLowerCase() == word.en.trim().toLowerCase(),
+    );
+    travel.dispose();
+    return found;
+  }
+
+  Future<PhraseSave> save(BuildContext context) async {
+    final travel = TravelStore(store.prefs, legacy: store);
+    // Marked as a sign so the saved list does not ask for a translation source.
+    final result = await travel.add(word.ko, word.en, origin: 'sign');
     travel.dispose();
     if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Rt(
-            result == PhraseSave.saved
-                ? 'Phrase saved.'
-                : result == PhraseSave.duplicate
-                ? 'Already saved.'
-                : 'Could not save this phrase.',
-            color: Colors.white,
+      ScaffoldMessenger.of(context)
+        ..removeCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Rt(
+              result == PhraseSave.saved
+                  ? 'Phrase saved.'
+                  : result == PhraseSave.duplicate
+                  ? 'Already saved.'
+                  : 'Could not save this phrase.',
+              color: Colors.white,
+            ),
           ),
-        ),
-      );
+        );
     }
+    return result;
   }
 
   @override
@@ -943,13 +965,26 @@ class ReferenceSignDetail extends StatelessWidget {
       footer: rFooter(
         Row(
           children: [
-            rIconButton(
-              'bookmark',
-              () => save(context),
-              label: 'Save sign',
-              size: 52,
-              radius: 14,
-              border: R.outline,
+            StatefulBuilder(
+              builder: (context, setSaved) {
+                var saved = savedAlready();
+                return rIconButton(
+                  saved ? 'check' : 'bookmark',
+                  () async {
+                    final result = await save(context);
+                    if (result != PhraseSave.failed && context.mounted) {
+                      setSaved(() => saved = true);
+                    }
+                  },
+                  key: const ValueKey('sign-detail-save'),
+                  label: saved ? 'Already saved.' : 'Save sign',
+                  size: 52,
+                  radius: 14,
+                  color: saved ? R.tealSoft : Colors.white,
+                  foreground: saved ? R.teal : R.ink,
+                  border: R.outline,
+                );
+              },
             ),
             const SizedBox(width: 10),
             Expanded(
@@ -1005,7 +1040,7 @@ class ReferenceSignDetail extends StatelessWidget {
             weight: FontWeight.w600,
             color: R.muted,
           ),
-          if (word.example.isNotEmpty) ...[
+          ...[
             const SizedBox(height: 14),
             RSurface(
               radius: 20,
@@ -1098,39 +1133,41 @@ class ReferenceSignDetail extends StatelessWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 14),
-            RSurface(
-              radius: 20,
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Rt(
-                    word.id == 'sign:open' ? 'OPPOSITE SIGN' : 'EXAMPLE',
-                    size: 12,
-                    weight: FontWeight.w800,
-                    color: R.muted,
-                    spacing: 1,
-                  ),
-                  const SizedBox(height: 6),
-                  Rt(
-                    word.id == 'sign:open' ? '영업 종료' : word.example,
-                    raw: true,
-                    size: 18,
-                    weight: FontWeight.w800,
-                  ),
-                  const SizedBox(height: 6),
-                  Rt(
-                    word.id == 'sign:open'
-                        ? 'Closed'
-                        : exampleMeaning(context, word),
-                    size: 14,
-                    weight: FontWeight.w400,
-                    color: R.muted,
-                  ),
-                ],
+            if (word.example.isNotEmpty || word.id == 'sign:open') ...[
+              const SizedBox(height: 14),
+              RSurface(
+                radius: 20,
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Rt(
+                      word.id == 'sign:open' ? 'OPPOSITE SIGN' : 'EXAMPLE',
+                      size: 12,
+                      weight: FontWeight.w800,
+                      color: R.muted,
+                      spacing: 1,
+                    ),
+                    const SizedBox(height: 6),
+                    Rt(
+                      word.id == 'sign:open' ? '영업 종료' : word.example,
+                      raw: true,
+                      size: 18,
+                      weight: FontWeight.w800,
+                    ),
+                    const SizedBox(height: 6),
+                    Rt(
+                      word.id == 'sign:open'
+                          ? 'Closed'
+                          : exampleMeaning(context, word),
+                      size: 14,
+                      weight: FontWeight.w400,
+                      color: R.muted,
+                    ),
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ],
       ),

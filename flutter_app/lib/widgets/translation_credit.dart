@@ -18,6 +18,8 @@ class TranslationCredit extends StatelessWidget {
           ? ui(context, 'Hy-MT2 1.8B · HY-C · On-device')
           : engine != null
           ? uiKey(context, 'sEngineSource', args: [engine!])
+          : origin == 'sign'
+          ? uiKey(context, 'sSignSource')
           : origin == 'server'
           ? ui(context, UiMessages.sRemoteSource)
           : ui(context, UiMessages.sUnknownSource),

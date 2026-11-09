@@ -115,18 +115,36 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     }
   }
 
+  /// Taps that arrive while this page is still sliding in belong to the
+  /// previous screen (for example a repeated "Learn" tap on a sign detail).
+  bool get entering {
+    final status = ModalRoute.of(context)?.animation?.status;
+    return status != null && status != AnimationStatus.completed;
+  }
+
   Future<void> complete() async {
-    if (busy || cards.isEmpty) return;
+    if (busy || cards.isEmpty || entering) return;
     final card = cards[item];
+    if (study.completed(id).contains(card.id)) {
+      final next = study.nextUnfinished(id, item);
+      if (next != null) await move(next);
+      return;
+    }
     setState(() => busy = true);
     final ok = await study.complete(id, card.id);
     if (!mounted) return;
     setState(() => busy = false);
-    if (ok && item + 1 < cards.length) await move(item + 1);
+    if (!ok) return;
+    final next =
+        item + 1 < cards.length &&
+            !study.completed(id).contains(cards[item + 1].id)
+        ? item + 1
+        : study.nextUnfinished(id, item);
+    if (next != null) await move(next);
   }
 
   Future<void> test() async {
-    if (busy || !study.ready(id)) return;
+    if (busy || !study.ready(id) || entering) return;
     setState(() => busy = true);
     final ok = await study.startTest(id);
     if (!mounted) return;
@@ -289,6 +307,26 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                       value: study.progress(id),
                       minHeight: 4,
                     ),
+                    // On the last card, say how many cards are still open
+                    // instead of leaving "Next" with nowhere to go.
+                    if (!study.ready(id) &&
+                        cards.isNotEmpty &&
+                        item == cards.length - 1 &&
+                        completeLabel)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 6),
+                        child: Rt(
+                          uiKey(
+                            context,
+                            'uCardsLeft',
+                            args: ['${cards.length - done.length}'],
+                          ),
+                          key: const ValueKey('lesson-cards-left'),
+                          raw: true,
+                          size: 12,
+                          color: R.teal,
+                        ),
+                      ),
                   ],
                 ),
               ),

@@ -299,7 +299,10 @@ class ProgressPanel extends StatelessWidget {
                   ),
                 ])
                   SizedBox(
-                    width: (box.maxWidth - 14) / 2,
+                    width: ((box.maxWidth - 14) / 2).clamp(
+                      0.0,
+                      double.infinity,
+                    ),
                     child: CozyMetric(value: e.$2, label: e.$1, icon: e.$3),
                   ),
               ],

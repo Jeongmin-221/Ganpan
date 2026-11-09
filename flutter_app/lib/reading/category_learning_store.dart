@@ -6,6 +6,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../data/travel_catalog.dart';
 import 'integrated_cards.dart';
 
+Map<String, String> _days(Object? value) {
+  if (value == null) return const {};
+  if (value is! Map ||
+      value.entries.any((e) => e.key is! String || e.value is! String)) {
+    throw const FormatException();
+  }
+  return Map<String, String>.from(value);
+}
+
+String dayKey(DateTime time) =>
+    '${time.year.toString().padLeft(4, '0')}-'
+    '${time.month.toString().padLeft(2, '0')}-'
+    '${time.day.toString().padLeft(2, '0')}';
+
 Set<String> _strings(Object? value) {
   if (value is! List || value.any((v) => v is! String)) {
     throw const FormatException();
@@ -79,12 +93,17 @@ class CategoryTest {
 
 class CategoryLearning {
   final Set<String> completed, earned;
+
+  /// Local calendar day (yyyy-mm-dd) on which each card was first completed.
+  /// Older records have no dates; they never count toward today's goal.
+  final Map<String, String> completedOn;
   final String? position;
   final double offset;
   final CategoryTest? test;
   const CategoryLearning({
     this.completed = const {},
     this.earned = const {},
+    this.completedOn = const {},
     this.position,
     this.offset = 0,
     this.test,
@@ -92,6 +111,7 @@ class CategoryLearning {
   Map<String, Object?> toJson() => {
     'completed': completed.toList(),
     'earned': earned.toList(),
+    if (completedOn.isNotEmpty) 'completedOn': completedOn,
     'position': position,
     'offset': offset,
     if (test != null) 'test': test!.toJson(),
@@ -102,6 +122,7 @@ class CategoryLearning {
     return CategoryLearning(
       completed: _strings(data['completed']),
       earned: _strings(data['earned']),
+      completedOn: _days(data['completedOn']),
       position: data['position'] as String?,
       offset: offset,
       test: data['test'] == null
@@ -125,12 +146,17 @@ class CategoryLearningStore extends ChangeNotifier {
     for (final c in catalog.categories)
       c.id: integratedQuestions(catalog, c.id),
   };
+  final DateTime Function() now;
   bool _blocked = false, _disposed = false;
   bool saveFailed = false;
   String? lastCategory;
   Future<void> _writes = Future.value();
-  CategoryLearningStore(this.prefs, {TravelCatalog? catalog})
-    : catalog = catalog ?? travelCatalog {
+  CategoryLearningStore(
+    this.prefs, {
+    TravelCatalog? catalog,
+    DateTime Function()? now,
+  }) : catalog = catalog ?? travelCatalog,
+       now = now ?? DateTime.now {
     try {
       final raw = prefs.get(key);
       if (raw == null) return;
@@ -197,6 +223,26 @@ class CategoryLearningStore extends ChangeNotifier {
     return test;
   }
 
+  /// Cards first completed today across every category.
+  int get todayCount {
+    final today = dayKey(now());
+    return _states.values
+        .expand((s) => s.completedOn.values)
+        .where((day) => day == today)
+        .length;
+  }
+
+  /// First unfinished card after [from], wrapping to the start.
+  int? nextUnfinished(String category, int from) {
+    final list = cards(category);
+    final done = completed(category);
+    for (var step = 1; step <= list.length; step++) {
+      final i = (from + step) % list.length;
+      if (!done.contains(list[i].id)) return i;
+    }
+    return null;
+  }
+
   bool testAvailable(String category) =>
       questions(category).isNotEmpty &&
       cards(category)
@@ -255,6 +301,7 @@ class CategoryLearningStore extends ChangeNotifier {
         }
         return CategoryLearning(
           completed: old.completed,
+          completedOn: old.completedOn,
           earned: old.earned,
           position: cardId,
           offset: offset,
@@ -266,6 +313,9 @@ class CategoryLearningStore extends ChangeNotifier {
         if (!cards(category).any((c) => c.id == cardId)) return null;
         return CategoryLearning(
           completed: {...old.completed, cardId},
+          completedOn: old.completed.contains(cardId)
+              ? old.completedOn
+              : {...old.completedOn, cardId: dayKey(now())},
           earned: old.earned,
           position: old.position,
           offset: old.offset,
@@ -283,6 +333,7 @@ class CategoryLearningStore extends ChangeNotifier {
           );
     return CategoryLearning(
       completed: old.completed,
+      completedOn: old.completedOn,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -302,6 +353,7 @@ class CategoryLearningStore extends ChangeNotifier {
     if (q == null || !q.accepts(answer)) return null;
     return CategoryLearning(
       completed: old.completed,
+      completedOn: old.completedOn,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -319,6 +371,7 @@ class CategoryLearningStore extends ChangeNotifier {
     }
     return CategoryLearning(
       completed: old.completed,
+      completedOn: old.completedOn,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -336,6 +389,7 @@ class CategoryLearningStore extends ChangeNotifier {
     }
     return CategoryLearning(
       completed: old.completed,
+      completedOn: old.completedOn,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -353,6 +407,7 @@ class CategoryLearningStore extends ChangeNotifier {
     }
     return CategoryLearning(
       completed: old.completed,
+      completedOn: old.completedOn,
       earned: {...old.earned, ...cards(category).map((c) => c.id)},
       position: old.position,
       offset: old.offset,

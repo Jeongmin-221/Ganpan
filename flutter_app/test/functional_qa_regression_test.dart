@@ -224,6 +224,8 @@ void main() {
       await t.pump(const Duration(milliseconds: 20));
       expect(engine.requests, [('Older request', false)]);
       expect(t.widget<RButton>(send).label, 'Cancel translation');
+      // Cancel is armed shortly after sending so a double tap cannot cancel.
+      await t.pump(const Duration(milliseconds: 800));
       await t.tap(send);
       await t.pump();
       expect(engine.cancellations, 1);

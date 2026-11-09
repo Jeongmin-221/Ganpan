@@ -5170,6 +5170,25 @@
     "description": "Next card",
     "placeholders": {}
   },
+  "sSignSource": "Saved from a sign",
+  "@sSignSource": {
+    "description": "Saved from a sign",
+    "placeholders": {}
+  },
+  "uCardsLeft": "{p0} cards left. Finish them to open the category test.",
+  "@uCardsLeft": {
+    "description": "{p0} cards left. Finish them to open the category test.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "uCollectionStart": "Go to Learn",
+  "@uCollectionStart": {
+    "description": "Go to Learn",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",
