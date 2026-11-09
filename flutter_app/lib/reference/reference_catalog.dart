@@ -29,23 +29,61 @@ class ReferenceLearn extends StatefulWidget {
 }
 
 class ReferenceLearnState extends State<ReferenceLearn> {
+  static int get count => travelCategories.length;
+
+  /// The carousel pages are unbounded and map to categories modulo [count],
+  /// starting far from page 0, so swiping past either end wraps around with
+  /// the same one-page animation the arrows use.
+  static int get origin => count * 1000;
   late int index = widget.initialCategory;
-  late final pages = PageController(initialPage: index);
+  late final pages = PageController(initialPage: origin + index);
+
+  /// The page an arrow animation is heading to, so rapid taps accumulate.
+  int? target;
+
+  int get page => pages.hasClients && pages.position.hasContentDimensions
+      ? (pages.page ?? origin + index).round()
+      : origin + index;
+
+  /// Moves [delta] categories forward or back, wrapping at both ends.
+  void step(int delta) {
+    if (!pages.hasClients) {
+      setState(() => index = (index + delta) % count);
+      return;
+    }
+    final next = (target ?? page) + delta;
+    go(next);
+  }
+
+  /// Shows category [next] (any integer; it wraps) along the shortest way.
   void move(int next) {
-    next = (next + travelCategories.length) % travelCategories.length;
-    if (pages.hasClients) {
-      if (MediaQuery.disableAnimationsOf(context)) {
-        pages.jumpToPage(next);
-      } else {
-        pages.animateToPage(
+    next = next % count;
+    if (!pages.hasClients) {
+      setState(() => index = next);
+      return;
+    }
+    final from = target ?? page;
+    var delta = (next - from % count) % count;
+    if (delta > count / 2) delta -= count;
+    go(from + delta);
+  }
+
+  void go(int next) {
+    if (MediaQuery.disableAnimationsOf(context)) {
+      target = null;
+      pages.jumpToPage(next);
+      return;
+    }
+    target = next;
+    pages
+        .animateToPage(
           next,
           duration: const Duration(milliseconds: 320),
           curve: Curves.easeOut,
-        );
-      }
-    } else {
-      setState(() => index = next);
-    }
+        )
+        .whenComplete(() {
+          if (target == next) target = null;
+        });
   }
 
   @override
@@ -56,157 +94,166 @@ class ReferenceLearnState extends State<ReferenceLearn> {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, bounds) => PageView.builder(
-      key: const ValueKey('learning-carousel'),
-      controller: pages,
-      itemCount: travelCategories.length,
-      onPageChanged: (v) {
-        setState(() => index = v);
-        CategoryThemeScope.read(context)?.select(travelCategories[v].id);
+    builder: (context, bounds) => NotificationListener<ScrollStartNotification>(
+      // A finger drag takes over from any arrow animation still running.
+      onNotification: (n) {
+        if (n.dragDetails != null) target = null;
+        return false;
       },
-      itemBuilder: (context, i) {
-        final c = travelCategories[i];
-        final study = widget.reading.integrated;
-        final name = categoryName(context, c);
-        final compact = bounds.maxHeight < 420;
-        final start = RButton(
-          key: ValueKey('learn-category-${c.id}'),
-          onTap: () => widget.onStart(c),
-          child: Rt(
-            study.state(c.id).position == null &&
-                    widget.reading.forCategory(c.id) == null
-                ? 'Start'
-                : 'Resume',
-            color: Colors.white,
-            size: 17,
-          ),
-        );
-        return SingleChildScrollView(
-          key: ValueKey('learning-category-${c.id}'),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: bounds.maxHeight),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: RSurface(
-                      color: const Color(0xd9ffffff),
-                      radius: 20,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 12,
+      child: PageView.builder(
+        key: const ValueKey('learning-carousel'),
+        controller: pages,
+        onPageChanged: (v) {
+          final i = v % count;
+          if (i == index) return;
+          setState(() => index = i);
+          CategoryThemeScope.read(context)?.select(travelCategories[i].id);
+        },
+        itemBuilder: (context, page) {
+          final i = page % count;
+          final c = travelCategories[i];
+          final study = widget.reading.integrated;
+          final name = categoryName(context, c);
+          final compact = bounds.maxHeight < 420;
+          final start = RButton(
+            key: ValueKey('learn-category-${c.id}'),
+            onTap: () => widget.onStart(c),
+            child: Rt(
+              study.state(c.id).position == null &&
+                      widget.reading.forCategory(c.id) == null
+                  ? 'Start'
+                  : 'Resume',
+              color: Colors.white,
+              size: 17,
+            ),
+          );
+          return SingleChildScrollView(
+            key: ValueKey('learning-category-${c.id}'),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: bounds.maxHeight),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: RSurface(
+                        color: const Color(0xd9ffffff),
+                        radius: 20,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 20,
+                          vertical: 12,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Rt(
+                              name,
+                              raw: true,
+                              size: 25,
+                              weight: FontWeight.w800,
+                              align: TextAlign.center,
+                            ),
+                            if (name.trim() != R.korean[i].trim())
+                              Rt(
+                                R.korean[i],
+                                raw: true,
+                                size: 15,
+                                color: R.accents[i],
+                              ),
+                          ],
+                        ),
                       ),
+                    ),
+                    if (compact) ...[const SizedBox(height: 12), start],
+                    SizedBox(
+                      height: compact
+                          ? 40
+                          : (bounds.maxHeight * .47).clamp(90, 300),
+                    ),
+                    RSurface(
+                      color: const Color(0xe6ffffff),
+                      padding: const EdgeInsets.all(14),
                       child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Rt(
-                            name,
-                            raw: true,
-                            size: 25,
-                            weight: FontWeight.w800,
-                            align: TextAlign.center,
-                          ),
-                          if (name.trim() != R.korean[i].trim())
-                            Rt(
-                              R.korean[i],
-                              raw: true,
-                              size: 15,
-                              color: R.accents[i],
+                            uiKey(
+                              context,
+                              'uProgress',
+                              args: ['${(study.progress(c.id) * 100).round()}'],
                             ),
+                            raw: true,
+                            size: 14,
+                          ),
+                          const SizedBox(height: 6),
+                          LinearProgressIndicator(
+                            value: study.progress(c.id),
+                            minHeight: 4,
+                          ),
+                          const SizedBox(height: 6),
+                          Rt(
+                            uiKey(
+                              context,
+                              'uCompletedCount',
+                              args: [
+                                '${study.completed(c.id).length}',
+                                '${study.cards(c.id).length}',
+                              ],
+                            ),
+                            raw: true,
+                            size: 12,
+                            color: R.muted,
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                  if (compact) ...[const SizedBox(height: 12), start],
-                  SizedBox(
-                    height: compact
-                        ? 40
-                        : (bounds.maxHeight * .47).clamp(90, 300),
-                  ),
-                  RSurface(
-                    color: const Color(0xe6ffffff),
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                    const SizedBox(height: 12),
+                    Row(
                       children: [
-                        Rt(
-                          uiKey(
-                            context,
-                            'uProgress',
-                            args: ['${(study.progress(c.id) * 100).round()}'],
-                          ),
-                          raw: true,
-                          size: 14,
+                        rIconButton(
+                          'left',
+                          () => step(-1),
+                          key: const ValueKey('category-previous'),
+                          label: 'Previous topic',
+                          border: R.outline,
                         ),
-                        const SizedBox(height: 6),
-                        LinearProgressIndicator(
-                          value: study.progress(c.id),
-                          minHeight: 4,
-                        ),
-                        const SizedBox(height: 6),
-                        Rt(
-                          uiKey(
-                            context,
-                            'uCompletedCount',
-                            args: [
-                              '${study.completed(c.id).length}',
-                              '${study.cards(c.id).length}',
-                            ],
+                        Expanded(
+                          child: Rt(
+                            '${i + 1} / ${travelCategories.length}',
+                            raw: true,
+                            size: 12,
+                            align: TextAlign.center,
                           ),
-                          raw: true,
-                          size: 12,
-                          color: R.muted,
+                        ),
+                        rIconButton(
+                          'right',
+                          () => step(1),
+                          key: const ValueKey('category-next'),
+                          label: 'Next topic',
+                          border: R.outline,
                         ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      rIconButton(
-                        'left',
-                        () => move(index - 1),
-                        key: const ValueKey('category-previous'),
-                        label: 'Previous topic',
-                        border: R.outline,
-                      ),
-                      Expanded(
-                        child: Rt(
-                          '${i + 1} / ${travelCategories.length}',
-                          raw: true,
+                    const SizedBox(height: 12),
+                    if (!compact) start,
+                    if (CategoryThemeScope.watch(context)?.saveFailed == true)
+                      TextButton(
+                        onPressed: () =>
+                            CategoryThemeScope.read(context)?.select(c.id),
+                        child: const Rt(
+                          'Could not save. Please retry.',
                           size: 12,
-                          align: TextAlign.center,
+                          color: R.red,
                         ),
                       ),
-                      rIconButton(
-                        'right',
-                        () => move(index + 1),
-                        key: const ValueKey('category-next'),
-                        label: 'Next topic',
-                        border: R.outline,
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  if (!compact) start,
-                  if (CategoryThemeScope.watch(context)?.saveFailed == true)
-                    TextButton(
-                      onPressed: () =>
-                          CategoryThemeScope.read(context)?.select(c.id),
-                      child: const Rt(
-                        'Could not save. Please retry.',
-                        size: 12,
-                        color: R.red,
-                      ),
-                    ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     ),
   );
 }

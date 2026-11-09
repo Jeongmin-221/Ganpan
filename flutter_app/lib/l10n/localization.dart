@@ -303,70 +303,109 @@ class LanguageMenu extends StatelessWidget {
     if (controller == null) return const SizedBox.shrink();
     final selected = supportedLocale(Localizations.localeOf(context));
     final code = localeId(selected);
-    return PopupMenuButton<Locale>(
-      key: ValueKey(home ? 'home-language' : 'ui-language-menu'),
-      position: PopupMenuPosition.under,
-      tooltip: ui(context, 'Language'),
-      initialValue: selected,
-      onSelected: (locale) async {
-        final ok = await controller.select(locale);
-        if (!ok && context.mounted) {
-          ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-            SnackBar(
-              content: LText('Language could not be saved. Please retry.'),
-            ),
-          );
-        }
-      },
-      itemBuilder: (_) => uiLocales
-          .map(
-            (locale) => PopupMenuItem(
-              value: locale,
-              child: Semantics(
-                selected: locale == selected,
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 24,
-                      child: locale == selected
-                          ? const Ri('check', size: 19)
-                          : null,
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(languageNames[localeId(locale)]!)),
-                  ],
+    final theme = Theme.of(context);
+    const accent = Color(0xff176b60);
+    // A small ivory popover under the button. Only the menu's look changes;
+    // selection still goes through the shared LocaleScope controller.
+    return Theme(
+      data: theme.copyWith(
+        highlightColor: const Color(0x14176b60),
+        splashColor: const Color(0x14176b60),
+      ),
+      child: PopupMenuButton<Locale>(
+        key: ValueKey(home ? 'home-language' : 'ui-language-menu'),
+        position: PopupMenuPosition.under,
+        offset: const Offset(0, 6),
+        tooltip: ui(context, 'Language'),
+        initialValue: selected,
+        color: const Color(0xfffffdf8),
+        surfaceTintColor: Colors.transparent,
+        elevation: 6,
+        shadowColor: const Color(0x33000000),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xffe7e2d6)),
+        ),
+        constraints: const BoxConstraints(minWidth: 220, maxWidth: 240),
+        menuPadding: const EdgeInsets.symmetric(vertical: 6),
+        popUpAnimationStyle: const AnimationStyle(
+          duration: Duration(milliseconds: 160),
+          reverseDuration: Duration(milliseconds: 120),
+        ),
+        onSelected: (locale) async {
+          final ok = await controller.select(locale);
+          if (!ok && context.mounted) {
+            ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+              SnackBar(
+                content: LText('Language could not be saved. Please retry.'),
+              ),
+            );
+          }
+        },
+        itemBuilder: (_) => uiLocales
+            .map(
+              (locale) => PopupMenuItem(
+                value: locale,
+                height: 46,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                child: Semantics(
+                  selected: locale == selected,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          languageNames[localeId(locale)]!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            fontSize: 14,
+                            fontWeight: locale == selected
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: locale == selected ? accent : null,
+                          ),
+                        ),
+                      ),
+                      SizedBox(
+                        width: 22,
+                        child: locale == selected
+                            ? const Ri('check', size: 18, color: accent)
+                            : null,
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          )
-          .toList(),
-      child: Container(
-        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-        decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Ri('globe', size: 22),
-            if (MediaQuery.sizeOf(context).width >= 600 &&
-                MediaQuery.textScalerOf(context).scale(1) < 1.4) ...[
-              const SizedBox(width: 4),
-              Text(
-                languageNames[code] ?? 'English',
-                style: Theme.of(context).textTheme.labelMedium,
-              ),
-            ] else ...[
-              const SizedBox(width: 3),
-              Text(
-                (selected.countryCode ?? selected.languageCode).toUpperCase(),
-                style: Theme.of(context).textTheme.labelSmall,
-              ),
+            )
+            .toList(),
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Ri('globe', size: 22),
+              if (MediaQuery.sizeOf(context).width >= 600 &&
+                  MediaQuery.textScalerOf(context).scale(1) < 1.4) ...[
+                const SizedBox(width: 4),
+                Text(
+                  languageNames[code] ?? 'English',
+                  style: Theme.of(context).textTheme.labelMedium,
+                ),
+              ] else ...[
+                const SizedBox(width: 3),
+                Text(
+                  (selected.countryCode ?? selected.languageCode).toUpperCase(),
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+              ],
+              const Ri('down', size: 18),
             ],
-            const Ri('down', size: 18),
-          ],
+          ),
         ),
       ),
     );
