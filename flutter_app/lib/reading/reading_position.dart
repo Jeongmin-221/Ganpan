@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/travel_catalog.dart';
 import 'lesson_collection.dart';
+import 'category_learning_store.dart';
 
 /// Reading navigation and explicit reading completion. Legacy word marks,
 /// graded stages and quiz records are never modified by this store.
@@ -43,6 +44,7 @@ class ReadingPositionStore extends ChangeNotifier {
   static const bookmarksKey = 'ganpan.reading.bookmarks.v1';
   final SharedPreferences prefs;
   late final collection = LessonCollection(prefs);
+  late final integrated = CategoryLearningStore(prefs);
   ReadingPosition? value;
   bool saveFailed = false;
   bool _disposed = false;
@@ -60,6 +62,7 @@ class ReadingPositionStore extends ChangeNotifier {
   });
   ReadingPositionStore(this.prefs) {
     collection.addListener(_collectionChanged);
+    integrated.addListener(_collectionChanged);
     try {
       final raw = prefs.get(bookmarksKey);
       if (raw != null) {
@@ -299,6 +302,8 @@ class ReadingPositionStore extends ChangeNotifier {
     _disposed = true;
     collection.removeListener(_collectionChanged);
     collection.dispose();
+    integrated.removeListener(_collectionChanged);
+    integrated.dispose();
     super.dispose();
   }
 
