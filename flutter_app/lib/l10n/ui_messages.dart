@@ -761,4 +761,9 @@ abstract final class UiMessages {
   static const uNextCard = "Next card";
   static const sSignSource = "Saved from a sign";
   static const uCollectionStart = "Go to Learn";
+  static const uCoreSign = "Key sign";
+  static const uPartLearned = "Got it";
+  static const uPartDone = "Learned";
+  static const uBackToCards = "Back to all cards";
+  static const uOpenCards = "Choose a card to study";
 }

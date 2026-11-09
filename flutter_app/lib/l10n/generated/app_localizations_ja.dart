@@ -3009,6 +3009,31 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uCollectionStart => '学習へ';
 
   @override
+  String get uCoreSign => 'メインの看板';
+
+  @override
+  String get uPartLearned => '覚えた';
+
+  @override
+  String get uPartDone => '習得';
+
+  @override
+  String uPartCheck(String p0) {
+    return '「$p0」を習得済みにする';
+  }
+
+  @override
+  String get uBackToCards => 'カード一覧へ戻る';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：$p2項目中$p1項目習得';
+  }
+
+  @override
+  String get uOpenCards => '学ぶカードを選んでください';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -7057,6 +7082,31 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get uCollectionStart => '学習へ';
+
+  @override
+  String get uCoreSign => 'メインの看板';
+
+  @override
+  String get uPartLearned => '覚えた';
+
+  @override
+  String get uPartDone => '習得';
+
+  @override
+  String uPartCheck(String p0) {
+    return '「$p0」を習得済みにする';
+  }
+
+  @override
+  String get uBackToCards => 'カード一覧へ戻る';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：$p2項目中$p1項目習得';
+  }
+
+  @override
+  String get uOpenCards => '学ぶカードを選んでください';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

@@ -5643,6 +5643,48 @@ abstract class AppLocalizations {
   /// **'Go to Learn'**
   String get uCollectionStart;
 
+  /// Key sign
+  ///
+  /// In en, this message translates to:
+  /// **'Key sign'**
+  String get uCoreSign;
+
+  /// Got it
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get uPartLearned;
+
+  /// Learned
+  ///
+  /// In en, this message translates to:
+  /// **'Learned'**
+  String get uPartDone;
+
+  /// Mark “{p0}” as learned
+  ///
+  /// In en, this message translates to:
+  /// **'Mark “{p0}” as learned'**
+  String uPartCheck(String p0);
+
+  /// Back to all cards
+  ///
+  /// In en, this message translates to:
+  /// **'Back to all cards'**
+  String get uBackToCards;
+
+  /// {p0}: {p1} of {p2} parts learned
+  ///
+  /// In en, this message translates to:
+  /// **'{p0}: {p1} of {p2} parts learned'**
+  String uCardParts(String p0, String p1, String p2);
+
+  /// Choose a card to study
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a card to study'**
+  String get uOpenCards;
+
   /// Coffee
   ///
   /// In en, this message translates to:

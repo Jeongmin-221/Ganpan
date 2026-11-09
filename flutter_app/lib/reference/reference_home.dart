@@ -13,6 +13,7 @@ import '../widgets/emergency_access.dart';
 import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
+import 'reference_lesson_grid.dart';
 import 'reference_settings.dart';
 import 'reference_tools.dart';
 import 'reference_widgets.dart';
@@ -84,7 +85,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
     try {
       await widget.voice.stop();
       if (!mounted) return;
-      if (page is ReferenceLesson) {
+      if (page is ReferenceLessonGrid) {
         CategoryThemeScope.read(context)?.select(page.category.id);
         learnKey.currentState?.move(R.index(page.category));
       }
@@ -98,21 +99,37 @@ class _ReferenceHomeState extends State<ReferenceHome>
     await pushed;
   }
 
-  void lesson(TravelCategory c, {ReadingPosition? resume, String? signId}) {
+  /// Opens the category's card grid. Continuing or opening a sign's card
+  /// also opens that card on top, so Back always returns to the grid.
+  void lesson(
+    TravelCategory c, {
+    ReadingPosition? resume,
+    String? signId,
+    bool detail = true,
+  }) {
     final home = ModalRoute.of(context);
     Navigator.of(context).popUntil((route) => route == home || route.isFirst);
     select(0);
     CategoryThemeScope.read(context)?.select(c.id);
     learnKey.currentState?.move(R.index(c));
     open(
-      ReferenceLesson(
+      ReferenceLessonGrid(
         category: c,
         store: widget.store,
         voice: widget.voice,
         reading: reading,
-        initialStep: signId == null ? resume?.step ?? 0 : 0,
-        initialSignId: signId,
-        initialOffset: resume?.offset ?? 0,
+        resume: detail
+            ? () => ReferenceLesson(
+                category: c,
+                store: widget.store,
+                voice: widget.voice,
+                reading: reading,
+                initialStep: signId == null ? resume?.step ?? 0 : 0,
+                initialSignId: signId,
+                initialOffset: resume?.offset ?? 0,
+                fromGrid: true,
+              )
+            : null,
       ),
     );
   }
@@ -175,8 +192,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                               travelCategories.first,
                         ),
                         reading: reading,
-                        onStart: (c) =>
-                            lesson(c, resume: reading.forCategory(c.id)),
+                        onStart: (c) => lesson(c, detail: false),
                       ),
                       ReferenceWords(
                         store: widget.store,

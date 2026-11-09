@@ -1,3 +1,4 @@
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/widgets/translation_mode_bar.dart';
 import 'package:ganpan/reference/reference_home.dart';
 import 'package:ganpan/reference/reference_lesson.dart';
@@ -160,6 +161,9 @@ void main() {
     final lesson = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
     expect(lesson.category.id, 'restaurant');
     expect(find.text('포장'), findsOneWidget);
+    await t.binding.handlePopRoute();
+    await t.pumpAndSettle();
+    expect(find.byType(ReferenceLessonGrid), findsOneWidget);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(

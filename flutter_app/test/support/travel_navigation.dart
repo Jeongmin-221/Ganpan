@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
 
@@ -95,6 +96,35 @@ Future<void> chooseLearningCategory(WidgetTester tester, String id) async {
   tester.widget<PageView>(carousel).controller!.jumpToPage(index);
   await tester.pumpAndSettle();
   await tapVisible(tester, find.byKey(ValueKey('learn-category-$id')));
+  // Start shows the category's card grid; open the card to study.
+  await openGridCard(tester);
+}
+
+/// Opens a card from the category card grid: [index], or else the
+/// bookmarked card, or else the first card.
+Future<void> openGridCard(WidgetTester tester, [int? index]) async {
+  final grid = tester.widget<ReferenceLessonGrid>(
+    find.byType(ReferenceLessonGrid),
+  );
+  final study = grid.reading.integrated;
+  final id = grid.category.id;
+  final cards = study.cards(id);
+  final i =
+      index ??
+      cards
+          .indexWhere((c) => c.id == study.state(id).position)
+          .clamp(0, cards.length - 1);
+  final card = find.byKey(ValueKey('grid-card-$i'));
+  await tester.scrollUntilVisible(
+    card,
+    200,
+    scrollable: find.descendant(
+      of: find.byKey(const ValueKey('lesson-card-grid')),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.tap(card);
+  await tester.pumpAndSettle();
 }
 
 Future<void> returnToMain(WidgetTester tester) async {

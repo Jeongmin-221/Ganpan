@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
@@ -86,9 +87,12 @@ void main() {
       await tap(t, find.byKey(const ValueKey('category-previous')));
       final before = store.prefs.getString(LearningStore.currentKey);
       await tap(t, find.byKey(const ValueKey('learn-category-cafe')));
-      final lesson = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
-      expect(lesson.category.id, 'cafe');
-      expect(lesson.initialStep, 2);
+      // Resume opens the category's card grid, not a card.
+      final grid = t.widget<ReferenceLessonGrid>(
+        find.byType(ReferenceLessonGrid),
+      );
+      expect(grid.category.id, 'cafe');
+      expect(find.byType(ReferenceLesson), findsNothing);
       expect(store.prefs.getString(LearningStore.currentKey), before);
       expect(store.marks, isEmpty);
       expect(t.takeException(), isNull);

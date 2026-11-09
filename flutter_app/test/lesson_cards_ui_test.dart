@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
 import 'package:ganpan/l10n/localization.dart';
@@ -337,6 +338,7 @@ void main() {
       t.widget<PageView>(pager).controller!.jumpToPage(5);
       await t.pumpAndSettle();
       await tap(t, key('learn-category-directions'));
+      await openGridCard(t);
       expect(t.widget<PageView>(key('integrated-cards')).controller!.page, 0);
       expect(t.takeException(), isNull);
     },
@@ -352,6 +354,10 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, key('reference-tab-0'));
       await chooseLearningCategory(t, 'cafe');
+      // App Back from a card returns to the card grid, then to the start.
+      await tap(t, find.bySemanticsLabel('Back').first);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      expect(find.byType(ReferenceLessonGrid), findsOneWidget);
       await tap(t, find.bySemanticsLabel('Back').first);
       expect(key('learn-category-cafe'), findsOneWidget);
       expect(find.byType(ReferenceLesson), findsNothing);
@@ -367,6 +373,10 @@ void main() {
           .widget<ReferenceLesson>(find.byType(ReferenceLesson))
           .category
           .id;
+      // Android Back matches app Back: card, then grid, then start.
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceLessonGrid), findsOneWidget);
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
       expect(find.byType(ReferenceSignDetail), findsNothing);

@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
-import 'package:ganpan/reference/reference_lesson.dart';
 import 'package:ganpan/theme/category_theme.dart';
 import 'package:ganpan/widgets/category_scenery.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -134,8 +134,12 @@ void main() {
       await tapVisible(t, mainTab(0));
       expect(identical(state, t.state(find.byType(ReferenceLearn))), isTrue);
       await tapVisible(t, find.byKey(ValueKey('learn-category-$id')));
+      // Start opens the category's card grid.
       expect(
-        t.widget<ReferenceLesson>(find.byType(ReferenceLesson)).category.id,
+        t
+            .widget<ReferenceLessonGrid>(find.byType(ReferenceLessonGrid))
+            .category
+            .id,
         id,
       );
       await t.binding.handlePopRoute();

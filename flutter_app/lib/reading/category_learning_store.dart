@@ -15,6 +15,14 @@ Map<String, String> _days(Object? value) {
   return Map<String, String>.from(value);
 }
 
+Map<String, Set<String>> _parts(Object? value) {
+  if (value == null) return const {};
+  if (value is! Map || value.keys.any((k) => k is! String)) {
+    throw const FormatException();
+  }
+  return {for (final e in value.entries) e.key as String: _strings(e.value)};
+}
+
 String dayKey(DateTime time) =>
     '${time.year.toString().padLeft(4, '0')}-'
     '${time.month.toString().padLeft(2, '0')}-'
@@ -97,6 +105,11 @@ class CategoryLearning {
   /// Local calendar day (yyyy-mm-dd) on which each card was first completed.
   /// Older records have no dates; they never count toward today's goal.
   final Map<String, String> completedOn;
+
+  /// Learning parts (see [cardParts]) checked off on cards that are not
+  /// completed yet. Completed cards always count as fully learned, so their
+  /// entries are dropped; older records simply have none.
+  final Map<String, Set<String>> parts;
   final String? position;
   final double offset;
   final CategoryTest? test;
@@ -104,6 +117,7 @@ class CategoryLearning {
     this.completed = const {},
     this.earned = const {},
     this.completedOn = const {},
+    this.parts = const {},
     this.position,
     this.offset = 0,
     this.test,
@@ -112,6 +126,8 @@ class CategoryLearning {
     'completed': completed.toList(),
     'earned': earned.toList(),
     if (completedOn.isNotEmpty) 'completedOn': completedOn,
+    if (parts.isNotEmpty)
+      'parts': {for (final e in parts.entries) e.key: e.value.toList()},
     'position': position,
     'offset': offset,
     if (test != null) 'test': test!.toJson(),
@@ -123,6 +139,7 @@ class CategoryLearning {
       completed: _strings(data['completed']),
       earned: _strings(data['earned']),
       completedOn: _days(data['completedOn']),
+      parts: _parts(data['parts']),
       position: data['position'] as String?,
       offset: offset,
       test: data['test'] == null
@@ -243,6 +260,16 @@ class CategoryLearningStore extends ChangeNotifier {
     return null;
   }
 
+  /// Parts of [card] learned so far. Completed cards count as fully learned;
+  /// unfinished cards only count parts that were explicitly checked.
+  Set<String> partsDone(String category, IntegratedCard card) {
+    final all = cardParts(card);
+    if (completed(category).contains(card.id)) return all.toSet();
+    return (state(category).parts[card.id] ?? const <String>{}).intersection(
+      all.toSet(),
+    );
+  }
+
   bool testAvailable(String category) =>
       questions(category).isNotEmpty &&
       cards(category)
@@ -302,6 +329,7 @@ class CategoryLearningStore extends ChangeNotifier {
         return CategoryLearning(
           completed: old.completed,
           completedOn: old.completedOn,
+          parts: old.parts,
           earned: old.earned,
           position: cardId,
           offset: offset,
@@ -316,6 +344,35 @@ class CategoryLearningStore extends ChangeNotifier {
           completedOn: old.completed.contains(cardId)
               ? old.completedOn
               : {...old.completedOn, cardId: dayKey(now())},
+          parts: {...old.parts}..remove(cardId),
+          earned: old.earned,
+          position: old.position,
+          offset: old.offset,
+          test: old.test,
+        );
+      });
+
+  /// Checks off one learning part of an unfinished card. When every part the
+  /// card really has is checked, the card is completed in the same write.
+  Future<bool> completePart(String category, String cardId, String part) =>
+      _commit(category, (old) {
+        final card = cards(category).where((c) => c.id == cardId).firstOrNull;
+        if (card == null ||
+            !cardParts(card).contains(part) ||
+            old.completed.contains(cardId) ||
+            (old.parts[cardId]?.contains(part) ?? false)) {
+          return null;
+        }
+        final checked = {...?old.parts[cardId], part};
+        final all = cardParts(card).every(checked.contains);
+        return CategoryLearning(
+          completed: all ? {...old.completed, cardId} : old.completed,
+          completedOn: all
+              ? {...old.completedOn, cardId: dayKey(now())}
+              : old.completedOn,
+          parts: all
+              ? ({...old.parts}..remove(cardId))
+              : {...old.parts, cardId: checked},
           earned: old.earned,
           position: old.position,
           offset: old.offset,
@@ -334,6 +391,7 @@ class CategoryLearningStore extends ChangeNotifier {
     return CategoryLearning(
       completed: old.completed,
       completedOn: old.completedOn,
+      parts: old.parts,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -354,6 +412,7 @@ class CategoryLearningStore extends ChangeNotifier {
     return CategoryLearning(
       completed: old.completed,
       completedOn: old.completedOn,
+      parts: old.parts,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -372,6 +431,7 @@ class CategoryLearningStore extends ChangeNotifier {
     return CategoryLearning(
       completed: old.completed,
       completedOn: old.completedOn,
+      parts: old.parts,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -390,6 +450,7 @@ class CategoryLearningStore extends ChangeNotifier {
     return CategoryLearning(
       completed: old.completed,
       completedOn: old.completedOn,
+      parts: old.parts,
       earned: old.earned,
       position: old.position,
       offset: old.offset,
@@ -408,6 +469,7 @@ class CategoryLearningStore extends ChangeNotifier {
     return CategoryLearning(
       completed: old.completed,
       completedOn: old.completedOn,
+      parts: old.parts,
       earned: {...old.earned, ...cards(category).map((c) => c.id)},
       position: old.position,
       offset: old.offset,

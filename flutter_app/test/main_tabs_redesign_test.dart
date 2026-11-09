@@ -1,3 +1,4 @@
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/travel/travel_store.dart';
 import 'package:ganpan/widgets/sign_photo.dart';
 import 'package:ganpan/data/travel_catalog.dart';
@@ -130,8 +131,12 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, find.byKey(const ValueKey('category-previous')));
       await tap(t, find.byKey(const ValueKey('learn-category-cafe')));
+      // Start opens the category's card grid.
       expect(
-        t.widget<ReferenceLesson>(find.byType(ReferenceLesson)).category.id,
+        t
+            .widget<ReferenceLessonGrid>(find.byType(ReferenceLessonGrid))
+            .category
+            .id,
         'cafe',
       );
     },

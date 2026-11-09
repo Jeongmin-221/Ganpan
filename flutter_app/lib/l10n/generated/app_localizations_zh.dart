@@ -3001,6 +3001,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uCollectionStart => '去学习';
 
   @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '学会了';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '将“$p0”标为已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 项';
+  }
+
+  @override
+  String get uOpenCards => '选择要学习的卡片';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -7019,6 +7044,31 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uCollectionStart => '去学习';
+
+  @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '学会了';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '将“$p0”标为已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 项';
+  }
+
+  @override
+  String get uOpenCards => '选择要学习的卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -11041,6 +11091,31 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get uCollectionStart => '去学习';
 
   @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '学会了';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '将“$p0”标为已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 项';
+  }
+
+  @override
+  String get uOpenCards => '选择要学习的卡片';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -15059,6 +15134,31 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get uCollectionStart => '去學習';
+
+  @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '學會了';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '將「$p0」標為已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 項';
+  }
+
+  @override
+  String get uOpenCards => '選擇要學習的卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -19083,6 +19183,31 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get uCollectionStart => '去學習';
 
   @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '學識咗';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '將「$p0」標為已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 項';
+  }
+
+  @override
+  String get uOpenCards => '揀張卡嚟學';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -23101,6 +23226,31 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get uCollectionStart => '去學習';
+
+  @override
+  String get uCoreSign => '核心招牌';
+
+  @override
+  String get uPartLearned => '學會了';
+
+  @override
+  String get uPartDone => '已掌握';
+
+  @override
+  String uPartCheck(String p0) {
+    return '將「$p0」標為已掌握';
+  }
+
+  @override
+  String get uBackToCards => '返回卡片列表';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0：已掌握 $p1/$p2 項';
+  }
+
+  @override
+  String get uOpenCards => '選擇要學習的卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';

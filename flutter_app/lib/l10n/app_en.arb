@@ -5189,6 +5189,55 @@
     "description": "Go to Learn",
     "placeholders": {}
   },
+  "uCoreSign": "Key sign",
+  "@uCoreSign": {
+    "description": "Key sign",
+    "placeholders": {}
+  },
+  "uPartLearned": "Got it",
+  "@uPartLearned": {
+    "description": "Got it",
+    "placeholders": {}
+  },
+  "uPartDone": "Learned",
+  "@uPartDone": {
+    "description": "Learned",
+    "placeholders": {}
+  },
+  "uPartCheck": "Mark “{p0}” as learned",
+  "@uPartCheck": {
+    "description": "Mark “{p0}” as learned",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "uBackToCards": "Back to all cards",
+  "@uBackToCards": {
+    "description": "Back to all cards",
+    "placeholders": {}
+  },
+  "uCardParts": "{p0}: {p1} of {p2} parts learned",
+  "@uCardParts": {
+    "description": "{p0}: {p1} of {p2} parts learned",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      },
+      "p2": {
+        "type": "String"
+      }
+    }
+  },
+  "uOpenCards": "Choose a card to study",
+  "@uOpenCards": {
+    "description": "Choose a card to study",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

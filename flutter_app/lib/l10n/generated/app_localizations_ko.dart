@@ -3025,6 +3025,31 @@ class AppLocalizationsKo extends AppLocalizations {
   String get uCollectionStart => '학습하러 가기';
 
   @override
+  String get uCoreSign => '핵심 간판';
+
+  @override
+  String get uPartLearned => '익혔어요';
+
+  @override
+  String get uPartDone => '익힘';
+
+  @override
+  String uPartCheck(String p0) {
+    return '“$p0” 익힘으로 표시';
+  }
+
+  @override
+  String get uBackToCards => '카드 목록으로';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0: $p2개 중 $p1개 익힘';
+  }
+
+  @override
+  String get uOpenCards => '학습할 카드를 골라 보세요';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -7098,6 +7123,31 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get uCollectionStart => '학습하러 가기';
+
+  @override
+  String get uCoreSign => '핵심 간판';
+
+  @override
+  String get uPartLearned => '익혔어요';
+
+  @override
+  String get uPartDone => '익힘';
+
+  @override
+  String uPartCheck(String p0) {
+    return '“$p0” 익힘으로 표시';
+  }
+
+  @override
+  String get uBackToCards => '카드 목록으로';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0: $p2개 중 $p1개 익힘';
+  }
+
+  @override
+  String get uOpenCards => '학습할 카드를 골라 보세요';
 
   @override
   String get content_coffee_meaning => '커피 음료';

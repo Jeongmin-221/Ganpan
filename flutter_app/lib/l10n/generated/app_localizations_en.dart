@@ -3167,6 +3167,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uCollectionStart => 'Go to Learn';
 
   @override
+  String get uCoreSign => 'Key sign';
+
+  @override
+  String get uPartLearned => 'Got it';
+
+  @override
+  String get uPartDone => 'Learned';
+
+  @override
+  String uPartCheck(String p0) {
+    return 'Mark “$p0” as learned';
+  }
+
+  @override
+  String get uBackToCards => 'Back to all cards';
+
+  @override
+  String uCardParts(String p0, String p1, String p2) {
+    return '$p0: $p1 of $p2 parts learned';
+  }
+
+  @override
+  String get uOpenCards => 'Choose a card to study';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

@@ -24,6 +24,13 @@ class ReferenceLesson extends StatefulWidget {
   final String? initialSignId;
   final double initialOffset;
   final TravelCatalog? catalog;
+
+  /// Opens this card (from the category card grid) instead of the bookmark.
+  final String? initialCardId;
+
+  /// True when the category card grid is the screen underneath, so the
+  /// last card can lead back to it instead of stopping.
+  final bool fromGrid;
   const ReferenceLesson({
     super.key,
     required this.category,
@@ -34,6 +41,8 @@ class ReferenceLesson extends StatefulWidget {
     this.initialSignId,
     this.initialOffset = 0,
     this.catalog,
+    this.initialCardId,
+    this.fromGrid = false,
   });
   @override
   State<ReferenceLesson> createState() => _ReferenceLessonState();
@@ -93,8 +102,11 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
         );
       }
     }
+    final picked = cards.indexWhere((c) => c.id == widget.initialCardId);
+    if (picked >= 0) item = picked;
     item = item.clamp(0, (cards.length - 1).clamp(0, 99999));
     offset = saved.position == null ? widget.initialOffset : saved.offset;
+    if (picked >= 0 && saved.position != widget.initialCardId) offset = 0;
     pages = PageController(initialPage: item, keepPage: false);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && cards.isNotEmpty) remember();
@@ -143,27 +155,26 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     if (next != null) await move(next);
   }
 
+  /// Checks off one part of the current card. Like [complete], taps that
+  /// land while the page slides in are ignored.
+  Future<void> part(String name) async {
+    if (busy || cards.isEmpty || entering) return;
+    setState(() => busy = true);
+    await study.completePart(id, cards[item].id, name);
+    if (mounted) setState(() => busy = false);
+  }
+
   Future<void> test() async {
     if (busy || !study.ready(id) || entering) return;
     setState(() => busy = true);
-    final ok = await study.startTest(id);
-    if (!mounted) return;
-    setState(() => busy = false);
-    if (!ok) return;
-    await widget.voice.stop();
-    if (!mounted) return;
-    await Navigator.push(
+    await openCategoryTest(
       context,
-      MaterialPageRoute<void>(
-        builder: (_) => ReferenceCategoryTest(
-          category: widget.category,
-          study: study,
-          reading: widget.reading,
-          voice: widget.voice,
-        ),
-      ),
+      category: widget.category,
+      study: study,
+      reading: widget.reading,
+      voice: widget.voice,
     );
-    widget.voice.stop();
+    if (mounted) setState(() => busy = false);
   }
 
   @override
@@ -401,6 +412,8 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                                     catalog: data,
                                     store: widget.store,
                                     voice: widget.voice,
+                                    done: study.partsDone(id, cards[i]),
+                                    onPart: i == item && !busy ? part : null,
                                   ),
                                 ],
                               ),
@@ -431,11 +444,21 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                     ),
                     rIconButton(
                       'right',
-                      busy || item + 1 >= cards.length
+                      busy
                           ? null
-                          : () => move(item + 1),
+                          : item + 1 < cards.length
+                          ? () => move(item + 1)
+                          // The last card returns to the card grid.
+                          : widget.fromGrid
+                          ? () => Navigator.maybePop(context)
+                          : null,
                       key: const ValueKey('lesson-next-card'),
-                      label: uiKey(context, 'uNextCard'),
+                      label: uiKey(
+                        context,
+                        item + 1 >= cards.length && widget.fromGrid
+                            ? 'uBackToCards'
+                            : 'uNextCard',
+                      ),
                       border: R.outline,
                     ),
                     const SizedBox(width: 6),
@@ -505,4 +528,32 @@ class _IntegratedScrollCardState extends State<_IntegratedScrollCard> {
         },
         child: SingleChildScrollView(controller: scroll, child: widget.child),
       );
+}
+
+/// Starts (or resumes) the category test and opens it. Shared by the card
+/// grid and the card detail so both keep the same saved test session.
+Future<bool> openCategoryTest(
+  BuildContext context, {
+  required TravelCategory category,
+  required CategoryLearningStore study,
+  required ReadingPositionStore reading,
+  required VoiceService voice,
+}) async {
+  final ok = await study.startTest(category.id);
+  if (!ok || !context.mounted) return ok;
+  await voice.stop();
+  if (!context.mounted) return ok;
+  await Navigator.push(
+    context,
+    MaterialPageRoute<void>(
+      builder: (_) => ReferenceCategoryTest(
+        category: category,
+        study: study,
+        reading: reading,
+        voice: voice,
+      ),
+    ),
+  );
+  voice.stop();
+  return ok;
 }

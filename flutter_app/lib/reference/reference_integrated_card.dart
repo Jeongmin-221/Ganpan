@@ -26,13 +26,85 @@ class IntegratedCardContent extends StatelessWidget {
   final TravelCatalog catalog;
   final LearningStore store;
   final VoiceService voice;
+
+  /// Parts of this card already learned, and how to check one off. Without
+  /// [onPart] the card is shown read-only, as before.
+  final Set<String> done;
+  final ValueChanged<String>? onPart;
   const IntegratedCardContent({
     super.key,
     required this.card,
     required this.catalog,
     required this.store,
     required this.voice,
+    this.done = const {},
+    this.onPart,
   });
+
+  /// A section title with one small check that marks that part as learned.
+  Widget section(BuildContext context, String part, String title) {
+    final learned = done.contains(part);
+    return Row(
+      children: [
+        Expanded(child: Rt(title, raw: true, size: 13, color: R.muted)),
+        if (onPart != null)
+          Semantics(
+            button: true,
+            selected: learned,
+            label: uiKey(context, 'uPartCheck', args: [title]),
+            onTap: learned ? null : () => onPart!(part),
+            excludeSemantics: true,
+            child: InkWell(
+              key: ValueKey('card-part-$part'),
+              borderRadius: BorderRadius.circular(20),
+              onTap: learned ? null : () => onPart!(part),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 40),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AnimatedContainer(
+                        duration: const Duration(milliseconds: 160),
+                        width: 22,
+                        height: 22,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: learned ? R.teal : Colors.white,
+                          border: Border.all(
+                            color: learned ? R.teal : R.outline,
+                            width: 1.5,
+                          ),
+                        ),
+                        child: learned
+                            ? const Center(
+                                child: Ri(
+                                  'check',
+                                  size: 15,
+                                  color: Colors.white,
+                                  stroke: 2.4,
+                                ),
+                              )
+                            : null,
+                      ),
+                      const SizedBox(width: 6),
+                      Rt(
+                        uiKey(context, learned ? 'uPartDone' : 'uPartLearned'),
+                        raw: true,
+                        size: 12,
+                        color: learned ? R.teal : R.ink,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
   Future<void> slowPrimary() async {
     final text = card.sign?.ko ?? card.words.first.ko;
     voice.rate = .315;
@@ -94,15 +166,14 @@ class IntegratedCardContent extends StatelessWidget {
                   size: 17,
                   weight: FontWeight.w600,
                 ),
+                if (onPart != null) ...[
+                  const SizedBox(height: 6),
+                  section(context, 'sign', uiKey(context, 'uCoreSign')),
+                ],
               ],
               if (card.words.any((w) => w.ko != card.sign?.ko)) ...[
                 const SizedBox(height: 14),
-                Rt(
-                  uiKey(context, 'uRelatedWords'),
-                  raw: true,
-                  size: 13,
-                  color: R.muted,
-                ),
+                section(context, 'words', uiKey(context, 'uRelatedWords')),
                 for (final word in card.words.where(
                   (w) => w.ko != card.sign?.ko,
                 ))
@@ -152,11 +223,10 @@ class IntegratedCardContent extends StatelessWidget {
               ],
               if (card.expressions.isNotEmpty) ...[
                 const SizedBox(height: 14),
-                Rt(
+                section(
+                  context,
+                  'expressions',
                   uiKey(context, 'uUsefulExpressions'),
-                  raw: true,
-                  size: 13,
-                  color: R.muted,
                 ),
                 for (final word in card.expressions)
                   Padding(
@@ -190,6 +260,14 @@ class IntegratedCardContent extends StatelessWidget {
                   ),
               ],
               if (card.dialogue != null) ...[
+                if (onPart != null) ...[
+                  const SizedBox(height: 10),
+                  section(
+                    context,
+                    'dialogue',
+                    uiKey(context, 'sPhaseConversation'),
+                  ),
+                ],
                 for (final line in card.dialogue!.lines)
                   Padding(
                     padding: const EdgeInsets.only(top: 10),

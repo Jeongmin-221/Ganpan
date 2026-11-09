@@ -1,0 +1,426 @@
+// Card grid, per-card part progress, circular category swipe and the compact
+// language popover (2026-11-10 learning grid UI/UX update).
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/data/travel_catalog.dart';
+import 'package:ganpan/l10n/generated/app_localizations.dart';
+import 'package:ganpan/learning_store.dart';
+import 'package:ganpan/main.dart';
+import 'package:ganpan/reading/category_learning_store.dart';
+import 'package:ganpan/reading/integrated_cards.dart';
+import 'package:ganpan/reading/reading_position.dart';
+import 'package:ganpan/reference/reference_category_test.dart';
+import 'package:ganpan/reference/reference_lesson.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
+import 'package:ganpan/reference/reference_widgets.dart';
+import 'package:ganpan/voice_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/travel_navigation.dart';
+
+class _Voice extends VoiceService {
+  @override
+  Future<void> say(String text) async {}
+  @override
+  Future<void> stop() async {}
+}
+
+void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('flutter_tts'),
+      (c) async => c.method == 'getVoices' ? [] : 1,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugin.csdcorp.com/speech_to_text'),
+      (_) async => false,
+    );
+  });
+
+  void viewport(WidgetTester t, Size size) {
+    t.view.physicalSize = size;
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.resetPhysicalSize);
+    addTearDown(t.view.resetDevicePixelRatio);
+  }
+
+  Finder key(String value) => find.byKey(ValueKey(value));
+  final back = find.byWidgetPredicate((w) => w is RButton && w.label == 'Back');
+
+  group('card parts', () {
+    test('only parts with content count, once each', () async {
+      final study = CategoryLearningStore(
+        await SharedPreferences.getInstance(),
+      );
+      for (final category in travelCategories) {
+        for (final card in study.cards(category.id)) {
+          final parts = cardParts(card);
+          expect(parts, isNotEmpty, reason: card.id);
+          expect(parts.toSet(), hasLength(parts.length), reason: card.id);
+          expect(parts.contains('sign'), card.sign != null);
+          expect(parts.contains('dialogue'), card.dialogue != null);
+          expect(parts.contains('expressions'), card.expressions.isNotEmpty);
+        }
+      }
+    });
+
+    test(
+      'checked parts are saved, restored, and complete the card at the end',
+      () async {
+        final prefs = await SharedPreferences.getInstance();
+        final study = CategoryLearningStore(prefs);
+        final card = study
+            .cards('cafe')
+            .firstWhere((c) => cardParts(c).length >= 2);
+        final parts = cardParts(card);
+        expect(study.partsDone('cafe', card), isEmpty);
+        expect(await study.completePart('cafe', card.id, parts.first), isTrue);
+        // The same part twice and parts the card does not have are no-ops.
+        expect(await study.completePart('cafe', card.id, parts.first), isFalse);
+        expect(await study.completePart('cafe', card.id, 'unknown'), isFalse);
+        expect(study.partsDone('cafe', card), {parts.first});
+        // A partly learned card does not move the category percentage.
+        expect(study.completed('cafe'), isEmpty);
+        expect(study.progress('cafe'), 0);
+        study.dispose();
+
+        final restarted = CategoryLearningStore(prefs);
+        addTearDown(restarted.dispose);
+        expect(restarted.saveFailed, isFalse);
+        expect(restarted.partsDone('cafe', card), {parts.first});
+        for (final part in parts.skip(1)) {
+          expect(await restarted.completePart('cafe', card.id, part), isTrue);
+        }
+        expect(restarted.completed('cafe'), {card.id});
+        expect(restarted.partsDone('cafe', card), parts.toSet());
+        expect(restarted.state('cafe').parts, isEmpty);
+        expect(restarted.todayCount, 1);
+        expect(restarted.ready('cafe'), isFalse);
+        expect(
+          await restarted.completePart('cafe', card.id, parts.first),
+          isFalse,
+        );
+      },
+    );
+
+    test(
+      'older records: completed cards are full, others start empty',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          CategoryLearningStore.key:
+              '{"version":1,"lastCategory":"cafe","categories":{"cafe":'
+              '{"completed":["sign/sign:coffee"],"earned":[],'
+              '"position":null,"offset":0}}}',
+        });
+        final study = CategoryLearningStore(
+          await SharedPreferences.getInstance(),
+        );
+        addTearDown(study.dispose);
+        expect(study.saveFailed, isFalse);
+        final cards = study.cards('cafe');
+        final coffee = cards.firstWhere((c) => c.id == 'sign/sign:coffee');
+        expect(study.partsDone('cafe', coffee), cardParts(coffee).toSet());
+        for (final card in cards.where((c) => c != coffee)) {
+          expect(study.partsDone('cafe', card), isEmpty);
+        }
+        expect(study.progress('cafe'), 1 / cards.length);
+      },
+    );
+
+    test('completing the card the usual way fills every part', () async {
+      final study = CategoryLearningStore(
+        await SharedPreferences.getInstance(),
+      );
+      addTearDown(study.dispose);
+      final card = study
+          .cards('cafe')
+          .firstWhere((c) => cardParts(c).length >= 2);
+      await study.completePart('cafe', card.id, cardParts(card).first);
+      await study.complete('cafe', card.id);
+      expect(study.partsDone('cafe', card), cardParts(card).toSet());
+      expect(study.state('cafe').parts, isEmpty);
+    });
+  });
+
+  group('card grid', () {
+    Future<(CategoryLearningStore, ReadingPositionStore)> gridFixture(
+      WidgetTester t,
+    ) async {
+      viewport(t, const Size(390, 844));
+      final prefs = await SharedPreferences.getInstance();
+      final store = LearningStore(prefs);
+      final reading = ReadingPositionStore(prefs);
+      addTearDown(reading.dispose);
+      await t.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                key: const ValueKey('open'),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => ReferenceLessonGrid(
+                      category: travelCatalog.category('cafe')!,
+                      store: store,
+                      reading: reading,
+                      voice: _Voice(),
+                    ),
+                  ),
+                ),
+                child: const Text('open'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.tap(key('open'));
+      await t.pumpAndSettle();
+      return (reading.integrated, reading);
+    }
+
+    testWidgets('shows three columns and about three rows', (t) async {
+      final (study, _) = await gridFixture(t);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      final a = t.getRect(key('grid-card-0'));
+      final b = t.getRect(key('grid-card-1'));
+      final c = t.getRect(key('grid-card-2'));
+      final d = t.getRect(key('grid-card-3'));
+      expect(a.top, b.top);
+      expect(b.top, c.top);
+      expect(d.top, greaterThan(a.bottom));
+      expect(d.left, a.left);
+      // Uniform heights regardless of title length.
+      for (var i = 0; i < 6; i++) {
+        expect(t.getRect(key('grid-card-$i')).height, a.height);
+      }
+      expect(t.getRect(key('grid-card-8')).bottom, lessThan(844));
+      expect(
+        find.text('0 / ${study.cards('cafe').length} cards completed'),
+        findsOneWidget,
+      );
+      expect(key('grid-cards-left'), findsOneWidget);
+      expect(key('grid-category-test'), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets(
+      'a card opens its detail; app Back and system Back both return',
+      (t) async {
+        final (study, _) = await gridFixture(t);
+        final cards = study.cards('cafe');
+        await t.tap(key('grid-card-2'));
+        await t.pumpAndSettle();
+        expect(find.byType(ReferenceLesson), findsOneWidget);
+        expect(find.text('3 / ${cards.length}'), findsOneWidget);
+
+        // Check off one part; the grid shows it after returning.
+        final part = cardParts(cards[2]).first;
+        await t.ensureVisible(key('card-part-$part'));
+        await t.tap(key('card-part-$part'));
+        await t.pumpAndSettle();
+        expect(study.partsDone('cafe', cards[2]), {part});
+        await t.tap(back);
+        await t.pumpAndSettle();
+        expect(find.byType(ReferenceLesson), findsNothing);
+        expect(key('lesson-card-grid'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: key('grid-card-2'),
+            matching: find.text('1/${cardParts(cards[2]).length}'),
+          ),
+          findsOneWidget,
+        );
+
+        await t.tap(key('grid-card-0'));
+        await t.pumpAndSettle();
+        expect(find.text('1 / ${cards.length}'), findsOneWidget);
+        await t.binding.handlePopRoute();
+        await t.pumpAndSettle();
+        expect(find.byType(ReferenceLesson), findsNothing);
+        expect(key('lesson-card-grid'), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
+    );
+
+    testWidgets('the last card leads back to the grid', (t) async {
+      final (study, _) = await gridFixture(t);
+      final last = study.cards('cafe').length - 1;
+      await t.scrollUntilVisible(
+        key('grid-card-$last'),
+        200,
+        scrollable: find.descendant(
+          of: key('lesson-card-grid'),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await t.tap(key('grid-card-$last'));
+      await t.pumpAndSettle();
+      await t.tap(key('lesson-next-card'));
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceLesson), findsNothing);
+      expect(key('lesson-card-grid'), findsOneWidget);
+    });
+
+    testWidgets(
+      'part checks that land while the detail slides in are ignored',
+      (t) async {
+        final (study, _) = await gridFixture(t);
+        final card = study.cards('cafe').first;
+        await t.tap(key('grid-card-0'));
+        await t.pump(const Duration(milliseconds: 60));
+        final first = key('card-part-${cardParts(card).first}');
+        if (first.evaluate().isNotEmpty) {
+          await t.tap(first, warnIfMissed: false);
+        }
+        await t.pumpAndSettle();
+        expect(study.partsDone('cafe', card), isEmpty);
+      },
+    );
+
+    testWidgets('100% opens the category test from the grid', (t) async {
+      final (study, _) = await gridFixture(t);
+      for (final card in study.cards('cafe')) {
+        await study.complete('cafe', card.id);
+      }
+      await t.pumpAndSettle();
+      expect(find.text('Learning progress 100%'), findsOneWidget);
+      expect(key('grid-cards-left'), findsNothing);
+      for (var i = 0; i < 3; i++) {
+        expect(
+          find.descendant(
+            of: key('grid-card-$i'),
+            matching: key('grid-card-done'),
+          ),
+          findsOneWidget,
+        );
+      }
+      await t.tap(key('grid-category-test'));
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceCategoryTest), findsOneWidget);
+      expect(study.session('cafe'), isNotNull);
+      expect(study.earned('cafe'), isEmpty);
+    });
+  });
+
+  group('home app', () {
+    Future<void> launch(WidgetTester t) async {
+      viewport(t, const Size(390, 844));
+      SharedPreferences.setMockInitialValues({'ganpan.ui.locale.v1': 'en'});
+      final store = LearningStore(await SharedPreferences.getInstance());
+      addTearDown(store.dispose);
+      await t.pumpWidget(GanpanApp(store: store));
+      await t.pumpAndSettle();
+    }
+
+    testWidgets('Start opens the card grid, not the first card', (t) async {
+      await launch(t);
+      await t.tap(mainTab(0));
+      await t.pumpAndSettle();
+      await tapVisible(t, key('learn-category-${travelCategories.first.id}'));
+      expect(find.byType(ReferenceLessonGrid), findsOneWidget);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceLessonGrid), findsNothing);
+    });
+
+    testWidgets('swipes and arrows wrap around both ends', (t) async {
+      await launch(t);
+      await t.tap(mainTab(0));
+      await t.pumpAndSettle();
+      final first = travelCategories.first, last = travelCategories.last;
+      Finder start(TravelCategory c) => key('learn-category-${c.id}');
+      Future<void> swipe(double dx) async {
+        await t.fling(key('learning-carousel'), Offset(dx, 0), 800);
+        await t.pumpAndSettle();
+      }
+
+      expect(start(first).hitTestable(), findsOneWidget);
+      await swipe(300); // previous, from the first category
+      expect(start(last).hitTestable(), findsOneWidget);
+      expect(
+        find.text('${travelCategories.length} / ${travelCategories.length}'),
+        findsOneWidget,
+      );
+      await swipe(-300); // next, from the last category
+      expect(start(first).hitTestable(), findsOneWidget);
+      await swipe(-300);
+      expect(start(travelCategories[1]).hitTestable(), findsOneWidget);
+
+      // Arrows wrap the same way and rapid taps add up.
+      await t.tap(key('category-previous').hitTestable());
+      await t.pumpAndSettle();
+      await t.tap(key('category-previous').hitTestable());
+      await t.pumpAndSettle();
+      expect(start(last).hitTestable(), findsOneWidget);
+      // A burst of taps: the page ignores taps while it slides, so the
+      // title, start button and position always agree afterwards.
+      final next = t.getCenter(key('category-next').hitTestable());
+      for (var i = 0; i < 3; i++) {
+        await t.tapAt(next);
+        await t.pump(const Duration(milliseconds: 60));
+      }
+      await t.pumpAndSettle();
+      expect(start(first).hitTestable(), findsOneWidget);
+      expect(
+        find.text('1 / ${travelCategories.length}').hitTestable(),
+        findsOneWidget,
+      );
+      // Reversing mid-slide settles on a whole category.
+      await t.tapAt(next);
+      await t.pump(const Duration(milliseconds: 100));
+      await t.fling(key('learning-carousel'), const Offset(300, 0), 800);
+      await t.pumpAndSettle();
+      final shown = travelCategories
+          .where((c) => start(c).hitTestable().evaluate().isNotEmpty)
+          .toList();
+      expect(shown, hasLength(1));
+      final at = travelCategories.indexOf(shown.single);
+      expect(
+        find.text('${at + 1} / ${travelCategories.length}').hitTestable(),
+        findsOneWidget,
+      );
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('the language popover is small, under the button, and closes', (
+      t,
+    ) async {
+      await launch(t);
+      final button = key('home-language');
+      await t.tap(button);
+      await t.pumpAndSettle();
+      final items = find.byType(PopupMenuItem<Locale>);
+      expect(items, findsNWidgets(6));
+      final menu = t.getRect(items.first);
+      expect(menu.width, inInclusiveRange(220, 250));
+      expect(menu.height, inInclusiveRange(44, 48));
+      expect(menu.top, greaterThanOrEqualTo(t.getRect(button).bottom));
+      expect(t.getRect(items.last).right, lessThanOrEqualTo(390));
+      expect(menu.left, greaterThanOrEqualTo(0));
+
+      // Tapping outside closes it without changing the language.
+      await t.tapAt(const Offset(40, 600));
+      await t.pumpAndSettle();
+      expect(items, findsNothing);
+      expect(find.text('Home'), findsWidgets);
+
+      await t.tap(button);
+      await t.pumpAndSettle();
+      await t.tap(find.text('한국어'));
+      await t.pumpAndSettle();
+      expect(items, findsNothing);
+      expect(Localizations.localeOf(t.element(button)).languageCode, 'ko');
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('ganpan.ui.locale.v1'), isNot('en'));
+      expect(t.takeException(), isNull);
+    });
+  });
+}

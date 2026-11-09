@@ -19,6 +19,15 @@ class IntegratedCard {
   String get key => '$categoryId/$id';
 }
 
+/// Learning parts a card really contains, in the order the card shows them.
+/// Only parts with content count, so a card may have one to three parts.
+List<String> cardParts(IntegratedCard card) => [
+  if (card.sign != null) 'sign',
+  if (card.words.any((w) => w.ko != card.sign?.ko)) 'words',
+  if (card.expressions.isNotEmpty) 'expressions',
+  if (card.dialogue != null) 'dialogue',
+];
+
 List<IntegratedCard> integratedCards(TravelCatalog catalog, String category) {
   final words = catalog.wordsFor(category);
   final covered = <String>{};

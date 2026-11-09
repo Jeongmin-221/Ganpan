@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/reference/reference_lesson_grid.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/l10n/localization.dart';
@@ -275,6 +276,10 @@ void main() {
       expect(find.byType(ReferenceEmergency), findsOneWidget);
       await back(t);
       expect(identical(lesson, t.state(find.byType(ReferenceLesson))), true);
+      await back(t);
+      // Back from the card returns to the category's card grid first.
+      expect(find.byType(ReferenceLessonGrid), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       await back(t);
       await tab(t, 1);
       await t.enterText(
