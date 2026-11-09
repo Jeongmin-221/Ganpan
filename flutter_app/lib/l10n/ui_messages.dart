@@ -68,7 +68,7 @@ abstract final class UiMessages {
   static const m068 = "Marked as known";
   static const m071 = "Learn a card first";
   static const m073 = "Could not save. Keep the app open and try again.";
-  static const m074 = "Ganpan · Korean, around you";
+  static const m074 = "Traversation · Korean, around you";
   static const m075 = "Korean audio uses your device voice.";
   static const m077 = "Nothing to read. Choose a Korean word or sentence.";
   static const m078 = "Preparing Korean audio…";
@@ -375,7 +375,7 @@ abstract final class UiMessages {
   static const m442 = "Comfort";
   static const m443 = "Reduce motion";
   static const m444 = "Simpler card transitions";
-  static const m445 = "About Ganpan";
+  static const m445 = "About Traversation";
   static const m446 = "Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.";
   static const m447 = "Korean ↔ English · On-device translation on Android";
   static const m448 = "Stored data needs recovery. Confirm a fresh start to enable saving.";
@@ -476,7 +476,7 @@ abstract final class UiMessages {
   static const m563 = "Photo unavailable";
   static const m564 = "AI SIGN EXAMPLE";
   static const m565 = "Hy-MT2 · HY-C on-device translation";
-  static const m566 = "Ganpan Interpreter";
+  static const m566 = "Traversation Interpreter";
   static const m567 = "On-device translation";
   static const m568 = "Korean–English translation uses Hy-MT2 1.8B Q4_K_M with confirmed terminology on this device. Select your existing verified GGUF file. Microphone input uses a separate device speech provider.";
   static const m569 = "Machine translation may contain mistakes. Verify important expressions, names, quantities, negation and medical information.";
@@ -511,11 +511,11 @@ abstract final class UiMessages {
   static const previewEnglish = "Preview English voice";
   static const privacyTitle = "Privacy policy";
   static const privacyDraft = "Draft · Before public release";
-  static const privacyIntro = "This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.";
+  static const privacyIntro = "This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.";
   static const privacyLocalTitle = "Learning records and settings";
-  static const privacyLocal = "Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.";
+  static const privacyLocal = "Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.";
   static const privacyMicTitle = "Microphone and speech recognition";
-  static const privacyMic = "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.";
+  static const privacyMic = "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.";
   static const privacyVoiceTitle = "Device text-to-speech";
   static const privacyVoice = "Learning text and requested translation results are passed to the selected device or browser TTS engine. Installed and network voices differ by engine. Network voices may require internet; the engine provider determines its processing and retention. Speech volume is an app-level request, not a change to system media volume.";
   static const privacyTranslationTitle = "Translation and model downloads";
@@ -523,7 +523,7 @@ abstract final class UiMessages {
   static const privacySavedTitle = "Saved expressions and clipboard";
   static const privacySaved = "Interpreter input and results are held in the current screen. Save expression stores the Korean/English pair and date in the local travel wordbook; its learning/review state is also local. Saved expressions are machine translations. Copy writes the result to the system clipboard, where other software and clipboard history may have access.";
   static const privacyDeleteTitle = "Deletion and recovery copies";
-  static const privacyDelete = "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.";
+  static const privacyDelete = "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.";
   static const privacyExternalTitle = "External services and internet";
   static const privacyExternal = "Some speech providers and external links may need internet. Emergency calls open a confirmed number in the device dialer. The on-device translator has no server connection. Platform and speech-provider policies apply to their own processing.";
   static const privacyReleaseTitle = "Before release";
@@ -632,7 +632,7 @@ abstract final class UiMessages {
   static const tStagePractice = "Stage practice";
   static const tCollection = "Learning collection";
   static const tSavedPractice = "Saved translations & practice";
-  static const tSettingsHint = "Make Ganpan feel right for your trip.";
+  static const tSettingsHint = "Make Traversation feel right for your trip.";
   static const tHistory = "Learning history";
   static const tDashboard = "Learning dashboard";
   static const tTranslationLanguages = "Translation supports Korean ↔ English. Display language does not change translation languages.";
@@ -737,4 +737,26 @@ abstract final class UiMessages {
   static const cSwipeHint = "Swipe to explore";
   static const cCheckUnavailable = "A check is not available for this card yet.";
   static const qTranslationPair = "Korean ↔ English · Hy-MT2 1.8B Q4_K_M";
+  static const uAppTitle = "Traversation · Korean, around you";
+  static const uRelatedWords = "Words in this situation";
+  static const uUsefulExpressions = "Useful expressions";
+  static const uCompleteCard = "I finished this card";
+  static const uCompletedNext = "Completed · next card";
+  static const uCardCompleted = "Study completed";
+  static const uSaveFailed = "Could not save. Your progress is unchanged. Please retry.";
+  static const uCategoryTest = "Category test";
+  static const uPracticeTest = "Practice the test again";
+  static const uTestUnavailable = "This test needs more verified answer choices.";
+  static const uSituationExpression = "Choose an expression for this situation.";
+  static const uTestSummary = "Test results";
+  static const uRetryWrong = "Retry missed questions";
+  static const uCollectCards = "Collect category cards";
+  static const uCategoryCollected = "Category cards collected!";
+  static const uBackCategories = "Back to categories";
+  static const uNextQuestion = "Continue";
+  static const uTestSavedHint = "You can leave and resume this test. Studied cards stay completed.";
+  static const uEarlierCollection = "Earlier collected cards";
+  static const uCollectionEmpty = "Finish studying a category and pass its test to collect cards.";
+  static const uPreviousCard = "Previous card";
+  static const uNextCard = "Next card";
 }

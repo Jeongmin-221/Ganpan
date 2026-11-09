@@ -215,7 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m073 => 'Could not save. Keep the app open and try again.';
 
   @override
-  String get m074 => 'Ganpan · Korean, around you';
+  String get m074 => 'Traversation · Korean, around you';
 
   @override
   String get m075 => 'Korean audio uses your device voice.';
@@ -1389,7 +1389,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m444 => 'Simpler card transitions';
 
   @override
-  String get m445 => 'About Ganpan';
+  String get m445 => 'About Traversation';
 
   @override
   String get m446 =>
@@ -1748,7 +1748,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get m565 => 'Hy-MT2 · HY-C on-device translation';
 
   @override
-  String get m566 => 'Ganpan Interpreter';
+  String get m566 => 'Traversation Interpreter';
 
   @override
   String get m567 => 'On-device translation';
@@ -1959,21 +1959,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      'This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.';
+      'This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.';
 
   @override
   String get privacyLocalTitle => 'Learning records and settings';
 
   @override
   String get privacyLocal =>
-      'Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.';
+      'Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.';
 
   @override
   String get privacyMicTitle => 'Microphone and speech recognition';
 
   @override
   String get privacyMic =>
-      'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.';
+      'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.';
 
   @override
   String get privacyVoiceTitle => 'Device text-to-speech';
@@ -2001,7 +2001,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyDelete =>
-      'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.';
+      'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.';
 
   @override
   String get privacyExternalTitle => 'External services and internet';
@@ -2359,7 +2359,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tSavedPractice => 'Saved translations & practice';
 
   @override
-  String get tSettingsHint => 'Make Ganpan feel right for your trip.';
+  String get tSettingsHint => 'Make Traversation feel right for your trip.';
 
   @override
   String get tHistory => 'Learning history';
@@ -3064,6 +3064,96 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get qTranslationPair => 'Korean ↔ English · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · Korean, around you';
+
+  @override
+  String uProgress(String p0) {
+    return 'Learning progress $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 cards completed';
+  }
+
+  @override
+  String get uRelatedWords => 'Words in this situation';
+
+  @override
+  String get uUsefulExpressions => 'Useful expressions';
+
+  @override
+  String get uCompleteCard => 'I finished this card';
+
+  @override
+  String get uCompletedNext => 'Completed · next card';
+
+  @override
+  String get uCardCompleted => 'Study completed';
+
+  @override
+  String get uSaveFailed =>
+      'Could not save. Your progress is unchanged. Please retry.';
+
+  @override
+  String get uCategoryTest => 'Category test';
+
+  @override
+  String get uPracticeTest => 'Practice the test again';
+
+  @override
+  String get uTestUnavailable =>
+      'This test needs more verified answer choices.';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return 'Question $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => 'Choose an expression for this situation.';
+
+  @override
+  String get uTestSummary => 'Test results';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 answers confirmed';
+  }
+
+  @override
+  String get uRetryWrong => 'Retry missed questions';
+
+  @override
+  String get uCollectCards => 'Collect category cards';
+
+  @override
+  String get uCategoryCollected => 'Category cards collected!';
+
+  @override
+  String get uBackCategories => 'Back to categories';
+
+  @override
+  String get uNextQuestion => 'Continue';
+
+  @override
+  String get uTestSavedHint =>
+      'You can leave and resume this test. Studied cards stay completed.';
+
+  @override
+  String get uEarlierCollection => 'Earlier collected cards';
+
+  @override
+  String get uCollectionEmpty =>
+      'Finish studying a category and pass its test to collect cards.';
+
+  @override
+  String get uPreviousCard => 'Previous card';
+
+  @override
+  String get uNextCard => 'Next card';
 
   @override
   String get content_coffee_meaning => 'Coffee';

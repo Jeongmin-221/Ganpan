@@ -7,6 +7,7 @@ import 'generated/app_localizations.dart';
 import 'generated/app_localizations_en.dart';
 import 'message_catalog.dart';
 import '../widgets/emergency_access.dart';
+import '../widgets/stable_icon.dart';
 import '../theme/category_theme.dart';
 
 const uiLocales = [
@@ -294,7 +295,8 @@ class LText extends StatelessWidget {
 }
 
 class LanguageMenu extends StatelessWidget {
-  const LanguageMenu({super.key});
+  final bool home;
+  const LanguageMenu({super.key, this.home = false});
   @override
   Widget build(BuildContext context) {
     final controller = LocaleScope.of(context);
@@ -302,7 +304,8 @@ class LanguageMenu extends StatelessWidget {
     final selected = supportedLocale(Localizations.localeOf(context));
     final code = localeId(selected);
     return PopupMenuButton<Locale>(
-      key: const ValueKey('ui-language-menu'),
+      key: ValueKey(home ? 'home-language' : 'ui-language-menu'),
+      position: PopupMenuPosition.under,
       tooltip: ui(context, 'Language'),
       initialValue: selected,
       onSelected: (locale) async {
@@ -317,14 +320,28 @@ class LanguageMenu extends StatelessWidget {
       },
       itemBuilder: (_) => uiLocales
           .map(
-            (locale) => CheckedPopupMenuItem(
+            (locale) => PopupMenuItem(
               value: locale,
-              checked: locale == selected,
-              child: Text(languageNames[localeId(locale)]!),
+              child: Semantics(
+                selected: locale == selected,
+                child: Row(
+                  children: [
+                    SizedBox(
+                      width: 24,
+                      child: locale == selected
+                          ? const Ri('check', size: 19)
+                          : null,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(languageNames[localeId(locale)]!)),
+                  ],
+                ),
+              ),
             ),
           )
           .toList(),
       child: Container(
+        constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
         decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(12),
@@ -333,7 +350,7 @@ class LanguageMenu extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.language, size: 22),
+            const Ri('globe', size: 22),
             if (MediaQuery.sizeOf(context).width >= 600 &&
                 MediaQuery.textScalerOf(context).scale(1) < 1.4) ...[
               const SizedBox(width: 4),
@@ -348,7 +365,7 @@ class LanguageMenu extends StatelessWidget {
                 style: Theme.of(context).textTheme.labelSmall,
               ),
             ],
-            const Icon(Icons.arrow_drop_down, size: 18),
+            const Ri('down', size: 18),
           ],
         ),
       ),

@@ -9,7 +9,7 @@
     <application
         android:fullBackupContent="@xml/tester_auth_backup_rules"
         android:dataExtractionRules="@xml/tester_auth_data_extraction_rules"
-        android:label="간판한글"
+        android:label="Traversation"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round">

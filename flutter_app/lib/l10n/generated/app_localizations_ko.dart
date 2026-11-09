@@ -215,7 +215,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m073 => '저장하지 못했습니다. 앱을 열어 둔 채 다시 시도해 주세요.';
 
   @override
-  String get m074 => 'Ganpan · 일상에서 만나는 한국어';
+  String get m074 => 'Traversation · 일상에서 만나는 한국어';
 
   @override
   String get m075 => '한국어 음성은 기기의 음성 엔진을 사용합니다.';
@@ -1365,7 +1365,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m444 => '간단한 카드 전환';
 
   @override
-  String get m445 => 'Ganpan 정보';
+  String get m445 => 'Traversation 정보';
 
   @override
   String get m446 =>
@@ -1712,7 +1712,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get m565 => 'Hy-MT2 · HY-C 기기 내 번역';
 
   @override
-  String get m566 => 'Ganpan 통역기';
+  String get m566 => 'Traversation 통역기';
 
   @override
   String get m567 => '기기 내 번역';
@@ -1922,7 +1922,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      '현재 Ganpan 프로토타입을 설명하는 초안입니다. 법률 검토와 배포 버전 확인이 필요하며 오프라인으로 읽을 수 있습니다. 미확인 운영자·연락처를 임의로 적지 않았습니다.';
+      '현재 Traversation 프로토타입을 설명하는 초안입니다. 법률 검토와 배포 버전 확인이 필요하며 오프라인으로 읽을 수 있습니다. 미확인 운영자·연락처를 임의로 적지 않았습니다.';
 
   @override
   String get privacyLocalTitle => '학습 기록과 설정';
@@ -1936,7 +1936,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get privacyMic =>
-      '음성 입력을 시작할 때 마이크를 사용합니다. 기기·브라우저 음성 제공자의 설정에 따라 음성이 서버로 전송되거나 인터넷이 필요할 수 있습니다. Ganpan은 인식 글자를 표시하며 녹음 파일 저장 기능은 구현하지 않았습니다. 권한은 시스템·브라우저 설정에서 해제할 수 있습니다. 글자 비교는 발음 정확도 측정이 아닙니다.';
+      '음성 입력을 시작할 때 마이크를 사용합니다. 기기·브라우저 음성 제공자의 설정에 따라 음성이 서버로 전송되거나 인터넷이 필요할 수 있습니다. Traversation은 인식 글자를 표시하며 녹음 파일 저장 기능은 구현하지 않았습니다. 권한은 시스템·브라우저 설정에서 해제할 수 있습니다. 글자 비교는 발음 정확도 측정이 아닙니다.';
 
   @override
   String get privacyVoiceTitle => '기기 TTS';
@@ -2926,6 +2926,92 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get qTranslationPair => '한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 여행 속 한국어';
+
+  @override
+  String uProgress(String p0) {
+    return '학습 진행률 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 카드 완료';
+  }
+
+  @override
+  String get uRelatedWords => '상황 속 단어';
+
+  @override
+  String get uUsefulExpressions => '함께 쓰는 표현';
+
+  @override
+  String get uCompleteCard => '이 카드 학습 완료';
+
+  @override
+  String get uCompletedNext => '완료한 카드 · 다음으로';
+
+  @override
+  String get uCardCompleted => '학습 완료';
+
+  @override
+  String get uSaveFailed => '저장하지 못했어요. 진도는 그대로예요. 다시 시도해 주세요.';
+
+  @override
+  String get uCategoryTest => '카테고리 종합 테스트';
+
+  @override
+  String get uPracticeTest => '종합 테스트 다시 풀기';
+
+  @override
+  String get uTestUnavailable => '검증된 선택지가 더 준비되면 테스트할 수 있어요.';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '문제 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '이 상황에 알맞은 표현을 골라 보세요.';
+
+  @override
+  String get uTestSummary => '테스트 결과';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 문제 정답 확인';
+  }
+
+  @override
+  String get uRetryWrong => '틀린 문제 다시 풀기';
+
+  @override
+  String get uCollectCards => '카테고리 카드 획득';
+
+  @override
+  String get uCategoryCollected => '카테고리 카드를 모았어요!';
+
+  @override
+  String get uBackCategories => '카테고리로 돌아가기';
+
+  @override
+  String get uNextQuestion => '다음으로';
+
+  @override
+  String get uTestSavedHint => '나갔다가 이어서 풀 수 있어요. 카드 학습 완료 기록은 유지돼요.';
+
+  @override
+  String get uEarlierCollection => '이전에 획득한 카드';
+
+  @override
+  String get uCollectionEmpty => '카테고리 학습을 마치고 종합 테스트에 통과하면 카드를 모을 수 있어요.';
+
+  @override
+  String get uPreviousCard => '이전 카드';
+
+  @override
+  String get uNextCard => '다음 카드';
 
   @override
   String get content_coffee_meaning => '커피 음료';
@@ -4193,7 +4279,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get m073 => '저장하지 못했습니다. 앱을 열어 둔 채 다시 시도해 주세요.';
 
   @override
-  String get m074 => 'Ganpan · 일상에서 만나는 한국어';
+  String get m074 => 'Traversation · 일상에서 만나는 한국어';
 
   @override
   String get m075 => '한국어 음성은 기기의 음성 엔진을 사용합니다.';
@@ -5343,7 +5429,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get m444 => '간단한 카드 전환';
 
   @override
-  String get m445 => 'Ganpan 정보';
+  String get m445 => 'Traversation 정보';
 
   @override
   String get m446 =>
@@ -5690,7 +5776,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get m565 => 'Hy-MT2 · HY-C 기기 내 번역';
 
   @override
-  String get m566 => 'Ganpan 통역기';
+  String get m566 => 'Traversation 통역기';
 
   @override
   String get m567 => '기기 내 번역';
@@ -5900,7 +5986,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get privacyIntro =>
-      '현재 Ganpan 프로토타입을 설명하는 초안입니다. 법률 검토와 배포 버전 확인이 필요하며 오프라인으로 읽을 수 있습니다. 미확인 운영자·연락처를 임의로 적지 않았습니다.';
+      '현재 Traversation 프로토타입을 설명하는 초안입니다. 법률 검토와 배포 버전 확인이 필요하며 오프라인으로 읽을 수 있습니다. 미확인 운영자·연락처를 임의로 적지 않았습니다.';
 
   @override
   String get privacyLocalTitle => '학습 기록과 설정';
@@ -5914,7 +6000,7 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get privacyMic =>
-      '음성 입력을 시작할 때 마이크를 사용합니다. 기기·브라우저 음성 제공자의 설정에 따라 음성이 서버로 전송되거나 인터넷이 필요할 수 있습니다. Ganpan은 인식 글자를 표시하며 녹음 파일 저장 기능은 구현하지 않았습니다. 권한은 시스템·브라우저 설정에서 해제할 수 있습니다. 글자 비교는 발음 정확도 측정이 아닙니다.';
+      '음성 입력을 시작할 때 마이크를 사용합니다. 기기·브라우저 음성 제공자의 설정에 따라 음성이 서버로 전송되거나 인터넷이 필요할 수 있습니다. Traversation은 인식 글자를 표시하며 녹음 파일 저장 기능은 구현하지 않았습니다. 권한은 시스템·브라우저 설정에서 해제할 수 있습니다. 글자 비교는 발음 정확도 측정이 아닙니다.';
 
   @override
   String get privacyVoiceTitle => '기기 TTS';
@@ -6904,6 +6990,92 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get qTranslationPair => '한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 여행 속 한국어';
+
+  @override
+  String uProgress(String p0) {
+    return '학습 진행률 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 카드 완료';
+  }
+
+  @override
+  String get uRelatedWords => '상황 속 단어';
+
+  @override
+  String get uUsefulExpressions => '함께 쓰는 표현';
+
+  @override
+  String get uCompleteCard => '이 카드 학습 완료';
+
+  @override
+  String get uCompletedNext => '완료한 카드 · 다음으로';
+
+  @override
+  String get uCardCompleted => '학습 완료';
+
+  @override
+  String get uSaveFailed => '저장하지 못했어요. 진도는 그대로예요. 다시 시도해 주세요.';
+
+  @override
+  String get uCategoryTest => '카테고리 종합 테스트';
+
+  @override
+  String get uPracticeTest => '종합 테스트 다시 풀기';
+
+  @override
+  String get uTestUnavailable => '검증된 선택지가 더 준비되면 테스트할 수 있어요.';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '문제 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '이 상황에 알맞은 표현을 골라 보세요.';
+
+  @override
+  String get uTestSummary => '테스트 결과';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 문제 정답 확인';
+  }
+
+  @override
+  String get uRetryWrong => '틀린 문제 다시 풀기';
+
+  @override
+  String get uCollectCards => '카테고리 카드 획득';
+
+  @override
+  String get uCategoryCollected => '카테고리 카드를 모았어요!';
+
+  @override
+  String get uBackCategories => '카테고리로 돌아가기';
+
+  @override
+  String get uNextQuestion => '다음으로';
+
+  @override
+  String get uTestSavedHint => '나갔다가 이어서 풀 수 있어요. 카드 학습 완료 기록은 유지돼요.';
+
+  @override
+  String get uEarlierCollection => '이전에 획득한 카드';
+
+  @override
+  String get uCollectionEmpty => '카테고리 학습을 마치고 종합 테스트에 통과하면 카드를 모을 수 있어요.';
+
+  @override
+  String get uPreviousCard => '이전 카드';
+
+  @override
+  String get uNextCard => '다음 카드';
 
   @override
   String get content_coffee_meaning => '커피 음료';

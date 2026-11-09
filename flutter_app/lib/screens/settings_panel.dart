@@ -362,7 +362,7 @@ class SettingsPanel extends StatelessWidget {
             leading: const Icon(Icons.description_outlined),
             title: const LText(UiMessages.licenses),
             onTap: () =>
-                showLicensePage(context: context, applicationName: 'Ganpan'),
+                showLicensePage(context: context, applicationName: 'Traversation'),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,

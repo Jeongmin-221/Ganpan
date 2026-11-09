@@ -11,7 +11,6 @@ import '../widgets/emergency_access.dart';
 import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
-import 'reference_learning_widgets.dart';
 import 'reference_settings.dart';
 import 'reference_tools.dart';
 import 'reference_widgets.dart';
@@ -29,6 +28,8 @@ class _ReferenceHomeState extends State<ReferenceHome>
     with WidgetsBindingObserver {
   int tab = 2;
   int savedRequest = 0;
+  bool opening = false;
+  final learnKey = GlobalKey<ReferenceLearnState>();
   late final fallbackReading = ReadingPositionStore(widget.store.prefs);
   ReadingPositionStore get reading =>
       ReadingScope.of(context) ?? fallbackReading;
@@ -75,26 +76,44 @@ class _ReferenceHomeState extends State<ReferenceHome>
   }
 
   Future<void> open(Widget page) async {
-    await widget.voice.stop();
-    if (!mounted) return;
-    await Navigator.push(
-      context,
-      MaterialPageRoute<void>(builder: (_) => page),
-    );
+    if (opening) return;
+    opening = true;
+    Future<void>? pushed;
+    try {
+      await widget.voice.stop();
+      if (!mounted) return;
+      if (page is ReferenceLesson) {
+        CategoryThemeScope.read(context)?.select(page.category.id);
+        learnKey.currentState?.move(R.index(page.category));
+      }
+      pushed = Navigator.push<void>(
+        context,
+        MaterialPageRoute<void>(builder: (_) => page),
+      );
+    } finally {
+      opening = false;
+    }
+    await pushed;
   }
 
-  void lesson(TravelCategory c, {ReadingPosition? resume, String? signId}) =>
-      open(
-        ReferenceLesson(
-          category: c,
-          store: widget.store,
-          voice: widget.voice,
-          reading: reading,
-          initialStep: signId == null ? resume?.step ?? 0 : 0,
-          initialSignId: signId ?? resume?.signId,
-          initialOffset: resume?.offset ?? 0,
-        ),
-      );
+  void lesson(TravelCategory c, {ReadingPosition? resume, String? signId}) {
+    final home = ModalRoute.of(context);
+    Navigator.of(context).popUntil((route) => route == home || route.isFirst);
+    select(0);
+    CategoryThemeScope.read(context)?.select(c.id);
+    learnKey.currentState?.move(R.index(c));
+    open(
+      ReferenceLesson(
+        category: c,
+        store: widget.store,
+        voice: widget.voice,
+        reading: reading,
+        initialStep: signId == null ? resume?.step ?? 0 : 0,
+        initialSignId: signId,
+        initialOffset: resume?.offset ?? 0,
+      ),
+    );
+  }
 
   void translator() => open(
     ReferenceTranslator(
@@ -140,43 +159,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
             child: Column(
               children: [
                 if (tab == 2)
-                  RHeader(
-                    'Home',
-                    trailing: RButton(
-                      key: const ValueKey('home-language'),
-                      height: 44,
-                      radius: 999,
-                      label: uiKey(
-                        context,
-                        'rDisplayLanguageSelected',
-                        args: [
-                          languageNames[localeId(
-                            Localizations.localeOf(context),
-                          )]!,
-                        ],
-                      ),
-                      rawLabel: true,
-                      color: Colors.white,
-                      border: R.line,
-                      onTap: () => select(4),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Ri('globe', size: 16),
-                          if (MediaQuery.sizeOf(context).width >= 360) ...[
-                            const SizedBox(width: 6),
-                            Rt(
-                              languageCodes[localeId(
-                                Localizations.localeOf(context),
-                              )]!,
-                              raw: true,
-                              size: 13,
-                            ),
-                          ],
-                        ],
-                      ),
-                    ),
-                  )
+                  RHeader('Home', trailing: const LanguageMenu(home: true))
                 else
                   RHeader(['Learn', 'Words', 'Home', 'Signs', 'Settings'][tab]),
                 Expanded(
@@ -184,15 +167,14 @@ class _ReferenceHomeState extends State<ReferenceHome>
                     index: tab,
                     children: [
                       ReferenceLearn(
+                        key: learnKey,
                         initialCategory: R.index(
                           CategoryThemeScope.read(context)?.visual.category ??
                               travelCategories.first,
                         ),
                         reading: reading,
-                        onStart: (c) => lesson(
-                          c,
-                          resume: reading.forCategory(c.id),
-                        ),
+                        onStart: (c) =>
+                            lesson(c, resume: reading.forCategory(c.id)),
                       ),
                       ReferenceWords(
                         store: widget.store,
@@ -205,14 +187,17 @@ class _ReferenceHomeState extends State<ReferenceHome>
                         reading: reading,
                         onLearn: () => select(0),
                         onContinue: () {
-                          final p = reading.value;
-                          if (p == null) {
+                          final category =
+                              reading.integrated.lastCategory ??
+                              reading.value?.categoryId;
+                          if (category == null ||
+                              travelCatalog.category(category) == null) {
                             select(0);
                             return;
                           }
                           lesson(
-                            travelCatalog.category(p.categoryId)!,
-                            resume: p,
+                            travelCatalog.category(category)!,
+                            resume: reading.forCategory(category),
                           );
                         },
                         onReview: () => select(1),
@@ -375,9 +360,10 @@ class _HomeBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final visual = CategoryThemeScope.visualOf(context);
     final position = reading.value;
-    final category = position == null
-        ? null
-        : travelCatalog.category(position.categoryId);
+    final study = reading.integrated;
+    final category = travelCatalog.category(
+      study.lastCategory ?? reading.value?.categoryId ?? '',
+    );
     return ListView(
       primary: false,
       key: const PageStorageKey('reference-home'),
@@ -404,22 +390,35 @@ class _HomeBody extends StatelessWidget {
                 weight: FontWeight.w800,
               ),
               const SizedBox(height: 6),
-              if (position != null)
+              if (category != null)
                 Rt(
                   uiKey(
                     context,
-                    'rReadingStage',
-                    args: [rStepLabel(context, position.step)],
+                    'uProgress',
+                    args: ['${(study.progress(category.id) * 100).round()}'],
                   ),
                   raw: true,
                   size: 13,
                   color: R.muted,
                 ),
               const SizedBox(height: 12),
-              LessonPhaseFlow(
-                current: position?.step ?? 0,
-                completed: reading.completedPhases(category?.id ?? visual.id),
-                keyPrefix: 'home-position',
+              LinearProgressIndicator(
+                value: study.progress(category?.id ?? visual.id),
+                minHeight: 4,
+              ),
+              const SizedBox(height: 6),
+              Rt(
+                uiKey(
+                  context,
+                  'uCompletedCount',
+                  args: [
+                    '${study.completed(category?.id ?? visual.id).length}',
+                    '${study.cards(category?.id ?? visual.id).length}',
+                  ],
+                ),
+                raw: true,
+                size: 12,
+                color: R.muted,
               ),
               const SizedBox(height: 16),
               RButton(

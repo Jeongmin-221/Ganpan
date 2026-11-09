@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 
 import '../data/travel_catalog.dart';
 import '../l10n/localization.dart';
 import '../theme/cozy_tokens.dart';
 import '../theme/category_theme.dart';
 import '../widgets/emergency_access.dart';
-import 'reference_assets.dart';
+export '../widgets/stable_icon.dart' show Ri;
 import 'reference_strings.dart';
+import '../widgets/stable_icon.dart';
 
 abstract final class R {
   static const ink = CozyColors.ink,
@@ -96,34 +96,6 @@ class Rt extends StatelessWidget {
       letterSpacing: spacing,
     ),
   );
-}
-
-class Ri extends StatelessWidget {
-  final String name;
-  final double size, stroke;
-  final Color color;
-  const Ri(
-    this.name, {
-    super.key,
-    this.size = 24,
-    this.color = R.ink,
-    this.stroke = 1.8,
-  });
-  @override
-  Widget build(BuildContext context) {
-    final path = referencePaths[name] ?? referencePaths['word']!;
-    final hex = '#${color.toARGB32().toRadixString(16).substring(2)}';
-    return ExcludeSemantics(
-      child: SvgPicture.string(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
-        'fill="${name == 'play' ? hex : 'none'}" stroke="$hex" '
-        'stroke-width="${name == 'play' ? 0 : stroke}" stroke-linecap="round" '
-        'stroke-linejoin="round"><path d="$path"/></svg>',
-        width: size,
-        height: size,
-      ),
-    );
-  }
 }
 
 class RSurface extends StatelessWidget {

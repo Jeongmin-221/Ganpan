@@ -117,7 +117,7 @@ class _GanpanAppState extends State<GanpanApp> {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       localeListResolutionCallback: (locales, supported) =>
           supportedLocale(locales?.firstOrNull),
-      onGenerateTitle: (context) => ui(context, 'Ganpan · Korean, around you'),
+      onGenerateTitle: (context) => uiKey(context, 'uAppTitle'),
       debugShowCheckedModeBanner: false,
       navigatorObservers: [voiceNavigation],
       theme: ganpanTheme(),

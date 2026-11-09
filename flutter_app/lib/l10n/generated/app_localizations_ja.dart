@@ -214,7 +214,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m073 => '保存できません。アプリを開いたまま再試行してください。';
 
   @override
-  String get m074 => 'Ganpan · 身近な韓国語';
+  String get m074 => 'Traversation · 身近な韓国語';
 
   @override
   String get m075 => '韓国語の音声は端末の音声エンジンを使います。';
@@ -1358,7 +1358,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m444 => 'シンプルなカード切り替え';
 
   @override
-  String get m445 => 'Ganpanについて';
+  String get m445 => 'Traversationについて';
 
   @override
   String get m446 => '写真で学ぶ韓国語 · v1.0\nAI生成の看板例。\n記録は端末内保存。アカウント・クラウド同期なし。';
@@ -1701,7 +1701,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get m565 => 'Hy-MT2 · HY-C 端末内翻訳';
 
   @override
-  String get m566 => 'Ganpan通訳';
+  String get m566 => 'Traversation通訳';
 
   @override
   String get m567 => '端末内翻訳';
@@ -1911,7 +1911,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyIntro =>
-      '現在のGanpan試作版に関する草案です。法務確認と公開版の確認が必要です。オフラインで読めます。運営者や連絡先を仮に作ってはいません。';
+      '現在のTraversation試作版に関する草案です。法務確認と公開版の確認が必要です。オフラインで読めます。運営者や連絡先を仮に作ってはいません。';
 
   @override
   String get privacyLocalTitle => '学習記録と設定';
@@ -1925,7 +1925,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get privacyMic =>
-      '音声入力を開始したときにマイクを使います。端末やブラウザの認識サービスは設定により音声をサーバーへ送信し、通信が必要になる場合があります。Ganpanは認識文字を表示し、録音ファイルの保存機能は実装していません。権限はシステムやブラウザで解除できます。文字の比較は発音精度の測定ではありません。';
+      '音声入力を開始したときにマイクを使います。端末やブラウザの認識サービスは設定により音声をサーバーへ送信し、通信が必要になる場合があります。Traversationは認識文字を表示し、録音ファイルの保存機能は実装していません。権限はシステムやブラウザで解除できます。文字の比較は発音精度の測定ではありません。';
 
   @override
   String get privacyVoiceTitle => '端末の読み上げ';
@@ -2297,7 +2297,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tSavedPractice => '保存した翻訳と練習';
 
   @override
-  String get tSettingsHint => '旅に合わせてGanpanを設定しましょう。';
+  String get tSettingsHint => '旅に合わせてTraversationを設定しましょう。';
 
   @override
   String get tHistory => '学習履歴';
@@ -2910,6 +2910,92 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get qTranslationPair => '韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅先の韓国語';
+
+  @override
+  String uProgress(String p0) {
+    return '学習進捗 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 カード学習済み';
+  }
+
+  @override
+  String get uRelatedWords => 'この場面の単語';
+
+  @override
+  String get uUsefulExpressions => '一緒に使う表現';
+
+  @override
+  String get uCompleteCard => 'このカードを学習済みにする';
+
+  @override
+  String get uCompletedNext => '学習済み · 次へ';
+
+  @override
+  String get uCardCompleted => '学習済み';
+
+  @override
+  String get uSaveFailed => '保存できませんでした。進捗は変わっていません。再試行してください。';
+
+  @override
+  String get uCategoryTest => 'カテゴリーテスト';
+
+  @override
+  String get uPracticeTest => 'テストをもう一度練習';
+
+  @override
+  String get uTestUnavailable => '確認済みの選択肢が揃うとテストできます。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '問題 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => 'この場面に合う表現を選んでください。';
+
+  @override
+  String get uTestSummary => 'テスト結果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 問正解確認';
+  }
+
+  @override
+  String get uRetryWrong => '間違えた問題を再試行';
+
+  @override
+  String get uCollectCards => 'カテゴリーカードを獲得';
+
+  @override
+  String get uCategoryCollected => 'カテゴリーカードを獲得しました！';
+
+  @override
+  String get uBackCategories => 'カテゴリーに戻る';
+
+  @override
+  String get uNextQuestion => '次へ';
+
+  @override
+  String get uTestSavedHint => '中断して再開できます。カードの学習記録は残ります。';
+
+  @override
+  String get uEarlierCollection => '以前に獲得したカード';
+
+  @override
+  String get uCollectionEmpty => 'カテゴリーを学習し、テストに合格してカードを集めましょう。';
+
+  @override
+  String get uPreviousCard => '前のカード';
+
+  @override
+  String get uNextCard => '次のカード';
 
   @override
   String get content_coffee_meaning => 'コーヒー';
@@ -4167,7 +4253,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m073 => '保存できません。アプリを開いたまま再試行してください。';
 
   @override
-  String get m074 => 'Ganpan · 身近な韓国語';
+  String get m074 => 'Traversation · 身近な韓国語';
 
   @override
   String get m075 => '韓国語の音声は端末の音声エンジンを使います。';
@@ -5311,7 +5397,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m444 => 'シンプルなカード切り替え';
 
   @override
-  String get m445 => 'Ganpanについて';
+  String get m445 => 'Traversationについて';
 
   @override
   String get m446 => '写真で学ぶ韓国語 · v1.0\nAI生成の看板例。\n記録は端末内保存。アカウント・クラウド同期なし。';
@@ -5654,7 +5740,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get m565 => 'Hy-MT2 · HY-C 端末内翻訳';
 
   @override
-  String get m566 => 'Ganpan通訳';
+  String get m566 => 'Traversation通訳';
 
   @override
   String get m567 => '端末内翻訳';
@@ -5864,7 +5950,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get privacyIntro =>
-      '現在のGanpan試作版に関する草案です。法務確認と公開版の確認が必要です。オフラインで読めます。運営者や連絡先を仮に作ってはいません。';
+      '現在のTraversation試作版に関する草案です。法務確認と公開版の確認が必要です。オフラインで読めます。運営者や連絡先を仮に作ってはいません。';
 
   @override
   String get privacyLocalTitle => '学習記録と設定';
@@ -5878,7 +5964,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get privacyMic =>
-      '音声入力を開始したときにマイクを使います。端末やブラウザの認識サービスは設定により音声をサーバーへ送信し、通信が必要になる場合があります。Ganpanは認識文字を表示し、録音ファイルの保存機能は実装していません。権限はシステムやブラウザで解除できます。文字の比較は発音精度の測定ではありません。';
+      '音声入力を開始したときにマイクを使います。端末やブラウザの認識サービスは設定により音声をサーバーへ送信し、通信が必要になる場合があります。Traversationは認識文字を表示し、録音ファイルの保存機能は実装していません。権限はシステムやブラウザで解除できます。文字の比較は発音精度の測定ではありません。';
 
   @override
   String get privacyVoiceTitle => '端末の読み上げ';
@@ -6250,7 +6336,7 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get tSavedPractice => '保存した翻訳と練習';
 
   @override
-  String get tSettingsHint => '旅に合わせてGanpanを設定しましょう。';
+  String get tSettingsHint => '旅に合わせてTraversationを設定しましょう。';
 
   @override
   String get tHistory => '学習履歴';
@@ -6863,6 +6949,92 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get qTranslationPair => '韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅先の韓国語';
+
+  @override
+  String uProgress(String p0) {
+    return '学習進捗 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 カード学習済み';
+  }
+
+  @override
+  String get uRelatedWords => 'この場面の単語';
+
+  @override
+  String get uUsefulExpressions => '一緒に使う表現';
+
+  @override
+  String get uCompleteCard => 'このカードを学習済みにする';
+
+  @override
+  String get uCompletedNext => '学習済み · 次へ';
+
+  @override
+  String get uCardCompleted => '学習済み';
+
+  @override
+  String get uSaveFailed => '保存できませんでした。進捗は変わっていません。再試行してください。';
+
+  @override
+  String get uCategoryTest => 'カテゴリーテスト';
+
+  @override
+  String get uPracticeTest => 'テストをもう一度練習';
+
+  @override
+  String get uTestUnavailable => '確認済みの選択肢が揃うとテストできます。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '問題 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => 'この場面に合う表現を選んでください。';
+
+  @override
+  String get uTestSummary => 'テスト結果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 問正解確認';
+  }
+
+  @override
+  String get uRetryWrong => '間違えた問題を再試行';
+
+  @override
+  String get uCollectCards => 'カテゴリーカードを獲得';
+
+  @override
+  String get uCategoryCollected => 'カテゴリーカードを獲得しました！';
+
+  @override
+  String get uBackCategories => 'カテゴリーに戻る';
+
+  @override
+  String get uNextQuestion => '次へ';
+
+  @override
+  String get uTestSavedHint => '中断して再開できます。カードの学習記録は残ります。';
+
+  @override
+  String get uEarlierCollection => '以前に獲得したカード';
+
+  @override
+  String get uCollectionEmpty => 'カテゴリーを学習し、テストに合格してカードを集めましょう。';
+
+  @override
+  String get uPreviousCard => '前のカード';
+
+  @override
+  String get uNextCard => '次のカード';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

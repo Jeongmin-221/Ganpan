@@ -96,7 +96,7 @@ class _AppInfoState extends State<AppInfoPage> {
   Widget build(BuildContext context) => PolicyLayout(
     title: UiMessages.appInfo,
     children: [
-      Text('Ganpan', style: Theme.of(context).textTheme.headlineMedium),
+      Text('Traversation', style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 12),
       FutureBuilder<PackageInfo>(
         future: info,
@@ -123,7 +123,7 @@ class _AppInfoState extends State<AppInfoPage> {
       const SizedBox(height: 20),
       OutlinedButton(
         onPressed: () =>
-            showLicensePage(context: context, applicationName: 'Ganpan'),
+            showLicensePage(context: context, applicationName: 'Traversation'),
         child: const LText(UiMessages.licenses),
       ),
     ],

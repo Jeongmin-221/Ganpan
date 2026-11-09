@@ -12,7 +12,6 @@ import '../theme/category_theme.dart';
 import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 import 'reference_saved.dart';
-import 'reference_learning_widgets.dart';
 import 'reference_collection.dart';
 
 class ReferenceLearn extends StatefulWidget {
@@ -56,95 +55,45 @@ class ReferenceLearnState extends State<ReferenceLearn> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    final c = travelCategories[index];
-    final p = widget.reading.forCategory(c.id);
-    final step = p?.categoryId == c.id ? p!.step : -1;
-    final completed = widget.reading.completedPhases(c.id);
-    return LayoutBuilder(
-      builder: (context, bounds) {
-        final compact = bounds.maxHeight < 480;
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) => PageView.builder(
+      key: const ValueKey('learning-carousel'),
+      controller: pages,
+      itemCount: travelCategories.length,
+      onPageChanged: (v) {
+        setState(() => index = v);
+        CategoryThemeScope.read(context)?.select(travelCategories[v].id);
+      },
+      itemBuilder: (context, i) {
+        final c = travelCategories[i];
+        final study = widget.reading.integrated;
+        final name = categoryName(context, c);
+        final compact = bounds.maxHeight < 420;
         final start = RButton(
           key: ValueKey('learn-category-${c.id}'),
-          height: 56,
-          radius: 18,
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           onTap: () => widget.onStart(c),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Ri('play', size: 22, color: Colors.white),
-              const SizedBox(width: 10),
-              Flexible(
-                child: Rt(
-                  step < 0 ? 'Start' : 'Resume',
-                  size: 18,
-                  color: Colors.white,
-                  align: TextAlign.center,
-                ),
-              ),
-            ],
+          child: Rt(
+            study.state(c.id).position == null &&
+                    widget.reading.forCategory(c.id) == null
+                ? 'Start'
+                : 'Resume',
+            color: Colors.white,
+            size: 17,
           ),
         );
-        var sceneryHeight =
-            (compact ? 120.0 : (bounds.maxHeight * .42).clamp(180.0, 330.0)) +
-            (MediaQuery.textScalerOf(context).scale(26) - 26) * 2;
-        // The category title must fit even when a narrow screen and large
-        // system text wrap it onto several lines. Keep Start first in landscape.
-        for (final category in travelCategories) {
-          final painter =
-              TextPainter(
-                text: TextSpan(
-                  text: categoryName(context, category),
-                  style: const TextStyle(
-                    fontFamily: 'Plus Jakarta Sans',
-                    fontFamilyFallback: ['Noto Sans KR'],
-                    fontSize: 26,
-                    fontWeight: FontWeight.w800,
-                    height: 1.25,
-                  ),
-                ),
-                textDirection: Directionality.of(context),
-                textScaler: MediaQuery.textScalerOf(context),
-                locale: Localizations.localeOf(context),
-              )..layout(
-                maxWidth: (bounds.maxWidth - 104).clamp(48, double.infinity),
-              );
-          final needed =
-              painter.height +
-              MediaQuery.textScalerOf(context).scale(16) * 1.5 +
-              64;
-          if (needed > sceneryHeight) sceneryHeight = needed;
-          painter.dispose();
-        }
-        return ListView(
-          primary: false,
-          key: const PageStorageKey('reference-learn'),
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
-          children: [
-            if (compact) ...[start, const SizedBox(height: 12)],
-            SizedBox(
-              height: sceneryHeight,
-              child: PageView.builder(
-                key: const ValueKey('learning-carousel'),
-                controller: pages,
-                itemCount: travelCategories.length,
-                onPageChanged: (v) {
-                  setState(() => index = v);
-                  CategoryThemeScope.read(context)
-                      ?.select(travelCategories[v].id);
-                },
-                itemBuilder: (context, i) => Align(
-                  key: ValueKey('learning-category-${travelCategories[i].id}'),
-                  alignment: Alignment.topCenter,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 12,
-                    ),
+        return SingleChildScrollView(
+          key: ValueKey('learning-category-${c.id}'),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: bounds.maxHeight),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
                     child: RSurface(
-                      color: const Color(0xe6ffffff),
-                      radius: 22,
+                      color: const Color(0xd9ffffff),
+                      radius: 20,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 20,
                         vertical: 12,
@@ -153,118 +102,113 @@ class ReferenceLearnState extends State<ReferenceLearn> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Rt(
-                            categoryName(context, travelCategories[i]),
+                            name,
                             raw: true,
-                            size: 26,
+                            size: 25,
                             weight: FontWeight.w800,
                             align: TextAlign.center,
-                            height: 1.25,
                           ),
-                          const SizedBox(height: 4),
-                          Rt(
-                            R.korean[i],
-                            raw: true,
-                            size: 16,
-                            color: R.accents[i],
-                            align: TextAlign.center,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            if (CategoryThemeScope.watch(context)?.saveFailed == true)
-              TextButton(
-                onPressed: () => CategoryThemeScope.read(context)?.select(c.id),
-                child: Rt(
-                  'Could not save. Please retry.',
-                  size: 12,
-                  color: R.red,
-                ),
-              ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                rIconButton(
-                  'left',
-                  () => move(index - 1),
-                  key: const ValueKey('category-previous'),
-                  label: 'Previous topic',
-                  border: R.outline,
-                ),
-                Expanded(
-                  child: Semantics(
-                    label: uiKey(
-                      context,
-                      'rTopicPosition',
-                      args: ['${index + 1}', '${travelCategories.length}'],
-                    ),
-                    liveRegion: true,
-                    child: ExcludeSemantics(
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          for (var i = 0; i < travelCategories.length; i++)
-                            Container(
-                              margin: const EdgeInsets.symmetric(horizontal: 3),
-                              width: i == index ? 20 : 6,
-                              height: 6,
-                              decoration: BoxDecoration(
-                                color: i == index ? R.blue : R.outline,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
+                          if (name.trim() != R.korean[i].trim())
+                            Rt(
+                              R.korean[i],
+                              raw: true,
+                              size: 15,
+                              color: R.accents[i],
                             ),
                         ],
                       ),
                     ),
                   ),
-                ),
-                rIconButton(
-                  'right',
-                  () => move(index + 1),
-                  key: const ValueKey('category-next'),
-                  label: 'Next topic',
-                  border: R.outline,
-                ),
-              ],
-            ),
-            const SizedBox(height: 16),
-            RSurface(
-              radius: 20,
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  if (step >= 0) ...[
-                    Rt(
-                      uiKey(
-                        context,
-                        'rReadingStage',
-                        args: [rStepLabel(context, step)],
-                      ),
-                      raw: true,
-                      size: 13,
-                      color: R.muted,
-                    ),
-                    const SizedBox(height: 12),
-                  ],
-                  LessonPhaseFlow(
-                    current: step < 0 ? 0 : step,
-                    completed: completed,
-                    keyPrefix: 'learn-position',
+                  if (compact) ...[const SizedBox(height: 12), start],
+                  SizedBox(
+                    height: compact
+                        ? 40
+                        : (bounds.maxHeight * .47).clamp(90, 300),
                   ),
+                  RSurface(
+                    color: const Color(0xe6ffffff),
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Rt(
+                          uiKey(
+                            context,
+                            'uProgress',
+                            args: ['${(study.progress(c.id) * 100).round()}'],
+                          ),
+                          raw: true,
+                          size: 14,
+                        ),
+                        const SizedBox(height: 6),
+                        LinearProgressIndicator(
+                          value: study.progress(c.id),
+                          minHeight: 4,
+                        ),
+                        const SizedBox(height: 6),
+                        Rt(
+                          uiKey(
+                            context,
+                            'uCompletedCount',
+                            args: [
+                              '${study.completed(c.id).length}',
+                              '${study.cards(c.id).length}',
+                            ],
+                          ),
+                          raw: true,
+                          size: 12,
+                          color: R.muted,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      rIconButton(
+                        'left',
+                        () => move(index - 1),
+                        key: const ValueKey('category-previous'),
+                        label: 'Previous topic',
+                        border: R.outline,
+                      ),
+                      Expanded(
+                        child: Rt(
+                          '${i + 1} / ${travelCategories.length}',
+                          raw: true,
+                          size: 12,
+                          align: TextAlign.center,
+                        ),
+                      ),
+                      rIconButton(
+                        'right',
+                        () => move(index + 1),
+                        key: const ValueKey('category-next'),
+                        label: 'Next topic',
+                        border: R.outline,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  if (!compact) start,
+                  if (CategoryThemeScope.watch(context)?.saveFailed == true)
+                    TextButton(
+                      onPressed: () =>
+                          CategoryThemeScope.read(context)?.select(c.id),
+                      child: const Rt(
+                        'Could not save. Please retry.',
+                        size: 12,
+                        color: R.red,
+                      ),
+                    ),
                 ],
               ),
             ),
-            const SizedBox(height: 24),
-            if (!compact) start,
-          ],
+          ),
         );
       },
-    );
-  }
+    ),
+  );
 }
 
 class ReferenceWords extends StatefulWidget {
@@ -332,6 +276,7 @@ class _ReferenceWordsState extends State<ReferenceWords> {
                 MaterialPageRoute<void>(
                   builder: (_) => ReferenceCollection(
                     collection: reading.collection,
+                    integrated: reading.integrated,
                     voice: widget.voice,
                   ),
                 ),
@@ -951,7 +896,7 @@ class ReferenceSignArt extends StatelessWidget {
       height: height,
       label: false,
       compact: height <= 150,
-      fit: BoxFit.cover,
+      fit: BoxFit.contain,
     ),
   );
 }

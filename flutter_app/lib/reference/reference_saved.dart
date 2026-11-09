@@ -119,6 +119,7 @@ class _SavedExpressionsState extends State<SavedExpressions> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Rt(
@@ -137,7 +138,7 @@ class _SavedExpressionsState extends State<SavedExpressions> {
                       onPressed: deleting.contains(phrase.id)
                           ? null
                           : () => remove(phrase),
-                      icon: const Icon(Icons.delete_outline, size: 22),
+                      icon: const Ri('delete', size: 22),
                     ),
                   ],
                 ),

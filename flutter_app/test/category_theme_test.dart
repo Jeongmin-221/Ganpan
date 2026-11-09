@@ -270,7 +270,7 @@ void main() {
         t.widget<ReferenceLesson>(find.byType(ReferenceLesson)).category.id,
         'cafe',
       );
-      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('reference-sos')));
       expect(find.byType(ReferenceEmergency), findsOneWidget);
       await back(t);
@@ -284,14 +284,14 @@ void main() {
       FocusManager.instance.primaryFocus?.unfocus();
       await t.pumpAndSettle();
       await tap(t, find.byKey(const ValueKey('browse-coffee')));
-      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       await tap(t, find.byKey(const ValueKey('reference-sos')).last);
       await back(t);
-      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       await back(t);
       await tab(t, 3);
       await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
-      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       final original = t.widget<SignPhoto>(find.byType(SignPhoto).last);
       expect(original.card.id, 'sign:takeaway');
       expect(original.focusRegion, false);
@@ -310,9 +310,9 @@ void main() {
       );
       await t.pumpAndSettle();
       expect(find.byType(GanpanAppBar), findsOneWidget);
-      expect(find.byKey(const ValueKey('world-transport')), findsOneWidget);
+      expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       expect(find.byKey(const ValueKey('app-sos')), findsOneWidget);
-      expect(prefs.getString(CategoryThemeController.key), 'transport');
+      expect(prefs.getString(CategoryThemeController.key), 'cafe');
       expect(t.takeException(), isNull);
     },
   );

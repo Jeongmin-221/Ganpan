@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/cozy_tokens.dart';
+import 'stable_icon.dart';
 
 /// The app owns one emergency route and voice service, including nested tabs.
 class EmergencyAccess extends InheritedWidget {
@@ -35,7 +36,7 @@ class EmergencyHelpButton extends StatelessWidget {
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.phone_outlined, size: 16),
+          Ri('phone', color: CozyColors.danger, size: 16),
           SizedBox(width: 6),
           Text(
             'SOS',

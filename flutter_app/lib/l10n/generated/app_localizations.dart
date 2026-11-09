@@ -529,10 +529,10 @@ abstract class AppLocalizations {
   /// **'Could not save. Keep the app open and try again.'**
   String get m073;
 
-  /// Ganpan · Korean, around you
+  /// Traversation · Korean, around you
   ///
   /// In en, this message translates to:
-  /// **'Ganpan · Korean, around you'**
+  /// **'Traversation · Korean, around you'**
   String get m074;
 
   /// Korean audio uses your device voice.
@@ -2635,10 +2635,10 @@ abstract class AppLocalizations {
   /// **'Simpler card transitions'**
   String get m444;
 
-  /// About Ganpan
+  /// About Traversation
   ///
   /// In en, this message translates to:
-  /// **'About Ganpan'**
+  /// **'About Traversation'**
   String get m445;
 
   /// Photo-based Korean learning · v1.0
@@ -3291,10 +3291,10 @@ abstract class AppLocalizations {
   /// **'Hy-MT2 · HY-C on-device translation'**
   String get m565;
 
-  /// Ganpan Interpreter
+  /// Traversation Interpreter
   ///
   /// In en, this message translates to:
-  /// **'Ganpan Interpreter'**
+  /// **'Traversation Interpreter'**
   String get m566;
 
   /// On-device translation
@@ -3621,10 +3621,10 @@ abstract class AppLocalizations {
   /// **'Draft · Before public release'**
   String get privacyDraft;
 
-  /// This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.
+  /// This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.
   ///
   /// In en, this message translates to:
-  /// **'This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.'**
+  /// **'This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.'**
   String get privacyIntro;
 
   /// Learning records and settings
@@ -3633,10 +3633,10 @@ abstract class AppLocalizations {
   /// **'Learning records and settings'**
   String get privacyLocalTitle;
 
-  /// Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.
+  /// Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.
   ///
   /// In en, this message translates to:
-  /// **'Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.'**
+  /// **'Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.'**
   String get privacyLocal;
 
   /// Microphone and speech recognition
@@ -3645,10 +3645,10 @@ abstract class AppLocalizations {
   /// **'Microphone and speech recognition'**
   String get privacyMicTitle;
 
-  /// The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.
+  /// The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.
   ///
   /// In en, this message translates to:
-  /// **'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.'**
+  /// **'The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.'**
   String get privacyMic;
 
   /// Device text-to-speech
@@ -3693,10 +3693,10 @@ abstract class AppLocalizations {
   /// **'Deletion and recovery copies'**
   String get privacyDeleteTitle;
 
-  /// Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.
+  /// Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.
   ///
   /// In en, this message translates to:
-  /// **'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.'**
+  /// **'Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.'**
   String get privacyDelete;
 
   /// External services and internet
@@ -4365,10 +4365,10 @@ abstract class AppLocalizations {
   /// **'Saved translations & practice'**
   String get tSavedPractice;
 
-  /// Make Ganpan feel right for your trip.
+  /// Make Traversation feel right for your trip.
   ///
   /// In en, this message translates to:
-  /// **'Make Ganpan feel right for your trip.'**
+  /// **'Make Traversation feel right for your trip.'**
   String get tSettingsHint;
 
   /// Learning history
@@ -5468,6 +5468,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Korean ↔ English · Hy-MT2 1.8B Q4_K_M'**
   String get qTranslationPair;
+
+  /// Traversation · Korean, around you
+  ///
+  /// In en, this message translates to:
+  /// **'Traversation · Korean, around you'**
+  String get uAppTitle;
+
+  /// Learning progress {p0}%
+  ///
+  /// In en, this message translates to:
+  /// **'Learning progress {p0}%'**
+  String uProgress(String p0);
+
+  /// {p0} / {p1} cards completed
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} / {p1} cards completed'**
+  String uCompletedCount(String p0, String p1);
+
+  /// Words in this situation
+  ///
+  /// In en, this message translates to:
+  /// **'Words in this situation'**
+  String get uRelatedWords;
+
+  /// Useful expressions
+  ///
+  /// In en, this message translates to:
+  /// **'Useful expressions'**
+  String get uUsefulExpressions;
+
+  /// I finished this card
+  ///
+  /// In en, this message translates to:
+  /// **'I finished this card'**
+  String get uCompleteCard;
+
+  /// Completed · next card
+  ///
+  /// In en, this message translates to:
+  /// **'Completed · next card'**
+  String get uCompletedNext;
+
+  /// Study completed
+  ///
+  /// In en, this message translates to:
+  /// **'Study completed'**
+  String get uCardCompleted;
+
+  /// Could not save. Your progress is unchanged. Please retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Your progress is unchanged. Please retry.'**
+  String get uSaveFailed;
+
+  /// Category test
+  ///
+  /// In en, this message translates to:
+  /// **'Category test'**
+  String get uCategoryTest;
+
+  /// Practice the test again
+  ///
+  /// In en, this message translates to:
+  /// **'Practice the test again'**
+  String get uPracticeTest;
+
+  /// This test needs more verified answer choices.
+  ///
+  /// In en, this message translates to:
+  /// **'This test needs more verified answer choices.'**
+  String get uTestUnavailable;
+
+  /// Question {p0} / {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Question {p0} / {p1}'**
+  String uTestPosition(String p0, String p1);
+
+  /// Choose an expression for this situation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an expression for this situation.'**
+  String get uSituationExpression;
+
+  /// Test results
+  ///
+  /// In en, this message translates to:
+  /// **'Test results'**
+  String get uTestSummary;
+
+  /// {p0} / {p1} answers confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'{p0} / {p1} answers confirmed'**
+  String uConfirmed(String p0, String p1);
+
+  /// Retry missed questions
+  ///
+  /// In en, this message translates to:
+  /// **'Retry missed questions'**
+  String get uRetryWrong;
+
+  /// Collect category cards
+  ///
+  /// In en, this message translates to:
+  /// **'Collect category cards'**
+  String get uCollectCards;
+
+  /// Category cards collected!
+  ///
+  /// In en, this message translates to:
+  /// **'Category cards collected!'**
+  String get uCategoryCollected;
+
+  /// Back to categories
+  ///
+  /// In en, this message translates to:
+  /// **'Back to categories'**
+  String get uBackCategories;
+
+  /// Continue
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get uNextQuestion;
+
+  /// You can leave and resume this test. Studied cards stay completed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can leave and resume this test. Studied cards stay completed.'**
+  String get uTestSavedHint;
+
+  /// Earlier collected cards
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier collected cards'**
+  String get uEarlierCollection;
+
+  /// Finish studying a category and pass its test to collect cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish studying a category and pass its test to collect cards.'**
+  String get uCollectionEmpty;
+
+  /// Previous card
+  ///
+  /// In en, this message translates to:
+  /// **'Previous card'**
+  String get uPreviousCard;
+
+  /// Next card
+  ///
+  /// In en, this message translates to:
+  /// **'Next card'**
+  String get uNextCard;
 
   /// Coffee
   ///

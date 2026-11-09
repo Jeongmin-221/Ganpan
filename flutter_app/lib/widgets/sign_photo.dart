@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 import '../content.dart';
 import '../data/signs.dart';
+import 'stable_icon.dart';
 
 class SignPhoto extends StatelessWidget {
   final Word card;
@@ -27,17 +28,30 @@ class SignPhoto extends StatelessWidget {
   });
   Widget fallback() => ColoredBox(
     color: const Color(0xffeaf3fb),
-    child: Center(
-      child: compact
-          ? const Icon(Icons.image_not_supported_outlined)
-          : Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.broken_image_outlined),
-                const LText(UiMessages.m563),
-                LText(card.ko, style: const TextStyle(fontSize: 30)),
-              ],
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Row(
+        children: [
+          const Ri('imageOff'),
+          if (!compact) ...[
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  LText(
+                    card.ko,
+                    raw: true,
+                    style: const TextStyle(fontSize: 16),
+                  ),
+                  const LText(UiMessages.m563, style: TextStyle(fontSize: 12)),
+                ],
+              ),
             ),
+          ],
+        ],
+      ),
     ),
   );
   @override
@@ -49,7 +63,9 @@ class SignPhoto extends StatelessWidget {
     final description = ui(context, 'AI sign example. Korean text: ${card.ko}');
     final vector = card.image?.endsWith('.svg') == true;
     return SizedBox(
-      height: height,
+      height: card.image == null || card.image!.isEmpty
+          ? 80 * MediaQuery.textScalerOf(context).scale(1)
+          : height,
       width: double.infinity,
       child: Stack(
         fit: StackFit.expand,
@@ -59,6 +75,7 @@ class SignPhoto extends StatelessWidget {
             fallback()
           else if (vector)
             SvgPicture.asset(
+              key: ValueKey(card.image),
               card.image!,
               fit: fit,
               semanticsLabel: ui(
@@ -66,20 +83,24 @@ class SignPhoto extends StatelessWidget {
                 'Practice sign. Korean text: ${card.ko}',
               ),
               errorBuilder: (_, error, stack) => fallback(),
+              placeholderBuilder: (_) =>
+                  const Center(child: Ri('sign', color: Color(0xff596963))),
             )
           else
             Image.asset(
+              key: ValueKey('${card.id}:${card.image}'),
               card.image!,
               fit: fit,
               alignment: alignment,
-              cacheWidth: 768,
               semanticLabel: region == null ? description : null,
               excludeFromSemantics: region != null,
               // Image's errorBuilder still replaces the entire frame, so an
               // unavailable image keeps the existing readable fallback, uncropped.
-              frameBuilder: region == null
-                  ? null
-                  : (_, image, frame, sync) => Semantics(
+              frameBuilder: (_, image, frame, sync) => frame == null && !sync
+                  ? const Center(child: Ri('sign', color: Color(0xff596963)))
+                  : region == null
+                  ? image
+                  : Semantics(
                       image: true,
                       label: description,
                       child: ClipRect(
@@ -107,7 +128,7 @@ class SignPhoto extends StatelessWidget {
                     ),
               errorBuilder: (_, error, stack) => fallback(),
             ),
-          if (label)
+          if (label && card.image != null)
             Positioned(
               right: 10,
               bottom: 10,

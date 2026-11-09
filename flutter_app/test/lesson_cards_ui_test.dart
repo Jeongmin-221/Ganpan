@@ -3,24 +3,37 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
+import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
-import 'package:ganpan/reading/lesson_collection.dart';
+import 'package:ganpan/reading/category_learning_store.dart';
 import 'package:ganpan/reading/reading_position.dart';
-import 'package:ganpan/reference/reference_collection.dart';
+import 'package:ganpan/reference/reference_category_test.dart';
+import 'package:ganpan/reference/reference_catalog.dart';
 import 'package:ganpan/reference/reference_lesson.dart';
+import 'package:ganpan/reference/reference_saved.dart';
 import 'package:ganpan/reference/reference_widgets.dart';
+import 'package:ganpan/travel/travel_store.dart';
 import 'package:ganpan/voice_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
-import 'lesson_collection_test.dart' show RejectCollectionWrite;
+import 'integrated_learning_test.dart'
+    show smallIntegratedCatalog, RejectIntegratedWrite;
+import 'support/travel_navigation.dart';
 
 class _Voice extends VoiceService {
-  final spoken = <(String, double)>[];
+  final spoken = <String>[];
+  final rates = <double>[];
   @override
   Future<void> say(String text) async {
-    spoken.add((text, rate));
+    spoken.add(text);
+    rates.add(rate);
+  }
+
+  void failPlayback() {
+    status = VoiceService.volumeUnavailable;
+    notifyListeners();
   }
 
   @override
@@ -31,27 +44,43 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(() {
     SharedPreferences.setMockInitialValues({});
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('flutter_tts'),
-          (call) async => call.method == 'getVoices' ? [] : 1,
-        );
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('flutter_tts'),
+      (c) async => c.method == 'getVoices' ? [] : 1,
+    );
+    messenger.setMockMethodCallHandler(
+      const MethodChannel('plugin.csdcorp.com/speech_to_text'),
+      (_) async => false,
+    );
   });
   late LearningStore store;
   late ReadingPositionStore reading;
   late _Voice voice;
-  Future<void> open(
-    WidgetTester t, {
-    int step = 0,
-    double width = 390,
-    double scale = 1,
-    bool reduced = false,
-    Locale locale = const Locale('en'),
-  }) async {
+  Finder key(String value) => find.byKey(ValueKey(value));
+  void viewport(WidgetTester t, {double width = 390}) {
     t.view.physicalSize = Size(width, 844);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.resetPhysicalSize);
     addTearDown(t.view.resetDevicePixelRatio);
+  }
+
+  Future<void> tap(WidgetTester t, Finder target) async {
+    await t.ensureVisible(target);
+    await t.pumpAndSettle();
+    await t.tap(target);
+    await t.pumpAndSettle();
+  }
+
+  Future<void> fixture(
+    WidgetTester t, {
+    bool small = true,
+    double width = 390,
+    double scale = 1,
+    bool reduced = false,
+  }) async {
+    viewport(t, width: width);
     final prefs = await SharedPreferences.getInstance();
     store = LearningStore(prefs);
     reading = ReadingPositionStore(prefs);
@@ -61,7 +90,6 @@ void main() {
     addTearDown(voice.dispose);
     await t.pumpWidget(
       MaterialApp(
-        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -71,238 +99,324 @@ void main() {
           ),
           child: child!,
         ),
-        home: ReferenceLesson(
-          category: travelCatalog.category('cafe')!,
-          store: store,
-          voice: voice,
-          reading: reading,
-          initialStep: step,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              key: const ValueKey('fixture-open'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute<void>(
+                  builder: (_) => ReferenceLesson(
+                    category: travelCatalog.category('cafe')!,
+                    store: store,
+                    reading: reading,
+                    voice: voice,
+                    catalog: small ? smallIntegratedCatalog() : null,
+                  ),
+                ),
+              ),
+              child: const Text('Open fixture'),
+            ),
+          ),
         ),
       ),
     );
     await t.pumpAndSettle();
+    await tap(t, key('fixture-open'));
   }
 
-  Future<void> tap(WidgetTester t, Finder finder) async {
-    await t.ensureVisible(finder);
-    await t.pumpAndSettle();
-    await t.tap(finder);
-    await t.pumpAndSettle();
+  Future<CategoryLearningStore> beginTest(WidgetTester t) async {
+    for (var i = 0; i < 3; i++) {
+      await tap(t, key('integrated-complete'));
+    }
+    expect(find.text('Cafe · Learning progress 100%'), findsOneWidget);
+    await tap(t, key('category-test-start'));
+    return t
+        .widget<ReferenceCategoryTest>(find.byType(ReferenceCategoryTest))
+        .study;
   }
 
-  Finder key(String value) => find.byKey(ValueKey(value));
-  Finder getPager() => find.byType(PageView);
-  Future<void> check(WidgetTester t) => tap(t, key('lesson-check'));
+  Future<void> round(
+    WidgetTester t,
+    CategoryLearningStore study, {
+    bool wrongFirst = false,
+  }) async {
+    while (!study.session('cafe')!.finished) {
+      final test = study.session('cafe')!;
+      final q = study
+          .questions('cafe')
+          .firstWhere((q) => q.id == test.queue[test.cursor]);
+      final options = q.localized(q.english)!;
+      final choice = wrongFirst && test.cursor == 0
+          ? options.options.firstWhere((c) => c.key != q.target.key).key
+          : q.target.key;
+      await tap(t, key('test-answer-$choice'));
+      expect(
+        find.textContaining(
+          wrongFirst && test.cursor == 0 ? 'The answer is' : 'You got it!',
+        ),
+        findsOneWidget,
+      );
+      await tap(t, key('category-test-next'));
+    }
+  }
 
   testWidgets(
-    'sign card tracks the finger, snaps back, swipes both ways and keeps TTS separate',
+    'one integrated card shows its photo, related word list and expressions, with TTS and independent browsing',
     (t) async {
-      await open(t);
-      final signs = travelCatalog.signsFor('cafe');
-      await t.drag(getPager(), const Offset(-35, 0));
+      await fixture(t, small: false);
+      expect(key('lesson-check'), findsNothing);
+      expect(key('lesson-step-0'), findsNothing);
+      expect(key('integrated-word-vocab:milk'), findsOneWidget);
+      expect(key('integrated-word-vocab:sugar'), findsOneWidget);
+      expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
+      await tap(t, key('integrated-slow'));
+      expect(voice.spoken.last, '커피');
+      expect(voice.rates.last, .315);
+      expect(voice.rate, store.settings['speed']);
+      await tap(t, key('expression-audio-sign:coffee'));
+      expect(voice.spoken.last, '커피 한 잔 주세요.');
+      await t.drag(key('integrated-cards'), const Offset(-300, 0));
       await t.pumpAndSettle();
-      expect(reading.value!.item, 0);
-      await t.drag(getPager(), const Offset(-300, 0));
+      expect(reading.integrated.completed('cafe'), isEmpty);
+      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
+      await t.drag(key('integrated-cards'), const Offset(300, 0));
       await t.pumpAndSettle();
-      expect(reading.value!.item, 1);
-      expect(find.text('2 / ${signs.length}'), findsOneWidget);
-      await tap(t, find.bySemanticsLabel('Listen').first);
-      expect(voice.spoken.last.$1, signs[1].ko);
-      expect(reading.value!.item, 1);
-      await t.drag(getPager(), const Offset(300, 0));
+      expect(reading.integrated.state('cafe').position, 'sign/sign:coffee');
+      voice.failPlayback();
       await t.pumpAndSettle();
-      expect(reading.value!.item, 0);
-      expect(reading.collection.acquired, isEmpty);
-      expect(store.marks, isEmpty);
+      expect(find.text(VoiceService.volumeUnavailable), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );
 
   testWidgets(
-    'one wrong answer teaches the answer; correct retry persists before a 420ms collection flight',
+    'failed completion is retryable and only unique saved completions unlock the test',
     (t) async {
-      await open(t, step: 1);
-      final card = lessonCards(travelCatalog, 'cafe', 1).first;
-      await check(t);
-      final choices = find.byWidgetPredicate(
-        (w) =>
-            w is RButton &&
-            w.key is ValueKey<String> &&
-            (w.key! as ValueKey<String>).value.startsWith('answer-'),
-      );
-      final wrong = choices
-          .evaluate()
-          .map((e) => e.widget as RButton)
-          .firstWhere((w) => w.key != ValueKey('answer-${card.key}'));
-      await tap(t, find.byKey(wrong.key!));
-      expect(reading.collection.result(card).wrong, 1);
+      final platform = RejectIntegratedWrite();
+      SharedPreferencesStorePlatform.instance = platform;
+      await fixture(t);
+      platform.fail = true;
+      await tap(t, key('integrated-complete'));
+      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
+      expect(find.textContaining('Could not save.'), findsOneWidget);
+      platform.fail = false;
+      await tap(t, key('integrated-complete'));
+      expect(find.text('Cafe · Learning progress 33%'), findsOneWidget);
+      await tap(t, key('lesson-previous-card'));
+      await tap(t, key('integrated-complete'));
+      expect(find.text('Cafe · Learning progress 33%'), findsOneWidget);
+      await tap(t, key('integrated-complete'));
+      await tap(t, key('integrated-complete'));
+      expect(key('category-test-start'), findsOneWidget);
       expect(reading.collection.acquired, isEmpty);
-      expect(find.textContaining('The answer is'), findsOneWidget);
-      await tap(t, key('lesson-relearn'));
-      await check(t);
-      final answer = key('answer-${card.key}');
-      await t.ensureVisible(answer);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'comprehensive test retries mistakes then saves all cards before a single 420ms reward',
+    (t) async {
+      await fixture(t);
+      final study = await beginTest(t);
+      await round(t, study, wrongFirst: true);
+      expect(study.earned('cafe'), isEmpty);
+      expect(study.progress('cafe'), 1);
+      await tap(t, key('category-test-retry'));
+      expect(study.session('cafe')!.queue.length, 1);
+      await round(t, study);
+      final collect = key('category-test-collect');
+      await t.ensureVisible(collect);
       await t.pumpAndSettle();
-      await t.tap(answer);
+      await t.tap(collect);
       await t.pump();
       await t.pump(const Duration(milliseconds: 180));
-      expect(reading.collection.result(card).acquired, true);
-      expect(store.marks, isEmpty);
-      final transform = t.widget<Transform>(key('card-acquisition'));
-      expect(transform.transform.storage[0], lessThan(1));
-      await t.pumpAndSettle();
-      expect(reading.value!.item, 1);
-      await tap(t, key('lesson-collection'));
-      expect(find.byType(ReferenceCollection), findsOneWidget);
-      expect(find.text(card.korean), findsOneWidget);
-      expect(t.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'failed native answer write shows retry without acquiring or advancing',
-    (t) async {
-      final platform = RejectCollectionWrite();
-      SharedPreferencesStorePlatform.instance = platform;
-      await open(t, step: 1);
-      final card = lessonCards(travelCatalog, 'cafe', 1).first;
-      await check(t);
-      platform.fail = true;
-      final answer = key('answer-${card.key}');
-      // Resolve the delayed platform write with fake test time.
-      await t.ensureVisible(answer);
-      await t.pumpAndSettle();
-      await t.tap(answer);
-      await t.pump(const Duration(milliseconds: 10));
-      await t.pumpAndSettle();
-      expect(reading.collection.acquired, isEmpty);
-      expect(reading.value!.item, 0);
-      expect(find.textContaining('Could not save this answer'), findsOneWidget);
-      platform.fail = false;
-      await t.tap(answer);
-      await t.pump(const Duration(milliseconds: 10));
-      await t.pumpAndSettle();
-      expect(reading.collection.acquired.length, 1);
-      expect(reading.value!.item, 1);
-      expect(t.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'reduced motion immediately collects with no shrinking animation; repeats do not duplicate cards',
-    (t) async {
-      await open(t, step: 1, reduced: true);
-      final card = lessonCards(travelCatalog, 'cafe', 1).first;
-      await check(t);
-      await tap(t, key('answer-${card.key}'));
-      expect(reading.value!.item, 1);
+      expect(study.session('cafe')!.passed, true);
+      expect(study.earned('cafe').length, 3);
       expect(
-        t.widget<Transform>(key('card-acquisition')).transform.storage[0],
+        t
+            .widget<Transform>(key('category-collection-flight'))
+            .transform
+            .storage[0],
+        lessThan(1),
+      );
+      await t.pumpAndSettle();
+      expect(key('category-test-collection'), findsOneWidget);
+      await tap(t, key('category-test-collection'));
+      expect(find.text('커피'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'test exit keeps its exact answer and card completion; reduced motion skips the batch flight',
+    (t) async {
+      await fixture(t, reduced: true);
+      final study = await beginTest(t);
+      final q = study.questions('cafe').first;
+      await tap(t, key('test-answer-${q.target.key}'));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceLesson), findsOneWidget);
+      expect(study.progress('cafe'), 1);
+      await tap(t, key('category-test-start'));
+      expect(study.session('cafe')!.choice, q.target.key);
+      await tap(t, key('category-test-next'));
+      await round(t, study);
+      await tap(t, key('category-test-collect'));
+      expect(
+        t
+            .widget<Transform>(key('category-collection-flight'))
+            .transform
+            .storage[0],
         1,
       );
-      await tap(t, key('lesson-previous-card'));
-      await check(t);
-      await tap(t, key('answer-${card.key}'));
-      expect(reading.collection.acquired.length, 1);
+      expect(study.earned('cafe').length, 3);
       expect(t.takeException(), isNull);
     },
   );
 
   testWidgets(
-    'conversation cards swipe, preserve section and use actual dialogue audio and situation checks',
+    'home language opens a checked dropdown without leaving Home and shares settings state',
     (t) async {
-      await open(t, step: 2);
-      await t.drag(getPager(), const Offset(-300, 0));
-      await t.pumpAndSettle();
-      expect(reading.value!.item, 1);
-      await tap(t, key('conversation-dialogues'));
-      final dialogue = travelCatalog.dialoguesFor('cafe').first;
-      await tap(t, key('dialogue-play-${dialogue.id}'));
-      expect(
-        voice.spoken.last.$1,
-        dialogue.lines.map(travelCatalog.lineText).join(' '),
-      );
-      expect(reading.value!.conversationSection, 'dialogues');
-      expect(reading.value!.item, 0);
-      await check(t);
-      expect(
-        find.text('Which situation matches this conversation?'),
-        findsOneWidget,
-      );
-      final card = lessonCards(
-        travelCatalog,
-        'cafe',
-        2,
-        section: 'dialogues',
-      ).first;
-      await tap(t, key('answer-${card.key}'));
-      expect(reading.collection.result(card).acquired, true);
-      expect(reading.completedPhases('cafe'), isEmpty);
-      expect(t.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'narrow large text cards, options and step switching do not overflow or create completion',
-    (t) async {
-      await open(
-        t,
-        step: 1,
-        width: 320,
-        scale: 2,
-        locale: const Locale('ko', 'KR'),
-      );
-      await check(t);
-      expect(t.takeException(), isNull);
-      await tap(t, key('lesson-step-2'));
-      await tap(t, key('conversation-dialogues'));
-      await check(t);
-      expect(t.takeException(), isNull);
-      await tap(t, key('lesson-step-0'));
-      expect(reading.value!.step, 0);
-      expect(reading.completedPhases('cafe'), isEmpty);
-      expect(t.takeException(), isNull);
-    },
-  );
-
-  testWidgets(
-    'home tools share one compact surface; icons and text show an ordered three-step flow',
-    (t) async {
-      final prefs = await SharedPreferences.getInstance();
-      final store = LearningStore(prefs);
+      viewport(t);
+      store = LearningStore(await SharedPreferences.getInstance());
       addTearDown(store.dispose);
-      t.view.physicalSize = const Size(390, 844);
-      t.view.devicePixelRatio = 1;
-      addTearDown(t.view.resetPhysicalSize);
-      addTearDown(t.view.resetDevicePixelRatio);
       await t.pumpWidget(GanpanApp(store: store));
       await t.pumpAndSettle();
-      final tools = key('home-travel-tools');
+      await tap(t, key('home-language'));
+      expect(find.text('English'), findsOneWidget);
+      expect(find.text('日本語'), findsOneWidget);
+      await tap(t, find.text('日本語'));
+      expect(store.prefs.getString(LocaleController.key), 'ja-JP');
+      expect(find.byKey(const ValueKey('home-language')), findsOneWidget);
+      expect(find.text('JP'), findsOneWidget);
+      await tap(t, key('home-language'));
+      await t.tapAt(const Offset(5, 700));
+      await t.pumpAndSettle();
+      expect(find.text('English'), findsNothing);
+      await tap(t, key('reference-tab-4'));
+      expect(find.byType(ReferenceLesson), findsNothing);
+      final context = t.element(key('reference-tab-4'));
+      expect(localeId(Localizations.localeOf(context)), 'ja-JP');
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'background road is swipeable and localized category titles do not repeat',
+    (t) async {
+      viewport(t);
+      SharedPreferences.setMockInitialValues({LocaleController.key: 'ko-KR'});
+      store = LearningStore(await SharedPreferences.getInstance());
+      addTearDown(store.dispose);
+      await t.pumpWidget(GanpanApp(store: store));
+      await t.pumpAndSettle();
+      await tap(t, key('reference-tab-0'));
+      final pager = key('learning-carousel');
+      final rect = t.getRect(pager);
+      await t.dragFrom(
+        Offset(rect.center.dx, rect.top + rect.height * .55),
+        const Offset(-300, 0),
+      );
+      await t.pumpAndSettle();
+      expect(key('learning-category-cafe'), findsOneWidget);
+      await t.dragFrom(
+        Offset(rect.center.dx, rect.top + rect.height * .55),
+        const Offset(-300, 0),
+      );
+      await t.pumpAndSettle();
+      expect(key('world-transport'), findsOneWidget);
       expect(
-        find.descendant(of: tools, matching: key('home-interpreter')),
+        find.descendant(
+          of: key('learning-category-transport'),
+          matching: find.text('교통'),
+        ),
         findsOneWidget,
       );
-      expect(
-        find.descendant(of: tools, matching: key('home-camera')),
-        findsOneWidget,
+      t.widget<PageView>(pager).controller!.jumpToPage(5);
+      await t.pumpAndSettle();
+      await tap(t, key('learn-category-directions'));
+      expect(t.widget<PageView>(key('integrated-cards')).controller!.page, 0);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'app Back and Android Back both return to the same category start screen',
+    (t) async {
+      viewport(t);
+      store = LearningStore(await SharedPreferences.getInstance());
+      addTearDown(store.dispose);
+      await t.pumpWidget(GanpanApp(store: store));
+      await t.pumpAndSettle();
+      await tap(t, key('reference-tab-0'));
+      await chooseLearningCategory(t, 'cafe');
+      await tap(t, find.bySemanticsLabel('Back').first);
+      expect(key('learn-category-cafe'), findsOneWidget);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      await tap(t, key('learn-category-cafe'));
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(key('learn-category-cafe'), findsOneWidget);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      await tap(t, key('reference-tab-3'));
+      await tapVisible(t, key('browse-sign:takeaway'));
+      await tap(t, key('learn-this-sign'));
+      final category = t
+          .widget<ReferenceLesson>(find.byType(ReferenceLesson))
+          .category
+          .id;
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      expect(find.byType(ReferenceSignDetail), findsNothing);
+      expect(key('learn-category-$category'), findsOneWidget);
+      expect(t.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'long saved expressions and large-text cards retain stable vector controls without overflow',
+    (t) async {
+      await fixture(t, small: false, width: 320, scale: 2);
+      await tap(t, key('integrated-complete'));
+      expect(t.takeException(), isNull);
+      await t.binding.handlePopRoute();
+      await t.pumpAndSettle();
+      final book = TravelStore(store.prefs);
+      await book.add(
+        '한국 여행 중에 길을 잃었어요. 가까운 지하철역으로 가는 길을 알려 주실 수 있나요?',
+        'Please help me find the nearest subway station.',
+      );
+      book.dispose();
+      await t.pumpWidget(
+        MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context)
+                .copyWith(textScaler: const TextScaler.linear(2)),
+            child: child!,
+          ),
+          home: Scaffold(
+            body: SavedExpressions(
+              store: store,
+              voice: voice,
+              onTranslate: () {},
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      final deletion = find.byWidgetPredicate(
+        (w) => w is IconButton && w.key.toString().contains('delete-saved'),
       );
       expect(
-        find.descendant(of: tools, matching: key('home-emergency')),
-        findsOneWidget,
+        find.descendant(of: deletion, matching: find.byType(Icon)),
+        findsNothing,
       );
       expect(
-        find.descendant(of: tools, matching: find.text('Coming soon')),
+        find.descendant(of: deletion, matching: find.byType(Ri)),
         findsOneWidget,
       );
-      expect(find.text('SOS'), findsOneWidget);
-      final surface = t.widget<RSurface>(key('home-learning-card'));
-      expect(surface.color.a, lessThan(.8));
-      for (var i = 0; i < 5; i++) {
-        expect(key('reference-tab-$i'), findsOneWidget);
-      }
-      final camera = t.getRect(key('home-camera')),
-          translator = t.getRect(key('home-interpreter'));
-      expect(camera.top, translator.top);
       expect(t.takeException(), isNull);
     },
   );

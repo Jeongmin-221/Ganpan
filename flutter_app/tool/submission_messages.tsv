@@ -59,3 +59,29 @@ cSaveFailed|Could not save this answer. Tap your choice to retry.|답을 저장�
 cSwipeHint|Swipe to explore|옆으로 넘겨 보세요|横にスワイプ|左右滑动|左右滑動|左右滑動
 cCheckUnavailable|A check is not available for this card yet.|이 카드의 확인 문제는 아직 준비 중이에요.|このカードの確認問題は準備中です。|这张卡片的确认题尚未准备好。|這張卡片的確認題尚未準備好。|這張卡片的確認題尚未準備好。
 qTranslationPair|Korean ↔ English · Hy-MT2 1.8B Q4_K_M|한국어 ↔ 영어 · Hy-MT2 1.8B Q4_K_M|韓国語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M|韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M|韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M|韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M
+uAppTitle|Traversation · Korean, around you|Traversation · 여행 속 한국어|Traversation · 旅先の韓国語|Traversation · 旅途中的韩语|Traversation · 旅途中的韓語|Traversation · 旅途中的韓語
+uProgress|Learning progress {p0}%|학습 진행률 {p0}%|学習進捗 {p0}%|学习进度 {p0}%|學習進度 {p0}%|學習進度 {p0}%
+uCompletedCount|{p0} / {p1} cards completed|{p0} / {p1} 카드 완료|{p0} / {p1} カード学習済み|{p0} / {p1} 张卡片学完|{p0} / {p1} 張卡片學完|{p0} / {p1} 張卡片學完
+uRelatedWords|Words in this situation|상황 속 단어|この場面の単語|情境中的单词|情境中的單詞|情境中的單詞
+uUsefulExpressions|Useful expressions|함께 쓰는 표현|一緒に使う表現|实用表达|實用表達|實用表達
+uCompleteCard|I finished this card|이 카드 학습 완료|このカードを学習済みにする|这张卡片学完了|這張卡片學完了|這張卡片學完了
+uCompletedNext|Completed · next card|완료한 카드 · 다음으로|学習済み · 次へ|已学完 · 下一张|已學完 · 下一張|已學完 · 下一張
+uCardCompleted|Study completed|학습 완료|学習済み|已学完|已學完|已學完
+uSaveFailed|Could not save. Your progress is unchanged. Please retry.|저장하지 못했어요. 진도는 그대로예요. 다시 시도해 주세요.|保存できませんでした。進捗は変わっていません。再試行してください。|无法保存，进度未改变，请重试。|無法儲存，進度未改變，請再試。|無法儲存，進度未改變，請再試。
+uCategoryTest|Category test|카테고리 종합 테스트|カテゴリーテスト|类别综合测试|類別綜合測驗|類別綜合測驗
+uPracticeTest|Practice the test again|종합 테스트 다시 풀기|テストをもう一度練習|再练一次综合测试|再練一次綜合測驗|再練一次綜合測驗
+uTestUnavailable|This test needs more verified answer choices.|검증된 선택지가 더 준비되면 테스트할 수 있어요.|確認済みの選択肢が揃うとテストできます。|准备好更多已验证的选项后即可测试。|準備好更多已驗證的選項後即可測驗。|準備好更多已驗證的選項後即可測驗。
+uTestPosition|Question {p0} / {p1}|문제 {p0} / {p1}|問題 {p0} / {p1}|题目 {p0} / {p1}|題目 {p0} / {p1}|題目 {p0} / {p1}
+uSituationExpression|Choose an expression for this situation.|이 상황에 알맞은 표현을 골라 보세요.|この場面に合う表現を選んでください。|请选择适合这个情境的表达。|請選擇適合這個情境的表達。|請選擇適合這個情境的表達。
+uTestSummary|Test results|테스트 결과|テスト結果|测试结果|測驗結果|測驗結果
+uConfirmed|{p0} / {p1} answers confirmed|{p0} / {p1} 문제 정답 확인|{p0} / {p1} 問正解確認|{p0} / {p1} 题已答对|{p0} / {p1} 題已答對|{p0} / {p1} 題已答對
+uRetryWrong|Retry missed questions|틀린 문제 다시 풀기|間違えた問題を再試行|重做错题|重做錯題|重做錯題
+uCollectCards|Collect category cards|카테고리 카드 획득|カテゴリーカードを獲得|收集类别卡片|收集類別卡片|收集類別卡片
+uCategoryCollected|Category cards collected!|카테고리 카드를 모았어요!|カテゴリーカードを獲得しました！|类别卡片已收集！|類別卡片已收集！|類別卡片已收集！
+uBackCategories|Back to categories|카테고리로 돌아가기|カテゴリーに戻る|返回类别|返回類別|返回類別
+uNextQuestion|Continue|다음으로|次へ|继续|繼續|繼續
+uTestSavedHint|You can leave and resume this test. Studied cards stay completed.|나갔다가 이어서 풀 수 있어요. 카드 학습 완료 기록은 유지돼요.|中断して再開できます。カードの学習記録は残ります。|可以退出后继续测试，已学完的卡片会保留。|可以離開後繼續測驗，已學完的卡片會保留。|可以離開後繼續測驗，已學完的卡片會保留。
+uEarlierCollection|Earlier collected cards|이전에 획득한 카드|以前に獲得したカード|以前收集的卡片|以前收集的卡片|以前收集的卡片
+uCollectionEmpty|Finish studying a category and pass its test to collect cards.|카테고리 학습을 마치고 종합 테스트에 통과하면 카드를 모을 수 있어요.|カテゴリーを学習し、テストに合格してカードを集めましょう。|学完一个类别并通过综合测试，即可收集卡片。|學完一個類別並通過綜合測驗，即可收集卡片。|學完一個類別並通過綜合測驗，即可收集卡片。
+uPreviousCard|Previous card|이전 카드|前のカード|上一张卡片|上一張卡片|上一張卡片
+uNextCard|Next card|다음 카드|次のカード|下一张卡片|下一張卡片|下一張卡片

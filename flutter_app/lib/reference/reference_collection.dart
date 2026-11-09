@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import '../l10n/content_localization.dart';
 import '../l10n/localization.dart';
 import '../reading/lesson_collection.dart';
+import '../reading/category_learning_store.dart';
 import '../voice_service.dart';
 import 'reference_widgets.dart';
+import 'reference_integrated_card.dart';
 
 String lessonCardMeaning(BuildContext context, LessonCard card) =>
     card.dialogue != null
@@ -16,30 +18,98 @@ String lessonCardMeaning(BuildContext context, LessonCard card) =>
 class ReferenceCollection extends StatelessWidget {
   final LessonCollection collection;
   final VoiceService voice;
+  final CategoryLearningStore? integrated;
   const ReferenceCollection({
     super.key,
     required this.collection,
     required this.voice,
+    this.integrated,
   });
   @override
   Widget build(BuildContext context) => RPage(
     title: uiKey(context, 'cCollection'),
     child: ListenableBuilder(
-      listenable: collection,
+      listenable: Listenable.merge([
+        collection,
+        ?integrated,
+      ]),
       builder: (context, _) {
         final cards = collection.acquired.reversed.toList();
+        final unified = [
+          if (integrated != null)
+            for (final category in integrated!.catalog.categories)
+              for (final card in integrated!.cards(category.id))
+                if (integrated!.earned(category.id).contains(card.id)) card,
+        ];
         return ListView(
           padding: const EdgeInsets.all(20),
           children: [
             Rt(
               uiKey(
                 context,
-                cards.isEmpty ? 'cCollectionEmpty' : 'cCollectionDescription',
+                cards.isEmpty && unified.isEmpty
+                    ? 'uCollectionEmpty'
+                    : 'cCollectionDescription',
               ),
               raw: true,
               size: 14,
             ),
             const SizedBox(height: 16),
+            for (final card in unified)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: RSurface(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Ri('collection', color: R.teal, size: 20),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Rt(
+                              integratedTitle(context, card),
+                              raw: true,
+                              size: 20,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Rt(
+                        categoryName(
+                          context,
+                          integrated!.catalog.category(card.categoryId)!,
+                        ),
+                        raw: true,
+                        size: 12,
+                        color: R.muted,
+                      ),
+                      rIconButton(
+                        'audio',
+                        () => voice.say(
+                          card.sign?.ko ??
+                              card.dialogue?.lines
+                                  .map(integrated!.catalog.lineText)
+                                  .join(' ') ??
+                              card.words.first.ko,
+                        ),
+                        label: 'Listen',
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            if (cards.isNotEmpty && integrated != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Rt(
+                  uiKey(context, 'uEarlierCollection'),
+                  raw: true,
+                  size: 14,
+                  color: R.muted,
+                ),
+              ),
             for (final card in cards)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),

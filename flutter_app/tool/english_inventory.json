@@ -280,7 +280,7 @@
     "lib/learning_store.dart",
     "lib/learning_store.dart"
   ],
-  "Ganpan · Korean, around you": [
+  "Traversation · Korean, around you": [
     "lib/main.dart"
   ],
   "Korean audio uses your device voice.": [
@@ -1455,7 +1455,7 @@
   "Simpler card transitions": [
     "lib/screens/settings_panel.dart"
   ],
-  "About Ganpan": [
+  "About Traversation": [
     "lib/screens/settings_panel.dart",
     "lib/screens/sign_home.dart"
   ],
@@ -1831,7 +1831,7 @@
   "Hy-MT2 · HY-C on-device translation": [
     "lib/widgets/translation_credit.dart"
   ],
-  "Ganpan Interpreter": [
+  "Traversation Interpreter": [
     "lib/widgets/translation_credit.dart"
   ],
   "On-device translation": [

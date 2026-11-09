@@ -214,7 +214,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m073 => '无法保存。请保持应用打开并重试。';
 
   @override
-  String get m074 => 'Ganpan · 身边的韩语';
+  String get m074 => 'Traversation · 身边的韩语';
 
   @override
   String get m075 => '韩语音频使用设备语音。';
@@ -1356,7 +1356,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m444 => '更简洁的卡片切换';
 
   @override
-  String get m445 => '关于Ganpan';
+  String get m445 => '关于Traversation';
 
   @override
   String get m446 => '照片韩语学习 · v1.0\nAI生成招牌示例。\n记录保存在本设备，无账号及云同步。';
@@ -1699,7 +1699,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
-  String get m566 => 'Ganpan翻译器';
+  String get m566 => 'Traversation翻译器';
 
   @override
   String get m567 => '端侧翻译';
@@ -1905,21 +1905,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyDraft => '草案 · 正式发布前';
 
   @override
-  String get privacyIntro => '本草案说明当前Ganpan原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
+  String get privacyIntro =>
+      '本草案说明当前Traversation原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
 
   @override
   String get privacyLocalTitle => '学习记录与设置';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
+      'Traversation在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
 
   @override
   String get privacyMicTitle => '麦克风与语音识别';
 
   @override
   String get privacyMic =>
-      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Ganpan显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
+      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Traversation显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
 
   @override
   String get privacyVoiceTitle => '设备文字朗读';
@@ -2291,7 +2292,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tSavedPractice => '已存翻译与练习';
 
   @override
-  String get tSettingsHint => '按您的旅行需求设置Ganpan。';
+  String get tSettingsHint => '按您的旅行需求设置Traversation。';
 
   @override
   String get tHistory => '学习记录';
@@ -2901,6 +2902,92 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韩语';
+
+  @override
+  String uProgress(String p0) {
+    return '学习进度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 张卡片学完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的单词';
+
+  @override
+  String get uUsefulExpressions => '实用表达';
+
+  @override
+  String get uCompleteCard => '这张卡片学完了';
+
+  @override
+  String get uCompletedNext => '已学完 · 下一张';
+
+  @override
+  String get uCardCompleted => '已学完';
+
+  @override
+  String get uSaveFailed => '无法保存，进度未改变，请重试。';
+
+  @override
+  String get uCategoryTest => '类别综合测试';
+
+  @override
+  String get uPracticeTest => '再练一次综合测试';
+
+  @override
+  String get uTestUnavailable => '准备好更多已验证的选项后即可测试。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '题目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '请选择适合这个情境的表达。';
+
+  @override
+  String get uTestSummary => '测试结果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 题已答对';
+  }
+
+  @override
+  String get uRetryWrong => '重做错题';
+
+  @override
+  String get uCollectCards => '收集类别卡片';
+
+  @override
+  String get uCategoryCollected => '类别卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回类别';
+
+  @override
+  String get uNextQuestion => '继续';
+
+  @override
+  String get uTestSavedHint => '可以退出后继续测试，已学完的卡片会保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '学完一个类别并通过综合测试，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一张卡片';
+
+  @override
+  String get uNextCard => '下一张卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -4136,7 +4223,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m073 => '无法保存。请保持应用打开并重试。';
 
   @override
-  String get m074 => 'Ganpan · 身边的韩语';
+  String get m074 => 'Traversation · 身边的韩语';
 
   @override
   String get m075 => '韩语音频使用设备语音。';
@@ -5278,7 +5365,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m444 => '更简洁的卡片切换';
 
   @override
-  String get m445 => '关于Ganpan';
+  String get m445 => '关于Traversation';
 
   @override
   String get m446 => '照片韩语学习 · v1.0\nAI生成招牌示例。\n记录保存在本设备，无账号及云同步。';
@@ -5621,7 +5708,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
-  String get m566 => 'Ganpan翻译器';
+  String get m566 => 'Traversation翻译器';
 
   @override
   String get m567 => '端侧翻译';
@@ -5827,21 +5914,22 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get privacyDraft => '草案 · 正式发布前';
 
   @override
-  String get privacyIntro => '本草案说明当前Ganpan原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
+  String get privacyIntro =>
+      '本草案说明当前Traversation原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
 
   @override
   String get privacyLocalTitle => '学习记录与设置';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
+      'Traversation在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
 
   @override
   String get privacyMicTitle => '麦克风与语音识别';
 
   @override
   String get privacyMic =>
-      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Ganpan显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
+      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Traversation显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
 
   @override
   String get privacyVoiceTitle => '设备文字朗读';
@@ -6213,7 +6301,7 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get tSavedPractice => '已存翻译与练习';
 
   @override
-  String get tSettingsHint => '按您的旅行需求设置Ganpan。';
+  String get tSettingsHint => '按您的旅行需求设置Traversation。';
 
   @override
   String get tHistory => '学习记录';
@@ -6823,6 +6911,92 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韩语';
+
+  @override
+  String uProgress(String p0) {
+    return '学习进度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 张卡片学完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的单词';
+
+  @override
+  String get uUsefulExpressions => '实用表达';
+
+  @override
+  String get uCompleteCard => '这张卡片学完了';
+
+  @override
+  String get uCompletedNext => '已学完 · 下一张';
+
+  @override
+  String get uCardCompleted => '已学完';
+
+  @override
+  String get uSaveFailed => '无法保存，进度未改变，请重试。';
+
+  @override
+  String get uCategoryTest => '类别综合测试';
+
+  @override
+  String get uPracticeTest => '再练一次综合测试';
+
+  @override
+  String get uTestUnavailable => '准备好更多已验证的选项后即可测试。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '题目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '请选择适合这个情境的表达。';
+
+  @override
+  String get uTestSummary => '测试结果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 题已答对';
+  }
+
+  @override
+  String get uRetryWrong => '重做错题';
+
+  @override
+  String get uCollectCards => '收集类别卡片';
+
+  @override
+  String get uCategoryCollected => '类别卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回类别';
+
+  @override
+  String get uNextQuestion => '继续';
+
+  @override
+  String get uTestSavedHint => '可以退出后继续测试，已学完的卡片会保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '学完一个类别并通过综合测试，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一张卡片';
+
+  @override
+  String get uNextCard => '下一张卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -8058,7 +8232,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m073 => '无法保存。请保持应用打开并重试。';
 
   @override
-  String get m074 => 'Ganpan · 身边的韩语';
+  String get m074 => 'Traversation · 身边的韩语';
 
   @override
   String get m075 => '韩语音频使用设备语音。';
@@ -9200,7 +9374,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m444 => '更简洁的卡片切换';
 
   @override
-  String get m445 => '关于Ganpan';
+  String get m445 => '关于Traversation';
 
   @override
   String get m446 => '照片韩语学习 · v1.0\nAI生成招牌示例。\n记录保存在本设备，无账号及云同步。';
@@ -9543,7 +9717,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get m565 => 'Hy-MT2 · HY-C 设备内翻译';
 
   @override
-  String get m566 => 'Ganpan翻译器';
+  String get m566 => 'Traversation翻译器';
 
   @override
   String get m567 => '端侧翻译';
@@ -9749,21 +9923,22 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get privacyDraft => '草案 · 正式发布前';
 
   @override
-  String get privacyIntro => '本草案说明当前Ganpan原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
+  String get privacyIntro =>
+      '本草案说明当前Traversation原型，仍需法律审查及发布版本核实。可离线阅读，未编造运营者或联系方式。';
 
   @override
   String get privacyLocalTitle => '学习记录与设置';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
+      'Traversation在本地应用存储中保存卡片判断、复习日期、关卡答题与结果、学习活动、设置及界面语言。当前无账号或应用云同步。设备备份、浏览器存储及共用设备访问受平台设置影响；此存储并非保险库。';
 
   @override
   String get privacyMicTitle => '麦克风与语音识别';
 
   @override
   String get privacyMic =>
-      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Ganpan显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
+      '启动语音输入时使用麦克风。设备或浏览器语音服务可能按其设置将音频发送至远程服务器，并需要网络。Traversation显示识别文本，未实现录音文件保存。可在系统或浏览器撤销权限；文字对比不等于发音准确率。';
 
   @override
   String get privacyVoiceTitle => '设备文字朗读';
@@ -10135,7 +10310,7 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get tSavedPractice => '已存翻译与练习';
 
   @override
-  String get tSettingsHint => '按您的旅行需求设置Ganpan。';
+  String get tSettingsHint => '按您的旅行需求设置Traversation。';
 
   @override
   String get tHistory => '学习记录';
@@ -10745,6 +10920,92 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get qTranslationPair => '韩语 ↔ 英语 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韩语';
+
+  @override
+  String uProgress(String p0) {
+    return '学习进度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 张卡片学完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的单词';
+
+  @override
+  String get uUsefulExpressions => '实用表达';
+
+  @override
+  String get uCompleteCard => '这张卡片学完了';
+
+  @override
+  String get uCompletedNext => '已学完 · 下一张';
+
+  @override
+  String get uCardCompleted => '已学完';
+
+  @override
+  String get uSaveFailed => '无法保存，进度未改变，请重试。';
+
+  @override
+  String get uCategoryTest => '类别综合测试';
+
+  @override
+  String get uPracticeTest => '再练一次综合测试';
+
+  @override
+  String get uTestUnavailable => '准备好更多已验证的选项后即可测试。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '题目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '请选择适合这个情境的表达。';
+
+  @override
+  String get uTestSummary => '测试结果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 题已答对';
+  }
+
+  @override
+  String get uRetryWrong => '重做错题';
+
+  @override
+  String get uCollectCards => '收集类别卡片';
+
+  @override
+  String get uCategoryCollected => '类别卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回类别';
+
+  @override
+  String get uNextQuestion => '继续';
+
+  @override
+  String get uTestSavedHint => '可以退出后继续测试，已学完的卡片会保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '学完一个类别并通过综合测试，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一张卡片';
+
+  @override
+  String get uNextCard => '下一张卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -11980,7 +12241,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m073 => '無法儲存。請保持應用開啟並重試。';
 
   @override
-  String get m074 => 'Ganpan · 身邊的韓語';
+  String get m074 => 'Traversation · 身邊的韓語';
 
   @override
   String get m075 => '韓語音訊使用裝置語音。';
@@ -13122,7 +13383,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m444 => '更簡潔的卡片切換';
 
   @override
-  String get m445 => '關於Ganpan';
+  String get m445 => '關於Traversation';
 
   @override
   String get m446 => '照片韓語學習 · v1.0\nAI生成招牌示例。\n記錄儲存在本裝置，無賬號及雲同步。';
@@ -13465,7 +13726,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get m565 => 'Hy-MT2 · HY-C 裝置內翻譯';
 
   @override
-  String get m566 => 'Ganpan翻譯器';
+  String get m566 => 'Traversation翻譯器';
 
   @override
   String get m567 => '端側翻譯';
@@ -13671,21 +13932,22 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get privacyDraft => '草案 · 正式釋出前';
 
   @override
-  String get privacyIntro => '本草案說明當前Ganpan原型，仍需法律審查及釋出版本核實。可離線閱讀，未編造運營者或聯絡方式。';
+  String get privacyIntro =>
+      '本草案說明當前Traversation原型，仍需法律審查及釋出版本核實。可離線閱讀，未編造運營者或聯絡方式。';
 
   @override
   String get privacyLocalTitle => '學習記錄與設定';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地應用儲存中儲存卡片判斷、複習日期、關卡答題與結果、學習活動、設定及介面語言。當前無賬號或應用雲同步。裝置備份、瀏覽器儲存及共用裝置訪問受平臺設定影響；此儲存並非保險庫。';
+      'Traversation在本地應用儲存中儲存卡片判斷、複習日期、關卡答題與結果、學習活動、設定及介面語言。當前無賬號或應用雲同步。裝置備份、瀏覽器儲存及共用裝置訪問受平臺設定影響；此儲存並非保險庫。';
 
   @override
   String get privacyMicTitle => '麥克風與語音識別';
 
   @override
   String get privacyMic =>
-      '啟動語音輸入時使用麥克風。裝置或瀏覽器語音服務可能按其設定將音訊傳送至遠端伺服器，並需要網路。Ganpan顯示識別文字，未實現錄音檔案儲存。可在系統或瀏覽器撤銷許可權；文字對比不等於發音準確率。';
+      '啟動語音輸入時使用麥克風。裝置或瀏覽器語音服務可能按其設定將音訊傳送至遠端伺服器，並需要網路。Traversation顯示識別文字，未實現錄音檔案儲存。可在系統或瀏覽器撤銷許可權；文字對比不等於發音準確率。';
 
   @override
   String get privacyVoiceTitle => '裝置文字朗讀';
@@ -14057,7 +14319,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get tSavedPractice => '已存翻譯與練習';
 
   @override
-  String get tSettingsHint => '按您的旅行需求設定Ganpan。';
+  String get tSettingsHint => '按您的旅行需求設定Traversation。';
 
   @override
   String get tHistory => '學習記錄';
@@ -14667,6 +14929,92 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韓語';
+
+  @override
+  String uProgress(String p0) {
+    return '學習進度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 張卡片學完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的單詞';
+
+  @override
+  String get uUsefulExpressions => '實用表達';
+
+  @override
+  String get uCompleteCard => '這張卡片學完了';
+
+  @override
+  String get uCompletedNext => '已學完 · 下一張';
+
+  @override
+  String get uCardCompleted => '已學完';
+
+  @override
+  String get uSaveFailed => '無法儲存，進度未改變，請再試。';
+
+  @override
+  String get uCategoryTest => '類別綜合測驗';
+
+  @override
+  String get uPracticeTest => '再練一次綜合測驗';
+
+  @override
+  String get uTestUnavailable => '準備好更多已驗證的選項後即可測驗。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '題目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '請選擇適合這個情境的表達。';
+
+  @override
+  String get uTestSummary => '測驗結果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 題已答對';
+  }
+
+  @override
+  String get uRetryWrong => '重做錯題';
+
+  @override
+  String get uCollectCards => '收集類別卡片';
+
+  @override
+  String get uCategoryCollected => '類別卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回類別';
+
+  @override
+  String get uNextQuestion => '繼續';
+
+  @override
+  String get uTestSavedHint => '可以離開後繼續測驗，已學完的卡片會保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '學完一個類別並通過綜合測驗，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一張卡片';
+
+  @override
+  String get uNextCard => '下一張卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -15904,7 +16252,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m073 => '無法保存。請保持應用打開並重試。';
 
   @override
-  String get m074 => 'Ganpan · 身邊的韓語';
+  String get m074 => 'Traversation · 身邊的韓語';
 
   @override
   String get m075 => '韓語音頻使用設備語音。';
@@ -17046,7 +17394,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m444 => '更簡潔的卡片切換';
 
   @override
-  String get m445 => '關於Ganpan';
+  String get m445 => '關於Traversation';
 
   @override
   String get m446 => '照片韓語學習 · v1.0\nAI生成招牌示例。\n記錄保存在本設備，無賬號及雲同步。';
@@ -17389,7 +17737,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m565 => 'Hy-MT2 · HY-C 設備內翻譯';
 
   @override
-  String get m566 => 'Ganpan翻譯器';
+  String get m566 => 'Traversation翻譯器';
 
   @override
   String get m567 => '端側翻譯';
@@ -17595,21 +17943,22 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get privacyDraft => '草案 · 正式發佈前';
 
   @override
-  String get privacyIntro => '本草案説明當前Ganpan原型，仍需法律審查及發佈版本核實。可離線閲讀，未編造運營者或聯繫方式。';
+  String get privacyIntro =>
+      '本草案説明當前Traversation原型，仍需法律審查及發佈版本核實。可離線閲讀，未編造運營者或聯繫方式。';
 
   @override
   String get privacyLocalTitle => '學習記錄與設置';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地應用存儲中保存卡片判斷、複習日期、關卡答題與結果、學習活動、設置及界面語言。當前無賬號或應用雲同步。設備備份、瀏覽器存儲及共用設備訪問受平台設置影響；此存儲並非保險庫。';
+      'Traversation在本地應用存儲中保存卡片判斷、複習日期、關卡答題與結果、學習活動、設置及界面語言。當前無賬號或應用雲同步。設備備份、瀏覽器存儲及共用設備訪問受平台設置影響；此存儲並非保險庫。';
 
   @override
   String get privacyMicTitle => '麥克風與語音識別';
 
   @override
   String get privacyMic =>
-      '啓動語音輸入時使用麥克風。設備或瀏覽器語音服務可能按其設置將音頻發送至遠程服務器，並需要網絡。Ganpan顯示識別文本，未實現錄音文件保存。可在系統或瀏覽器撤銷權限；文字對比不等於發音準確率。';
+      '啓動語音輸入時使用麥克風。設備或瀏覽器語音服務可能按其設置將音頻發送至遠程服務器，並需要網絡。Traversation顯示識別文本，未實現錄音文件保存。可在系統或瀏覽器撤銷權限；文字對比不等於發音準確率。';
 
   @override
   String get privacyVoiceTitle => '設備文字朗讀';
@@ -17981,7 +18330,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get tSavedPractice => '已存翻譯與練習';
 
   @override
-  String get tSettingsHint => '按您的旅行需求設置Ganpan。';
+  String get tSettingsHint => '按您的旅行需求設置Traversation。';
 
   @override
   String get tHistory => '學習記錄';
@@ -18591,6 +18940,92 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韓語';
+
+  @override
+  String uProgress(String p0) {
+    return '學習進度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 張卡片學完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的單詞';
+
+  @override
+  String get uUsefulExpressions => '實用表達';
+
+  @override
+  String get uCompleteCard => '這張卡片學完了';
+
+  @override
+  String get uCompletedNext => '已學完 · 下一張';
+
+  @override
+  String get uCardCompleted => '已學完';
+
+  @override
+  String get uSaveFailed => '無法儲存，進度未改變，請再試。';
+
+  @override
+  String get uCategoryTest => '類別綜合測驗';
+
+  @override
+  String get uPracticeTest => '再練一次綜合測驗';
+
+  @override
+  String get uTestUnavailable => '準備好更多已驗證的選項後即可測驗。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '題目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '請選擇適合這個情境的表達。';
+
+  @override
+  String get uTestSummary => '測驗結果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 題已答對';
+  }
+
+  @override
+  String get uRetryWrong => '重做錯題';
+
+  @override
+  String get uCollectCards => '收集類別卡片';
+
+  @override
+  String get uCategoryCollected => '類別卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回類別';
+
+  @override
+  String get uNextQuestion => '繼續';
+
+  @override
+  String get uTestSavedHint => '可以離開後繼續測驗，已學完的卡片會保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '學完一個類別並通過綜合測驗，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一張卡片';
+
+  @override
+  String get uNextCard => '下一張卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -19826,7 +20261,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m073 => '無法儲存。請保持應用開啟並重試。';
 
   @override
-  String get m074 => 'Ganpan · 身邊的韓語';
+  String get m074 => 'Traversation · 身邊的韓語';
 
   @override
   String get m075 => '韓語音訊使用裝置語音。';
@@ -20968,7 +21403,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m444 => '更簡潔的卡片切換';
 
   @override
-  String get m445 => '關於Ganpan';
+  String get m445 => '關於Traversation';
 
   @override
   String get m446 => '照片韓語學習 · v1.0\nAI生成招牌示例。\n記錄儲存在本裝置，無賬號及雲同步。';
@@ -21311,7 +21746,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get m565 => 'Hy-MT2 · HY-C 裝置內翻譯';
 
   @override
-  String get m566 => 'Ganpan翻譯器';
+  String get m566 => 'Traversation翻譯器';
 
   @override
   String get m567 => '端側翻譯';
@@ -21517,21 +21952,22 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get privacyDraft => '草案 · 正式釋出前';
 
   @override
-  String get privacyIntro => '本草案說明當前Ganpan原型，仍需法律審查及釋出版本核實。可離線閱讀，未編造運營者或聯絡方式。';
+  String get privacyIntro =>
+      '本草案說明當前Traversation原型，仍需法律審查及釋出版本核實。可離線閱讀，未編造運營者或聯絡方式。';
 
   @override
   String get privacyLocalTitle => '學習記錄與設定';
 
   @override
   String get privacyLocal =>
-      'Ganpan在本地應用儲存中儲存卡片判斷、複習日期、關卡答題與結果、學習活動、設定及介面語言。當前無賬號或應用雲同步。裝置備份、瀏覽器儲存及共用裝置訪問受平臺設定影響；此儲存並非保險庫。';
+      'Traversation在本地應用儲存中儲存卡片判斷、複習日期、關卡答題與結果、學習活動、設定及介面語言。當前無賬號或應用雲同步。裝置備份、瀏覽器儲存及共用裝置訪問受平臺設定影響；此儲存並非保險庫。';
 
   @override
   String get privacyMicTitle => '麥克風與語音識別';
 
   @override
   String get privacyMic =>
-      '啟動語音輸入時使用麥克風。裝置或瀏覽器語音服務可能按其設定將音訊傳送至遠端伺服器，並需要網路。Ganpan顯示識別文字，未實現錄音檔案儲存。可在系統或瀏覽器撤銷許可權；文字對比不等於發音準確率。';
+      '啟動語音輸入時使用麥克風。裝置或瀏覽器語音服務可能按其設定將音訊傳送至遠端伺服器，並需要網路。Traversation顯示識別文字，未實現錄音檔案儲存。可在系統或瀏覽器撤銷許可權；文字對比不等於發音準確率。';
 
   @override
   String get privacyVoiceTitle => '裝置文字朗讀';
@@ -21903,7 +22339,7 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get tSavedPractice => '已存翻譯與練習';
 
   @override
-  String get tSettingsHint => '按您的旅行需求設定Ganpan。';
+  String get tSettingsHint => '按您的旅行需求設定Traversation。';
 
   @override
   String get tHistory => '學習記錄';
@@ -22513,6 +22949,92 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get qTranslationPair => '韓語 ↔ 英語 · Hy-MT2 1.8B Q4_K_M';
+
+  @override
+  String get uAppTitle => 'Traversation · 旅途中的韓語';
+
+  @override
+  String uProgress(String p0) {
+    return '學習進度 $p0%';
+  }
+
+  @override
+  String uCompletedCount(String p0, String p1) {
+    return '$p0 / $p1 張卡片學完';
+  }
+
+  @override
+  String get uRelatedWords => '情境中的單詞';
+
+  @override
+  String get uUsefulExpressions => '實用表達';
+
+  @override
+  String get uCompleteCard => '這張卡片學完了';
+
+  @override
+  String get uCompletedNext => '已學完 · 下一張';
+
+  @override
+  String get uCardCompleted => '已學完';
+
+  @override
+  String get uSaveFailed => '無法儲存，進度未改變，請再試。';
+
+  @override
+  String get uCategoryTest => '類別綜合測驗';
+
+  @override
+  String get uPracticeTest => '再練一次綜合測驗';
+
+  @override
+  String get uTestUnavailable => '準備好更多已驗證的選項後即可測驗。';
+
+  @override
+  String uTestPosition(String p0, String p1) {
+    return '題目 $p0 / $p1';
+  }
+
+  @override
+  String get uSituationExpression => '請選擇適合這個情境的表達。';
+
+  @override
+  String get uTestSummary => '測驗結果';
+
+  @override
+  String uConfirmed(String p0, String p1) {
+    return '$p0 / $p1 題已答對';
+  }
+
+  @override
+  String get uRetryWrong => '重做錯題';
+
+  @override
+  String get uCollectCards => '收集類別卡片';
+
+  @override
+  String get uCategoryCollected => '類別卡片已收集！';
+
+  @override
+  String get uBackCategories => '返回類別';
+
+  @override
+  String get uNextQuestion => '繼續';
+
+  @override
+  String get uTestSavedHint => '可以離開後繼續測驗，已學完的卡片會保留。';
+
+  @override
+  String get uEarlierCollection => '以前收集的卡片';
+
+  @override
+  String get uCollectionEmpty => '學完一個類別並通過綜合測驗，即可收集卡片。';
+
+  @override
+  String get uPreviousCard => '上一張卡片';
+
+  @override
+  String get uNextCard => '下一張卡片';
 
   @override
   String get content_coffee_meaning => '咖啡';

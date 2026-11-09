@@ -1,4 +1,5 @@
 import 'package:ganpan/travel/travel_store.dart';
+import 'package:ganpan/widgets/sign_photo.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/reference/reference_widgets.dart';
 import 'package:ganpan/reference/reference_tools.dart';
@@ -15,6 +16,7 @@ import 'package:ganpan/main.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/reading/reading_position.dart';
+import 'package:ganpan/reading/category_learning_store.dart';
 
 import 'support/travel_navigation.dart';
 
@@ -169,8 +171,6 @@ void main() {
       expect(store.prefs.get(ReadingPositionStore.key), isNull);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       await chooseLearningCategory(t, 'cafe');
-      await tap(t, find.byKey(const ValueKey('lesson-step-2')));
-      await tap(t, find.byKey(const ValueKey('conversation-dialogues')));
       await t.drag(
         find
             .descendant(
@@ -182,10 +182,11 @@ void main() {
       );
       await t.pumpAndSettle();
       final saved =
-          jsonDecode(store.prefs.getString(ReadingPositionStore.key)!) as Map;
-      expect(saved['categoryId'], 'cafe');
-      expect(saved['step'], 2);
-      final offset = (saved['offset'] as num).toDouble();
+          jsonDecode(store.prefs.getString(CategoryLearningStore.key)!) as Map;
+      expect(saved['lastCategory'], 'cafe');
+      final categoryState = (saved['categories'] as Map)['cafe'] as Map;
+      expect(categoryState['completed'], isEmpty);
+      final offset = (categoryState['offset'] as num).toDouble();
       expect(offset, greaterThan(0));
       await t.pumpWidget(const SizedBox());
       await t.pumpAndSettle();
@@ -195,8 +196,6 @@ void main() {
       await tap(t, find.byKey(const ValueKey('home-continue')));
       final page = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
       expect(page.category.id, 'cafe');
-      expect(page.initialStep, 2);
-      expect(page.initialOffset, offset);
       final body = t.widget<SingleChildScrollView>(
         find
             .descendant(
@@ -206,14 +205,7 @@ void main() {
             .first,
       );
       expect(body.controller!.offset, closeTo(offset, .1));
-      expect(
-        t
-            .getSemantics(find.byKey(const ValueKey('lesson-step-2')))
-            .flagsCollection
-            .isSelected
-            .toBoolOrNull(),
-        isTrue,
-      );
+      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
       expect(store.prefs.getString(LearningStore.key), original);
     },
   );
@@ -237,14 +229,7 @@ void main() {
             .first,
       );
       expect(body.controller!.offset, 0);
-      expect(
-        t
-            .getSemantics(find.byKey(const ValueKey('lesson-step-0')))
-            .flagsCollection
-            .isSelected
-            .toBoolOrNull(),
-        isTrue,
-      );
+      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
     },
   );
   testWidgets(
@@ -294,11 +279,9 @@ void main() {
       expect(identical(lesson, t.state(find.byType(ReferenceLesson))), isTrue);
       expect(
         t
-            .getSemantics(find.byKey(const ValueKey('lesson-step-0')))
-            .flagsCollection
-            .isSelected
-            .toBoolOrNull(),
-        isTrue,
+            .widgetList<SignPhoto>(find.byType(SignPhoto))
+            .any((photo) => photo.card.id == 'sign:takeaway'),
+        true,
       );
       expect(store.prefs.getString(LearningStore.key), before);
     },

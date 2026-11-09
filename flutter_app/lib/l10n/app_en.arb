@@ -340,9 +340,9 @@
     "description": "Could not save. Keep the app open and try again.",
     "placeholders": {}
   },
-  "m074": "Ganpan · Korean, around you",
+  "m074": "Traversation · Korean, around you",
   "@m074": {
-    "description": "Ganpan · Korean, around you",
+    "description": "Traversation · Korean, around you",
     "placeholders": {}
   },
   "m075": "Korean audio uses your device voice.",
@@ -2331,9 +2331,9 @@
     "description": "Simpler card transitions",
     "placeholders": {}
   },
-  "m445": "About Ganpan",
+  "m445": "About Traversation",
   "@m445": {
-    "description": "About Ganpan",
+    "description": "About Traversation",
     "placeholders": {}
   },
   "m446": "Photo-based Korean learning · v1.0\nAI-generated sign examples.\nRecords stay on this device. No account or cloud sync.",
@@ -2920,9 +2920,9 @@
     "description": "Hy-MT2 · HY-C on-device translation",
     "placeholders": {}
   },
-  "m566": "Ganpan Interpreter",
+  "m566": "Traversation Interpreter",
   "@m566": {
-    "description": "Ganpan Interpreter",
+    "description": "Traversation Interpreter",
     "placeholders": {}
   },
   "m567": "On-device translation",
@@ -3308,9 +3308,9 @@
     "description": "Draft · Before public release",
     "placeholders": {}
   },
-  "privacyIntro": "This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.",
+  "privacyIntro": "This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.",
   "@privacyIntro": {
-    "description": "This draft describes the current Ganpan prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.",
+    "description": "This draft describes the current Traversation prototype. Legal review and release-specific verification are still required. It is available offline. No operator or contact details have been invented.",
     "placeholders": {}
   },
   "privacyLocalTitle": "Learning records and settings",
@@ -3318,9 +3318,9 @@
     "description": "Learning records and settings",
     "placeholders": {}
   },
-  "privacyLocal": "Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.",
+  "privacyLocal": "Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.",
   "@privacyLocal": {
-    "description": "Ganpan stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.",
+    "description": "Traversation stores card judgments, review dates, stage answers and results, learning events, preferences and UI language in local app storage (SharedPreferences). The current app has no account or app-managed cloud sync. Device backup, browser storage and shared-device access follow platform settings; this storage is not a secure vault.",
     "placeholders": {}
   },
   "privacyMicTitle": "Microphone and speech recognition",
@@ -3328,9 +3328,9 @@
     "description": "Microphone and speech recognition",
     "placeholders": {}
   },
-  "privacyMic": "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.",
+  "privacyMic": "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.",
   "@privacyMic": {
-    "description": "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Ganpan displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.",
+    "description": "The microphone is used when you start voice input. Recognition uses the device or browser speech provider, which may send audio to remote servers depending on provider settings and may require internet. Traversation displays the transcript and does not implement recording audio files. Permission can be revoked in system or browser settings. Recognition comparison checks text, not pronunciation accuracy.",
     "placeholders": {}
   },
   "privacyVoiceTitle": "Device text-to-speech",
@@ -3368,9 +3368,9 @@
     "description": "Deletion and recovery copies",
     "placeholders": {}
   },
-  "privacyDelete": "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.",
+  "privacyDelete": "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.",
   "@privacyDelete": {
-    "description": "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Ganpan data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.",
+    "description": "Reset learning data clears active card records, sessions and quizzes while retaining preferences, stages, saved travel expressions and a recovery copy. Reset stages clears stage attempts/completion and keeps card records, preferences and a recovery copy. These resets are not full erasure. For all local Traversation data, including saved expressions and backups, clear the app’s storage in OS settings or this site’s browser data. Platform backups and downloaded models may need separate management.",
     "placeholders": {}
   },
   "privacyExternalTitle": "External services and internet",
@@ -3946,9 +3946,9 @@
     "description": "Saved translations & practice",
     "placeholders": {}
   },
-  "tSettingsHint": "Make Ganpan feel right for your trip.",
+  "tSettingsHint": "Make Traversation feel right for your trip.",
   "@tSettingsHint": {
-    "description": "Make Ganpan feel right for your trip.",
+    "description": "Make Traversation feel right for your trip.",
     "placeholders": {}
   },
   "tHistory": "Learning history",
@@ -5013,6 +5013,161 @@
   "qTranslationPair": "Korean ↔ English · Hy-MT2 1.8B Q4_K_M",
   "@qTranslationPair": {
     "description": "Korean ↔ English · Hy-MT2 1.8B Q4_K_M",
+    "placeholders": {}
+  },
+  "uAppTitle": "Traversation · Korean, around you",
+  "@uAppTitle": {
+    "description": "Traversation · Korean, around you",
+    "placeholders": {}
+  },
+  "uProgress": "Learning progress {p0}%",
+  "@uProgress": {
+    "description": "Learning progress {p0}%",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "uCompletedCount": "{p0} / {p1} cards completed",
+  "@uCompletedCount": {
+    "description": "{p0} / {p1} cards completed",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "uRelatedWords": "Words in this situation",
+  "@uRelatedWords": {
+    "description": "Words in this situation",
+    "placeholders": {}
+  },
+  "uUsefulExpressions": "Useful expressions",
+  "@uUsefulExpressions": {
+    "description": "Useful expressions",
+    "placeholders": {}
+  },
+  "uCompleteCard": "I finished this card",
+  "@uCompleteCard": {
+    "description": "I finished this card",
+    "placeholders": {}
+  },
+  "uCompletedNext": "Completed · next card",
+  "@uCompletedNext": {
+    "description": "Completed · next card",
+    "placeholders": {}
+  },
+  "uCardCompleted": "Study completed",
+  "@uCardCompleted": {
+    "description": "Study completed",
+    "placeholders": {}
+  },
+  "uSaveFailed": "Could not save. Your progress is unchanged. Please retry.",
+  "@uSaveFailed": {
+    "description": "Could not save. Your progress is unchanged. Please retry.",
+    "placeholders": {}
+  },
+  "uCategoryTest": "Category test",
+  "@uCategoryTest": {
+    "description": "Category test",
+    "placeholders": {}
+  },
+  "uPracticeTest": "Practice the test again",
+  "@uPracticeTest": {
+    "description": "Practice the test again",
+    "placeholders": {}
+  },
+  "uTestUnavailable": "This test needs more verified answer choices.",
+  "@uTestUnavailable": {
+    "description": "This test needs more verified answer choices.",
+    "placeholders": {}
+  },
+  "uTestPosition": "Question {p0} / {p1}",
+  "@uTestPosition": {
+    "description": "Question {p0} / {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "uSituationExpression": "Choose an expression for this situation.",
+  "@uSituationExpression": {
+    "description": "Choose an expression for this situation.",
+    "placeholders": {}
+  },
+  "uTestSummary": "Test results",
+  "@uTestSummary": {
+    "description": "Test results",
+    "placeholders": {}
+  },
+  "uConfirmed": "{p0} / {p1} answers confirmed",
+  "@uConfirmed": {
+    "description": "{p0} / {p1} answers confirmed",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "uRetryWrong": "Retry missed questions",
+  "@uRetryWrong": {
+    "description": "Retry missed questions",
+    "placeholders": {}
+  },
+  "uCollectCards": "Collect category cards",
+  "@uCollectCards": {
+    "description": "Collect category cards",
+    "placeholders": {}
+  },
+  "uCategoryCollected": "Category cards collected!",
+  "@uCategoryCollected": {
+    "description": "Category cards collected!",
+    "placeholders": {}
+  },
+  "uBackCategories": "Back to categories",
+  "@uBackCategories": {
+    "description": "Back to categories",
+    "placeholders": {}
+  },
+  "uNextQuestion": "Continue",
+  "@uNextQuestion": {
+    "description": "Continue",
+    "placeholders": {}
+  },
+  "uTestSavedHint": "You can leave and resume this test. Studied cards stay completed.",
+  "@uTestSavedHint": {
+    "description": "You can leave and resume this test. Studied cards stay completed.",
+    "placeholders": {}
+  },
+  "uEarlierCollection": "Earlier collected cards",
+  "@uEarlierCollection": {
+    "description": "Earlier collected cards",
+    "placeholders": {}
+  },
+  "uCollectionEmpty": "Finish studying a category and pass its test to collect cards.",
+  "@uCollectionEmpty": {
+    "description": "Finish studying a category and pass its test to collect cards.",
+    "placeholders": {}
+  },
+  "uPreviousCard": "Previous card",
+  "@uPreviousCard": {
+    "description": "Previous card",
+    "placeholders": {}
+  },
+  "uNextCard": "Next card",
+  "@uNextCard": {
+    "description": "Next card",
     "placeholders": {}
   },
   "content_coffee_meaning": "Coffee",
