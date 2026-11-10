@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 51,
+  "needsGenerationCards": 46,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 50,
-  "aiGeneratedCards": 37,
-  "uniqueAiGeneratedImages": 30
+  "uniqueImagesToGenerate": 45,
+  "aiGeneratedCards": 42,
+  "uniqueAiGeneratedImages": 35
  },
  "cards": [
   {
@@ -1817,14 +1817,41 @@
    "korean": "교환",
    "meaning": "Exchange",
    "currentArt": "assets/signs/expanded/exchange.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:exchange",
     "assetPath": "assets/photos/sign-exchange.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "교환",
     "sceneHint": "clothing store Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean clothing-store customer service counter, folded shirt, hanger rail and a compact physical exchange notice. Medium interior documentary view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:exchange"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-exchange.png",
+    "sha256": "7fa15bb98182034b9e653eefb0580bc6e51a240e29f4596e40bd981b7ec3855f"
+   },
+   "photo": {
+    "key": "sign:exchange",
+    "asset": "assets/photos/sign-exchange.jpg",
+    "title": "교환",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1835,14 +1862,41 @@
    "korean": "환불",
    "meaning": "Refund",
    "currentArt": "assets/signs/expanded/refund.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:refund",
     "assetPath": "assets/photos/sign-refund.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "환불",
     "sceneHint": "tax refund kiosk Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "South Korean department-store refund service desk with purchase bag, receipt and card terminal, real physical refund label. Customer-side view, simple practical lighting.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:refund"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-refund.png",
+    "sha256": "3a7b6d0513a60c9e8f4f1646b3aaff89b17d33a18bea0894eeedbb7ab83bd009"
+   },
+   "photo": {
+    "key": "sign:refund",
+    "asset": "assets/photos/sign-refund.jpg",
+    "title": "환불",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1853,14 +1907,41 @@
    "korean": "면세",
    "meaning": "Tax-free",
    "currentArt": "assets/signs/expanded/tax-free.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:tax-free",
     "assetPath": "assets/photos/sign-tax-free.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "면세",
     "sceneHint": "tax free shop Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean airport duty-free shop entrance with glass display fixtures, luggage aisle and a clear generic tax-free header sign, no luxury brands. Real indoor travel environment.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:tax-free"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-tax-free.png",
+    "sha256": "e6a9181d9f42c9360abd60be82a30758d20b8f121d557b96ea9731a05c882793"
+   },
+   "photo": {
+    "key": "sign:tax-free",
+    "asset": "assets/photos/sign-tax-free.jpg",
+    "title": "면세",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1871,14 +1952,41 @@
    "korean": "카드 결제",
    "meaning": "Card payment",
    "currentArt": "assets/signs/expanded/card-payment.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:card-payment",
     "assetPath": "assets/photos/sign-card-payment.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "카드 결제",
     "sceneHint": "card payment terminal Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Close oblique view of Korean shop checkout, customer hand placing a plain card on contactless terminal beside a clear physical payment notice. Counter and merchandise context visible.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:card-payment"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-card-payment.png",
+    "sha256": "f5ca06906fae90711e8c5668c0fbd2346742425a6033d5f8fcc1cd40432251e6"
+   },
+   "photo": {
+    "key": "sign:card-payment",
+    "asset": "assets/photos/sign-card-payment.jpg",
+    "title": "카드 결제",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1889,7 +1997,7 @@
    "korean": "계산해 주세요.",
    "meaning": "Paying in a shop",
    "dialogue": "계산해 주세요. / 카드로 결제하시겠어요? / 카드로 결제할게요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:card-payment",
    "generation": {
     "manifestKey": "dialogue/dialogue:shopping",
@@ -1897,7 +2005,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "계산해 주세요.",
     "sceneHint": "Paying in a shop",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler paying at a Korean everyday goods shop, small basket, cashier and card reader. Foreground real phone shows exact request, ordinary transaction, no logos.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/dialogue/dialogue:shopping"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-shopping.png",
+    "sha256": "425683ac9158126077714114ad7b1d69acdc9c2bad228a34afa7b101b8a92885"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:shopping",
+    "asset": "assets/photos/dialogue-dialogue-shopping.jpg",
+    "title": "계산해 주세요.",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
