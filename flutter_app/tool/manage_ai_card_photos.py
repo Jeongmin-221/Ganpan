@@ -142,6 +142,13 @@ def ingest(records):
             destination.write(encoded.getvalue())
         item = dict(record)
         item.pop('source')
+        for attempt_index, attempt in enumerate(item.get('rejectedAttempts', []), 1):
+            rejected = original.with_stem(original.stem + f'-rejected-{attempt_index}')
+            if rejected.exists():
+                raise FileExistsError(rejected)
+            shutil.copy2(attempt.pop('source'), rejected)
+            attempt['original'] = rejected.relative_to(ROOT).as_posix()
+            attempt['sha256'] = digest(rejected)
         item.update({
             'assetPath': target['assetPath'], 'exactKoreanText': target['exactKoreanText'],
             'original': original.relative_to(ROOT).as_posix(),

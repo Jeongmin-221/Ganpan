@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 57,
+  "needsGenerationCards": 51,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 55,
-  "aiGeneratedCards": 31,
-  "uniqueAiGeneratedImages": 25
+  "uniqueImagesToGenerate": 50,
+  "aiGeneratedCards": 37,
+  "uniqueAiGeneratedImages": 30
  },
  "cards": [
   {
@@ -1408,14 +1408,41 @@
    "contentId": "travel:airport",
    "korean": "공항에 가고 싶어요",
    "meaning": "I would like to go to the airport",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/travel:airport",
     "assetPath": "assets/photos/expression-travel-airport.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "공항에 가고 싶어요",
     "sceneHint": "I would like to go to the airport",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "City airport-bus stop: traveler with luggage asks driver about going to airport; no airport buildings in background.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "transport/expression/travel:airport"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-travel-airport.png",
+    "sha256": "3121664e69ccd2dfc2c14cf006636109873c2b0a9470bb08d90af699c657a891"
+   },
+   "photo": {
+    "key": "expression/travel:airport",
+    "asset": "assets/photos/expression-travel-airport.jpg",
+    "title": "공항에 가고 싶어요",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1447,7 +1474,7 @@
    "korean": "교통카드를 충전하고 싶어요.",
    "meaning": "Topping up a transport card",
    "dialogue": "교통카드를 충전하고 싶어요. / 얼마를 충전하시겠어요? / 만 원 충전해 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:card-top-up",
    "generation": {
     "manifestKey": "dialogue/dialogue:transport-top-up",
@@ -1455,7 +1482,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "교통카드를 충전하고 싶어요.",
     "sceneHint": "Topping up a transport card",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean subway service counter with transit card and won notes exchanged with attendant. Foreground real phone displays exact Korean reload request, metro ticket machines behind.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "transport/dialogue/dialogue:transport-top-up"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-transport-top-up.png",
+    "sha256": "cb4357255489dc92685419c1f21f13e2b6c1f4c5b92df7dd2abed92a47087454"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:transport-top-up",
+    "asset": "assets/photos/dialogue-dialogue-transport-top-up.jpg",
+    "title": "교통카드를 충전하고 싶어요.",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1580,14 +1634,42 @@
    "korean": "편의점",
    "meaning": "Convenience store",
    "currentArt": "assets/signs/sign-3.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:store",
     "assetPath": "assets/photos/sign-store.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "편의점",
     "sceneHint": "convenience store Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Ordinary independent Korean convenience-store corner storefront with glass entry, stocked shelves, simple generic shop sign; no franchise logos. Wide eye-level daylight street scene.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:store",
+     "directions/sign/sign:store"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-store.png",
+    "sha256": "5ac17ecb773a299fc058835760cb25d41f53351a0a962632d92acafad58d4250"
+   },
+   "photo": {
+    "key": "sign:store",
+    "asset": "assets/photos/sign-store.jpg",
+    "title": "편의점",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1645,14 +1727,41 @@
    "korean": "할인",
    "meaning": "Discount",
    "currentArt": "assets/signs/expanded/discount.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:discount",
     "assetPath": "assets/photos/sign-discount.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "할인",
     "sceneHint": "sale sign Korea shop",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean local clothing-store window with real discount poster, a rack of everyday jackets behind glass, worn frame and natural reflections, oblique medium view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:discount"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-discount.png",
+    "sha256": "ee213c6e081325b517d6e88c438b07496fad09ba51d74ff8101ea8c76c17317b"
+   },
+   "photo": {
+    "key": "sign:discount",
+    "asset": "assets/photos/sign-discount.jpg",
+    "title": "할인",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1663,14 +1772,41 @@
    "korean": "계산대",
    "meaning": "Checkout counter",
    "currentArt": "assets/signs/expanded/cashier.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:cashier",
     "assetPath": "assets/photos/sign-cashier.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "계산대",
     "sceneHint": "cashier counter Korea store",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean grocery cashier counter with barcode scanner, conveyor edge and shopping basket; practical overhead cashier sign. Natural fluorescent interior, no readable product labels.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:cashier"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-cashier.png",
+    "sha256": "d4d95db6d2685588546c2e5a2e6f7464ad577e1916148f6598da1bb89c69aea5"
+   },
+   "photo": {
+    "key": "sign:cashier",
+    "asset": "assets/photos/sign-cashier.jpg",
+    "title": "계산대",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2128,14 +2264,42 @@
    "korean": "편의점",
    "meaning": "Convenience store",
    "currentArt": "assets/signs/sign-3.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:store",
     "assetPath": "assets/photos/sign-store.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "편의점",
     "sceneHint": "convenience store Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Ordinary independent Korean convenience-store corner storefront with glass entry, stocked shelves, simple generic shop sign; no franchise logos. Wide eye-level daylight street scene.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:store",
+     "directions/sign/sign:store"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-store.png",
+    "sha256": "5ac17ecb773a299fc058835760cb25d41f53351a0a962632d92acafad58d4250"
+   },
+   "photo": {
+    "key": "sign:store",
+    "asset": "assets/photos/sign-store.jpg",
+    "title": "편의점",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

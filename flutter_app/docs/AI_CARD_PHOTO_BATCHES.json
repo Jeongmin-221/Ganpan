@@ -884,6 +884,186 @@
    "cards": [
     "transport/sign/sign:taxi-stand"
    ]
+  },
+  "expression/travel:airport": {
+   "manifestKey": "expression/travel:airport",
+   "batch": "06",
+   "date": "2026-11-10",
+   "scene": "City airport-bus stop: traveler with luggage asks driver about going to airport; no airport buildings in background.",
+   "prompt": "Use case: photorealistic-natural. A NEW single landscape 4:3 candid documentary photograph in an ordinary modern South Korean city neighborhood, NOT at an airport. A traveler with a rolling suitcase asks an airport-bus driver beside an airport shuttle coach parked at a CITY bus stop, concrete apartment buildings and an ordinary road behind. No terminal, control tower or airplane visible. Camera is an unobtrusive SIDE VIEW of the conversation; neither person looks at the camera or poses. A real smartphone rests on the traveler’s suitcase handle in the foreground at a readable oblique angle, naturally displaying ONLY the exact Korean phrase \"공항에 가고 싶어요\" in large sharp correctly spelled Korean. A small plane pictogram on the bus-stop pole establishes the airport destination. The physical travel interaction, bus and luggage carry the meaning at thumbnail size. Everyday clothing, ordinary mildly worn urban surroundings, soft cloudy daylight, realistic skin, hands, shadows, camera texture. Show the phone, suitcase, driver and bus context without a giant floating text overlay. No readable extra writing, logos, CGI, illustration, cartoon, watermarks or collage. Fictional AI educational scene.",
+   "rejectedAttempts": [
+    {
+     "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler with rolling suitcase at Korean airport-bus stop, bus and distant airport pictogram visible. Their real phone in foreground displays the exact Korean airport request, afternoon soft daylight. Core Korean text VERBATIM: \"공항에 가고 싶어요\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+     "reason": "Airport buildings already visible, weakening the going-to-airport context; camera-facing pose felt staged. Regenerated at an urban bus stop.",
+     "koreanExact": true,
+     "original": "output/imagegen/traversation/originals/expression-travel-airport-rejected-1.png",
+     "sha256": "281f4eac973eaf9dfbdba61be8f9f0444f2e40af1f20e40768fa7a74d3fe188e"
+    }
+   ],
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-travel-airport.jpg",
+   "exactKoreanText": "공항에 가고 싶어요",
+   "original": "output/imagegen/traversation/originals/expression-travel-airport.png",
+   "originalSha256": "0cd7ccc90893f541b055276bcfbdbbcc9cf85581667ff4c1f928ce8680a5ce4a",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "3121664e69ccd2dfc2c14cf006636109873c2b0a9470bb08d90af699c657a891",
+   "bytes": 122313,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "transport/expression/travel:airport"
+   ]
+  },
+  "dialogue/dialogue:transport-top-up": {
+   "manifestKey": "dialogue/dialogue:transport-top-up",
+   "batch": "06",
+   "date": "2026-11-10",
+   "scene": "Korean subway service counter with transit card and won notes exchanged with attendant. Foreground real phone displays exact Korean reload request, metro ticket machines behind.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean subway service counter with transit card and won notes exchanged with attendant. Foreground real phone displays exact Korean reload request, metro ticket machines behind. Core Korean text VERBATIM: \"교통카드를 충전하고 싶어요.\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-transport-top-up.jpg",
+   "exactKoreanText": "교통카드를 충전하고 싶어요.",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-transport-top-up.png",
+   "originalSha256": "3cfcb62f76c13a2a77e010dc3f08fbf486581502d6e2f5d1bc738e45623700ab",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "cb4357255489dc92685419c1f21f13e2b6c1f4c5b92df7dd2abed92a47087454",
+   "bytes": 122406,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "transport/dialogue/dialogue:transport-top-up"
+   ]
+  },
+  "sign:store": {
+   "manifestKey": "sign:store",
+   "batch": "06",
+   "date": "2026-11-10",
+   "scene": "Ordinary independent Korean convenience-store corner storefront with glass entry, stocked shelves, simple generic shop sign; no franchise logos. Wide eye-level daylight street scene.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Ordinary independent Korean convenience-store corner storefront with glass entry, stocked shelves, simple generic shop sign; no franchise logos. Wide eye-level daylight street scene. Core Korean text VERBATIM: \"편의점\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-store.jpg",
+   "exactKoreanText": "편의점",
+   "original": "output/imagegen/traversation/originals/sign-store.png",
+   "originalSha256": "e2fcb6a116315a5602c43be13f8af5abe58f67d9b6ef4b8184a1d539ff5a080a",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "5ac17ecb773a299fc058835760cb25d41f53351a0a962632d92acafad58d4250",
+   "bytes": 141320,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/sign/sign:store",
+    "directions/sign/sign:store"
+   ]
+  },
+  "sign:discount": {
+   "manifestKey": "sign:discount",
+   "batch": "06",
+   "date": "2026-11-10",
+   "scene": "Korean local clothing-store window with real discount poster, a rack of everyday jackets behind glass, worn frame and natural reflections, oblique medium view.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean local clothing-store window with real discount poster, a rack of everyday jackets behind glass, worn frame and natural reflections, oblique medium view. Core Korean text VERBATIM: \"할인\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-discount.jpg",
+   "exactKoreanText": "할인",
+   "original": "output/imagegen/traversation/originals/sign-discount.png",
+   "originalSha256": "a5947675f2fefffbaecf4f9ac479928a9a42b9ef7daddb05b2ad0cdb17287468",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "ee213c6e081325b517d6e88c438b07496fad09ba51d74ff8101ea8c76c17317b",
+   "bytes": 118193,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/sign/sign:discount"
+   ]
+  },
+  "sign:cashier": {
+   "manifestKey": "sign:cashier",
+   "batch": "06",
+   "date": "2026-11-10",
+   "scene": "Korean grocery cashier counter with barcode scanner, conveyor edge and shopping basket; practical overhead cashier sign. Natural fluorescent interior, no readable product labels.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean grocery cashier counter with barcode scanner, conveyor edge and shopping basket; practical overhead cashier sign. Natural fluorescent interior, no readable product labels. Core Korean text VERBATIM: \"계산대\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-cashier.jpg",
+   "exactKoreanText": "계산대",
+   "original": "output/imagegen/traversation/originals/sign-cashier.png",
+   "originalSha256": "b620ee8e0ee2ac33a6e20b45ef93046005d8e9bb3d7a9dbb930e17e3b5188252",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "d4d95db6d2685588546c2e5a2e6f7464ad577e1916148f6598da1bb89c69aea5",
+   "bytes": 117449,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/sign/sign:cashier"
+   ]
   }
  },
  "failures": []
