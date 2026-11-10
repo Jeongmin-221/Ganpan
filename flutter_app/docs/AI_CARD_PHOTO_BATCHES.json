@@ -2255,6 +2255,176 @@
    "cards": [
     "sightseeing/dialogue/dialogue:sightseeing-photos"
    ]
+  },
+  "sign:restroom": {
+   "manifestKey": "sign:restroom",
+   "batch": "14",
+   "date": "2026-11-10",
+   "scene": "Korean urban public restroom exterior entry beside a park pathway, physical Korean restroom sign with familiar pictograms, weathered wall and actual doors, afternoon daylight.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean urban public restroom exterior entry beside a park pathway, physical Korean restroom sign with familiar pictograms, weathered wall and actual doors, afternoon daylight. Core Korean text VERBATIM: \"화장실\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-restroom.jpg",
+   "exactKoreanText": "화장실",
+   "original": "output/imagegen/traversation/originals/sign-restroom.png",
+   "originalSha256": "9c6b6d6926bea49498bbb860cdedc6f5614c8842a0481bacce65823bcd164c20",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "66aecc9f584360651258f36f5e9535e7fe572e054fae5785c509e48532ce0583",
+   "bytes": 120354,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:restroom"
+   ]
+  },
+  "sign:men": {
+   "manifestKey": "sign:men",
+   "batch": "14",
+   "date": "2026-11-10",
+   "scene": "Korean public-building men's restroom entry with simple male pictogram and physical Korean label, blue door panel and real hallway. Tight but contextual front-side view.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean public-building men's restroom entry with simple male pictogram and physical Korean label, blue door panel and real hallway. Tight but contextual front-side view. Core Korean text VERBATIM: \"남자\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-men.jpg",
+   "exactKoreanText": "남자",
+   "original": "output/imagegen/traversation/originals/sign-men.png",
+   "originalSha256": "f6aab0f77baf4f25d2058ee2e869d60f644754e5ad14cfb72b5689a72fd116ff",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "0da8901bbe29f82f350fe124daa2fc5bd1507c414b2e24bae009c2c34c0db38e",
+   "bytes": 114915,
+   "jpegQuality": 84,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:men"
+   ]
+  },
+  "sign:women": {
+   "manifestKey": "sign:women",
+   "batch": "14",
+   "date": "2026-11-10",
+   "scene": "Korean public-building women's restroom entrance with female pictogram and physical Korean label, neutral tiled corridor, different warm-lit angle.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean public-building women's restroom entrance with female pictogram and physical Korean label, neutral tiled corridor, different warm-lit angle. Core Korean text VERBATIM: \"여자\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-women.jpg",
+   "exactKoreanText": "여자",
+   "original": "output/imagegen/traversation/originals/sign-women.png",
+   "originalSha256": "89aada744e59266dbf54a7e38c147866ac9f530933a9bee8c4498d038295768b",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "2ef80625735327f1ae431ef2b431e54bce628778e276f29fb4c61f862e2fdb9c",
+   "bytes": 117144,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:women"
+   ]
+  },
+  "sign:occupied": {
+   "manifestKey": "sign:occupied",
+   "batch": "14",
+   "date": "2026-11-10",
+   "scene": "Close contextual photograph of a Korean public toilet cubicle door with red occupied indicator displaying exact Korean wording, real stainless lock and door partitions.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Close contextual photograph of a Korean public toilet cubicle door with red occupied indicator displaying exact Korean wording, real stainless lock and door partitions. Core Korean text VERBATIM: \"사용 중\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-occupied.jpg",
+   "exactKoreanText": "사용 중",
+   "original": "output/imagegen/traversation/originals/sign-occupied.png",
+   "originalSha256": "284887aef12aabd4fded5c8d45f5226a1569606b3bdf889c962fe64770c495e8",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "3861843caf894d6898f0b96fc6b9324ed2bc026b054c5aa5a7e85870c7f8bd1a",
+   "bytes": 115588,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:occupied"
+   ]
+  },
+  "sign:lost-property": {
+   "manifestKey": "sign:lost-property",
+   "batch": "14",
+   "date": "2026-11-10",
+   "scene": "Korean transit-station lost-property office counter with shelves of unbranded umbrellas and bags visible, clear real Korean office header sign. Natural institutional interior.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean transit-station lost-property office counter with shelves of unbranded umbrellas and bags visible, clear real Korean office header sign. Natural institutional interior. Core Korean text VERBATIM: \"분실물 센터\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-lost-property.jpg",
+   "exactKoreanText": "분실물 센터",
+   "original": "output/imagegen/traversation/originals/sign-lost-property.png",
+   "originalSha256": "a5a83bfee0a876e18f5792bddbc0d673316c070d98b466550e9443259f5cd44f",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "3b503eb2d32f075ddb6643679392bfd272f4d5182090723651b7b9d84c516907",
+   "bytes": 121151,
+   "jpegQuality": 84,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:lost-property"
+   ]
   }
  },
  "failures": []

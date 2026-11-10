@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 15,
+  "needsGenerationCards": 10,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 15,
-  "aiGeneratedCards": 73,
-  "uniqueAiGeneratedImages": 65
+  "uniqueImagesToGenerate": 10,
+  "aiGeneratedCards": 78,
+  "uniqueAiGeneratedImages": 70
  },
  "cards": [
   {
@@ -3883,14 +3883,41 @@
    "korean": "화장실",
    "meaning": "Restroom",
    "currentArt": "assets/signs/expanded/restroom.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:restroom",
     "assetPath": "assets/photos/sign-restroom.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "화장실",
     "sceneHint": "restroom sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean urban public restroom exterior entry beside a park pathway, physical Korean restroom sign with familiar pictograms, weathered wall and actual doors, afternoon daylight.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:restroom"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-restroom.png",
+    "sha256": "66aecc9f584360651258f36f5e9535e7fe572e054fae5785c509e48532ce0583"
+   },
+   "photo": {
+    "key": "sign:restroom",
+    "asset": "assets/photos/sign-restroom.jpg",
+    "title": "화장실",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3901,14 +3928,41 @@
    "korean": "남자",
    "meaning": "Men",
    "currentArt": "assets/signs/expanded/men.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:men",
     "assetPath": "assets/photos/sign-men.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "남자",
     "sceneHint": "men restroom sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public-building men's restroom entry with simple male pictogram and physical Korean label, blue door panel and real hallway. Tight but contextual front-side view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:men"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-men.png",
+    "sha256": "0da8901bbe29f82f350fe124daa2fc5bd1507c414b2e24bae009c2c34c0db38e"
+   },
+   "photo": {
+    "key": "sign:men",
+    "asset": "assets/photos/sign-men.jpg",
+    "title": "남자",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3919,14 +3973,41 @@
    "korean": "여자",
    "meaning": "Women",
    "currentArt": "assets/signs/expanded/women.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:women",
     "assetPath": "assets/photos/sign-women.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "여자",
     "sceneHint": "women restroom sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public-building women's restroom entrance with female pictogram and physical Korean label, neutral tiled corridor, different warm-lit angle.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:women"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-women.png",
+    "sha256": "2ef80625735327f1ae431ef2b431e54bce628778e276f29fb4c61f862e2fdb9c"
+   },
+   "photo": {
+    "key": "sign:women",
+    "asset": "assets/photos/sign-women.jpg",
+    "title": "여자",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3937,14 +4018,41 @@
    "korean": "사용 중",
    "meaning": "Occupied",
    "currentArt": "assets/signs/expanded/occupied.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:occupied",
     "assetPath": "assets/photos/sign-occupied.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "사용 중",
     "sceneHint": "toilet occupied sign",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Close contextual photograph of a Korean public toilet cubicle door with red occupied indicator displaying exact Korean wording, real stainless lock and door partitions.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:occupied"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-occupied.png",
+    "sha256": "3861843caf894d6898f0b96fc6b9324ed2bc026b054c5aa5a7e85870c7f8bd1a"
+   },
+   "photo": {
+    "key": "sign:occupied",
+    "asset": "assets/photos/sign-occupied.jpg",
+    "title": "사용 중",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3955,14 +4063,41 @@
    "korean": "분실물 센터",
    "meaning": "Lost property office",
    "currentArt": "assets/signs/expanded/lost-property.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:lost-property",
     "assetPath": "assets/photos/sign-lost-property.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "분실물 센터",
     "sceneHint": "lost and found center Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean transit-station lost-property office counter with shelves of unbranded umbrellas and bags visible, clear real Korean office header sign. Natural institutional interior.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:lost-property"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-lost-property.png",
+    "sha256": "3b503eb2d32f075ddb6643679392bfd272f4d5182090723651b7b9d84c516907"
+   },
+   "photo": {
+    "key": "sign:lost-property",
+    "asset": "assets/photos/sign-lost-property.jpg",
+    "title": "분실물 센터",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
