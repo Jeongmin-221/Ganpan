@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'learning_store.dart';
 import 'voice_navigation.dart';
 import 'voice_service.dart';
+import 'data/card_photo.dart';
 import 'translation/hy_licenses.dart';
 import 'reading/reading_position.dart';
 import 'widgets/emergency_access.dart';
@@ -23,6 +24,7 @@ export 'screens/emergency_page.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   registerHyLicenses();
+  registerCardPhotoLicenses();
   final store = LearningStore(await SharedPreferences.getInstance());
   if (store.migrated) await store.save();
   runApp(GanpanApp(store: store));

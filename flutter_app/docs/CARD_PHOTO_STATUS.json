@@ -1,0 +1,2155 @@
+{
+ "about": "Card picture status for Traversation learning cards. Real photos live in flutter_app/assets/photos and are listed in lib/data/card_photos.dart (CardPhoto). cardPhoto() looks up the card id, then the sign id, then the linked sign.",
+ "howToAddAnImage": [
+  "Save the image at generation.assetPath (800x600 JPEG, 4:3).",
+  "Add an entry for generation.manifestKey to lib/data/card_photos.dart. AI images must use a license/author that marks them as AI-generated and must not claim a real location.",
+  "Run flutter test test/card_photos_test.dart and the APK asset check."
+ ],
+ "summary": {
+  "totalCards": 115,
+  "realPhotoCards": 22,
+  "realPhotoViaLinkedSignCards": 5,
+  "needsGenerationCards": 88,
+  "uniquePhotos": 18,
+  "uniqueImagesToGenerate": 80
+ },
+ "cards": [
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:takeaway",
+   "kind": "sign",
+   "contentId": "sign:takeaway",
+   "korean": "포장",
+   "meaning": "Takeaway / to go",
+   "currentArt": "assets/signs/sign-0.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:takeaway",
+    "assetPath": "assets/photos/sign-takeaway.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "포장",
+    "sceneHint": "takeout coffee cups Korea cafe",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:gimbap",
+   "kind": "sign",
+   "contentId": "sign:gimbap",
+   "korean": "김밥",
+   "meaning": "Gimbap",
+   "currentArt": "assets/signs/sign-1.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:gimbap",
+    "asset": "assets/photos/sign-gimbap.jpg",
+    "title": "Gimbap.jpg",
+    "author": "ProjectManhattan",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Gimbap.jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:menu",
+   "kind": "sign",
+   "contentId": "sign:menu",
+   "korean": "메뉴",
+   "meaning": "Menu",
+   "currentArt": "assets/signs/sign-1.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:menu",
+    "asset": "assets/photos/sign-menu.jpg",
+    "title": "잇나인 메뉴",
+    "author": "TFurban",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/28021450@N05/8778169712",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:open",
+   "kind": "sign",
+   "contentId": "sign:open",
+   "korean": "영업중",
+   "meaning": "Open for business",
+   "currentArt": "assets/signs/sign-2.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:open",
+    "assetPath": "assets/photos/sign-open.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "영업중",
+    "sceneHint": "Korean shop open sign door",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:checkout",
+   "kind": "sign",
+   "contentId": "sign:checkout",
+   "korean": "계산",
+   "meaning": "Payment / checkout",
+   "currentArt": "assets/signs/sign-3.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:checkout",
+    "assetPath": "assets/photos/sign-checkout.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "계산",
+    "sceneHint": "Korean convenience store counter",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:restaurant",
+   "kind": "sign",
+   "contentId": "sign:restaurant",
+   "korean": "식당",
+   "meaning": "Restaurant",
+   "currentArt": "assets/signs/expanded/restaurant.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:restaurant",
+    "asset": "assets/photos/sign-restaurant.jpg",
+    "title": "프랑스 식당 춘자 살롱",
+    "author": "flowerguy",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/36215017@N00/462359231",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:snack-shop",
+   "kind": "sign",
+   "contentId": "sign:snack-shop",
+   "korean": "분식",
+   "meaning": "Korean snack food",
+   "currentArt": "assets/signs/expanded/snack-shop.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:snack-shop",
+    "asset": "assets/photos/sign-snack-shop.jpg",
+    "title": "2020-03-11 12.24.50 분식집.jpg",
+    "author": "MatthieuRicard",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2020-03-11_12.24.50_%EB%B6%84%EC%8B%9D%EC%A7%91.jpg",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:dine-in",
+   "kind": "sign",
+   "contentId": "sign:dine-in",
+   "korean": "매장 식사",
+   "meaning": "Dine in",
+   "currentArt": "assets/signs/expanded/dine-in.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:dine-in",
+    "assetPath": "assets/photos/sign-dine-in.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "매장 식사",
+    "sceneHint": "Korean restaurant interior tables",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:order",
+   "kind": "sign",
+   "contentId": "sign:order",
+   "korean": "주문",
+   "meaning": "Order here",
+   "currentArt": "assets/signs/expanded/order.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:order",
+    "assetPath": "assets/photos/sign-order.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "주문",
+    "sceneHint": "kiosk order Korea restaurant",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "sign/sign:self-service",
+   "kind": "sign",
+   "contentId": "sign:self-service",
+   "korean": "셀프",
+   "meaning": "Self-service",
+   "currentArt": "assets/signs/expanded/self-service.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:self-service",
+    "asset": "assets/photos/sign-self-service.jpg",
+    "title": "콜라 셀프 KFC",
+    "author": "Pengdo-oing",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/59658513@N00/3260330478",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "expression/vocab:side-dish",
+   "kind": "expression",
+   "contentId": "vocab:side-dish",
+   "korean": "반찬",
+   "meaning": "Side dish",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/vocab:side-dish",
+    "assetPath": "assets/photos/expression-vocab-side-dish.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "반찬",
+    "sceneHint": "Side dish",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "dialogue/dialogue:takeaway",
+   "kind": "dialogue",
+   "contentId": "dialogue:takeaway",
+   "korean": "드시고 가세요?",
+   "meaning": "Ordering to go",
+   "dialogue": "드시고 가세요? / 포장해 주세요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:takeaway",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:takeaway",
+    "assetPath": "assets/photos/dialogue-dialogue-takeaway.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "드시고 가세요?",
+    "sceneHint": "Ordering to go",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "dialogue/dialogue:restaurant-dine-in",
+   "kind": "dialogue",
+   "contentId": "dialogue:restaurant-dine-in",
+   "korean": "두 명인데, 자리가 있나요?",
+   "meaning": "A table for two",
+   "dialogue": "두 명인데, 자리가 있나요? / 네, 이 테이블에 앉으세요. / 밥 두 공기 주세요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:dine-in",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:restaurant-dine-in",
+    "assetPath": "assets/photos/dialogue-dialogue-restaurant-dine-in.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "두 명인데, 자리가 있나요?",
+    "sceneHint": "A table for two",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "restaurant",
+   "cardId": "dialogue/dialogue:restaurant-allergy",
+   "kind": "dialogue",
+   "contentId": "dialogue:restaurant-allergy",
+   "korean": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
+   "meaning": "Checking ingredients",
+   "dialogue": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요? / 주방에 확인해 볼게요. / 감사합니다. 맵지 않게 해 주실 수 있나요?",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:restaurant-allergy",
+    "assetPath": "assets/photos/dialogue-dialogue-restaurant-allergy.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
+    "sceneHint": "Checking ingredients",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:coffee",
+   "kind": "sign",
+   "contentId": "sign:coffee",
+   "korean": "커피",
+   "meaning": "Coffee",
+   "currentArt": "assets/signs/sign-0.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:coffee",
+    "asset": "assets/photos/sign-coffee.jpg",
+    "title": "Mobile Coffee Shop",
+    "author": "Seoul Guide Korea",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/86137128@N07/8407072203",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:takeaway",
+   "kind": "sign",
+   "contentId": "sign:takeaway",
+   "korean": "포장",
+   "meaning": "Takeaway / to go",
+   "currentArt": "assets/signs/sign-0.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:takeaway",
+    "assetPath": "assets/photos/sign-takeaway.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "포장",
+    "sceneHint": "takeout coffee cups Korea cafe",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:menu",
+   "kind": "sign",
+   "contentId": "sign:menu",
+   "korean": "메뉴",
+   "meaning": "Menu",
+   "currentArt": "assets/signs/sign-1.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:menu",
+    "asset": "assets/photos/sign-menu.jpg",
+    "title": "잇나인 메뉴",
+    "author": "TFurban",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/28021450@N05/8778169712",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:open",
+   "kind": "sign",
+   "contentId": "sign:open",
+   "korean": "영업중",
+   "meaning": "Open for business",
+   "currentArt": "assets/signs/sign-2.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:open",
+    "assetPath": "assets/photos/sign-open.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "영업중",
+    "sceneHint": "Korean shop open sign door",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:checkout",
+   "kind": "sign",
+   "contentId": "sign:checkout",
+   "korean": "계산",
+   "meaning": "Payment / checkout",
+   "currentArt": "assets/signs/sign-3.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:checkout",
+    "assetPath": "assets/photos/sign-checkout.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "계산",
+    "sceneHint": "Korean convenience store counter",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:cafe",
+   "kind": "sign",
+   "contentId": "sign:cafe",
+   "korean": "카페",
+   "meaning": "Cafe",
+   "currentArt": "assets/signs/expanded/cafe.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:cafe",
+    "asset": "assets/photos/sign-cafe.jpg",
+    "title": "프린세스 카페 (Princess Cafe), Gangneung",
+    "author": "gavinhudson",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/9472208@N08/4351829740",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:order-counter",
+   "kind": "sign",
+   "contentId": "sign:order-counter",
+   "korean": "주문하는 곳",
+   "meaning": "Order counter",
+   "currentArt": "assets/signs/expanded/order-counter.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:order-counter",
+    "assetPath": "assets/photos/sign-order-counter.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "주문하는 곳",
+    "sceneHint": "cafe order counter Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:pickup",
+   "kind": "sign",
+   "contentId": "sign:pickup",
+   "korean": "픽업",
+   "meaning": "Pick-up counter",
+   "currentArt": "assets/signs/expanded/pickup.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:pickup",
+    "assetPath": "assets/photos/sign-pickup.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "픽업",
+    "sceneHint": "cafe pickup counter",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:decaf",
+   "kind": "sign",
+   "contentId": "sign:decaf",
+   "korean": "디카페인",
+   "meaning": "Decaffeinated",
+   "currentArt": "assets/signs/expanded/decaf.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:decaf",
+    "assetPath": "assets/photos/sign-decaf.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "디카페인",
+    "sceneHint": "decaf coffee",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "sign/sign:takeout",
+   "kind": "sign",
+   "contentId": "sign:takeout",
+   "korean": "테이크아웃",
+   "meaning": "Takeout",
+   "currentArt": "assets/signs/expanded/takeout.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:takeout",
+    "assetPath": "assets/photos/sign-takeout.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "테이크아웃",
+    "sceneHint": "takeout coffee Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "expression/water",
+   "kind": "expression",
+   "contentId": "water",
+   "korean": "물",
+   "meaning": "Water",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/water",
+    "assetPath": "assets/photos/expression-water.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "물",
+    "sceneHint": "Water",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "expression/vocab:ice",
+   "kind": "expression",
+   "contentId": "vocab:ice",
+   "korean": "얼음",
+   "meaning": "Ice",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/vocab:ice",
+    "assetPath": "assets/photos/expression-vocab-ice.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "얼음",
+    "sceneHint": "Ice",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "expression/vocab:hot",
+   "kind": "expression",
+   "contentId": "vocab:hot",
+   "korean": "뜨겁다",
+   "meaning": "To be hot",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/vocab:hot",
+    "assetPath": "assets/photos/expression-vocab-hot.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "뜨겁다",
+    "sceneHint": "To be hot",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "dialogue/dialogue:coffee",
+   "kind": "dialogue",
+   "contentId": "dialogue:coffee",
+   "korean": "무엇을 드릴까요?",
+   "meaning": "Ordering a coffee",
+   "dialogue": "무엇을 드릴까요? / 커피 한 잔 주세요.",
+   "status": "real_photo_via_linked_sign",
+   "linkedSign": "sign:coffee",
+   "photo": {
+    "key": "sign:coffee",
+    "asset": "assets/photos/sign-coffee.jpg",
+    "title": "Mobile Coffee Shop",
+    "author": "Seoul Guide Korea",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "source": "https://www.flickr.com/photos/86137128@N07/8407072203",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "dialogue/dialogue:cafe-iced-latte",
+   "kind": "dialogue",
+   "contentId": "dialogue:cafe-iced-latte",
+   "korean": "아이스 라테 한 잔 주세요.",
+   "meaning": "Ordering an iced latte",
+   "dialogue": "아이스 라테 한 잔 주세요. / 어떤 크기로 드릴까요? / 작은 걸로요. 얼음은 조금만 넣어 주세요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:order-counter",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:cafe-iced-latte",
+    "assetPath": "assets/photos/dialogue-dialogue-cafe-iced-latte.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "아이스 라테 한 잔 주세요.",
+    "sceneHint": "Ordering an iced latte",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "cafe",
+   "cardId": "dialogue/dialogue:cafe-milk",
+   "kind": "dialogue",
+   "contentId": "dialogue:cafe-milk",
+   "korean": "우유를 따로 주실 수 있나요?",
+   "meaning": "Milk and sugar",
+   "dialogue": "우유를 따로 주실 수 있나요? / 네, 설탕도 필요하세요? / 아니요, 괜찮아요. 포장해 주세요.",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:cafe-milk",
+    "assetPath": "assets/photos/dialogue-dialogue-cafe-milk.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "우유를 따로 주실 수 있나요?",
+    "sceneHint": "Milk and sugar",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:exit",
+   "kind": "sign",
+   "contentId": "sign:exit",
+   "korean": "출구",
+   "meaning": "Exit",
+   "currentArt": "assets/signs/sign-4.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:exit",
+    "asset": "assets/photos/sign-exit.jpg",
+    "title": "20230325 석촌역 6번 출구",
+    "author": "Striker9498",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=129981534",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:parking",
+   "kind": "sign",
+   "contentId": "sign:parking",
+   "korean": "주차",
+   "meaning": "Parking",
+   "currentArt": "assets/signs/sign-5.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:parking",
+    "asset": "assets/photos/sign-parking.jpg",
+    "title": "Guest Parking 주차장 고객주차장 주차",
+    "author": "CC0photo",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.flickr.com/photos/137346712@N07/22842259957",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:subway",
+   "kind": "sign",
+   "contentId": "sign:subway",
+   "korean": "지하철",
+   "meaning": "Subway",
+   "currentArt": "assets/signs/expanded/subway.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:subway",
+    "asset": "assets/photos/sign-subway.jpg",
+    "title": "Seoul-metro-425-Hoehyeon-station-entrance-2-20181124-080908.jpg",
+    "author": "LERK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-metro-425-Hoehyeon-station-entrance-2-20181124-080908.jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:bus-stop",
+   "kind": "sign",
+   "contentId": "sign:bus-stop",
+   "korean": "버스 정류장",
+   "meaning": "Bus stop",
+   "currentArt": "assets/signs/expanded/bus-stop.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:bus-stop",
+    "asset": "assets/photos/sign-bus-stop.jpg",
+    "title": "202403 Seoul Bus Stop Seobinggo Station.jpg",
+    "author": "MNXANL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:202403_Seoul_Bus_Stop_Seobinggo_Station.jpg",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:platform",
+   "kind": "sign",
+   "contentId": "sign:platform",
+   "korean": "승강장",
+   "meaning": "Platform",
+   "currentArt": "assets/signs/expanded/platform.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:platform",
+    "asset": "assets/photos/sign-platform.jpg",
+    "title": "Seoul-metro-240-Sinchon-station-platform-20181121-081752.jpg",
+    "author": "LERK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-metro-240-Sinchon-station-platform-20181121-081752.jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:transfer",
+   "kind": "sign",
+   "contentId": "sign:transfer",
+   "korean": "환승",
+   "meaning": "Transfer",
+   "currentArt": "assets/signs/expanded/transfer.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:transfer",
+    "asset": "assets/photos/sign-transfer.jpg",
+    "title": "920 동작 환승 게이트.jpg",
+    "author": "Pectus Solentis at Korean Wikipedia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=37041736",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:ticket-office",
+   "kind": "sign",
+   "contentId": "sign:ticket-office",
+   "korean": "매표소",
+   "meaning": "Ticket office",
+   "currentArt": "assets/signs/expanded/ticket-office.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:ticket-office",
+    "asset": "assets/photos/sign-ticket-office.jpg",
+    "title": "Andong station 20131123 120607.jpg",
+    "author": "안우석 This photo was taken with iPhone 5S",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Andong_station_20131123_120607.jpg",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:card-top-up",
+   "kind": "sign",
+   "contentId": "sign:card-top-up",
+   "korean": "교통카드 충전",
+   "meaning": "Transport card top-up",
+   "currentArt": "assets/signs/expanded/card-top-up.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:card-top-up",
+    "assetPath": "assets/photos/sign-card-top-up.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "교통카드 충전",
+    "sceneHint": "T-money card reload machine",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:taxi-stand",
+   "kind": "sign",
+   "contentId": "sign:taxi-stand",
+   "korean": "택시 승강장",
+   "meaning": "Taxi stand",
+   "currentArt": "assets/signs/expanded/taxi-stand.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:taxi-stand",
+    "assetPath": "assets/photos/sign-taxi-stand.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "택시 승강장",
+    "sceneHint": "taxi stand Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "sign/sign:boarding",
+   "kind": "sign",
+   "contentId": "sign:boarding",
+   "korean": "타는 곳",
+   "meaning": "Boarding area",
+   "currentArt": "assets/signs/expanded/boarding.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:boarding",
+    "asset": "assets/photos/sign-boarding.jpg",
+    "title": "Sinpyoeng Station Tracks",
+    "author": "ｈyolee2",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=19445592",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "expression/travel:airport",
+   "kind": "expression",
+   "contentId": "travel:airport",
+   "korean": "공항에 가고 싶어요",
+   "meaning": "I would like to go to the airport",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/travel:airport",
+    "assetPath": "assets/photos/expression-travel-airport.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "공항에 가고 싶어요",
+    "sceneHint": "I would like to go to the airport",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "dialogue/dialogue:transport",
+   "kind": "dialogue",
+   "contentId": "dialogue:transport",
+   "korean": "출구가 어디예요?",
+   "meaning": "Finding an exit",
+   "dialogue": "출구가 어디예요? / 저쪽이에요.",
+   "status": "real_photo_via_linked_sign",
+   "linkedSign": "sign:exit",
+   "photo": {
+    "key": "sign:exit",
+    "asset": "assets/photos/sign-exit.jpg",
+    "title": "20230325 석촌역 6번 출구",
+    "author": "Striker9498",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=129981534",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "dialogue/dialogue:transport-top-up",
+   "kind": "dialogue",
+   "contentId": "dialogue:transport-top-up",
+   "korean": "교통카드를 충전하고 싶어요.",
+   "meaning": "Topping up a transport card",
+   "dialogue": "교통카드를 충전하고 싶어요. / 얼마를 충전하시겠어요? / 만 원 충전해 주세요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:card-top-up",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:transport-top-up",
+    "assetPath": "assets/photos/dialogue-dialogue-transport-top-up.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "교통카드를 충전하고 싶어요.",
+    "sceneHint": "Topping up a transport card",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "transport",
+   "cardId": "dialogue/dialogue:transport-transfer",
+   "kind": "dialogue",
+   "contentId": "dialogue:transport-transfer",
+   "korean": "2호선으로 환승하려면 어디로 가야 해요?",
+   "meaning": "Finding a transfer platform",
+   "dialogue": "2호선으로 환승하려면 어디로 가야 해요? / 환승 표지를 따라가세요. / 감사합니다. 승강장은 아래층에 있나요?",
+   "status": "real_photo_via_linked_sign",
+   "linkedSign": "sign:transfer",
+   "photo": {
+    "key": "sign:transfer",
+    "asset": "assets/photos/sign-transfer.jpg",
+    "title": "920 동작 환승 게이트.jpg",
+    "author": "Pectus Solentis at Korean Wikipedia",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=37041736",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:pharmacy",
+   "kind": "sign",
+   "contentId": "sign:pharmacy",
+   "korean": "약국",
+   "meaning": "Pharmacy",
+   "currentArt": "assets/signs/sign-2.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:pharmacy",
+    "assetPath": "assets/photos/sign-pharmacy.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "약국",
+    "sceneHint": "pharmacy Seoul street",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:open",
+   "kind": "sign",
+   "contentId": "sign:open",
+   "korean": "영업중",
+   "meaning": "Open for business",
+   "currentArt": "assets/signs/sign-2.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:open",
+    "assetPath": "assets/photos/sign-open.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "영업중",
+    "sceneHint": "Korean shop open sign door",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:store",
+   "kind": "sign",
+   "contentId": "sign:store",
+   "korean": "편의점",
+   "meaning": "Convenience store",
+   "currentArt": "assets/signs/sign-3.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:store",
+    "assetPath": "assets/photos/sign-store.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "편의점",
+    "sceneHint": "convenience store Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:checkout",
+   "kind": "sign",
+   "contentId": "sign:checkout",
+   "korean": "계산",
+   "meaning": "Payment / checkout",
+   "currentArt": "assets/signs/sign-3.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:checkout",
+    "assetPath": "assets/photos/sign-checkout.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "계산",
+    "sceneHint": "Korean convenience store counter",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:discount",
+   "kind": "sign",
+   "contentId": "sign:discount",
+   "korean": "할인",
+   "meaning": "Discount",
+   "currentArt": "assets/signs/expanded/discount.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:discount",
+    "assetPath": "assets/photos/sign-discount.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "할인",
+    "sceneHint": "sale sign Korea shop",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:cashier",
+   "kind": "sign",
+   "contentId": "sign:cashier",
+   "korean": "계산대",
+   "meaning": "Checkout counter",
+   "currentArt": "assets/signs/expanded/cashier.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:cashier",
+    "assetPath": "assets/photos/sign-cashier.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "계산대",
+    "sceneHint": "cashier counter Korea store",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:exchange",
+   "kind": "sign",
+   "contentId": "sign:exchange",
+   "korean": "교환",
+   "meaning": "Exchange",
+   "currentArt": "assets/signs/expanded/exchange.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:exchange",
+    "assetPath": "assets/photos/sign-exchange.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "교환",
+    "sceneHint": "clothing store Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:refund",
+   "kind": "sign",
+   "contentId": "sign:refund",
+   "korean": "환불",
+   "meaning": "Refund",
+   "currentArt": "assets/signs/expanded/refund.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:refund",
+    "assetPath": "assets/photos/sign-refund.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "환불",
+    "sceneHint": "tax refund kiosk Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:tax-free",
+   "kind": "sign",
+   "contentId": "sign:tax-free",
+   "korean": "면세",
+   "meaning": "Tax-free",
+   "currentArt": "assets/signs/expanded/tax-free.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:tax-free",
+    "assetPath": "assets/photos/sign-tax-free.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "면세",
+    "sceneHint": "tax free shop Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "sign/sign:card-payment",
+   "kind": "sign",
+   "contentId": "sign:card-payment",
+   "korean": "카드 결제",
+   "meaning": "Card payment",
+   "currentArt": "assets/signs/expanded/card-payment.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:card-payment",
+    "assetPath": "assets/photos/sign-card-payment.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "카드 결제",
+    "sceneHint": "card payment terminal Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "dialogue/dialogue:shopping",
+   "kind": "dialogue",
+   "contentId": "dialogue:shopping",
+   "korean": "계산해 주세요.",
+   "meaning": "Paying in a shop",
+   "dialogue": "계산해 주세요. / 카드로 결제하시겠어요? / 카드로 결제할게요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:card-payment",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:shopping",
+    "assetPath": "assets/photos/dialogue-dialogue-shopping.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "계산해 주세요.",
+    "sceneHint": "Paying in a shop",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "dialogue/dialogue:shopping-exchange",
+   "kind": "dialogue",
+   "contentId": "dialogue:shopping-exchange",
+   "korean": "이 옷을 다른 사이즈로 교환할 수 있나요?",
+   "meaning": "Exchanging a size",
+   "dialogue": "이 옷을 다른 사이즈로 교환할 수 있나요? / 영수증을 보여 주시겠어요? / 네, 여기 있어요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:exchange",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:shopping-exchange",
+    "assetPath": "assets/photos/dialogue-dialogue-shopping-exchange.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "이 옷을 다른 사이즈로 교환할 수 있나요?",
+    "sceneHint": "Exchanging a size",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "shopping",
+   "cardId": "dialogue/dialogue:shopping-pharmacy",
+   "kind": "dialogue",
+   "contentId": "dialogue:shopping-pharmacy",
+   "korean": "감기약이 있나요?",
+   "meaning": "At a pharmacy",
+   "dialogue": "감기약이 있나요? / 어떤 증상이 있으세요? / 기침이 나고 머리가 아파요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:pharmacy",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:shopping-pharmacy",
+    "assetPath": "assets/photos/dialogue-dialogue-shopping-pharmacy.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "감기약이 있나요?",
+    "sceneHint": "At a pharmacy",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:hotel",
+   "kind": "sign",
+   "contentId": "sign:hotel",
+   "korean": "호텔",
+   "meaning": "Hotel",
+   "currentArt": "assets/signs/expanded/hotel.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:hotel",
+    "assetPath": "assets/photos/sign-hotel.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "호텔",
+    "sceneHint": "hotel Seoul exterior",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:front-desk",
+   "kind": "sign",
+   "contentId": "sign:front-desk",
+   "korean": "프런트",
+   "meaning": "Front desk",
+   "currentArt": "assets/signs/expanded/front-desk.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:front-desk",
+    "assetPath": "assets/photos/sign-front-desk.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "프런트",
+    "sceneHint": "hotel front desk Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:check-in",
+   "kind": "sign",
+   "contentId": "sign:check-in",
+   "korean": "체크인",
+   "meaning": "Check-in",
+   "currentArt": "assets/signs/expanded/check-in.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:check-in",
+    "asset": "assets/photos/sign-check-in.jpg",
+    "title": "Check-in counter of Holiday Inn Express Beijing Zhongguancun Tech Park (20240830120312).jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Check-in_counter_of_Holiday_Inn_Express_Beijing_Zhongguancun_Tech_Park_(20240830120312).jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:check-out",
+   "kind": "sign",
+   "contentId": "sign:check-out",
+   "korean": "체크아웃",
+   "meaning": "Check-out",
+   "currentArt": "assets/signs/expanded/check-out.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:check-out",
+    "assetPath": "assets/photos/sign-check-out.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "체크아웃",
+    "sceneHint": "hotel lobby Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:guest-room",
+   "kind": "sign",
+   "contentId": "sign:guest-room",
+   "korean": "객실",
+   "meaning": "Guest room",
+   "currentArt": "assets/signs/expanded/guest-room.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:guest-room",
+    "assetPath": "assets/photos/sign-guest-room.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "객실",
+    "sceneHint": "hotel room Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:breakfast",
+   "kind": "sign",
+   "contentId": "sign:breakfast",
+   "korean": "조식",
+   "meaning": "Breakfast",
+   "currentArt": "assets/signs/expanded/breakfast.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:breakfast",
+    "asset": "assets/photos/sign-breakfast.jpg",
+    "title": "Whaaa?",
+    "author": "GrouchYorrickLeon (J R)",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source": "https://www.flickr.com/photos/41894167210@N01/2868560151",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:elevator",
+   "kind": "sign",
+   "contentId": "sign:elevator",
+   "korean": "엘리베이터",
+   "meaning": "Elevator",
+   "currentArt": "assets/signs/expanded/elevator.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:elevator",
+    "asset": "assets/photos/sign-elevator.jpg",
+    "title": "20240518 김포공항역 엘리베이터",
+    "author": "Striker9498",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=148462642",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:emergency-stairs",
+   "kind": "sign",
+   "contentId": "sign:emergency-stairs",
+   "korean": "비상계단",
+   "meaning": "Emergency stairs",
+   "currentArt": "assets/signs/expanded/emergency-stairs.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:emergency-stairs",
+    "assetPath": "assets/photos/sign-emergency-stairs.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "비상계단",
+    "sceneHint": "emergency stairs Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:wifi",
+   "kind": "sign",
+   "contentId": "sign:wifi",
+   "korean": "와이파이",
+   "meaning": "Wi-Fi",
+   "currentArt": "assets/signs/expanded/wifi.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:wifi",
+    "assetPath": "assets/photos/sign-wifi.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "와이파이",
+    "sceneHint": "free wifi sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "sign/sign:non-smoking-room",
+   "kind": "sign",
+   "contentId": "sign:non-smoking-room",
+   "korean": "금연 객실",
+   "meaning": "Non-smoking room",
+   "currentArt": "assets/signs/expanded/non-smoking-room.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:non-smoking-room",
+    "assetPath": "assets/photos/sign-non-smoking-room.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "금연 객실",
+    "sceneHint": "non smoking hotel room sign",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "dialogue/dialogue:stay",
+   "kind": "dialogue",
+   "contentId": "dialogue:stay",
+   "korean": "예약하셨어요?",
+   "meaning": "Checking in",
+   "dialogue": "예약하셨어요? / 예약했어요.",
+   "status": "real_photo_via_linked_sign",
+   "linkedSign": "sign:check-in",
+   "photo": {
+    "key": "sign:check-in",
+    "asset": "assets/photos/sign-check-in.jpg",
+    "title": "Check-in counter of Holiday Inn Express Beijing Zhongguancun Tech Park (20240830120312).jpg",
+    "author": "N509FZ",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Check-in_counter_of_Holiday_Inn_Express_Beijing_Zhongguancun_Tech_Park_(20240830120312).jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "dialogue/dialogue:stay-check-in",
+   "kind": "dialogue",
+   "contentId": "dialogue:stay-check-in",
+   "korean": "체크인하려고요. 예약했어요.",
+   "meaning": "Checking in at the front desk",
+   "dialogue": "체크인하려고요. 예약했어요. / 예약하신 성함을 알려 주세요. / 김민수예요. 방은 몇 층인가요?",
+   "status": "needs_generation",
+   "linkedSign": "sign:front-desk",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:stay-check-in",
+    "assetPath": "assets/photos/dialogue-dialogue-stay-check-in.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "체크인하려고요. 예약했어요.",
+    "sceneHint": "Checking in at the front desk",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "stay",
+   "cardId": "dialogue/dialogue:stay-wifi-towels",
+   "kind": "dialogue",
+   "contentId": "dialogue:stay-wifi-towels",
+   "korean": "수건 한 장 더 받을 수 있을까요?",
+   "meaning": "Asking for room essentials",
+   "dialogue": "수건 한 장 더 받을 수 있을까요? / 네, 가져다드릴게요. / 감사합니다. 와이파이 비밀번호도 알려 주세요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:wifi",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:stay-wifi-towels",
+    "assetPath": "assets/photos/dialogue-dialogue-stay-wifi-towels.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "수건 한 장 더 받을 수 있을까요?",
+    "sceneHint": "Asking for room essentials",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:pharmacy",
+   "kind": "sign",
+   "contentId": "sign:pharmacy",
+   "korean": "약국",
+   "meaning": "Pharmacy",
+   "currentArt": "assets/signs/sign-2.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:pharmacy",
+    "assetPath": "assets/photos/sign-pharmacy.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "약국",
+    "sceneHint": "pharmacy Seoul street",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:store",
+   "kind": "sign",
+   "contentId": "sign:store",
+   "korean": "편의점",
+   "meaning": "Convenience store",
+   "currentArt": "assets/signs/sign-3.jpg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:store",
+    "assetPath": "assets/photos/sign-store.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "편의점",
+    "sceneHint": "convenience store Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:exit",
+   "kind": "sign",
+   "contentId": "sign:exit",
+   "korean": "출구",
+   "meaning": "Exit",
+   "currentArt": "assets/signs/sign-4.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:exit",
+    "asset": "assets/photos/sign-exit.jpg",
+    "title": "20230325 석촌역 6번 출구",
+    "author": "Striker9498",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/w/index.php?curid=129981534",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:parking",
+   "kind": "sign",
+   "contentId": "sign:parking",
+   "korean": "주차",
+   "meaning": "Parking",
+   "currentArt": "assets/signs/sign-5.jpg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:parking",
+    "asset": "assets/photos/sign-parking.jpg",
+    "title": "Guest Parking 주차장 고객주차장 주차",
+    "author": "CC0photo",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://www.flickr.com/photos/137346712@N07/22842259957",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:entrance",
+   "kind": "sign",
+   "contentId": "sign:entrance",
+   "korean": "입구",
+   "meaning": "Entrance",
+   "currentArt": "assets/signs/expanded/entrance.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:entrance",
+    "assetPath": "assets/photos/sign-entrance.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "입구",
+    "sceneHint": "building entrance Korea sign",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:information",
+   "kind": "sign",
+   "contentId": "sign:information",
+   "korean": "안내",
+   "meaning": "Information",
+   "currentArt": "assets/signs/expanded/information.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:information",
+    "assetPath": "assets/photos/sign-information.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "안내",
+    "sceneHint": "information desk Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:crosswalk",
+   "kind": "sign",
+   "contentId": "sign:crosswalk",
+   "korean": "횡단보도",
+   "meaning": "Crosswalk",
+   "currentArt": "assets/signs/expanded/crosswalk.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:crosswalk",
+    "assetPath": "assets/photos/sign-crosswalk.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "횡단보도",
+    "sceneHint": "crosswalk Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:underpass",
+   "kind": "sign",
+   "contentId": "sign:underpass",
+   "korean": "지하도",
+   "meaning": "Underpass",
+   "currentArt": "assets/signs/expanded/underpass.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:underpass",
+    "assetPath": "assets/photos/sign-underpass.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "지하도",
+    "sceneHint": "underground passage Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:this-way",
+   "kind": "sign",
+   "contentId": "sign:this-way",
+   "korean": "이쪽",
+   "meaning": "This way",
+   "currentArt": "assets/signs/expanded/this-way.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:this-way",
+    "assetPath": "assets/photos/sign-this-way.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "이쪽",
+    "sceneHint": "direction sign arrow Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "sign/sign:construction",
+   "kind": "sign",
+   "contentId": "sign:construction",
+   "korean": "공사 중",
+   "meaning": "Under construction",
+   "currentArt": "assets/signs/expanded/construction.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:construction",
+    "assetPath": "assets/photos/sign-construction.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "공사 중",
+    "sceneHint": "road construction Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "expression/subway",
+   "kind": "expression",
+   "contentId": "subway",
+   "korean": "지하철",
+   "meaning": "Subway",
+   "status": "real_photo_via_linked_sign",
+   "linkedSign": "sign:subway",
+   "photo": {
+    "key": "sign:subway",
+    "asset": "assets/photos/sign-subway.jpg",
+    "title": "Seoul-metro-425-Hoehyeon-station-entrance-2-20181124-080908.jpg",
+    "author": "LERK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Seoul-metro-425-Hoehyeon-station-entrance-2-20181124-080908.jpg",
+    "changes": "Cropped to 4:3 and resized to 800x600."
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "expression/museum",
+   "kind": "expression",
+   "contentId": "museum",
+   "korean": "박물관",
+   "meaning": "Museum",
+   "status": "needs_generation",
+   "linkedSign": "sign:museum",
+   "generation": {
+    "manifestKey": "expression/museum",
+    "assetPath": "assets/photos/expression-museum.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "박물관",
+    "sceneHint": "Museum",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "expression/restroom",
+   "kind": "expression",
+   "contentId": "restroom",
+   "korean": "화장실",
+   "meaning": "Restroom",
+   "status": "needs_generation",
+   "linkedSign": "sign:restroom",
+   "generation": {
+    "manifestKey": "expression/restroom",
+    "assetPath": "assets/photos/expression-restroom.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "화장실",
+    "sceneHint": "Restroom",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "dialogue/dialogue:directions",
+   "kind": "dialogue",
+   "contentId": "dialogue:directions",
+   "korean": "입구가 어디예요?",
+   "meaning": "Asking for directions",
+   "dialogue": "입구가 어디예요? / 저쪽이에요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:entrance",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:directions",
+    "assetPath": "assets/photos/dialogue-dialogue-directions.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "입구가 어디예요?",
+    "sceneHint": "Asking for directions",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "dialogue/dialogue:directions-crosswalk",
+   "kind": "dialogue",
+   "contentId": "dialogue:directions-crosswalk",
+   "korean": "길을 건너고 싶은데, 횡단보도가 어디예요?",
+   "meaning": "Finding the crosswalk",
+   "dialogue": "길을 건너고 싶은데, 횡단보도가 어디예요? / 앞 사거리에서 왼쪽으로 가세요. / 저쪽이요? 감사합니다.",
+   "status": "needs_generation",
+   "linkedSign": "sign:crosswalk",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:directions-crosswalk",
+    "assetPath": "assets/photos/dialogue-dialogue-directions-crosswalk.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "길을 건너고 싶은데, 횡단보도가 어디예요?",
+    "sceneHint": "Finding the crosswalk",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "directions",
+   "cardId": "dialogue/dialogue:directions-construction",
+   "kind": "dialogue",
+   "contentId": "dialogue:directions-construction",
+   "korean": "공사 중인데, 이 길로 가도 되나요?",
+   "meaning": "Walking around construction",
+   "dialogue": "공사 중인데, 이 길로 가도 되나요? / 오른쪽 길로 돌아가세요. / 그다음에는 똑바로 가면 되나요?",
+   "status": "needs_generation",
+   "linkedSign": "sign:construction",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:directions-construction",
+    "assetPath": "assets/photos/dialogue-dialogue-directions-construction.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "공사 중인데, 이 길로 가도 되나요?",
+    "sceneHint": "Walking around construction",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:ticket-office",
+   "kind": "sign",
+   "contentId": "sign:ticket-office",
+   "korean": "매표소",
+   "meaning": "Ticket office",
+   "currentArt": "assets/signs/expanded/ticket-office.svg",
+   "status": "real_photo",
+   "photo": {
+    "key": "sign:ticket-office",
+    "asset": "assets/photos/sign-ticket-office.jpg",
+    "title": "Andong station 20131123 120607.jpg",
+    "author": "안우석 This photo was taken with iPhone 5S",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Andong_station_20131123_120607.jpg",
+    "changes": "Resized to 800x600."
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:tourist-information",
+   "kind": "sign",
+   "contentId": "sign:tourist-information",
+   "korean": "관광 안내소",
+   "meaning": "Tourist information",
+   "currentArt": "assets/signs/expanded/tourist-information.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:tourist-information",
+    "assetPath": "assets/photos/sign-tourist-information.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "관광 안내소",
+    "sceneHint": "tourist information center Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:museum",
+   "kind": "sign",
+   "contentId": "sign:museum",
+   "korean": "박물관",
+   "meaning": "Museum",
+   "currentArt": "assets/signs/expanded/museum.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:museum",
+    "assetPath": "assets/photos/sign-museum.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "박물관",
+    "sceneHint": "museum Seoul entrance",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:admission-ticket",
+   "kind": "sign",
+   "contentId": "sign:admission-ticket",
+   "korean": "입장권",
+   "meaning": "Admission ticket",
+   "currentArt": "assets/signs/expanded/admission-ticket.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:admission-ticket",
+    "assetPath": "assets/photos/sign-admission-ticket.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "입장권",
+    "sceneHint": "ticket booth palace Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:opening-hours",
+   "kind": "sign",
+   "contentId": "sign:opening-hours",
+   "korean": "운영 시간",
+   "meaning": "Opening hours",
+   "currentArt": "assets/signs/expanded/opening-hours.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:opening-hours",
+    "assetPath": "assets/photos/sign-opening-hours.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "운영 시간",
+    "sceneHint": "opening hours sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:closed",
+   "kind": "sign",
+   "contentId": "sign:closed",
+   "korean": "휴관",
+   "meaning": "Closed today",
+   "currentArt": "assets/signs/expanded/closed.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:closed",
+    "assetPath": "assets/photos/sign-closed.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "휴관",
+    "sceneHint": "closed sign shop Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:photos-allowed",
+   "kind": "sign",
+   "contentId": "sign:photos-allowed",
+   "korean": "사진 촬영 가능",
+   "meaning": "Photography allowed",
+   "currentArt": "assets/signs/expanded/photos-allowed.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:photos-allowed",
+    "assetPath": "assets/photos/sign-photos-allowed.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "사진 촬영 가능",
+    "sceneHint": "photo zone Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:no-photos",
+   "kind": "sign",
+   "contentId": "sign:no-photos",
+   "korean": "촬영 금지",
+   "meaning": "No photography",
+   "currentArt": "assets/signs/expanded/no-photos.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:no-photos",
+    "assetPath": "assets/photos/sign-no-photos.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "촬영 금지",
+    "sceneHint": "no photography sign museum Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:exhibition",
+   "kind": "sign",
+   "contentId": "sign:exhibition",
+   "korean": "전시실",
+   "meaning": "Exhibition room",
+   "currentArt": "assets/signs/expanded/exhibition.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:exhibition",
+    "assetPath": "assets/photos/sign-exhibition.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "전시실",
+    "sceneHint": "exhibition hall National Museum of Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "sign/sign:park",
+   "kind": "sign",
+   "contentId": "sign:park",
+   "korean": "공원",
+   "meaning": "Park",
+   "currentArt": "assets/signs/expanded/park.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:park",
+    "assetPath": "assets/photos/sign-park.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "공원",
+    "sceneHint": "park Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "dialogue/dialogue:photo",
+   "kind": "dialogue",
+   "contentId": "dialogue:photo",
+   "korean": "사진을 찍어도 돼요?",
+   "meaning": "Asking to take a photo",
+   "dialogue": "사진을 찍어도 돼요? / 네, 괜찮아요.",
+   "status": "needs_generation",
+   "linkedSign": "sign:photos-allowed",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:photo",
+    "assetPath": "assets/photos/dialogue-dialogue-photo.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "사진을 찍어도 돼요?",
+    "sceneHint": "Asking to take a photo",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "dialogue/dialogue:sightseeing-tickets",
+   "kind": "dialogue",
+   "contentId": "dialogue:sightseeing-tickets",
+   "korean": "입장권 두 장 주세요. 입장료가 얼마예요?",
+   "meaning": "Buying museum tickets",
+   "dialogue": "입장권 두 장 주세요. 입장료가 얼마예요? / 성인 한 분에 만 원이에요. / 운영 시간은 몇 시까지예요?",
+   "status": "needs_generation",
+   "linkedSign": "sign:admission-ticket",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:sightseeing-tickets",
+    "assetPath": "assets/photos/dialogue-dialogue-sightseeing-tickets.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "입장권 두 장 주세요. 입장료가 얼마예요?",
+    "sceneHint": "Buying museum tickets",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "sightseeing",
+   "cardId": "dialogue/dialogue:sightseeing-photos",
+   "kind": "dialogue",
+   "contentId": "dialogue:sightseeing-photos",
+   "korean": "이 전시실에서 사진을 찍어도 되나요?",
+   "meaning": "Asking about photography",
+   "dialogue": "이 전시실에서 사진을 찍어도 되나요? / 네, 하지만 플래시는 사용하지 마세요. / 알겠습니다. 감사합니다.",
+   "status": "needs_generation",
+   "linkedSign": "sign:exhibition",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:sightseeing-photos",
+    "assetPath": "assets/photos/dialogue-dialogue-sightseeing-photos.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "이 전시실에서 사진을 찍어도 되나요?",
+    "sceneHint": "Asking about photography",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:information",
+   "kind": "sign",
+   "contentId": "sign:information",
+   "korean": "안내",
+   "meaning": "Information",
+   "currentArt": "assets/signs/expanded/information.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:information",
+    "assetPath": "assets/photos/sign-information.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "안내",
+    "sceneHint": "information desk Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:restroom",
+   "kind": "sign",
+   "contentId": "sign:restroom",
+   "korean": "화장실",
+   "meaning": "Restroom",
+   "currentArt": "assets/signs/expanded/restroom.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:restroom",
+    "assetPath": "assets/photos/sign-restroom.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "화장실",
+    "sceneHint": "restroom sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:men",
+   "kind": "sign",
+   "contentId": "sign:men",
+   "korean": "남자",
+   "meaning": "Men",
+   "currentArt": "assets/signs/expanded/men.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:men",
+    "assetPath": "assets/photos/sign-men.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "남자",
+    "sceneHint": "men restroom sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:women",
+   "kind": "sign",
+   "contentId": "sign:women",
+   "korean": "여자",
+   "meaning": "Women",
+   "currentArt": "assets/signs/expanded/women.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:women",
+    "assetPath": "assets/photos/sign-women.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "여자",
+    "sceneHint": "women restroom sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:occupied",
+   "kind": "sign",
+   "contentId": "sign:occupied",
+   "korean": "사용 중",
+   "meaning": "Occupied",
+   "currentArt": "assets/signs/expanded/occupied.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:occupied",
+    "assetPath": "assets/photos/sign-occupied.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "사용 중",
+    "sceneHint": "toilet occupied sign",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:lost-property",
+   "kind": "sign",
+   "contentId": "sign:lost-property",
+   "korean": "분실물 센터",
+   "meaning": "Lost property office",
+   "currentArt": "assets/signs/expanded/lost-property.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:lost-property",
+    "assetPath": "assets/photos/sign-lost-property.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "분실물 센터",
+    "sceneHint": "lost and found center Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:police-station",
+   "kind": "sign",
+   "contentId": "sign:police-station",
+   "korean": "경찰서",
+   "meaning": "Police station",
+   "currentArt": "assets/signs/expanded/police-station.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:police-station",
+    "assetPath": "assets/photos/sign-police-station.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "경찰서",
+    "sceneHint": "police station Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:hospital",
+   "kind": "sign",
+   "contentId": "sign:hospital",
+   "korean": "병원",
+   "meaning": "Hospital",
+   "currentArt": "assets/signs/expanded/hospital.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:hospital",
+    "assetPath": "assets/photos/sign-hospital.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "병원",
+    "sceneHint": "hospital Seoul",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:emergency-exit",
+   "kind": "sign",
+   "contentId": "sign:emergency-exit",
+   "korean": "비상구",
+   "meaning": "Emergency exit",
+   "currentArt": "assets/signs/expanded/emergency-exit.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:emergency-exit",
+    "assetPath": "assets/photos/sign-emergency-exit.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "비상구",
+    "sceneHint": "emergency exit sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "sign/sign:no-smoking",
+   "kind": "sign",
+   "contentId": "sign:no-smoking",
+   "korean": "금연",
+   "meaning": "No smoking",
+   "currentArt": "assets/signs/expanded/no-smoking.svg",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "sign:no-smoking",
+    "assetPath": "assets/photos/sign-no-smoking.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "금연",
+    "sceneHint": "no smoking sign Korea",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "expression/hello",
+   "kind": "expression",
+   "contentId": "hello",
+   "korean": "안녕하세요",
+   "meaning": "Hello",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/hello",
+    "assetPath": "assets/photos/expression-hello.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "안녕하세요",
+    "sceneHint": "Hello",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "expression/travel:slowly",
+   "kind": "expression",
+   "contentId": "travel:slowly",
+   "korean": "천천히 말해 주세요",
+   "meaning": "Please speak slowly",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/travel:slowly",
+    "assetPath": "assets/photos/expression-travel-slowly.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "천천히 말해 주세요",
+    "sceneHint": "Please speak slowly",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "expression/vocab:english",
+   "kind": "expression",
+   "contentId": "vocab:english",
+   "korean": "영어",
+   "meaning": "English",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "expression/vocab:english",
+    "assetPath": "assets/photos/expression-vocab-english.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "영어",
+    "sceneHint": "English",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "dialogue/dialogue:greeting",
+   "kind": "dialogue",
+   "contentId": "dialogue:greeting",
+   "korean": "안녕하세요.",
+   "meaning": "A simple greeting",
+   "dialogue": "안녕하세요. / 안녕하세요. / 천천히 말해 주세요.",
+   "status": "needs_generation",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:greeting",
+    "assetPath": "assets/photos/dialogue-dialogue-greeting.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "안녕하세요.",
+    "sceneHint": "A simple greeting",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "dialogue/dialogue:everyday-lost-phone",
+   "kind": "dialogue",
+   "contentId": "dialogue:everyday-lost-phone",
+   "korean": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
+   "meaning": "A lost phone",
+   "dialogue": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요? / 안내 데스크에 물어보세요. / 영어로 설명해 주실 수 있나요?",
+   "status": "needs_generation",
+   "linkedSign": "sign:lost-property",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:everyday-lost-phone",
+    "assetPath": "assets/photos/dialogue-dialogue-everyday-lost-phone.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
+    "sceneHint": "A lost phone",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  },
+  {
+   "category": "everyday",
+   "cardId": "dialogue/dialogue:everyday-restroom",
+   "kind": "dialogue",
+   "contentId": "dialogue:everyday-restroom",
+   "korean": "실례합니다. 화장실을 이용해도 되나요?",
+   "meaning": "Finding an available restroom",
+   "dialogue": "실례합니다. 화장실을 이용해도 되나요? / 지금은 사용 중이에요. 잠시 기다려 주세요. / 네, 감사합니다.",
+   "status": "needs_generation",
+   "linkedSign": "sign:occupied",
+   "generation": {
+    "manifestKey": "dialogue/dialogue:everyday-restroom",
+    "assetPath": "assets/photos/dialogue-dialogue-everyday-restroom.jpg",
+    "size": "800x600 JPEG (4:3), under 200 KB",
+    "exactKoreanText": "실례합니다. 화장실을 이용해도 되나요?",
+    "sceneHint": "Finding an available restroom",
+    "label": "AI-generated example (must stay marked as AI in the app)"
+   }
+  }
+ ]
+}

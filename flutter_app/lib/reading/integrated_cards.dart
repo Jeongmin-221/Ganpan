@@ -1,4 +1,5 @@
 import '../content.dart';
+import '../data/card_photo.dart';
 import '../data/travel_catalog.dart';
 import 'lesson_collection.dart';
 
@@ -81,6 +82,11 @@ Word? cardImage(TravelCatalog catalog, IntegratedCard card) {
   if (id == null) return null;
   return catalog.signs.where((s) => s.id == id && s.image != null).firstOrNull;
 }
+
+/// A real photo for a card: its own (card id or sign id), else the photo
+/// of the sign whose art the card borrows. Null when none is collected yet.
+CardPhoto? cardPhoto(IntegratedCard card) =>
+    cardPhotoFor([card.id, ?card.sign?.id, ?cardImageSigns[card.id]]);
 
 String _plain(String text) => text.replaceAll(RegExp(r'[\s.,!?。？！]'), '');
 

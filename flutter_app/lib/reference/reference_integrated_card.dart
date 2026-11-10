@@ -84,15 +84,14 @@ class CardLessonStep extends StatelessWidget {
 
   /// The card's main expression: picture, Korean, reading and meaning.
   Widget core(BuildContext context, Word word) {
-    final image = cardImage(catalog, card);
     final height = (MediaQuery.sizeOf(context).height * .3).clamp(140.0, 240.0);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (image != null)
+        if (CardPicture.available(catalog, card))
           ClipRRect(
             borderRadius: BorderRadius.circular(18),
-            child: SignPhoto(card: image, height: height, fit: BoxFit.contain),
+            child: CardPicture(card: card, catalog: catalog, height: height),
           )
         else
           Container(
@@ -259,14 +258,13 @@ class CardLessonStep extends StatelessWidget {
 
   Widget dialogue(BuildContext context) {
     final d = lesson.dialogue!;
-    final image = cardImage(catalog, card);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (image != null) ...[
+        if (CardPicture.available(catalog, card)) ...[
           ClipRRect(
             borderRadius: BorderRadius.circular(18),
-            child: SignPhoto(card: image, height: 130, fit: BoxFit.contain),
+            child: CardPicture(card: card, catalog: catalog, height: 150),
           ),
           const SizedBox(height: 12),
         ],
@@ -407,4 +405,87 @@ class _Pill extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// A card's picture: a real photo when one has been collected, otherwise the
+/// existing sign art, which keeps its "AI example" / illustration label.
+class CardPicture extends StatelessWidget {
+  final IntegratedCard card;
+  final TravelCatalog catalog;
+  final double height;
+
+  /// Grid thumbnails: no labels or captions, which stay in the lesson.
+  final bool compact;
+  const CardPicture({
+    super.key,
+    required this.card,
+    required this.catalog,
+    required this.height,
+    this.compact = false,
+  });
+
+  /// Whether this card has any picture at all.
+  static bool available(TravelCatalog catalog, IntegratedCard card) =>
+      cardPhoto(card) != null || cardImage(catalog, card) != null;
+
+  @override
+  Widget build(BuildContext context) {
+    final photo = cardPhoto(card);
+    final art = cardImage(catalog, card);
+    Widget fallback() => art == null
+        ? const SizedBox.shrink()
+        : SignPhoto(
+            card: art,
+            height: height,
+            label: !compact,
+            compact: compact,
+            fit: BoxFit.contain,
+          );
+    if (photo == null) return fallback();
+    return SizedBox(
+      key: ValueKey('card-photo-${photo.asset}'),
+      height: height,
+      width: double.infinity,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          // Photos are stored pre-cropped to 4:3 around the subject.
+          Image.asset(
+            photo.asset,
+            fit: BoxFit.cover,
+            semanticLabel: integratedTitle(context, card),
+            errorBuilder: (_, _, _) => fallback(),
+          ),
+          if (!compact)
+            Positioned(
+              right: 8,
+              bottom: 8,
+              left: 8,
+              child: Align(
+                alignment: Alignment.centerRight,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: const Color(0xaa000000),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 3,
+                    ),
+                    child: Text(
+                      photo.credit,
+                      key: const ValueKey('card-photo-credit'),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: Colors.white, fontSize: 9),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

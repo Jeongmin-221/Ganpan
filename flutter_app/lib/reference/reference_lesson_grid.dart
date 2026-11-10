@@ -10,7 +10,6 @@ import '../reading/category_learning_store.dart';
 import '../reading/integrated_cards.dart';
 import '../reading/reading_position.dart';
 import '../voice_service.dart';
-import '../widgets/sign_photo.dart';
 import 'reference_integrated_card.dart';
 import 'reference_lesson.dart';
 import 'reference_widgets.dart';
@@ -347,6 +346,7 @@ class _GridCard extends StatelessWidget {
     final i = R.index(category).clamp(0, R.tints.length - 1);
     final title = integratedTitle(context, card);
     final image = cardImage(catalog, card);
+    final photo = cardPhoto(card);
     return Semantics(
       button: true,
       label: uiKey(context, 'uCardParts', args: [title, '$learned', '$total']),
@@ -376,17 +376,16 @@ class _GridCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (image != null)
+                    if (photo != null || image != null)
                       ColoredBox(
                         color: R.tints[i].withValues(alpha: .5),
-                        // Whole picture (or its sign's focus region), never
-                        // cropped, so every card shows its own expression.
-                        child: SignPhoto(
-                          card: image,
+                        // A real photo (pre-cropped to 4:3), else the whole
+                        // sign art or its focus region, never cut off.
+                        child: CardPicture(
+                          card: card,
+                          catalog: catalog,
                           height: double.infinity,
-                          label: false,
                           compact: true,
-                          fit: BoxFit.contain,
                         ),
                       )
                     else
@@ -401,7 +400,8 @@ class _GridCard extends StatelessWidget {
                         ),
                       ),
                     // AI sign examples stay marked as examples, not photos.
-                    if (image?.image?.endsWith('.jpg') ?? false)
+                    if (photo == null &&
+                        (image?.image?.endsWith('.jpg') ?? false))
                       Positioned(
                         left: 5,
                         bottom: 5,
@@ -426,7 +426,8 @@ class _GridCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (image != null && card.dialogue != null)
+                    if ((photo != null || image != null) &&
+                        card.dialogue != null)
                       Positioned(
                         right: 5,
                         bottom: 5,
