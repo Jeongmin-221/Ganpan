@@ -399,9 +399,10 @@ class _GridCard extends StatelessWidget {
                           ),
                         ),
                       ),
-                    // AI sign examples stay marked as examples, not photos.
-                    if (photo == null &&
-                        (image?.image?.endsWith('.jpg') ?? false))
+                    // Generated scenes keep the existing AI example badge.
+                    if (photo?.aiGenerated == true ||
+                        (photo == null &&
+                            (image?.image?.endsWith('.jpg') ?? false)))
                       Positioned(
                         left: 5,
                         bottom: 5,

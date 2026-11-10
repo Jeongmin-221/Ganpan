@@ -1,9 +1,10 @@
 {
- "about": "Card picture status for Traversation learning cards. Real photos live in flutter_app/assets/photos and are listed in lib/data/card_photos.dart (CardPhoto). cardPhoto() looks up the card id, then the sign id, then the linked sign.",
+ "about": "Card picture status for all 115 Traversation learning cards. Existing real-photo credits are preserved; 80 reviewed AI scenes serve 88 card rows. cardPhoto() looks up card id, sign id, then linked sign. Actual full prompts and review/hash records are in AI_CARD_PHOTO_BATCHES.json.",
  "howToAddAnImage": [
-  "Save the image at generation.assetPath (800x600 JPEG, 4:3).",
-  "Add an entry for generation.manifestKey to lib/data/card_photos.dart. AI images must use a license/author that marks them as AI-generated and must not claim a real location.",
-  "Run flutter test test/card_photos_test.dart and the APK asset check."
+  "Use the built-in image generation tool; generate one unique asset per manifestKey and preserve original PNGs outside Flutter assets.",
+  "Visually review source Korean and meaning; import with tool/manage_ai_card_photos.py --records <reviewed-batch.json>. This refuses to overwrite files and writes lib/data/ai_card_photos.dart.",
+  "Inspect the optimized batch sheet at 400x300 and 110x82, then record the explicit review with --approve-batch <batch>. Never mark unreviewed images complete.",
+  "Run flutter test test/card_photos_test.dart and inspect the rebuilt APK assets from the documented ASCII build path."
  ],
  "summary": {
   "totalCards": 115,
@@ -13,7 +14,9 @@
   "uniquePhotos": 18,
   "uniqueImagesToGenerate": 0,
   "aiGeneratedCards": 88,
-  "uniqueAiGeneratedImages": 80
+  "uniqueAiGeneratedImages": 80,
+  "coveredCards": 115,
+  "uniqueBundledImages": 98
  },
  "cards": [
   {

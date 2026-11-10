@@ -1,4 +1,4 @@
-// Real photos on learning cards: files, licences and where they are shown.
+// Card images: files, real-photo licences, AI provenance and display paths.
 import 'dart:io';
 import 'dart:convert';
 import 'dart:ui' as ui;
@@ -130,6 +130,13 @@ void main() {
         expect(codecSize, [800, 600]);
       }
       expect(status['summary']['uniqueAiGeneratedImages'], images.length);
+      expect(images.length, 80);
+      expect(rows.where((row) => row['status'] == 'ai_generated').length, 88);
+      expect(
+        rows.where((row) => row['status'].startsWith('real_photo')).length,
+        27,
+      );
+      expect(rows.every((row) => row['photo'] != null), isTrue);
       expect(cardPhotos.values.where((p) => !p.aiGenerated).length, 18);
     },
   );
@@ -153,51 +160,78 @@ void main() {
     expect(photos.length, cardPhotos.values.map((p) => p.asset).toSet().length);
   });
 
-  testWidgets('grid thumbnails and the lesson picture use the real photo', (
-    t,
-  ) async {
-    SharedPreferences.setMockInitialValues({});
-    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('flutter_tts'),
-          (c) async => c.method == 'getVoices' ? [] : 1,
+  for (final sample in [
+    ('transport', 'sign/sign:exit'),
+    ('sightseeing', 'sign/sign:opening-hours'),
+    ('restaurant', 'expression/vocab:side-dish'),
+    ('restaurant', 'dialogue/dialogue:restaurant-allergy'),
+  ]) {
+    testWidgets(
+      'grid and lesson share the image and correct credit: ${sample.$2}',
+      (t) async {
+        SharedPreferences.setMockInitialValues({});
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              const MethodChannel('flutter_tts'),
+              (c) async => c.method == 'getVoices' ? [] : 1,
+            );
+        t.view.physicalSize = const Size(390, 844);
+        t.view.devicePixelRatio = 1;
+        addTearDown(t.view.resetPhysicalSize);
+        addTearDown(t.view.resetDevicePixelRatio);
+        final prefs = await SharedPreferences.getInstance();
+        final reading = ReadingPositionStore(prefs);
+        addTearDown(reading.dispose);
+        final cards = integratedCards(travelCatalog, sample.$1);
+        final index = cards.indexWhere((card) => card.id == sample.$2);
+        expect(index, greaterThanOrEqualTo(0));
+        final picture = cardPhoto(cards[index])!;
+        await t.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ReferenceLessonGrid(
+              category: travelCatalog.category(sample.$1)!,
+              store: LearningStore(prefs),
+              reading: reading,
+              voice: _Voice(),
+            ),
+          ),
         );
-    t.view.physicalSize = const Size(390, 844);
-    t.view.devicePixelRatio = 1;
-    addTearDown(t.view.resetPhysicalSize);
-    addTearDown(t.view.resetDevicePixelRatio);
-    final prefs = await SharedPreferences.getInstance();
-    final reading = ReadingPositionStore(prefs);
-    addTearDown(reading.dispose);
-    await t.pumpWidget(
-      MaterialApp(
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: ReferenceLessonGrid(
-          category: travelCatalog.category('transport')!,
-          store: LearningStore(prefs),
-          reading: reading,
-          voice: _Voice(),
-        ),
-      ),
+        await t.pumpAndSettle();
+        final gridFinder = find.byKey(const ValueKey('lesson-card-grid'));
+        final grid = t.widget<GridView>(gridFinder);
+        expect(
+          (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+              .crossAxisCount,
+          3,
+        );
+        final tile = find.byKey(ValueKey('grid-card-$index'));
+        await t.scrollUntilVisible(
+          tile,
+          200,
+          scrollable: find.descendant(
+            of: gridFinder,
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await t.pumpAndSettle();
+        final photo = find.byKey(ValueKey('card-photo-${picture.asset}'));
+        expect(find.descendant(of: tile, matching: photo), findsOneWidget);
+        expect(
+          find.descendant(
+            of: tile,
+            matching: find.byKey(const ValueKey('grid-card-ai')),
+          ),
+          picture.aiGenerated ? findsOneWidget : findsNothing,
+        );
+        expect(find.byKey(const ValueKey('card-photo-credit')), findsNothing);
+        await t.tap(tile);
+        await t.pumpAndSettle();
+        expect(photo, findsOneWidget);
+        expect(find.text(picture.credit), findsOneWidget);
+        expect(t.takeException(), isNull);
+      },
     );
-    await t.pumpAndSettle();
-    final exit = cardPhotos['sign:exit']!;
-    final photo = find.byKey(ValueKey('card-photo-${exit.asset}'));
-    // Thumbnail: the photo, without the credit caption.
-    expect(
-      find.descendant(
-        of: find.byKey(const ValueKey('grid-card-0')),
-        matching: photo,
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const ValueKey('card-photo-credit')), findsNothing);
-    await t.tap(find.byKey(const ValueKey('grid-card-0')));
-    await t.pumpAndSettle();
-    // Lesson: the same photo, large, with its author and licence.
-    expect(photo, findsOneWidget);
-    expect(find.text(exit.credit), findsOneWidget);
-    expect(t.takeException(), isNull);
-  });
+  }
 }

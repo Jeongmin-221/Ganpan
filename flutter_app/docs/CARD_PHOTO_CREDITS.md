@@ -5,7 +5,9 @@ Generated from `lib/data/card_photos.dart`; full per-card data is in `CARD_PHOTO
 - Cards: **115**
 - Own real photo: **22** cards
 - Real photo through the linked sign (dialogue/expression cards): **5** cards
-- Still need an image: **88** cards (80 unique images, since shared signs use one image)
+- AI-generated: **88** cards, using **80** unique reviewed images
+- Still need an image: **0** cards
+- Total covered: **115/115** cards
 - Unique photos: **18** (Wikimedia Commons and Flickr via Openverse; CC0, CC BY and CC BY-SA only)
 
 All photos are 800×600 JPEG copies of the originals. CC BY-SA photos: the changed copy is shared under the same licence. In the app the credit shows on the lesson picture and in Settings → About this app → licences ("Card photos").
@@ -33,95 +35,103 @@ All photos are 800×600 JPEG copies of the originals. CC BY-SA photos: the chang
 | `sign:check-in` | [Check-in counter of Holiday Inn Express Beijing Zhongguancun Tech Park (20240830120312).jpg](https://commons.wikimedia.org/wiki/File:Check-in_counter_of_Holiday_Inn_Express_Beijing_Zhongguancun_Tech_Park_(20240830120312).jpg) | N509FZ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | Cropped to 4:3, resized |
 | `sign:elevator` | [20240518 김포공항역 엘리베이터](https://commons.wikimedia.org/w/index.php?curid=148462642) | Striker9498 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | Resized |
 
-## Cards that still need an image
+## AI-generated learning images
 
-| Category | Card | Korean | Target asset |
+Created with Codex built-in `image_gen.imagegen`; no image search or external
+API key. These are fictional, photorealistic educational scenes, not photographs
+of identified real locations. App lesson captions say **AI 생성 학습 이미지**;
+grid thumbnails retain the existing localized AI-example badge. AI entries
+are not assigned real photographer credits or Creative Commons licences.
+
+Full prompts, Hangul/scene reviews, original paths, SHA-256 values, sharing and
+batch history: [AI_CARD_PHOTO_BATCHES.json](AI_CARD_PHOTO_BATCHES.json).
+Final validation and sizes: [AI_CARD_PHOTO_REPORT.md](AI_CARD_PHOTO_REPORT.md).
+Applicable output terms were checked at
+[OpenAI Terms of Use](https://openai.com/policies/row-terms-of-use/) on 2026-11-10.
+
+All application images are 800×600 JPEG. Large source PNGs are preserved locally
+under repository `output/imagegen/traversation/originals/` and are not Flutter
+assets. The existing real-photo credits above remain unchanged.
+
+| Key | Korean | App asset | Shared card rows |
 |---|---|---|---|
-| restaurant | `sign/sign:takeaway` | 포장 | `assets/photos/sign-takeaway.jpg` |
-| restaurant | `sign/sign:open` | 영업중 | `assets/photos/sign-open.jpg` |
-| restaurant | `sign/sign:checkout` | 계산 | `assets/photos/sign-checkout.jpg` |
-| restaurant | `sign/sign:dine-in` | 매장 식사 | `assets/photos/sign-dine-in.jpg` |
-| restaurant | `sign/sign:order` | 주문 | `assets/photos/sign-order.jpg` |
-| restaurant | `expression/vocab:side-dish` | 반찬 | `assets/photos/expression-vocab-side-dish.jpg` |
-| restaurant | `dialogue/dialogue:takeaway` | 드시고 가세요? | `assets/photos/dialogue-dialogue-takeaway.jpg` |
-| restaurant | `dialogue/dialogue:restaurant-dine-in` | 두 명인데, 자리가 있나요? | `assets/photos/dialogue-dialogue-restaurant-dine-in.jpg` |
-| restaurant | `dialogue/dialogue:restaurant-allergy` | 땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요? | `assets/photos/dialogue-dialogue-restaurant-allergy.jpg` |
-| cafe | `sign/sign:takeaway` | 포장 | `assets/photos/sign-takeaway.jpg` |
-| cafe | `sign/sign:open` | 영업중 | `assets/photos/sign-open.jpg` |
-| cafe | `sign/sign:checkout` | 계산 | `assets/photos/sign-checkout.jpg` |
-| cafe | `sign/sign:order-counter` | 주문하는 곳 | `assets/photos/sign-order-counter.jpg` |
-| cafe | `sign/sign:pickup` | 픽업 | `assets/photos/sign-pickup.jpg` |
-| cafe | `sign/sign:decaf` | 디카페인 | `assets/photos/sign-decaf.jpg` |
-| cafe | `sign/sign:takeout` | 테이크아웃 | `assets/photos/sign-takeout.jpg` |
-| cafe | `expression/water` | 물 | `assets/photos/expression-water.jpg` |
-| cafe | `expression/vocab:ice` | 얼음 | `assets/photos/expression-vocab-ice.jpg` |
-| cafe | `expression/vocab:hot` | 뜨겁다 | `assets/photos/expression-vocab-hot.jpg` |
-| cafe | `dialogue/dialogue:cafe-iced-latte` | 아이스 라테 한 잔 주세요. | `assets/photos/dialogue-dialogue-cafe-iced-latte.jpg` |
-| cafe | `dialogue/dialogue:cafe-milk` | 우유를 따로 주실 수 있나요? | `assets/photos/dialogue-dialogue-cafe-milk.jpg` |
-| transport | `sign/sign:card-top-up` | 교통카드 충전 | `assets/photos/sign-card-top-up.jpg` |
-| transport | `sign/sign:taxi-stand` | 택시 승강장 | `assets/photos/sign-taxi-stand.jpg` |
-| transport | `expression/travel:airport` | 공항에 가고 싶어요 | `assets/photos/expression-travel-airport.jpg` |
-| transport | `dialogue/dialogue:transport-top-up` | 교통카드를 충전하고 싶어요. | `assets/photos/dialogue-dialogue-transport-top-up.jpg` |
-| shopping | `sign/sign:pharmacy` | 약국 | `assets/photos/sign-pharmacy.jpg` |
-| shopping | `sign/sign:open` | 영업중 | `assets/photos/sign-open.jpg` |
-| shopping | `sign/sign:store` | 편의점 | `assets/photos/sign-store.jpg` |
-| shopping | `sign/sign:checkout` | 계산 | `assets/photos/sign-checkout.jpg` |
-| shopping | `sign/sign:discount` | 할인 | `assets/photos/sign-discount.jpg` |
-| shopping | `sign/sign:cashier` | 계산대 | `assets/photos/sign-cashier.jpg` |
-| shopping | `sign/sign:exchange` | 교환 | `assets/photos/sign-exchange.jpg` |
-| shopping | `sign/sign:refund` | 환불 | `assets/photos/sign-refund.jpg` |
-| shopping | `sign/sign:tax-free` | 면세 | `assets/photos/sign-tax-free.jpg` |
-| shopping | `sign/sign:card-payment` | 카드 결제 | `assets/photos/sign-card-payment.jpg` |
-| shopping | `dialogue/dialogue:shopping` | 계산해 주세요. | `assets/photos/dialogue-dialogue-shopping.jpg` |
-| shopping | `dialogue/dialogue:shopping-exchange` | 이 옷을 다른 사이즈로 교환할 수 있나요? | `assets/photos/dialogue-dialogue-shopping-exchange.jpg` |
-| shopping | `dialogue/dialogue:shopping-pharmacy` | 감기약이 있나요? | `assets/photos/dialogue-dialogue-shopping-pharmacy.jpg` |
-| stay | `sign/sign:hotel` | 호텔 | `assets/photos/sign-hotel.jpg` |
-| stay | `sign/sign:front-desk` | 프런트 | `assets/photos/sign-front-desk.jpg` |
-| stay | `sign/sign:check-out` | 체크아웃 | `assets/photos/sign-check-out.jpg` |
-| stay | `sign/sign:guest-room` | 객실 | `assets/photos/sign-guest-room.jpg` |
-| stay | `sign/sign:emergency-stairs` | 비상계단 | `assets/photos/sign-emergency-stairs.jpg` |
-| stay | `sign/sign:wifi` | 와이파이 | `assets/photos/sign-wifi.jpg` |
-| stay | `sign/sign:non-smoking-room` | 금연 객실 | `assets/photos/sign-non-smoking-room.jpg` |
-| stay | `dialogue/dialogue:stay-check-in` | 체크인하려고요. 예약했어요. | `assets/photos/dialogue-dialogue-stay-check-in.jpg` |
-| stay | `dialogue/dialogue:stay-wifi-towels` | 수건 한 장 더 받을 수 있을까요? | `assets/photos/dialogue-dialogue-stay-wifi-towels.jpg` |
-| directions | `sign/sign:pharmacy` | 약국 | `assets/photos/sign-pharmacy.jpg` |
-| directions | `sign/sign:store` | 편의점 | `assets/photos/sign-store.jpg` |
-| directions | `sign/sign:entrance` | 입구 | `assets/photos/sign-entrance.jpg` |
-| directions | `sign/sign:information` | 안내 | `assets/photos/sign-information.jpg` |
-| directions | `sign/sign:crosswalk` | 횡단보도 | `assets/photos/sign-crosswalk.jpg` |
-| directions | `sign/sign:underpass` | 지하도 | `assets/photos/sign-underpass.jpg` |
-| directions | `sign/sign:this-way` | 이쪽 | `assets/photos/sign-this-way.jpg` |
-| directions | `sign/sign:construction` | 공사 중 | `assets/photos/sign-construction.jpg` |
-| directions | `expression/museum` | 박물관 | `assets/photos/expression-museum.jpg` |
-| directions | `expression/restroom` | 화장실 | `assets/photos/expression-restroom.jpg` |
-| directions | `dialogue/dialogue:directions` | 입구가 어디예요? | `assets/photos/dialogue-dialogue-directions.jpg` |
-| directions | `dialogue/dialogue:directions-crosswalk` | 길을 건너고 싶은데, 횡단보도가 어디예요? | `assets/photos/dialogue-dialogue-directions-crosswalk.jpg` |
-| directions | `dialogue/dialogue:directions-construction` | 공사 중인데, 이 길로 가도 되나요? | `assets/photos/dialogue-dialogue-directions-construction.jpg` |
-| sightseeing | `sign/sign:tourist-information` | 관광 안내소 | `assets/photos/sign-tourist-information.jpg` |
-| sightseeing | `sign/sign:museum` | 박물관 | `assets/photos/sign-museum.jpg` |
-| sightseeing | `sign/sign:admission-ticket` | 입장권 | `assets/photos/sign-admission-ticket.jpg` |
-| sightseeing | `sign/sign:opening-hours` | 운영 시간 | `assets/photos/sign-opening-hours.jpg` |
-| sightseeing | `sign/sign:closed` | 휴관 | `assets/photos/sign-closed.jpg` |
-| sightseeing | `sign/sign:photos-allowed` | 사진 촬영 가능 | `assets/photos/sign-photos-allowed.jpg` |
-| sightseeing | `sign/sign:no-photos` | 촬영 금지 | `assets/photos/sign-no-photos.jpg` |
-| sightseeing | `sign/sign:exhibition` | 전시실 | `assets/photos/sign-exhibition.jpg` |
-| sightseeing | `sign/sign:park` | 공원 | `assets/photos/sign-park.jpg` |
-| sightseeing | `dialogue/dialogue:photo` | 사진을 찍어도 돼요? | `assets/photos/dialogue-dialogue-photo.jpg` |
-| sightseeing | `dialogue/dialogue:sightseeing-tickets` | 입장권 두 장 주세요. 입장료가 얼마예요? | `assets/photos/dialogue-dialogue-sightseeing-tickets.jpg` |
-| sightseeing | `dialogue/dialogue:sightseeing-photos` | 이 전시실에서 사진을 찍어도 되나요? | `assets/photos/dialogue-dialogue-sightseeing-photos.jpg` |
-| everyday | `sign/sign:information` | 안내 | `assets/photos/sign-information.jpg` |
-| everyday | `sign/sign:restroom` | 화장실 | `assets/photos/sign-restroom.jpg` |
-| everyday | `sign/sign:men` | 남자 | `assets/photos/sign-men.jpg` |
-| everyday | `sign/sign:women` | 여자 | `assets/photos/sign-women.jpg` |
-| everyday | `sign/sign:occupied` | 사용 중 | `assets/photos/sign-occupied.jpg` |
-| everyday | `sign/sign:lost-property` | 분실물 센터 | `assets/photos/sign-lost-property.jpg` |
-| everyday | `sign/sign:police-station` | 경찰서 | `assets/photos/sign-police-station.jpg` |
-| everyday | `sign/sign:hospital` | 병원 | `assets/photos/sign-hospital.jpg` |
-| everyday | `sign/sign:emergency-exit` | 비상구 | `assets/photos/sign-emergency-exit.jpg` |
-| everyday | `sign/sign:no-smoking` | 금연 | `assets/photos/sign-no-smoking.jpg` |
-| everyday | `expression/hello` | 안녕하세요 | `assets/photos/expression-hello.jpg` |
-| everyday | `expression/travel:slowly` | 천천히 말해 주세요 | `assets/photos/expression-travel-slowly.jpg` |
-| everyday | `expression/vocab:english` | 영어 | `assets/photos/expression-vocab-english.jpg` |
-| everyday | `dialogue/dialogue:greeting` | 안녕하세요. | `assets/photos/dialogue-dialogue-greeting.jpg` |
-| everyday | `dialogue/dialogue:everyday-lost-phone` | 휴대전화를 잃어버렸어요. 분실물 센터가 어디예요? | `assets/photos/dialogue-dialogue-everyday-lost-phone.jpg` |
-| everyday | `dialogue/dialogue:everyday-restroom` | 실례합니다. 화장실을 이용해도 되나요? | `assets/photos/dialogue-dialogue-everyday-restroom.jpg` |
+| `sign:opening-hours` | 운영 시간 | `assets/photos/sign-opening-hours.jpg` | 1 |
+| `sign:pharmacy` | 약국 | `assets/photos/sign-pharmacy.jpg` | 2 |
+| `sign:no-photos` | 촬영 금지 | `assets/photos/sign-no-photos.jpg` | 1 |
+| `sign:entrance` | 입구 | `assets/photos/sign-entrance.jpg` | 1 |
+| `sign:hotel` | 호텔 | `assets/photos/sign-hotel.jpg` | 1 |
+| `sign:takeaway` | 포장 | `assets/photos/sign-takeaway.jpg` | 2 |
+| `sign:open` | 영업중 | `assets/photos/sign-open.jpg` | 3 |
+| `sign:checkout` | 계산 | `assets/photos/sign-checkout.jpg` | 3 |
+| `sign:dine-in` | 매장 식사 | `assets/photos/sign-dine-in.jpg` | 1 |
+| `sign:order` | 주문 | `assets/photos/sign-order.jpg` | 1 |
+| `expression/vocab:side-dish` | 반찬 | `assets/photos/expression-vocab-side-dish.jpg` | 1 |
+| `dialogue/dialogue:takeaway` | 드시고 가세요? | `assets/photos/dialogue-dialogue-takeaway.jpg` | 1 |
+| `dialogue/dialogue:restaurant-dine-in` | 두 명인데, 자리가 있나요? | `assets/photos/dialogue-dialogue-restaurant-dine-in.jpg` | 1 |
+| `dialogue/dialogue:restaurant-allergy` | 땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요? | `assets/photos/dialogue-dialogue-restaurant-allergy.jpg` | 1 |
+| `sign:order-counter` | 주문하는 곳 | `assets/photos/sign-order-counter.jpg` | 1 |
+| `sign:pickup` | 픽업 | `assets/photos/sign-pickup.jpg` | 1 |
+| `sign:decaf` | 디카페인 | `assets/photos/sign-decaf.jpg` | 1 |
+| `sign:takeout` | 테이크아웃 | `assets/photos/sign-takeout.jpg` | 1 |
+| `expression/water` | 물 | `assets/photos/expression-water.jpg` | 1 |
+| `expression/vocab:ice` | 얼음 | `assets/photos/expression-vocab-ice.jpg` | 1 |
+| `expression/vocab:hot` | 뜨겁다 | `assets/photos/expression-vocab-hot.jpg` | 1 |
+| `dialogue/dialogue:cafe-iced-latte` | 아이스 라테 한 잔 주세요. | `assets/photos/dialogue-dialogue-cafe-iced-latte.jpg` | 1 |
+| `dialogue/dialogue:cafe-milk` | 우유를 따로 주실 수 있나요? | `assets/photos/dialogue-dialogue-cafe-milk.jpg` | 1 |
+| `sign:card-top-up` | 교통카드 충전 | `assets/photos/sign-card-top-up.jpg` | 1 |
+| `sign:taxi-stand` | 택시 승강장 | `assets/photos/sign-taxi-stand.jpg` | 1 |
+| `expression/travel:airport` | 공항에 가고 싶어요 | `assets/photos/expression-travel-airport.jpg` | 1 |
+| `dialogue/dialogue:transport-top-up` | 교통카드를 충전하고 싶어요. | `assets/photos/dialogue-dialogue-transport-top-up.jpg` | 1 |
+| `sign:store` | 편의점 | `assets/photos/sign-store.jpg` | 2 |
+| `sign:discount` | 할인 | `assets/photos/sign-discount.jpg` | 1 |
+| `sign:cashier` | 계산대 | `assets/photos/sign-cashier.jpg` | 1 |
+| `sign:exchange` | 교환 | `assets/photos/sign-exchange.jpg` | 1 |
+| `sign:refund` | 환불 | `assets/photos/sign-refund.jpg` | 1 |
+| `sign:tax-free` | 면세 | `assets/photos/sign-tax-free.jpg` | 1 |
+| `sign:card-payment` | 카드 결제 | `assets/photos/sign-card-payment.jpg` | 1 |
+| `dialogue/dialogue:shopping` | 계산해 주세요. | `assets/photos/dialogue-dialogue-shopping.jpg` | 1 |
+| `dialogue/dialogue:shopping-exchange` | 이 옷을 다른 사이즈로 교환할 수 있나요? | `assets/photos/dialogue-dialogue-shopping-exchange.jpg` | 1 |
+| `dialogue/dialogue:shopping-pharmacy` | 감기약이 있나요? | `assets/photos/dialogue-dialogue-shopping-pharmacy.jpg` | 1 |
+| `sign:front-desk` | 프런트 | `assets/photos/sign-front-desk.jpg` | 1 |
+| `sign:check-out` | 체크아웃 | `assets/photos/sign-check-out.jpg` | 1 |
+| `sign:guest-room` | 객실 | `assets/photos/sign-guest-room.jpg` | 1 |
+| `sign:emergency-stairs` | 비상계단 | `assets/photos/sign-emergency-stairs.jpg` | 1 |
+| `sign:wifi` | 와이파이 | `assets/photos/sign-wifi.jpg` | 1 |
+| `sign:non-smoking-room` | 금연 객실 | `assets/photos/sign-non-smoking-room.jpg` | 1 |
+| `dialogue/dialogue:stay-check-in` | 체크인하려고요. 예약했어요. | `assets/photos/dialogue-dialogue-stay-check-in.jpg` | 1 |
+| `dialogue/dialogue:stay-wifi-towels` | 수건 한 장 더 받을 수 있을까요? | `assets/photos/dialogue-dialogue-stay-wifi-towels.jpg` | 1 |
+| `sign:information` | 안내 | `assets/photos/sign-information.jpg` | 2 |
+| `sign:crosswalk` | 횡단보도 | `assets/photos/sign-crosswalk.jpg` | 1 |
+| `sign:underpass` | 지하도 | `assets/photos/sign-underpass.jpg` | 1 |
+| `sign:this-way` | 이쪽 | `assets/photos/sign-this-way.jpg` | 1 |
+| `sign:construction` | 공사 중 | `assets/photos/sign-construction.jpg` | 1 |
+| `expression/museum` | 박물관 | `assets/photos/expression-museum.jpg` | 1 |
+| `expression/restroom` | 화장실 | `assets/photos/expression-restroom.jpg` | 1 |
+| `dialogue/dialogue:directions` | 입구가 어디예요? | `assets/photos/dialogue-dialogue-directions.jpg` | 1 |
+| `dialogue/dialogue:directions-crosswalk` | 길을 건너고 싶은데, 횡단보도가 어디예요? | `assets/photos/dialogue-dialogue-directions-crosswalk.jpg` | 1 |
+| `dialogue/dialogue:directions-construction` | 공사 중인데, 이 길로 가도 되나요? | `assets/photos/dialogue-dialogue-directions-construction.jpg` | 1 |
+| `sign:tourist-information` | 관광 안내소 | `assets/photos/sign-tourist-information.jpg` | 1 |
+| `sign:museum` | 박물관 | `assets/photos/sign-museum.jpg` | 1 |
+| `sign:admission-ticket` | 입장권 | `assets/photos/sign-admission-ticket.jpg` | 1 |
+| `sign:closed` | 휴관 | `assets/photos/sign-closed.jpg` | 1 |
+| `sign:photos-allowed` | 사진 촬영 가능 | `assets/photos/sign-photos-allowed.jpg` | 1 |
+| `sign:exhibition` | 전시실 | `assets/photos/sign-exhibition.jpg` | 1 |
+| `sign:park` | 공원 | `assets/photos/sign-park.jpg` | 1 |
+| `dialogue/dialogue:photo` | 사진을 찍어도 돼요? | `assets/photos/dialogue-dialogue-photo.jpg` | 1 |
+| `dialogue/dialogue:sightseeing-tickets` | 입장권 두 장 주세요. 입장료가 얼마예요? | `assets/photos/dialogue-dialogue-sightseeing-tickets.jpg` | 1 |
+| `dialogue/dialogue:sightseeing-photos` | 이 전시실에서 사진을 찍어도 되나요? | `assets/photos/dialogue-dialogue-sightseeing-photos.jpg` | 1 |
+| `sign:restroom` | 화장실 | `assets/photos/sign-restroom.jpg` | 1 |
+| `sign:men` | 남자 | `assets/photos/sign-men.jpg` | 1 |
+| `sign:women` | 여자 | `assets/photos/sign-women.jpg` | 1 |
+| `sign:occupied` | 사용 중 | `assets/photos/sign-occupied.jpg` | 1 |
+| `sign:lost-property` | 분실물 센터 | `assets/photos/sign-lost-property.jpg` | 1 |
+| `sign:police-station` | 경찰서 | `assets/photos/sign-police-station.jpg` | 1 |
+| `sign:hospital` | 병원 | `assets/photos/sign-hospital.jpg` | 1 |
+| `sign:emergency-exit` | 비상구 | `assets/photos/sign-emergency-exit.jpg` | 1 |
+| `sign:no-smoking` | 금연 | `assets/photos/sign-no-smoking.jpg` | 1 |
+| `expression/hello` | 안녕하세요 | `assets/photos/expression-hello.jpg` | 1 |
+| `expression/travel:slowly` | 천천히 말해 주세요 | `assets/photos/expression-travel-slowly.jpg` | 1 |
+| `expression/vocab:english` | 영어 | `assets/photos/expression-vocab-english.jpg` | 1 |
+| `dialogue/dialogue:greeting` | 안녕하세요. | `assets/photos/dialogue-dialogue-greeting.jpg` | 1 |
+| `dialogue/dialogue:everyday-lost-phone` | 휴대전화를 잃어버렸어요. 분실물 센터가 어디예요? | `assets/photos/dialogue-dialogue-everyday-lost-phone.jpg` | 1 |
+| `dialogue/dialogue:everyday-restroom` | 실례합니다. 화장실을 이용해도 되나요? | `assets/photos/dialogue-dialogue-everyday-restroom.jpg` | 1 |

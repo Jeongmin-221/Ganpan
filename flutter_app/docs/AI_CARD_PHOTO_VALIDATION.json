@@ -1,0 +1,40 @@
+{
+ "date": "2026-11-10 Asia/Seoul",
+ "status": "pass",
+ "apk": "flutter_app/build/app/outputs/flutter-apk/app-debug.apk",
+ "apkBytes": 155334719,
+ "apkSha256": "39335651d76218c966686e8af0820fda9067fe2d1b880a7e9fa607cd201f58bf",
+ "baselineApkBytes": 155319424,
+ "apkByteIncrease": 15295,
+ "expectedFlutterAssets": 222,
+ "missingFlutterAssets": [],
+ "matchedPhotoHashes": 98,
+ "aiPhotos": 80,
+ "realPhotos": 18,
+ "all115CardsMapped": true,
+ "unreviewedImages": 0,
+ "decoded800x600Images": 98,
+ "aiJpegSourceBytes": 9632377,
+ "aiJpegCompressedApkBytes": 9632377,
+ "originalPngOrGgufInApk": false,
+ "deviceInstallOrExecution": "Not performed; artifact inspection only",
+ "buildAttempts": [
+  {
+   "attempt": 1,
+   "build": "success",
+   "assetAudit": "failed: only the 80 new photo assets survived; old assets and manifests missing after path alias change"
+  },
+  {
+   "attempt": 2,
+   "build": "success",
+   "assetAudit": "passed: rebuild from the same ASCII junction restored all 222 required assets"
+  }
+ ],
+ "buildCommand": "flutter build apk --debug --no-pub --target-platform android-arm64 --android-project-arg=kotlin.incremental=false --android-project-arg=android.overridePathCheck=true --android-project-arg=hyAiPack=false",
+ "buildDirectoryAlias": "C:\\Users\\aruuu\\.codex\\tools\\ganpan-travel-workspace\\flutter_app",
+ "scopedTestsPassed": 23,
+ "staticAnalysis": "No issues found",
+ "compressedZipEntryByteIncrease": 9640215,
+ "nonEntryArchiveByteDecrease": 9624920,
+ "apkSizeComparisonNote": "Incremental ZIP free-gap reuse offsets much of the added payload; image payload cost remains 9,632,377 bytes."
+}

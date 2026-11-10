@@ -40,7 +40,7 @@
     "koreanExact": true,
     "meaningMatches": true,
     "photorealistic": true,
-    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "notes": "Source and optimized 400x300/110x82 sheet visually checked; exact core Korean, meaning, realistic materials, perspective and lighting verified.",
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true
    },
@@ -74,7 +74,7 @@
     "koreanExact": true,
     "meaningMatches": true,
     "photorealistic": true,
-    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "notes": "Source and optimized 400x300/110x82 sheet visually checked; exact core Korean, meaning, realistic materials, perspective and lighting verified.",
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true
    },
@@ -109,7 +109,7 @@
     "koreanExact": true,
     "meaningMatches": true,
     "photorealistic": true,
-    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "notes": "Source and optimized 400x300/110x82 sheet visually checked; exact core Korean, meaning, realistic materials, perspective and lighting verified.",
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true
    },
@@ -143,7 +143,7 @@
     "koreanExact": true,
     "meaningMatches": true,
     "photorealistic": true,
-    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "notes": "Source and optimized 400x300/110x82 sheet visually checked; exact core Korean, meaning, realistic materials, perspective and lighting verified.",
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true
    },
@@ -177,7 +177,7 @@
     "koreanExact": true,
     "meaningMatches": true,
     "photorealistic": true,
-    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "notes": "Source and optimized 400x300/110x82 sheet visually checked; exact core Korean, meaning, realistic materials, perspective and lighting verified.",
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true
    },
@@ -2767,5 +2767,7 @@
    ]
   }
  },
- "failures": []
+ "failures": [],
+ "validationReport": "AI_CARD_PHOTO_VALIDATION.json",
+ "completedOn": "2026-11-10 Asia/Seoul"
 }

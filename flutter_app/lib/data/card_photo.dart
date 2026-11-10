@@ -25,7 +25,7 @@ class CardPhoto {
   String get changes => cropped ? 'Cropped and resized.' : 'Resized.';
 }
 
-/// The real photo for a sign id or card id, if one has been collected.
+/// The photograph or generated image registered for a sign or card id.
 CardPhoto? cardPhotoFor(Iterable<String> ids) {
   for (final id in ids) {
     final photo = cardPhotos[id];
