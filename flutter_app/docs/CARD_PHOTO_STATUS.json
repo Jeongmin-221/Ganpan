@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 41,
+  "needsGenerationCards": 36,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 40,
-  "aiGeneratedCards": 47,
-  "uniqueAiGeneratedImages": 40
+  "uniqueImagesToGenerate": 35,
+  "aiGeneratedCards": 52,
+  "uniqueAiGeneratedImages": 45
  },
  "cards": [
   {
@@ -2375,14 +2375,41 @@
    "korean": "비상계단",
    "meaning": "Emergency stairs",
    "currentArt": "assets/signs/expanded/emergency-stairs.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:emergency-stairs",
     "assetPath": "assets/photos/sign-emergency-stairs.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "비상계단",
     "sceneHint": "emergency stairs Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean hotel emergency stairwell through heavy fire door, concrete steps descending, metal handrail and practical illuminated stairs sign. Real fluorescent lighting and ordinary wear.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:emergency-stairs"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-emergency-stairs.png",
+    "sha256": "96fbf7c67de974f229e341c14797409bfacafaf752da244511a25a3ad2a6b428"
+   },
+   "photo": {
+    "key": "sign:emergency-stairs",
+    "asset": "assets/photos/sign-emergency-stairs.jpg",
+    "title": "비상계단",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2393,14 +2420,41 @@
    "korean": "와이파이",
    "meaning": "Wi-Fi",
    "currentArt": "assets/signs/expanded/wifi.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:wifi",
     "assetPath": "assets/photos/sign-wifi.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "와이파이",
     "sceneHint": "free wifi sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean hotel communal lounge with laptop and simple router near a small physical Wi-Fi notice, window daylight, no invented network or password text.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:wifi"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-wifi.png",
+    "sha256": "7686bd5a35570815ccf58d76ce1f73dd3d569a9616b4742ad465e75caac71b49"
+   },
+   "photo": {
+    "key": "sign:wifi",
+    "asset": "assets/photos/sign-wifi.jpg",
+    "title": "와이파이",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2411,14 +2465,41 @@
    "korean": "금연 객실",
    "meaning": "Non-smoking room",
    "currentArt": "assets/signs/expanded/non-smoking-room.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:non-smoking-room",
     "assetPath": "assets/photos/sign-non-smoking-room.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "금연 객실",
     "sceneHint": "non smoking hotel room sign",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean hotel room door with physical non-smoking plaque and crossed cigarette pictogram, modest hallway and partly visible room furnishings, mid-distance angle.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:non-smoking-room"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-non-smoking-room.png",
+    "sha256": "6a863ce3c954a02d19a7b5ac71a24278b31fd04e7fe1b03544c03ed4b6620832"
+   },
+   "photo": {
+    "key": "sign:non-smoking-room",
+    "asset": "assets/photos/sign-non-smoking-room.jpg",
+    "title": "금연 객실",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2450,7 +2531,7 @@
    "korean": "체크인하려고요. 예약했어요.",
    "meaning": "Checking in at the front desk",
    "dialogue": "체크인하려고요. 예약했어요. / 예약하신 성함을 알려 주세요. / 김민수예요. 방은 몇 층인가요?",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:front-desk",
    "generation": {
     "manifestKey": "dialogue/dialogue:stay-check-in",
@@ -2458,7 +2539,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "체크인하려고요. 예약했어요.",
     "sceneHint": "Checking in at the front desk",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler with suitcase at Korean small-hotel front desk, staff checking a reservation on computer turned away. Phone in traveler's hand shows exact check-in phrase, warm evening interior.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/dialogue/dialogue:stay-check-in"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-stay-check-in.png",
+    "sha256": "1f1f2b0bb4c947eb1398954132a802ef63b2906ab548431bbc6111e8f10aa5fb"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:stay-check-in",
+    "asset": "assets/photos/dialogue-dialogue-stay-check-in.jpg",
+    "title": "체크인하려고요. 예약했어요.",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2469,7 +2577,7 @@
    "korean": "수건 한 장 더 받을 수 있을까요?",
    "meaning": "Asking for room essentials",
    "dialogue": "수건 한 장 더 받을 수 있을까요? / 네, 가져다드릴게요. / 감사합니다. 와이파이 비밀번호도 알려 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:wifi",
    "generation": {
     "manifestKey": "dialogue/dialogue:stay-wifi-towels",
@@ -2477,7 +2585,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "수건 한 장 더 받을 수 있을까요?",
     "sceneHint": "Asking for room essentials",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean hotel hallway outside ordinary guest-room door, staff handing an extra folded white towel to traveler. Traveler's real phone in foreground shows exact towel request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/dialogue/dialogue:stay-wifi-towels"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-stay-wifi-towels.png",
+    "sha256": "64676a711a1401af6038ed89412e37713f26664599b191ac7d692f30a0b6fecf"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:stay-wifi-towels",
+    "asset": "assets/photos/dialogue-dialogue-stay-wifi-towels.jpg",
+    "title": "수건 한 장 더 받을 수 있을까요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

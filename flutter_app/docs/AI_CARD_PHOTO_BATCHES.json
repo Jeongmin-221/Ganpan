@@ -1404,6 +1404,176 @@
    "cards": [
     "stay/sign/sign:guest-room"
    ]
+  },
+  "sign:emergency-stairs": {
+   "manifestKey": "sign:emergency-stairs",
+   "batch": "09",
+   "date": "2026-11-10",
+   "scene": "Korean hotel emergency stairwell through heavy fire door, concrete steps descending, metal handrail and practical illuminated stairs sign. Real fluorescent lighting and ordinary wear.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean hotel emergency stairwell through heavy fire door, concrete steps descending, metal handrail and practical illuminated stairs sign. Real fluorescent lighting and ordinary wear. Core Korean text VERBATIM: \"비상계단\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-emergency-stairs.jpg",
+   "exactKoreanText": "비상계단",
+   "original": "output/imagegen/traversation/originals/sign-emergency-stairs.png",
+   "originalSha256": "01a9ffc0e1183da978175a9b2342fe9935c6e653df47e51591d4080fe06aae9f",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "96fbf7c67de974f229e341c14797409bfacafaf752da244511a25a3ad2a6b428",
+   "bytes": 112201,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:emergency-stairs"
+   ]
+  },
+  "sign:wifi": {
+   "manifestKey": "sign:wifi",
+   "batch": "09",
+   "date": "2026-11-10",
+   "scene": "Korean hotel communal lounge with laptop and simple router near a small physical Wi-Fi notice, window daylight, no invented network or password text.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean hotel communal lounge with laptop and simple router near a small physical Wi-Fi notice, window daylight, no invented network or password text. Core Korean text VERBATIM: \"와이파이\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-wifi.jpg",
+   "exactKoreanText": "와이파이",
+   "original": "output/imagegen/traversation/originals/sign-wifi.png",
+   "originalSha256": "d45fe08284d860d8fcace805c323d15b62b4508929a53f20bb8e9e3a3a809c76",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "7686bd5a35570815ccf58d76ce1f73dd3d569a9616b4742ad465e75caac71b49",
+   "bytes": 118226,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:wifi"
+   ]
+  },
+  "sign:non-smoking-room": {
+   "manifestKey": "sign:non-smoking-room",
+   "batch": "09",
+   "date": "2026-11-10",
+   "scene": "Korean hotel room door with physical non-smoking plaque and crossed cigarette pictogram, modest hallway and partly visible room furnishings, mid-distance angle.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean hotel room door with physical non-smoking plaque and crossed cigarette pictogram, modest hallway and partly visible room furnishings, mid-distance angle. Core Korean text VERBATIM: \"금연 객실\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-non-smoking-room.jpg",
+   "exactKoreanText": "금연 객실",
+   "original": "output/imagegen/traversation/originals/sign-non-smoking-room.png",
+   "originalSha256": "4b2eff864f24911c23d81f81381711e3c21e83fd6565e565237e512dec252a22",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "6a863ce3c954a02d19a7b5ac71a24278b31fd04e7fe1b03544c03ed4b6620832",
+   "bytes": 121311,
+   "jpegQuality": 92,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:non-smoking-room"
+   ]
+  },
+  "dialogue/dialogue:stay-check-in": {
+   "manifestKey": "dialogue/dialogue:stay-check-in",
+   "batch": "09",
+   "date": "2026-11-10",
+   "scene": "Traveler with suitcase at Korean small-hotel front desk, staff checking a reservation on computer turned away. Phone in traveler's hand shows exact check-in phrase, warm evening interior.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler with suitcase at Korean small-hotel front desk, staff checking a reservation on computer turned away. Phone in traveler's hand shows exact check-in phrase, warm evening interior. Core Korean text VERBATIM: \"체크인하려고요. 예약했어요.\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-stay-check-in.jpg",
+   "exactKoreanText": "체크인하려고요. 예약했어요.",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-stay-check-in.png",
+   "originalSha256": "9a9c9ed3fb897d946b0fab2b40fdd823b8cc62afc41b5438e06706f2438be059",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "1f1f2b0bb4c947eb1398954132a802ef63b2906ab548431bbc6111e8f10aa5fb",
+   "bytes": 122202,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/dialogue/dialogue:stay-check-in"
+   ]
+  },
+  "dialogue/dialogue:stay-wifi-towels": {
+   "manifestKey": "dialogue/dialogue:stay-wifi-towels",
+   "batch": "09",
+   "date": "2026-11-10",
+   "scene": "Korean hotel hallway outside ordinary guest-room door, staff handing an extra folded white towel to traveler. Traveler's real phone in foreground shows exact towel request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean hotel hallway outside ordinary guest-room door, staff handing an extra folded white towel to traveler. Traveler's real phone in foreground shows exact towel request. Core Korean text VERBATIM: \"수건 한 장 더 받을 수 있을까요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-stay-wifi-towels.jpg",
+   "exactKoreanText": "수건 한 장 더 받을 수 있을까요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-stay-wifi-towels.png",
+   "originalSha256": "d9c7aeee2d1669de40dbcde6c274fecc725a229f4dc3a8e5ebd0e88e932e19fe",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "64676a711a1401af6038ed89412e37713f26664599b191ac7d692f30a0b6fecf",
+   "bytes": 110893,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/dialogue/dialogue:stay-wifi-towels"
+   ]
   }
  },
  "failures": []
