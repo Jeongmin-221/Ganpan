@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 67,
+  "needsGenerationCards": 62,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 65,
-  "aiGeneratedCards": 21,
-  "uniqueAiGeneratedImages": 15
+  "uniqueImagesToGenerate": 60,
+  "aiGeneratedCards": 26,
+  "uniqueAiGeneratedImages": 20
  },
  "cards": [
   {
@@ -780,14 +780,41 @@
    "korean": "픽업",
    "meaning": "Pick-up counter",
    "currentArt": "assets/signs/expanded/pickup.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:pickup",
     "assetPath": "assets/photos/sign-pickup.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "픽업",
     "sceneHint": "cafe pickup counter",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cafe pickup shelf beside a barista workspace, two finished unbranded cups and a compact hanging pickup sign, shallow depth of field at eye level.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/sign/sign:pickup"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-pickup.png",
+    "sha256": "248295ea5edb57a714a28e247eb288032c5b8df7cc23b6d0acc930a078eae4cc"
+   },
+   "photo": {
+    "key": "sign:pickup",
+    "asset": "assets/photos/sign-pickup.jpg",
+    "title": "픽업",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -798,14 +825,41 @@
    "korean": "디카페인",
    "meaning": "Decaffeinated",
    "currentArt": "assets/signs/expanded/decaf.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:decaf",
     "assetPath": "assets/photos/sign-decaf.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "디카페인",
     "sceneHint": "decaf coffee",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Cafe bar worktop with coffee beans in a clear canister, a brewed coffee and a small physical decaffeinated-coffee menu tent. Close natural side light with real cafe equipment.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/sign/sign:decaf"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-decaf.png",
+    "sha256": "f0ffafe456a3d1cff14455e112fba9664d6ad94b66446775e9fb50e082a55796"
+   },
+   "photo": {
+    "key": "sign:decaf",
+    "asset": "assets/photos/sign-decaf.jpg",
+    "title": "디카페인",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -816,14 +870,41 @@
    "korean": "테이크아웃",
    "meaning": "Takeout",
    "currentArt": "assets/signs/expanded/takeout.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:takeout",
     "assetPath": "assets/photos/sign-takeout.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "테이크아웃",
     "sceneHint": "takeout coffee Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "View from pavement into Korean cafe's small takeaway window, cups and paper bag on ledge, a real window decal, cloudy daytime street reflections.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/sign/sign:takeout"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-takeout.png",
+    "sha256": "1ef4bcb0386d6339fa5cfa6df61fcc8ea555ea65539256e47f26f64acfab0072"
+   },
+   "photo": {
+    "key": "sign:takeout",
+    "asset": "assets/photos/sign-takeout.jpg",
+    "title": "테이크아웃",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -833,14 +914,41 @@
    "contentId": "water",
    "korean": "물",
    "meaning": "Water",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/water",
     "assetPath": "assets/photos/expression-water.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "물",
     "sceneHint": "Water",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cafe self-service water dispenser and reusable clear glasses on a wood counter. Small authentic single-word label on dispenser, bright natural daylight.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/expression/water"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-water.png",
+    "sha256": "7a33c089aec1d9910c6d65e43c162d5c4ba92e37d879052ade37b55d47b94ca9"
+   },
+   "photo": {
+    "key": "expression/water",
+    "asset": "assets/photos/expression-water.jpg",
+    "title": "물",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -850,14 +958,41 @@
    "contentId": "vocab:ice",
    "korean": "얼음",
    "meaning": "Ice",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/vocab:ice",
     "assetPath": "assets/photos/expression-vocab-ice.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "얼음",
     "sceneHint": "Ice",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cafe ice bin with a real metal scoop and clear ice cubes, a simple small physical storage label on bin lid. Close-up, natural fluorescent work lighting.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/expression/vocab:ice"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-vocab-ice.png",
+    "sha256": "8accee85180d46c0a3bcd16c5d78a7e74b99391753fa5cd9f41bbcf43b9fb8e4"
+   },
+   "photo": {
+    "key": "expression/vocab:ice",
+    "asset": "assets/photos/expression-vocab-ice.jpg",
+    "title": "얼음",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

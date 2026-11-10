@@ -544,6 +544,176 @@
    "cards": [
     "cafe/sign/sign:order-counter"
    ]
+  },
+  "sign:pickup": {
+   "manifestKey": "sign:pickup",
+   "batch": "04",
+   "date": "2026-11-10",
+   "scene": "Korean cafe pickup shelf beside a barista workspace, two finished unbranded cups and a compact hanging pickup sign, shallow depth of field at eye level.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cafe pickup shelf beside a barista workspace, two finished unbranded cups and a compact hanging pickup sign, shallow depth of field at eye level. Core Korean text VERBATIM: \"픽업\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-pickup.jpg",
+   "exactKoreanText": "픽업",
+   "original": "output/imagegen/traversation/originals/sign-pickup.png",
+   "originalSha256": "aa5f3720fbe09f3acbd5f8fb4d8054a9ff72e2089fbae8bf36537961bc2b238c",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "248295ea5edb57a714a28e247eb288032c5b8df7cc23b6d0acc930a078eae4cc",
+   "bytes": 113677,
+   "jpegQuality": 84,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/sign/sign:pickup"
+   ]
+  },
+  "sign:decaf": {
+   "manifestKey": "sign:decaf",
+   "batch": "04",
+   "date": "2026-11-10",
+   "scene": "Cafe bar worktop with coffee beans in a clear canister, a brewed coffee and a small physical decaffeinated-coffee menu tent. Close natural side light with real cafe equipment.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Cafe bar worktop with coffee beans in a clear canister, a brewed coffee and a small physical decaffeinated-coffee menu tent. Close natural side light with real cafe equipment. Core Korean text VERBATIM: \"디카페인\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-decaf.jpg",
+   "exactKoreanText": "디카페인",
+   "original": "output/imagegen/traversation/originals/sign-decaf.png",
+   "originalSha256": "8b2fa987550f0630f2ddb1a17636ddff6de3a6377f40e7d2b48bea0fee2b3e73",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "f0ffafe456a3d1cff14455e112fba9664d6ad94b66446775e9fb50e082a55796",
+   "bytes": 116957,
+   "jpegQuality": 78,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/sign/sign:decaf"
+   ]
+  },
+  "sign:takeout": {
+   "manifestKey": "sign:takeout",
+   "batch": "04",
+   "date": "2026-11-10",
+   "scene": "View from pavement into Korean cafe's small takeaway window, cups and paper bag on ledge, a real window decal, cloudy daytime street reflections.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: View from pavement into Korean cafe's small takeaway window, cups and paper bag on ledge, a real window decal, cloudy daytime street reflections. Core Korean text VERBATIM: \"테이크아웃\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-takeout.jpg",
+   "exactKoreanText": "테이크아웃",
+   "original": "output/imagegen/traversation/originals/sign-takeout.png",
+   "originalSha256": "76b1df505aee875f982cbe6b24f8164fd20d3814de0743c52ea868b71a5d31f4",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "1ef4bcb0386d6339fa5cfa6df61fcc8ea555ea65539256e47f26f64acfab0072",
+   "bytes": 121844,
+   "jpegQuality": 78,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/sign/sign:takeout"
+   ]
+  },
+  "expression/water": {
+   "manifestKey": "expression/water",
+   "batch": "04",
+   "date": "2026-11-10",
+   "scene": "Korean cafe self-service water dispenser and reusable clear glasses on a wood counter. Small authentic single-word label on dispenser, bright natural daylight.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cafe self-service water dispenser and reusable clear glasses on a wood counter. Small authentic single-word label on dispenser, bright natural daylight. Core Korean text VERBATIM: \"물\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-water.jpg",
+   "exactKoreanText": "물",
+   "original": "output/imagegen/traversation/originals/expression-water.png",
+   "originalSha256": "28ec6e7431ba3d4983cdbc4e930702212b3b0273a7122d68ccf543c9a5a57b3c",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "7a33c089aec1d9910c6d65e43c162d5c4ba92e37d879052ade37b55d47b94ca9",
+   "bytes": 116914,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/expression/water"
+   ]
+  },
+  "expression/vocab:ice": {
+   "manifestKey": "expression/vocab:ice",
+   "batch": "04",
+   "date": "2026-11-10",
+   "scene": "Korean cafe ice bin with a real metal scoop and clear ice cubes, a simple small physical storage label on bin lid. Close-up, natural fluorescent work lighting.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cafe ice bin with a real metal scoop and clear ice cubes, a simple small physical storage label on bin lid. Close-up, natural fluorescent work lighting. Core Korean text VERBATIM: \"얼음\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-vocab-ice.jpg",
+   "exactKoreanText": "얼음",
+   "original": "output/imagegen/traversation/originals/expression-vocab-ice.png",
+   "originalSha256": "0531b6449857fc546db1a41b1d3ab8255007bb3ad0c26aabe4d78fbf105a0758",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "8accee85180d46c0a3bcd16c5d78a7e74b99391753fa5cd9f41bbcf43b9fb8e4",
+   "bytes": 113703,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/expression/vocab:ice"
+   ]
   }
  },
  "failures": []
