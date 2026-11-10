@@ -3125,6 +3125,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hyDlNeedModelShort => 'オフライン翻訳にはAIモデルが必要です。';
 
   @override
+  String get sDriver => '運転手';
+
+  @override
+  String get sOfficer => '警察官';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -3767,6 +3773,129 @@ class AppLocalizationsJa extends AppLocalizations {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '席';
+
+  @override
+  String get content_vocab_order_meaning => '注文';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => 'トッポッキ';
+
+  @override
+  String get content_vocab_business_hours_meaning => '営業時間';
+
+  @override
+  String get content_vocab_break_time_meaning => '休憩時間（ブレイクタイム）';
+
+  @override
+  String get content_vocab_iced_meaning => 'アイス';
+
+  @override
+  String get content_vocab_decaf_meaning => 'デカフェ';
+
+  @override
+  String get content_vocab_pager_meaning => '呼び出しベル';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '～号線';
+
+  @override
+  String get content_vocab_bound_for_meaning => '～方面';
+
+  @override
+  String get content_vocab_airport_meaning => '空港';
+
+  @override
+  String get content_vocab_taxi_meaning => 'タクシー';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '風邪薬';
+
+  @override
+  String get content_vocab_cough_meaning => '咳';
+
+  @override
+  String get content_vocab_dosage_meaning => '飲み方（服用方法）';
+
+  @override
+  String get content_vocab_card_meaning => 'カード';
+
+  @override
+  String get content_vocab_sale_meaning => 'セール';
+
+  @override
+  String get content_vocab_passport_meaning => 'パスポート';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '税金の払い戻し';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '信号';
+
+  @override
+  String get content_vocab_across_meaning => '向かい側';
+
+  @override
+  String get content_vocab_stairs_meaning => '階段';
+
+  @override
+  String get content_vocab_road_meaning => '道';
+
+  @override
+  String get content_vocab_detour_meaning => '回り道する';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '観光地';
+
+  @override
+  String get content_vocab_recommend_meaning => 'おすすめ';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_vocab_adult_meaning => '大人';
+
+  @override
+  String get content_vocab_video_meaning => '動画';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '携帯電話';
+
+  @override
+  String get content_vocab_contact_meaning => '連絡先';
+
+  @override
+  String get content_vocab_wallet_meaning => '財布';
+
+  @override
+  String get content_vocab_report_meaning => '届け出';
+
+  @override
+  String get content_vocab_reception_meaning => '受付';
+
+  @override
+  String get content_vocab_painful_meaning => '痛い';
+
+  @override
+  String get content_vocab_hallway_meaning => '廊下';
+
+  @override
+  String get content_vocab_fire_meaning => '火事';
+
+  @override
+  String get content_vocab_cigarette_meaning => 'たばこ';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '喫煙所';
+
+  @override
   String get content_sign_restaurant_meaning => '食堂';
 
   @override
@@ -4052,6 +4181,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '咳が出て、頭が痛いです。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      'この薬を一日三回、食後に飲んでください。';
+
+  @override
   String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
 
   @override
@@ -4169,6 +4302,457 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning =>
       'はい、ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '席に案内してもらう';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning =>
+      '二人ですが、席はありますか？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => 'はい、こちらへどうぞ。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => 'メニューをください。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '粉食店で注文する';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      'キンパ一本とトッポッキ一人前ください。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => 'こちらで召し上がりますか？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning =>
+      'いいえ、持ち帰りでお願いします。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水とおかずはセルフ';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => 'お水はどこですか？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning =>
+      'お水はセルフです。あちらにあります。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning =>
+      'おかずももっと取っていいですか？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning =>
+      'はい、食べる分だけどうぞ。';
+
+  @override
+  String get content_dialogue_card_open_title => '営業中か尋ねる';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '今、営業していますか？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => 'はい、どうぞお入りください。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '営業時間は何時から何時までですか？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '夜10時までです。3時から5時までは休憩時間です。';
+
+  @override
+  String get content_dialogue_card_cafe_title => 'デカフェをテイクアウトで注文';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning =>
+      'デカフェのアイスアメリカーノを一つください。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '店内でお召し上がりですか？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning =>
+      'いいえ、テイクアウトで。レシートもください。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '飲み物を受け取る';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => 'ご注文の飲み物ができました。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning =>
+      'ありがとうございます。ストローはどこですか？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '左の棚にあります。';
+
+  @override
+  String get content_dialogue_card_exit_title => '2番出口を探す';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市庁駅の2番出口はどこですか？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => 'こちらの方向にまっすぐ行ってください。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => 'ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_subway_title => '何号線に乗る？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning =>
+      'ソウル駅へ行くには何号線に乗ればいいですか？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '4号線に乗ってください。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '路線図はどこにありますか？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '改札口の横にあります。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '乗り場を探す';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '江南方面の乗り場はどこですか？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '階段を下りて右側です。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '終電は何時ですか？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '夜12時ごろです。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '空港バスに乗る';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '空港に行きたいです。ここで空港バスに乗れますか？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning =>
+      'はい、6001番のバスに乗ってください。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => 'ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => 'タクシーに乗る';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '明洞までお願いします。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning =>
+      'はい、シートベルトをお締めください。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '料金はカードで払えますか？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => 'はい、大丈夫です。';
+
+  @override
+  String get content_dialogue_card_store_title => 'コンビニで会計する';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '袋はご入用ですか？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => 'はい、一つください。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => 'レシートはご入用ですか？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => 'いいえ、大丈夫です。';
+
+  @override
+  String get content_dialogue_card_discount_title => '割引について聞く';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => 'これも割引ですか？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning =>
+      'はい、セール中なので30%引きです。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => 'ほかのサイズもありますか？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => 'はい、少々お待ちください。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免税で買う';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => 'ここは免税できますか？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning =>
+      'はい、パスポートはお持ちですか？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => 'はい、どうぞ。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning =>
+      '税金の払い戻しは空港で受けられます。';
+
+  @override
+  String get content_dialogue_card_hotel_title => 'ホテルのチェックイン';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning =>
+      'こんにちは。チェックインをお願いします。予約しています。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => 'パスポートを見せていただけますか？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning =>
+      'はい、どうぞ。チェックアウトは何時ですか？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '午前11時です。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '朝食の階と時間';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '朝食は何階ですか？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning =>
+      '2階のレストランです。エレベーターでどうぞ。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '何時からですか？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '朝7時から10時までです。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '入口を探す';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning =>
+      'すみません、博物館の入口はどこですか？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning =>
+      'この道をまっすぐ行くと右側にあります。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近いですか？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => 'はい、歩いて5分です。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '地下道で渡る';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning =>
+      '道の向かい側へはどう行けばいいですか？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning =>
+      'あそこの地下道を下りてください。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '階段しかありませんか？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning =>
+      'いいえ、横にエレベーターもあります。';
+
+  @override
+  String get content_dialogue_card_information_title => '住所への行き方を聞く';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      'すみません、この住所へはどう行けばいいですか？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      'ここから歩いて10分ほどです。地図に印をつけますね。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '英語の地図もありますか？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => 'はい、こちらです。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '観光地のおすすめを聞く';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      'この近くでおすすめの観光地を教えてください。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宮が近いです。歩いて10分です。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      'すみません、ゆっくり話してください。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宮です。歩いて10分です。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '入場券を買う';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning =>
+      '入場券を2枚ください。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '大人2名様ですか？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning =>
+      'はい。入場料はいくらですか？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning =>
+      'お一人様3千ウォンです。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物館の開館時間';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物館は何時までですか？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning =>
+      '夕方6時までです。月曜日は休館です。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '今、特別展もやっていますか？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => 'はい、2階で開催中です。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '撮影禁止の場所';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning =>
+      'ここで写真を撮ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning =>
+      '申し訳ありませんが、ここは撮影禁止です。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '動画もだめですか？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => 'はい、動画もだめです。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '携帯電話の紛失届';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning =>
+      '携帯電話をなくしました。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning =>
+      'どこでなくされましたか？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning =>
+      '地下鉄2号線の中です。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      'こちらに連絡先を書いてください。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '警察署で財布の紛失届';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '助けてください。財布をなくしました。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      'いつどこでなくされましたか？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '1時間前、バスの中です。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      'この紛失届を書いてください。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '病院で診察を受ける';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning =>
+      'お腹がとても痛いです。診てもらえますか？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning =>
+      'はい、まず受付をお願いします。パスポートはお持ちですか？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => 'はい、これです。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '非常口を探す';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning =>
+      '非常口はどこですか？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning =>
+      '廊下の突き当たりにあります。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '火事のときはエレベーターに乗ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      'いいえ、必ず階段を使ってください。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '喫煙所を探す';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning =>
+      'ここでたばこを吸ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => 'いいえ、ここは禁煙です。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '喫煙所はどこですか？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '建物の裏にあります。';
 }
 
 /// The translations for Japanese, as used in Japan (`ja_JP`).
@@ -7291,6 +7875,12 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get hyDlNeedModelShort => 'オフライン翻訳にはAIモデルが必要です。';
 
   @override
+  String get sDriver => '運転手';
+
+  @override
+  String get sOfficer => '警察官';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -7933,6 +8523,129 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '席';
+
+  @override
+  String get content_vocab_order_meaning => '注文';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => 'トッポッキ';
+
+  @override
+  String get content_vocab_business_hours_meaning => '営業時間';
+
+  @override
+  String get content_vocab_break_time_meaning => '休憩時間（ブレイクタイム）';
+
+  @override
+  String get content_vocab_iced_meaning => 'アイス';
+
+  @override
+  String get content_vocab_decaf_meaning => 'デカフェ';
+
+  @override
+  String get content_vocab_pager_meaning => '呼び出しベル';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '～号線';
+
+  @override
+  String get content_vocab_bound_for_meaning => '～方面';
+
+  @override
+  String get content_vocab_airport_meaning => '空港';
+
+  @override
+  String get content_vocab_taxi_meaning => 'タクシー';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '風邪薬';
+
+  @override
+  String get content_vocab_cough_meaning => '咳';
+
+  @override
+  String get content_vocab_dosage_meaning => '飲み方（服用方法）';
+
+  @override
+  String get content_vocab_card_meaning => 'カード';
+
+  @override
+  String get content_vocab_sale_meaning => 'セール';
+
+  @override
+  String get content_vocab_passport_meaning => 'パスポート';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '税金の払い戻し';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '信号';
+
+  @override
+  String get content_vocab_across_meaning => '向かい側';
+
+  @override
+  String get content_vocab_stairs_meaning => '階段';
+
+  @override
+  String get content_vocab_road_meaning => '道';
+
+  @override
+  String get content_vocab_detour_meaning => '回り道する';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '観光地';
+
+  @override
+  String get content_vocab_recommend_meaning => 'おすすめ';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_vocab_adult_meaning => '大人';
+
+  @override
+  String get content_vocab_video_meaning => '動画';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '携帯電話';
+
+  @override
+  String get content_vocab_contact_meaning => '連絡先';
+
+  @override
+  String get content_vocab_wallet_meaning => '財布';
+
+  @override
+  String get content_vocab_report_meaning => '届け出';
+
+  @override
+  String get content_vocab_reception_meaning => '受付';
+
+  @override
+  String get content_vocab_painful_meaning => '痛い';
+
+  @override
+  String get content_vocab_hallway_meaning => '廊下';
+
+  @override
+  String get content_vocab_fire_meaning => '火事';
+
+  @override
+  String get content_vocab_cigarette_meaning => 'たばこ';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '喫煙所';
+
+  @override
   String get content_sign_restaurant_meaning => '食堂';
 
   @override
@@ -8218,6 +8931,10 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
       '咳が出て、頭が痛いです。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      'この薬を一日三回、食後に飲んでください。';
+
+  @override
   String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
 
   @override
@@ -8335,4 +9052,455 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning =>
       'はい、ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '席に案内してもらう';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning =>
+      '二人ですが、席はありますか？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => 'はい、こちらへどうぞ。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => 'メニューをください。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '粉食店で注文する';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      'キンパ一本とトッポッキ一人前ください。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => 'こちらで召し上がりますか？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning =>
+      'いいえ、持ち帰りでお願いします。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水とおかずはセルフ';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => 'お水はどこですか？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning =>
+      'お水はセルフです。あちらにあります。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning =>
+      'おかずももっと取っていいですか？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning =>
+      'はい、食べる分だけどうぞ。';
+
+  @override
+  String get content_dialogue_card_open_title => '営業中か尋ねる';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '今、営業していますか？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => 'はい、どうぞお入りください。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '営業時間は何時から何時までですか？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '夜10時までです。3時から5時までは休憩時間です。';
+
+  @override
+  String get content_dialogue_card_cafe_title => 'デカフェをテイクアウトで注文';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning =>
+      'デカフェのアイスアメリカーノを一つください。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '店内でお召し上がりですか？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning =>
+      'いいえ、テイクアウトで。レシートもください。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '飲み物を受け取る';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => 'ご注文の飲み物ができました。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning =>
+      'ありがとうございます。ストローはどこですか？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '左の棚にあります。';
+
+  @override
+  String get content_dialogue_card_exit_title => '2番出口を探す';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市庁駅の2番出口はどこですか？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => 'こちらの方向にまっすぐ行ってください。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => 'ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_subway_title => '何号線に乗る？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning =>
+      'ソウル駅へ行くには何号線に乗ればいいですか？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '4号線に乗ってください。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '路線図はどこにありますか？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '改札口の横にあります。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '乗り場を探す';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '江南方面の乗り場はどこですか？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '階段を下りて右側です。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '終電は何時ですか？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '夜12時ごろです。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '空港バスに乗る';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '空港に行きたいです。ここで空港バスに乗れますか？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning =>
+      'はい、6001番のバスに乗ってください。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => 'ありがとうございます。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => 'タクシーに乗る';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '明洞までお願いします。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning =>
+      'はい、シートベルトをお締めください。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '料金はカードで払えますか？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => 'はい、大丈夫です。';
+
+  @override
+  String get content_dialogue_card_store_title => 'コンビニで会計する';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '袋はご入用ですか？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => 'はい、一つください。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => 'レシートはご入用ですか？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => 'いいえ、大丈夫です。';
+
+  @override
+  String get content_dialogue_card_discount_title => '割引について聞く';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => 'これも割引ですか？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning =>
+      'はい、セール中なので30%引きです。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => 'ほかのサイズもありますか？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => 'はい、少々お待ちください。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免税で買う';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => 'ここは免税できますか？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning =>
+      'はい、パスポートはお持ちですか？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => 'はい、どうぞ。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning =>
+      '税金の払い戻しは空港で受けられます。';
+
+  @override
+  String get content_dialogue_card_hotel_title => 'ホテルのチェックイン';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning =>
+      'こんにちは。チェックインをお願いします。予約しています。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => 'パスポートを見せていただけますか？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning =>
+      'はい、どうぞ。チェックアウトは何時ですか？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '午前11時です。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '朝食の階と時間';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '朝食は何階ですか？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning =>
+      '2階のレストランです。エレベーターでどうぞ。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '何時からですか？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '朝7時から10時までです。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '入口を探す';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning =>
+      'すみません、博物館の入口はどこですか？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning =>
+      'この道をまっすぐ行くと右側にあります。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近いですか？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => 'はい、歩いて5分です。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '地下道で渡る';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning =>
+      '道の向かい側へはどう行けばいいですか？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning =>
+      'あそこの地下道を下りてください。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '階段しかありませんか？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning =>
+      'いいえ、横にエレベーターもあります。';
+
+  @override
+  String get content_dialogue_card_information_title => '住所への行き方を聞く';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      'すみません、この住所へはどう行けばいいですか？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      'ここから歩いて10分ほどです。地図に印をつけますね。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '英語の地図もありますか？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => 'はい、こちらです。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '観光地のおすすめを聞く';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      'この近くでおすすめの観光地を教えてください。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宮が近いです。歩いて10分です。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      'すみません、ゆっくり話してください。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宮です。歩いて10分です。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '入場券を買う';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning =>
+      '入場券を2枚ください。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '大人2名様ですか？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning =>
+      'はい。入場料はいくらですか？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning =>
+      'お一人様3千ウォンです。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物館の開館時間';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物館は何時までですか？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning =>
+      '夕方6時までです。月曜日は休館です。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '今、特別展もやっていますか？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => 'はい、2階で開催中です。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '撮影禁止の場所';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning =>
+      'ここで写真を撮ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning =>
+      '申し訳ありませんが、ここは撮影禁止です。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '動画もだめですか？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => 'はい、動画もだめです。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '携帯電話の紛失届';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning =>
+      '携帯電話をなくしました。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning =>
+      'どこでなくされましたか？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning =>
+      '地下鉄2号線の中です。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      'こちらに連絡先を書いてください。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '警察署で財布の紛失届';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '助けてください。財布をなくしました。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      'いつどこでなくされましたか？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '1時間前、バスの中です。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      'この紛失届を書いてください。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '病院で診察を受ける';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning =>
+      'お腹がとても痛いです。診てもらえますか？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning =>
+      'はい、まず受付をお願いします。パスポートはお持ちですか？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => 'はい、これです。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '非常口を探す';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning =>
+      '非常口はどこですか？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning =>
+      '廊下の突き当たりにあります。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '火事のときはエレベーターに乗ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      'いいえ、必ず階段を使ってください。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '喫煙所を探す';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning =>
+      'ここでたばこを吸ってもいいですか？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => 'いいえ、ここは禁煙です。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '喫煙所はどこですか？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '建物の裏にあります。';
 }

@@ -43,7 +43,7 @@ vocab:hotel|stay|호텔|hotel|Hotel|여행자가 돈을 내고 머무는 숙소|
 vocab:front-desk|stay|프런트|peureonteu|Front desk|숙소에서 손님을 안내하는 곳|フロント|前台|櫃檯|接待處
 vocab:check-in|stay|체크인|chekeuin|Check-in|숙소에 도착해 입실 절차를 밟음|チェックイン|办理入住|辦理入住|辦理入住
 vocab:check-out|stay|체크아웃|chekeuaut|Check-out|숙소를 떠나기 위해 퇴실 절차를 밟음|チェックアウト|办理退房|辦理退房|辦理退房
-vocab:floor|stay|층|cheung|Floor of a building|건물의 높이를 나누는 단위|階|楼层|樓層|樓層
+vocab:floor|stay,transport|층|cheung|Floor of a building|건물의 높이를 나누는 단위|階|楼层|樓層|樓層
 vocab:elevator|stay|엘리베이터|ellibeiteo|Elevator|사람을 다른 층으로 옮기는 장치|エレベーター|电梯|電梯|升降機
 vocab:towel|stay|수건|sugeon|Towel|몸이나 물기를 닦는 천|タオル|毛巾|毛巾|毛巾
 vocab:breakfast|stay|조식|josik|Breakfast|아침에 먹는 식사|朝食|早餐|早餐|早餐
@@ -73,12 +73,53 @@ vocab:information|sightseeing|안내소|annaeso|Information desk|방문객에게
 vocab:hospital|everyday|병원|byeongwon|Hospital|진료와 치료를 받는 곳|病院|医院|醫院|醫院
 vocab:police|everyday|경찰|gyeongchal|Police|사람들의 안전과 질서를 지키는 기관|警察|警察|警察|警察
 vocab:phone|everyday|전화|jeonhwa|Phone|멀리 있는 사람과 말하는 기기나 방법|電話|电话|電話|電話
-vocab:address|everyday|주소|juso|Address|사는 곳이나 건물의 위치를 나타내는 정보|住所|地址|地址|地址
+vocab:address|everyday,directions|주소|juso|Address|사는 곳이나 건물의 위치를 나타내는 정보|住所|地址|地址|地址
 vocab:lost-item|everyday|분실물|bunsilmul|Lost item|잃어버린 물건|落とし物|失物|遺失物|失物
 vocab:help-desk|everyday|안내|annae|Information / guidance|이용 방법이나 위치를 알려줌|案内|指引|說明與指引|指示及協助
 vocab:emergency-exit|everyday|비상구|bisanggu|Emergency exit|비상시에 밖으로 나가는 문|非常口|紧急出口|緊急出口|緊急出口
 vocab:belongings|everyday|물건|mulgeon|Belongings / item|사용하거나 가지고 있는 것|持ち物|物品|物品|物件
-vocab:english|everyday|영어|yeongeo|English|영어라는 언어|英語|英语|英語|英語
+vocab:english|everyday,directions|영어|yeongeo|English|영어라는 언어|英語|英语|英語|英語
 vocab:korean|everyday|한국어|hangugeo|Korean|한국에서 사용하는 언어|韓国語|韩语|韓語|韓文
 vocab:men|everyday|남자|namja|Men / male|남성인 사람|男性|男性|男性|男士
 vocab:women|everyday|여자|yeoja|Women / female|여성인 사람|女性|女性|女性|女士
+vocab:seat|restaurant|자리|jari|Seat / table|앉을 수 있는 곳|席|座位|座位|位
+vocab:order|restaurant|주문|jumun|Order|먹을 것을 골라 달라고 하는 것|注文|点餐|點餐|落單
+vocab:tteokbokki|restaurant|떡볶이|tteokbokki|Tteokbokki (spicy rice cakes)|떡을 매운 양념에 볶은 음식|トッポッキ|炒年糕|辣炒年糕|炒年糕
+vocab:business-hours|restaurant|영업시간|yeongeopsigan|Business hours|가게가 문을 열고 장사하는 시간|営業時間|营业时间|營業時間|營業時間
+vocab:break-time|restaurant|브레이크 타임|beureikeu taim|Break time (closed between lunch and dinner)|점심과 저녁 사이에 잠시 문을 닫는 시간|休憩時間（ブレイクタイム）|午休时间|午休時間|落場時間
+vocab:iced|cafe|아이스|aiseu|Iced (cold drink)|얼음을 넣은 차가운 음료|アイス|冰的|冰的|凍
+vocab:decaf|cafe|디카페인|dikapein|Decaf|카페인을 뺀 커피|デカフェ|低因|低咖啡因|低咖啡因
+vocab:pager|cafe|진동벨|jindongbel|Buzzer (order pager)|주문한 음료가 나오면 울리는 기기|呼び出しベル|取餐震动器|取餐呼叫器|取餐震動器
+vocab:direction|transport|방향|banghyang|Direction|가거나 향하는 쪽|方向|方向|方向|方向
+vocab:line|transport|호선|hoseon|(Subway) line number|지하철 노선에 붙은 번호|～号線|号线|號線|號綫
+vocab:bound-for|transport|방면|bangmyeon|Bound for (direction of a line)|열차가 향하는 쪽의 마지막 역|～方面|开往|往|往
+vocab:airport|transport|공항|gonghang|Airport|비행기가 뜨고 내리는 곳|空港|机场|機場|機場
+vocab:taxi|transport|택시|taeksi|Taxi|돈을 내고 원하는 곳까지 타는 차|タクシー|出租车|計程車|的士
+vocab:cold-medicine|shopping|감기약|gamgiyak|Cold medicine|감기 증상을 줄여 주는 약|風邪薬|感冒药|感冒藥|傷風感冒藥
+vocab:cough|shopping|기침|gichim|Cough|목에서 숨이 갑자기 터져 나오는 것|咳|咳嗽|咳嗽|咳
+vocab:dosage|shopping|복용법|bogyongbeop|How to take (medicine)|약을 먹는 방법과 횟수|飲み方（服用方法）|服用方法|服用方法|服用方法
+vocab:card|shopping|카드|kadeu|Card (for payment)|돈 대신 결제할 때 쓰는 카드|カード|银行卡|信用卡|信用卡
+vocab:sale|shopping|세일|seil|Sale|값을 깎아 파는 행사|セール|促销|特賣|大減價
+vocab:passport|shopping|여권|yeogwon|Passport|외국에 갈 때 쓰는 신분증|パスポート|护照|護照|護照
+vocab:tax-refund|shopping|환급|hwangeup|Tax refund|낸 세금을 돌려받음|税金の払い戻し|退税|退稅|退稅
+vocab:traffic-light|directions|신호등|sinhodeung|Traffic light|건너도 되는지 알려 주는 불빛|信号|红绿灯|紅綠燈|交通燈
+vocab:across|directions|건너편|geonneopyeon|Across the street (other side)|길이나 강의 맞은편|向かい側|对面|對面|對面
+vocab:stairs|directions,everyday|계단|gyedan|Stairs|오르내리는 층층으로 된 길|階段|楼梯|樓梯|樓梯
+vocab:road|directions|길|gil|Road / way|사람이나 차가 다니는 곳|道|路|路|路
+vocab:detour|directions|돌아가다|doragada|To go around (take a detour)|막힌 곳을 피해 다른 길로 가다|回り道する|绕道|繞路|兜路
+vocab:tourist-spot|sightseeing|관광지|gwangwangji|Tourist attraction|구경하러 많이 가는 곳|観光地|旅游景点|觀光景點|旅遊景點
+vocab:recommend|sightseeing|추천|chucheon|Recommendation|좋은 것을 골라 알려 줌|おすすめ|推荐|推薦|推介
+vocab:admission-ticket|sightseeing|입장권|ipjanggwon|Admission ticket|시설에 들어갈 때 쓰는 표|入場券|门票|門票|入場券
+vocab:adult|sightseeing|성인|seongin|Adult|다 자란 사람, 어른|大人|成人|成人|成人
+vocab:video|sightseeing|영상|yeongsang|Video|움직이는 장면을 찍은 것|動画|视频|影片|影片
+vocab:in-use|everyday|사용 중|sayong jung|In use / occupied|다른 사람이 쓰고 있음|使用中|使用中|使用中|使用中
+vocab:mobile-phone|everyday|휴대전화|hyudaejeonhwa|Mobile phone|가지고 다니는 전화기|携帯電話|手机|手機|手提電話
+vocab:contact|everyday|연락처|yeollakcheo|Contact number|연락할 수 있는 전화번호 등|連絡先|联系方式|聯絡方式|聯絡方法
+vocab:wallet|everyday|지갑|jigap|Wallet|돈이나 카드를 넣는 작은 물건|財布|钱包|錢包|銀包
+vocab:report|everyday|신고|singo|Report (to the police)|경찰 등에 일어난 일을 알림|届け出|报案|報案|報案
+vocab:reception|everyday|접수|jeopsu|Registration (at reception)|진료 등을 받으려고 이름을 올림|受付|挂号|掛號|登記
+vocab:painful|everyday|아프다|apeuda|To hurt|몸이 다치거나 병이 나서 괴롭다|痛い|疼|痛|痛
+vocab:hallway|everyday|복도|bokdo|Hallway|건물 안에 길게 이어진 통로|廊下|走廊|走廊|走廊
+vocab:fire|everyday|화재|hwajae|Fire (emergency)|건물 등에 불이 나는 사고|火事|火灾|火災|火警
+vocab:cigarette|everyday|담배|dambae|Cigarette|불을 붙여 피우는 것|たばこ|香烟|香菸|香煙
+vocab:smoking-area|everyday|흡연 구역|heubyeon guyeok|Smoking area|담배를 피울 수 있게 정한 곳|喫煙所|吸烟区|吸菸區|吸煙區

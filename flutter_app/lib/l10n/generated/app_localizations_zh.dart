@@ -3117,6 +3117,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
 
   @override
+  String get sDriver => '司机';
+
+  @override
+  String get sOfficer => '警察';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -3760,6 +3766,129 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '座位';
+
+  @override
+  String get content_vocab_order_meaning => '点餐';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '营业时间';
+
+  @override
+  String get content_vocab_break_time_meaning => '午休时间';
+
+  @override
+  String get content_vocab_iced_meaning => '冰的';
+
+  @override
+  String get content_vocab_decaf_meaning => '低因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐震动器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '号线';
+
+  @override
+  String get content_vocab_bound_for_meaning => '开往';
+
+  @override
+  String get content_vocab_airport_meaning => '机场';
+
+  @override
+  String get content_vocab_taxi_meaning => '出租车';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '感冒药';
+
+  @override
+  String get content_vocab_cough_meaning => '咳嗽';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '银行卡';
+
+  @override
+  String get content_vocab_sale_meaning => '促销';
+
+  @override
+  String get content_vocab_passport_meaning => '护照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退税';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '红绿灯';
+
+  @override
+  String get content_vocab_across_meaning => '对面';
+
+  @override
+  String get content_vocab_stairs_meaning => '楼梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '绕道';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '旅游景点';
+
+  @override
+  String get content_vocab_recommend_meaning => '推荐';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '门票';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '视频';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手机';
+
+  @override
+  String get content_vocab_contact_meaning => '联系方式';
+
+  @override
+  String get content_vocab_wallet_meaning => '钱包';
+
+  @override
+  String get content_vocab_report_meaning => '报案';
+
+  @override
+  String get content_vocab_reception_meaning => '挂号';
+
+  @override
+  String get content_vocab_painful_meaning => '疼';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火灾';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香烟';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸烟区';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
@@ -4035,6 +4164,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '这个药一天三次，饭后吃。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
 
   @override
@@ -4139,6 +4272,421 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，请这边坐。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '请给我菜单。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '在韩式小吃店点餐';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '请给我一条紫菜包饭和一份炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '在这里吃吗？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '不，打包带走。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水和小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水在哪里？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水是自助的，在那边。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜也可以再拿吗？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，吃多少拿多少。';
+
+  @override
+  String get content_dialogue_card_open_title => '询问是否营业';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '现在营业吗？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '营业，请进。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '营业时间是几点到几点？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '营业到晚上10点。3点到5点是午休时间。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外带低因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '请给我一杯冰的低因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '在店里喝吗？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '不，外带。也请给我收据。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '取饮料';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '您点的饮料好了。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '谢谢。吸管在哪里？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '在左边的架子上。';
+
+  @override
+  String get content_dialogue_card_exit_title => '找2号出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市厅站2号出口在哪里？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '往这个方向一直走。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_subway_title => '坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首尔站要坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '请坐4号线。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '线路图在哪里？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '在检票口旁边。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '找乘车处';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '开往江南方向的乘车处在哪里？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '下楼梯后在右边。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '末班车是几点？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '晚上12点左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '坐机场大巴';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '我想去机场。在这里坐机场大巴吗？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '对，请坐6001路公交。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '坐出租车';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '请到明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好的，请系好安全带。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '车费可以刷卡吗？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '可以。';
+
+  @override
+  String get content_dialogue_card_store_title => '在便利店结账';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '需要袋子吗？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，给我一个。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要收据吗？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '不用了，谢谢。';
+
+  @override
+  String get content_dialogue_card_discount_title => '询问打折';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '这个也打折吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '对，正在促销，打七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有别的尺码吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，请稍等。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免税购物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '这里可以免税吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退税可以在机场办理。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '酒店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我要办理入住。我有预订。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '找入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '不好意思，博物馆入口在哪里？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿着这条路直走，就在右边。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近吗？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，走路5分钟。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '走地下通道过马路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '怎么去马路对面？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '从那边的地下通道下去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '只有楼梯吗？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '不是，旁边也有电梯。';
+
+  @override
+  String get content_dialogue_card_information_title => '问地址怎么走';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      '不好意思，这个地址怎么走？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '从这里走路大约10分钟。我帮您在地图上标出来。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '也有英文地图吗？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，给您。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '请人推荐景点';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '请推荐一下这附近值得去的景点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宫很近，走路10分钟。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '不好意思，请说慢一点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宫。走路10分钟。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '买门票';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '请给我两张门票。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '两位成人吗？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '对。门票多少钱？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每人3000韩元。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物馆开放时间';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物馆开到几点？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '开到傍晚6点。星期一闭馆。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '现在有特展吗？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，在2楼。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止拍摄的地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '这里可以拍照吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '不好意思，这里禁止拍摄。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '视频也不行吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '对，视频也不行。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '手机遗失登记';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我的手机丢了。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '在地铁2号线上。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '请在这里写下您的联系方式。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '在警察局报失钱包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '请帮帮我。我的钱包丢了。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      '什么时候在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一个小时前在公交车上。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '请填写这份遗失报案单。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去医院看病';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我肚子很疼。可以看病吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，请先挂号。您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '找紧急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '紧急出口在哪里？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '在走廊尽头。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '着火的时候可以坐电梯吗？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '不行，一定要走楼梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '找吸烟区';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '这里可以抽烟吗？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '不行，这里禁止吸烟。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸烟区在哪里？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '在大楼后面。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
@@ -7253,6 +7801,12 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
 
   @override
+  String get sDriver => '司机';
+
+  @override
+  String get sOfficer => '警察';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -7896,6 +8450,129 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '座位';
+
+  @override
+  String get content_vocab_order_meaning => '点餐';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '营业时间';
+
+  @override
+  String get content_vocab_break_time_meaning => '午休时间';
+
+  @override
+  String get content_vocab_iced_meaning => '冰的';
+
+  @override
+  String get content_vocab_decaf_meaning => '低因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐震动器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '号线';
+
+  @override
+  String get content_vocab_bound_for_meaning => '开往';
+
+  @override
+  String get content_vocab_airport_meaning => '机场';
+
+  @override
+  String get content_vocab_taxi_meaning => '出租车';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '感冒药';
+
+  @override
+  String get content_vocab_cough_meaning => '咳嗽';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '银行卡';
+
+  @override
+  String get content_vocab_sale_meaning => '促销';
+
+  @override
+  String get content_vocab_passport_meaning => '护照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退税';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '红绿灯';
+
+  @override
+  String get content_vocab_across_meaning => '对面';
+
+  @override
+  String get content_vocab_stairs_meaning => '楼梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '绕道';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '旅游景点';
+
+  @override
+  String get content_vocab_recommend_meaning => '推荐';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '门票';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '视频';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手机';
+
+  @override
+  String get content_vocab_contact_meaning => '联系方式';
+
+  @override
+  String get content_vocab_wallet_meaning => '钱包';
+
+  @override
+  String get content_vocab_report_meaning => '报案';
+
+  @override
+  String get content_vocab_reception_meaning => '挂号';
+
+  @override
+  String get content_vocab_painful_meaning => '疼';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火灾';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香烟';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸烟区';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
@@ -8171,6 +8848,10 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '这个药一天三次，饭后吃。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
 
   @override
@@ -8275,6 +8956,421 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，请这边坐。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '请给我菜单。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '在韩式小吃店点餐';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '请给我一条紫菜包饭和一份炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '在这里吃吗？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '不，打包带走。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水和小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水在哪里？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水是自助的，在那边。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜也可以再拿吗？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，吃多少拿多少。';
+
+  @override
+  String get content_dialogue_card_open_title => '询问是否营业';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '现在营业吗？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '营业，请进。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '营业时间是几点到几点？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '营业到晚上10点。3点到5点是午休时间。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外带低因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '请给我一杯冰的低因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '在店里喝吗？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '不，外带。也请给我收据。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '取饮料';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '您点的饮料好了。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '谢谢。吸管在哪里？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '在左边的架子上。';
+
+  @override
+  String get content_dialogue_card_exit_title => '找2号出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市厅站2号出口在哪里？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '往这个方向一直走。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_subway_title => '坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首尔站要坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '请坐4号线。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '线路图在哪里？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '在检票口旁边。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '找乘车处';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '开往江南方向的乘车处在哪里？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '下楼梯后在右边。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '末班车是几点？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '晚上12点左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '坐机场大巴';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '我想去机场。在这里坐机场大巴吗？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '对，请坐6001路公交。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '坐出租车';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '请到明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好的，请系好安全带。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '车费可以刷卡吗？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '可以。';
+
+  @override
+  String get content_dialogue_card_store_title => '在便利店结账';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '需要袋子吗？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，给我一个。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要收据吗？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '不用了，谢谢。';
+
+  @override
+  String get content_dialogue_card_discount_title => '询问打折';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '这个也打折吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '对，正在促销，打七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有别的尺码吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，请稍等。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免税购物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '这里可以免税吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退税可以在机场办理。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '酒店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我要办理入住。我有预订。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '找入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '不好意思，博物馆入口在哪里？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿着这条路直走，就在右边。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近吗？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，走路5分钟。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '走地下通道过马路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '怎么去马路对面？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '从那边的地下通道下去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '只有楼梯吗？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '不是，旁边也有电梯。';
+
+  @override
+  String get content_dialogue_card_information_title => '问地址怎么走';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      '不好意思，这个地址怎么走？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '从这里走路大约10分钟。我帮您在地图上标出来。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '也有英文地图吗？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，给您。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '请人推荐景点';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '请推荐一下这附近值得去的景点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宫很近，走路10分钟。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '不好意思，请说慢一点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宫。走路10分钟。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '买门票';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '请给我两张门票。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '两位成人吗？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '对。门票多少钱？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每人3000韩元。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物馆开放时间';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物馆开到几点？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '开到傍晚6点。星期一闭馆。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '现在有特展吗？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，在2楼。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止拍摄的地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '这里可以拍照吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '不好意思，这里禁止拍摄。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '视频也不行吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '对，视频也不行。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '手机遗失登记';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我的手机丢了。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '在地铁2号线上。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '请在这里写下您的联系方式。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '在警察局报失钱包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '请帮帮我。我的钱包丢了。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      '什么时候在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一个小时前在公交车上。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '请填写这份遗失报案单。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去医院看病';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我肚子很疼。可以看病吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，请先挂号。您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '找紧急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '紧急出口在哪里？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '在走廊尽头。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '着火的时候可以坐电梯吗？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '不行，一定要走楼梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '找吸烟区';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '这里可以抽烟吗？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '不行，这里禁止吸烟。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸烟区在哪里？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '在大楼后面。';
 }
 
 /// The translations for Chinese, as used in China, using the Han script (`zh_Hans_CN`).
@@ -11389,6 +12485,12 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
 
   @override
+  String get sDriver => '司机';
+
+  @override
+  String get sOfficer => '警察';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -12032,6 +13134,129 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '座位';
+
+  @override
+  String get content_vocab_order_meaning => '点餐';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '营业时间';
+
+  @override
+  String get content_vocab_break_time_meaning => '午休时间';
+
+  @override
+  String get content_vocab_iced_meaning => '冰的';
+
+  @override
+  String get content_vocab_decaf_meaning => '低因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐震动器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '号线';
+
+  @override
+  String get content_vocab_bound_for_meaning => '开往';
+
+  @override
+  String get content_vocab_airport_meaning => '机场';
+
+  @override
+  String get content_vocab_taxi_meaning => '出租车';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '感冒药';
+
+  @override
+  String get content_vocab_cough_meaning => '咳嗽';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '银行卡';
+
+  @override
+  String get content_vocab_sale_meaning => '促销';
+
+  @override
+  String get content_vocab_passport_meaning => '护照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退税';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '红绿灯';
+
+  @override
+  String get content_vocab_across_meaning => '对面';
+
+  @override
+  String get content_vocab_stairs_meaning => '楼梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '绕道';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '旅游景点';
+
+  @override
+  String get content_vocab_recommend_meaning => '推荐';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '门票';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '视频';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手机';
+
+  @override
+  String get content_vocab_contact_meaning => '联系方式';
+
+  @override
+  String get content_vocab_wallet_meaning => '钱包';
+
+  @override
+  String get content_vocab_report_meaning => '报案';
+
+  @override
+  String get content_vocab_reception_meaning => '挂号';
+
+  @override
+  String get content_vocab_painful_meaning => '疼';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火灾';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香烟';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸烟区';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
@@ -12307,6 +13532,10 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '这个药一天三次，饭后吃。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
 
   @override
@@ -12411,6 +13640,421 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，谢谢。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我们两个人，有位子吗？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，请这边坐。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '请给我菜单。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '在韩式小吃店点餐';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '请给我一条紫菜包饭和一份炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '在这里吃吗？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '不，打包带走。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水和小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水在哪里？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水是自助的，在那边。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜也可以再拿吗？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，吃多少拿多少。';
+
+  @override
+  String get content_dialogue_card_open_title => '询问是否营业';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '现在营业吗？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '营业，请进。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '营业时间是几点到几点？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '营业到晚上10点。3点到5点是午休时间。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外带低因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '请给我一杯冰的低因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '在店里喝吗？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '不，外带。也请给我收据。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '取饮料';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '您点的饮料好了。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '谢谢。吸管在哪里？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '在左边的架子上。';
+
+  @override
+  String get content_dialogue_card_exit_title => '找2号出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市厅站2号出口在哪里？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '往这个方向一直走。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_subway_title => '坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首尔站要坐几号线？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '请坐4号线。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '线路图在哪里？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '在检票口旁边。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '找乘车处';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '开往江南方向的乘车处在哪里？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '下楼梯后在右边。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '末班车是几点？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '晚上12点左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '坐机场大巴';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '我想去机场。在这里坐机场大巴吗？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '对，请坐6001路公交。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '谢谢。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '坐出租车';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '请到明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好的，请系好安全带。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '车费可以刷卡吗？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '可以。';
+
+  @override
+  String get content_dialogue_card_store_title => '在便利店结账';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '需要袋子吗？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，给我一个。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要收据吗？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '不用了，谢谢。';
+
+  @override
+  String get content_dialogue_card_discount_title => '询问打折';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '这个也打折吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '对，正在促销，打七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有别的尺码吗？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，请稍等。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免税购物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '这里可以免税吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退税可以在机场办理。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '酒店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我要办理入住。我有预订。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '找入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '不好意思，博物馆入口在哪里？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿着这条路直走，就在右边。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近吗？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，走路5分钟。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '走地下通道过马路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '怎么去马路对面？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '从那边的地下通道下去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '只有楼梯吗？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '不是，旁边也有电梯。';
+
+  @override
+  String get content_dialogue_card_information_title => '问地址怎么走';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      '不好意思，这个地址怎么走？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '从这里走路大约10分钟。我帮您在地图上标出来。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '也有英文地图吗？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，给您。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '请人推荐景点';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '请推荐一下这附近值得去的景点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宫很近，走路10分钟。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '不好意思，请说慢一点。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宫。走路10分钟。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '买门票';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '请给我两张门票。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '两位成人吗？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '对。门票多少钱？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每人3000韩元。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物馆开放时间';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物馆开到几点？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '开到傍晚6点。星期一闭馆。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '现在有特展吗？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，在2楼。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止拍摄的地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '这里可以拍照吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '不好意思，这里禁止拍摄。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '视频也不行吗？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '对，视频也不行。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '手机遗失登记';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我的手机丢了。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '在地铁2号线上。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '请在这里写下您的联系方式。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '在警察局报失钱包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '请帮帮我。我的钱包丢了。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      '什么时候在哪里丢的？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一个小时前在公交车上。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '请填写这份遗失报案单。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去医院看病';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我肚子很疼。可以看病吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，请先挂号。您带护照了吗？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '带了，给您。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '找紧急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '紧急出口在哪里？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '在走廊尽头。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '着火的时候可以坐电梯吗？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '不行，一定要走楼梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '找吸烟区';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '这里可以抽烟吗？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '不行，这里禁止吸烟。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸烟区在哪里？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '在大楼后面。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -15525,6 +17169,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
 
   @override
+  String get sDriver => '司機';
+
+  @override
+  String get sOfficer => '警察';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -16168,6 +17818,129 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '座位';
+
+  @override
+  String get content_vocab_order_meaning => '點餐';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '辣炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '營業時間';
+
+  @override
+  String get content_vocab_break_time_meaning => '午休時間';
+
+  @override
+  String get content_vocab_iced_meaning => '冰的';
+
+  @override
+  String get content_vocab_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐呼叫器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '號線';
+
+  @override
+  String get content_vocab_bound_for_meaning => '往';
+
+  @override
+  String get content_vocab_airport_meaning => '機場';
+
+  @override
+  String get content_vocab_taxi_meaning => '計程車';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '感冒藥';
+
+  @override
+  String get content_vocab_cough_meaning => '咳嗽';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '信用卡';
+
+  @override
+  String get content_vocab_sale_meaning => '特賣';
+
+  @override
+  String get content_vocab_passport_meaning => '護照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退稅';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '紅綠燈';
+
+  @override
+  String get content_vocab_across_meaning => '對面';
+
+  @override
+  String get content_vocab_stairs_meaning => '樓梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '繞路';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '觀光景點';
+
+  @override
+  String get content_vocab_recommend_meaning => '推薦';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '門票';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '影片';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手機';
+
+  @override
+  String get content_vocab_contact_meaning => '聯絡方式';
+
+  @override
+  String get content_vocab_wallet_meaning => '錢包';
+
+  @override
+  String get content_vocab_report_meaning => '報案';
+
+  @override
+  String get content_vocab_reception_meaning => '掛號';
+
+  @override
+  String get content_vocab_painful_meaning => '痛';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火災';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香菸';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸菸區';
+
+  @override
   String get content_sign_restaurant_meaning => '餐廳';
 
   @override
@@ -16443,6 +18216,10 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '這個藥一天三次，飯後吃。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
 
   @override
@@ -16549,6 +18326,421 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我們兩個人，有位子嗎？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，請這邊坐。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '請給我菜單。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '在韓式小吃店點餐';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '請給我一條海苔飯捲和一份辣炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '內用嗎？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '不用，外帶。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水和小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水在哪裡？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水是自助的，在那邊。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜也可以再拿嗎？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，吃多少拿多少。';
+
+  @override
+  String get content_dialogue_card_open_title => '詢問是否營業';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '現在有營業嗎？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '有，請進。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '營業時間是幾點到幾點？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '營業到晚上10點。3點到5點是午休時間。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外帶低咖啡因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '請給我一杯冰的低咖啡因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '內用嗎？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '不，外帶。也請給我收據。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '取飲料';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '您點的飲料好了。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '謝謝。吸管在哪裡？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '在左邊的架子上。';
+
+  @override
+  String get content_dialogue_card_exit_title => '找2號出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市廳站2號出口在哪裡？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '往這個方向一直走。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '謝謝。';
+
+  @override
+  String get content_dialogue_card_subway_title => '搭幾號線？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首爾站要搭幾號線？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '請搭4號線。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '路線圖在哪裡？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '在剪票口旁邊。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '找搭乘處';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '往江南方向的搭乘處在哪裡？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '下樓梯後在右邊。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '末班車是幾點？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '晚上12點左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '搭機場巴士';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '我想去機場。在這裡搭機場巴士嗎？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '對，請搭6001號公車。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '謝謝。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '搭計程車';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '請到明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好的，請繫好安全帶。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '車資可以刷卡嗎？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '可以。';
+
+  @override
+  String get content_dialogue_card_store_title => '在便利商店結帳';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '需要袋子嗎？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，給我一個。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要收據嗎？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '不用了，謝謝。';
+
+  @override
+  String get content_dialogue_card_discount_title => '詢問特價';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '這個也有特價嗎？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '對，正在特賣，打七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有別的尺碼嗎？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，請稍等。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免稅購物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '這裡可以免稅嗎？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，您有帶護照嗎？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '有，在這裡。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退稅可以在機場辦理。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '飯店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我要辦理入住。我有訂房。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的護照嗎？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '給您。退房是幾點？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '上午11點。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐樓層和時間';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐在幾樓吃？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '在2樓餐廳。請搭電梯上去。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '早上7點到10點。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '找入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '不好意思，博物館入口在哪裡？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿著這條路直走，就在右邊。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近嗎？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，走路5分鐘。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '走地下道過馬路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '怎麼去馬路對面？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '從那邊的地下道下去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '只有樓梯嗎？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '不是，旁邊也有電梯。';
+
+  @override
+  String get content_dialogue_card_information_title => '問地址怎麼走';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      '不好意思，這個地址怎麼走？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '從這裡走路大約10分鐘。我幫您在地圖上標出來。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '也有英文地圖嗎？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，給您。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '請人推薦景點';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '請推薦一下這附近值得去的景點。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宮很近，走路10分鐘。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '不好意思，請說慢一點。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宮。走路10分鐘。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '買門票';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '請給我兩張門票。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '兩位成人嗎？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '對。門票多少錢？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每人3000韓元。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物館開放時間';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物館開到幾點？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '開到傍晚6點。星期一休館。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '現在有特展嗎？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，在2樓。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止拍攝的地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '這裡可以拍照嗎？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '不好意思，這裡禁止拍攝。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '影片也不行嗎？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '對，影片也不行。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '手機遺失登記';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我的手機掉了。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '在哪裡掉的？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '在地鐵2號線上。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '請在這裡寫下您的聯絡方式。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '在警察局報失錢包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '請幫幫我。我的錢包掉了。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      '什麼時候在哪裡掉的？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一個小時前在公車上。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '請填寫這份遺失報案單。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去醫院看病';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我肚子很痛。可以看診嗎？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，請先掛號。您有帶護照嗎？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '有，在這裡。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '找緊急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '緊急出口在哪裡？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '在走廊盡頭。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '發生火災時可以搭電梯嗎？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '不行，一定要走樓梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '找吸菸區';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '這裡可以抽菸嗎？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '不行，這裡禁菸。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸菸區在哪裡？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '在大樓後面。';
 }
 
 /// The translations for Chinese, as used in Hong Kong, using the Han script (`zh_Hant_HK`).
@@ -19663,6 +21855,12 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
 
   @override
+  String get sDriver => '司機';
+
+  @override
+  String get sOfficer => '警員';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -20306,6 +22504,129 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_vocab_women_meaning => '女士';
 
   @override
+  String get content_vocab_seat_meaning => '位';
+
+  @override
+  String get content_vocab_order_meaning => '落單';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '營業時間';
+
+  @override
+  String get content_vocab_break_time_meaning => '落場時間';
+
+  @override
+  String get content_vocab_iced_meaning => '凍';
+
+  @override
+  String get content_vocab_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐震動器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '號綫';
+
+  @override
+  String get content_vocab_bound_for_meaning => '往';
+
+  @override
+  String get content_vocab_airport_meaning => '機場';
+
+  @override
+  String get content_vocab_taxi_meaning => '的士';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '傷風感冒藥';
+
+  @override
+  String get content_vocab_cough_meaning => '咳';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '信用卡';
+
+  @override
+  String get content_vocab_sale_meaning => '大減價';
+
+  @override
+  String get content_vocab_passport_meaning => '護照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退稅';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '交通燈';
+
+  @override
+  String get content_vocab_across_meaning => '對面';
+
+  @override
+  String get content_vocab_stairs_meaning => '樓梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '兜路';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '旅遊景點';
+
+  @override
+  String get content_vocab_recommend_meaning => '推介';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '入場券';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '影片';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手提電話';
+
+  @override
+  String get content_vocab_contact_meaning => '聯絡方法';
+
+  @override
+  String get content_vocab_wallet_meaning => '銀包';
+
+  @override
+  String get content_vocab_report_meaning => '報案';
+
+  @override
+  String get content_vocab_reception_meaning => '登記';
+
+  @override
+  String get content_vocab_painful_meaning => '痛';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火警';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香煙';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸煙區';
+
+  @override
   String get content_sign_restaurant_meaning => '食肆';
 
   @override
@@ -20580,6 +22901,10 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我有咳嗽和頭痛。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '呢隻藥一日三次，飯後食。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在接待處辦理入住';
 
   @override
@@ -20685,6 +23010,417 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我哋兩位，有冇位？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，呢邊坐吖。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '唔該俾個餐牌我。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '喺韓式小食店落單';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '唔該一條紫菜飯卷同一份炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '喺度食定拎走？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '唔係，拎走。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水同小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水喺邊？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水係自助嘅，喺嗰邊。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜可唔可以再攞？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，食幾多攞幾多。';
+
+  @override
+  String get content_dialogue_card_open_title => '問有冇營業';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '而家有冇開？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '有，入嚟啦。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '營業時間係幾點到幾點？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning => '開到夜晚10點。3點到5點係落場時間。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外賣低咖啡因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '唔該一杯凍低咖啡因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '喺度飲定拎走？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '唔係，拎走。唔該俾埋收據我。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '攞飲品';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '你嗌嘅飲品好咗。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '唔該。飲管喺邊？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '喺左邊個架度。';
+
+  @override
+  String get content_dialogue_card_exit_title => '搵2號出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市廳站2號出口喺邊？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '向呢個方向一直行。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '唔該。';
+
+  @override
+  String get content_dialogue_card_subway_title => '搭幾號綫？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首爾站要搭幾號綫？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '搭4號綫。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '路綫圖喺邊？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '喺入閘機隔離。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '搵上車處';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '往江南方向嘅上車處喺邊？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '落樓梯之後喺右邊。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '尾班車幾點？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '夜晚12點左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '搭機場巴士';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning => '我想去機場。喺度搭機場巴士嗎？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '係，搭6001號巴士。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '唔該。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '搭的士';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '唔該去明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好，唔該扣好安全帶。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '車費可唔可以碌卡？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '得。';
+
+  @override
+  String get content_dialogue_card_store_title => '喺便利店埋單';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '要唔要膠袋？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，唔該俾一個我。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要唔要收據？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '唔使喇，唔該。';
+
+  @override
+  String get content_dialogue_card_discount_title => '問減價';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '呢件都有減價？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '係，大減價，七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有冇其他尺碼？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，等等吖。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免稅購物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '呢度可唔可以免稅？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，有冇帶護照？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '有，呢度。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退稅可以喺機場辦。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '酒店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我想登記入住。我有預訂。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可唔可以睇睇你本護照？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '呢度。幾點退房？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '朝早11點。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐樓層同時間';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐喺幾樓食？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '喺2樓餐廳。搭升降機上去啦。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '朝早7點到10點。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '搵入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '唔好意思，博物館入口喺邊？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿住呢條路直行，就喺右手邊。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近唔近？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，行5分鐘。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '行隧道過馬路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '點樣去對面馬路？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '喺嗰邊條隧道落去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '淨係得樓梯？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '唔係，隔離都有升降機。';
+
+  @override
+  String get content_dialogue_card_information_title => '問個地址點去';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning => '唔好意思，呢個地址點去？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '由呢度行過去大約10分鐘。我幫你喺地圖度劃出嚟。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '有冇英文地圖？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，呢度。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '請人推介景點';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '唔該推介下附近有咩景點值得去。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宮好近，行10分鐘。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '唔好意思，講慢啲吖。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宮。行10分鐘。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '買入場券';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '唔該兩張入場券。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '兩位成人？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '係。入場費幾錢？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每位3000韓圜。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物館開放時間';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物館開到幾點？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '開到夜晚6點。星期一休館。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '而家有冇特別展覽？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，喺2樓。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止影相嘅地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '呢度可唔可以影相？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '唔好意思，呢度禁止拍攝。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '拍片都唔得？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '係，拍片都唔得。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '報失手提電話';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我唔見咗部手提電話。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '喺邊度唔見咗？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '喺地鐵2號綫上面。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '唔該喺度寫低你嘅聯絡方法。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '喺警署報失銀包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '唔該幫幫我。我唔見咗個銀包。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning => '幾時喺邊度唔見咗？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一個鐘頭前喺巴士上面。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '唔該填呢張報失表格。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去醫院睇醫生';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我個肚好痛。可唔可以睇醫生？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，請先登記。有冇帶護照？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '有，呢度。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '搵緊急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '緊急出口喺邊？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '喺走廊盡頭。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '火警嘅時候可唔可以搭升降機？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '唔得，一定要行樓梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '搵吸煙區';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '呢度可唔可以食煙？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '唔得，呢度禁止吸煙。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸煙區喺邊？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '喺大廈後面。';
 }
 
 /// The translations for Chinese, as used in Taiwan, using the Han script (`zh_Hant_TW`).
@@ -23799,6 +26535,12 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
 
   @override
+  String get sDriver => '司機';
+
+  @override
+  String get sOfficer => '警察';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -24442,6 +27184,129 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_vocab_women_meaning => '女性';
 
   @override
+  String get content_vocab_seat_meaning => '座位';
+
+  @override
+  String get content_vocab_order_meaning => '點餐';
+
+  @override
+  String get content_vocab_tteokbokki_meaning => '辣炒年糕';
+
+  @override
+  String get content_vocab_business_hours_meaning => '營業時間';
+
+  @override
+  String get content_vocab_break_time_meaning => '午休時間';
+
+  @override
+  String get content_vocab_iced_meaning => '冰的';
+
+  @override
+  String get content_vocab_decaf_meaning => '低咖啡因';
+
+  @override
+  String get content_vocab_pager_meaning => '取餐呼叫器';
+
+  @override
+  String get content_vocab_direction_meaning => '方向';
+
+  @override
+  String get content_vocab_line_meaning => '號線';
+
+  @override
+  String get content_vocab_bound_for_meaning => '往';
+
+  @override
+  String get content_vocab_airport_meaning => '機場';
+
+  @override
+  String get content_vocab_taxi_meaning => '計程車';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => '感冒藥';
+
+  @override
+  String get content_vocab_cough_meaning => '咳嗽';
+
+  @override
+  String get content_vocab_dosage_meaning => '服用方法';
+
+  @override
+  String get content_vocab_card_meaning => '信用卡';
+
+  @override
+  String get content_vocab_sale_meaning => '特賣';
+
+  @override
+  String get content_vocab_passport_meaning => '護照';
+
+  @override
+  String get content_vocab_tax_refund_meaning => '退稅';
+
+  @override
+  String get content_vocab_traffic_light_meaning => '紅綠燈';
+
+  @override
+  String get content_vocab_across_meaning => '對面';
+
+  @override
+  String get content_vocab_stairs_meaning => '樓梯';
+
+  @override
+  String get content_vocab_road_meaning => '路';
+
+  @override
+  String get content_vocab_detour_meaning => '繞路';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => '觀光景點';
+
+  @override
+  String get content_vocab_recommend_meaning => '推薦';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => '門票';
+
+  @override
+  String get content_vocab_adult_meaning => '成人';
+
+  @override
+  String get content_vocab_video_meaning => '影片';
+
+  @override
+  String get content_vocab_in_use_meaning => '使用中';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => '手機';
+
+  @override
+  String get content_vocab_contact_meaning => '聯絡方式';
+
+  @override
+  String get content_vocab_wallet_meaning => '錢包';
+
+  @override
+  String get content_vocab_report_meaning => '報案';
+
+  @override
+  String get content_vocab_reception_meaning => '掛號';
+
+  @override
+  String get content_vocab_painful_meaning => '痛';
+
+  @override
+  String get content_vocab_hallway_meaning => '走廊';
+
+  @override
+  String get content_vocab_fire_meaning => '火災';
+
+  @override
+  String get content_vocab_cigarette_meaning => '香菸';
+
+  @override
+  String get content_vocab_smoking_area_meaning => '吸菸區';
+
+  @override
   String get content_sign_restaurant_meaning => '餐廳';
 
   @override
@@ -24717,6 +27582,10 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      '這個藥一天三次，飯後吃。';
+
+  @override
   String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
 
   @override
@@ -24823,4 +27692,419 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning => '好的，謝謝。';
+
+  @override
+  String get content_dialogue_card_restaurant_title => '入座';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning => '我們兩個人，有位子嗎？';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning => '有，請這邊坐。';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning => '請給我菜單。';
+
+  @override
+  String get content_dialogue_card_snack_shop_title => '在韓式小吃店點餐';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      '請給我一條海苔飯捲和一份辣炒年糕。';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning => '內用嗎？';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning => '不用，外帶。';
+
+  @override
+  String get content_dialogue_card_self_service_title => '水和小菜自助';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning => '水在哪裡？';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning => '水是自助的，在那邊。';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning => '小菜也可以再拿嗎？';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning => '可以，吃多少拿多少。';
+
+  @override
+  String get content_dialogue_card_open_title => '詢問是否營業';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => '現在有營業嗎？';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => '有，請進。';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning => '營業時間是幾點到幾點？';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      '營業到晚上10點。3點到5點是午休時間。';
+
+  @override
+  String get content_dialogue_card_cafe_title => '外帶低咖啡因咖啡';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning => '請給我一杯冰的低咖啡因美式咖啡。';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning => '內用嗎？';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning => '不，外帶。也請給我收據。';
+
+  @override
+  String get content_dialogue_card_pickup_title => '取飲料';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning => '您點的飲料好了。';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning => '謝謝。吸管在哪裡？';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning => '在左邊的架子上。';
+
+  @override
+  String get content_dialogue_card_exit_title => '找2號出口';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning => '市廳站2號出口在哪裡？';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning => '往這個方向一直走。';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => '謝謝。';
+
+  @override
+  String get content_dialogue_card_subway_title => '搭幾號線？';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning => '去首爾站要搭幾號線？';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => '請搭4號線。';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning => '路線圖在哪裡？';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning => '在剪票口旁邊。';
+
+  @override
+  String get content_dialogue_card_boarding_title => '找搭乘處';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning => '往江南方向的搭乘處在哪裡？';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning => '下樓梯後在右邊。';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning => '末班車是幾點？';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning => '晚上12點左右。';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => '搭機場巴士';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      '我想去機場。在這裡搭機場巴士嗎？';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning => '對，請搭6001號公車。';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => '謝謝。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => '搭計程車';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning => '請到明洞。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning => '好的，請繫好安全帶。';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning => '車資可以刷卡嗎？';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => '可以。';
+
+  @override
+  String get content_dialogue_card_store_title => '在便利商店結帳';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => '需要袋子嗎？';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => '要，給我一個。';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning => '要收據嗎？';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => '不用了，謝謝。';
+
+  @override
+  String get content_dialogue_card_discount_title => '詢問特價';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning => '這個也有特價嗎？';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning => '對，正在特賣，打七折。';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning => '有別的尺碼嗎？';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning => '有，請稍等。';
+
+  @override
+  String get content_dialogue_card_tax_free_title => '免稅購物';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning => '這裡可以免稅嗎？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning => '可以，您有帶護照嗎？';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning => '有，在這裡。';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning => '退稅可以在機場辦理。';
+
+  @override
+  String get content_dialogue_card_hotel_title => '飯店入住';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning => '你好，我要辦理入住。我有訂房。';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的護照嗎？';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning => '給您。退房是幾點？';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => '上午11點。';
+
+  @override
+  String get content_dialogue_card_elevator_title => '早餐樓層和時間';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning => '早餐在幾樓吃？';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning => '在2樓餐廳。請搭電梯上去。';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning => '早上7點到10點。';
+
+  @override
+  String get content_dialogue_card_entrance_title => '找入口';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning => '不好意思，博物館入口在哪裡？';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning => '沿著這條路直走，就在右邊。';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => '近嗎？';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning => '近，走路5分鐘。';
+
+  @override
+  String get content_dialogue_card_underpass_title => '走地下道過馬路';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning => '怎麼去馬路對面？';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning => '從那邊的地下道下去。';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning => '只有樓梯嗎？';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning => '不是，旁邊也有電梯。';
+
+  @override
+  String get content_dialogue_card_information_title => '問地址怎麼走';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      '不好意思，這個地址怎麼走？';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      '從這裡走路大約10分鐘。我幫您在地圖上標出來。';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning => '也有英文地圖嗎？';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning => '有，給您。';
+
+  @override
+  String get content_dialogue_card_tourist_information_title => '請人推薦景點';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      '請推薦一下這附近值得去的景點。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      '景福宮很近，走路10分鐘。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      '不好意思，請說慢一點。';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      '景福宮。走路10分鐘。';
+
+  @override
+  String get content_dialogue_card_ticket_office_title => '買門票';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning => '請給我兩張門票。';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning => '兩位成人嗎？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning => '對。門票多少錢？';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning => '每人3000韓元。';
+
+  @override
+  String get content_dialogue_card_museum_title => '博物館開放時間';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning => '博物館開到幾點？';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning => '開到傍晚6點。星期一休館。';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning => '現在有特展嗎？';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning => '有，在2樓。';
+
+  @override
+  String get content_dialogue_card_no_photos_title => '禁止拍攝的地方';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning => '這裡可以拍照嗎？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning => '不好意思，這裡禁止拍攝。';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning => '影片也不行嗎？';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning => '對，影片也不行。';
+
+  @override
+  String get content_dialogue_card_lost_property_title => '手機遺失登記';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning => '我的手機掉了。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning => '在哪裡掉的？';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning => '在地鐵2號線上。';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      '請在這裡寫下您的聯絡方式。';
+
+  @override
+  String get content_dialogue_card_police_station_title => '在警察局報失錢包';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      '請幫幫我。我的錢包掉了。';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      '什麼時候在哪裡掉的？';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      '一個小時前在公車上。';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      '請填寫這份遺失報案單。';
+
+  @override
+  String get content_dialogue_card_hospital_title => '去醫院看病';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning => '我肚子很痛。可以看診嗎？';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning => '可以，請先掛號。您有帶護照嗎？';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning => '有，在這裡。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title => '找緊急出口';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning => '緊急出口在哪裡？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning => '在走廊盡頭。';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      '發生火災時可以搭電梯嗎？';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      '不行，一定要走樓梯。';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => '找吸菸區';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning => '這裡可以抽菸嗎？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning => '不行，這裡禁菸。';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning => '吸菸區在哪裡？';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning => '在大樓後面。';
 }

@@ -5847,6 +5847,18 @@ abstract class AppLocalizations {
   /// **'Offline translation needs the AI model.'**
   String get hyDlNeedModelShort;
 
+  /// Driver
+  ///
+  /// In en, this message translates to:
+  /// **'Driver'**
+  String get sDriver;
+
+  /// Officer
+  ///
+  /// In en, this message translates to:
+  /// **'Officer'**
+  String get sOfficer;
+
   /// Coffee
   ///
   /// In en, this message translates to:
@@ -7131,6 +7143,252 @@ abstract class AppLocalizations {
   /// **'Women / female'**
   String get content_vocab_women_meaning;
 
+  /// Seat / table
+  ///
+  /// In en, this message translates to:
+  /// **'Seat / table'**
+  String get content_vocab_seat_meaning;
+
+  /// Order
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get content_vocab_order_meaning;
+
+  /// Tteokbokki (spicy rice cakes)
+  ///
+  /// In en, this message translates to:
+  /// **'Tteokbokki (spicy rice cakes)'**
+  String get content_vocab_tteokbokki_meaning;
+
+  /// Business hours
+  ///
+  /// In en, this message translates to:
+  /// **'Business hours'**
+  String get content_vocab_business_hours_meaning;
+
+  /// Break time (closed between lunch and dinner)
+  ///
+  /// In en, this message translates to:
+  /// **'Break time (closed between lunch and dinner)'**
+  String get content_vocab_break_time_meaning;
+
+  /// Iced (cold drink)
+  ///
+  /// In en, this message translates to:
+  /// **'Iced (cold drink)'**
+  String get content_vocab_iced_meaning;
+
+  /// Decaf
+  ///
+  /// In en, this message translates to:
+  /// **'Decaf'**
+  String get content_vocab_decaf_meaning;
+
+  /// Buzzer (order pager)
+  ///
+  /// In en, this message translates to:
+  /// **'Buzzer (order pager)'**
+  String get content_vocab_pager_meaning;
+
+  /// Direction
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get content_vocab_direction_meaning;
+
+  /// (Subway) line number
+  ///
+  /// In en, this message translates to:
+  /// **'(Subway) line number'**
+  String get content_vocab_line_meaning;
+
+  /// Bound for (direction of a line)
+  ///
+  /// In en, this message translates to:
+  /// **'Bound for (direction of a line)'**
+  String get content_vocab_bound_for_meaning;
+
+  /// Airport
+  ///
+  /// In en, this message translates to:
+  /// **'Airport'**
+  String get content_vocab_airport_meaning;
+
+  /// Taxi
+  ///
+  /// In en, this message translates to:
+  /// **'Taxi'**
+  String get content_vocab_taxi_meaning;
+
+  /// Cold medicine
+  ///
+  /// In en, this message translates to:
+  /// **'Cold medicine'**
+  String get content_vocab_cold_medicine_meaning;
+
+  /// Cough
+  ///
+  /// In en, this message translates to:
+  /// **'Cough'**
+  String get content_vocab_cough_meaning;
+
+  /// How to take (medicine)
+  ///
+  /// In en, this message translates to:
+  /// **'How to take (medicine)'**
+  String get content_vocab_dosage_meaning;
+
+  /// Card (for payment)
+  ///
+  /// In en, this message translates to:
+  /// **'Card (for payment)'**
+  String get content_vocab_card_meaning;
+
+  /// Sale
+  ///
+  /// In en, this message translates to:
+  /// **'Sale'**
+  String get content_vocab_sale_meaning;
+
+  /// Passport
+  ///
+  /// In en, this message translates to:
+  /// **'Passport'**
+  String get content_vocab_passport_meaning;
+
+  /// Tax refund
+  ///
+  /// In en, this message translates to:
+  /// **'Tax refund'**
+  String get content_vocab_tax_refund_meaning;
+
+  /// Traffic light
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic light'**
+  String get content_vocab_traffic_light_meaning;
+
+  /// Across the street (other side)
+  ///
+  /// In en, this message translates to:
+  /// **'Across the street (other side)'**
+  String get content_vocab_across_meaning;
+
+  /// Stairs
+  ///
+  /// In en, this message translates to:
+  /// **'Stairs'**
+  String get content_vocab_stairs_meaning;
+
+  /// Road / way
+  ///
+  /// In en, this message translates to:
+  /// **'Road / way'**
+  String get content_vocab_road_meaning;
+
+  /// To go around (take a detour)
+  ///
+  /// In en, this message translates to:
+  /// **'To go around (take a detour)'**
+  String get content_vocab_detour_meaning;
+
+  /// Tourist attraction
+  ///
+  /// In en, this message translates to:
+  /// **'Tourist attraction'**
+  String get content_vocab_tourist_spot_meaning;
+
+  /// Recommendation
+  ///
+  /// In en, this message translates to:
+  /// **'Recommendation'**
+  String get content_vocab_recommend_meaning;
+
+  /// Admission ticket
+  ///
+  /// In en, this message translates to:
+  /// **'Admission ticket'**
+  String get content_vocab_admission_ticket_meaning;
+
+  /// Adult
+  ///
+  /// In en, this message translates to:
+  /// **'Adult'**
+  String get content_vocab_adult_meaning;
+
+  /// Video
+  ///
+  /// In en, this message translates to:
+  /// **'Video'**
+  String get content_vocab_video_meaning;
+
+  /// In use / occupied
+  ///
+  /// In en, this message translates to:
+  /// **'In use / occupied'**
+  String get content_vocab_in_use_meaning;
+
+  /// Mobile phone
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile phone'**
+  String get content_vocab_mobile_phone_meaning;
+
+  /// Contact number
+  ///
+  /// In en, this message translates to:
+  /// **'Contact number'**
+  String get content_vocab_contact_meaning;
+
+  /// Wallet
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get content_vocab_wallet_meaning;
+
+  /// Report (to the police)
+  ///
+  /// In en, this message translates to:
+  /// **'Report (to the police)'**
+  String get content_vocab_report_meaning;
+
+  /// Registration (at reception)
+  ///
+  /// In en, this message translates to:
+  /// **'Registration (at reception)'**
+  String get content_vocab_reception_meaning;
+
+  /// To hurt
+  ///
+  /// In en, this message translates to:
+  /// **'To hurt'**
+  String get content_vocab_painful_meaning;
+
+  /// Hallway
+  ///
+  /// In en, this message translates to:
+  /// **'Hallway'**
+  String get content_vocab_hallway_meaning;
+
+  /// Fire (emergency)
+  ///
+  /// In en, this message translates to:
+  /// **'Fire (emergency)'**
+  String get content_vocab_fire_meaning;
+
+  /// Cigarette
+  ///
+  /// In en, this message translates to:
+  /// **'Cigarette'**
+  String get content_vocab_cigarette_meaning;
+
+  /// Smoking area
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking area'**
+  String get content_vocab_smoking_area_meaning;
+
   /// Restaurant
   ///
   /// In en, this message translates to:
@@ -7671,6 +7929,12 @@ abstract class AppLocalizations {
   /// **'I have a cough and a headache.'**
   String get content_dialogue_shopping_pharmacy_line_3_meaning;
 
+  /// Take this medicine three times a day after meals.
+  ///
+  /// In en, this message translates to:
+  /// **'Take this medicine three times a day after meals.'**
+  String get content_dialogue_shopping_pharmacy_line_4_meaning;
+
   /// Checking in at the front desk
   ///
   /// In en, this message translates to:
@@ -7862,6 +8126,804 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All right. Thank you.'**
   String get content_dialogue_everyday_restroom_line_3_meaning;
+
+  /// Getting a table
+  ///
+  /// In en, this message translates to:
+  /// **'Getting a table'**
+  String get content_dialogue_card_restaurant_title;
+
+  /// There are two of us. Do you have a table?
+  ///
+  /// In en, this message translates to:
+  /// **'There are two of us. Do you have a table?'**
+  String get content_dialogue_card_restaurant_line_1_meaning;
+
+  /// Yes, please sit over here.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, please sit over here.'**
+  String get content_dialogue_card_restaurant_line_2_meaning;
+
+  /// Could I have the menu, please?
+  ///
+  /// In en, this message translates to:
+  /// **'Could I have the menu, please?'**
+  String get content_dialogue_card_restaurant_line_3_meaning;
+
+  /// Ordering at a snack bar
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering at a snack bar'**
+  String get content_dialogue_card_snack_shop_title;
+
+  /// One roll of gimbap and one serving of tteokbokki, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One roll of gimbap and one serving of tteokbokki, please.'**
+  String get content_dialogue_card_snack_shop_line_1_meaning;
+
+  /// Will you eat here?
+  ///
+  /// In en, this message translates to:
+  /// **'Will you eat here?'**
+  String get content_dialogue_card_snack_shop_line_2_meaning;
+
+  /// No, to go, please.
+  ///
+  /// In en, this message translates to:
+  /// **'No, to go, please.'**
+  String get content_dialogue_card_snack_shop_line_3_meaning;
+
+  /// Self-service water and side dishes
+  ///
+  /// In en, this message translates to:
+  /// **'Self-service water and side dishes'**
+  String get content_dialogue_card_self_service_title;
+
+  /// Where is the water?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the water?'**
+  String get content_dialogue_card_self_service_line_1_meaning;
+
+  /// Water is self-service. It's over there.
+  ///
+  /// In en, this message translates to:
+  /// **'Water is self-service. It\'s over there.'**
+  String get content_dialogue_card_self_service_line_2_meaning;
+
+  /// Can I take more side dishes too?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I take more side dishes too?'**
+  String get content_dialogue_card_self_service_line_3_meaning;
+
+  /// Yes, take as much as you'll eat.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, take as much as you\'ll eat.'**
+  String get content_dialogue_card_self_service_line_4_meaning;
+
+  /// Asking if it's open
+  ///
+  /// In en, this message translates to:
+  /// **'Asking if it\'s open'**
+  String get content_dialogue_card_open_title;
+
+  /// Are you open now?
+  ///
+  /// In en, this message translates to:
+  /// **'Are you open now?'**
+  String get content_dialogue_card_open_line_1_meaning;
+
+  /// Yes, come on in.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, come on in.'**
+  String get content_dialogue_card_open_line_2_meaning;
+
+  /// What are your business hours?
+  ///
+  /// In en, this message translates to:
+  /// **'What are your business hours?'**
+  String get content_dialogue_card_open_line_3_meaning;
+
+  /// We're open until 10 p.m. Break time is from 3 to 5.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re open until 10 p.m. Break time is from 3 to 5.'**
+  String get content_dialogue_card_open_line_4_meaning;
+
+  /// Ordering a decaf to go
+  ///
+  /// In en, this message translates to:
+  /// **'Ordering a decaf to go'**
+  String get content_dialogue_card_cafe_title;
+
+  /// One iced decaf americano, please.
+  ///
+  /// In en, this message translates to:
+  /// **'One iced decaf americano, please.'**
+  String get content_dialogue_card_cafe_line_1_meaning;
+
+  /// Will you have it here?
+  ///
+  /// In en, this message translates to:
+  /// **'Will you have it here?'**
+  String get content_dialogue_card_cafe_line_2_meaning;
+
+  /// No, to go. And the receipt too, please.
+  ///
+  /// In en, this message translates to:
+  /// **'No, to go. And the receipt too, please.'**
+  String get content_dialogue_card_cafe_line_3_meaning;
+
+  /// Picking up a drink
+  ///
+  /// In en, this message translates to:
+  /// **'Picking up a drink'**
+  String get content_dialogue_card_pickup_title;
+
+  /// Your drink is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Your drink is ready.'**
+  String get content_dialogue_card_pickup_line_1_meaning;
+
+  /// Thank you. Where are the straws?
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you. Where are the straws?'**
+  String get content_dialogue_card_pickup_line_2_meaning;
+
+  /// They're on the shelf to the left.
+  ///
+  /// In en, this message translates to:
+  /// **'They\'re on the shelf to the left.'**
+  String get content_dialogue_card_pickup_line_3_meaning;
+
+  /// Finding exit 2
+  ///
+  /// In en, this message translates to:
+  /// **'Finding exit 2'**
+  String get content_dialogue_card_exit_title;
+
+  /// Where is exit 2 of City Hall Station?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is exit 2 of City Hall Station?'**
+  String get content_dialogue_card_exit_line_1_meaning;
+
+  /// Go straight in this direction.
+  ///
+  /// In en, this message translates to:
+  /// **'Go straight in this direction.'**
+  String get content_dialogue_card_exit_line_2_meaning;
+
+  /// Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you.'**
+  String get content_dialogue_card_exit_line_3_meaning;
+
+  /// Which subway line?
+  ///
+  /// In en, this message translates to:
+  /// **'Which subway line?'**
+  String get content_dialogue_card_subway_title;
+
+  /// Which line do I take to get to Seoul Station?
+  ///
+  /// In en, this message translates to:
+  /// **'Which line do I take to get to Seoul Station?'**
+  String get content_dialogue_card_subway_line_1_meaning;
+
+  /// Take Line 4.
+  ///
+  /// In en, this message translates to:
+  /// **'Take Line 4.'**
+  String get content_dialogue_card_subway_line_2_meaning;
+
+  /// Where is the route map?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the route map?'**
+  String get content_dialogue_card_subway_line_3_meaning;
+
+  /// It's next to the ticket gates.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s next to the ticket gates.'**
+  String get content_dialogue_card_subway_line_4_meaning;
+
+  /// Finding the boarding area
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the boarding area'**
+  String get content_dialogue_card_boarding_title;
+
+  /// Where do I board for Gangnam?
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I board for Gangnam?'**
+  String get content_dialogue_card_boarding_line_1_meaning;
+
+  /// Go down the stairs; it's on the right.
+  ///
+  /// In en, this message translates to:
+  /// **'Go down the stairs; it\'s on the right.'**
+  String get content_dialogue_card_boarding_line_2_meaning;
+
+  /// What time is the last train?
+  ///
+  /// In en, this message translates to:
+  /// **'What time is the last train?'**
+  String get content_dialogue_card_boarding_line_3_meaning;
+
+  /// Around midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Around midnight.'**
+  String get content_dialogue_card_boarding_line_4_meaning;
+
+  /// Taking the airport bus
+  ///
+  /// In en, this message translates to:
+  /// **'Taking the airport bus'**
+  String get content_dialogue_card_bus_stop_title;
+
+  /// I want to go to the airport. Do I take the airport bus here?
+  ///
+  /// In en, this message translates to:
+  /// **'I want to go to the airport. Do I take the airport bus here?'**
+  String get content_dialogue_card_bus_stop_line_1_meaning;
+
+  /// Yes, take bus number 6001.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, take bus number 6001.'**
+  String get content_dialogue_card_bus_stop_line_2_meaning;
+
+  /// Thank you.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you.'**
+  String get content_dialogue_card_bus_stop_line_3_meaning;
+
+  /// Taking a taxi
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a taxi'**
+  String get content_dialogue_card_taxi_stand_title;
+
+  /// To Myeongdong, please.
+  ///
+  /// In en, this message translates to:
+  /// **'To Myeongdong, please.'**
+  String get content_dialogue_card_taxi_stand_line_1_meaning;
+
+  /// Sure. Please fasten your seat belt.
+  ///
+  /// In en, this message translates to:
+  /// **'Sure. Please fasten your seat belt.'**
+  String get content_dialogue_card_taxi_stand_line_2_meaning;
+
+  /// Can I pay the fare by card?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I pay the fare by card?'**
+  String get content_dialogue_card_taxi_stand_line_3_meaning;
+
+  /// Yes, you can.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, you can.'**
+  String get content_dialogue_card_taxi_stand_line_4_meaning;
+
+  /// Paying at a convenience store
+  ///
+  /// In en, this message translates to:
+  /// **'Paying at a convenience store'**
+  String get content_dialogue_card_store_title;
+
+  /// Do you need a bag?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you need a bag?'**
+  String get content_dialogue_card_store_line_1_meaning;
+
+  /// Yes, one please.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, one please.'**
+  String get content_dialogue_card_store_line_2_meaning;
+
+  /// Would you like the receipt?
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like the receipt?'**
+  String get content_dialogue_card_store_line_3_meaning;
+
+  /// No, that's fine.
+  ///
+  /// In en, this message translates to:
+  /// **'No, that\'s fine.'**
+  String get content_dialogue_card_store_line_4_meaning;
+
+  /// Asking about a sale
+  ///
+  /// In en, this message translates to:
+  /// **'Asking about a sale'**
+  String get content_dialogue_card_discount_title;
+
+  /// Is this discounted too?
+  ///
+  /// In en, this message translates to:
+  /// **'Is this discounted too?'**
+  String get content_dialogue_card_discount_line_1_meaning;
+
+  /// Yes, it's on sale, so it's 30% off.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it\'s on sale, so it\'s 30% off.'**
+  String get content_dialogue_card_discount_line_2_meaning;
+
+  /// Do you have it in another size?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have it in another size?'**
+  String get content_dialogue_card_discount_line_3_meaning;
+
+  /// Yes, just a moment, please.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, just a moment, please.'**
+  String get content_dialogue_card_discount_line_4_meaning;
+
+  /// Shopping tax-free
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping tax-free'**
+  String get content_dialogue_card_tax_free_title;
+
+  /// Can I buy tax-free here?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I buy tax-free here?'**
+  String get content_dialogue_card_tax_free_line_1_meaning;
+
+  /// Yes. Do you have your passport?
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Do you have your passport?'**
+  String get content_dialogue_card_tax_free_line_2_meaning;
+
+  /// Yes, here it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, here it is.'**
+  String get content_dialogue_card_tax_free_line_3_meaning;
+
+  /// You can get the tax refund at the airport.
+  ///
+  /// In en, this message translates to:
+  /// **'You can get the tax refund at the airport.'**
+  String get content_dialogue_card_tax_free_line_4_meaning;
+
+  /// Checking in at a hotel
+  ///
+  /// In en, this message translates to:
+  /// **'Checking in at a hotel'**
+  String get content_dialogue_card_hotel_title;
+
+  /// Hello. I'd like to check in. I have a reservation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello. I\'d like to check in. I have a reservation.'**
+  String get content_dialogue_card_hotel_line_1_meaning;
+
+  /// May I see your passport?
+  ///
+  /// In en, this message translates to:
+  /// **'May I see your passport?'**
+  String get content_dialogue_card_hotel_line_2_meaning;
+
+  /// Sure, here. What time is check-out?
+  ///
+  /// In en, this message translates to:
+  /// **'Sure, here. What time is check-out?'**
+  String get content_dialogue_card_hotel_line_3_meaning;
+
+  /// It's at 11 a.m.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s at 11 a.m.'**
+  String get content_dialogue_card_hotel_line_4_meaning;
+
+  /// Breakfast floor and hours
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast floor and hours'**
+  String get content_dialogue_card_elevator_title;
+
+  /// Which floor is breakfast on?
+  ///
+  /// In en, this message translates to:
+  /// **'Which floor is breakfast on?'**
+  String get content_dialogue_card_elevator_line_1_meaning;
+
+  /// It's in the restaurant on the 2nd floor. Please take the elevator.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s in the restaurant on the 2nd floor. Please take the elevator.'**
+  String get content_dialogue_card_elevator_line_2_meaning;
+
+  /// From what time?
+  ///
+  /// In en, this message translates to:
+  /// **'From what time?'**
+  String get content_dialogue_card_elevator_line_3_meaning;
+
+  /// From 7 to 10 a.m.
+  ///
+  /// In en, this message translates to:
+  /// **'From 7 to 10 a.m.'**
+  String get content_dialogue_card_elevator_line_4_meaning;
+
+  /// Finding an entrance
+  ///
+  /// In en, this message translates to:
+  /// **'Finding an entrance'**
+  String get content_dialogue_card_entrance_title;
+
+  /// Excuse me, where is the museum entrance?
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse me, where is the museum entrance?'**
+  String get content_dialogue_card_entrance_line_1_meaning;
+
+  /// Go straight along this road and it's on your right.
+  ///
+  /// In en, this message translates to:
+  /// **'Go straight along this road and it\'s on your right.'**
+  String get content_dialogue_card_entrance_line_2_meaning;
+
+  /// Is it nearby?
+  ///
+  /// In en, this message translates to:
+  /// **'Is it nearby?'**
+  String get content_dialogue_card_entrance_line_3_meaning;
+
+  /// Yes, it's a five-minute walk.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it\'s a five-minute walk.'**
+  String get content_dialogue_card_entrance_line_4_meaning;
+
+  /// Crossing by underpass
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing by underpass'**
+  String get content_dialogue_card_underpass_title;
+
+  /// How do I get to the other side of the street?
+  ///
+  /// In en, this message translates to:
+  /// **'How do I get to the other side of the street?'**
+  String get content_dialogue_card_underpass_line_1_meaning;
+
+  /// Go down into that underpass over there.
+  ///
+  /// In en, this message translates to:
+  /// **'Go down into that underpass over there.'**
+  String get content_dialogue_card_underpass_line_2_meaning;
+
+  /// Are there only stairs?
+  ///
+  /// In en, this message translates to:
+  /// **'Are there only stairs?'**
+  String get content_dialogue_card_underpass_line_3_meaning;
+
+  /// No, there's an elevator next to it too.
+  ///
+  /// In en, this message translates to:
+  /// **'No, there\'s an elevator next to it too.'**
+  String get content_dialogue_card_underpass_line_4_meaning;
+
+  /// Asking the way to an address
+  ///
+  /// In en, this message translates to:
+  /// **'Asking the way to an address'**
+  String get content_dialogue_card_information_title;
+
+  /// Excuse me, how do I get to this address?
+  ///
+  /// In en, this message translates to:
+  /// **'Excuse me, how do I get to this address?'**
+  String get content_dialogue_card_information_line_1_meaning;
+
+  /// It's about a 10-minute walk from here. I'll mark it on a map for you.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s about a 10-minute walk from here. I\'ll mark it on a map for you.'**
+  String get content_dialogue_card_information_line_2_meaning;
+
+  /// Do you have an English map too?
+  ///
+  /// In en, this message translates to:
+  /// **'Do you have an English map too?'**
+  String get content_dialogue_card_information_line_3_meaning;
+
+  /// Yes, here you are.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, here you are.'**
+  String get content_dialogue_card_information_line_4_meaning;
+
+  /// Asking for a recommendation
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for a recommendation'**
+  String get content_dialogue_card_tourist_information_title;
+
+  /// Could you recommend a sight worth visiting near here?
+  ///
+  /// In en, this message translates to:
+  /// **'Could you recommend a sight worth visiting near here?'**
+  String get content_dialogue_card_tourist_information_line_1_meaning;
+
+  /// Gyeongbokgung Palace is close. It's a 10-minute walk.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyeongbokgung Palace is close. It\'s a 10-minute walk.'**
+  String get content_dialogue_card_tourist_information_line_2_meaning;
+
+  /// Sorry, could you speak slowly, please?
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, could you speak slowly, please?'**
+  String get content_dialogue_card_tourist_information_line_3_meaning;
+
+  /// Gyeongbokgung. Ten minutes on foot.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyeongbokgung. Ten minutes on foot.'**
+  String get content_dialogue_card_tourist_information_line_4_meaning;
+
+  /// Buying admission tickets
+  ///
+  /// In en, this message translates to:
+  /// **'Buying admission tickets'**
+  String get content_dialogue_card_ticket_office_title;
+
+  /// Two admission tickets, please.
+  ///
+  /// In en, this message translates to:
+  /// **'Two admission tickets, please.'**
+  String get content_dialogue_card_ticket_office_line_1_meaning;
+
+  /// Two adults?
+  ///
+  /// In en, this message translates to:
+  /// **'Two adults?'**
+  String get content_dialogue_card_ticket_office_line_2_meaning;
+
+  /// Yes. How much is admission?
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. How much is admission?'**
+  String get content_dialogue_card_ticket_office_line_3_meaning;
+
+  /// It's 3,000 won per person.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s 3,000 won per person.'**
+  String get content_dialogue_card_ticket_office_line_4_meaning;
+
+  /// Museum hours
+  ///
+  /// In en, this message translates to:
+  /// **'Museum hours'**
+  String get content_dialogue_card_museum_title;
+
+  /// Until what time is the museum open?
+  ///
+  /// In en, this message translates to:
+  /// **'Until what time is the museum open?'**
+  String get content_dialogue_card_museum_line_1_meaning;
+
+  /// Until 6 p.m. It's closed on Mondays.
+  ///
+  /// In en, this message translates to:
+  /// **'Until 6 p.m. It\'s closed on Mondays.'**
+  String get content_dialogue_card_museum_line_2_meaning;
+
+  /// Is there a special exhibition now?
+  ///
+  /// In en, this message translates to:
+  /// **'Is there a special exhibition now?'**
+  String get content_dialogue_card_museum_line_3_meaning;
+
+  /// Yes, it's on the 2nd floor.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, it\'s on the 2nd floor.'**
+  String get content_dialogue_card_museum_line_4_meaning;
+
+  /// Where photos are not allowed
+  ///
+  /// In en, this message translates to:
+  /// **'Where photos are not allowed'**
+  String get content_dialogue_card_no_photos_title;
+
+  /// May I take photos here?
+  ///
+  /// In en, this message translates to:
+  /// **'May I take photos here?'**
+  String get content_dialogue_card_no_photos_line_1_meaning;
+
+  /// I'm sorry, but photography isn't allowed here.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m sorry, but photography isn\'t allowed here.'**
+  String get content_dialogue_card_no_photos_line_2_meaning;
+
+  /// Not video either?
+  ///
+  /// In en, this message translates to:
+  /// **'Not video either?'**
+  String get content_dialogue_card_no_photos_line_3_meaning;
+
+  /// That's right, no video either.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s right, no video either.'**
+  String get content_dialogue_card_no_photos_line_4_meaning;
+
+  /// Reporting a lost phone
+  ///
+  /// In en, this message translates to:
+  /// **'Reporting a lost phone'**
+  String get content_dialogue_card_lost_property_title;
+
+  /// I lost my mobile phone.
+  ///
+  /// In en, this message translates to:
+  /// **'I lost my mobile phone.'**
+  String get content_dialogue_card_lost_property_line_1_meaning;
+
+  /// Where did you lose it?
+  ///
+  /// In en, this message translates to:
+  /// **'Where did you lose it?'**
+  String get content_dialogue_card_lost_property_line_2_meaning;
+
+  /// On a Line 2 subway train.
+  ///
+  /// In en, this message translates to:
+  /// **'On a Line 2 subway train.'**
+  String get content_dialogue_card_lost_property_line_3_meaning;
+
+  /// Please write your contact number here.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write your contact number here.'**
+  String get content_dialogue_card_lost_property_line_4_meaning;
+
+  /// Lost wallet at the police station
+  ///
+  /// In en, this message translates to:
+  /// **'Lost wallet at the police station'**
+  String get content_dialogue_card_police_station_title;
+
+  /// Please help me. I lost my wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please help me. I lost my wallet.'**
+  String get content_dialogue_card_police_station_line_1_meaning;
+
+  /// When and where did you lose it?
+  ///
+  /// In en, this message translates to:
+  /// **'When and where did you lose it?'**
+  String get content_dialogue_card_police_station_line_2_meaning;
+
+  /// On a bus, about an hour ago.
+  ///
+  /// In en, this message translates to:
+  /// **'On a bus, about an hour ago.'**
+  String get content_dialogue_card_police_station_line_3_meaning;
+
+  /// Please fill out this lost-item report.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill out this lost-item report.'**
+  String get content_dialogue_card_police_station_line_4_meaning;
+
+  /// Seeing a doctor
+  ///
+  /// In en, this message translates to:
+  /// **'Seeing a doctor'**
+  String get content_dialogue_card_hospital_title;
+
+  /// My stomach hurts a lot. Can I see a doctor?
+  ///
+  /// In en, this message translates to:
+  /// **'My stomach hurts a lot. Can I see a doctor?'**
+  String get content_dialogue_card_hospital_line_1_meaning;
+
+  /// Yes, please register first. Do you have your passport?
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, please register first. Do you have your passport?'**
+  String get content_dialogue_card_hospital_line_2_meaning;
+
+  /// Yes, here it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, here it is.'**
+  String get content_dialogue_card_hospital_line_3_meaning;
+
+  /// Finding the emergency exit
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the emergency exit'**
+  String get content_dialogue_card_emergency_exit_title;
+
+  /// Where is the emergency exit?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the emergency exit?'**
+  String get content_dialogue_card_emergency_exit_line_1_meaning;
+
+  /// It's at the end of the hallway.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s at the end of the hallway.'**
+  String get content_dialogue_card_emergency_exit_line_2_meaning;
+
+  /// If there's a fire, can I use the elevator?
+  ///
+  /// In en, this message translates to:
+  /// **'If there\'s a fire, can I use the elevator?'**
+  String get content_dialogue_card_emergency_exit_line_3_meaning;
+
+  /// No, be sure to use the stairs.
+  ///
+  /// In en, this message translates to:
+  /// **'No, be sure to use the stairs.'**
+  String get content_dialogue_card_emergency_exit_line_4_meaning;
+
+  /// Finding a smoking area
+  ///
+  /// In en, this message translates to:
+  /// **'Finding a smoking area'**
+  String get content_dialogue_card_no_smoking_title;
+
+  /// Can I smoke here?
+  ///
+  /// In en, this message translates to:
+  /// **'Can I smoke here?'**
+  String get content_dialogue_card_no_smoking_line_1_meaning;
+
+  /// No, this is a no-smoking area.
+  ///
+  /// In en, this message translates to:
+  /// **'No, this is a no-smoking area.'**
+  String get content_dialogue_card_no_smoking_line_2_meaning;
+
+  /// Where is the smoking area?
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the smoking area?'**
+  String get content_dialogue_card_no_smoking_line_3_meaning;
+
+  /// It's behind the building.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s behind the building.'**
+  String get content_dialogue_card_no_smoking_line_4_meaning;
 }
 
 class _AppLocalizationsDelegate

@@ -122,3 +122,5 @@ hyDlFailStorage|Not enough storage. Free up about {p0} and try again.|저장 공
 hyDlFailPlay|Google Play could not provide the model for this installation.|이 설치본에서는 Google Play로 모델을 받을 수 없어요.|このインストールではGoogle Playからモデルを取得できません。|此安装无法通过 Google Play 获取模型。|此安裝無法透過 Google Play 取得模型。|呢個安裝版本冇辦法經 Google Play 攞模型。
 hyDlRetry|Try again|다시 시도|もう一度試す|重试|重試|再試
 hyDlNeedModelShort|Offline translation needs the AI model.|오프라인 번역에는 AI 모델이 필요해요.|オフライン翻訳にはAIモデルが必要です。|离线翻译需要 AI 模型。|離線翻譯需要 AI 模型。|離線翻譯需要 AI 模型。
+sDriver|Driver|기사님|運転手|司机|司機|司機
+sOfficer|Officer|경찰관|警察官|警察|警察|警員

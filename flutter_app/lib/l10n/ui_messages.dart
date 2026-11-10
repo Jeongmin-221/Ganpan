@@ -788,4 +788,6 @@ abstract final class UiMessages {
   static const hyDlFailPlay = "Google Play could not provide the model for this installation.";
   static const hyDlRetry = "Try again";
   static const hyDlNeedModelShort = "Offline translation needs the AI model.";
+  static const sDriver = "Driver";
+  static const sOfficer = "Officer";
 }

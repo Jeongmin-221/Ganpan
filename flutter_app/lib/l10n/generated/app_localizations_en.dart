@@ -3286,6 +3286,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hyDlNeedModelShort => 'Offline translation needs the AI model.';
 
   @override
+  String get sDriver => 'Driver';
+
+  @override
+  String get sOfficer => 'Officer';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override
@@ -3953,6 +3959,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String get content_vocab_women_meaning => 'Women / female';
 
   @override
+  String get content_vocab_seat_meaning => 'Seat / table';
+
+  @override
+  String get content_vocab_order_meaning => 'Order';
+
+  @override
+  String get content_vocab_tteokbokki_meaning =>
+      'Tteokbokki (spicy rice cakes)';
+
+  @override
+  String get content_vocab_business_hours_meaning => 'Business hours';
+
+  @override
+  String get content_vocab_break_time_meaning =>
+      'Break time (closed between lunch and dinner)';
+
+  @override
+  String get content_vocab_iced_meaning => 'Iced (cold drink)';
+
+  @override
+  String get content_vocab_decaf_meaning => 'Decaf';
+
+  @override
+  String get content_vocab_pager_meaning => 'Buzzer (order pager)';
+
+  @override
+  String get content_vocab_direction_meaning => 'Direction';
+
+  @override
+  String get content_vocab_line_meaning => '(Subway) line number';
+
+  @override
+  String get content_vocab_bound_for_meaning =>
+      'Bound for (direction of a line)';
+
+  @override
+  String get content_vocab_airport_meaning => 'Airport';
+
+  @override
+  String get content_vocab_taxi_meaning => 'Taxi';
+
+  @override
+  String get content_vocab_cold_medicine_meaning => 'Cold medicine';
+
+  @override
+  String get content_vocab_cough_meaning => 'Cough';
+
+  @override
+  String get content_vocab_dosage_meaning => 'How to take (medicine)';
+
+  @override
+  String get content_vocab_card_meaning => 'Card (for payment)';
+
+  @override
+  String get content_vocab_sale_meaning => 'Sale';
+
+  @override
+  String get content_vocab_passport_meaning => 'Passport';
+
+  @override
+  String get content_vocab_tax_refund_meaning => 'Tax refund';
+
+  @override
+  String get content_vocab_traffic_light_meaning => 'Traffic light';
+
+  @override
+  String get content_vocab_across_meaning => 'Across the street (other side)';
+
+  @override
+  String get content_vocab_stairs_meaning => 'Stairs';
+
+  @override
+  String get content_vocab_road_meaning => 'Road / way';
+
+  @override
+  String get content_vocab_detour_meaning => 'To go around (take a detour)';
+
+  @override
+  String get content_vocab_tourist_spot_meaning => 'Tourist attraction';
+
+  @override
+  String get content_vocab_recommend_meaning => 'Recommendation';
+
+  @override
+  String get content_vocab_admission_ticket_meaning => 'Admission ticket';
+
+  @override
+  String get content_vocab_adult_meaning => 'Adult';
+
+  @override
+  String get content_vocab_video_meaning => 'Video';
+
+  @override
+  String get content_vocab_in_use_meaning => 'In use / occupied';
+
+  @override
+  String get content_vocab_mobile_phone_meaning => 'Mobile phone';
+
+  @override
+  String get content_vocab_contact_meaning => 'Contact number';
+
+  @override
+  String get content_vocab_wallet_meaning => 'Wallet';
+
+  @override
+  String get content_vocab_report_meaning => 'Report (to the police)';
+
+  @override
+  String get content_vocab_reception_meaning => 'Registration (at reception)';
+
+  @override
+  String get content_vocab_painful_meaning => 'To hurt';
+
+  @override
+  String get content_vocab_hallway_meaning => 'Hallway';
+
+  @override
+  String get content_vocab_fire_meaning => 'Fire (emergency)';
+
+  @override
+  String get content_vocab_cigarette_meaning => 'Cigarette';
+
+  @override
+  String get content_vocab_smoking_area_meaning => 'Smoking area';
+
+  @override
   String get content_sign_restaurant_meaning => 'Restaurant';
 
   @override
@@ -4250,6 +4382,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'I have a cough and a headache.';
 
   @override
+  String get content_dialogue_shopping_pharmacy_line_4_meaning =>
+      'Take this medicine three times a day after meals.';
+
+  @override
   String get content_dialogue_stay_check_in_title =>
       'Checking in at the front desk';
 
@@ -4375,4 +4511,508 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get content_dialogue_everyday_restroom_line_3_meaning =>
       'All right. Thank you.';
+
+  @override
+  String get content_dialogue_card_restaurant_title => 'Getting a table';
+
+  @override
+  String get content_dialogue_card_restaurant_line_1_meaning =>
+      'There are two of us. Do you have a table?';
+
+  @override
+  String get content_dialogue_card_restaurant_line_2_meaning =>
+      'Yes, please sit over here.';
+
+  @override
+  String get content_dialogue_card_restaurant_line_3_meaning =>
+      'Could I have the menu, please?';
+
+  @override
+  String get content_dialogue_card_snack_shop_title =>
+      'Ordering at a snack bar';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_1_meaning =>
+      'One roll of gimbap and one serving of tteokbokki, please.';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_2_meaning =>
+      'Will you eat here?';
+
+  @override
+  String get content_dialogue_card_snack_shop_line_3_meaning =>
+      'No, to go, please.';
+
+  @override
+  String get content_dialogue_card_self_service_title =>
+      'Self-service water and side dishes';
+
+  @override
+  String get content_dialogue_card_self_service_line_1_meaning =>
+      'Where is the water?';
+
+  @override
+  String get content_dialogue_card_self_service_line_2_meaning =>
+      'Water is self-service. It\'s over there.';
+
+  @override
+  String get content_dialogue_card_self_service_line_3_meaning =>
+      'Can I take more side dishes too?';
+
+  @override
+  String get content_dialogue_card_self_service_line_4_meaning =>
+      'Yes, take as much as you\'ll eat.';
+
+  @override
+  String get content_dialogue_card_open_title => 'Asking if it\'s open';
+
+  @override
+  String get content_dialogue_card_open_line_1_meaning => 'Are you open now?';
+
+  @override
+  String get content_dialogue_card_open_line_2_meaning => 'Yes, come on in.';
+
+  @override
+  String get content_dialogue_card_open_line_3_meaning =>
+      'What are your business hours?';
+
+  @override
+  String get content_dialogue_card_open_line_4_meaning =>
+      'We\'re open until 10 p.m. Break time is from 3 to 5.';
+
+  @override
+  String get content_dialogue_card_cafe_title => 'Ordering a decaf to go';
+
+  @override
+  String get content_dialogue_card_cafe_line_1_meaning =>
+      'One iced decaf americano, please.';
+
+  @override
+  String get content_dialogue_card_cafe_line_2_meaning =>
+      'Will you have it here?';
+
+  @override
+  String get content_dialogue_card_cafe_line_3_meaning =>
+      'No, to go. And the receipt too, please.';
+
+  @override
+  String get content_dialogue_card_pickup_title => 'Picking up a drink';
+
+  @override
+  String get content_dialogue_card_pickup_line_1_meaning =>
+      'Your drink is ready.';
+
+  @override
+  String get content_dialogue_card_pickup_line_2_meaning =>
+      'Thank you. Where are the straws?';
+
+  @override
+  String get content_dialogue_card_pickup_line_3_meaning =>
+      'They\'re on the shelf to the left.';
+
+  @override
+  String get content_dialogue_card_exit_title => 'Finding exit 2';
+
+  @override
+  String get content_dialogue_card_exit_line_1_meaning =>
+      'Where is exit 2 of City Hall Station?';
+
+  @override
+  String get content_dialogue_card_exit_line_2_meaning =>
+      'Go straight in this direction.';
+
+  @override
+  String get content_dialogue_card_exit_line_3_meaning => 'Thank you.';
+
+  @override
+  String get content_dialogue_card_subway_title => 'Which subway line?';
+
+  @override
+  String get content_dialogue_card_subway_line_1_meaning =>
+      'Which line do I take to get to Seoul Station?';
+
+  @override
+  String get content_dialogue_card_subway_line_2_meaning => 'Take Line 4.';
+
+  @override
+  String get content_dialogue_card_subway_line_3_meaning =>
+      'Where is the route map?';
+
+  @override
+  String get content_dialogue_card_subway_line_4_meaning =>
+      'It\'s next to the ticket gates.';
+
+  @override
+  String get content_dialogue_card_boarding_title =>
+      'Finding the boarding area';
+
+  @override
+  String get content_dialogue_card_boarding_line_1_meaning =>
+      'Where do I board for Gangnam?';
+
+  @override
+  String get content_dialogue_card_boarding_line_2_meaning =>
+      'Go down the stairs; it\'s on the right.';
+
+  @override
+  String get content_dialogue_card_boarding_line_3_meaning =>
+      'What time is the last train?';
+
+  @override
+  String get content_dialogue_card_boarding_line_4_meaning =>
+      'Around midnight.';
+
+  @override
+  String get content_dialogue_card_bus_stop_title => 'Taking the airport bus';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_1_meaning =>
+      'I want to go to the airport. Do I take the airport bus here?';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_2_meaning =>
+      'Yes, take bus number 6001.';
+
+  @override
+  String get content_dialogue_card_bus_stop_line_3_meaning => 'Thank you.';
+
+  @override
+  String get content_dialogue_card_taxi_stand_title => 'Taking a taxi';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_1_meaning =>
+      'To Myeongdong, please.';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_2_meaning =>
+      'Sure. Please fasten your seat belt.';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_3_meaning =>
+      'Can I pay the fare by card?';
+
+  @override
+  String get content_dialogue_card_taxi_stand_line_4_meaning => 'Yes, you can.';
+
+  @override
+  String get content_dialogue_card_store_title =>
+      'Paying at a convenience store';
+
+  @override
+  String get content_dialogue_card_store_line_1_meaning => 'Do you need a bag?';
+
+  @override
+  String get content_dialogue_card_store_line_2_meaning => 'Yes, one please.';
+
+  @override
+  String get content_dialogue_card_store_line_3_meaning =>
+      'Would you like the receipt?';
+
+  @override
+  String get content_dialogue_card_store_line_4_meaning => 'No, that\'s fine.';
+
+  @override
+  String get content_dialogue_card_discount_title => 'Asking about a sale';
+
+  @override
+  String get content_dialogue_card_discount_line_1_meaning =>
+      'Is this discounted too?';
+
+  @override
+  String get content_dialogue_card_discount_line_2_meaning =>
+      'Yes, it\'s on sale, so it\'s 30% off.';
+
+  @override
+  String get content_dialogue_card_discount_line_3_meaning =>
+      'Do you have it in another size?';
+
+  @override
+  String get content_dialogue_card_discount_line_4_meaning =>
+      'Yes, just a moment, please.';
+
+  @override
+  String get content_dialogue_card_tax_free_title => 'Shopping tax-free';
+
+  @override
+  String get content_dialogue_card_tax_free_line_1_meaning =>
+      'Can I buy tax-free here?';
+
+  @override
+  String get content_dialogue_card_tax_free_line_2_meaning =>
+      'Yes. Do you have your passport?';
+
+  @override
+  String get content_dialogue_card_tax_free_line_3_meaning =>
+      'Yes, here it is.';
+
+  @override
+  String get content_dialogue_card_tax_free_line_4_meaning =>
+      'You can get the tax refund at the airport.';
+
+  @override
+  String get content_dialogue_card_hotel_title => 'Checking in at a hotel';
+
+  @override
+  String get content_dialogue_card_hotel_line_1_meaning =>
+      'Hello. I\'d like to check in. I have a reservation.';
+
+  @override
+  String get content_dialogue_card_hotel_line_2_meaning =>
+      'May I see your passport?';
+
+  @override
+  String get content_dialogue_card_hotel_line_3_meaning =>
+      'Sure, here. What time is check-out?';
+
+  @override
+  String get content_dialogue_card_hotel_line_4_meaning => 'It\'s at 11 a.m.';
+
+  @override
+  String get content_dialogue_card_elevator_title =>
+      'Breakfast floor and hours';
+
+  @override
+  String get content_dialogue_card_elevator_line_1_meaning =>
+      'Which floor is breakfast on?';
+
+  @override
+  String get content_dialogue_card_elevator_line_2_meaning =>
+      'It\'s in the restaurant on the 2nd floor. Please take the elevator.';
+
+  @override
+  String get content_dialogue_card_elevator_line_3_meaning => 'From what time?';
+
+  @override
+  String get content_dialogue_card_elevator_line_4_meaning =>
+      'From 7 to 10 a.m.';
+
+  @override
+  String get content_dialogue_card_entrance_title => 'Finding an entrance';
+
+  @override
+  String get content_dialogue_card_entrance_line_1_meaning =>
+      'Excuse me, where is the museum entrance?';
+
+  @override
+  String get content_dialogue_card_entrance_line_2_meaning =>
+      'Go straight along this road and it\'s on your right.';
+
+  @override
+  String get content_dialogue_card_entrance_line_3_meaning => 'Is it nearby?';
+
+  @override
+  String get content_dialogue_card_entrance_line_4_meaning =>
+      'Yes, it\'s a five-minute walk.';
+
+  @override
+  String get content_dialogue_card_underpass_title => 'Crossing by underpass';
+
+  @override
+  String get content_dialogue_card_underpass_line_1_meaning =>
+      'How do I get to the other side of the street?';
+
+  @override
+  String get content_dialogue_card_underpass_line_2_meaning =>
+      'Go down into that underpass over there.';
+
+  @override
+  String get content_dialogue_card_underpass_line_3_meaning =>
+      'Are there only stairs?';
+
+  @override
+  String get content_dialogue_card_underpass_line_4_meaning =>
+      'No, there\'s an elevator next to it too.';
+
+  @override
+  String get content_dialogue_card_information_title =>
+      'Asking the way to an address';
+
+  @override
+  String get content_dialogue_card_information_line_1_meaning =>
+      'Excuse me, how do I get to this address?';
+
+  @override
+  String get content_dialogue_card_information_line_2_meaning =>
+      'It\'s about a 10-minute walk from here. I\'ll mark it on a map for you.';
+
+  @override
+  String get content_dialogue_card_information_line_3_meaning =>
+      'Do you have an English map too?';
+
+  @override
+  String get content_dialogue_card_information_line_4_meaning =>
+      'Yes, here you are.';
+
+  @override
+  String get content_dialogue_card_tourist_information_title =>
+      'Asking for a recommendation';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_1_meaning =>
+      'Could you recommend a sight worth visiting near here?';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_2_meaning =>
+      'Gyeongbokgung Palace is close. It\'s a 10-minute walk.';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_3_meaning =>
+      'Sorry, could you speak slowly, please?';
+
+  @override
+  String get content_dialogue_card_tourist_information_line_4_meaning =>
+      'Gyeongbokgung. Ten minutes on foot.';
+
+  @override
+  String get content_dialogue_card_ticket_office_title =>
+      'Buying admission tickets';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_1_meaning =>
+      'Two admission tickets, please.';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_2_meaning =>
+      'Two adults?';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_3_meaning =>
+      'Yes. How much is admission?';
+
+  @override
+  String get content_dialogue_card_ticket_office_line_4_meaning =>
+      'It\'s 3,000 won per person.';
+
+  @override
+  String get content_dialogue_card_museum_title => 'Museum hours';
+
+  @override
+  String get content_dialogue_card_museum_line_1_meaning =>
+      'Until what time is the museum open?';
+
+  @override
+  String get content_dialogue_card_museum_line_2_meaning =>
+      'Until 6 p.m. It\'s closed on Mondays.';
+
+  @override
+  String get content_dialogue_card_museum_line_3_meaning =>
+      'Is there a special exhibition now?';
+
+  @override
+  String get content_dialogue_card_museum_line_4_meaning =>
+      'Yes, it\'s on the 2nd floor.';
+
+  @override
+  String get content_dialogue_card_no_photos_title =>
+      'Where photos are not allowed';
+
+  @override
+  String get content_dialogue_card_no_photos_line_1_meaning =>
+      'May I take photos here?';
+
+  @override
+  String get content_dialogue_card_no_photos_line_2_meaning =>
+      'I\'m sorry, but photography isn\'t allowed here.';
+
+  @override
+  String get content_dialogue_card_no_photos_line_3_meaning =>
+      'Not video either?';
+
+  @override
+  String get content_dialogue_card_no_photos_line_4_meaning =>
+      'That\'s right, no video either.';
+
+  @override
+  String get content_dialogue_card_lost_property_title =>
+      'Reporting a lost phone';
+
+  @override
+  String get content_dialogue_card_lost_property_line_1_meaning =>
+      'I lost my mobile phone.';
+
+  @override
+  String get content_dialogue_card_lost_property_line_2_meaning =>
+      'Where did you lose it?';
+
+  @override
+  String get content_dialogue_card_lost_property_line_3_meaning =>
+      'On a Line 2 subway train.';
+
+  @override
+  String get content_dialogue_card_lost_property_line_4_meaning =>
+      'Please write your contact number here.';
+
+  @override
+  String get content_dialogue_card_police_station_title =>
+      'Lost wallet at the police station';
+
+  @override
+  String get content_dialogue_card_police_station_line_1_meaning =>
+      'Please help me. I lost my wallet.';
+
+  @override
+  String get content_dialogue_card_police_station_line_2_meaning =>
+      'When and where did you lose it?';
+
+  @override
+  String get content_dialogue_card_police_station_line_3_meaning =>
+      'On a bus, about an hour ago.';
+
+  @override
+  String get content_dialogue_card_police_station_line_4_meaning =>
+      'Please fill out this lost-item report.';
+
+  @override
+  String get content_dialogue_card_hospital_title => 'Seeing a doctor';
+
+  @override
+  String get content_dialogue_card_hospital_line_1_meaning =>
+      'My stomach hurts a lot. Can I see a doctor?';
+
+  @override
+  String get content_dialogue_card_hospital_line_2_meaning =>
+      'Yes, please register first. Do you have your passport?';
+
+  @override
+  String get content_dialogue_card_hospital_line_3_meaning =>
+      'Yes, here it is.';
+
+  @override
+  String get content_dialogue_card_emergency_exit_title =>
+      'Finding the emergency exit';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_1_meaning =>
+      'Where is the emergency exit?';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_2_meaning =>
+      'It\'s at the end of the hallway.';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_3_meaning =>
+      'If there\'s a fire, can I use the elevator?';
+
+  @override
+  String get content_dialogue_card_emergency_exit_line_4_meaning =>
+      'No, be sure to use the stairs.';
+
+  @override
+  String get content_dialogue_card_no_smoking_title => 'Finding a smoking area';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_1_meaning =>
+      'Can I smoke here?';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_2_meaning =>
+      'No, this is a no-smoking area.';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_3_meaning =>
+      'Where is the smoking area?';
+
+  @override
+  String get content_dialogue_card_no_smoking_line_4_meaning =>
+      'It\'s behind the building.';
 }

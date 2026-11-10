@@ -831,6 +831,416 @@
         "zh_Hant_HK": "女士"
       }
     },
+    "vocab:seat": {
+      "meaning": {
+        "en": "Seat / table",
+        "ko": "앉을 수 있는 곳",
+        "ja": "席",
+        "zh": "座位",
+        "zh_Hant_TW": "座位",
+        "zh_Hant_HK": "位"
+      }
+    },
+    "vocab:order": {
+      "meaning": {
+        "en": "Order",
+        "ko": "먹을 것을 골라 달라고 하는 것",
+        "ja": "注文",
+        "zh": "点餐",
+        "zh_Hant_TW": "點餐",
+        "zh_Hant_HK": "落單"
+      }
+    },
+    "vocab:tteokbokki": {
+      "meaning": {
+        "en": "Tteokbokki (spicy rice cakes)",
+        "ko": "떡을 매운 양념에 볶은 음식",
+        "ja": "トッポッキ",
+        "zh": "炒年糕",
+        "zh_Hant_TW": "辣炒年糕",
+        "zh_Hant_HK": "炒年糕"
+      }
+    },
+    "vocab:business-hours": {
+      "meaning": {
+        "en": "Business hours",
+        "ko": "가게가 문을 열고 장사하는 시간",
+        "ja": "営業時間",
+        "zh": "营业时间",
+        "zh_Hant_TW": "營業時間",
+        "zh_Hant_HK": "營業時間"
+      }
+    },
+    "vocab:break-time": {
+      "meaning": {
+        "en": "Break time (closed between lunch and dinner)",
+        "ko": "점심과 저녁 사이에 잠시 문을 닫는 시간",
+        "ja": "休憩時間（ブレイクタイム）",
+        "zh": "午休时间",
+        "zh_Hant_TW": "午休時間",
+        "zh_Hant_HK": "落場時間"
+      }
+    },
+    "vocab:iced": {
+      "meaning": {
+        "en": "Iced (cold drink)",
+        "ko": "얼음을 넣은 차가운 음료",
+        "ja": "アイス",
+        "zh": "冰的",
+        "zh_Hant_TW": "冰的",
+        "zh_Hant_HK": "凍"
+      }
+    },
+    "vocab:decaf": {
+      "meaning": {
+        "en": "Decaf",
+        "ko": "카페인을 뺀 커피",
+        "ja": "デカフェ",
+        "zh": "低因",
+        "zh_Hant_TW": "低咖啡因",
+        "zh_Hant_HK": "低咖啡因"
+      }
+    },
+    "vocab:pager": {
+      "meaning": {
+        "en": "Buzzer (order pager)",
+        "ko": "주문한 음료가 나오면 울리는 기기",
+        "ja": "呼び出しベル",
+        "zh": "取餐震动器",
+        "zh_Hant_TW": "取餐呼叫器",
+        "zh_Hant_HK": "取餐震動器"
+      }
+    },
+    "vocab:direction": {
+      "meaning": {
+        "en": "Direction",
+        "ko": "가거나 향하는 쪽",
+        "ja": "方向",
+        "zh": "方向",
+        "zh_Hant_TW": "方向",
+        "zh_Hant_HK": "方向"
+      }
+    },
+    "vocab:line": {
+      "meaning": {
+        "en": "(Subway) line number",
+        "ko": "지하철 노선에 붙은 번호",
+        "ja": "～号線",
+        "zh": "号线",
+        "zh_Hant_TW": "號線",
+        "zh_Hant_HK": "號綫"
+      }
+    },
+    "vocab:bound-for": {
+      "meaning": {
+        "en": "Bound for (direction of a line)",
+        "ko": "열차가 향하는 쪽의 마지막 역",
+        "ja": "～方面",
+        "zh": "开往",
+        "zh_Hant_TW": "往",
+        "zh_Hant_HK": "往"
+      }
+    },
+    "vocab:airport": {
+      "meaning": {
+        "en": "Airport",
+        "ko": "비행기가 뜨고 내리는 곳",
+        "ja": "空港",
+        "zh": "机场",
+        "zh_Hant_TW": "機場",
+        "zh_Hant_HK": "機場"
+      }
+    },
+    "vocab:taxi": {
+      "meaning": {
+        "en": "Taxi",
+        "ko": "돈을 내고 원하는 곳까지 타는 차",
+        "ja": "タクシー",
+        "zh": "出租车",
+        "zh_Hant_TW": "計程車",
+        "zh_Hant_HK": "的士"
+      }
+    },
+    "vocab:cold-medicine": {
+      "meaning": {
+        "en": "Cold medicine",
+        "ko": "감기 증상을 줄여 주는 약",
+        "ja": "風邪薬",
+        "zh": "感冒药",
+        "zh_Hant_TW": "感冒藥",
+        "zh_Hant_HK": "傷風感冒藥"
+      }
+    },
+    "vocab:cough": {
+      "meaning": {
+        "en": "Cough",
+        "ko": "목에서 숨이 갑자기 터져 나오는 것",
+        "ja": "咳",
+        "zh": "咳嗽",
+        "zh_Hant_TW": "咳嗽",
+        "zh_Hant_HK": "咳"
+      }
+    },
+    "vocab:dosage": {
+      "meaning": {
+        "en": "How to take (medicine)",
+        "ko": "약을 먹는 방법과 횟수",
+        "ja": "飲み方（服用方法）",
+        "zh": "服用方法",
+        "zh_Hant_TW": "服用方法",
+        "zh_Hant_HK": "服用方法"
+      }
+    },
+    "vocab:card": {
+      "meaning": {
+        "en": "Card (for payment)",
+        "ko": "돈 대신 결제할 때 쓰는 카드",
+        "ja": "カード",
+        "zh": "银行卡",
+        "zh_Hant_TW": "信用卡",
+        "zh_Hant_HK": "信用卡"
+      }
+    },
+    "vocab:sale": {
+      "meaning": {
+        "en": "Sale",
+        "ko": "값을 깎아 파는 행사",
+        "ja": "セール",
+        "zh": "促销",
+        "zh_Hant_TW": "特賣",
+        "zh_Hant_HK": "大減價"
+      }
+    },
+    "vocab:passport": {
+      "meaning": {
+        "en": "Passport",
+        "ko": "외국에 갈 때 쓰는 신분증",
+        "ja": "パスポート",
+        "zh": "护照",
+        "zh_Hant_TW": "護照",
+        "zh_Hant_HK": "護照"
+      }
+    },
+    "vocab:tax-refund": {
+      "meaning": {
+        "en": "Tax refund",
+        "ko": "낸 세금을 돌려받음",
+        "ja": "税金の払い戻し",
+        "zh": "退税",
+        "zh_Hant_TW": "退稅",
+        "zh_Hant_HK": "退稅"
+      }
+    },
+    "vocab:traffic-light": {
+      "meaning": {
+        "en": "Traffic light",
+        "ko": "건너도 되는지 알려 주는 불빛",
+        "ja": "信号",
+        "zh": "红绿灯",
+        "zh_Hant_TW": "紅綠燈",
+        "zh_Hant_HK": "交通燈"
+      }
+    },
+    "vocab:across": {
+      "meaning": {
+        "en": "Across the street (other side)",
+        "ko": "길이나 강의 맞은편",
+        "ja": "向かい側",
+        "zh": "对面",
+        "zh_Hant_TW": "對面",
+        "zh_Hant_HK": "對面"
+      }
+    },
+    "vocab:stairs": {
+      "meaning": {
+        "en": "Stairs",
+        "ko": "오르내리는 층층으로 된 길",
+        "ja": "階段",
+        "zh": "楼梯",
+        "zh_Hant_TW": "樓梯",
+        "zh_Hant_HK": "樓梯"
+      }
+    },
+    "vocab:road": {
+      "meaning": {
+        "en": "Road / way",
+        "ko": "사람이나 차가 다니는 곳",
+        "ja": "道",
+        "zh": "路",
+        "zh_Hant_TW": "路",
+        "zh_Hant_HK": "路"
+      }
+    },
+    "vocab:detour": {
+      "meaning": {
+        "en": "To go around (take a detour)",
+        "ko": "막힌 곳을 피해 다른 길로 가다",
+        "ja": "回り道する",
+        "zh": "绕道",
+        "zh_Hant_TW": "繞路",
+        "zh_Hant_HK": "兜路"
+      }
+    },
+    "vocab:tourist-spot": {
+      "meaning": {
+        "en": "Tourist attraction",
+        "ko": "구경하러 많이 가는 곳",
+        "ja": "観光地",
+        "zh": "旅游景点",
+        "zh_Hant_TW": "觀光景點",
+        "zh_Hant_HK": "旅遊景點"
+      }
+    },
+    "vocab:recommend": {
+      "meaning": {
+        "en": "Recommendation",
+        "ko": "좋은 것을 골라 알려 줌",
+        "ja": "おすすめ",
+        "zh": "推荐",
+        "zh_Hant_TW": "推薦",
+        "zh_Hant_HK": "推介"
+      }
+    },
+    "vocab:admission-ticket": {
+      "meaning": {
+        "en": "Admission ticket",
+        "ko": "시설에 들어갈 때 쓰는 표",
+        "ja": "入場券",
+        "zh": "门票",
+        "zh_Hant_TW": "門票",
+        "zh_Hant_HK": "入場券"
+      }
+    },
+    "vocab:adult": {
+      "meaning": {
+        "en": "Adult",
+        "ko": "다 자란 사람, 어른",
+        "ja": "大人",
+        "zh": "成人",
+        "zh_Hant_TW": "成人",
+        "zh_Hant_HK": "成人"
+      }
+    },
+    "vocab:video": {
+      "meaning": {
+        "en": "Video",
+        "ko": "움직이는 장면을 찍은 것",
+        "ja": "動画",
+        "zh": "视频",
+        "zh_Hant_TW": "影片",
+        "zh_Hant_HK": "影片"
+      }
+    },
+    "vocab:in-use": {
+      "meaning": {
+        "en": "In use / occupied",
+        "ko": "다른 사람이 쓰고 있음",
+        "ja": "使用中",
+        "zh": "使用中",
+        "zh_Hant_TW": "使用中",
+        "zh_Hant_HK": "使用中"
+      }
+    },
+    "vocab:mobile-phone": {
+      "meaning": {
+        "en": "Mobile phone",
+        "ko": "가지고 다니는 전화기",
+        "ja": "携帯電話",
+        "zh": "手机",
+        "zh_Hant_TW": "手機",
+        "zh_Hant_HK": "手提電話"
+      }
+    },
+    "vocab:contact": {
+      "meaning": {
+        "en": "Contact number",
+        "ko": "연락할 수 있는 전화번호 등",
+        "ja": "連絡先",
+        "zh": "联系方式",
+        "zh_Hant_TW": "聯絡方式",
+        "zh_Hant_HK": "聯絡方法"
+      }
+    },
+    "vocab:wallet": {
+      "meaning": {
+        "en": "Wallet",
+        "ko": "돈이나 카드를 넣는 작은 물건",
+        "ja": "財布",
+        "zh": "钱包",
+        "zh_Hant_TW": "錢包",
+        "zh_Hant_HK": "銀包"
+      }
+    },
+    "vocab:report": {
+      "meaning": {
+        "en": "Report (to the police)",
+        "ko": "경찰 등에 일어난 일을 알림",
+        "ja": "届け出",
+        "zh": "报案",
+        "zh_Hant_TW": "報案",
+        "zh_Hant_HK": "報案"
+      }
+    },
+    "vocab:reception": {
+      "meaning": {
+        "en": "Registration (at reception)",
+        "ko": "진료 등을 받으려고 이름을 올림",
+        "ja": "受付",
+        "zh": "挂号",
+        "zh_Hant_TW": "掛號",
+        "zh_Hant_HK": "登記"
+      }
+    },
+    "vocab:painful": {
+      "meaning": {
+        "en": "To hurt",
+        "ko": "몸이 다치거나 병이 나서 괴롭다",
+        "ja": "痛い",
+        "zh": "疼",
+        "zh_Hant_TW": "痛",
+        "zh_Hant_HK": "痛"
+      }
+    },
+    "vocab:hallway": {
+      "meaning": {
+        "en": "Hallway",
+        "ko": "건물 안에 길게 이어진 통로",
+        "ja": "廊下",
+        "zh": "走廊",
+        "zh_Hant_TW": "走廊",
+        "zh_Hant_HK": "走廊"
+      }
+    },
+    "vocab:fire": {
+      "meaning": {
+        "en": "Fire (emergency)",
+        "ko": "건물 등에 불이 나는 사고",
+        "ja": "火事",
+        "zh": "火灾",
+        "zh_Hant_TW": "火災",
+        "zh_Hant_HK": "火警"
+      }
+    },
+    "vocab:cigarette": {
+      "meaning": {
+        "en": "Cigarette",
+        "ko": "불을 붙여 피우는 것",
+        "ja": "たばこ",
+        "zh": "香烟",
+        "zh_Hant_TW": "香菸",
+        "zh_Hant_HK": "香煙"
+      }
+    },
+    "vocab:smoking-area": {
+      "meaning": {
+        "en": "Smoking area",
+        "ko": "담배를 피울 수 있게 정한 곳",
+        "ja": "喫煙所",
+        "zh": "吸烟区",
+        "zh_Hant_TW": "吸菸區",
+        "zh_Hant_HK": "吸煙區"
+      }
+    },
     "sign:restaurant": {
       "meaning": {
         "en": "Restaurant",
@@ -1731,6 +2141,16 @@
         "zh_Hant_HK": "我有咳嗽和頭痛。"
       }
     },
+    "dialogue:shopping-pharmacy:line-4": {
+      "meaning": {
+        "en": "Take this medicine three times a day after meals.",
+        "ko": "이 약을 하루 세 번, 식후에 드세요.",
+        "ja": "この薬を一日三回、食後に飲んでください。",
+        "zh": "这个药一天三次，饭后吃。",
+        "zh_Hant_TW": "這個藥一天三次，飯後吃。",
+        "zh_Hant_HK": "呢隻藥一日三次，飯後食。"
+      }
+    },
     "dialogue:stay-check-in": {
       "title": {
         "en": "Checking in at the front desk",
@@ -2049,6 +2469,1336 @@
         "zh": "好的，谢谢。",
         "zh_Hant_TW": "好的，謝謝。",
         "zh_Hant_HK": "好的，謝謝。"
+      }
+    },
+    "dialogue:card-restaurant": {
+      "title": {
+        "en": "Getting a table",
+        "ko": "자리 안내받기",
+        "ja": "席に案内してもらう",
+        "zh": "入座",
+        "zh_Hant_TW": "入座",
+        "zh_Hant_HK": "入座"
+      }
+    },
+    "dialogue:card-restaurant:line-1": {
+      "meaning": {
+        "en": "There are two of us. Do you have a table?",
+        "ko": "두 명인데 자리 있어요?",
+        "ja": "二人ですが、席はありますか？",
+        "zh": "我们两个人，有位子吗？",
+        "zh_Hant_TW": "我們兩個人，有位子嗎？",
+        "zh_Hant_HK": "我哋兩位，有冇位？"
+      }
+    },
+    "dialogue:card-restaurant:line-2": {
+      "meaning": {
+        "en": "Yes, please sit over here.",
+        "ko": "네, 이쪽으로 앉으세요.",
+        "ja": "はい、こちらへどうぞ。",
+        "zh": "有，请这边坐。",
+        "zh_Hant_TW": "有，請這邊坐。",
+        "zh_Hant_HK": "有，呢邊坐吖。"
+      }
+    },
+    "dialogue:card-restaurant:line-3": {
+      "meaning": {
+        "en": "Could I have the menu, please?",
+        "ko": "메뉴판 좀 주세요.",
+        "ja": "メニューをください。",
+        "zh": "请给我菜单。",
+        "zh_Hant_TW": "請給我菜單。",
+        "zh_Hant_HK": "唔該俾個餐牌我。"
+      }
+    },
+    "dialogue:card-snack-shop": {
+      "title": {
+        "en": "Ordering at a snack bar",
+        "ko": "분식집에서 주문하기",
+        "ja": "粉食店で注文する",
+        "zh": "在韩式小吃店点餐",
+        "zh_Hant_TW": "在韓式小吃店點餐",
+        "zh_Hant_HK": "喺韓式小食店落單"
+      }
+    },
+    "dialogue:card-snack-shop:line-1": {
+      "meaning": {
+        "en": "One roll of gimbap and one serving of tteokbokki, please.",
+        "ko": "김밥 한 줄이랑 떡볶이 1인분 주세요.",
+        "ja": "キンパ一本とトッポッキ一人前ください。",
+        "zh": "请给我一条紫菜包饭和一份炒年糕。",
+        "zh_Hant_TW": "請給我一條海苔飯捲和一份辣炒年糕。",
+        "zh_Hant_HK": "唔該一條紫菜飯卷同一份炒年糕。"
+      }
+    },
+    "dialogue:card-snack-shop:line-2": {
+      "meaning": {
+        "en": "Will you eat here?",
+        "ko": "드시고 가세요?",
+        "ja": "こちらで召し上がりますか？",
+        "zh": "在这里吃吗？",
+        "zh_Hant_TW": "內用嗎？",
+        "zh_Hant_HK": "喺度食定拎走？"
+      }
+    },
+    "dialogue:card-snack-shop:line-3": {
+      "meaning": {
+        "en": "No, to go, please.",
+        "ko": "아니요, 포장해 주세요.",
+        "ja": "いいえ、持ち帰りでお願いします。",
+        "zh": "不，打包带走。",
+        "zh_Hant_TW": "不用，外帶。",
+        "zh_Hant_HK": "唔係，拎走。"
+      }
+    },
+    "dialogue:card-self-service": {
+      "title": {
+        "en": "Self-service water and side dishes",
+        "ko": "물과 반찬은 셀프",
+        "ja": "水とおかずはセルフ",
+        "zh": "水和小菜自助",
+        "zh_Hant_TW": "水和小菜自助",
+        "zh_Hant_HK": "水同小菜自助"
+      }
+    },
+    "dialogue:card-self-service:line-1": {
+      "meaning": {
+        "en": "Where is the water?",
+        "ko": "물은 어디 있어요?",
+        "ja": "お水はどこですか？",
+        "zh": "水在哪里？",
+        "zh_Hant_TW": "水在哪裡？",
+        "zh_Hant_HK": "水喺邊？"
+      }
+    },
+    "dialogue:card-self-service:line-2": {
+      "meaning": {
+        "en": "Water is self-service. It's over there.",
+        "ko": "물은 셀프예요. 저쪽에 있어요.",
+        "ja": "お水はセルフです。あちらにあります。",
+        "zh": "水是自助的，在那边。",
+        "zh_Hant_TW": "水是自助的，在那邊。",
+        "zh_Hant_HK": "水係自助嘅，喺嗰邊。"
+      }
+    },
+    "dialogue:card-self-service:line-3": {
+      "meaning": {
+        "en": "Can I take more side dishes too?",
+        "ko": "반찬도 더 가져가도 돼요?",
+        "ja": "おかずももっと取っていいですか？",
+        "zh": "小菜也可以再拿吗？",
+        "zh_Hant_TW": "小菜也可以再拿嗎？",
+        "zh_Hant_HK": "小菜可唔可以再攞？"
+      }
+    },
+    "dialogue:card-self-service:line-4": {
+      "meaning": {
+        "en": "Yes, take as much as you'll eat.",
+        "ko": "네, 드실 만큼 가져가세요.",
+        "ja": "はい、食べる分だけどうぞ。",
+        "zh": "可以，吃多少拿多少。",
+        "zh_Hant_TW": "可以，吃多少拿多少。",
+        "zh_Hant_HK": "可以，食幾多攞幾多。"
+      }
+    },
+    "dialogue:card-open": {
+      "title": {
+        "en": "Asking if it's open",
+        "ko": "영업 여부 묻기",
+        "ja": "営業中か尋ねる",
+        "zh": "询问是否营业",
+        "zh_Hant_TW": "詢問是否營業",
+        "zh_Hant_HK": "問有冇營業"
+      }
+    },
+    "dialogue:card-open:line-1": {
+      "meaning": {
+        "en": "Are you open now?",
+        "ko": "지금 영업해요?",
+        "ja": "今、営業していますか？",
+        "zh": "现在营业吗？",
+        "zh_Hant_TW": "現在有營業嗎？",
+        "zh_Hant_HK": "而家有冇開？"
+      }
+    },
+    "dialogue:card-open:line-2": {
+      "meaning": {
+        "en": "Yes, come on in.",
+        "ko": "네, 들어오세요.",
+        "ja": "はい、どうぞお入りください。",
+        "zh": "营业，请进。",
+        "zh_Hant_TW": "有，請進。",
+        "zh_Hant_HK": "有，入嚟啦。"
+      }
+    },
+    "dialogue:card-open:line-3": {
+      "meaning": {
+        "en": "What are your business hours?",
+        "ko": "영업시간이 어떻게 돼요?",
+        "ja": "営業時間は何時から何時までですか？",
+        "zh": "营业时间是几点到几点？",
+        "zh_Hant_TW": "營業時間是幾點到幾點？",
+        "zh_Hant_HK": "營業時間係幾點到幾點？"
+      }
+    },
+    "dialogue:card-open:line-4": {
+      "meaning": {
+        "en": "We're open until 10 p.m. Break time is from 3 to 5.",
+        "ko": "밤 10시까지예요. 3시부터 5시까지는 브레이크 타임이에요.",
+        "ja": "夜10時までです。3時から5時までは休憩時間です。",
+        "zh": "营业到晚上10点。3点到5点是午休时间。",
+        "zh_Hant_TW": "營業到晚上10點。3點到5點是午休時間。",
+        "zh_Hant_HK": "開到夜晚10點。3點到5點係落場時間。"
+      }
+    },
+    "dialogue:card-cafe": {
+      "title": {
+        "en": "Ordering a decaf to go",
+        "ko": "디카페인 포장 주문",
+        "ja": "デカフェをテイクアウトで注文",
+        "zh": "外带低因咖啡",
+        "zh_Hant_TW": "外帶低咖啡因咖啡",
+        "zh_Hant_HK": "外賣低咖啡因咖啡"
+      }
+    },
+    "dialogue:card-cafe:line-1": {
+      "meaning": {
+        "en": "One iced decaf americano, please.",
+        "ko": "디카페인 아이스 아메리카노 한 잔 주세요.",
+        "ja": "デカフェのアイスアメリカーノを一つください。",
+        "zh": "请给我一杯冰的低因美式咖啡。",
+        "zh_Hant_TW": "請給我一杯冰的低咖啡因美式咖啡。",
+        "zh_Hant_HK": "唔該一杯凍低咖啡因美式咖啡。"
+      }
+    },
+    "dialogue:card-cafe:line-2": {
+      "meaning": {
+        "en": "Will you have it here?",
+        "ko": "매장에서 드시고 가세요?",
+        "ja": "店内でお召し上がりですか？",
+        "zh": "在店里喝吗？",
+        "zh_Hant_TW": "內用嗎？",
+        "zh_Hant_HK": "喺度飲定拎走？"
+      }
+    },
+    "dialogue:card-cafe:line-3": {
+      "meaning": {
+        "en": "No, to go. And the receipt too, please.",
+        "ko": "아니요, 포장이요. 영수증도 주세요.",
+        "ja": "いいえ、テイクアウトで。レシートもください。",
+        "zh": "不，外带。也请给我收据。",
+        "zh_Hant_TW": "不，外帶。也請給我收據。",
+        "zh_Hant_HK": "唔係，拎走。唔該俾埋收據我。"
+      }
+    },
+    "dialogue:card-pickup": {
+      "title": {
+        "en": "Picking up a drink",
+        "ko": "음료 받기",
+        "ja": "飲み物を受け取る",
+        "zh": "取饮料",
+        "zh_Hant_TW": "取飲料",
+        "zh_Hant_HK": "攞飲品"
+      }
+    },
+    "dialogue:card-pickup:line-1": {
+      "meaning": {
+        "en": "Your drink is ready.",
+        "ko": "주문하신 음료 나왔습니다.",
+        "ja": "ご注文の飲み物ができました。",
+        "zh": "您点的饮料好了。",
+        "zh_Hant_TW": "您點的飲料好了。",
+        "zh_Hant_HK": "你嗌嘅飲品好咗。"
+      }
+    },
+    "dialogue:card-pickup:line-2": {
+      "meaning": {
+        "en": "Thank you. Where are the straws?",
+        "ko": "감사합니다. 빨대는 어디 있어요?",
+        "ja": "ありがとうございます。ストローはどこですか？",
+        "zh": "谢谢。吸管在哪里？",
+        "zh_Hant_TW": "謝謝。吸管在哪裡？",
+        "zh_Hant_HK": "唔該。飲管喺邊？"
+      }
+    },
+    "dialogue:card-pickup:line-3": {
+      "meaning": {
+        "en": "They're on the shelf to the left.",
+        "ko": "왼쪽 선반에 있어요.",
+        "ja": "左の棚にあります。",
+        "zh": "在左边的架子上。",
+        "zh_Hant_TW": "在左邊的架子上。",
+        "zh_Hant_HK": "喺左邊個架度。"
+      }
+    },
+    "dialogue:card-exit": {
+      "title": {
+        "en": "Finding exit 2",
+        "ko": "2번 출구 찾기",
+        "ja": "2番出口を探す",
+        "zh": "找2号出口",
+        "zh_Hant_TW": "找2號出口",
+        "zh_Hant_HK": "搵2號出口"
+      }
+    },
+    "dialogue:card-exit:line-1": {
+      "meaning": {
+        "en": "Where is exit 2 of City Hall Station?",
+        "ko": "시청역 2번 출구가 어디예요?",
+        "ja": "市庁駅の2番出口はどこですか？",
+        "zh": "市厅站2号出口在哪里？",
+        "zh_Hant_TW": "市廳站2號出口在哪裡？",
+        "zh_Hant_HK": "市廳站2號出口喺邊？"
+      }
+    },
+    "dialogue:card-exit:line-2": {
+      "meaning": {
+        "en": "Go straight in this direction.",
+        "ko": "이쪽 방향으로 쭉 가세요.",
+        "ja": "こちらの方向にまっすぐ行ってください。",
+        "zh": "往这个方向一直走。",
+        "zh_Hant_TW": "往這個方向一直走。",
+        "zh_Hant_HK": "向呢個方向一直行。"
+      }
+    },
+    "dialogue:card-exit:line-3": {
+      "meaning": {
+        "en": "Thank you.",
+        "ko": "감사합니다.",
+        "ja": "ありがとうございます。",
+        "zh": "谢谢。",
+        "zh_Hant_TW": "謝謝。",
+        "zh_Hant_HK": "唔該。"
+      }
+    },
+    "dialogue:card-subway": {
+      "title": {
+        "en": "Which subway line?",
+        "ko": "몇 호선을 탈까",
+        "ja": "何号線に乗る？",
+        "zh": "坐几号线？",
+        "zh_Hant_TW": "搭幾號線？",
+        "zh_Hant_HK": "搭幾號綫？"
+      }
+    },
+    "dialogue:card-subway:line-1": {
+      "meaning": {
+        "en": "Which line do I take to get to Seoul Station?",
+        "ko": "서울역에 가려면 몇 호선을 타야 해요?",
+        "ja": "ソウル駅へ行くには何号線に乗ればいいですか？",
+        "zh": "去首尔站要坐几号线？",
+        "zh_Hant_TW": "去首爾站要搭幾號線？",
+        "zh_Hant_HK": "去首爾站要搭幾號綫？"
+      }
+    },
+    "dialogue:card-subway:line-2": {
+      "meaning": {
+        "en": "Take Line 4.",
+        "ko": "4호선을 타세요.",
+        "ja": "4号線に乗ってください。",
+        "zh": "请坐4号线。",
+        "zh_Hant_TW": "請搭4號線。",
+        "zh_Hant_HK": "搭4號綫。"
+      }
+    },
+    "dialogue:card-subway:line-3": {
+      "meaning": {
+        "en": "Where is the route map?",
+        "ko": "노선도는 어디에 있어요?",
+        "ja": "路線図はどこにありますか？",
+        "zh": "线路图在哪里？",
+        "zh_Hant_TW": "路線圖在哪裡？",
+        "zh_Hant_HK": "路綫圖喺邊？"
+      }
+    },
+    "dialogue:card-subway:line-4": {
+      "meaning": {
+        "en": "It's next to the ticket gates.",
+        "ko": "개찰구 옆에 있어요.",
+        "ja": "改札口の横にあります。",
+        "zh": "在检票口旁边。",
+        "zh_Hant_TW": "在剪票口旁邊。",
+        "zh_Hant_HK": "喺入閘機隔離。"
+      }
+    },
+    "dialogue:card-boarding": {
+      "title": {
+        "en": "Finding the boarding area",
+        "ko": "타는 곳 찾기",
+        "ja": "乗り場を探す",
+        "zh": "找乘车处",
+        "zh_Hant_TW": "找搭乘處",
+        "zh_Hant_HK": "搵上車處"
+      }
+    },
+    "dialogue:card-boarding:line-1": {
+      "meaning": {
+        "en": "Where do I board for Gangnam?",
+        "ko": "강남 방면 타는 곳이 어디예요?",
+        "ja": "江南方面の乗り場はどこですか？",
+        "zh": "开往江南方向的乘车处在哪里？",
+        "zh_Hant_TW": "往江南方向的搭乘處在哪裡？",
+        "zh_Hant_HK": "往江南方向嘅上車處喺邊？"
+      }
+    },
+    "dialogue:card-boarding:line-2": {
+      "meaning": {
+        "en": "Go down the stairs; it's on the right.",
+        "ko": "계단 내려가서 오른쪽이에요.",
+        "ja": "階段を下りて右側です。",
+        "zh": "下楼梯后在右边。",
+        "zh_Hant_TW": "下樓梯後在右邊。",
+        "zh_Hant_HK": "落樓梯之後喺右邊。"
+      }
+    },
+    "dialogue:card-boarding:line-3": {
+      "meaning": {
+        "en": "What time is the last train?",
+        "ko": "막차는 몇 시예요?",
+        "ja": "終電は何時ですか？",
+        "zh": "末班车是几点？",
+        "zh_Hant_TW": "末班車是幾點？",
+        "zh_Hant_HK": "尾班車幾點？"
+      }
+    },
+    "dialogue:card-boarding:line-4": {
+      "meaning": {
+        "en": "Around midnight.",
+        "ko": "밤 12시쯤이에요.",
+        "ja": "夜12時ごろです。",
+        "zh": "晚上12点左右。",
+        "zh_Hant_TW": "晚上12點左右。",
+        "zh_Hant_HK": "夜晚12點左右。"
+      }
+    },
+    "dialogue:card-bus-stop": {
+      "title": {
+        "en": "Taking the airport bus",
+        "ko": "공항버스 타기",
+        "ja": "空港バスに乗る",
+        "zh": "坐机场大巴",
+        "zh_Hant_TW": "搭機場巴士",
+        "zh_Hant_HK": "搭機場巴士"
+      }
+    },
+    "dialogue:card-bus-stop:line-1": {
+      "meaning": {
+        "en": "I want to go to the airport. Do I take the airport bus here?",
+        "ko": "공항에 가고 싶어요. 여기서 공항버스를 타요?",
+        "ja": "空港に行きたいです。ここで空港バスに乗れますか？",
+        "zh": "我想去机场。在这里坐机场大巴吗？",
+        "zh_Hant_TW": "我想去機場。在這裡搭機場巴士嗎？",
+        "zh_Hant_HK": "我想去機場。喺度搭機場巴士嗎？"
+      }
+    },
+    "dialogue:card-bus-stop:line-2": {
+      "meaning": {
+        "en": "Yes, take bus number 6001.",
+        "ko": "네, 6001번 버스를 타세요.",
+        "ja": "はい、6001番のバスに乗ってください。",
+        "zh": "对，请坐6001路公交。",
+        "zh_Hant_TW": "對，請搭6001號公車。",
+        "zh_Hant_HK": "係，搭6001號巴士。"
+      }
+    },
+    "dialogue:card-bus-stop:line-3": {
+      "meaning": {
+        "en": "Thank you.",
+        "ko": "감사합니다.",
+        "ja": "ありがとうございます。",
+        "zh": "谢谢。",
+        "zh_Hant_TW": "謝謝。",
+        "zh_Hant_HK": "唔該。"
+      }
+    },
+    "dialogue:card-taxi-stand": {
+      "title": {
+        "en": "Taking a taxi",
+        "ko": "택시 타기",
+        "ja": "タクシーに乗る",
+        "zh": "坐出租车",
+        "zh_Hant_TW": "搭計程車",
+        "zh_Hant_HK": "搭的士"
+      }
+    },
+    "dialogue:card-taxi-stand:line-1": {
+      "meaning": {
+        "en": "To Myeongdong, please.",
+        "ko": "명동까지 가 주세요.",
+        "ja": "明洞までお願いします。",
+        "zh": "请到明洞。",
+        "zh_Hant_TW": "請到明洞。",
+        "zh_Hant_HK": "唔該去明洞。"
+      }
+    },
+    "dialogue:card-taxi-stand:line-2": {
+      "meaning": {
+        "en": "Sure. Please fasten your seat belt.",
+        "ko": "네, 안전벨트 매 주세요.",
+        "ja": "はい、シートベルトをお締めください。",
+        "zh": "好的，请系好安全带。",
+        "zh_Hant_TW": "好的，請繫好安全帶。",
+        "zh_Hant_HK": "好，唔該扣好安全帶。"
+      }
+    },
+    "dialogue:card-taxi-stand:line-3": {
+      "meaning": {
+        "en": "Can I pay the fare by card?",
+        "ko": "요금은 카드로 내도 돼요?",
+        "ja": "料金はカードで払えますか？",
+        "zh": "车费可以刷卡吗？",
+        "zh_Hant_TW": "車資可以刷卡嗎？",
+        "zh_Hant_HK": "車費可唔可以碌卡？"
+      }
+    },
+    "dialogue:card-taxi-stand:line-4": {
+      "meaning": {
+        "en": "Yes, you can.",
+        "ko": "네, 됩니다.",
+        "ja": "はい、大丈夫です。",
+        "zh": "可以。",
+        "zh_Hant_TW": "可以。",
+        "zh_Hant_HK": "得。"
+      }
+    },
+    "dialogue:card-store": {
+      "title": {
+        "en": "Paying at a convenience store",
+        "ko": "편의점에서 계산하기",
+        "ja": "コンビニで会計する",
+        "zh": "在便利店结账",
+        "zh_Hant_TW": "在便利商店結帳",
+        "zh_Hant_HK": "喺便利店埋單"
+      }
+    },
+    "dialogue:card-store:line-1": {
+      "meaning": {
+        "en": "Do you need a bag?",
+        "ko": "봉투 필요하세요?",
+        "ja": "袋はご入用ですか？",
+        "zh": "需要袋子吗？",
+        "zh_Hant_TW": "需要袋子嗎？",
+        "zh_Hant_HK": "要唔要膠袋？"
+      }
+    },
+    "dialogue:card-store:line-2": {
+      "meaning": {
+        "en": "Yes, one please.",
+        "ko": "네, 하나 주세요.",
+        "ja": "はい、一つください。",
+        "zh": "要，给我一个。",
+        "zh_Hant_TW": "要，給我一個。",
+        "zh_Hant_HK": "要，唔該俾一個我。"
+      }
+    },
+    "dialogue:card-store:line-3": {
+      "meaning": {
+        "en": "Would you like the receipt?",
+        "ko": "영수증 드릴까요?",
+        "ja": "レシートはご入用ですか？",
+        "zh": "要收据吗？",
+        "zh_Hant_TW": "要收據嗎？",
+        "zh_Hant_HK": "要唔要收據？"
+      }
+    },
+    "dialogue:card-store:line-4": {
+      "meaning": {
+        "en": "No, that's fine.",
+        "ko": "아니요, 괜찮아요.",
+        "ja": "いいえ、大丈夫です。",
+        "zh": "不用了，谢谢。",
+        "zh_Hant_TW": "不用了，謝謝。",
+        "zh_Hant_HK": "唔使喇，唔該。"
+      }
+    },
+    "dialogue:card-discount": {
+      "title": {
+        "en": "Asking about a sale",
+        "ko": "할인 물어보기",
+        "ja": "割引について聞く",
+        "zh": "询问打折",
+        "zh_Hant_TW": "詢問特價",
+        "zh_Hant_HK": "問減價"
+      }
+    },
+    "dialogue:card-discount:line-1": {
+      "meaning": {
+        "en": "Is this discounted too?",
+        "ko": "이것도 할인해요?",
+        "ja": "これも割引ですか？",
+        "zh": "这个也打折吗？",
+        "zh_Hant_TW": "這個也有特價嗎？",
+        "zh_Hant_HK": "呢件都有減價？"
+      }
+    },
+    "dialogue:card-discount:line-2": {
+      "meaning": {
+        "en": "Yes, it's on sale, so it's 30% off.",
+        "ko": "네, 세일 중이라 30% 할인이에요.",
+        "ja": "はい、セール中なので30%引きです。",
+        "zh": "对，正在促销，打七折。",
+        "zh_Hant_TW": "對，正在特賣，打七折。",
+        "zh_Hant_HK": "係，大減價，七折。"
+      }
+    },
+    "dialogue:card-discount:line-3": {
+      "meaning": {
+        "en": "Do you have it in another size?",
+        "ko": "다른 사이즈도 있어요?",
+        "ja": "ほかのサイズもありますか？",
+        "zh": "有别的尺码吗？",
+        "zh_Hant_TW": "有別的尺碼嗎？",
+        "zh_Hant_HK": "有冇其他尺碼？"
+      }
+    },
+    "dialogue:card-discount:line-4": {
+      "meaning": {
+        "en": "Yes, just a moment, please.",
+        "ko": "네, 잠시만 기다려 주세요.",
+        "ja": "はい、少々お待ちください。",
+        "zh": "有，请稍等。",
+        "zh_Hant_TW": "有，請稍等。",
+        "zh_Hant_HK": "有，等等吖。"
+      }
+    },
+    "dialogue:card-tax-free": {
+      "title": {
+        "en": "Shopping tax-free",
+        "ko": "면세로 사기",
+        "ja": "免税で買う",
+        "zh": "免税购物",
+        "zh_Hant_TW": "免稅購物",
+        "zh_Hant_HK": "免稅購物"
+      }
+    },
+    "dialogue:card-tax-free:line-1": {
+      "meaning": {
+        "en": "Can I buy tax-free here?",
+        "ko": "여기 면세 돼요?",
+        "ja": "ここは免税できますか？",
+        "zh": "这里可以免税吗？",
+        "zh_Hant_TW": "這裡可以免稅嗎？",
+        "zh_Hant_HK": "呢度可唔可以免稅？"
+      }
+    },
+    "dialogue:card-tax-free:line-2": {
+      "meaning": {
+        "en": "Yes. Do you have your passport?",
+        "ko": "네, 여권 있으세요?",
+        "ja": "はい、パスポートはお持ちですか？",
+        "zh": "可以，您带护照了吗？",
+        "zh_Hant_TW": "可以，您有帶護照嗎？",
+        "zh_Hant_HK": "可以，有冇帶護照？"
+      }
+    },
+    "dialogue:card-tax-free:line-3": {
+      "meaning": {
+        "en": "Yes, here it is.",
+        "ko": "네, 여기 있어요.",
+        "ja": "はい、どうぞ。",
+        "zh": "带了，给您。",
+        "zh_Hant_TW": "有，在這裡。",
+        "zh_Hant_HK": "有，呢度。"
+      }
+    },
+    "dialogue:card-tax-free:line-4": {
+      "meaning": {
+        "en": "You can get the tax refund at the airport.",
+        "ko": "세금 환급은 공항에서 받으시면 돼요.",
+        "ja": "税金の払い戻しは空港で受けられます。",
+        "zh": "退税可以在机场办理。",
+        "zh_Hant_TW": "退稅可以在機場辦理。",
+        "zh_Hant_HK": "退稅可以喺機場辦。"
+      }
+    },
+    "dialogue:card-hotel": {
+      "title": {
+        "en": "Checking in at a hotel",
+        "ko": "호텔 체크인",
+        "ja": "ホテルのチェックイン",
+        "zh": "酒店入住",
+        "zh_Hant_TW": "飯店入住",
+        "zh_Hant_HK": "酒店入住"
+      }
+    },
+    "dialogue:card-hotel:line-1": {
+      "meaning": {
+        "en": "Hello. I'd like to check in. I have a reservation.",
+        "ko": "안녕하세요. 체크인하려고요. 예약했어요.",
+        "ja": "こんにちは。チェックインをお願いします。予約しています。",
+        "zh": "你好，我要办理入住。我有预订。",
+        "zh_Hant_TW": "你好，我要辦理入住。我有訂房。",
+        "zh_Hant_HK": "你好，我想登記入住。我有預訂。"
+      }
+    },
+    "dialogue:card-hotel:line-2": {
+      "meaning": {
+        "en": "May I see your passport?",
+        "ko": "여권 좀 보여 주시겠어요?",
+        "ja": "パスポートを見せていただけますか？",
+        "zh": "可以看一下您的护照吗？",
+        "zh_Hant_TW": "可以看一下您的護照嗎？",
+        "zh_Hant_HK": "可唔可以睇睇你本護照？"
+      }
+    },
+    "dialogue:card-hotel:line-3": {
+      "meaning": {
+        "en": "Sure, here. What time is check-out?",
+        "ko": "네, 여기요. 체크아웃은 몇 시예요?",
+        "ja": "はい、どうぞ。チェックアウトは何時ですか？",
+        "zh": "给您。退房是几点？",
+        "zh_Hant_TW": "給您。退房是幾點？",
+        "zh_Hant_HK": "呢度。幾點退房？"
+      }
+    },
+    "dialogue:card-hotel:line-4": {
+      "meaning": {
+        "en": "It's at 11 a.m.",
+        "ko": "오전 11시예요.",
+        "ja": "午前11時です。",
+        "zh": "上午11点。",
+        "zh_Hant_TW": "上午11點。",
+        "zh_Hant_HK": "朝早11點。"
+      }
+    },
+    "dialogue:card-elevator": {
+      "title": {
+        "en": "Breakfast floor and hours",
+        "ko": "조식 층과 시간",
+        "ja": "朝食の階と時間",
+        "zh": "早餐楼层和时间",
+        "zh_Hant_TW": "早餐樓層和時間",
+        "zh_Hant_HK": "早餐樓層同時間"
+      }
+    },
+    "dialogue:card-elevator:line-1": {
+      "meaning": {
+        "en": "Which floor is breakfast on?",
+        "ko": "조식은 몇 층에서 먹어요?",
+        "ja": "朝食は何階ですか？",
+        "zh": "早餐在几楼吃？",
+        "zh_Hant_TW": "早餐在幾樓吃？",
+        "zh_Hant_HK": "早餐喺幾樓食？"
+      }
+    },
+    "dialogue:card-elevator:line-2": {
+      "meaning": {
+        "en": "It's in the restaurant on the 2nd floor. Please take the elevator.",
+        "ko": "2층 식당이에요. 엘리베이터를 타고 가세요.",
+        "ja": "2階のレストランです。エレベーターでどうぞ。",
+        "zh": "在2楼餐厅。请坐电梯上去。",
+        "zh_Hant_TW": "在2樓餐廳。請搭電梯上去。",
+        "zh_Hant_HK": "喺2樓餐廳。搭升降機上去啦。"
+      }
+    },
+    "dialogue:card-elevator:line-3": {
+      "meaning": {
+        "en": "From what time?",
+        "ko": "몇 시부터예요?",
+        "ja": "何時からですか？",
+        "zh": "几点开始？",
+        "zh_Hant_TW": "幾點開始？",
+        "zh_Hant_HK": "幾點開始？"
+      }
+    },
+    "dialogue:card-elevator:line-4": {
+      "meaning": {
+        "en": "From 7 to 10 a.m.",
+        "ko": "아침 7시부터 10시까지예요.",
+        "ja": "朝7時から10時までです。",
+        "zh": "早上7点到10点。",
+        "zh_Hant_TW": "早上7點到10點。",
+        "zh_Hant_HK": "朝早7點到10點。"
+      }
+    },
+    "dialogue:card-entrance": {
+      "title": {
+        "en": "Finding an entrance",
+        "ko": "입구 찾기",
+        "ja": "入口を探す",
+        "zh": "找入口",
+        "zh_Hant_TW": "找入口",
+        "zh_Hant_HK": "搵入口"
+      }
+    },
+    "dialogue:card-entrance:line-1": {
+      "meaning": {
+        "en": "Excuse me, where is the museum entrance?",
+        "ko": "실례합니다. 박물관 입구가 어디예요?",
+        "ja": "すみません、博物館の入口はどこですか？",
+        "zh": "不好意思，博物馆入口在哪里？",
+        "zh_Hant_TW": "不好意思，博物館入口在哪裡？",
+        "zh_Hant_HK": "唔好意思，博物館入口喺邊？"
+      }
+    },
+    "dialogue:card-entrance:line-2": {
+      "meaning": {
+        "en": "Go straight along this road and it's on your right.",
+        "ko": "이 길로 똑바로 가면 오른쪽에 있어요.",
+        "ja": "この道をまっすぐ行くと右側にあります。",
+        "zh": "沿着这条路直走，就在右边。",
+        "zh_Hant_TW": "沿著這條路直走，就在右邊。",
+        "zh_Hant_HK": "沿住呢條路直行，就喺右手邊。"
+      }
+    },
+    "dialogue:card-entrance:line-3": {
+      "meaning": {
+        "en": "Is it nearby?",
+        "ko": "근처예요?",
+        "ja": "近いですか？",
+        "zh": "近吗？",
+        "zh_Hant_TW": "近嗎？",
+        "zh_Hant_HK": "近唔近？"
+      }
+    },
+    "dialogue:card-entrance:line-4": {
+      "meaning": {
+        "en": "Yes, it's a five-minute walk.",
+        "ko": "네, 걸어서 5분이에요.",
+        "ja": "はい、歩いて5分です。",
+        "zh": "近，走路5分钟。",
+        "zh_Hant_TW": "近，走路5分鐘。",
+        "zh_Hant_HK": "近，行5分鐘。"
+      }
+    },
+    "dialogue:card-underpass": {
+      "title": {
+        "en": "Crossing by underpass",
+        "ko": "지하도로 건너기",
+        "ja": "地下道で渡る",
+        "zh": "走地下通道过马路",
+        "zh_Hant_TW": "走地下道過馬路",
+        "zh_Hant_HK": "行隧道過馬路"
+      }
+    },
+    "dialogue:card-underpass:line-1": {
+      "meaning": {
+        "en": "How do I get to the other side of the street?",
+        "ko": "길 건너편으로 어떻게 가요?",
+        "ja": "道の向かい側へはどう行けばいいですか？",
+        "zh": "怎么去马路对面？",
+        "zh_Hant_TW": "怎麼去馬路對面？",
+        "zh_Hant_HK": "點樣去對面馬路？"
+      }
+    },
+    "dialogue:card-underpass:line-2": {
+      "meaning": {
+        "en": "Go down into that underpass over there.",
+        "ko": "저기 지하도로 내려가세요.",
+        "ja": "あそこの地下道を下りてください。",
+        "zh": "从那边的地下通道下去。",
+        "zh_Hant_TW": "從那邊的地下道下去。",
+        "zh_Hant_HK": "喺嗰邊條隧道落去。"
+      }
+    },
+    "dialogue:card-underpass:line-3": {
+      "meaning": {
+        "en": "Are there only stairs?",
+        "ko": "계단만 있어요?",
+        "ja": "階段しかありませんか？",
+        "zh": "只有楼梯吗？",
+        "zh_Hant_TW": "只有樓梯嗎？",
+        "zh_Hant_HK": "淨係得樓梯？"
+      }
+    },
+    "dialogue:card-underpass:line-4": {
+      "meaning": {
+        "en": "No, there's an elevator next to it too.",
+        "ko": "아니요, 옆에 엘리베이터도 있어요.",
+        "ja": "いいえ、横にエレベーターもあります。",
+        "zh": "不是，旁边也有电梯。",
+        "zh_Hant_TW": "不是，旁邊也有電梯。",
+        "zh_Hant_HK": "唔係，隔離都有升降機。"
+      }
+    },
+    "dialogue:card-information": {
+      "title": {
+        "en": "Asking the way to an address",
+        "ko": "주소로 길 묻기",
+        "ja": "住所への行き方を聞く",
+        "zh": "问地址怎么走",
+        "zh_Hant_TW": "問地址怎麼走",
+        "zh_Hant_HK": "問個地址點去"
+      }
+    },
+    "dialogue:card-information:line-1": {
+      "meaning": {
+        "en": "Excuse me, how do I get to this address?",
+        "ko": "실례합니다. 이 주소로 어떻게 가요?",
+        "ja": "すみません、この住所へはどう行けばいいですか？",
+        "zh": "不好意思，这个地址怎么走？",
+        "zh_Hant_TW": "不好意思，這個地址怎麼走？",
+        "zh_Hant_HK": "唔好意思，呢個地址點去？"
+      }
+    },
+    "dialogue:card-information:line-2": {
+      "meaning": {
+        "en": "It's about a 10-minute walk from here. I'll mark it on a map for you.",
+        "ko": "여기서 걸어서 10분쯤 걸려요. 지도에 표시해 드릴게요.",
+        "ja": "ここから歩いて10分ほどです。地図に印をつけますね。",
+        "zh": "从这里走路大约10分钟。我帮您在地图上标出来。",
+        "zh_Hant_TW": "從這裡走路大約10分鐘。我幫您在地圖上標出來。",
+        "zh_Hant_HK": "由呢度行過去大約10分鐘。我幫你喺地圖度劃出嚟。"
+      }
+    },
+    "dialogue:card-information:line-3": {
+      "meaning": {
+        "en": "Do you have an English map too?",
+        "ko": "영어 지도도 있어요?",
+        "ja": "英語の地図もありますか？",
+        "zh": "也有英文地图吗？",
+        "zh_Hant_TW": "也有英文地圖嗎？",
+        "zh_Hant_HK": "有冇英文地圖？"
+      }
+    },
+    "dialogue:card-information:line-4": {
+      "meaning": {
+        "en": "Yes, here you are.",
+        "ko": "네, 여기 있어요.",
+        "ja": "はい、こちらです。",
+        "zh": "有，给您。",
+        "zh_Hant_TW": "有，給您。",
+        "zh_Hant_HK": "有，呢度。"
+      }
+    },
+    "dialogue:card-tourist-information": {
+      "title": {
+        "en": "Asking for a recommendation",
+        "ko": "관광지 추천받기",
+        "ja": "観光地のおすすめを聞く",
+        "zh": "请人推荐景点",
+        "zh_Hant_TW": "請人推薦景點",
+        "zh_Hant_HK": "請人推介景點"
+      }
+    },
+    "dialogue:card-tourist-information:line-1": {
+      "meaning": {
+        "en": "Could you recommend a sight worth visiting near here?",
+        "ko": "이 근처에 가 볼 만한 관광지를 추천해 주세요.",
+        "ja": "この近くでおすすめの観光地を教えてください。",
+        "zh": "请推荐一下这附近值得去的景点。",
+        "zh_Hant_TW": "請推薦一下這附近值得去的景點。",
+        "zh_Hant_HK": "唔該推介下附近有咩景點值得去。"
+      }
+    },
+    "dialogue:card-tourist-information:line-2": {
+      "meaning": {
+        "en": "Gyeongbokgung Palace is close. It's a 10-minute walk.",
+        "ko": "경복궁이 가까워요. 걸어서 10분이에요.",
+        "ja": "景福宮が近いです。歩いて10分です。",
+        "zh": "景福宫很近，走路10分钟。",
+        "zh_Hant_TW": "景福宮很近，走路10分鐘。",
+        "zh_Hant_HK": "景福宮好近，行10分鐘。"
+      }
+    },
+    "dialogue:card-tourist-information:line-3": {
+      "meaning": {
+        "en": "Sorry, could you speak slowly, please?",
+        "ko": "죄송하지만 천천히 말해 주세요.",
+        "ja": "すみません、ゆっくり話してください。",
+        "zh": "不好意思，请说慢一点。",
+        "zh_Hant_TW": "不好意思，請說慢一點。",
+        "zh_Hant_HK": "唔好意思，講慢啲吖。"
+      }
+    },
+    "dialogue:card-tourist-information:line-4": {
+      "meaning": {
+        "en": "Gyeongbokgung. Ten minutes on foot.",
+        "ko": "경복궁이요. 걸어서 10분이요.",
+        "ja": "景福宮です。歩いて10分です。",
+        "zh": "景福宫。走路10分钟。",
+        "zh_Hant_TW": "景福宮。走路10分鐘。",
+        "zh_Hant_HK": "景福宮。行10分鐘。"
+      }
+    },
+    "dialogue:card-ticket-office": {
+      "title": {
+        "en": "Buying admission tickets",
+        "ko": "입장권 사기",
+        "ja": "入場券を買う",
+        "zh": "买门票",
+        "zh_Hant_TW": "買門票",
+        "zh_Hant_HK": "買入場券"
+      }
+    },
+    "dialogue:card-ticket-office:line-1": {
+      "meaning": {
+        "en": "Two admission tickets, please.",
+        "ko": "입장권 두 장 주세요.",
+        "ja": "入場券を2枚ください。",
+        "zh": "请给我两张门票。",
+        "zh_Hant_TW": "請給我兩張門票。",
+        "zh_Hant_HK": "唔該兩張入場券。"
+      }
+    },
+    "dialogue:card-ticket-office:line-2": {
+      "meaning": {
+        "en": "Two adults?",
+        "ko": "성인 두 분이세요?",
+        "ja": "大人2名様ですか？",
+        "zh": "两位成人吗？",
+        "zh_Hant_TW": "兩位成人嗎？",
+        "zh_Hant_HK": "兩位成人？"
+      }
+    },
+    "dialogue:card-ticket-office:line-3": {
+      "meaning": {
+        "en": "Yes. How much is admission?",
+        "ko": "네. 입장료가 얼마예요?",
+        "ja": "はい。入場料はいくらですか？",
+        "zh": "对。门票多少钱？",
+        "zh_Hant_TW": "對。門票多少錢？",
+        "zh_Hant_HK": "係。入場費幾錢？"
+      }
+    },
+    "dialogue:card-ticket-office:line-4": {
+      "meaning": {
+        "en": "It's 3,000 won per person.",
+        "ko": "한 분에 3천 원이에요.",
+        "ja": "お一人様3千ウォンです。",
+        "zh": "每人3000韩元。",
+        "zh_Hant_TW": "每人3000韓元。",
+        "zh_Hant_HK": "每位3000韓圜。"
+      }
+    },
+    "dialogue:card-museum": {
+      "title": {
+        "en": "Museum hours",
+        "ko": "박물관 운영 시간",
+        "ja": "博物館の開館時間",
+        "zh": "博物馆开放时间",
+        "zh_Hant_TW": "博物館開放時間",
+        "zh_Hant_HK": "博物館開放時間"
+      }
+    },
+    "dialogue:card-museum:line-1": {
+      "meaning": {
+        "en": "Until what time is the museum open?",
+        "ko": "박물관은 몇 시까지 해요?",
+        "ja": "博物館は何時までですか？",
+        "zh": "博物馆开到几点？",
+        "zh_Hant_TW": "博物館開到幾點？",
+        "zh_Hant_HK": "博物館開到幾點？"
+      }
+    },
+    "dialogue:card-museum:line-2": {
+      "meaning": {
+        "en": "Until 6 p.m. It's closed on Mondays.",
+        "ko": "저녁 6시까지예요. 월요일은 휴관이에요.",
+        "ja": "夕方6時までです。月曜日は休館です。",
+        "zh": "开到傍晚6点。星期一闭馆。",
+        "zh_Hant_TW": "開到傍晚6點。星期一休館。",
+        "zh_Hant_HK": "開到夜晚6點。星期一休館。"
+      }
+    },
+    "dialogue:card-museum:line-3": {
+      "meaning": {
+        "en": "Is there a special exhibition now?",
+        "ko": "지금 특별 전시도 해요?",
+        "ja": "今、特別展もやっていますか？",
+        "zh": "现在有特展吗？",
+        "zh_Hant_TW": "現在有特展嗎？",
+        "zh_Hant_HK": "而家有冇特別展覽？"
+      }
+    },
+    "dialogue:card-museum:line-4": {
+      "meaning": {
+        "en": "Yes, it's on the 2nd floor.",
+        "ko": "네, 2층에서 하고 있어요.",
+        "ja": "はい、2階で開催中です。",
+        "zh": "有，在2楼。",
+        "zh_Hant_TW": "有，在2樓。",
+        "zh_Hant_HK": "有，喺2樓。"
+      }
+    },
+    "dialogue:card-no-photos": {
+      "title": {
+        "en": "Where photos are not allowed",
+        "ko": "촬영 금지 구역",
+        "ja": "撮影禁止の場所",
+        "zh": "禁止拍摄的地方",
+        "zh_Hant_TW": "禁止拍攝的地方",
+        "zh_Hant_HK": "禁止影相嘅地方"
+      }
+    },
+    "dialogue:card-no-photos:line-1": {
+      "meaning": {
+        "en": "May I take photos here?",
+        "ko": "여기서 사진 찍어도 돼요?",
+        "ja": "ここで写真を撮ってもいいですか？",
+        "zh": "这里可以拍照吗？",
+        "zh_Hant_TW": "這裡可以拍照嗎？",
+        "zh_Hant_HK": "呢度可唔可以影相？"
+      }
+    },
+    "dialogue:card-no-photos:line-2": {
+      "meaning": {
+        "en": "I'm sorry, but photography isn't allowed here.",
+        "ko": "죄송하지만 여기는 촬영 금지예요.",
+        "ja": "申し訳ありませんが、ここは撮影禁止です。",
+        "zh": "不好意思，这里禁止拍摄。",
+        "zh_Hant_TW": "不好意思，這裡禁止拍攝。",
+        "zh_Hant_HK": "唔好意思，呢度禁止拍攝。"
+      }
+    },
+    "dialogue:card-no-photos:line-3": {
+      "meaning": {
+        "en": "Not video either?",
+        "ko": "영상도 안 돼요?",
+        "ja": "動画もだめですか？",
+        "zh": "视频也不行吗？",
+        "zh_Hant_TW": "影片也不行嗎？",
+        "zh_Hant_HK": "拍片都唔得？"
+      }
+    },
+    "dialogue:card-no-photos:line-4": {
+      "meaning": {
+        "en": "That's right, no video either.",
+        "ko": "네, 영상도 안 돼요.",
+        "ja": "はい、動画もだめです。",
+        "zh": "对，视频也不行。",
+        "zh_Hant_TW": "對，影片也不行。",
+        "zh_Hant_HK": "係，拍片都唔得。"
+      }
+    },
+    "dialogue:card-lost-property": {
+      "title": {
+        "en": "Reporting a lost phone",
+        "ko": "휴대전화 분실 신고",
+        "ja": "携帯電話の紛失届",
+        "zh": "手机遗失登记",
+        "zh_Hant_TW": "手機遺失登記",
+        "zh_Hant_HK": "報失手提電話"
+      }
+    },
+    "dialogue:card-lost-property:line-1": {
+      "meaning": {
+        "en": "I lost my mobile phone.",
+        "ko": "휴대전화를 잃어버렸어요.",
+        "ja": "携帯電話をなくしました。",
+        "zh": "我的手机丢了。",
+        "zh_Hant_TW": "我的手機掉了。",
+        "zh_Hant_HK": "我唔見咗部手提電話。"
+      }
+    },
+    "dialogue:card-lost-property:line-2": {
+      "meaning": {
+        "en": "Where did you lose it?",
+        "ko": "어디에서 잃어버리셨어요?",
+        "ja": "どこでなくされましたか？",
+        "zh": "在哪里丢的？",
+        "zh_Hant_TW": "在哪裡掉的？",
+        "zh_Hant_HK": "喺邊度唔見咗？"
+      }
+    },
+    "dialogue:card-lost-property:line-3": {
+      "meaning": {
+        "en": "On a Line 2 subway train.",
+        "ko": "2호선 지하철에서요.",
+        "ja": "地下鉄2号線の中です。",
+        "zh": "在地铁2号线上。",
+        "zh_Hant_TW": "在地鐵2號線上。",
+        "zh_Hant_HK": "喺地鐵2號綫上面。"
+      }
+    },
+    "dialogue:card-lost-property:line-4": {
+      "meaning": {
+        "en": "Please write your contact number here.",
+        "ko": "여기에 연락처를 적어 주세요.",
+        "ja": "こちらに連絡先を書いてください。",
+        "zh": "请在这里写下您的联系方式。",
+        "zh_Hant_TW": "請在這裡寫下您的聯絡方式。",
+        "zh_Hant_HK": "唔該喺度寫低你嘅聯絡方法。"
+      }
+    },
+    "dialogue:card-police-station": {
+      "title": {
+        "en": "Lost wallet at the police station",
+        "ko": "경찰서에서 지갑 분실 신고",
+        "ja": "警察署で財布の紛失届",
+        "zh": "在警察局报失钱包",
+        "zh_Hant_TW": "在警察局報失錢包",
+        "zh_Hant_HK": "喺警署報失銀包"
+      }
+    },
+    "dialogue:card-police-station:line-1": {
+      "meaning": {
+        "en": "Please help me. I lost my wallet.",
+        "ko": "도와주세요. 지갑을 잃어버렸어요.",
+        "ja": "助けてください。財布をなくしました。",
+        "zh": "请帮帮我。我的钱包丢了。",
+        "zh_Hant_TW": "請幫幫我。我的錢包掉了。",
+        "zh_Hant_HK": "唔該幫幫我。我唔見咗個銀包。"
+      }
+    },
+    "dialogue:card-police-station:line-2": {
+      "meaning": {
+        "en": "When and where did you lose it?",
+        "ko": "언제 어디에서 잃어버리셨어요?",
+        "ja": "いつどこでなくされましたか？",
+        "zh": "什么时候在哪里丢的？",
+        "zh_Hant_TW": "什麼時候在哪裡掉的？",
+        "zh_Hant_HK": "幾時喺邊度唔見咗？"
+      }
+    },
+    "dialogue:card-police-station:line-3": {
+      "meaning": {
+        "en": "On a bus, about an hour ago.",
+        "ko": "한 시간 전에 버스에서요.",
+        "ja": "1時間前、バスの中です。",
+        "zh": "一个小时前在公交车上。",
+        "zh_Hant_TW": "一個小時前在公車上。",
+        "zh_Hant_HK": "一個鐘頭前喺巴士上面。"
+      }
+    },
+    "dialogue:card-police-station:line-4": {
+      "meaning": {
+        "en": "Please fill out this lost-item report.",
+        "ko": "이 분실 신고서를 작성해 주세요.",
+        "ja": "この紛失届を書いてください。",
+        "zh": "请填写这份遗失报案单。",
+        "zh_Hant_TW": "請填寫這份遺失報案單。",
+        "zh_Hant_HK": "唔該填呢張報失表格。"
+      }
+    },
+    "dialogue:card-hospital": {
+      "title": {
+        "en": "Seeing a doctor",
+        "ko": "병원 진료 받기",
+        "ja": "病院で診察を受ける",
+        "zh": "去医院看病",
+        "zh_Hant_TW": "去醫院看病",
+        "zh_Hant_HK": "去醫院睇醫生"
+      }
+    },
+    "dialogue:card-hospital:line-1": {
+      "meaning": {
+        "en": "My stomach hurts a lot. Can I see a doctor?",
+        "ko": "배가 너무 아파요. 진료 받을 수 있어요?",
+        "ja": "お腹がとても痛いです。診てもらえますか？",
+        "zh": "我肚子很疼。可以看病吗？",
+        "zh_Hant_TW": "我肚子很痛。可以看診嗎？",
+        "zh_Hant_HK": "我個肚好痛。可唔可以睇醫生？"
+      }
+    },
+    "dialogue:card-hospital:line-2": {
+      "meaning": {
+        "en": "Yes, please register first. Do you have your passport?",
+        "ko": "네, 먼저 접수해 주세요. 여권 있으세요?",
+        "ja": "はい、まず受付をお願いします。パスポートはお持ちですか？",
+        "zh": "可以，请先挂号。您带护照了吗？",
+        "zh_Hant_TW": "可以，請先掛號。您有帶護照嗎？",
+        "zh_Hant_HK": "可以，請先登記。有冇帶護照？"
+      }
+    },
+    "dialogue:card-hospital:line-3": {
+      "meaning": {
+        "en": "Yes, here it is.",
+        "ko": "네, 여기 있어요.",
+        "ja": "はい、これです。",
+        "zh": "带了，给您。",
+        "zh_Hant_TW": "有，在這裡。",
+        "zh_Hant_HK": "有，呢度。"
+      }
+    },
+    "dialogue:card-emergency-exit": {
+      "title": {
+        "en": "Finding the emergency exit",
+        "ko": "비상구 찾기",
+        "ja": "非常口を探す",
+        "zh": "找紧急出口",
+        "zh_Hant_TW": "找緊急出口",
+        "zh_Hant_HK": "搵緊急出口"
+      }
+    },
+    "dialogue:card-emergency-exit:line-1": {
+      "meaning": {
+        "en": "Where is the emergency exit?",
+        "ko": "비상구가 어디예요?",
+        "ja": "非常口はどこですか？",
+        "zh": "紧急出口在哪里？",
+        "zh_Hant_TW": "緊急出口在哪裡？",
+        "zh_Hant_HK": "緊急出口喺邊？"
+      }
+    },
+    "dialogue:card-emergency-exit:line-2": {
+      "meaning": {
+        "en": "It's at the end of the hallway.",
+        "ko": "복도 끝에 있어요.",
+        "ja": "廊下の突き当たりにあります。",
+        "zh": "在走廊尽头。",
+        "zh_Hant_TW": "在走廊盡頭。",
+        "zh_Hant_HK": "喺走廊盡頭。"
+      }
+    },
+    "dialogue:card-emergency-exit:line-3": {
+      "meaning": {
+        "en": "If there's a fire, can I use the elevator?",
+        "ko": "불이 나면 엘리베이터를 타도 돼요?",
+        "ja": "火事のときはエレベーターに乗ってもいいですか？",
+        "zh": "着火的时候可以坐电梯吗？",
+        "zh_Hant_TW": "發生火災時可以搭電梯嗎？",
+        "zh_Hant_HK": "火警嘅時候可唔可以搭升降機？"
+      }
+    },
+    "dialogue:card-emergency-exit:line-4": {
+      "meaning": {
+        "en": "No, be sure to use the stairs.",
+        "ko": "아니요, 꼭 계단을 이용하세요.",
+        "ja": "いいえ、必ず階段を使ってください。",
+        "zh": "不行，一定要走楼梯。",
+        "zh_Hant_TW": "不行，一定要走樓梯。",
+        "zh_Hant_HK": "唔得，一定要行樓梯。"
+      }
+    },
+    "dialogue:card-no-smoking": {
+      "title": {
+        "en": "Finding a smoking area",
+        "ko": "흡연 구역 찾기",
+        "ja": "喫煙所を探す",
+        "zh": "找吸烟区",
+        "zh_Hant_TW": "找吸菸區",
+        "zh_Hant_HK": "搵吸煙區"
+      }
+    },
+    "dialogue:card-no-smoking:line-1": {
+      "meaning": {
+        "en": "Can I smoke here?",
+        "ko": "여기서 담배 피워도 돼요?",
+        "ja": "ここでたばこを吸ってもいいですか？",
+        "zh": "这里可以抽烟吗？",
+        "zh_Hant_TW": "這裡可以抽菸嗎？",
+        "zh_Hant_HK": "呢度可唔可以食煙？"
+      }
+    },
+    "dialogue:card-no-smoking:line-2": {
+      "meaning": {
+        "en": "No, this is a no-smoking area.",
+        "ko": "아니요, 여기는 금연이에요.",
+        "ja": "いいえ、ここは禁煙です。",
+        "zh": "不行，这里禁止吸烟。",
+        "zh_Hant_TW": "不行，這裡禁菸。",
+        "zh_Hant_HK": "唔得，呢度禁止吸煙。"
+      }
+    },
+    "dialogue:card-no-smoking:line-3": {
+      "meaning": {
+        "en": "Where is the smoking area?",
+        "ko": "흡연 구역은 어디예요?",
+        "ja": "喫煙所はどこですか？",
+        "zh": "吸烟区在哪里？",
+        "zh_Hant_TW": "吸菸區在哪裡？",
+        "zh_Hant_HK": "吸煙區喺邊？"
+      }
+    },
+    "dialogue:card-no-smoking:line-4": {
+      "meaning": {
+        "en": "It's behind the building.",
+        "ko": "건물 뒤에 있어요.",
+        "ja": "建物の裏にあります。",
+        "zh": "在大楼后面。",
+        "zh_Hant_TW": "在大樓後面。",
+        "zh_Hant_HK": "喺大廈後面。"
       }
     }
   }
