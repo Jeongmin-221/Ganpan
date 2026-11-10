@@ -1234,6 +1234,176 @@
    "cards": [
     "shopping/dialogue/dialogue:shopping"
    ]
+  },
+  "dialogue/dialogue:shopping-exchange": {
+   "manifestKey": "dialogue/dialogue:shopping-exchange",
+   "batch": "08",
+   "date": "2026-11-10",
+   "scene": "Korean clothing-store counter, traveler presents folded shirt and staff holds another size on a hanger. Foreground real phone shows exact size-exchange request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean clothing-store counter, traveler presents folded shirt and staff holds another size on a hanger. Foreground real phone shows exact size-exchange request. Core Korean text VERBATIM: \"이 옷을 다른 사이즈로 교환할 수 있나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-shopping-exchange.jpg",
+   "exactKoreanText": "이 옷을 다른 사이즈로 교환할 수 있나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-shopping-exchange.png",
+   "originalSha256": "ac08f4f0a9b37310f10e022439a5705f521046fabf4183df01d42cbf8675d148",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "fbec72a07b921ee684bd5f924dad3526a01c88f61354db814d6ea7489728ff7a",
+   "bytes": 113825,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/dialogue/dialogue:shopping-exchange"
+   ]
+  },
+  "dialogue/dialogue:shopping-pharmacy": {
+   "manifestKey": "dialogue/dialogue:shopping-pharmacy",
+   "batch": "08",
+   "date": "2026-11-10",
+   "scene": "Interior neighborhood Korean pharmacy, pharmacist behind counter presenting a generic unbranded cold medicine box, shelves softly defocused. Traveler's real phone shows exact Korean request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Interior neighborhood Korean pharmacy, pharmacist behind counter presenting a generic unbranded cold medicine box, shelves softly defocused. Traveler's real phone shows exact Korean request. Core Korean text VERBATIM: \"감기약이 있나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-shopping-pharmacy.jpg",
+   "exactKoreanText": "감기약이 있나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-shopping-pharmacy.png",
+   "originalSha256": "cd836ab44c233a57bd0ad2ddca299be15abe27d253cec885f251854e32a0f084",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "9215bab1b4a4f157c24877a2d2e42871f5d30cd84ae5914888309321eb5644ec",
+   "bytes": 111657,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/dialogue/dialogue:shopping-pharmacy"
+   ]
+  },
+  "sign:front-desk": {
+   "manifestKey": "sign:front-desk",
+   "batch": "08",
+   "date": "2026-11-10",
+   "scene": "Practical Korean small-hotel reception, worn wood counter with brass bell, room-key slots and seating behind; physical front-desk nameplate. Warm indoor evening lighting.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Practical Korean small-hotel reception, worn wood counter with brass bell, room-key slots and seating behind; physical front-desk nameplate. Warm indoor evening lighting. Core Korean text VERBATIM: \"프런트\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-front-desk.jpg",
+   "exactKoreanText": "프런트",
+   "original": "output/imagegen/traversation/originals/sign-front-desk.png",
+   "originalSha256": "051e429d99e40285671c67ef47029a0d972d8e27face650012d31afa5168edd3",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "57470e6029fbacde422153cb8bb990f1b80baadde22a20b00b7b26236294685c",
+   "bytes": 122784,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:front-desk"
+   ]
+  },
+  "sign:check-out": {
+   "manifestKey": "sign:check-out",
+   "batch": "08",
+   "date": "2026-11-10",
+   "scene": "Korean budget-hotel lobby, checkout drop tray and keycards on reception counter, small real checkout notice. Different side angle, cool morning window light.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean budget-hotel lobby, checkout drop tray and keycards on reception counter, small real checkout notice. Different side angle, cool morning window light. Core Korean text VERBATIM: \"체크아웃\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-check-out.jpg",
+   "exactKoreanText": "체크아웃",
+   "original": "output/imagegen/traversation/originals/sign-check-out.png",
+   "originalSha256": "05cac9825e2f47f559f15bf0f5170db367938865a6c95f54b10bd8d2882168e6",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "2b93efa4e6e36c6000ae7780ec5741e9464e1327e7fccec341381a3decee0f42",
+   "bytes": 118921,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:check-out"
+   ]
+  },
+  "sign:guest-room": {
+   "manifestKey": "sign:guest-room",
+   "batch": "08",
+   "date": "2026-11-10",
+   "scene": "Korean simple hotel guest-room entrance with door slightly open, clean ordinary bed and small window visible; actual door plaque labels guest rooms. Eye-level corridor view.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean simple hotel guest-room entrance with door slightly open, clean ordinary bed and small window visible; actual door plaque labels guest rooms. Eye-level corridor view. Core Korean text VERBATIM: \"객실\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-guest-room.jpg",
+   "exactKoreanText": "객실",
+   "original": "output/imagegen/traversation/originals/sign-guest-room.png",
+   "originalSha256": "41bda393360184e400eb672480566fdfe96f95f053bd44bc1740923033f1f5cc",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "f2f29f4b6777bf80bc7e05d45d7f202adfe8df256ae9765a6255a5d631961715",
+   "bytes": 111121,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:guest-room"
+   ]
   }
  },
  "failures": []

@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 46,
+  "needsGenerationCards": 41,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 45,
-  "aiGeneratedCards": 42,
-  "uniqueAiGeneratedImages": 35
+  "uniqueImagesToGenerate": 40,
+  "aiGeneratedCards": 47,
+  "uniqueAiGeneratedImages": 40
  },
  "cards": [
   {
@@ -2043,7 +2043,7 @@
    "korean": "이 옷을 다른 사이즈로 교환할 수 있나요?",
    "meaning": "Exchanging a size",
    "dialogue": "이 옷을 다른 사이즈로 교환할 수 있나요? / 영수증을 보여 주시겠어요? / 네, 여기 있어요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:exchange",
    "generation": {
     "manifestKey": "dialogue/dialogue:shopping-exchange",
@@ -2051,7 +2051,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "이 옷을 다른 사이즈로 교환할 수 있나요?",
     "sceneHint": "Exchanging a size",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean clothing-store counter, traveler presents folded shirt and staff holds another size on a hanger. Foreground real phone shows exact size-exchange request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/dialogue/dialogue:shopping-exchange"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-shopping-exchange.png",
+    "sha256": "fbec72a07b921ee684bd5f924dad3526a01c88f61354db814d6ea7489728ff7a"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:shopping-exchange",
+    "asset": "assets/photos/dialogue-dialogue-shopping-exchange.jpg",
+    "title": "이 옷을 다른 사이즈로 교환할 수 있나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2062,7 +2089,7 @@
    "korean": "감기약이 있나요?",
    "meaning": "At a pharmacy",
    "dialogue": "감기약이 있나요? / 어떤 증상이 있으세요? / 기침이 나고 머리가 아파요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:pharmacy",
    "generation": {
     "manifestKey": "dialogue/dialogue:shopping-pharmacy",
@@ -2070,7 +2097,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "감기약이 있나요?",
     "sceneHint": "At a pharmacy",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Interior neighborhood Korean pharmacy, pharmacist behind counter presenting a generic unbranded cold medicine box, shelves softly defocused. Traveler's real phone shows exact Korean request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/dialogue/dialogue:shopping-pharmacy"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-shopping-pharmacy.png",
+    "sha256": "9215bab1b4a4f157c24877a2d2e42871f5d30cd84ae5914888309321eb5644ec"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:shopping-pharmacy",
+    "asset": "assets/photos/dialogue-dialogue-shopping-pharmacy.jpg",
+    "title": "감기약이 있나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2126,14 +2180,41 @@
    "korean": "프런트",
    "meaning": "Front desk",
    "currentArt": "assets/signs/expanded/front-desk.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:front-desk",
     "assetPath": "assets/photos/sign-front-desk.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "프런트",
     "sceneHint": "hotel front desk Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Practical Korean small-hotel reception, worn wood counter with brass bell, room-key slots and seating behind; physical front-desk nameplate. Warm indoor evening lighting.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:front-desk"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-front-desk.png",
+    "sha256": "57470e6029fbacde422153cb8bb990f1b80baadde22a20b00b7b26236294685c"
+   },
+   "photo": {
+    "key": "sign:front-desk",
+    "asset": "assets/photos/sign-front-desk.jpg",
+    "title": "프런트",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2164,14 +2245,41 @@
    "korean": "체크아웃",
    "meaning": "Check-out",
    "currentArt": "assets/signs/expanded/check-out.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:check-out",
     "assetPath": "assets/photos/sign-check-out.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "체크아웃",
     "sceneHint": "hotel lobby Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean budget-hotel lobby, checkout drop tray and keycards on reception counter, small real checkout notice. Different side angle, cool morning window light.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:check-out"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-check-out.png",
+    "sha256": "2b93efa4e6e36c6000ae7780ec5741e9464e1327e7fccec341381a3decee0f42"
+   },
+   "photo": {
+    "key": "sign:check-out",
+    "asset": "assets/photos/sign-check-out.jpg",
+    "title": "체크아웃",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2182,14 +2290,41 @@
    "korean": "객실",
    "meaning": "Guest room",
    "currentArt": "assets/signs/expanded/guest-room.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:guest-room",
     "assetPath": "assets/photos/sign-guest-room.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "객실",
     "sceneHint": "hotel room Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean simple hotel guest-room entrance with door slightly open, clean ordinary bed and small window visible; actual door plaque labels guest rooms. Eye-level corridor view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:guest-room"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-guest-room.png",
+    "sha256": "f2f29f4b6777bf80bc7e05d45d7f202adfe8df256ae9765a6255a5d631961715"
+   },
+   "photo": {
+    "key": "sign:guest-room",
+    "asset": "assets/photos/sign-guest-room.jpg",
+    "title": "객실",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
