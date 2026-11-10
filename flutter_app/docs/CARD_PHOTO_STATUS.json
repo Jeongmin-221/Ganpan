@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 20,
+  "needsGenerationCards": 15,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 20,
-  "aiGeneratedCards": 68,
-  "uniqueAiGeneratedImages": 60
+  "uniqueImagesToGenerate": 15,
+  "aiGeneratedCards": 73,
+  "uniqueAiGeneratedImages": 65
  },
  "cards": [
   {
@@ -3609,14 +3609,41 @@
    "korean": "전시실",
    "meaning": "Exhibition room",
    "currentArt": "assets/signs/expanded/exhibition.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:exhibition",
     "assetPath": "assets/photos/sign-exhibition.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "전시실",
     "sceneHint": "exhibition hall National Museum of Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "South Korean art museum exhibition-room doorway and short corridor, real exhibit entrance sign, framed art far inside with unreadable labels. Neutral gallery lighting.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:exhibition"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-exhibition.png",
+    "sha256": "33de61fe59d4a4945e1ebe1d2f0b2e44de328b3c23da146ab242179759b69922"
+   },
+   "photo": {
+    "key": "sign:exhibition",
+    "asset": "assets/photos/sign-exhibition.jpg",
+    "title": "전시실",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3627,14 +3654,41 @@
    "korean": "공원",
    "meaning": "Park",
    "currentArt": "assets/signs/expanded/park.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:park",
     "assetPath": "assets/photos/sign-park.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "공원",
     "sceneHint": "park Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Everyday neighborhood park in Korea with tree-lined walking path, benches and a physical park entrance sign attached to stone, ordinary grass and pedestrians far away. Mild cloudy afternoon.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:park"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-park.png",
+    "sha256": "c24f0e36ce171fb1a9df9173ff6966d62ecd9fd4f326f5b581b8529e1858b6ed"
+   },
+   "photo": {
+    "key": "sign:park",
+    "asset": "assets/photos/sign-park.jpg",
+    "title": "공원",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3645,7 +3699,7 @@
    "korean": "사진을 찍어도 돼요?",
    "meaning": "Asking to take a photo",
    "dialogue": "사진을 찍어도 돼요? / 네, 괜찮아요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:photos-allowed",
    "generation": {
     "manifestKey": "dialogue/dialogue:photo",
@@ -3653,7 +3707,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "사진을 찍어도 돼요?",
     "sceneHint": "Asking to take a photo",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler holding camera asks museum attendant permission beside a permitted exhibit area. Foreground real phone translation screen shows exact Korean question, no staged posing.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/dialogue/dialogue:photo"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-photo.png",
+    "sha256": "bf5fa22061a344d373a8b71086231286cb8d0e40bea445496caf4fc738b37a99"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:photo",
+    "asset": "assets/photos/dialogue-dialogue-photo.jpg",
+    "title": "사진을 찍어도 돼요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3664,7 +3745,7 @@
    "korean": "입장권 두 장 주세요. 입장료가 얼마예요?",
    "meaning": "Buying museum tickets",
    "dialogue": "입장권 두 장 주세요. 입장료가 얼마예요? / 성인 한 분에 만 원이에요. / 운영 시간은 몇 시까지예요?",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:admission-ticket",
    "generation": {
     "manifestKey": "dialogue/dialogue:sightseeing-tickets",
@@ -3672,7 +3753,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "입장권 두 장 주세요. 입장료가 얼마예요?",
     "sceneHint": "Buying museum tickets",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler buying two physical tickets at Korean cultural museum ticket window, attendant and ticket slot visible. Foreground phone displays exact ticket-price question in short readable lines.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/dialogue/dialogue:sightseeing-tickets"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-sightseeing-tickets.png",
+    "sha256": "f6e81e467d6fcc83c2506697c69f080906bb40c43c28df811cd6399d309a9236"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:sightseeing-tickets",
+    "asset": "assets/photos/dialogue-dialogue-sightseeing-tickets.jpg",
+    "title": "입장권 두 장 주세요. 입장료가 얼마예요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3683,7 +3791,7 @@
    "korean": "이 전시실에서 사진을 찍어도 되나요?",
    "meaning": "Asking about photography",
    "dialogue": "이 전시실에서 사진을 찍어도 되나요? / 네, 하지만 플래시는 사용하지 마세요. / 알겠습니다. 감사합니다.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:exhibition",
    "generation": {
     "manifestKey": "dialogue/dialogue:sightseeing-photos",
@@ -3691,7 +3799,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "이 전시실에서 사진을 찍어도 되나요?",
     "sceneHint": "Asking about photography",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Inside Korean exhibition corridor, traveler with camera asks gallery staff about photography. Foreground real phone screen displays exact Korean exhibition question; real doorway and artworks defocused.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/dialogue/dialogue:sightseeing-photos"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-sightseeing-photos.png",
+    "sha256": "e0d8e33ed951607c25c00b3b3e270b4e954e8c3058d2b6a9738bb326c75eab65"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:sightseeing-photos",
+    "asset": "assets/photos/dialogue-dialogue-sightseeing-photos.jpg",
+    "title": "이 전시실에서 사진을 찍어도 되나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
