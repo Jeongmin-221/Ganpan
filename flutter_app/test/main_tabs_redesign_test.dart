@@ -205,13 +205,13 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final bookmark = ReadingPositionStore(prefs);
       await bookmark.record(
-        const ReadingPosition('cafe', 0, signId: 'sign:takeaway', offset: 0),
+        const ReadingPosition('cafe', 0, signId: 'sign:pickup', offset: 0),
       );
       bookmark.dispose();
       await root(t);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       expect(
-        find.byKey(const ValueKey('lesson-card-sign/sign:takeaway')),
+        find.byKey(const ValueKey('lesson-card-sign/sign:pickup')),
         findsOneWidget,
       );
       final body = t.state<ScrollableState>(
@@ -253,7 +253,7 @@ void main() {
       }
       await tab(t, 3);
       await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
-      await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
+      await tap(t, find.byKey(const ValueKey('browse-sign:cafe')));
       final detail = t.widget<ReferenceSignDetail>(
         find.byType(ReferenceSignDetail),
       );
@@ -274,7 +274,7 @@ void main() {
       expect(
         t
             .widgetList<SignPhoto>(find.byType(SignPhoto))
-            .any((photo) => photo.card.id == 'sign:takeaway'),
+            .any((photo) => photo.card.id == 'sign:cafe'),
         true,
       );
       expect(store.prefs.getString(LearningStore.key), before);
@@ -296,13 +296,13 @@ void main() {
         await root(t);
         await tab(t, 3);
         await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
-        expect(travelCatalog.signsFor('cafe').length, 10);
-        final first = t.getRect(find.byKey(const ValueKey('browse-sign:open')));
+        expect(travelCatalog.lessonSigns('cafe').length, 3);
+        final first = t.getRect(find.byKey(const ValueKey('browse-sign:cafe')));
         final second = t.getRect(
-          find.byKey(const ValueKey('browse-sign:takeaway')),
+          find.byKey(const ValueKey('browse-sign:order-counter')),
         );
         final third = t.getRect(
-          find.byKey(const ValueKey('browse-sign:coffee')),
+          find.byKey(const ValueKey('browse-sign:pickup')),
         );
         expect(first.top, second.top);
         expect(first.top, third.top);

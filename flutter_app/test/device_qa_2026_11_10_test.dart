@@ -269,7 +269,7 @@ void main() {
       // A record written before completion dates existed.
       CategoryLearningStore.key:
           '{"version":1,"lastCategory":"cafe","categories":{"cafe":'
-          '{"completed":["sign/sign:coffee"],"earned":[],'
+          '{"completed":["sign/sign:cafe"],"earned":[],'
           '"position":null,"offset":0}}}',
     });
     final prefs = await SharedPreferences.getInstance();
@@ -293,17 +293,17 @@ void main() {
   });
 
   test('F9: near-synonym signs are not distractors and wrong answers vary', () {
-    final questions = integratedQuestions(travelCatalog, 'cafe');
-    String meaning(LessonCardLike c) => c.word?.en ?? '';
-    final takeout = questions.firstWhere(
-      (q) => q.id == 'cafe/sign/sign:takeout',
-    );
-    final options = takeout.localized(takeout.english)!.options;
-    expect(
-      options.map((c) => c.word?.id),
-      isNot(contains('sign:takeaway')),
-      reason: options.map(meaning).join(' | '),
-    );
+    // Near-synonym signs are no longer separate cards at all.
+    final signs = travelCatalog.lessonSigns().map((w) => w.id).toSet();
+    for (final pair in [
+      ['sign:takeout', 'sign:takeaway'],
+      ['sign:boarding', 'sign:platform'],
+      ['sign:cashier', 'sign:checkout'],
+      ['sign:restroom', 'sign:men'],
+    ]) {
+      expect(signs.intersection(pair.toSet()).length, lessThanOrEqualTo(1));
+    }
+    final questions = integratedQuestions(travelCatalog, 'transport');
     final distractors = <String>{
       for (final q in questions.where(
         (q) => q.kind == IntegratedQuestionKind.sign,

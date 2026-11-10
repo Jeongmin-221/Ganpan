@@ -194,11 +194,11 @@ void main() {
           store: store,
           voice: voice,
           reading: reading,
-          initialSignId: 'sign:checkout',
+          initialSignId: 'sign:cashier',
         ),
         locale: hk,
       );
-      // The card's mini lesson: sign, related words, then its sentences.
+      // The card's mini lesson: sign, related words, then its conversation.
       for (var i = 0; i < 2; i++) {
         await t.tap(find.byKey(const ValueKey('lesson-step-next')));
         await t.pumpAndSettle();

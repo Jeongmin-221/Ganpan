@@ -95,7 +95,7 @@ void main() {
       final prefs = await SharedPreferences.getInstance();
       final old = ReadingPositionStore(prefs);
       await old.record(
-        const ReadingPosition('cafe', 1, item: 2, sourceSignId: 'sign:coffee'),
+        const ReadingPosition('cafe', 1, item: 2, sourceSignId: 'sign:cafe'),
       );
       old.dispose();
       final raw = prefs.getString(ReadingPositionStore.key);
@@ -105,7 +105,7 @@ void main() {
       await t.pumpAndSettle();
       await tapVisible(t, find.byKey(const ValueKey('home-continue')));
       final cards = integratedCards(travelCatalog, 'cafe');
-      final word = travelCatalog.relatedWordsForSign('sign:coffee')[2];
+      final word = travelCatalog.relatedWordsForSign('sign:cafe')[2];
       final expected = cards.indexWhere(
         (c) => c.words.any((w) => w.id == word.id),
       );

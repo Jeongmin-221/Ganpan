@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:crypto/crypto.dart';
 import 'package:ganpan/data/card_photo.dart';
 import 'package:ganpan/data/card_photos.dart';
+import 'package:ganpan/data/sign_curriculum.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
 import 'package:ganpan/learning_store.dart';
@@ -82,20 +83,25 @@ void main() {
       ) as Map;
       final authored = {for (final card in allCards) card.key: card};
       final rows = status['cards'] as List;
+      // The ledger keeps every image row of the earlier 115-card layout.
       expect(rows.length, 115);
-      expect(
-        rows.map((row) => '${row['category']}/${row['cardId']}').toSet(),
-        authored.keys.toSet(),
-      );
+      final keys = rows
+          .map((row) => '${row['category']}/${row['cardId']}')
+          .toSet();
+      expect(keys, containsAll(authored.keys));
+      expect(keys.difference(authored.keys.toSet()), retiredCards.keys.toSet());
       for (final row in rows) {
-        final card = authored['${row['category']}/${row['cardId']}']!;
+        final card = authored['${row['category']}/${row['cardId']}'];
+        if (card == null) continue;
         final korean =
             card.sign?.ko ??
             (card.dialogue == null
                 ? card.words.first.ko
                 : travelCatalog.lineText(card.dialogue!.lines.first));
         expect(row['korean'], korean, reason: card.key);
-        if (row['photo'] != null) {
+        if (row['photo'] != null &&
+            card.photoReview != PhotoReview.replace &&
+            !signLessonPhotoOverrides.containsKey(card.sign?.id)) {
           expect(
             cardPhoto(card)?.asset,
             row['photo']['asset'],
@@ -142,14 +148,24 @@ void main() {
   );
 
   test('photos belong to real cards or signs, and cards find them', () {
+    // Photos of retired cards stay bundled and registered, unused.
     final ids = {
       for (final card in allCards) ...[card.id, ?card.sign?.id],
+      for (final key in retiredCards.keys) key.split('/').skip(1).join('/'),
+      for (final key in retiredCards.keys) key.split('/').last,
     };
     for (final id in cardPhotos.keys) {
       expect(ids, contains(id), reason: id);
     }
-    for (final card in allCards.where((c) => c.sign != null)) {
-      expect(cardPhoto(card), cardPhotos[card.sign!.id]);
+    for (final card in allCards) {
+      expect(
+        cardPhoto(card),
+        card.photoReview == PhotoReview.replace
+            ? null
+            : signLessonPhotoOverrides[card.sign!.id] ??
+                  cardPhotos[card.sign!.id],
+        reason: card.key,
+      );
     }
   });
 
@@ -157,14 +173,20 @@ void main() {
     registerCardPhotoLicenses();
     final entries = await LicenseRegistry.licenses.toList();
     final photos = entries.where((e) => e.packages.contains('Card photos'));
-    expect(photos.length, cardPhotos.values.map((p) => p.asset).toSet().length);
+    expect(
+      photos.length,
+      {
+        ...cardPhotos.values.map((p) => p.asset),
+        ...signLessonPhotoOverrides.values.map((p) => p.asset),
+      }.length,
+    );
   });
 
   for (final sample in [
     ('transport', 'sign/sign:exit'),
-    ('sightseeing', 'sign/sign:opening-hours'),
-    ('restaurant', 'expression/vocab:side-dish'),
-    ('restaurant', 'dialogue/dialogue:restaurant-allergy'),
+    ('sightseeing', 'sign/sign:museum'),
+    ('restaurant', 'sign/sign:restaurant'),
+    ('everyday', 'sign/sign:no-smoking'),
   ]) {
     testWidgets(
       'grid and lesson share the image and correct credit: ${sample.$2}',

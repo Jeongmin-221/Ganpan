@@ -64,9 +64,11 @@ void main() {
       'sightseeing',
       'everyday',
     ]);
-    expect(travelCatalog.vocabulary, hasLength(113));
+    // 113 earlier words plus 41 place words of the sign curriculum.
+    expect(travelCatalog.vocabulary, hasLength(154));
     expect(travelCatalog.signs, hasLength(68));
-    expect(travelDialogues, hasLength(24));
+    // 24 earlier dialogues plus 28 card conversations.
+    expect(travelDialogues, hasLength(52));
     final ids = [
       ...travelCatalog.vocabulary,
       ...travelCatalog.signs,
@@ -80,7 +82,7 @@ void main() {
       );
       expect(
         travelCatalog.wordsFor(c.id).length,
-        inInclusiveRange(12, 18),
+        inInclusiveRange(12, 32),
         reason: c.id,
       );
       for (final sign in travelCatalog.signsFor(c.id)) {

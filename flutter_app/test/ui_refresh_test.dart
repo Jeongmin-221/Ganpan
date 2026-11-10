@@ -104,9 +104,10 @@ void main() {
     (t) async {
       await start(t);
       await tap(t, find.byKey(const ValueKey('reference-tab-3')));
-      final first = find.byKey(const ValueKey('browse-sign:open'));
-      final second = find.byKey(const ValueKey('browse-sign:exit'));
-      final third = find.byKey(const ValueKey('browse-sign:takeaway'));
+      final first = find.byKey(const ValueKey('browse-sign:restaurant'));
+      final second = find.byKey(const ValueKey('browse-sign:snack-shop'));
+      // A sign without a readable photo yet shows its practice art.
+      final third = find.byKey(const ValueKey('browse-sign:self-service'));
       final firstRect = t.getRect(first);
       expect(t.getRect(second).top, firstRect.top);
       expect(t.getRect(third).top, firstRect.top);
@@ -117,7 +118,7 @@ void main() {
       );
       expect(
         photo.card.image,
-        travelCatalog.sign('cafe', 'sign:takeaway')!.image,
+        travelCatalog.sign('restaurant', 'sign:self-service')!.image,
       );
       expect(photo.focusRegion, true);
       await tap(t, third);
@@ -125,7 +126,7 @@ void main() {
         find.byType(ReferenceSignDetail),
       );
       final original = t.widget<SignPhoto>(find.byType(SignPhoto).last);
-      expect(original.card.id, 'sign:takeaway');
+      expect(original.card.id, 'sign:self-service');
       expect(original.focusRegion, false);
       final audio = find.byKey(const ValueKey('sign-detail-audio'));
       await t.scrollUntilVisible(
@@ -136,7 +137,7 @@ void main() {
       await tap(t, audio);
       expect(
         calls.where((call) => call.method == 'speak').last.arguments,
-        '포장',
+        '셀프',
       );
       expect(
         calls.where((call) => call.method == 'setLanguage').last.arguments,

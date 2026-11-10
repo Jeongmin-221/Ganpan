@@ -5,6 +5,8 @@ import '../data/travel_catalog.dart';
 import '../l10n/content_localization.dart';
 import '../l10n/localization.dart';
 import '../learning_store.dart';
+import '../data/sign_curriculum.dart';
+import '../reading/integrated_cards.dart';
 import '../reading/reading_position.dart';
 import '../travel/travel_store.dart';
 import '../voice_service.dart';
@@ -707,25 +709,9 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
   String? categoryId;
   @override
   Widget build(BuildContext context) {
-    final items = [
-      ...(categoryId == null
-          ? travelCatalog.signs
-          : travelCatalog.signsFor(categoryId!)),
-    ];
-    const order = [
-      'sign:open',
-      'sign:exit',
-      'sign:takeaway',
-      'sign:coffee',
-      'sign:gimbap',
-      'sign:pharmacy',
-    ];
-    items.sort((a, b) {
-      int rank(Word w) => order.contains(w.id)
-          ? order.indexOf(w.id)
-          : order.length + travelCatalog.signs.indexOf(w);
-      return rank(a).compareTo(rank(b));
-    });
+    // Only signs that are learning cards: real signs and notices, in the
+    // order the category lessons teach them.
+    final items = travelCatalog.lessonSigns(categoryId);
     final category = categoryId == null
         ? null
         : travelCatalog.category(categoryId!);
@@ -879,6 +865,7 @@ class _ReferenceSignsState extends State<ReferenceSigns> {
                                       onLearn: () {
                                         final id =
                                             categoryId ??
+                                            signLessonFor(w.id)?.category ??
                                             travelMemberships[w.id]!.first;
                                         widget.onLearn(
                                           travelCatalog.category(id)!,
@@ -943,16 +930,39 @@ class ReferenceSignArt extends StatelessWidget {
     this.radius = 22,
   });
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: SignPhoto(
-      card: word,
-      height: height,
-      label: false,
-      compact: height <= 150,
-      fit: BoxFit.contain,
-    ),
-  );
+  Widget build(BuildContext context) {
+    // The lesson photo when the sign's Korean is readable in it, otherwise
+    // the practice illustration of the sign.
+    final photo = signLessonPhoto(word.id);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(radius),
+      child: photo == null
+          ? SignPhoto(
+              card: word,
+              height: height,
+              label: false,
+              compact: height <= 150,
+              fit: BoxFit.contain,
+            )
+          : SizedBox(
+              key: ValueKey('sign-art-photo-${photo.asset}'),
+              height: height,
+              width: double.infinity,
+              child: Image.asset(
+                photo.asset,
+                fit: BoxFit.cover,
+                semanticLabel: word.ko,
+                errorBuilder: (_, _, _) => SignPhoto(
+                  card: word,
+                  height: height,
+                  label: false,
+                  compact: height <= 150,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+    );
+  }
 }
 
 class ReferenceSignDetail extends StatelessWidget {

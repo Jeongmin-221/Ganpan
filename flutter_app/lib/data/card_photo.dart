@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'card_photos.dart';
+import 'sign_curriculum.dart';
 
 /// A card photograph or AI learning image, with explicit provenance.
 /// Photos are resized (and sometimes cropped) copies of the original file.
@@ -38,7 +39,11 @@ CardPhoto? cardPhotoFor(Iterable<String> ids) {
 void registerCardPhotoLicenses() {
   LicenseRegistry.addLicense(() async* {
     for (final photo in {
-      for (final p in cardPhotos.values) p.asset: p,
+      for (final p in [
+        ...cardPhotos.values,
+        ...signLessonPhotoOverrides.values,
+      ])
+        p.asset: p,
     }.values) {
       yield LicenseEntryWithLineBreaks(
         ['Card photos'],

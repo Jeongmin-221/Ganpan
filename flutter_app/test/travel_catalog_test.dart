@@ -11,7 +11,8 @@ void main() {
     () {
       final categoryIds = travelCatalog.categories.map((c) => c.id).toSet();
       expect(categoryIds.length, travelCategories.length);
-      expect(travelCatalog.vocabulary, hasLength(113));
+      // 113 earlier words plus 41 place words of the sign curriculum.
+    expect(travelCatalog.vocabulary, hasLength(154));
       expect(travelCatalog.signs, hasLength(68));
       for (final item in [...travelBasics, ...signCards]) {
         final memberships = travelMemberships[item.id]!;

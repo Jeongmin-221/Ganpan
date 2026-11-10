@@ -1,5 +1,6 @@
 import '../content.dart';
 import '../travel/travel_store.dart';
+import 'sign_curriculum.dart';
 import 'signs.dart';
 import 'expanded_content.dart';
 import 'expanded_dialogues.dart';
@@ -181,12 +182,16 @@ class TravelCatalog {
   final List<Word> vocabulary, signs;
   final Map<String, List<String>> memberships;
   final List<TravelDialogue> dialogues;
+
+  /// The sign-centred learning cards (sign → words → conversation).
+  final List<SignLesson> curriculum;
   const TravelCatalog({
     this.categories = travelCategories,
     required this.vocabulary,
     this.signs = signCards,
     this.memberships = legacyTravelMemberships,
     this.dialogues = legacyTravelDialogues,
+    this.curriculum = signCurriculum,
   });
   TravelCategory? category(String id) =>
       categories.where((c) => c.id == id).firstOrNull;
@@ -209,6 +214,21 @@ class TravelCatalog {
     return wordsFor(id)
         .where((w) => w.example.trim().isNotEmpty && seen.add(w.example.trim()))
         .toList();
+  }
+
+  TravelDialogue? dialogue(String id) =>
+      dialogues.where((d) => d.id == id).firstOrNull;
+  List<SignLesson> lessonsFor(String category) =>
+      curriculum.where((l) => l.category == category).toList();
+
+  /// Sign IDs that are learning cards in [category] (all categories if null).
+  List<Word> lessonSigns([String? category]) {
+    final seen = <String>{};
+    return [
+      for (final l in curriculum)
+        if ((category == null || l.category == category) && seen.add(l.signId))
+          ?sign(l.category, l.signId),
+    ];
   }
 
   List<TravelDialogue> dialoguesFor(String id) => category(id) == null

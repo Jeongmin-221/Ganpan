@@ -223,7 +223,7 @@ void main() {
             true,
           );
           expect(
-            find.byKey(const ValueKey('browse-sign:coffee')),
+            find.byKey(const ValueKey('browse-sign:cafe')),
             findsOneWidget,
           );
         }
@@ -295,10 +295,10 @@ void main() {
       expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       await back(t);
       await tab(t, 3);
-      await tap(t, find.byKey(const ValueKey('browse-sign:takeaway')));
+      await tap(t, find.byKey(const ValueKey('browse-sign:cafe')));
       expect(find.byKey(const ValueKey('world-cafe')), findsOneWidget);
       final original = t.widget<SignPhoto>(find.byType(SignPhoto).last);
-      expect(original.card.id, 'sign:takeaway');
+      expect(original.card.id, 'sign:cafe');
       expect(original.focusRegion, false);
       // Older practice routes share the existing app bar rather than RPage.
       final detailContext = t.element(find.byType(ReferenceSignDetail));

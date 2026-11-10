@@ -355,12 +355,12 @@ void main() {
           onLearn: (_, {resume, signId}) {},
         ),
       );
-      expect(find.text('68 signs'), findsOneWidget);
+      expect(find.text('38 signs'), findsOneWidget);
       final stay = find.byKey(const ValueKey('sign-filter-stay'));
       await reveal(t, stay);
       await t.tap(stay);
       await t.pumpAndSettle();
-      expect(find.text('10 signs'), findsOneWidget);
+      expect(find.text('3 signs'), findsOneWidget);
       expect(t.takeException(), isNull);
     },
   );

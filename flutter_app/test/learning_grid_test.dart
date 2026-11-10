@@ -69,15 +69,13 @@ void main() {
             expect(parts.contains('sign'), card.sign != null);
             expect(parts.contains('dialogue'), card.dialogue != null);
             expect(parts.contains('expressions'), lesson.sentences.isNotEmpty);
-            expect(lesson.words.length, lessThanOrEqualTo(3), reason: card.id);
+            expect(lesson.words.length, lessThanOrEqualTo(4), reason: card.id);
             expect(lesson.sentences.length, lessThanOrEqualTo(2));
             final core = lesson.core;
             if (core == null) continue;
-            final excluded = lessonExcluded[core.id] ?? const <String>{};
-            // Related words never repeat the main expression or a weak link.
+            // Related words never repeat the main expression.
             for (final w in lesson.words) {
               expect(plain(w.ko), isNot(plain(core.ko)), reason: card.id);
-              expect(excluded, isNot(contains(w.id)), reason: card.id);
               expect(card.words, contains(w), reason: card.id);
             }
             final examples = lesson.sentences.map((w) => plain(w.example));
@@ -119,19 +117,14 @@ void main() {
       }
     });
 
-    test('grid pictures only use the card\'s own sign or matching art', () {
+    test("grid pictures only use each card's own sign", () {
       for (final category in travelCategories) {
         for (final card in integratedCards(travelCatalog, category.id)) {
           final image = cardImage(travelCatalog, card);
-          if (card.sign != null) expect(image, card.sign);
-          if (image != null) expect(image.image, isNotNull);
-          if (card.sign == null) {
-            expect(image != null, cardImageSigns.containsKey(card.id));
-          }
+          expect(card.sign, isNotNull);
+          expect(image, card.sign);
+          expect(image!.image, isNotNull);
         }
-      }
-      for (final id in cardImageSigns.values) {
-        expect(travelCatalog.signs.any((s) => s.id == id), isTrue, reason: id);
       }
     });
 
@@ -180,7 +173,7 @@ void main() {
         SharedPreferences.setMockInitialValues({
           CategoryLearningStore.key:
               '{"version":1,"lastCategory":"cafe","categories":{"cafe":'
-              '{"completed":["sign/sign:coffee"],"earned":[],'
+              '{"completed":["sign/sign:cafe"],"earned":[],'
               '"position":null,"offset":0}}}',
         });
         final study = CategoryLearningStore(
@@ -189,7 +182,7 @@ void main() {
         addTearDown(study.dispose);
         expect(study.saveFailed, isFalse);
         final cards = study.cards('cafe');
-        final coffee = cards.firstWhere((c) => c.id == 'sign/sign:coffee');
+        final coffee = cards.firstWhere((c) => c.id == 'sign/sign:cafe');
         expect(study.partsDone('cafe', coffee), cardParts(coffee).toSet());
         for (final card in cards.where((c) => c != coffee)) {
           expect(study.partsDone('cafe', card), isEmpty);
@@ -234,7 +227,7 @@ void main() {
                   context,
                   MaterialPageRoute<void>(
                     builder: (_) => ReferenceLessonGrid(
-                      category: travelCatalog.category('cafe')!,
+                      category: travelCatalog.category('transport')!,
                       store: store,
                       reading: reading,
                       voice: _Voice(),
@@ -267,9 +260,9 @@ void main() {
       for (var i = 0; i < 6; i++) {
         expect(t.getRect(key('grid-card-$i')).height, a.height);
       }
-      expect(t.getRect(key('grid-card-8')).bottom, lessThan(844));
+      expect(t.getRect(key('grid-card-6')).bottom, lessThan(844));
       expect(
-        find.text('0 / ${study.cards('cafe').length} cards completed'),
+        find.text('0 / ${study.cards('transport').length} cards completed'),
         findsOneWidget,
       );
       expect(key('grid-cards-left'), findsOneWidget);
@@ -287,10 +280,10 @@ void main() {
       'a card is one mini lesson: steps change in place, one save per step',
       (t) async {
         final (study, _) = await gridFixture(t);
-        final cards = study.cards('cafe');
-        final card = cards.first; // 커피: sign, words, sentences
+        final cards = study.cards('transport');
+        final card = cards.first; // 출구: sign, words, conversation
         final parts = cardParts(card);
-        expect(parts, ['sign', 'words', 'expressions']);
+        expect(parts, ['sign', 'words', 'dialogue']);
         await t.tap(grid(0));
         await t.pumpAndSettle();
         final route = ModalRoute.of(t.element(key('lesson-card-${card.id}')));
@@ -304,8 +297,8 @@ void main() {
 
         await next(t);
         expect(key('lesson-step-words'), findsOneWidget);
-        expect(key('integrated-word-vocab:milk'), findsOneWidget);
-        expect(study.partsDone('cafe', card), {'sign'});
+        expect(key('integrated-word-vocab:station'), findsOneWidget);
+        expect(study.partsDone('transport', card), {'sign'});
         // Same route: steps are not pushed as pages.
         expect(
           ModalRoute.of(t.element(key('lesson-card-${card.id}'))),
@@ -315,14 +308,14 @@ void main() {
         await t.pumpAndSettle();
         expect(key('lesson-step-sign'), findsOneWidget);
         await next(t); // already saved: no second save
-        expect(study.partsDone('cafe', card), {'sign'});
+        expect(study.partsDone('transport', card), {'sign'});
         await next(t);
-        expect(key('lesson-step-expressions'), findsOneWidget);
-        expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
-        expect(study.completed('cafe'), isEmpty);
+        expect(key('lesson-step-dialogue'), findsOneWidget);
+        expect(find.text('시청역 2번 출구가 어디예요?'), findsOneWidget);
+        expect(study.completed('transport'), isEmpty);
         await next(t);
         expect(key('lesson-complete'), findsOneWidget);
-        expect(study.completed('cafe'), {card.id});
+        expect(study.completed('transport'), {card.id});
         expect(study.todayCount, 1);
         await t.tap(key('lesson-finish'));
         await t.pumpAndSettle();
@@ -347,7 +340,7 @@ void main() {
       'leaving mid-lesson keeps the saved step; app and system Back agree',
       (t) async {
         final (study, _) = await gridFixture(t);
-        final card = study.cards('cafe').first;
+        final card = study.cards('transport').first;
         await t.tap(grid(0));
         await t.pumpAndSettle();
         await next(t);
@@ -368,7 +361,7 @@ void main() {
         // A fresh store (app restart) restores the same step.
         final restarted = CategoryLearningStore(study.prefs);
         addTearDown(restarted.dispose);
-        expect(restarted.partsDone('cafe', card), {'sign'});
+        expect(restarted.partsDone('transport', card), {'sign'});
       },
     );
 
@@ -376,7 +369,7 @@ void main() {
       t,
     ) async {
       final (study, _) = await gridFixture(t);
-      final card = study.cards('cafe').first;
+      final card = study.cards('transport').first;
       await t.tap(grid(0));
       await t.pump(const Duration(milliseconds: 60));
       final nextStep = key('lesson-step-next');
@@ -384,13 +377,13 @@ void main() {
         await t.tap(nextStep, warnIfMissed: false);
       }
       await t.pumpAndSettle();
-      expect(study.partsDone('cafe', card), isEmpty);
+      expect(study.partsDone('transport', card), isEmpty);
     });
 
     testWidgets('100% opens the category test from the grid', (t) async {
       final (study, _) = await gridFixture(t);
-      for (final card in study.cards('cafe')) {
-        await study.complete('cafe', card.id);
+      for (final card in study.cards('transport')) {
+        await study.complete('transport', card.id);
       }
       await t.pumpAndSettle();
       expect(find.text('Learning progress 100%'), findsOneWidget);
@@ -407,8 +400,8 @@ void main() {
       await t.tap(key('grid-category-test'));
       await t.pumpAndSettle();
       expect(find.byType(ReferenceCategoryTest), findsOneWidget);
-      expect(study.session('cafe'), isNotNull);
-      expect(study.earned('cafe'), isEmpty);
+      expect(study.session('transport'), isNotNull);
+      expect(study.earned('transport'), isEmpty);
     });
   });
 

@@ -321,7 +321,7 @@ void main() {
     await root(t);
     await tab(t, 3);
     await tap(t, find.byKey(const ValueKey('sign-filter-cafe')));
-    await tap(t, find.byKey(const ValueKey('browse-sign:coffee')));
+    await tap(t, find.byKey(const ValueKey('browse-sign:cafe')));
     await tap(t, find.byKey(const ValueKey('sign-detail-audio')));
     await revealCurrent(t, find.textContaining('Korean voice is unavailable'));
     expect(find.textContaining('Korean voice is unavailable'), findsOneWidget);

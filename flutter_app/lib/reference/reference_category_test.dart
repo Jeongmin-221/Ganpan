@@ -8,7 +8,6 @@ import '../reading/integrated_cards.dart';
 import '../reading/lesson_collection.dart';
 import '../reading/reading_position.dart';
 import '../voice_service.dart';
-import '../widgets/sign_photo.dart';
 import 'reference_collection.dart';
 import 'reference_widgets.dart';
 
@@ -37,6 +36,29 @@ class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
     duration: const Duration(milliseconds: 420),
   );
   String get id => widget.category.id;
+
+  /// The learned card's photo, only when the answer can be read in it.
+  /// Without one the question shows the Korean text alone.
+  Widget? questionPhoto(IntegratedQuestion q) {
+    final card = widget.study
+        .cards(id)
+        .where((c) => c.id == q.cardId)
+        .firstOrNull;
+    final photo = card == null ? null : testPhoto(card);
+    if (photo == null) return null;
+    return SizedBox(
+      key: ValueKey('test-photo-${photo.asset}'),
+      height: 170,
+      width: double.infinity,
+      child: Image.asset(
+        photo.asset,
+        fit: BoxFit.cover,
+        excludeFromSemantics: true,
+        errorBuilder: (_, _, _) => const SizedBox.shrink(),
+      ),
+    );
+  }
+
   String label(IntegratedQuestion q, LessonCard c) =>
       q.kind == IntegratedQuestionKind.expressionForSituation
       ? c.word!.example
@@ -413,8 +435,7 @@ class _ReferenceCategoryTestState extends State<ReferenceCategoryTest>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (q.kind == IntegratedQuestionKind.sign)
-            SignPhoto(card: q.target.word!, height: 170, fit: BoxFit.contain),
+          if (q.kind == IntegratedQuestionKind.sign) ?questionPhoto(q),
           Padding(
             padding: const EdgeInsets.all(18),
             child: Column(

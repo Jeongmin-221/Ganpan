@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:ganpan/data/sign_curriculum.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/content_catalog.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
@@ -24,6 +25,9 @@ TravelCatalog smallIntegratedCatalog({int count = 3}) {
       for (final s in signs) s.id: ['cafe'],
     },
     dialogues: const [],
+    curriculum: [
+      for (final s in signs) SignLesson('cafe', s.id, SignKind.place, [], ''),
+    ],
   );
 }
 
@@ -73,36 +77,22 @@ void main() {
     }
   }
 
-  test('all category signs, words, expressions and dialogues are reachable via original references', () {
+  test('every card is a curriculum sign with its own words and conversation, by original references', () {
     for (final category in travelCategories) {
       final cards = integratedCards(travelCatalog, category.id);
+      final lessons = travelCatalog.lessonsFor(category.id);
       expect(cards.map((c) => c.id).toSet().length, cards.length);
+      expect(cards.map((c) => c.sign!.id), lessons.map((l) => l.signId));
       expect(
-        cards.where((c) => c.sign != null).map((c) => c.sign!.id).toSet(),
-        travelCatalog.signsFor(category.id).map((w) => w.id).toSet(),
-      );
-      expect(
-        cards.expand((c) => c.words).map((w) => w.id).toSet(),
-        travelCatalog.wordsFor(category.id).map((w) => w.id).toSet(),
-      );
-      final phrases = cards
-          .expand((c) => c.expressions)
-          .map((w) => w.example)
-          .toSet();
-      expect(
-        phrases,
-        containsAll(
-          travelCatalog.sentencesFor(category.id).map((w) => w.example),
-        ),
-      );
-      expect(
-        cards
-            .where((c) => c.dialogue != null)
-            .map((c) => c.dialogue!.id)
-            .toSet(),
-        travelCatalog.dialoguesFor(category.id).map((d) => d.id).toSet(),
+        cards.map((c) => c.dialogue!.id),
+        lessons.map((l) => l.dialogueId),
       );
       for (final card in cards) {
+        expect(
+          identical(card.sign, travelCatalog.sign(category.id, card.sign!.id)),
+          true,
+        );
+        expect(card.expressions, isEmpty);
         for (final w in card.words) {
           expect(identical(w, travelCatalog.word(w.id)), true);
           expect(travelCatalog.contains(category.id, w.id), true);

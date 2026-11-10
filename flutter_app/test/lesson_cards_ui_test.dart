@@ -183,25 +183,27 @@ void main() {
   }
 
   testWidgets(
-    'one card is a short mini lesson: sign, then related words, then sentences, with TTS',
+    'one card is a short mini lesson: sign, then related words, then a conversation, with TTS',
     (t) async {
       await fixture(t, small: false);
       await tap(t, key('grid-card-0'));
       expect(key('lesson-step-sign'), findsOneWidget);
-      expect(key('integrated-word-vocab:milk'), findsNothing);
+      expect(key('integrated-word-vocab:iced'), findsNothing);
       await tap(t, key('integrated-slow'));
-      expect(voice.spoken.last, '커피');
+      expect(voice.spoken.last, '카페');
       expect(voice.rates.last, .315);
       expect(voice.rate, store.settings['speed']);
-      expect(reading.integrated.state('cafe').position, 'sign/sign:coffee');
+      expect(reading.integrated.state('cafe').position, 'sign/sign:cafe');
       await tap(t, key('lesson-step-next'));
-      expect(key('integrated-word-vocab:milk'), findsOneWidget);
-      expect(key('integrated-word-vocab:sugar'), findsOneWidget);
-      expect(find.text('커피 한 잔 주세요.'), findsNothing);
+      expect(key('integrated-word-vocab:iced'), findsOneWidget);
+      expect(key('integrated-word-vocab:decaf'), findsOneWidget);
+      const order = '디카페인 아이스 아메리카노 한 잔 주세요.';
+      expect(find.text(order), findsNothing);
       await tap(t, key('lesson-step-next'));
-      expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
-      await tap(t, key('expression-audio-sign:coffee'));
-      expect(voice.spoken.last, '커피 한 잔 주세요.');
+      expect(key('lesson-step-dialogue'), findsOneWidget);
+      expect(find.text(order), findsOneWidget);
+      await tap(t, key('dialogue-line-dialogue:card-cafe:line-1'));
+      expect(voice.spoken.last, order);
       // Viewing steps never completes the card on its own.
       expect(reading.integrated.completed('cafe'), isEmpty);
       voice.failPlayback();
@@ -397,7 +399,7 @@ void main() {
       expect(key('learn-category-cafe'), findsOneWidget);
       expect(find.byType(ReferenceLesson), findsNothing);
       await tap(t, key('reference-tab-3'));
-      await tapVisible(t, key('browse-sign:takeaway'));
+      await tapVisible(t, key('browse-sign:pickup'));
       await tap(t, key('learn-this-sign'));
       final category = t
           .widget<ReferenceLesson>(find.byType(ReferenceLesson))

@@ -261,7 +261,8 @@ class CardLessonStep extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (CardPicture.available(catalog, card)) ...[
+        // A sign card already showed its picture in the first step.
+        if (card.sign == null && CardPicture.available(catalog, card)) ...[
           ClipRRect(
             borderRadius: BorderRadius.circular(18),
             child: CardPicture(card: card, catalog: catalog, height: 150),
@@ -407,8 +408,8 @@ class _Pill extends StatelessWidget {
   );
 }
 
-/// A card's picture: a real photo when one has been collected, otherwise the
-/// existing sign art, which keeps its "AI example" / illustration label.
+/// A card's picture: a photo in which the sign's Korean is readable,
+/// otherwise the labelled practice illustration of the sign.
 class CardPicture extends StatelessWidget {
   final IntegratedCard card;
   final TravelCatalog catalog;

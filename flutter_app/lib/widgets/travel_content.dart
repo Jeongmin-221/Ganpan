@@ -68,7 +68,7 @@ class TravelCategoryList extends StatelessWidget {
                 'tCategoryCounts',
                 args: [
                   '${catalog.wordsFor(category.id).length}',
-                  '${catalog.signsFor(category.id).length}',
+                  '${catalog.lessonsFor(category.id).length}',
                 ],
               ),
             ),

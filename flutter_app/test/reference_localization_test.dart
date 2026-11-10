@@ -288,7 +288,7 @@ void main() {
       );
       await revealCurrent(t, find.byKey(const ValueKey('sign-filter-stay')));
       await tap(t, find.byKey(const ValueKey('sign-filter-stay')));
-      expect(find.text('간판 10개'), findsOneWidget);
+      expect(find.text('간판 3개'), findsOneWidget);
       expect(find.byKey(const ValueKey('browse-sign:hotel')), findsOneWidget);
       await mount(
         t,
