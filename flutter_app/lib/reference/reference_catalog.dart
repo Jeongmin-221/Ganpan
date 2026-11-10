@@ -15,6 +15,7 @@ import '../widgets/sign_photo.dart';
 import 'reference_widgets.dart';
 import 'reference_saved.dart';
 import 'reference_collection.dart';
+import 'reference_integrated_card.dart';
 
 class ReferenceLearn extends StatefulWidget {
   final int initialCategory;
@@ -931,35 +932,17 @@ class ReferenceSignArt extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
-    // The lesson photo when the sign's Korean is readable in it, otherwise
-    // the practice illustration of the sign.
-    final photo = signLessonPhoto(word.id);
+    final card = integratedSignCard(travelCatalog, word.id);
     return ClipRRect(
       borderRadius: BorderRadius.circular(radius),
-      child: photo == null
-          ? SignPhoto(
-              card: word,
+      child: card == null
+          ? SignPhoto(card: word, height: height, compact: true, label: false)
+          : CardPicture(
+              key: ValueKey('sign-art-photo-${cardPhoto(card)?.asset}'),
+              card: card,
+              catalog: travelCatalog,
               height: height,
-              label: false,
-              compact: height <= 150,
-              fit: BoxFit.contain,
-            )
-          : SizedBox(
-              key: ValueKey('sign-art-photo-${photo.asset}'),
-              height: height,
-              width: double.infinity,
-              child: Image.asset(
-                photo.asset,
-                fit: BoxFit.cover,
-                semanticLabel: word.ko,
-                errorBuilder: (_, _, _) => SignPhoto(
-                  card: word,
-                  height: height,
-                  label: false,
-                  compact: height <= 150,
-                  fit: BoxFit.contain,
-                ),
-              ),
+              compact: true,
             ),
     );
   }
@@ -1012,93 +995,96 @@ class ReferenceSignDetail extends StatelessWidget {
     return result;
   }
 
+  /// A read-only view of the current curriculum, not the legacy sign examples.
+  IntegratedCard? get card => integratedSignCard(travelCatalog, word.id);
+
   @override
   Widget build(BuildContext context) {
-    final categories = travelMemberships[word.id]!
-        .map((id) => travelCatalog.category(id)!)
-        .toList();
-    return RPage(
-      title: 'Sign',
-      footer: rFooter(
-        Row(
-          children: [
-            StatefulBuilder(
-              builder: (context, setSaved) {
-                var saved = savedAlready();
-                return rIconButton(
-                  saved ? 'check' : 'bookmark',
-                  () async {
-                    final result = await save(context);
-                    if (result != PhraseSave.failed && context.mounted) {
-                      setSaved(() => saved = true);
-                    }
-                  },
-                  key: const ValueKey('sign-detail-save'),
-                  label: saved ? 'Already saved.' : 'Save sign',
-                  size: 52,
-                  radius: 14,
-                  color: saved ? R.tealSoft : Colors.white,
-                  foreground: saved ? R.teal : R.ink,
-                  border: R.outline,
-                );
-              },
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: RButton(
-                key: const ValueKey('learn-this-sign'),
-                onTap: onLearn,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      child: Rt(
-                        uiKey(
-                          context,
-                          'rLearnWithCategory',
-                          args: [rLabel(context, R.icon(categories.first))],
+    final current = card;
+    final lesson = current == null ? null : cardLesson(current);
+    final roman = store.settings['roman'] == true;
+    final contextText = wordContext(context, word).trim();
+    final note = contentText(context, word.id, 'note', word.note).trim();
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) voice.stop();
+      },
+      child: RPage(
+        title: word.ko,
+        footer: rFooter(
+          Row(
+            children: [
+              StatefulBuilder(
+                builder: (context, setSaved) {
+                  var saved = savedAlready();
+                  return rIconButton(
+                    saved ? 'check' : 'bookmark',
+                    () async {
+                      final result = await save(context);
+                      if (result != PhraseSave.failed && context.mounted) {
+                        setSaved(() => saved = true);
+                      }
+                    },
+                    key: const ValueKey('sign-detail-save'),
+                    label: saved ? 'Already saved.' : 'Save sign',
+                    size: 52,
+                    radius: 14,
+                    color: saved ? R.tealSoft : Colors.white,
+                    foreground: saved ? R.teal : R.ink,
+                    border: R.outline,
+                  );
+                },
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: RButton(
+                  key: const ValueKey('learn-this-sign'),
+                  onTap: current == null
+                      ? null
+                      : () async {
+                          await voice.stop();
+                          if (context.mounted) onLearn();
+                        },
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Flexible(
+                        child: Rt(
+                          uiKey(context, 'uStartLearning'),
+                          raw: true,
+                          size: 15,
+                          color: Colors.white,
+                          align: TextAlign.center,
                         ),
-                        raw: true,
-                        size: 15,
-                        weight: FontWeight.w800,
-                        color: Colors.white,
-                        align: TextAlign.center,
                       ),
-                    ),
-                    const SizedBox(width: 8),
-                    const Ri('arrow', size: 20, color: Colors.white),
-                  ],
+                      const SizedBox(width: 8),
+                      const Ri('arrow', size: 20, color: Colors.white),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
-      ),
-      child: ListView(
-        primary: false,
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(22),
-            child: SignPhoto(
-              card: word,
-              height: 280,
-              label: false,
-              focusRegion: false,
-            ),
-          ),
-          const SizedBox(height: 6),
-          Rt(
-            word.image?.endsWith('.svg') == true
-                ? uiKey(context, 'sOriginalArt')
-                : uiKey(context, 'rSignPhotoCaption'),
-            raw: true,
-            size: 11,
-            weight: FontWeight.w600,
-            color: R.muted,
-          ),
-          ...[
-            const SizedBox(height: 14),
+        child: ListView(
+          key: const ValueKey('sign-detail-content'),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+          children: [
+            if (current != null)
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: AspectRatio(
+                  aspectRatio: 4 / 3,
+                  child: LayoutBuilder(
+                    builder: (context, bounds) => CardPicture(
+                      card: current,
+                      catalog: travelCatalog,
+                      height: bounds.maxHeight,
+                    ),
+                  ),
+                ),
+              ),
+            const SizedBox(height: 16),
             RSurface(
               radius: 20,
               padding: const EdgeInsets.all(18),
@@ -1111,19 +1097,13 @@ class ReferenceSignDetail extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Rt(
-                              word.ko,
-                              raw: true,
-                              size: 32,
-                              weight: FontWeight.w800,
-                            ),
-                            if (store.settings['roman'] == true)
+                            Rt(word.ko, raw: true, size: 30),
+                            if (roman)
                               Rt(
                                 word.roman,
                                 raw: true,
-                                size: 15,
-                                weight: FontWeight.w600,
-                                color: R.blue,
+                                size: 14,
+                                color: R.teal,
                               ),
                           ],
                         ),
@@ -1132,101 +1112,159 @@ class ReferenceSignDetail extends StatelessWidget {
                         'audio',
                         () => voice.say(word.ko),
                         key: const ValueKey('sign-detail-audio'),
-                        label: 'Listen',
-                        size: 56,
-                        color: R.blue,
-                        foreground: Colors.white,
+                        label: uiKey(context, 'rWordListen', args: [word.ko]),
+                        color: R.tealSoft,
+                        foreground: R.teal,
                       ),
                     ],
                   ),
-                  const SizedBox(height: 10),
-                  Rt(
-                    wordMeaning(context, word),
-                    raw: true,
-                    size: 20,
-                    weight: FontWeight.w800,
-                  ),
+                  const SizedBox(height: 6),
+                  Rt(wordMeaning(context, word), raw: true, size: 19),
+                  if (contextText.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Rt(contextText, raw: true, size: 13, color: R.muted),
+                  ],
+                  if (note.isNotEmpty && note != contextText) ...[
+                    const SizedBox(height: 8),
+                    Rt(note, raw: true, size: 14, weight: FontWeight.w400),
+                  ],
+                  if (lesson != null) ...[
+                    const SizedBox(height: 24),
+                    Rt(uiKey(context, 'uStepWords'), raw: true, size: 17),
+                    const SizedBox(height: 8),
+                    for (final related in lesson.words)
+                      Padding(
+                        key: ValueKey('sign-detail-word-${related.id}'),
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Rt(related.ko, raw: true, size: 21),
+                                  if (roman)
+                                    Rt(
+                                      related.roman,
+                                      raw: true,
+                                      size: 12,
+                                      color: R.teal,
+                                    ),
+                                  Rt(
+                                    wordMeaning(context, related),
+                                    raw: true,
+                                    size: 14,
+                                    weight: FontWeight.w500,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            rIconButton(
+                              'audio',
+                              () => voice.say(related.ko),
+                              key: ValueKey(
+                                'sign-detail-word-audio-${related.id}',
+                              ),
+                              label: uiKey(
+                                context,
+                                'rWordListen',
+                                args: [related.ko],
+                              ),
+                              foreground: R.teal,
+                              color: Colors.transparent,
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (lesson.dialogue case final dialogue?) ...[
+                      const SizedBox(height: 24),
+                      Rt(
+                        uiKey(context, 'sPhaseConversation'),
+                        raw: true,
+                        size: 17,
+                      ),
+                      const SizedBox(height: 4),
+                      Rt(
+                        contentText(
+                          context,
+                          dialogue.id,
+                          'title',
+                          dialogue.title,
+                        ),
+                        raw: true,
+                        size: 14,
+                        color: R.muted,
+                      ),
+                      const SizedBox(height: 8),
+                      for (final line in dialogue.lines)
+                        Padding(
+                          key: ValueKey('sign-detail-line-${line.id}'),
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Rt(line.speaker, size: 12, color: R.teal),
+                                    Rt(
+                                      travelCatalog.lineText(line),
+                                      raw: true,
+                                      size: 18,
+                                    ),
+                                    if (dialogueMeaning(
+                                          context,
+                                          line,
+                                          travelCatalog,
+                                        ).trim() !=
+                                        travelCatalog.lineText(line).trim())
+                                      Rt(
+                                        dialogueMeaning(
+                                          context,
+                                          line,
+                                          travelCatalog,
+                                        ),
+                                        raw: true,
+                                        size: 14,
+                                        color: R.muted,
+                                        weight: FontWeight.w500,
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              rIconButton(
+                                'audio',
+                                () => voice.say(travelCatalog.lineText(line)),
+                                key: ValueKey(
+                                  'sign-detail-line-audio-${line.id}',
+                                ),
+                                label: 'Play phrase',
+                                color: Colors.transparent,
+                                foreground: R.teal,
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                  ],
                   ListenableBuilder(
                     listenable: voice,
                     builder: (context, _) => voice.hasError
                         ? Padding(
                             padding: const EdgeInsets.only(top: 8),
-                            child: Rt(voice.status, size: 13, color: R.red),
+                            child: Semantics(
+                              liveRegion: true,
+                              child: Rt(voice.status, size: 13, color: R.red),
+                            ),
                           )
                         : const SizedBox.shrink(),
-                  ),
-                  const SizedBox(height: 10),
-                  Rt(
-                    contentText(context, word.id, 'note', word.note),
-                    raw: true,
-                    size: 15,
-                    weight: FontWeight.w400,
-                    color: const Color(0xff3a4a5e),
-                    height: 1.55,
-                  ),
-                  const SizedBox(height: 14),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      for (final c in categories)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          decoration: BoxDecoration(
-                            color: R.tints[R.index(c)],
-                            borderRadius: BorderRadius.circular(999),
-                          ),
-                          child: Rt(
-                            c.id == 'cafe' ? 'Café' : c.name,
-                            size: 12,
-                            color: R.accents[R.index(c)],
-                          ),
-                        ),
-                    ],
                   ),
                 ],
               ),
             ),
-            if (word.example.isNotEmpty || word.id == 'sign:open') ...[
-              const SizedBox(height: 14),
-              RSurface(
-                radius: 20,
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Rt(
-                      word.id == 'sign:open' ? 'OPPOSITE SIGN' : 'EXAMPLE',
-                      size: 12,
-                      weight: FontWeight.w800,
-                      color: R.muted,
-                      spacing: 1,
-                    ),
-                    const SizedBox(height: 6),
-                    Rt(
-                      word.id == 'sign:open' ? '영업 종료' : word.example,
-                      raw: true,
-                      size: 18,
-                      weight: FontWeight.w800,
-                    ),
-                    const SizedBox(height: 6),
-                    Rt(
-                      word.id == 'sign:open'
-                          ? 'Closed'
-                          : exampleMeaning(context, word),
-                      size: 14,
-                      weight: FontWeight.w400,
-                      color: R.muted,
-                    ),
-                  ],
-                ),
-              ),
-            ],
           ],
-        ],
+        ),
       ),
     );
   }

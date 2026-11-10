@@ -13,6 +13,7 @@ import 'package:ganpan/data/card_photos.dart';
 import 'package:ganpan/data/sign_curriculum.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/generated/app_localizations.dart';
+import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/reading/integrated_cards.dart';
 import 'package:ganpan/reading/reading_position.dart';
@@ -251,7 +252,14 @@ void main() {
         await t.tap(tile);
         await t.pumpAndSettle();
         expect(photo, findsOneWidget);
-        expect(find.text(picture.credit), findsOneWidget);
+        expect(
+          find.text(
+            picture.aiGenerated
+                ? uiKey(t.element(photo), 'rSignPhotoCaption')
+                : picture.credit,
+          ),
+          findsOneWidget,
+        );
         expect(t.takeException(), isNull);
       },
     );

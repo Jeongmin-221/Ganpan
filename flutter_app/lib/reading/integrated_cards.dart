@@ -194,6 +194,19 @@ List<IntegratedCard> integratedCards(TravelCatalog catalog, String category) =>
           ),
     ]);
 
+/// Browsing a sign resolves the very same curriculum card as its lesson.
+/// A retired sign is deliberately not substituted with another card.
+IntegratedCard? integratedSignCard(TravelCatalog catalog, String signId) {
+  final lesson = catalog.curriculum
+      .where((lesson) => lesson.signId == signId)
+      .firstOrNull;
+  if (lesson == null) return null;
+  return integratedCards(
+    catalog,
+    lesson.category,
+  ).where((card) => card.id == lesson.cardId).firstOrNull;
+}
+
 enum IntegratedQuestionKind {
   sign,
   word,

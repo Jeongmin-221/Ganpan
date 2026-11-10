@@ -492,7 +492,9 @@ class CardPicture extends StatelessWidget {
                       vertical: 3,
                     ),
                     child: Text(
-                      photo.credit,
+                      photo.aiGenerated
+                          ? uiKey(context, 'rSignPhotoCaption')
+                          : photo.credit,
                       key: const ValueKey('card-photo-credit'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
