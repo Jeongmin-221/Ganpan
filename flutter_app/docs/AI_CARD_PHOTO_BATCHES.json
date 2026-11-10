@@ -714,6 +714,176 @@
    "cards": [
     "cafe/expression/vocab:ice"
    ]
+  },
+  "expression/vocab:hot": {
+   "manifestKey": "expression/vocab:hot",
+   "batch": "05",
+   "date": "2026-11-10",
+   "scene": "Very hot freshly poured coffee steaming in ceramic cup on a Korean cafe table, hand pausing beside handle. A traveler's real phone beside cup displays the exact dictionary word, no invented warning wording.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Very hot freshly poured coffee steaming in ceramic cup on a Korean cafe table, hand pausing beside handle. A traveler's real phone beside cup displays the exact dictionary word, no invented warning wording. Core Korean text VERBATIM: \"뜨겁다\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-vocab-hot.jpg",
+   "exactKoreanText": "뜨겁다",
+   "original": "output/imagegen/traversation/originals/expression-vocab-hot.png",
+   "originalSha256": "07f8fc9572d4420b6e1bd120c16a00cbb5b02ee276b139513f48be0e9e6d59b3",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "a51e4bdd2a12b535107a4432c20822900ef1bcd5e6e1ace885eaed5cbefddba3",
+   "bytes": 114387,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/expression/vocab:hot"
+   ]
+  },
+  "dialogue/dialogue:cafe-iced-latte": {
+   "manifestKey": "dialogue/dialogue:cafe-iced-latte",
+   "batch": "05",
+   "date": "2026-11-10",
+   "scene": "Traveler at Korean cafe order counter indicating an actual iced latte in a clear cup with believable milk and ice. Foreground real phone translation screen displays the exact request, cashier slightly defocused.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler at Korean cafe order counter indicating an actual iced latte in a clear cup with believable milk and ice. Foreground real phone translation screen displays the exact request, cashier slightly defocused. Core Korean text VERBATIM: \"아이스 라테 한 잔 주세요.\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-cafe-iced-latte.jpg",
+   "exactKoreanText": "아이스 라테 한 잔 주세요.",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-cafe-iced-latte.png",
+   "originalSha256": "c53a05d8452f5aa279c9559d5fe871e96421aa01aa94e82e344f5b018b61c6a3",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "8893e569dfeabb3f27871b21fd25d0ad682c18b49c94e103b974d519ffeaaf1f",
+   "bytes": 121086,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/dialogue/dialogue:cafe-iced-latte"
+   ]
+  },
+  "dialogue/dialogue:cafe-milk": {
+   "manifestKey": "dialogue/dialogue:cafe-milk",
+   "batch": "05",
+   "date": "2026-11-10",
+   "scene": "At a Korean cafe table, server bringing a little milk pitcher beside a black coffee, sugar packets separate. Foreground traveler phone displays the exact polite request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: At a Korean cafe table, server bringing a little milk pitcher beside a black coffee, sugar packets separate. Foreground traveler phone displays the exact polite request. Core Korean text VERBATIM: \"우유를 따로 주실 수 있나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-cafe-milk.jpg",
+   "exactKoreanText": "우유를 따로 주실 수 있나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-cafe-milk.png",
+   "originalSha256": "f8310389825f37be2aff2b788831f96984b6429d825bf087839e0e41e98f1dec",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "718f9bf909b54d6f2e5a2d39073bf21fc0b7a6c324495fc7288cbcbd1dc56748",
+   "bytes": 117926,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/dialogue/dialogue:cafe-milk"
+   ]
+  },
+  "sign:card-top-up": {
+   "manifestKey": "sign:card-top-up",
+   "batch": "05",
+   "date": "2026-11-10",
+   "scene": "Realistic Korean subway concourse transit-card reload machine and card slot, physical header sign above it, machine UI defocused. Stainless panels, worn tile and overhead fluorescent light.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Realistic Korean subway concourse transit-card reload machine and card slot, physical header sign above it, machine UI defocused. Stainless panels, worn tile and overhead fluorescent light. Core Korean text VERBATIM: \"교통카드 충전\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-card-top-up.jpg",
+   "exactKoreanText": "교통카드 충전",
+   "original": "output/imagegen/traversation/originals/sign-card-top-up.png",
+   "originalSha256": "cb46778ad7bbc0c9d9da8aa543ae1c8607a6cd1f9b1a75c0d368acd24e39f460",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "38542bd89e26faa7de6b9bc9f8c4c5e0176c32af422c9ce14d219371517bb339",
+   "bytes": 122670,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "transport/sign/sign:card-top-up"
+   ]
+  },
+  "sign:taxi-stand": {
+   "manifestKey": "sign:taxi-stand",
+   "batch": "05",
+   "date": "2026-11-10",
+   "scene": "Korean city taxi rank in early evening, ordinary taxis queued by curb under a taxi-stand pole sign. Pedestrian eye-level view of shelter and urban buildings, no legible plates.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean city taxi rank in early evening, ordinary taxis queued by curb under a taxi-stand pole sign. Pedestrian eye-level view of shelter and urban buildings, no legible plates. Core Korean text VERBATIM: \"택시 승강장\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-taxi-stand.jpg",
+   "exactKoreanText": "택시 승강장",
+   "original": "output/imagegen/traversation/originals/sign-taxi-stand.png",
+   "originalSha256": "ff8f722e8ae5fe2ccd0443e16921520b82d050782816f8b9d9510e7855092773",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "e554ed7daf8435555381f6671d700971dbbc907b6e5ce84ff657977587dba959",
+   "bytes": 120615,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "transport/sign/sign:taxi-stand"
+   ]
   }
  },
  "failures": []

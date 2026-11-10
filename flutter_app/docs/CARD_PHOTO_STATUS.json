@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 62,
+  "needsGenerationCards": 57,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 60,
-  "aiGeneratedCards": 26,
-  "uniqueAiGeneratedImages": 20
+  "uniqueImagesToGenerate": 55,
+  "aiGeneratedCards": 31,
+  "uniqueAiGeneratedImages": 25
  },
  "cards": [
   {
@@ -1002,14 +1002,41 @@
    "contentId": "vocab:hot",
    "korean": "뜨겁다",
    "meaning": "To be hot",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/vocab:hot",
     "assetPath": "assets/photos/expression-vocab-hot.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "뜨겁다",
     "sceneHint": "To be hot",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Very hot freshly poured coffee steaming in ceramic cup on a Korean cafe table, hand pausing beside handle. A traveler's real phone beside cup displays the exact dictionary word, no invented warning wording.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/expression/vocab:hot"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-vocab-hot.png",
+    "sha256": "a51e4bdd2a12b535107a4432c20822900ef1bcd5e6e1ace885eaed5cbefddba3"
+   },
+   "photo": {
+    "key": "expression/vocab:hot",
+    "asset": "assets/photos/expression-vocab-hot.jpg",
+    "title": "뜨겁다",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1041,7 +1068,7 @@
    "korean": "아이스 라테 한 잔 주세요.",
    "meaning": "Ordering an iced latte",
    "dialogue": "아이스 라테 한 잔 주세요. / 어떤 크기로 드릴까요? / 작은 걸로요. 얼음은 조금만 넣어 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:order-counter",
    "generation": {
     "manifestKey": "dialogue/dialogue:cafe-iced-latte",
@@ -1049,7 +1076,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "아이스 라테 한 잔 주세요.",
     "sceneHint": "Ordering an iced latte",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler at Korean cafe order counter indicating an actual iced latte in a clear cup with believable milk and ice. Foreground real phone translation screen displays the exact request, cashier slightly defocused.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/dialogue/dialogue:cafe-iced-latte"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-cafe-iced-latte.png",
+    "sha256": "8893e569dfeabb3f27871b21fd25d0ad682c18b49c94e103b974d519ffeaaf1f"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:cafe-iced-latte",
+    "asset": "assets/photos/dialogue-dialogue-cafe-iced-latte.jpg",
+    "title": "아이스 라테 한 잔 주세요.",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1060,14 +1114,41 @@
    "korean": "우유를 따로 주실 수 있나요?",
    "meaning": "Milk and sugar",
    "dialogue": "우유를 따로 주실 수 있나요? / 네, 설탕도 필요하세요? / 아니요, 괜찮아요. 포장해 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "dialogue/dialogue:cafe-milk",
     "assetPath": "assets/photos/dialogue-dialogue-cafe-milk.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "우유를 따로 주실 수 있나요?",
     "sceneHint": "Milk and sugar",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "At a Korean cafe table, server bringing a little milk pitcher beside a black coffee, sugar packets separate. Foreground traveler phone displays the exact polite request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/dialogue/dialogue:cafe-milk"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-cafe-milk.png",
+    "sha256": "718f9bf909b54d6f2e5a2d39073bf21fc0b7a6c324495fc7288cbcbd1dc56748"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:cafe-milk",
+    "asset": "assets/photos/dialogue-dialogue-cafe-milk.jpg",
+    "title": "우유를 따로 주실 수 있나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1218,14 +1299,41 @@
    "korean": "교통카드 충전",
    "meaning": "Transport card top-up",
    "currentArt": "assets/signs/expanded/card-top-up.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:card-top-up",
     "assetPath": "assets/photos/sign-card-top-up.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "교통카드 충전",
     "sceneHint": "T-money card reload machine",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Realistic Korean subway concourse transit-card reload machine and card slot, physical header sign above it, machine UI defocused. Stainless panels, worn tile and overhead fluorescent light.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "transport/sign/sign:card-top-up"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-card-top-up.png",
+    "sha256": "38542bd89e26faa7de6b9bc9f8c4c5e0176c32af422c9ce14d219371517bb339"
+   },
+   "photo": {
+    "key": "sign:card-top-up",
+    "asset": "assets/photos/sign-card-top-up.jpg",
+    "title": "교통카드 충전",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1236,14 +1344,41 @@
    "korean": "택시 승강장",
    "meaning": "Taxi stand",
    "currentArt": "assets/signs/expanded/taxi-stand.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:taxi-stand",
     "assetPath": "assets/photos/sign-taxi-stand.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "택시 승강장",
     "sceneHint": "taxi stand Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean city taxi rank in early evening, ordinary taxis queued by curb under a taxi-stand pole sign. Pedestrian eye-level view of shelter and urban buildings, no legible plates.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "transport/sign/sign:taxi-stand"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-taxi-stand.png",
+    "sha256": "e554ed7daf8435555381f6671d700971dbbc907b6e5ce84ff657977587dba959"
+   },
+   "photo": {
+    "key": "sign:taxi-stand",
+    "asset": "assets/photos/sign-taxi-stand.jpg",
+    "title": "택시 승강장",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
