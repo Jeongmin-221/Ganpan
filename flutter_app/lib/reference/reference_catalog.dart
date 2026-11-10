@@ -43,6 +43,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
 
   /// The page an arrow animation is heading to, so rapid taps accumulate.
   int? target;
+  int motion = 0;
 
   int get page => pages.hasClients && pages.position.hasContentDimensions
       ? (pages.page ?? origin + index).round()
@@ -72,6 +73,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
   }
 
   void go(int next) {
+    final request = ++motion;
     if (MediaQuery.disableAnimationsOf(context)) {
       target = null;
       pages.jumpToPage(next);
@@ -85,7 +87,7 @@ class ReferenceLearnState extends State<ReferenceLearn> {
           curve: Curves.easeOut,
         )
         .whenComplete(() {
-          if (target == next) target = null;
+          if (mounted && motion == request) target = null;
         });
   }
 
@@ -95,168 +97,199 @@ class ReferenceLearnState extends State<ReferenceLearn> {
     super.dispose();
   }
 
+  Widget start(TravelCategory c) => RButton(
+    key: ValueKey('learn-category-${c.id}'),
+    onTap: () => widget.onStart(c),
+    child: Rt(
+      widget.reading.integrated.state(c.id).position == null &&
+              widget.reading.forCategory(c.id) == null
+          ? 'Start'
+          : 'Resume',
+      color: Colors.white,
+      size: 17,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, bounds) => NotificationListener<ScrollStartNotification>(
-      // A finger drag takes over from any arrow animation still running.
-      onNotification: (n) {
-        if (n.dragDetails != null) target = null;
-        return false;
-      },
-      child: PageView.builder(
-        key: const ValueKey('learning-carousel'),
-        controller: pages,
-        onPageChanged: (v) {
-          final i = v % count;
-          if (i == index) return;
-          setState(() => index = i);
-          CategoryThemeScope.read(context)?.select(travelCategories[i].id);
-        },
-        itemBuilder: (context, page) {
-          final i = page % count;
-          final c = travelCategories[i];
-          final study = widget.reading.integrated;
-          final name = categoryName(context, c);
-          final compact = bounds.maxHeight < 420;
-          final start = RButton(
-            key: ValueKey('learn-category-${c.id}'),
-            onTap: () => widget.onStart(c),
-            child: Rt(
-              study.state(c.id).position == null &&
-                      widget.reading.forCategory(c.id) == null
-                  ? 'Start'
-                  : 'Resume',
-              color: Colors.white,
-              size: 17,
-            ),
-          );
-          return SingleChildScrollView(
-            key: ValueKey('learning-category-${c.id}'),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: bounds.maxHeight),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Center(
-                      child: RSurface(
-                        color: const Color(0xd9ffffff),
-                        radius: 20,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 12,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Rt(
-                              name,
-                              raw: true,
-                              size: 25,
-                              weight: FontWeight.w800,
-                              align: TextAlign.center,
-                            ),
-                            if (name.trim() != R.korean[i].trim())
-                              Rt(
-                                R.korean[i],
-                                raw: true,
-                                size: 15,
-                                color: R.accents[i],
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    if (compact) ...[const SizedBox(height: 12), start],
-                    SizedBox(
-                      height: compact
-                          ? 40
-                          : (bounds.maxHeight * .47).clamp(90, 300),
-                    ),
-                    RSurface(
-                      color: const Color(0xe6ffffff),
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Rt(
-                            uiKey(
-                              context,
-                              'uProgress',
-                              args: ['${(study.progress(c.id) * 100).round()}'],
-                            ),
-                            raw: true,
-                            size: 14,
+    builder: (context, bounds) => Column(
+      children: [
+        Expanded(
+          child: LayoutBuilder(
+            builder: (context, pageBounds) =>
+                NotificationListener<ScrollStartNotification>(
+                  // A finger drag takes over from any arrow animation still running.
+                  onNotification: (n) {
+                    if (n.dragDetails != null) target = null;
+                    return false;
+                  },
+                  child: PageView.builder(
+                    key: const ValueKey('learning-carousel'),
+                    controller: pages,
+                    onPageChanged: (v) {
+                      final i = v % count;
+                      if (i == index) return;
+                      setState(() => index = i);
+                      CategoryThemeScope.read(context)
+                          ?.select(travelCategories[i].id);
+                    },
+                    itemBuilder: (context, page) {
+                      final i = page % count;
+                      final c = travelCategories[i];
+                      final study = widget.reading.integrated;
+                      final name = categoryName(context, c);
+                      final compact = bounds.maxHeight < 420;
+                      return SingleChildScrollView(
+                        key: ValueKey('learning-category-${c.id}'),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: pageBounds.maxHeight,
                           ),
-                          const SizedBox(height: 6),
-                          LinearProgressIndicator(
-                            value: study.progress(c.id),
-                            minHeight: 4,
-                          ),
-                          const SizedBox(height: 6),
-                          Rt(
-                            uiKey(
-                              context,
-                              'uCompletedCount',
-                              args: [
-                                '${study.completed(c.id).length}',
-                                '${study.cards(c.id).length}',
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Center(
+                                  child: RSurface(
+                                    color: const Color(0xd9ffffff),
+                                    radius: 20,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 20,
+                                      vertical: 12,
+                                    ),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        Rt(
+                                          name,
+                                          raw: true,
+                                          size: 25,
+                                          weight: FontWeight.w800,
+                                          align: TextAlign.center,
+                                        ),
+                                        if (name.trim() != R.korean[i].trim())
+                                          Rt(
+                                            R.korean[i],
+                                            raw: true,
+                                            size: 15,
+                                            color: R.accents[i],
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                if (compact) ...[
+                                  const SizedBox(height: 12),
+                                  start(c),
+                                ],
+                                SizedBox(
+                                  height: compact
+                                      ? 40
+                                      : (bounds.maxHeight * .47).clamp(90, 300),
+                                ),
+                                RSurface(
+                                  color: const Color(0xe6ffffff),
+                                  padding: const EdgeInsets.all(14),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      Rt(
+                                        uiKey(
+                                          context,
+                                          'uProgress',
+                                          args: [
+                                            '${(study.progress(c.id) * 100).round()}',
+                                          ],
+                                        ),
+                                        raw: true,
+                                        size: 14,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      LinearProgressIndicator(
+                                        value: study.progress(c.id),
+                                        minHeight: 4,
+                                      ),
+                                      const SizedBox(height: 6),
+                                      Rt(
+                                        uiKey(
+                                          context,
+                                          'uCompletedCount',
+                                          args: [
+                                            '${study.completed(c.id).length}',
+                                            '${study.cards(c.id).length}',
+                                          ],
+                                        ),
+                                        raw: true,
+                                        size: 12,
+                                        color: R.muted,
+                                      ),
+                                    ],
+                                  ),
+                                ),
                               ],
                             ),
-                            raw: true,
-                            size: 12,
-                            color: R.muted,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    Row(
-                      children: [
-                        rIconButton(
-                          'left',
-                          () => step(-1),
-                          key: const ValueKey('category-previous'),
-                          label: 'Previous topic',
-                          border: R.outline,
-                        ),
-                        Expanded(
-                          child: Rt(
-                            '${i + 1} / ${travelCategories.length}',
-                            raw: true,
-                            size: 12,
-                            align: TextAlign.center,
                           ),
                         ),
-                        rIconButton(
-                          'right',
-                          () => step(1),
-                          key: const ValueKey('category-next'),
-                          label: 'Next topic',
-                          border: R.outline,
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    if (!compact) start,
-                    if (CategoryThemeScope.watch(context)?.saveFailed == true)
-                      TextButton(
-                        onPressed: () =>
-                            CategoryThemeScope.read(context)?.select(c.id),
-                        child: const Rt(
-                          'Could not save. Please retry.',
-                          size: 12,
-                          color: R.red,
-                        ),
-                      ),
-                  ],
+                      );
+                    },
+                  ),
                 ),
+          ),
+        ),
+        // Keep controls out of Scrollable's drag recognizer. A down on an
+        // arrow must not hold/cancel the PageView animation it just started.
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  rIconButton(
+                    'left',
+                    () => step(-1),
+                    key: const ValueKey('category-previous'),
+                    label: 'Previous topic',
+                    border: R.outline,
+                  ),
+                  Expanded(
+                    child: Rt(
+                      '${index + 1} / $count',
+                      raw: true,
+                      size: 12,
+                      align: TextAlign.center,
+                    ),
+                  ),
+                  rIconButton(
+                    'right',
+                    () => step(1),
+                    key: const ValueKey('category-next'),
+                    label: 'Next topic',
+                    border: R.outline,
+                  ),
+                ],
               ),
-            ),
-          );
-        },
-      ),
+              if (bounds.maxHeight >= 420) ...[
+                const SizedBox(height: 12),
+                start(travelCategories[index]),
+              ],
+              if (CategoryThemeScope.watch(context)?.saveFailed == true)
+                TextButton(
+                  onPressed: () =>
+                      CategoryThemeScope.read(context)
+                          ?.select(travelCategories[index].id),
+                  child: const Rt(
+                    'Could not save. Please retry.',
+                    size: 12,
+                    color: R.red,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ],
     ),
   );
 }
@@ -948,7 +981,7 @@ class ReferenceSignArt extends StatelessWidget {
   }
 }
 
-class ReferenceSignDetail extends StatelessWidget {
+class ReferenceSignDetail extends StatefulWidget {
   final Word word;
   final LearningStore store;
   final VoiceService voice;
@@ -960,6 +993,8 @@ class ReferenceSignDetail extends StatelessWidget {
     required this.voice,
     required this.onLearn,
   });
+  @override
+  State<ReferenceSignDetail> createState() => _ReferenceSignDetailState();
   bool savedAlready() {
     final travel = TravelStore(store.prefs, legacy: store);
     final found = travel.saved.any(
@@ -997,6 +1032,27 @@ class ReferenceSignDetail extends StatelessWidget {
 
   /// A read-only view of the current curriculum, not the legacy sign examples.
   IntegratedCard? get card => integratedSignCard(travelCatalog, word.id);
+}
+
+class _ReferenceSignDetailState extends State<ReferenceSignDetail> {
+  Word get word => widget.word;
+  LearningStore get store => widget.store;
+  VoiceService get voice => widget.voice;
+  IntegratedCard? get card => widget.card;
+  bool opening = false;
+
+  Future<void> learn() async {
+    if (opening) return;
+    setState(() => opening = true);
+    try {
+      await voice.stop();
+      if (mounted && ModalRoute.of(context)?.isCurrent != false) {
+        widget.onLearn();
+      }
+    } finally {
+      if (mounted) setState(() => opening = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1016,11 +1072,11 @@ class ReferenceSignDetail extends StatelessWidget {
             children: [
               StatefulBuilder(
                 builder: (context, setSaved) {
-                  var saved = savedAlready();
+                  var saved = widget.savedAlready();
                   return rIconButton(
                     saved ? 'check' : 'bookmark',
                     () async {
-                      final result = await save(context);
+                      final result = await widget.save(context);
                       if (result != PhraseSave.failed && context.mounted) {
                         setSaved(() => saved = true);
                       }
@@ -1039,12 +1095,7 @@ class ReferenceSignDetail extends StatelessWidget {
               Expanded(
                 child: RButton(
                   key: const ValueKey('learn-this-sign'),
-                  onTap: current == null
-                      ? null
-                      : () async {
-                          await voice.stop();
-                          if (context.mounted) onLearn();
-                        },
+                  onTap: current == null || opening ? null : learn,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -1196,9 +1247,11 @@ class ReferenceSignDetail extends StatelessWidget {
                         color: R.muted,
                       ),
                       const SizedBox(height: 8),
-                      for (final line in dialogue.lines)
+                      for (final (lineIndex, line) in dialogue.lines.indexed)
                         Padding(
-                          key: ValueKey('sign-detail-line-${line.id}'),
+                          key: ValueKey(
+                            'sign-detail-line-${line.id ?? '${dialogue.id}-${line.wordId ?? 'row'}-$lineIndex'}',
+                          ),
                           padding: const EdgeInsets.symmetric(vertical: 10),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1237,7 +1290,7 @@ class ReferenceSignDetail extends StatelessWidget {
                                 'audio',
                                 () => voice.say(travelCatalog.lineText(line)),
                                 key: ValueKey(
-                                  'sign-detail-line-audio-${line.id}',
+                                  'sign-detail-line-audio-${line.id ?? '${dialogue.id}-${line.wordId ?? 'row'}-$lineIndex'}',
                                 ),
                                 label: 'Play phrase',
                                 color: Colors.transparent,

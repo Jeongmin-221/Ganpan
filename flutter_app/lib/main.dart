@@ -2,6 +2,7 @@ import 'l10n/localization.dart';
 import 'l10n/generated/app_localizations.dart';
 
 import 'package:flutter/material.dart';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'learning_store.dart';
@@ -11,6 +12,7 @@ import 'data/card_photo.dart';
 import 'translation/hy_licenses.dart';
 import 'reading/reading_position.dart';
 import 'widgets/emergency_access.dart';
+import 'widgets/route_entry_boundary.dart';
 import 'reference/reference_home.dart';
 import 'reference/reference_tools.dart';
 import 'theme/app_theme.dart';
@@ -138,7 +140,7 @@ class _GanpanAppState extends State<GanpanApp> {
                 child: Theme(
                   data: Theme.of(context)
                       .copyWith(scaffoldBackgroundColor: Colors.transparent),
-                  child: child!,
+                  child: NavigationInputScope(child: child!),
                 ),
               ),
             ),

@@ -10,6 +10,7 @@ import '../reading/category_learning_store.dart';
 import '../reading/integrated_cards.dart';
 import '../reading/reading_position.dart';
 import '../voice_service.dart';
+import '../widgets/route_entry_boundary.dart';
 import 'reference_category_test.dart';
 import 'reference_integrated_card.dart';
 import 'reference_widgets.dart';
@@ -35,6 +36,7 @@ class ReferenceLesson extends StatefulWidget {
   /// The learning store of the screen underneath (the card grid), so a
   /// custom [catalog] still shares one store between grid and lesson.
   final CategoryLearningStore? study;
+  final Offset? entryPoint;
   const ReferenceLesson({
     super.key,
     required this.category,
@@ -47,6 +49,7 @@ class ReferenceLesson extends StatefulWidget {
     this.catalog,
     this.initialCardId,
     this.study,
+    this.entryPoint,
   });
   @override
   State<ReferenceLesson> createState() => _ReferenceLessonState();
@@ -466,64 +469,72 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) widget.voice.stop();
       },
-      child: RPage(
-        title: card == null
-            ? categoryName(context, widget.category)
-            : integratedTitle(context, card!),
-        footer: footer(context),
-        child: card == null
-            ? Center(child: Rt(uiKey(context, 'cNoCards'), raw: true))
-            : Column(
-                key: ValueKey('lesson-card-${card!.id}'),
-                children: [
-                  indicator(context),
-                  Expanded(
-                    child: AnimatedSwitcher(
-                      duration: MediaQuery.disableAnimationsOf(context)
-                          ? Duration.zero
-                          : const Duration(milliseconds: 220),
-                      switchInCurve: Curves.easeOutCubic,
-                      switchOutCurve: Curves.easeInCubic,
-                      // Short steps start at the top, under the step bar.
-                      layoutBuilder: (current, previous) => Stack(
-                        alignment: Alignment.topCenter,
-                        children: [...previous, ?current],
-                      ),
-                      transitionBuilder: (child, animation) => FadeTransition(
-                        opacity: animation,
-                        child: SlideTransition(
-                          position: Tween(
-                            begin: const Offset(.06, 0),
-                            end: Offset.zero,
-                          ).animate(animation),
-                          child: child,
+      child: RouteEntryBoundary(
+        entryPoint: widget.entryPoint,
+        child: RPage(
+          title: card == null
+              ? categoryName(context, widget.category)
+              : integratedTitle(context, card!),
+          footer: footer(context),
+          child: card == null
+              ? Center(child: Rt(uiKey(context, 'cNoCards'), raw: true))
+              : Column(
+                  key: ValueKey('lesson-card-${card!.id}'),
+                  children: [
+                    indicator(context),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 220),
+                        switchInCurve: Curves.easeOutCubic,
+                        switchOutCurve: Curves.easeInCubic,
+                        // Short steps start at the top, under the step bar.
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.topCenter,
+                          children: [...previous, ?current],
                         ),
-                      ),
-                      child: finished
-                          ? completion(context)
-                          : SingleChildScrollView(
-                              key: ValueKey('lesson-step-${steps[step]}'),
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                              child: RSurface(
-                                radius: 24,
-                                padding: const EdgeInsets.all(16),
-                                child: CardLessonStep(
-                                  card: card!,
-                                  lesson: lesson,
-                                  part: steps[step],
-                                  catalog: data,
-                                  store: widget.store,
-                                  voice: widget.voice,
-                                  quizPassed: quizPassed,
-                                  onQuizPassed: () =>
-                                      setState(() => quizPassed = true),
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween(
+                              begin: const Offset(.06, 0),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        ),
+                        child: finished
+                            ? completion(context)
+                            : SingleChildScrollView(
+                                key: ValueKey('lesson-step-${steps[step]}'),
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  0,
+                                  16,
+                                  16,
+                                ),
+                                child: RSurface(
+                                  radius: 24,
+                                  padding: const EdgeInsets.all(16),
+                                  child: CardLessonStep(
+                                    card: card!,
+                                    lesson: lesson,
+                                    part: steps[step],
+                                    catalog: data,
+                                    store: widget.store,
+                                    voice: widget.voice,
+                                    quizPassed: quizPassed,
+                                    onQuizPassed: () =>
+                                        setState(() => quizPassed = true),
+                                  ),
                                 ),
                               ),
-                            ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                  ],
+                ),
+        ),
       ),
     ),
   );

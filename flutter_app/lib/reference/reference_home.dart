@@ -10,6 +10,7 @@ import '../reading/reading_position.dart';
 import '../voice_navigation.dart';
 import '../voice_service.dart';
 import '../widgets/emergency_access.dart';
+import '../widgets/route_entry_boundary.dart';
 import '../theme/category_theme.dart';
 import 'reference_catalog.dart';
 import 'reference_lesson.dart';
@@ -107,6 +108,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
     String? signId,
     bool detail = true,
   }) {
+    final entryPoint = NavigationInputScope.capture(context);
     final home = ModalRoute.of(context);
     Navigator.of(context).popUntil((route) => route == home || route.isFirst);
     select(0);
@@ -127,6 +129,7 @@ class _ReferenceHomeState extends State<ReferenceHome>
                 initialStep: signId == null ? resume?.step ?? 0 : 0,
                 initialSignId: signId,
                 initialOffset: resume?.offset ?? 0,
+                entryPoint: entryPoint,
               )
             : null,
       ),

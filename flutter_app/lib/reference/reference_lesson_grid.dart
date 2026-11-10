@@ -10,6 +10,7 @@ import '../reading/category_learning_store.dart';
 import '../reading/integrated_cards.dart';
 import '../reading/reading_position.dart';
 import '../voice_service.dart';
+import '../widgets/route_entry_boundary.dart';
 import 'reference_integrated_card.dart';
 import 'reference_lesson.dart';
 import 'reference_widgets.dart';
@@ -89,9 +90,10 @@ class _ReferenceLessonGridState extends State<ReferenceLessonGrid> {
   Future<void> push(Widget page) async {
     if (opening) return;
     opening = true;
+    final route = ModalRoute.of(context);
     try {
       await widget.voice.stop();
-      if (!mounted) return;
+      if (!mounted || route?.isCurrent == false) return;
       await Navigator.push(
         context,
         MaterialPageRoute<void>(builder: (_) => page),
@@ -113,6 +115,7 @@ class _ReferenceLessonGridState extends State<ReferenceLessonGrid> {
           reading: widget.reading,
           catalog: widget.catalog,
           initialCardId: card.id,
+          entryPoint: NavigationInputScope.capture(context),
           study: study,
         ),
       ),
