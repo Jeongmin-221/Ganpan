@@ -3001,20 +3001,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uCollectionStart => '去学习';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '学会了';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '将“$p0”标为已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -3023,7 +3009,36 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get uOpenCards => '选择要学习的卡片';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '单词';
+
+  @override
+  String get uStepWords => '相关单词';
+
+  @override
+  String get uStepSentences => '实用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成学习';
+
+  @override
+  String get uCardDoneTitle => '卡片学习完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -7046,20 +7061,6 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get uCollectionStart => '去学习';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '学会了';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '将“$p0”标为已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -7068,7 +7069,36 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   }
 
   @override
-  String get uOpenCards => '选择要学习的卡片';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '单词';
+
+  @override
+  String get uStepWords => '相关单词';
+
+  @override
+  String get uStepSentences => '实用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成学习';
+
+  @override
+  String get uCardDoneTitle => '卡片学习完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -11091,20 +11121,6 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get uCollectionStart => '去学习';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '学会了';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '将“$p0”标为已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -11113,7 +11129,36 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   }
 
   @override
-  String get uOpenCards => '选择要学习的卡片';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '单词';
+
+  @override
+  String get uStepWords => '相关单词';
+
+  @override
+  String get uStepSentences => '实用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成学习';
+
+  @override
+  String get uCardDoneTitle => '卡片学习完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -15136,20 +15181,6 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get uCollectionStart => '去學習';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '學會了';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '將「$p0」標為已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -15158,7 +15189,36 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get uOpenCards => '選擇要學習的卡片';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '單詞';
+
+  @override
+  String get uStepWords => '相關單詞';
+
+  @override
+  String get uStepSentences => '實用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成學習';
+
+  @override
+  String get uCardDoneTitle => '卡片學習完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -19183,20 +19243,6 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get uCollectionStart => '去學習';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '學識咗';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '將「$p0」標為已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -19205,7 +19251,36 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   }
 
   @override
-  String get uOpenCards => '揀張卡嚟學';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '單詞';
+
+  @override
+  String get uStepWords => '相關單詞';
+
+  @override
+  String get uStepSentences => '實用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成學習';
+
+  @override
+  String get uCardDoneTitle => '卡片學習完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -23228,20 +23303,6 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get uCollectionStart => '去學習';
 
   @override
-  String get uCoreSign => '核心招牌';
-
-  @override
-  String get uPartLearned => '學會了';
-
-  @override
-  String get uPartDone => '已掌握';
-
-  @override
-  String uPartCheck(String p0) {
-    return '將「$p0」標為已掌握';
-  }
-
-  @override
   String get uBackToCards => '返回卡片列表';
 
   @override
@@ -23250,7 +23311,36 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   }
 
   @override
-  String get uOpenCards => '選擇要學習的卡片';
+  String get uStepSign => '招牌';
+
+  @override
+  String get uStepWord => '單詞';
+
+  @override
+  String get uStepWords => '相關單詞';
+
+  @override
+  String get uStepSentences => '實用句子';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return '第 $p0/$p1 步';
+  }
+
+  @override
+  String get uNextStep => '下一步';
+
+  @override
+  String get uPrevStep => '上一步';
+
+  @override
+  String get uFinishCard => '完成學習';
+
+  @override
+  String get uCardDoneTitle => '卡片學習完成！';
+
+  @override
+  String get uAiExample => 'AI 示例';
 
   @override
   String get content_coffee_meaning => '咖啡';

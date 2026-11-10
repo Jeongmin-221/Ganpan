@@ -115,9 +115,10 @@ Future<void> openGridCard(WidgetTester tester, [int? index]) async {
           .indexWhere((c) => c.id == study.state(id).position)
           .clamp(0, cards.length - 1);
   final card = find.byKey(ValueKey('grid-card-$i'));
+  // Built cards can sit under the footer; scroll until one can be tapped.
   await tester.scrollUntilVisible(
-    card,
-    200,
+    card.hitTestable(),
+    120,
     scrollable: find.descendant(
       of: find.byKey(const ValueKey('lesson-card-grid')),
       matching: find.byType(Scrollable),

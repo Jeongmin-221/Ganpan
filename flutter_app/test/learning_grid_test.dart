@@ -52,19 +52,86 @@ void main() {
   final back = find.byWidgetPredicate((w) => w is RButton && w.label == 'Back');
 
   group('card parts', () {
-    test('only parts with content count, once each', () async {
-      final study = CategoryLearningStore(
-        await SharedPreferences.getInstance(),
-      );
-      for (final category in travelCategories) {
-        for (final card in study.cards(category.id)) {
-          final parts = cardParts(card);
-          expect(parts, isNotEmpty, reason: card.id);
-          expect(parts.toSet(), hasLength(parts.length), reason: card.id);
-          expect(parts.contains('sign'), card.sign != null);
-          expect(parts.contains('dialogue'), card.dialogue != null);
-          expect(parts.contains('expressions'), card.expressions.isNotEmpty);
+    test(
+      'mini lessons keep short steps with real, unrepeated content',
+      () async {
+        String plain(String s) => s.replaceAll(RegExp(r'[\s.,!?]'), '');
+        final study = CategoryLearningStore(
+          await SharedPreferences.getInstance(),
+        );
+        for (final category in travelCategories) {
+          for (final card in study.cards(category.id)) {
+            final lesson = cardLesson(card);
+            final parts = cardParts(card);
+            expect(parts, isNotEmpty, reason: card.id);
+            expect(parts.length, lessThanOrEqualTo(3), reason: card.id);
+            expect(parts.toSet(), hasLength(parts.length), reason: card.id);
+            expect(parts.contains('sign'), card.sign != null);
+            expect(parts.contains('dialogue'), card.dialogue != null);
+            expect(parts.contains('expressions'), lesson.sentences.isNotEmpty);
+            expect(lesson.words.length, lessThanOrEqualTo(3), reason: card.id);
+            expect(lesson.sentences.length, lessThanOrEqualTo(2));
+            final core = lesson.core;
+            if (core == null) continue;
+            final excluded = lessonExcluded[core.id] ?? const <String>{};
+            // Related words never repeat the main expression or a weak link.
+            for (final w in lesson.words) {
+              expect(plain(w.ko), isNot(plain(core.ko)), reason: card.id);
+              expect(excluded, isNot(contains(w.id)), reason: card.id);
+              expect(card.words, contains(w), reason: card.id);
+            }
+            final examples = lesson.sentences.map((w) => plain(w.example));
+            expect(examples.toSet(), hasLength(examples.length));
+            expect(examples, isNot(contains(plain(core.ko))), reason: card.id);
+          }
         }
+      },
+    );
+
+    test('everything the category test asks is taught in that card', () {
+      String plain(String s) => s.replaceAll(RegExp(r'[\s.,!?]'), '');
+      for (final category in travelCategories) {
+        final cards = {
+          for (final c in integratedCards(travelCatalog, category.id)) c.id: c,
+        };
+        for (final q in integratedQuestions(travelCatalog, category.id)) {
+          final lesson = cardLesson(cards[q.cardId]!);
+          final target = q.target;
+          final taught = switch (q.kind) {
+            IntegratedQuestionKind.sign => lesson.core?.id == target.word!.id,
+            IntegratedQuestionKind.situation =>
+              lesson.dialogue?.id == target.dialogue!.id,
+            // The same Korean taught as the main sign also counts.
+            IntegratedQuestionKind.word =>
+              lesson.core?.ko == target.word!.ko ||
+                  lesson.words.any((w) => w.id == target.word!.id),
+            // A phrase that is the card's own main expression is taught
+            // in the first step instead of being repeated.
+            IntegratedQuestionKind.phrase =>
+              lesson.sentences.any((w) => w.example == target.word!.example) ||
+                  plain(target.word!.example) == plain(lesson.core?.ko ?? ''),
+            // Asked about a dialogue card, answered by its own line.
+            IntegratedQuestionKind.expressionForSituation =>
+              lesson.dialogue != null,
+          };
+          expect(taught, isTrue, reason: q.id);
+        }
+      }
+    });
+
+    test('grid pictures only use the card\'s own sign or matching art', () {
+      for (final category in travelCategories) {
+        for (final card in integratedCards(travelCatalog, category.id)) {
+          final image = cardImage(travelCatalog, card);
+          if (card.sign != null) expect(image, card.sign);
+          if (image != null) expect(image.image, isNotNull);
+          if (card.sign == null) {
+            expect(image != null, cardImageSigns.containsKey(card.id));
+          }
+        }
+      }
+      for (final id in cardImageSigns.values) {
+        expect(travelCatalog.signs.any((s) => s.id == id), isTrue, reason: id);
       }
     });
 
@@ -210,79 +277,115 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
+    Finder grid(int i) => key('grid-card-$i');
+    Future<void> next(WidgetTester t) async {
+      await t.tap(key('lesson-step-next'));
+      await t.pumpAndSettle();
+    }
+
     testWidgets(
-      'a card opens its detail; app Back and system Back both return',
+      'a card is one mini lesson: steps change in place, one save per step',
       (t) async {
         final (study, _) = await gridFixture(t);
         final cards = study.cards('cafe');
-        await t.tap(key('grid-card-2'));
+        final card = cards.first; // 커피: sign, words, sentences
+        final parts = cardParts(card);
+        expect(parts, ['sign', 'words', 'expressions']);
+        await t.tap(grid(0));
         await t.pumpAndSettle();
-        expect(find.byType(ReferenceLesson), findsOneWidget);
-        expect(find.text('3 / ${cards.length}'), findsOneWidget);
+        final route = ModalRoute.of(t.element(key('lesson-card-${card.id}')));
+        // No card-to-card navigation inside the lesson.
+        expect(key('lesson-next-card'), findsNothing);
+        expect(key('lesson-previous-card'), findsNothing);
+        expect(find.text('1 / ${cards.length}'), findsNothing);
+        expect(key('lesson-step-sign'), findsOneWidget);
+        expect(find.text('Step 1 of 3 · Sign'), findsOneWidget);
+        expect(key('lesson-step-back'), findsNothing);
 
-        // Check off one part; the grid shows it after returning.
-        final part = cardParts(cards[2]).first;
-        await t.ensureVisible(key('card-part-$part'));
-        await t.tap(key('card-part-$part'));
+        await next(t);
+        expect(key('lesson-step-words'), findsOneWidget);
+        expect(key('integrated-word-vocab:milk'), findsOneWidget);
+        expect(study.partsDone('cafe', card), {'sign'});
+        // Same route: steps are not pushed as pages.
+        expect(
+          ModalRoute.of(t.element(key('lesson-card-${card.id}'))),
+          same(route),
+        );
+        await t.tap(key('lesson-step-back'));
         await t.pumpAndSettle();
-        expect(study.partsDone('cafe', cards[2]), {part});
-        await t.tap(back);
+        expect(key('lesson-step-sign'), findsOneWidget);
+        await next(t); // already saved: no second save
+        expect(study.partsDone('cafe', card), {'sign'});
+        await next(t);
+        expect(key('lesson-step-expressions'), findsOneWidget);
+        expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
+        expect(study.completed('cafe'), isEmpty);
+        await next(t);
+        expect(key('lesson-complete'), findsOneWidget);
+        expect(study.completed('cafe'), {card.id});
+        expect(study.todayCount, 1);
+        await t.tap(key('lesson-finish'));
         await t.pumpAndSettle();
         expect(find.byType(ReferenceLesson), findsNothing);
-        expect(key('lesson-card-grid'), findsOneWidget);
         expect(
-          find.descendant(
-            of: key('grid-card-2'),
-            matching: find.text('1/${cardParts(cards[2]).length}'),
-          ),
+          find.descendant(of: grid(0), matching: key('grid-card-done')),
           findsOneWidget,
         );
-
-        await t.tap(key('grid-card-0'));
-        await t.pumpAndSettle();
-        expect(find.text('1 / ${cards.length}'), findsOneWidget);
-        await t.binding.handlePopRoute();
-        await t.pumpAndSettle();
-        expect(find.byType(ReferenceLesson), findsNothing);
-        expect(key('lesson-card-grid'), findsOneWidget);
+        expect(
+          find.descendant(of: grid(0), matching: find.text('3/3')),
+          findsOneWidget,
+        );
+        expect(
+          find.text('1 / ${cards.length} cards completed'),
+          findsOneWidget,
+        );
         expect(t.takeException(), isNull);
       },
     );
 
-    testWidgets('the last card leads back to the grid', (t) async {
-      final (study, _) = await gridFixture(t);
-      final last = study.cards('cafe').length - 1;
-      await t.scrollUntilVisible(
-        key('grid-card-$last'),
-        200,
-        scrollable: find.descendant(
-          of: key('lesson-card-grid'),
-          matching: find.byType(Scrollable),
-        ),
-      );
-      await t.tap(key('grid-card-$last'));
-      await t.pumpAndSettle();
-      await t.tap(key('lesson-next-card'));
-      await t.pumpAndSettle();
-      expect(find.byType(ReferenceLesson), findsNothing);
-      expect(key('lesson-card-grid'), findsOneWidget);
-    });
-
     testWidgets(
-      'part checks that land while the detail slides in are ignored',
+      'leaving mid-lesson keeps the saved step; app and system Back agree',
       (t) async {
         final (study, _) = await gridFixture(t);
         final card = study.cards('cafe').first;
-        await t.tap(key('grid-card-0'));
-        await t.pump(const Duration(milliseconds: 60));
-        final first = key('card-part-${cardParts(card).first}');
-        if (first.evaluate().isNotEmpty) {
-          await t.tap(first, warnIfMissed: false);
-        }
+        await t.tap(grid(0));
         await t.pumpAndSettle();
-        expect(study.partsDone('cafe', card), isEmpty);
+        await next(t);
+        await t.tap(back);
+        await t.pumpAndSettle();
+        expect(find.byType(ReferenceLesson), findsNothing);
+        expect(
+          find.descendant(of: grid(0), matching: find.text('1/3')),
+          findsOneWidget,
+        );
+        await t.tap(grid(0));
+        await t.pumpAndSettle();
+        expect(find.text('Step 2 of 3 · Related words'), findsOneWidget);
+        await t.binding.handlePopRoute();
+        await t.pumpAndSettle();
+        expect(find.byType(ReferenceLesson), findsNothing);
+        expect(key('lesson-card-grid'), findsOneWidget);
+        // A fresh store (app restart) restores the same step.
+        final restarted = CategoryLearningStore(study.prefs);
+        addTearDown(restarted.dispose);
+        expect(restarted.partsDone('cafe', card), {'sign'});
       },
     );
+
+    testWidgets('taps that land while the lesson slides in are ignored', (
+      t,
+    ) async {
+      final (study, _) = await gridFixture(t);
+      final card = study.cards('cafe').first;
+      await t.tap(grid(0));
+      await t.pump(const Duration(milliseconds: 60));
+      final nextStep = key('lesson-step-next');
+      if (nextStep.evaluate().isNotEmpty) {
+        await t.tap(nextStep, warnIfMissed: false);
+      }
+      await t.pumpAndSettle();
+      expect(study.partsDone('cafe', card), isEmpty);
+    });
 
     testWidgets('100% opens the category test from the grid', (t) async {
       final (study, _) = await gridFixture(t);

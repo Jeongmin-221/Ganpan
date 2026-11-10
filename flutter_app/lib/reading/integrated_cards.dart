@@ -19,14 +19,120 @@ class IntegratedCard {
   String get key => '$categoryId/$id';
 }
 
-/// Learning parts a card really contains, in the order the card shows them.
-/// Only parts with content count, so a card may have one to three parts.
-List<String> cardParts(IntegratedCard card) => [
-  if (card.sign != null) 'sign',
-  if (card.words.any((w) => w.ko != card.sign?.ko)) 'words',
-  if (card.expressions.isNotEmpty) 'expressions',
-  if (card.dialogue != null) 'dialogue',
-];
+/// Linked words and sentences left out of a sign's mini lesson because they
+/// are only loosely related to that sign. The catalog itself is unchanged:
+/// the words stay in the vocabulary tab, the category test and the card
+/// collection. See docs/LESSON_CONTENT_CURATION.md.
+const lessonExcluded = <String, Set<String>>{
+  'sign:gimbap': {'vocab:spicy'},
+  'sign:menu': {'vocab:allergy'},
+  'sign:open': {'checkout', 'price'},
+  'sign:order': {'vocab:rice'},
+  'sign:order-counter': {'vocab:milk'},
+  'sign:parking': {'vocab:destination'},
+  'sign:platform': {'vocab:fare'},
+  'sign:tax-free': {'vocab:cash'},
+  'sign:breakfast': {'vocab:front-desk'},
+  'sign:elevator': {'room'},
+  'sign:emergency-stairs': {'key', 'room'},
+  'sign:construction': {'vocab:crosswalk', 'vocab:nearby'},
+  'sign:opening-hours': {'vocab:guide'},
+  'sign:information': {'vocab:address'},
+  'sign:men': {'vocab:help-desk'},
+  'sign:women': {'vocab:help-desk'},
+  'sign:occupied': {'vocab:belongings'},
+  'sign:emergency-exit': {'vocab:address'},
+  'sign:no-smoking': {'sorry', 'thanks', 'vocab:korean'},
+};
+
+/// Existing sign art that shows exactly what an expression or dialogue card
+/// is about. Cards not listed here have no matching picture yet.
+const cardImageSigns = <String, String>{
+  'expression/subway': 'sign:subway',
+  'expression/museum': 'sign:museum',
+  'expression/restroom': 'sign:restroom',
+  'dialogue/dialogue:takeaway': 'sign:takeaway',
+  'dialogue/dialogue:restaurant-dine-in': 'sign:dine-in',
+  'dialogue/dialogue:coffee': 'sign:coffee',
+  'dialogue/dialogue:cafe-iced-latte': 'sign:order-counter',
+  'dialogue/dialogue:transport': 'sign:exit',
+  'dialogue/dialogue:transport-top-up': 'sign:card-top-up',
+  'dialogue/dialogue:transport-transfer': 'sign:transfer',
+  'dialogue/dialogue:shopping': 'sign:card-payment',
+  'dialogue/dialogue:shopping-exchange': 'sign:exchange',
+  'dialogue/dialogue:shopping-pharmacy': 'sign:pharmacy',
+  'dialogue/dialogue:stay': 'sign:check-in',
+  'dialogue/dialogue:stay-check-in': 'sign:front-desk',
+  'dialogue/dialogue:stay-wifi-towels': 'sign:wifi',
+  'dialogue/dialogue:directions': 'sign:entrance',
+  'dialogue/dialogue:directions-crosswalk': 'sign:crosswalk',
+  'dialogue/dialogue:directions-construction': 'sign:construction',
+  'dialogue/dialogue:photo': 'sign:photos-allowed',
+  'dialogue/dialogue:sightseeing-tickets': 'sign:admission-ticket',
+  'dialogue/dialogue:sightseeing-photos': 'sign:exhibition',
+  'dialogue/dialogue:everyday-lost-phone': 'sign:lost-property',
+  'dialogue/dialogue:everyday-restroom': 'sign:occupied',
+};
+
+/// The picture for a card: its own sign, or linked sign art, or none.
+Word? cardImage(TravelCatalog catalog, IntegratedCard card) {
+  if (card.sign != null) return card.sign;
+  final id = cardImageSigns[card.id];
+  if (id == null) return null;
+  return catalog.signs.where((s) => s.id == id && s.image != null).firstOrNull;
+}
+
+String _plain(String text) => text.replaceAll(RegExp(r'[\s.,!?。？！]'), '');
+
+/// One card's short mini lesson: the main expression, up to three closely
+/// related words, up to two practical sentences, or a dialogue.
+class CardLesson {
+  final Word? core;
+  final List<Word> words, sentences;
+  final TravelDialogue? dialogue;
+  const CardLesson({
+    this.core,
+    this.words = const [],
+    this.sentences = const [],
+    this.dialogue,
+  });
+
+  /// Steps in order. Only steps with content exist, so a card has one to
+  /// three steps. Names match the stored learning parts.
+  List<String> get parts {
+    final sign = core?.isSign ?? false;
+    return [
+      if (sign) 'sign',
+      // An expression card's first step is its own word.
+      if ((!sign && core != null) || (sign && words.isNotEmpty)) 'words',
+      if (sentences.isNotEmpty) 'expressions',
+      if (dialogue != null) 'dialogue',
+    ];
+  }
+}
+
+CardLesson cardLesson(IntegratedCard card) {
+  if (card.dialogue != null) return CardLesson(dialogue: card.dialogue);
+  final core = card.sign ?? card.words.firstOrNull;
+  if (core == null) return const CardLesson();
+  final excluded = lessonExcluded[core.id] ?? const <String>{};
+  final words = [
+    for (final w in card.words)
+      if (w.id != core.id &&
+          _plain(w.ko) != _plain(core.ko) &&
+          !excluded.contains(w.id))
+        w,
+  ].take(3).toList();
+  final seen = {_plain(core.ko)};
+  final sentences = [
+    for (final w in card.expressions)
+      if (!excluded.contains(w.id) && seen.add(_plain(w.example))) w,
+  ].take(2).toList();
+  return CardLesson(core: core, words: words, sentences: sentences);
+}
+
+/// Learning parts (mini lesson steps) a card really contains.
+List<String> cardParts(IntegratedCard card) => cardLesson(card).parts;
 
 List<IntegratedCard> integratedCards(TravelCatalog catalog, String category) {
   final words = catalog.wordsFor(category);

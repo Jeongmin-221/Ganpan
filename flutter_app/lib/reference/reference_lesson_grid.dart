@@ -114,7 +114,7 @@ class _ReferenceLessonGridState extends State<ReferenceLessonGrid> {
           reading: widget.reading,
           catalog: widget.catalog,
           initialCardId: card.id,
-          fromGrid: true,
+          study: study,
         ),
       ),
     );
@@ -217,15 +217,17 @@ class _ReferenceLessonGridState extends State<ReferenceLessonGrid> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(
+                      // Wraps under large text instead of squeezing.
+                      Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        spacing: 12,
                         children: [
-                          Expanded(
-                            child: Rt(
-                              uiKey(context, 'uProgress', args: ['$percent']),
-                              key: const ValueKey('grid-progress'),
-                              raw: true,
-                              size: 14,
-                            ),
+                          Rt(
+                            uiKey(context, 'uProgress', args: ['$percent']),
+                            key: const ValueKey('grid-progress'),
+                            raw: true,
+                            size: 14,
                           ),
                           Rt(
                             uiKey(
@@ -344,6 +346,7 @@ class _GridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final i = R.index(category).clamp(0, R.tints.length - 1);
     final title = integratedTitle(context, card);
+    final image = cardImage(catalog, card);
     return Semantics(
       button: true,
       label: uiKey(context, 'uCardParts', args: [title, '$learned', '$total']),
@@ -373,16 +376,17 @@ class _GridCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    if (card.sign != null)
+                    if (image != null)
                       ColoredBox(
                         color: R.tints[i].withValues(alpha: .5),
+                        // Whole picture (or its sign's focus region), never
+                        // cropped, so every card shows its own expression.
                         child: SignPhoto(
-                          card: card.sign!,
+                          card: image,
                           height: double.infinity,
                           label: false,
                           compact: true,
-                          focusRegion: false,
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                         ),
                       )
                     else
@@ -394,6 +398,47 @@ class _GridCard extends StatelessWidget {
                             size: 30,
                             color: R.accents[i],
                           ),
+                        ),
+                      ),
+                    // AI sign examples stay marked as examples, not photos.
+                    if (image?.image?.endsWith('.jpg') ?? false)
+                      Positioned(
+                        left: 5,
+                        bottom: 5,
+                        child: DecoratedBox(
+                          key: const ValueKey('grid-card-ai'),
+                          decoration: BoxDecoration(
+                            color: const Color(0xbb17324d),
+                            borderRadius: BorderRadius.circular(5),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 1,
+                            ),
+                            child: Rt(
+                              uiKey(context, 'uAiExample'),
+                              raw: true,
+                              size: 8,
+                              height: 1.3,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    if (image != null && card.dialogue != null)
+                      Positioned(
+                        right: 5,
+                        bottom: 5,
+                        child: Container(
+                          width: 22,
+                          height: 22,
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                          alignment: Alignment.center,
+                          child: const Ri('dialogue', size: 14, color: R.teal),
                         ),
                       ),
                     if (completed)

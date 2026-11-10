@@ -8,6 +8,7 @@ import 'package:ganpan/l10n/localization.dart';
 import 'package:ganpan/learning_store.dart';
 import 'package:ganpan/main.dart';
 import 'package:ganpan/reading/category_learning_store.dart';
+import 'package:ganpan/reading/integrated_cards.dart';
 import 'package:ganpan/reading/reading_position.dart';
 import 'package:ganpan/reference/reference_category_test.dart';
 import 'package:ganpan/reference/reference_catalog.dart';
@@ -107,7 +108,7 @@ void main() {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute<void>(
-                  builder: (_) => ReferenceLesson(
+                  builder: (_) => ReferenceLessonGrid(
                     category: travelCatalog.category('cafe')!,
                     store: store,
                     reading: reading,
@@ -126,12 +127,31 @@ void main() {
     await tap(t, key('fixture-open'));
   }
 
+  /// Opens grid card [i] and studies every step of its mini lesson. A card
+  /// that was already finished returns to the grid from its last step.
+  Future<void> study(WidgetTester t, int i) async {
+    await tap(t, key('grid-card-$i'));
+    for (
+      var n = 0;
+      n < 4 &&
+          key('lesson-complete').evaluate().isEmpty &&
+          key('lesson-step-next').evaluate().isNotEmpty;
+      n++
+    ) {
+      await tap(t, key('lesson-step-next'));
+    }
+    if (key('lesson-complete').evaluate().isNotEmpty) {
+      await tap(t, key('lesson-finish'));
+    }
+    expect(find.byType(ReferenceLesson), findsNothing);
+  }
+
   Future<CategoryLearningStore> beginTest(WidgetTester t) async {
     for (var i = 0; i < 3; i++) {
-      await tap(t, key('integrated-complete'));
+      await study(t, i);
     }
-    expect(find.text('Cafe · Learning progress 100%'), findsOneWidget);
-    await tap(t, key('category-test-start'));
+    expect(find.text('Learning progress 100%'), findsOneWidget);
+    await tap(t, key('grid-category-test'));
     return t
         .widget<ReferenceCategoryTest>(find.byType(ReferenceCategoryTest))
         .study;
@@ -163,27 +183,27 @@ void main() {
   }
 
   testWidgets(
-    'one integrated card shows its photo, related word list and expressions, with TTS and independent browsing',
+    'one card is a short mini lesson: sign, then related words, then sentences, with TTS',
     (t) async {
       await fixture(t, small: false);
-      expect(key('lesson-check'), findsNothing);
-      expect(key('lesson-step-0'), findsNothing);
-      expect(key('integrated-word-vocab:milk'), findsOneWidget);
-      expect(key('integrated-word-vocab:sugar'), findsOneWidget);
-      expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
+      await tap(t, key('grid-card-0'));
+      expect(key('lesson-step-sign'), findsOneWidget);
+      expect(key('integrated-word-vocab:milk'), findsNothing);
       await tap(t, key('integrated-slow'));
       expect(voice.spoken.last, '커피');
       expect(voice.rates.last, .315);
       expect(voice.rate, store.settings['speed']);
+      expect(reading.integrated.state('cafe').position, 'sign/sign:coffee');
+      await tap(t, key('lesson-step-next'));
+      expect(key('integrated-word-vocab:milk'), findsOneWidget);
+      expect(key('integrated-word-vocab:sugar'), findsOneWidget);
+      expect(find.text('커피 한 잔 주세요.'), findsNothing);
+      await tap(t, key('lesson-step-next'));
+      expect(find.text('커피 한 잔 주세요.'), findsOneWidget);
       await tap(t, key('expression-audio-sign:coffee'));
       expect(voice.spoken.last, '커피 한 잔 주세요.');
-      await t.drag(key('integrated-cards'), const Offset(-300, 0));
-      await t.pumpAndSettle();
+      // Viewing steps never completes the card on its own.
       expect(reading.integrated.completed('cafe'), isEmpty);
-      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
-      await t.drag(key('integrated-cards'), const Offset(300, 0));
-      await t.pumpAndSettle();
-      expect(reading.integrated.state('cafe').position, 'sign/sign:coffee');
       voice.failPlayback();
       await t.pumpAndSettle();
       expect(find.text(VoiceService.volumeUnavailable), findsOneWidget);
@@ -198,18 +218,23 @@ void main() {
       SharedPreferencesStorePlatform.instance = platform;
       await fixture(t);
       platform.fail = true;
-      await tap(t, key('integrated-complete'));
-      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
+      await tap(t, key('grid-card-0'));
+      await tap(t, key('lesson-step-next'));
+      expect(key('lesson-step-sign'), findsOneWidget);
       expect(find.textContaining('Could not save.'), findsOneWidget);
       platform.fail = false;
-      await tap(t, key('integrated-complete'));
-      expect(find.text('Cafe · Learning progress 33%'), findsOneWidget);
-      await tap(t, key('lesson-previous-card'));
-      await tap(t, key('integrated-complete'));
-      expect(find.text('Cafe · Learning progress 33%'), findsOneWidget);
-      await tap(t, key('integrated-complete'));
-      await tap(t, key('integrated-complete'));
-      expect(key('category-test-start'), findsOneWidget);
+      for (var n = 0; n < 4 && key('lesson-complete').evaluate().isEmpty; n++) {
+        await tap(t, key('lesson-step-next'));
+      }
+      await tap(t, key('lesson-finish'));
+      expect(find.text('Learning progress 33%'), findsOneWidget);
+      // Studying the same card again adds nothing.
+      await study(t, 0);
+      expect(find.text('Learning progress 33%'), findsOneWidget);
+      expect(key('grid-category-test'), findsNothing);
+      await study(t, 1);
+      await study(t, 2);
+      expect(key('grid-category-test'), findsOneWidget);
       expect(reading.collection.acquired, isEmpty);
       expect(t.takeException(), isNull);
     },
@@ -258,9 +283,9 @@ void main() {
       await tap(t, key('test-answer-${q.target.key}'));
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
-      expect(find.byType(ReferenceLesson), findsOneWidget);
+      expect(find.byType(ReferenceLessonGrid), findsOneWidget);
       expect(study.progress('cafe'), 1);
-      await tap(t, key('category-test-start'));
+      await tap(t, key('grid-category-test'));
       expect(study.session('cafe')!.choice, q.target.key);
       await tap(t, key('category-test-next'));
       await round(t, study);
@@ -339,7 +364,12 @@ void main() {
       await t.pumpAndSettle();
       await tap(t, key('learn-category-directions'));
       await openGridCard(t);
-      expect(t.widget<PageView>(key('integrated-cards')).controller!.page, 0);
+      expect(
+        key(
+          'lesson-card-${integratedCards(travelCatalog, 'directions').first.id}',
+        ),
+        findsOneWidget,
+      );
       expect(t.takeException(), isNull);
     },
   );
@@ -389,7 +419,7 @@ void main() {
     'long saved expressions and large-text cards retain stable vector controls without overflow',
     (t) async {
       await fixture(t, small: false, width: 320, scale: 2);
-      await tap(t, key('integrated-complete'));
+      await study(t, 0);
       expect(t.takeException(), isNull);
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();

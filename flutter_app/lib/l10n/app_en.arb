@@ -5189,30 +5189,6 @@
     "description": "Go to Learn",
     "placeholders": {}
   },
-  "uCoreSign": "Key sign",
-  "@uCoreSign": {
-    "description": "Key sign",
-    "placeholders": {}
-  },
-  "uPartLearned": "Got it",
-  "@uPartLearned": {
-    "description": "Got it",
-    "placeholders": {}
-  },
-  "uPartDone": "Learned",
-  "@uPartDone": {
-    "description": "Learned",
-    "placeholders": {}
-  },
-  "uPartCheck": "Mark “{p0}” as learned",
-  "@uPartCheck": {
-    "description": "Mark “{p0}” as learned",
-    "placeholders": {
-      "p0": {
-        "type": "String"
-      }
-    }
-  },
   "uBackToCards": "Back to all cards",
   "@uBackToCards": {
     "description": "Back to all cards",
@@ -5233,9 +5209,61 @@
       }
     }
   },
-  "uOpenCards": "Choose a card to study",
-  "@uOpenCards": {
-    "description": "Choose a card to study",
+  "uStepSign": "Sign",
+  "@uStepSign": {
+    "description": "Sign",
+    "placeholders": {}
+  },
+  "uStepWord": "Word",
+  "@uStepWord": {
+    "description": "Word",
+    "placeholders": {}
+  },
+  "uStepWords": "Related words",
+  "@uStepWords": {
+    "description": "Related words",
+    "placeholders": {}
+  },
+  "uStepSentences": "Useful sentences",
+  "@uStepSentences": {
+    "description": "Useful sentences",
+    "placeholders": {}
+  },
+  "uStepOf": "Step {p0} of {p1}",
+  "@uStepOf": {
+    "description": "Step {p0} of {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "uNextStep": "Next",
+  "@uNextStep": {
+    "description": "Next",
+    "placeholders": {}
+  },
+  "uPrevStep": "Back",
+  "@uPrevStep": {
+    "description": "Back",
+    "placeholders": {}
+  },
+  "uFinishCard": "Finish card",
+  "@uFinishCard": {
+    "description": "Finish card",
+    "placeholders": {}
+  },
+  "uCardDoneTitle": "Card complete!",
+  "@uCardDoneTitle": {
+    "description": "Card complete!",
+    "placeholders": {}
+  },
+  "uAiExample": "AI example",
+  "@uAiExample": {
+    "description": "AI example",
     "placeholders": {}
   },
   "content_coffee_meaning": "Coffee",

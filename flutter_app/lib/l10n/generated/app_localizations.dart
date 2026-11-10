@@ -5643,30 +5643,6 @@ abstract class AppLocalizations {
   /// **'Go to Learn'**
   String get uCollectionStart;
 
-  /// Key sign
-  ///
-  /// In en, this message translates to:
-  /// **'Key sign'**
-  String get uCoreSign;
-
-  /// Got it
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get uPartLearned;
-
-  /// Learned
-  ///
-  /// In en, this message translates to:
-  /// **'Learned'**
-  String get uPartDone;
-
-  /// Mark “{p0}” as learned
-  ///
-  /// In en, this message translates to:
-  /// **'Mark “{p0}” as learned'**
-  String uPartCheck(String p0);
-
   /// Back to all cards
   ///
   /// In en, this message translates to:
@@ -5679,11 +5655,65 @@ abstract class AppLocalizations {
   /// **'{p0}: {p1} of {p2} parts learned'**
   String uCardParts(String p0, String p1, String p2);
 
-  /// Choose a card to study
+  /// Sign
   ///
   /// In en, this message translates to:
-  /// **'Choose a card to study'**
-  String get uOpenCards;
+  /// **'Sign'**
+  String get uStepSign;
+
+  /// Word
+  ///
+  /// In en, this message translates to:
+  /// **'Word'**
+  String get uStepWord;
+
+  /// Related words
+  ///
+  /// In en, this message translates to:
+  /// **'Related words'**
+  String get uStepWords;
+
+  /// Useful sentences
+  ///
+  /// In en, this message translates to:
+  /// **'Useful sentences'**
+  String get uStepSentences;
+
+  /// Step {p0} of {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Step {p0} of {p1}'**
+  String uStepOf(String p0, String p1);
+
+  /// Next
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get uNextStep;
+
+  /// Back
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get uPrevStep;
+
+  /// Finish card
+  ///
+  /// In en, this message translates to:
+  /// **'Finish card'**
+  String get uFinishCard;
+
+  /// Card complete!
+  ///
+  /// In en, this message translates to:
+  /// **'Card complete!'**
+  String get uCardDoneTitle;
+
+  /// AI example
+  ///
+  /// In en, this message translates to:
+  /// **'AI example'**
+  String get uAiExample;
 
   /// Coffee
   ///

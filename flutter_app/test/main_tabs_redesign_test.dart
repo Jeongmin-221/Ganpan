@@ -176,23 +176,15 @@ void main() {
       expect(store.prefs.get(ReadingPositionStore.key), isNull);
       await tap(t, find.byKey(const ValueKey('home-continue')));
       await chooseLearningCategory(t, 'cafe');
-      await t.drag(
-        find
-            .descendant(
-              of: find.byType(ReferenceLesson),
-              matching: find.byType(SingleChildScrollView),
-            )
-            .first,
-        const Offset(0, -220),
-      );
-      await t.pumpAndSettle();
+      // Study the first step of the card; the card itself stays unfinished.
+      await tap(t, find.byKey(const ValueKey('lesson-step-next')));
       final saved =
           jsonDecode(store.prefs.getString(CategoryLearningStore.key)!) as Map;
       expect(saved['lastCategory'], 'cafe');
       final categoryState = (saved['categories'] as Map)['cafe'] as Map;
       expect(categoryState['completed'], isEmpty);
-      final offset = (categoryState['offset'] as num).toDouble();
-      expect(offset, greaterThan(0));
+      final cardId = categoryState['position'] as String;
+      expect((categoryState['parts'] as Map)[cardId], ['sign']);
       await t.pumpWidget(const SizedBox());
       await t.pumpAndSettle();
       await t.pumpWidget(GanpanApp(store: store));
@@ -201,16 +193,9 @@ void main() {
       await tap(t, find.byKey(const ValueKey('home-continue')));
       final page = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
       expect(page.category.id, 'cafe');
-      final body = t.widget<SingleChildScrollView>(
-        find
-            .descendant(
-              of: find.byType(ReferenceLesson),
-              matching: find.byType(SingleChildScrollView),
-            )
-            .first,
-      );
-      expect(body.controller!.offset, closeTo(offset, .1));
-      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
+      // The same card reopens at its first unsaved step.
+      expect(find.byKey(ValueKey('lesson-card-$cardId')), findsOneWidget);
+      expect(find.textContaining('Step 2 of'), findsOneWidget);
       expect(store.prefs.getString(LearningStore.key), original);
     },
   );
@@ -225,16 +210,20 @@ void main() {
       bookmark.dispose();
       await root(t);
       await tap(t, find.byKey(const ValueKey('home-continue')));
-      final body = t.widget<SingleChildScrollView>(
+      expect(
+        find.byKey(const ValueKey('lesson-card-sign/sign:takeaway')),
+        findsOneWidget,
+      );
+      final body = t.state<ScrollableState>(
         find
             .descendant(
-              of: find.byType(ReferenceLesson),
-              matching: find.byType(SingleChildScrollView),
+              of: find.byKey(const ValueKey('lesson-step-sign')),
+              matching: find.byType(Scrollable),
             )
             .first,
       );
-      expect(body.controller!.offset, 0);
-      expect(find.text('Cafe · Learning progress 0%'), findsOneWidget);
+      expect(body.position.pixels, 0);
+      expect(find.textContaining('Step 1 of'), findsOneWidget);
     },
   );
   testWidgets(

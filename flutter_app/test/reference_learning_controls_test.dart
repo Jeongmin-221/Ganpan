@@ -109,10 +109,13 @@ void main() {
       final expected = cards.indexWhere(
         (c) => c.words.any((w) => w.id == word.id),
       );
-      final pager = find.byKey(const ValueKey('integrated-cards'));
-      expect(t.widget<PageView>(pager).controller!.page, expected.toDouble());
-      t.widget<PageView>(pager).controller!.jumpToPage(cards.length - 1);
+      Finder shown(int i) => find.byKey(ValueKey('lesson-card-${cards[i].id}'));
+      expect(shown(expected), findsOneWidget);
+      // Back to the card grid, then study the last card instead.
+      await t.binding.handlePopRoute();
       await t.pumpAndSettle();
+      await openGridCard(t, cards.length - 1);
+      expect(shown(cards.length - 1), findsOneWidget);
       expect(prefs.getString(ReadingPositionStore.key), raw);
       await t.pumpWidget(const SizedBox());
       await t.pumpAndSettle();
@@ -120,10 +123,7 @@ void main() {
       await t.pumpAndSettle();
       await tapVisible(t, find.byKey(const ValueKey('home-continue')));
       expect(find.byType(ReferenceLesson), findsOneWidget);
-      expect(
-        t.widget<PageView>(pager).controller!.page,
-        (cards.length - 1).toDouble(),
-      );
+      expect(shown(cards.length - 1), findsOneWidget);
       expect(prefs.getString(ReadingPositionStore.key), raw);
       expect(t.takeException(), isNull);
     },

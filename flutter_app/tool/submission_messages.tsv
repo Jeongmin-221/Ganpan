@@ -88,10 +88,15 @@ uNextCard|Next card|다음 카드|次のカード|下一张卡片|下一張卡�
 sSignSource|Saved from a sign|간판에서 저장한 표현|看板から保存した表現|从招牌保存的表达|從招牌儲存的表達|從招牌儲存的表達
 uCardsLeft|{p0} cards left. Finish them to open the category test.|남은 카드 {p0}장을 완료하면 종합 테스트가 열려요.|残り{p0}枚を学習すると総合テストが始められます。|还剩 {p0} 张卡片，学完即可开始综合测试。|還剩 {p0} 張卡片，學完即可開始綜合測驗。|仲有 {p0} 張卡，學完就可以開始綜合測驗。
 uCollectionStart|Go to Learn|학습하러 가기|学習へ|去学习|去學習|去學習
-uCoreSign|Key sign|핵심 간판|メインの看板|核心招牌|核心招牌|核心招牌
-uPartLearned|Got it|익혔어요|覚えた|学会了|學會了|學識咗
-uPartDone|Learned|익힘|習得|已掌握|已掌握|已掌握
-uPartCheck|Mark “{p0}” as learned|“{p0}” 익힘으로 표시|「{p0}」を習得済みにする|将“{p0}”标为已掌握|將「{p0}」標為已掌握|將「{p0}」標為已掌握
 uBackToCards|Back to all cards|카드 목록으로|カード一覧へ戻る|返回卡片列表|返回卡片列表|返回卡片列表
 uCardParts|{p0}: {p1} of {p2} parts learned|{p0}: {p2}개 중 {p1}개 익힘|{p0}：{p2}項目中{p1}項目習得|{p0}：已掌握 {p1}/{p2} 项|{p0}：已掌握 {p1}/{p2} 項|{p0}：已掌握 {p1}/{p2} 項
-uOpenCards|Choose a card to study|학습할 카드를 골라 보세요|学ぶカードを選んでください|选择要学习的卡片|選擇要學習的卡片|揀張卡嚟學
+uStepSign|Sign|간판|看板|招牌|招牌|招牌
+uStepWord|Word|단어|単語|单词|單詞|單詞
+uStepWords|Related words|관련 단어|関連する単語|相关单词|相關單詞|相關單詞
+uStepSentences|Useful sentences|실전 문장|使えるフレーズ|实用句子|實用句子|實用句子
+uStepOf|Step {p0} of {p1}|{p0}/{p1}단계|ステップ {p0}/{p1}|第 {p0}/{p1} 步|第 {p0}/{p1} 步|第 {p0}/{p1} 步
+uNextStep|Next|다음|次へ|下一步|下一步|下一步
+uPrevStep|Back|이전|戻る|上一步|上一步|上一步
+uFinishCard|Finish card|학습 완료|学習完了|完成学习|完成學習|完成學習
+uCardDoneTitle|Card complete!|카드 학습 완료!|カード学習完了！|卡片学习完成！|卡片學習完成！|卡片學習完成！
+uAiExample|AI example|AI 예시|AI例|AI 示例|AI 示例|AI 示例

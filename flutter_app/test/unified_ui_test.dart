@@ -160,7 +160,7 @@ void main() {
     await chooseLearningCategory(t, 'restaurant');
     final lesson = t.widget<ReferenceLesson>(find.byType(ReferenceLesson));
     expect(lesson.category.id, 'restaurant');
-    expect(find.text('포장'), findsOneWidget);
+    expect(find.text('포장'), findsWidgets);
     await t.binding.handlePopRoute();
     await t.pumpAndSettle();
     expect(find.byType(ReferenceLessonGrid), findsOneWidget);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../content.dart';
 import '../data/travel_catalog.dart';
 import '../l10n/content_localization.dart';
 import '../l10n/localization.dart';
@@ -21,92 +22,37 @@ String integratedTitle(BuildContext context, IntegratedCard card) =>
             card.dialogue!.title,
           ));
 
-class IntegratedCardContent extends StatelessWidget {
+/// The short label of a mini lesson step.
+String stepLabel(BuildContext context, IntegratedCard card, String part) =>
+    uiKey(context, switch (part) {
+      'sign' => 'uStepSign',
+      'words' when card.sign == null => 'uStepWord',
+      'words' => 'uStepWords',
+      'expressions' => 'uStepSentences',
+      _ => 'sPhaseConversation',
+    });
+
+/// One step of a card's mini lesson: a single, focused piece of content.
+class CardLessonStep extends StatelessWidget {
   final IntegratedCard card;
+  final CardLesson lesson;
+  final String part;
   final TravelCatalog catalog;
   final LearningStore store;
   final VoiceService voice;
-
-  /// Parts of this card already learned, and how to check one off. Without
-  /// [onPart] the card is shown read-only, as before.
-  final Set<String> done;
-  final ValueChanged<String>? onPart;
-  const IntegratedCardContent({
+  const CardLessonStep({
     super.key,
     required this.card,
+    required this.lesson,
+    required this.part,
     required this.catalog,
     required this.store,
     required this.voice,
-    this.done = const {},
-    this.onPart,
   });
 
-  /// A section title with one small check that marks that part as learned.
-  Widget section(BuildContext context, String part, String title) {
-    final learned = done.contains(part);
-    return Row(
-      children: [
-        Expanded(child: Rt(title, raw: true, size: 13, color: R.muted)),
-        if (onPart != null)
-          Semantics(
-            button: true,
-            selected: learned,
-            label: uiKey(context, 'uPartCheck', args: [title]),
-            onTap: learned ? null : () => onPart!(part),
-            excludeSemantics: true,
-            child: InkWell(
-              key: ValueKey('card-part-$part'),
-              borderRadius: BorderRadius.circular(20),
-              onTap: learned ? null : () => onPart!(part),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 40),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 4),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      AnimatedContainer(
-                        duration: const Duration(milliseconds: 160),
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: learned ? R.teal : Colors.white,
-                          border: Border.all(
-                            color: learned ? R.teal : R.outline,
-                            width: 1.5,
-                          ),
-                        ),
-                        child: learned
-                            ? const Center(
-                                child: Ri(
-                                  'check',
-                                  size: 15,
-                                  color: Colors.white,
-                                  stroke: 2.4,
-                                ),
-                              )
-                            : null,
-                      ),
-                      const SizedBox(width: 6),
-                      Rt(
-                        uiKey(context, learned ? 'uPartDone' : 'uPartLearned'),
-                        raw: true,
-                        size: 12,
-                        color: learned ? R.teal : R.ink,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-      ],
-    );
-  }
+  bool get roman => store.settings['roman'] == true;
 
-  Future<void> slowPrimary() async {
-    final text = card.sign?.ko ?? card.words.first.ko;
+  Future<void> slow(String text) async {
     voice.rate = .315;
     try {
       await voice.say(text);
@@ -115,220 +61,350 @@ class IntegratedCardContent extends StatelessWidget {
     }
   }
 
-  @override
-  Widget build(BuildContext context) => RSurface(
-    radius: 24,
-    child: Column(
+  Widget listenButtons(BuildContext context, String text, {String? slowKey}) =>
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          _Pill(
+            key: const ValueKey('lesson-listen'),
+            icon: 'audio',
+            label: rLabel(context, 'Listen'),
+            onTap: () => voice.say(text),
+            filled: true,
+          ),
+          _Pill(
+            key: ValueKey(slowKey ?? 'integrated-slow'),
+            icon: 'slow',
+            label: rLabel(context, 'Listen slowly'),
+            onTap: () => slow(text),
+          ),
+        ],
+      );
+
+  /// The card's main expression: picture, Korean, reading and meaning.
+  Widget core(BuildContext context, Word word) {
+    final image = cardImage(catalog, card);
+    final height = (MediaQuery.sizeOf(context).height * .3).clamp(140.0, 240.0);
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (card.sign != null)
-          SignPhoto(card: card.sign!, height: 178, fit: BoxFit.contain),
+        if (image != null)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: SignPhoto(card: image, height: height, fit: BoxFit.contain),
+          )
+        else
+          Container(
+            height: 96,
+            decoration: BoxDecoration(
+              color: R.tealSoft,
+              borderRadius: BorderRadius.circular(18),
+            ),
+            alignment: Alignment.center,
+            child: const Ri('sentence', size: 40, color: R.teal),
+          ),
+        const SizedBox(height: 16),
+        Rt(
+          word.ko,
+          key: const ValueKey('lesson-core'),
+          raw: true,
+          size: 34,
+          weight: FontWeight.w800,
+          height: 1.25,
+        ),
+        if (roman) Rt(word.roman, raw: true, size: 15, color: R.teal),
+        const SizedBox(height: 2),
+        Rt(
+          wordMeaning(context, word),
+          raw: true,
+          size: 18,
+          weight: FontWeight.w600,
+          color: R.muted,
+        ),
+        if (word.context.trim().isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Rt(
+            word.context,
+            raw: true,
+            size: 13,
+            weight: FontWeight.w500,
+            color: R.muted,
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ],
+        const SizedBox(height: 16),
+        listenButtons(context, word.ko),
+      ],
+    );
+  }
+
+  Widget heading(BuildContext context, String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Rt(text, raw: true, size: 14, color: R.muted),
+  );
+
+  Widget words(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      heading(context, uiKey(context, 'uStepWords')),
+      for (final word in lesson.words)
         Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Rt(
-                      integratedTitle(context, card),
-                      raw: true,
-                      size: card.dialogue == null ? 30 : 21,
-                      weight: FontWeight.w800,
-                    ),
-                  ),
-                  if (card.sign != null)
-                    rIconButton(
-                      'audio',
-                      () => voice.say(card.sign!.ko),
-                      label: 'Listen',
-                      color: R.tealSoft,
-                      foreground: R.teal,
-                    ),
-                  if (card.dialogue == null)
-                    rIconButton(
-                      'slow',
-                      slowPrimary,
-                      key: const ValueKey('integrated-slow'),
-                      label: 'Listen slowly',
-                      color: R.soft,
-                      foreground: R.teal,
-                    ),
-                ],
-              ),
-              if (card.sign != null) ...[
-                if (store.settings['roman'] == true)
-                  Rt(card.sign!.roman, raw: true, size: 14, color: R.teal),
-                Rt(
-                  wordMeaning(context, card.sign!),
-                  raw: true,
-                  size: 17,
-                  weight: FontWeight.w600,
-                ),
-                if (onPart != null) ...[
-                  const SizedBox(height: 6),
-                  section(context, 'sign', uiKey(context, 'uCoreSign')),
-                ],
-              ],
-              if (card.words.any((w) => w.ko != card.sign?.ko)) ...[
-                const SizedBox(height: 14),
-                section(context, 'words', uiKey(context, 'uRelatedWords')),
-                for (final word in card.words.where(
-                  (w) => w.ko != card.sign?.ko,
-                ))
-                  Padding(
-                    padding: const EdgeInsets.only(top: 8),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: InkWell(
-                            key: ValueKey('integrated-word-${word.id}'),
-                            onTap: () =>
-                                showReferenceWord(context, word, store, voice),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Rt(word.ko, raw: true, size: 19),
-                                  if (store.settings['roman'] == true)
-                                    Rt(
-                                      word.roman,
-                                      raw: true,
-                                      size: 12,
-                                      color: R.teal,
-                                    ),
-                                  Rt(
-                                    wordMeaning(context, word),
-                                    raw: true,
-                                    size: 14,
-                                    weight: FontWeight.w400,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        rIconButton(
-                          'audio',
-                          () => voice.say(word.ko),
-                          key: ValueKey('integrated-audio-${word.id}'),
-                          label: uiKey(context, 'rWordListen', args: [word.ko]),
-                          color: R.soft,
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-              if (card.expressions.isNotEmpty) ...[
-                const SizedBox(height: 14),
-                section(
-                  context,
-                  'expressions',
-                  uiKey(context, 'uUsefulExpressions'),
-                ),
-                for (final word in card.expressions)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Rt(word.example, raw: true, size: 19),
-                              const SizedBox(height: 3),
-                              Rt(
-                                exampleMeaning(context, word),
-                                raw: true,
-                                size: 14,
-                                weight: FontWeight.w400,
-                              ),
-                            ],
-                          ),
-                        ),
-                        rIconButton(
-                          'audio',
-                          () => voice.say(word.example),
-                          key: ValueKey('expression-audio-${word.id}'),
-                          label: 'Play phrase',
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-              if (card.dialogue != null) ...[
-                if (onPart != null) ...[
-                  const SizedBox(height: 10),
-                  section(
-                    context,
-                    'dialogue',
-                    uiKey(context, 'sPhaseConversation'),
-                  ),
-                ],
-                for (final line in card.dialogue!.lines)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 10),
-                    child: RSurface(
-                      color: line.speaker == 'Traveler' ? R.tealSoft : R.soft,
-                      padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.only(bottom: 10),
+          child: RSurface(
+            color: const Color(0xfff6f8f4),
+            radius: 18,
+            child: InkWell(
+              key: ValueKey('integrated-word-${word.id}'),
+              onTap: () => showReferenceWord(context, word, store, voice),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 12),
+                child: Row(
+                  children: [
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Rt(
-                                  line.speaker,
-                                  size: 12,
-                                  color: R.teal,
-                                ),
-                              ),
-                              rIconButton(
-                                'audio',
-                                () => voice.say(catalog.lineText(line)),
-                                key: ValueKey(
-                                  'dialogue-line-${line.id ?? line.wordId}',
-                                ),
-                                label: 'Play phrase',
-                                color: Colors.transparent,
-                              ),
-                            ],
+                          Rt(
+                            word.ko,
+                            raw: true,
+                            size: 24,
+                            weight: FontWeight.w800,
+                            height: 1.25,
                           ),
-                          Rt(catalog.lineText(line), raw: true, size: 19),
-                          // In the Korean UI the meaning is the line itself.
-                          if (dialogueMeaning(context, line, catalog).trim() !=
-                              catalog.lineText(line).trim())
-                            Rt(
-                              dialogueMeaning(context, line, catalog),
-                              raw: true,
-                              size: 14,
-                              weight: FontWeight.w400,
-                            ),
+                          if (roman)
+                            Rt(word.roman, raw: true, size: 13, color: R.teal),
+                          Rt(
+                            wordMeaning(context, word),
+                            raw: true,
+                            size: 15,
+                            weight: FontWeight.w500,
+                          ),
                         ],
                       ),
                     ),
-                  ),
-                const SizedBox(height: 12),
-                RButton(
-                  key: ValueKey('dialogue-play-${card.dialogue!.id}'),
-                  onTap: () => voice.say(
-                    card.dialogue!.lines.map(catalog.lineText).join(' '),
-                  ),
-                  child: const Rt(
-                    'Play whole dialogue',
-                    color: Colors.white,
-                    size: 13,
-                    align: TextAlign.center,
-                  ),
+                    rIconButton(
+                      'audio',
+                      () => voice.say(word.ko),
+                      key: ValueKey('integrated-audio-${word.id}'),
+                      label: uiKey(context, 'rWordListen', args: [word.ko]),
+                      color: R.tealSoft,
+                      foreground: R.teal,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+
+  Widget sentences(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      heading(context, uiKey(context, 'uStepSentences')),
+      for (final word in lesson.sentences)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: RSurface(
+            color: R.tealSoft.withValues(alpha: .55),
+            radius: 18,
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Rt(
+                  word.example,
+                  raw: true,
+                  size: 22,
+                  weight: FontWeight.w800,
+                  height: 1.35,
+                ),
+                const SizedBox(height: 4),
+                Rt(
+                  exampleMeaning(context, word),
+                  raw: true,
+                  size: 15,
+                  weight: FontWeight.w500,
+                  color: R.muted,
+                ),
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    _Pill(
+                      key: ValueKey('expression-audio-${word.id}'),
+                      icon: 'audio',
+                      label: rLabel(context, 'Listen'),
+                      onTap: () => voice.say(word.example),
+                      filled: true,
+                    ),
+                    _Pill(
+                      key: ValueKey('expression-slow-${word.id}'),
+                      icon: 'slow',
+                      label: rLabel(context, 'Listen slowly'),
+                      onTap: () => slow(word.example),
+                    ),
+                  ],
                 ),
               ],
-            ],
+            ),
+          ),
+        ),
+    ],
+  );
+
+  Widget dialogue(BuildContext context) {
+    final d = lesson.dialogue!;
+    final image = cardImage(catalog, card);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (image != null) ...[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(18),
+            child: SignPhoto(card: image, height: 130, fit: BoxFit.contain),
+          ),
+          const SizedBox(height: 12),
+        ],
+        Rt(
+          contentText(context, d.id, 'title', d.title),
+          raw: true,
+          size: 19,
+          weight: FontWeight.w800,
+        ),
+        const SizedBox(height: 10),
+        for (final line in d.lines)
+          Align(
+            alignment: line.speaker == 'Traveler'
+                ? Alignment.centerRight
+                : Alignment.centerLeft,
+            child: FractionallySizedBox(
+              widthFactor: .88,
+              child: Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: RSurface(
+                  color: line.speaker == 'Traveler'
+                      ? R.tealSoft
+                      : const Color(0xfff3f1ea),
+                  radius: 16,
+                  padding: const EdgeInsets.fromLTRB(14, 8, 4, 10),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Rt(line.speaker, size: 11, color: R.teal),
+                            Rt(
+                              catalog.lineText(line),
+                              raw: true,
+                              size: 18,
+                              weight: FontWeight.w700,
+                            ),
+                            // In the Korean UI the meaning is the line itself.
+                            if (dialogueMeaning(
+                                  context,
+                                  line,
+                                  catalog,
+                                ).trim() !=
+                                catalog.lineText(line).trim())
+                              Rt(
+                                dialogueMeaning(context, line, catalog),
+                                raw: true,
+                                size: 13,
+                                weight: FontWeight.w500,
+                                color: R.muted,
+                              ),
+                          ],
+                        ),
+                      ),
+                      rIconButton(
+                        'audio',
+                        () => voice.say(catalog.lineText(line)),
+                        key: ValueKey(
+                          'dialogue-line-${line.id ?? line.wordId}',
+                        ),
+                        label: 'Play phrase',
+                        color: Colors.transparent,
+                        foreground: R.teal,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        const SizedBox(height: 6),
+        RButton(
+          key: ValueKey('dialogue-play-${d.id}'),
+          color: Colors.white,
+          border: R.outline,
+          onTap: () => voice.say(d.lines.map(catalog.lineText).join(' ')),
+          child: const Rt(
+            'Play whole dialogue',
+            color: R.teal,
+            size: 14,
+            align: TextAlign.center,
           ),
         ),
       ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => switch (part) {
+    'sign' => core(context, lesson.core!),
+    'words' when card.sign == null => core(context, lesson.core!),
+    'words' => words(context),
+    'expressions' => sentences(context),
+    _ => dialogue(context),
+  };
+}
+
+class _Pill extends StatelessWidget {
+  final String icon, label;
+  final VoidCallback onTap;
+  final bool filled;
+  const _Pill({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onTap,
+    this.filled = false,
+  });
+  @override
+  Widget build(BuildContext context) => Material(
+    color: filled ? R.teal : Colors.white,
+    shape: StadiumBorder(side: BorderSide(color: filled ? R.teal : R.outline)),
+    child: InkWell(
+      customBorder: const StadiumBorder(),
+      onTap: onTap,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 44),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Ri(icon, size: 20, color: filled ? Colors.white : R.teal),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Rt(
+                  label,
+                  raw: true,
+                  size: 14,
+                  color: filled ? Colors.white : R.teal,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     ),
   );
 }

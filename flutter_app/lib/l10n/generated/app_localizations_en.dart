@@ -3167,20 +3167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uCollectionStart => 'Go to Learn';
 
   @override
-  String get uCoreSign => 'Key sign';
-
-  @override
-  String get uPartLearned => 'Got it';
-
-  @override
-  String get uPartDone => 'Learned';
-
-  @override
-  String uPartCheck(String p0) {
-    return 'Mark “$p0” as learned';
-  }
-
-  @override
   String get uBackToCards => 'Back to all cards';
 
   @override
@@ -3189,7 +3175,36 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get uOpenCards => 'Choose a card to study';
+  String get uStepSign => 'Sign';
+
+  @override
+  String get uStepWord => 'Word';
+
+  @override
+  String get uStepWords => 'Related words';
+
+  @override
+  String get uStepSentences => 'Useful sentences';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return 'Step $p0 of $p1';
+  }
+
+  @override
+  String get uNextStep => 'Next';
+
+  @override
+  String get uPrevStep => 'Back';
+
+  @override
+  String get uFinishCard => 'Finish card';
+
+  @override
+  String get uCardDoneTitle => 'Card complete!';
+
+  @override
+  String get uAiExample => 'AI example';
 
   @override
   String get content_coffee_meaning => 'Coffee';

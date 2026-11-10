@@ -7,13 +7,16 @@ import '../l10n/content_localization.dart';
 import '../l10n/localization.dart';
 import '../learning_store.dart';
 import '../reading/category_learning_store.dart';
+import '../reading/integrated_cards.dart';
 import '../reading/reading_position.dart';
 import '../voice_service.dart';
 import 'reference_category_test.dart';
-import 'reference_collection.dart';
 import 'reference_integrated_card.dart';
 import 'reference_widgets.dart';
 
+/// One card's mini lesson: sign → related words → sentences (or a
+/// dialogue), one step at a time inside the same card. Other cards are
+/// chosen from the category card grid, not from here.
 class ReferenceLesson extends StatefulWidget {
   final TravelCategory category;
   final LearningStore store;
@@ -25,12 +28,13 @@ class ReferenceLesson extends StatefulWidget {
   final double initialOffset;
   final TravelCatalog? catalog;
 
-  /// Opens this card (from the category card grid) instead of the bookmark.
+  /// The card to study (from the card grid). Without it the sign, bookmark
+  /// or older reading position chooses the card, as before.
   final String? initialCardId;
 
-  /// True when the category card grid is the screen underneath, so the
-  /// last card can lead back to it instead of stopping.
-  final bool fromGrid;
+  /// The learning store of the screen underneath (the card grid), so a
+  /// custom [catalog] still shares one store between grid and lesson.
+  final CategoryLearningStore? study;
   const ReferenceLesson({
     super.key,
     required this.category,
@@ -42,126 +46,135 @@ class ReferenceLesson extends StatefulWidget {
     this.initialOffset = 0,
     this.catalog,
     this.initialCardId,
-    this.fromGrid = false,
+    this.study,
   });
   @override
   State<ReferenceLesson> createState() => _ReferenceLessonState();
 }
 
 class _ReferenceLessonState extends State<ReferenceLesson> {
-  late final CategoryLearningStore study = widget.catalog == null
-      ? widget.reading.integrated
-      : CategoryLearningStore(widget.store.prefs, catalog: widget.catalog);
+  late final bool ownStudy = widget.study == null && widget.catalog != null;
+  late final CategoryLearningStore study =
+      widget.study ??
+      (ownStudy
+          ? CategoryLearningStore(widget.store.prefs, catalog: widget.catalog)
+          : widget.reading.integrated);
   TravelCatalog get data => widget.catalog ?? travelCatalog;
   String get id => widget.category.id;
   late final cards = study.cards(id);
-  late final PageController pages;
-  int item = 0;
-  bool busy = false;
-  double offset = 0;
+  late final IntegratedCard? card;
+  late final CardLesson lesson;
+  late final List<String> steps;
+  int step = 0;
+  bool busy = false, finished = false;
+
   @override
   void initState() {
     super.initState();
+    final index = initialCard();
+    card = index < 0 ? null : cards[index];
+    lesson = card == null ? const CardLesson() : cardLesson(card!);
+    steps = lesson.parts;
+    // Resume at the first step that is not saved yet.
+    if (card != null) {
+      final done = study.partsDone(id, card!);
+      step = steps.indexWhere((p) => !done.contains(p));
+      if (step < 0) step = 0;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(study.remember(id, card!.id, 0));
+      });
+    }
+  }
+
+  int initialCard() {
     final saved = study.state(id);
-    item = cards.indexWhere((c) => c.id == saved.position);
+    var item = cards.indexWhere((c) => c.id == widget.initialCardId);
+    if (item >= 0) return item;
     if (widget.initialSignId != null) {
       item = cards.indexWhere((c) => c.sign?.id == widget.initialSignId);
     }
+    if (item < 0) item = cards.indexWhere((c) => c.id == saved.position);
     if (item < 0 && widget.reading.forCategory(id) != null) {
-      final legacy = widget.reading.forCategory(id);
-      var words = legacy?.step == 0
-          ? data.signsFor(id)
-          : legacy?.step == 2
-          ? data.sentencesFor(id)
-          : data.wordsFor(id);
-      if (legacy?.step == 1 && legacy?.sourceSignId != null) {
-        final related = data
-            .relatedWordsForSign(legacy!.sourceSignId!)
-            .where((word) => data.contains(id, word.id))
-            .toList();
-        final relatedIds = related.map((word) => word.id).toSet();
-        words = [
-          ...related,
-          ...words.where((word) => !relatedIds.contains(word.id)),
-        ];
-      }
-      final oldId = words.isEmpty
-          ? null
-          : legacy?.signId ??
-                words[(legacy?.item ?? 0).clamp(0, words.length - 1)].id;
-      item = cards.indexWhere(
-        (c) => c.sign?.id == oldId || c.words.any((w) => w.id == oldId),
-      );
-      if (legacy?.step == 2 && legacy?.conversationSection == 'dialogues') {
-        final dialogues = data.dialoguesFor(id);
-        final dialogue = dialogues.isEmpty
-            ? null
-            : dialogues[legacy!.item.clamp(0, dialogues.length - 1)];
-        item = cards.indexWhere(
-          (c) => c.dialogue != null && c.dialogue!.id == dialogue?.id,
-        );
-      }
+      item = legacyCard(widget.reading.forCategory(id)!);
     }
-    final picked = cards.indexWhere((c) => c.id == widget.initialCardId);
-    if (picked >= 0) item = picked;
-    item = item.clamp(0, (cards.length - 1).clamp(0, 99999));
-    offset = saved.position == null ? widget.initialOffset : saved.offset;
-    if (picked >= 0 && saved.position != widget.initialCardId) offset = 0;
-    pages = PageController(initialPage: item, keepPage: false);
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted && cards.isNotEmpty) remember();
-    });
+    return cards.isEmpty ? -1 : item.clamp(0, cards.length - 1);
   }
 
-  void remember() => unawaited(study.remember(id, cards[item].id, offset));
-  Future<void> move(int next) async {
-    if (busy || next < 0 || next >= cards.length || !pages.hasClients) return;
-    if (MediaQuery.disableAnimationsOf(context)) {
-      pages.jumpToPage(next);
-    } else {
-      await pages.animateToPage(
-        next,
-        duration: const Duration(milliseconds: 260),
-        curve: Curves.easeOutCubic,
+  /// Maps a reading position saved by the older step-based lessons.
+  int legacyCard(ReadingPosition legacy) {
+    var words = legacy.step == 0
+        ? data.signsFor(id)
+        : legacy.step == 2
+        ? data.sentencesFor(id)
+        : data.wordsFor(id);
+    if (legacy.step == 1 && legacy.sourceSignId != null) {
+      final related = data
+          .relatedWordsForSign(legacy.sourceSignId!)
+          .where((word) => data.contains(id, word.id))
+          .toList();
+      final relatedIds = related.map((word) => word.id).toSet();
+      words = [
+        ...related,
+        ...words.where((word) => !relatedIds.contains(word.id)),
+      ];
+    }
+    final oldId = words.isEmpty
+        ? null
+        : legacy.signId ?? words[legacy.item.clamp(0, words.length - 1)].id;
+    var item = cards.indexWhere(
+      (c) => c.sign?.id == oldId || c.words.any((w) => w.id == oldId),
+    );
+    if (legacy.step == 2 && legacy.conversationSection == 'dialogues') {
+      final dialogues = data.dialoguesFor(id);
+      final dialogue = dialogues.isEmpty
+          ? null
+          : dialogues[legacy.item.clamp(0, dialogues.length - 1)];
+      item = cards.indexWhere(
+        (c) => c.dialogue != null && c.dialogue!.id == dialogue?.id,
       );
     }
+    return item;
   }
 
   /// Taps that arrive while this page is still sliding in belong to the
-  /// previous screen (for example a repeated "Learn" tap on a sign detail).
+  /// previous screen (for example a repeated tap on a grid card).
   bool get entering {
     final status = ModalRoute.of(context)?.animation?.status;
     return status != null && status != AnimationStatus.completed;
   }
 
-  Future<void> complete() async {
-    if (busy || cards.isEmpty || entering) return;
-    final card = cards[item];
-    if (study.completed(id).contains(card.id)) {
-      final next = study.nextUnfinished(id, item);
-      if (next != null) await move(next);
+  /// Saves the current step (once) and moves on; the last step completes
+  /// the card in the same write and shows the completion view.
+  Future<void> next() async {
+    final current = card;
+    if (busy || entering || current == null || steps.isEmpty) return;
+    final part = steps[step];
+    // Reviewing a finished card simply returns to the grid at the end.
+    if (step + 1 >= steps.length && study.completed(id).contains(current.id)) {
+      await Navigator.maybePop(context);
       return;
     }
-    setState(() => busy = true);
-    final ok = await study.complete(id, card.id);
-    if (!mounted) return;
-    setState(() => busy = false);
-    if (!ok) return;
-    final next =
-        item + 1 < cards.length &&
-            !study.completed(id).contains(cards[item + 1].id)
-        ? item + 1
-        : study.nextUnfinished(id, item);
-    if (next != null) await move(next);
+    if (!study.partsDone(id, current).contains(part)) {
+      setState(() => busy = true);
+      final ok = await study.completePart(id, current.id, part);
+      if (!mounted) return;
+      setState(() => busy = false);
+      if (!ok) return;
+    }
+    unawaited(widget.voice.stop());
+    setState(() {
+      if (step + 1 < steps.length) {
+        step++;
+      } else {
+        finished = true;
+      }
+    });
   }
 
-  /// Checks off one part of the current card. Like [complete], taps that
-  /// land while the page slides in are ignored.
-  Future<void> part(String name) async {
-    if (busy || cards.isEmpty || entering) return;
-    setState(() => busy = true);
-    await study.completePart(id, cards[item].id, name);
-    if (mounted) setState(() => busy = false);
+  void previous() {
+    if (busy || step == 0) return;
+    unawaited(widget.voice.stop());
+    setState(() => step--);
   }
 
   Future<void> test() async {
@@ -179,359 +192,324 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
 
   @override
   void dispose() {
-    pages.dispose();
-    if (widget.catalog != null) study.dispose();
+    if (ownStudy) study.dispose();
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: study,
-    builder: (context, _) {
-      final done = study.completed(id);
-      final percent = (study.progress(id) * 100).round();
-      final completeLabel = done.contains(cards.isEmpty ? '' : cards[item].id);
-      return PopScope(
-        onPopInvokedWithResult: (didPop, _) {
-          if (didPop) widget.voice.stop();
-        },
-        child: RPage(
-          title: categoryName(context, widget.category),
-          footer: rFooter(
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                ListenableBuilder(
-                  listenable: widget.voice,
-                  builder: (context, _) => widget.voice.hasError
-                      ? Padding(
-                          padding: const EdgeInsets.only(bottom: 8),
-                          child: Semantics(
-                            liveRegion: true,
-                            child: Rt(
-                              widget.voice.status,
-                              size: 12,
-                              color: R.red,
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-                if (study.saveFailed)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Semantics(
-                      liveRegion: true,
-                      child: Rt(
-                        uiKey(context, 'uSaveFailed'),
-                        raw: true,
-                        size: 13,
-                        color: R.red,
-                      ),
-                    ),
-                  ),
-                if (study.ready(id))
-                  RButton(
-                    key: const ValueKey('category-test-start'),
-                    onTap: busy || !study.testAvailable(id) ? null : test,
-                    child: Rt(
-                      uiKey(
-                        context,
-                        study.session(id)?.passed == true
-                            ? 'uPracticeTest'
-                            : 'uCategoryTest',
-                      ),
-                      raw: true,
-                      color: Colors.white,
-                      align: TextAlign.center,
-                    ),
-                  )
-                else
-                  RButton(
-                    key: const ValueKey('integrated-complete'),
-                    onTap: busy || cards.isEmpty ? null : complete,
-                    color: completeLabel ? R.tealSoft : R.teal,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (completeLabel) ...[
-                          const Ri('check', color: R.teal),
-                          const SizedBox(width: 6),
-                        ],
-                        Flexible(
-                          child: Rt(
-                            uiKey(
-                              context,
-                              completeLabel
-                                  ? 'uCompletedNext'
-                                  : 'uCompleteCard',
-                            ),
-                            raw: true,
-                            color: completeLabel ? R.teal : Colors.white,
-                            align: TextAlign.center,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                if (study.ready(id) && !study.testAvailable(id))
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Rt(
-                      uiKey(context, 'uTestUnavailable'),
-                      raw: true,
-                      size: 12,
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          child: Column(
+  Widget indicator(BuildContext context) {
+    final done = study.partsDone(id, card!);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
             children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Rt(
-                      '${categoryName(context, widget.category)} · ${uiKey(context, 'uProgress', args: ['$percent'])}',
-                      key: const ValueKey('integrated-progress'),
-                      raw: true,
-                      size: 14,
-                    ),
-                    const SizedBox(height: 4),
-                    Rt(
-                      uiKey(
-                        context,
-                        'uCompletedCount',
-                        args: ['${done.length}', '${cards.length}'],
-                      ),
-                      raw: true,
-                      size: 12,
-                      color: R.muted,
-                    ),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(
-                      value: study.progress(id),
-                      minHeight: 4,
-                    ),
-                    // On the last card, say how many cards are still open
-                    // instead of leaving "Next" with nowhere to go.
-                    if (!study.ready(id) &&
-                        cards.isNotEmpty &&
-                        item == cards.length - 1 &&
-                        completeLabel)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 6),
-                        child: Rt(
-                          uiKey(
-                            context,
-                            'uCardsLeft',
-                            args: ['${cards.length - done.length}'],
-                          ),
-                          key: const ValueKey('lesson-cards-left'),
-                          raw: true,
-                          size: 12,
-                          color: R.teal,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: TweenAnimationBuilder<double>(
-                  key: const ValueKey('integrated-entry'),
-                  tween: Tween(begin: 0, end: 1),
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 280),
-                  builder: (context, value, child) => Opacity(
-                    opacity: value,
-                    child: Transform.translate(
-                      offset: Offset(0, (1 - value) * 12),
-                      child: child,
+              for (var i = 0; i < steps.length; i++) ...[
+                if (i > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 200),
+                    height: 6,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(3),
+                      color: finished || done.contains(steps[i])
+                          ? R.teal
+                          : i == step
+                          ? R.teal.withValues(alpha: .45)
+                          : R.tealSoft,
                     ),
                   ),
-                  child: cards.isEmpty
-                      ? Center(child: Rt(uiKey(context, 'cNoCards'), raw: true))
-                      : PageView.builder(
-                          key: const ValueKey('integrated-cards'),
-                          controller: pages,
-                          itemCount: cards.length,
-                          physics: busy
-                              ? const NeverScrollableScrollPhysics()
-                              : null,
-                          onPageChanged: (next) {
-                            widget.voice.stop();
-                            setState(() {
-                              item = next;
-                              offset = 0;
-                            });
-                            remember();
-                          },
-                          itemBuilder: (context, i) => _IntegratedScrollCard(
-                            key: ValueKey(cards[i].key),
-                            offset: i == item ? offset : 0,
-                            onScroll: (value) {
-                              if (i == item) {
-                                offset = value;
-                                remember();
-                              }
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                              child: Column(
-                                children: [
-                                  if (done.contains(cards[i].id))
-                                    Padding(
-                                      padding: const EdgeInsets.only(bottom: 6),
-                                      child: Row(
-                                        children: [
-                                          const Ri(
-                                            'check',
-                                            color: R.teal,
-                                            size: 18,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Flexible(
-                                            child: Rt(
-                                              uiKey(context, 'uCardCompleted'),
-                                              raw: true,
-                                              color: R.teal,
-                                              size: 12,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  IntegratedCardContent(
-                                    card: cards[i],
-                                    catalog: data,
-                                    store: widget.store,
-                                    voice: widget.voice,
-                                    done: study.partsDone(id, cards[i]),
-                                    onPart: i == item && !busy ? part : null,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 6),
+          Rt(
+            finished
+                ? uiKey(context, 'uCardCompleted')
+                : '${uiKey(context, 'uStepOf', args: ['${step + 1}', '${steps.length}'])} · ${stepLabel(context, card!, steps[step])}',
+            key: const ValueKey('lesson-step-label'),
+            raw: true,
+            size: 13,
+            color: R.teal,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget completion(BuildContext context) {
+    final done = study.completed(id).length;
+    return Center(
+      key: const ValueKey('lesson-complete'),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: RSurface(
+          radius: 24,
+          padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: .6, end: 1),
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 450),
+                curve: Curves.elasticOut,
+                builder: (context, value, child) =>
+                    Transform.scale(scale: value, child: child),
+                child: Container(
+                  width: 84,
+                  height: 84,
+                  decoration: const BoxDecoration(
+                    color: R.teal,
+                    shape: BoxShape.circle,
+                  ),
+                  alignment: Alignment.center,
+                  child: const Ri(
+                    'check',
+                    size: 44,
+                    color: Colors.white,
+                    stroke: 2.6,
+                  ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
-                child: Row(
-                  children: [
-                    rIconButton(
-                      'left',
-                      busy || item == 0 ? null : () => move(item - 1),
-                      key: const ValueKey('lesson-previous-card'),
-                      label: uiKey(context, 'uPreviousCard'),
-                      border: R.outline,
-                    ),
-                    Expanded(
-                      child: Rt(
-                        '${cards.isEmpty ? 0 : item + 1} / ${cards.length}',
-                        key: const ValueKey('lesson-card-position'),
-                        raw: true,
-                        size: 12,
-                        align: TextAlign.center,
-                      ),
-                    ),
-                    rIconButton(
-                      'right',
-                      busy
-                          ? null
-                          : item + 1 < cards.length
-                          ? () => move(item + 1)
-                          // The last card returns to the card grid.
-                          : widget.fromGrid
-                          ? () => Navigator.maybePop(context)
-                          : null,
-                      key: const ValueKey('lesson-next-card'),
-                      label: uiKey(
-                        context,
-                        item + 1 >= cards.length && widget.fromGrid
-                            ? 'uBackToCards'
-                            : 'uNextCard',
-                      ),
-                      border: R.outline,
-                    ),
-                    const SizedBox(width: 6),
-                    rIconButton(
-                      'collection',
-                      () async {
-                        await widget.voice.stop();
-                        if (!context.mounted) return;
-                        await Navigator.push(
-                          context,
-                          MaterialPageRoute<void>(
-                            builder: (_) => ReferenceCollection(
-                              collection: widget.reading.collection,
-                              integrated: study,
-                              voice: widget.voice,
-                            ),
-                          ),
-                        );
-                        widget.voice.stop();
-                      },
-                      key: const ValueKey('lesson-collection'),
-                      label: uiKey(context, 'cCollection'),
-                      color: R.tealSoft,
-                      foreground: R.teal,
-                    ),
-                  ],
+              const SizedBox(height: 18),
+              Rt(
+                uiKey(context, 'uCardDoneTitle'),
+                raw: true,
+                size: 24,
+                weight: FontWeight.w800,
+                align: TextAlign.center,
+              ),
+              const SizedBox(height: 4),
+              Rt(
+                integratedTitle(context, card!),
+                raw: true,
+                size: 17,
+                color: R.muted,
+                align: TextAlign.center,
+              ),
+              const SizedBox(height: 20),
+              Rt(
+                uiKey(
+                  context,
+                  'uCompletedCount',
+                  args: ['$done', '${cards.length}'],
+                ),
+                raw: true,
+                size: 13,
+                color: R.muted,
+              ),
+              const SizedBox(height: 6),
+              SizedBox(
+                width: 200,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(4),
+                  child: LinearProgressIndicator(
+                    value: study.progress(id),
+                    minHeight: 6,
+                    color: R.teal,
+                    backgroundColor: R.tealSoft,
+                  ),
                 ),
               ),
             ],
           ),
         ),
-      );
-    },
-  );
-}
+      ),
+    );
+  }
 
-class _IntegratedScrollCard extends StatefulWidget {
-  final double offset;
-  final Widget child;
-  final ValueChanged<double> onScroll;
-  const _IntegratedScrollCard({
-    super.key,
-    required this.offset,
-    required this.child,
-    required this.onScroll,
-  });
-  @override
-  State<_IntegratedScrollCard> createState() => _IntegratedScrollCardState();
-}
-
-class _IntegratedScrollCardState extends State<_IntegratedScrollCard> {
-  late final scroll = ScrollController(initialScrollOffset: widget.offset);
-  @override
-  void dispose() {
-    scroll.dispose();
-    super.dispose();
+  Widget footer(BuildContext context) {
+    final last = step + 1 >= steps.length;
+    final reviewing = card != null && study.completed(id).contains(card!.id);
+    return rFooter(
+      Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ListenableBuilder(
+            listenable: widget.voice,
+            builder: (context, _) => widget.voice.hasError
+                ? Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Rt(
+                        widget.voice.status,
+                        size: 12,
+                        color: R.red,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  )
+                : const SizedBox.shrink(),
+          ),
+          if (study.saveFailed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Semantics(
+                liveRegion: true,
+                child: Rt(
+                  uiKey(context, 'uSaveFailed'),
+                  raw: true,
+                  size: 13,
+                  color: R.red,
+                ),
+              ),
+            ),
+          if (finished) ...[
+            if (study.ready(id) && study.testAvailable(id))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: RButton(
+                  key: const ValueKey('category-test-start'),
+                  onTap: busy ? null : test,
+                  child: Rt(
+                    uiKey(
+                      context,
+                      study.session(id)?.passed == true
+                          ? 'uPracticeTest'
+                          : 'uCategoryTest',
+                    ),
+                    raw: true,
+                    color: Colors.white,
+                    align: TextAlign.center,
+                  ),
+                ),
+              ),
+            RButton(
+              key: const ValueKey('lesson-finish'),
+              color: study.ready(id) ? Colors.white : R.teal,
+              border: study.ready(id) ? R.outline : null,
+              onTap: () => Navigator.maybePop(context),
+              child: Rt(
+                uiKey(context, 'uBackToCards'),
+                raw: true,
+                color: study.ready(id) ? R.teal : Colors.white,
+                align: TextAlign.center,
+              ),
+            ),
+          ] else
+            Row(
+              children: [
+                if (step > 0) ...[
+                  Expanded(
+                    flex: 2,
+                    child: RButton(
+                      key: const ValueKey('lesson-step-back'),
+                      color: Colors.white,
+                      border: R.outline,
+                      onTap: busy ? null : previous,
+                      child: Rt(
+                        uiKey(context, 'uPrevStep'),
+                        raw: true,
+                        color: R.ink,
+                        align: TextAlign.center,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                ],
+                Expanded(
+                  flex: 3,
+                  child: RButton(
+                    key: const ValueKey('lesson-step-next'),
+                    onTap: busy || card == null ? null : next,
+                    child: Rt(
+                      uiKey(
+                        context,
+                        !last
+                            ? 'uNextStep'
+                            : reviewing
+                            ? 'uBackToCards'
+                            : 'uFinishCard',
+                      ),
+                      raw: true,
+                      color: Colors.white,
+                      align: TextAlign.center,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
   }
 
   @override
-  Widget build(BuildContext context) =>
-      NotificationListener<ScrollEndNotification>(
-        onNotification: (n) {
-          if (n.metrics.axis == Axis.vertical) {
-            widget.onScroll(n.metrics.pixels.clamp(0, double.infinity));
-          }
-          return false;
-        },
-        child: SingleChildScrollView(controller: scroll, child: widget.child),
-      );
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: study,
+    builder: (context, _) => PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) widget.voice.stop();
+      },
+      child: RPage(
+        title: card == null
+            ? categoryName(context, widget.category)
+            : integratedTitle(context, card!),
+        footer: footer(context),
+        child: card == null
+            ? Center(child: Rt(uiKey(context, 'cNoCards'), raw: true))
+            : Column(
+                key: ValueKey('lesson-card-${card!.id}'),
+                children: [
+                  indicator(context),
+                  Expanded(
+                    child: AnimatedSwitcher(
+                      duration: MediaQuery.disableAnimationsOf(context)
+                          ? Duration.zero
+                          : const Duration(milliseconds: 220),
+                      switchInCurve: Curves.easeOutCubic,
+                      switchOutCurve: Curves.easeInCubic,
+                      // Short steps start at the top, under the step bar.
+                      layoutBuilder: (current, previous) => Stack(
+                        alignment: Alignment.topCenter,
+                        children: [...previous, ?current],
+                      ),
+                      transitionBuilder: (child, animation) => FadeTransition(
+                        opacity: animation,
+                        child: SlideTransition(
+                          position: Tween(
+                            begin: const Offset(.06, 0),
+                            end: Offset.zero,
+                          ).animate(animation),
+                          child: child,
+                        ),
+                      ),
+                      child: finished
+                          ? completion(context)
+                          : SingleChildScrollView(
+                              key: ValueKey('lesson-step-${steps[step]}'),
+                              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                              child: RSurface(
+                                radius: 24,
+                                padding: const EdgeInsets.all(16),
+                                child: CardLessonStep(
+                                  card: card!,
+                                  lesson: lesson,
+                                  part: steps[step],
+                                  catalog: data,
+                                  store: widget.store,
+                                  voice: widget.voice,
+                                ),
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
+      ),
+    ),
+  );
 }
 
 /// Starts (or resumes) the category test and opens it. Shared by the card
-/// grid and the card detail so both keep the same saved test session.
+/// grid and the card lesson so both keep the same saved test session.
 Future<bool> openCategoryTest(
   BuildContext context, {
   required TravelCategory category,

@@ -3009,20 +3009,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get uCollectionStart => '学習へ';
 
   @override
-  String get uCoreSign => 'メインの看板';
-
-  @override
-  String get uPartLearned => '覚えた';
-
-  @override
-  String get uPartDone => '習得';
-
-  @override
-  String uPartCheck(String p0) {
-    return '「$p0」を習得済みにする';
-  }
-
-  @override
   String get uBackToCards => 'カード一覧へ戻る';
 
   @override
@@ -3031,7 +3017,36 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get uOpenCards => '学ぶカードを選んでください';
+  String get uStepSign => '看板';
+
+  @override
+  String get uStepWord => '単語';
+
+  @override
+  String get uStepWords => '関連する単語';
+
+  @override
+  String get uStepSentences => '使えるフレーズ';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return 'ステップ $p0/$p1';
+  }
+
+  @override
+  String get uNextStep => '次へ';
+
+  @override
+  String get uPrevStep => '戻る';
+
+  @override
+  String get uFinishCard => '学習完了';
+
+  @override
+  String get uCardDoneTitle => 'カード学習完了！';
+
+  @override
+  String get uAiExample => 'AI例';
 
   @override
   String get content_coffee_meaning => 'コーヒー';
@@ -7084,20 +7099,6 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get uCollectionStart => '学習へ';
 
   @override
-  String get uCoreSign => 'メインの看板';
-
-  @override
-  String get uPartLearned => '覚えた';
-
-  @override
-  String get uPartDone => '習得';
-
-  @override
-  String uPartCheck(String p0) {
-    return '「$p0」を習得済みにする';
-  }
-
-  @override
   String get uBackToCards => 'カード一覧へ戻る';
 
   @override
@@ -7106,7 +7107,36 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   }
 
   @override
-  String get uOpenCards => '学ぶカードを選んでください';
+  String get uStepSign => '看板';
+
+  @override
+  String get uStepWord => '単語';
+
+  @override
+  String get uStepWords => '関連する単語';
+
+  @override
+  String get uStepSentences => '使えるフレーズ';
+
+  @override
+  String uStepOf(String p0, String p1) {
+    return 'ステップ $p0/$p1';
+  }
+
+  @override
+  String get uNextStep => '次へ';
+
+  @override
+  String get uPrevStep => '戻る';
+
+  @override
+  String get uFinishCard => '学習完了';
+
+  @override
+  String get uCardDoneTitle => 'カード学習完了！';
+
+  @override
+  String get uAiExample => 'AI例';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

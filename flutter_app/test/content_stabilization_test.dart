@@ -194,10 +194,15 @@ void main() {
           store: store,
           voice: voice,
           reading: reading,
-          initialStep: 2,
+          initialSignId: 'sign:checkout',
         ),
         locale: hk,
       );
+      // The card's mini lesson: sign, related words, then its sentences.
+      for (var i = 0; i < 2; i++) {
+        await t.tap(find.byKey(const ValueKey('lesson-step-next')));
+        await t.pumpAndSettle();
+      }
       await reveal(t, find.text('麻煩結帳。'));
       expect(find.text('계산해 주세요.'), findsOneWidget);
       await mount(

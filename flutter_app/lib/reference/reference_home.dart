@@ -127,7 +127,6 @@ class _ReferenceHomeState extends State<ReferenceHome>
                 initialStep: signId == null ? resume?.step ?? 0 : 0,
                 initialSignId: signId,
                 initialOffset: resume?.offset ?? 0,
-                fromGrid: true,
               )
             : null,
       ),

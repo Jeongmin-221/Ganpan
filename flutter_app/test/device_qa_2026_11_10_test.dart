@@ -225,44 +225,42 @@ void main() {
     );
     await t.tap(find.byKey(const ValueKey('open')));
     await t.pump();
-    return (reading.integrated, find.byKey(const ValueKey('integrated-complete')));
+    return (reading.integrated, find.byKey(const ValueKey('lesson-step-next')));
   }
 
   testWidgets('F3: taps that land while the lesson slides in are ignored', (
     t,
   ) async {
-    final (study, complete) = await lessonFixture(t);
+    final (study, next) = await lessonFixture(t);
     await t.pump(const Duration(milliseconds: 60));
-    expect(complete, findsOneWidget);
-    await t.tap(complete, warnIfMissed: false);
+    expect(next, findsOneWidget);
+    await t.tap(next, warnIfMissed: false);
     await t.pumpAndSettle();
+    final card = study.cards('cafe').first;
+    expect(study.partsDone('cafe', card), isEmpty);
+    await t.tap(next);
+    await t.pumpAndSettle();
+    // One deliberate tap saves one step, never the whole card.
+    expect(study.partsDone('cafe', card), hasLength(1));
     expect(study.completed('cafe'), isEmpty);
-    await t.tap(complete);
-    await t.pumpAndSettle();
-    expect(study.completed('cafe'), hasLength(1));
   });
 
   testWidgets(
-    'F7: the last card leads back to an unfinished card and says how many',
-    timeout: const Timeout(Duration(seconds: 90)),
+    'F7: finishing a card never dead-ends; it leads back to the card list',
     (t) async {
-      final (study, complete) = await lessonFixture(t);
+      final (study, next) = await lessonFixture(t);
       await t.pumpAndSettle();
-      final cards = study.cards('cafe');
-      // Complete everything except the second card, ending on the last card.
-      for (var i = 0; i < cards.length; i++) {
-        if (i == 1) continue;
-        await study.complete('cafe', cards[i].id);
-      }
-      for (var i = 0; i < cards.length - 1; i++) {
-        await t.tap(find.byKey(const ValueKey('lesson-next-card')));
+      final card = study.cards('cafe').first;
+      for (var i = 0; i < cardParts(card).length; i++) {
+        await t.tap(next);
         await t.pumpAndSettle();
       }
-      expect(find.byKey(const ValueKey('lesson-cards-left')), findsOneWidget);
-      expect(find.textContaining('1 cards left'), findsOneWidget);
-      await t.tap(complete);
+      expect(study.completed('cafe'), {card.id});
+      expect(find.byKey(const ValueKey('lesson-complete')), findsOneWidget);
+      await t.tap(find.byKey(const ValueKey('lesson-finish')));
       await t.pumpAndSettle();
-      expect(find.text('2 / ${cards.length}'), findsOneWidget);
+      expect(find.byType(ReferenceLesson), findsNothing);
+      expect(find.byKey(const ValueKey('open')), findsOneWidget);
     },
   );
 
