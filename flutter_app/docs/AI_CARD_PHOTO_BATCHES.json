@@ -374,6 +374,176 @@
    "cards": [
     "restaurant/sign/sign:order"
    ]
+  },
+  "expression/vocab:side-dish": {
+   "manifestKey": "expression/vocab:side-dish",
+   "batch": "03",
+   "date": "2026-11-10",
+   "scene": "Close documentary food photograph of several small Korean banchan bowls (kimchi, seasoned greens, bean sprouts) on a used stainless restaurant table; a small real counter food-label tent beside bowls.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Close documentary food photograph of several small Korean banchan bowls (kimchi, seasoned greens, bean sprouts) on a used stainless restaurant table; a small real counter food-label tent beside bowls. Core Korean text VERBATIM: \"반찬\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-vocab-side-dish.jpg",
+   "exactKoreanText": "반찬",
+   "original": "output/imagegen/traversation/originals/expression-vocab-side-dish.png",
+   "originalSha256": "a46f8fcbbbb747fd357a419e822d90eed63e9075a895038a01326ecbb3686fa7",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "7a5e5becfbc8a497aa9c4e531db3cd27bd397bfe8489eea6fa40da768ce1f24e",
+   "bytes": 115831,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/expression/vocab:side-dish"
+   ]
+  },
+  "dialogue/dialogue:takeaway": {
+   "manifestKey": "dialogue/dialogue:takeaway",
+   "batch": "03",
+   "date": "2026-11-10",
+   "scene": "Traveler ordering at a Korean snack-shop counter, worker holding a paper takeaway bag and indicating eat-in stools. Natural side-view human interaction. A real phone resting in foreground displays the exact Korean dialogue phrase in a simple large translation note.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler ordering at a Korean snack-shop counter, worker holding a paper takeaway bag and indicating eat-in stools. Natural side-view human interaction. A real phone resting in foreground displays the exact Korean dialogue phrase in a simple large translation note. Core Korean text VERBATIM: \"드시고 가세요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-takeaway.jpg",
+   "exactKoreanText": "드시고 가세요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-takeaway.png",
+   "originalSha256": "234d94a89ef9d16326304cd23cd1572466ad45fb969a0d5ac71f4c29b4ed1f57",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "b51663c63e06bb79a5b95415239c7e91180a951944930b931d64d7d6426aee9b",
+   "bytes": 114572,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/dialogue/dialogue:takeaway"
+   ]
+  },
+  "dialogue/dialogue:restaurant-dine-in": {
+   "manifestKey": "dialogue/dialogue:restaurant-dine-in",
+   "batch": "03",
+   "date": "2026-11-10",
+   "scene": "Traveler couple at a modest Korean restaurant doorway as a server points to an available table for two, visible tableware and practical interior. One traveler's real phone in foreground displays the exact Korean request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler couple at a modest Korean restaurant doorway as a server points to an available table for two, visible tableware and practical interior. One traveler's real phone in foreground displays the exact Korean request. Core Korean text VERBATIM: \"두 명인데, 자리가 있나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-restaurant-dine-in.jpg",
+   "exactKoreanText": "두 명인데, 자리가 있나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-restaurant-dine-in.png",
+   "originalSha256": "ba02fe92f6fe8811ef9b379176f2546a238f11b74fbde0ad5dc33cb1abe0c521",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "eb85c15f917157d1149768aa27d570ed96b887ccdcbe2df4ee4f197afb199769",
+   "bytes": 117777,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/dialogue/dialogue:restaurant-dine-in"
+   ]
+  },
+  "dialogue/dialogue:restaurant-allergy": {
+   "manifestKey": "dialogue/dialogue:restaurant-allergy",
+   "batch": "03",
+   "date": "2026-11-10",
+   "scene": "At a Korean restaurant, traveler consults a staff member about ingredients, small peanut bowl kept separately beside a plain menu. Foreground phone held naturally by traveler displays the exact allergy phrase as readable Korean translation text.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: At a Korean restaurant, traveler consults a staff member about ingredients, small peanut bowl kept separately beside a plain menu. Foreground phone held naturally by traveler displays the exact allergy phrase as readable Korean translation text. Core Korean text VERBATIM: \"땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-restaurant-allergy.jpg",
+   "exactKoreanText": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-restaurant-allergy.png",
+   "originalSha256": "e05c1dbee642665b08b149a34b1a02ec395a5b80546c02ffefa8f32acbb657fc",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "77be213d71247b3708fdddf27740e5d66a8048fd7c7cc7fe2d2fb0e8b614a26b",
+   "bytes": 112385,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/dialogue/dialogue:restaurant-allergy"
+   ]
+  },
+  "sign:order-counter": {
+   "manifestKey": "sign:order-counter",
+   "batch": "03",
+   "date": "2026-11-10",
+   "scene": "Bright Korean cafe counter with cashier area, espresso equipment and a real suspended order-counter sign. Three-quarter customer viewpoint, late morning.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Bright Korean cafe counter with cashier area, espresso equipment and a real suspended order-counter sign. Three-quarter customer viewpoint, late morning. Core Korean text VERBATIM: \"주문하는 곳\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-order-counter.jpg",
+   "exactKoreanText": "주문하는 곳",
+   "original": "output/imagegen/traversation/originals/sign-order-counter.png",
+   "originalSha256": "a3fafbf63151c809cdf99b2daef54693d14d77eb32cbcaf30769297982658be5",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "5ef61f7288739221543a18487dc1e7f614f7c73cc344f53755fce72bc29ebda5",
+   "bytes": 117234,
+   "jpegQuality": 78,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "cafe/sign/sign:order-counter"
+   ]
   }
  },
  "failures": []

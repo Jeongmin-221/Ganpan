@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 72,
+  "needsGenerationCards": 67,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 70,
-  "aiGeneratedCards": 16,
-  "uniqueAiGeneratedImages": 10
+  "uniqueImagesToGenerate": 65,
+  "aiGeneratedCards": 21,
+  "uniqueAiGeneratedImages": 15
  },
  "cards": [
   {
@@ -353,14 +353,41 @@
    "contentId": "vocab:side-dish",
    "korean": "반찬",
    "meaning": "Side dish",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/vocab:side-dish",
     "assetPath": "assets/photos/expression-vocab-side-dish.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "반찬",
     "sceneHint": "Side dish",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Close documentary food photograph of several small Korean banchan bowls (kimchi, seasoned greens, bean sprouts) on a used stainless restaurant table; a small real counter food-label tent beside bowls.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/expression/vocab:side-dish"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-vocab-side-dish.png",
+    "sha256": "7a5e5becfbc8a497aa9c4e531db3cd27bd397bfe8489eea6fa40da768ce1f24e"
+   },
+   "photo": {
+    "key": "expression/vocab:side-dish",
+    "asset": "assets/photos/expression-vocab-side-dish.jpg",
+    "title": "반찬",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -371,7 +398,7 @@
    "korean": "드시고 가세요?",
    "meaning": "Ordering to go",
    "dialogue": "드시고 가세요? / 포장해 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:takeaway",
    "generation": {
     "manifestKey": "dialogue/dialogue:takeaway",
@@ -379,7 +406,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "드시고 가세요?",
     "sceneHint": "Ordering to go",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler ordering at a Korean snack-shop counter, worker holding a paper takeaway bag and indicating eat-in stools. Natural side-view human interaction. A real phone resting in foreground displays the exact Korean dialogue phrase in a simple large translation note.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/dialogue/dialogue:takeaway"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-takeaway.png",
+    "sha256": "b51663c63e06bb79a5b95415239c7e91180a951944930b931d64d7d6426aee9b"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:takeaway",
+    "asset": "assets/photos/dialogue-dialogue-takeaway.jpg",
+    "title": "드시고 가세요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -390,7 +444,7 @@
    "korean": "두 명인데, 자리가 있나요?",
    "meaning": "A table for two",
    "dialogue": "두 명인데, 자리가 있나요? / 네, 이 테이블에 앉으세요. / 밥 두 공기 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:dine-in",
    "generation": {
     "manifestKey": "dialogue/dialogue:restaurant-dine-in",
@@ -398,7 +452,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "두 명인데, 자리가 있나요?",
     "sceneHint": "A table for two",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler couple at a modest Korean restaurant doorway as a server points to an available table for two, visible tableware and practical interior. One traveler's real phone in foreground displays the exact Korean request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/dialogue/dialogue:restaurant-dine-in"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-restaurant-dine-in.png",
+    "sha256": "eb85c15f917157d1149768aa27d570ed96b887ccdcbe2df4ee4f197afb199769"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:restaurant-dine-in",
+    "asset": "assets/photos/dialogue-dialogue-restaurant-dine-in.jpg",
+    "title": "두 명인데, 자리가 있나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -409,14 +490,41 @@
    "korean": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
    "meaning": "Checking ingredients",
    "dialogue": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요? / 주방에 확인해 볼게요. / 감사합니다. 맵지 않게 해 주실 수 있나요?",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "dialogue/dialogue:restaurant-allergy",
     "assetPath": "assets/photos/dialogue-dialogue-restaurant-allergy.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
     "sceneHint": "Checking ingredients",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "At a Korean restaurant, traveler consults a staff member about ingredients, small peanut bowl kept separately beside a plain menu. Foreground phone held naturally by traveler displays the exact allergy phrase as readable Korean translation text.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/dialogue/dialogue:restaurant-allergy"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-restaurant-allergy.png",
+    "sha256": "77be213d71247b3708fdddf27740e5d66a8048fd7c7cc7fe2d2fb0e8b614a26b"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:restaurant-allergy",
+    "asset": "assets/photos/dialogue-dialogue-restaurant-allergy.jpg",
+    "title": "땅콩 알레르기가 있어요. 이 음식에 땅콩이 들어가나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -627,14 +735,41 @@
    "korean": "주문하는 곳",
    "meaning": "Order counter",
    "currentArt": "assets/signs/expanded/order-counter.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:order-counter",
     "assetPath": "assets/photos/sign-order-counter.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "주문하는 곳",
     "sceneHint": "cafe order counter Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Bright Korean cafe counter with cashier area, espresso equipment and a real suspended order-counter sign. Three-quarter customer viewpoint, late morning.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "cafe/sign/sign:order-counter"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-order-counter.png",
+    "sha256": "5ef61f7288739221543a18487dc1e7f614f7c73cc344f53755fce72bc29ebda5"
+   },
+   "photo": {
+    "key": "sign:order-counter",
+    "asset": "assets/photos/sign-order-counter.jpg",
+    "title": "주문하는 곳",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
