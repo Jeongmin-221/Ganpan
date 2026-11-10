@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 25,
+  "needsGenerationCards": 20,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 25,
-  "aiGeneratedCards": 63,
-  "uniqueAiGeneratedImages": 55
+  "uniqueImagesToGenerate": 20,
+  "aiGeneratedCards": 68,
+  "uniqueAiGeneratedImages": 60
  },
  "cards": [
   {
@@ -3294,14 +3294,41 @@
    "korean": "관광 안내소",
    "meaning": "Tourist information",
    "currentArt": "assets/signs/expanded/tourist-information.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:tourist-information",
     "assetPath": "assets/photos/sign-tourist-information.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "관광 안내소",
     "sceneHint": "tourist information center Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean tourist information kiosk beside a historic-district pedestrian street, map leaflet rack visible through window, physical information-center fascia sign. Documentary bright overcast day.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:tourist-information"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-tourist-information.png",
+    "sha256": "c9be0c1d966ca8f9b315e72fc202c119784e979cf510caee321974e95868b4bf"
+   },
+   "photo": {
+    "key": "sign:tourist-information",
+    "asset": "assets/photos/sign-tourist-information.jpg",
+    "title": "관광 안내소",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3312,14 +3339,41 @@
    "korean": "박물관",
    "meaning": "Museum",
    "currentArt": "assets/signs/expanded/museum.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:museum",
     "assetPath": "assets/photos/sign-museum.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "박물관",
     "sceneHint": "museum Seoul entrance",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean museum entry plaza seen from a different slightly low offset angle, modern concrete facade, glass doors, real sign and few ordinary visitors in background.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:museum"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-museum.png",
+    "sha256": "63e39feadeace3da78e0ef4264aadafba9e9792d927cedf4270dbf843cd1683d"
+   },
+   "photo": {
+    "key": "sign:museum",
+    "asset": "assets/photos/sign-museum.jpg",
+    "title": "박물관",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3330,14 +3384,41 @@
    "korean": "입장권",
    "meaning": "Admission ticket",
    "currentArt": "assets/signs/expanded/admission-ticket.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:admission-ticket",
     "assetPath": "assets/photos/sign-admission-ticket.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "입장권",
     "sceneHint": "ticket booth palace Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cultural-site ticket booth, glass service window, ticket slot and practical physical admission-ticket heading. Stone visitor walkway and queue rails, close customer viewpoint.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:admission-ticket"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-admission-ticket.png",
+    "sha256": "4de74893488d1d444d8a0b649ecbaddc503cd52d06eb150f60b458bfce3aa15d"
+   },
+   "photo": {
+    "key": "sign:admission-ticket",
+    "asset": "assets/photos/sign-admission-ticket.jpg",
+    "title": "입장권",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3393,14 +3474,41 @@
    "korean": "휴관",
    "meaning": "Closed today",
    "currentArt": "assets/signs/expanded/closed.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:closed",
     "assetPath": "assets/photos/sign-closed.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "휴관",
     "sceneHint": "closed sign shop Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cultural facility glass entrance closed for the day, neatly taped closure notice with exact heading, quiet unlit lobby behind, overcast natural light.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:closed"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-closed.png",
+    "sha256": "6813794951a64a4c160e536f3d3a04671692adc9ae7fad4537b9c9401561d783"
+   },
+   "photo": {
+    "key": "sign:closed",
+    "asset": "assets/photos/sign-closed.jpg",
+    "title": "휴관",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3411,14 +3519,41 @@
    "korean": "사진 촬영 가능",
    "meaning": "Photography allowed",
    "currentArt": "assets/signs/expanded/photos-allowed.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:photos-allowed",
     "assetPath": "assets/photos/sign-photos-allowed.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "사진 촬영 가능",
     "sceneHint": "photo zone Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean cultural exhibit viewing area with a small actual photography-permitted plaque and camera pictogram, display cases visible. Natural museum indoor light, distinct from no-photo scene.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:photos-allowed"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-photos-allowed.png",
+    "sha256": "99d025ebbae5d2a17cc4e265747e292baf3ed96f87fa4fde6607f4d704233585"
+   },
+   "photo": {
+    "key": "sign:photos-allowed",
+    "asset": "assets/photos/sign-photos-allowed.jpg",
+    "title": "사진 촬영 가능",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

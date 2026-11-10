@@ -1915,6 +1915,176 @@
    "cards": [
     "directions/dialogue/dialogue:directions-construction"
    ]
+  },
+  "sign:tourist-information": {
+   "manifestKey": "sign:tourist-information",
+   "batch": "12",
+   "date": "2026-11-10",
+   "scene": "Korean tourist information kiosk beside a historic-district pedestrian street, map leaflet rack visible through window, physical information-center fascia sign. Documentary bright overcast day.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean tourist information kiosk beside a historic-district pedestrian street, map leaflet rack visible through window, physical information-center fascia sign. Documentary bright overcast day. Core Korean text VERBATIM: \"관광 안내소\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-tourist-information.jpg",
+   "exactKoreanText": "관광 안내소",
+   "original": "output/imagegen/traversation/originals/sign-tourist-information.png",
+   "originalSha256": "96a92ef96f4037229f2fd2ccc07d1e1c3a6815964de514888079237201e5a5f6",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "c9be0c1d966ca8f9b315e72fc202c119784e979cf510caee321974e95868b4bf",
+   "bytes": 120306,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:tourist-information"
+   ]
+  },
+  "sign:museum": {
+   "manifestKey": "sign:museum",
+   "batch": "12",
+   "date": "2026-11-10",
+   "scene": "Korean museum entry plaza seen from a different slightly low offset angle, modern concrete facade, glass doors, real sign and few ordinary visitors in background.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean museum entry plaza seen from a different slightly low offset angle, modern concrete facade, glass doors, real sign and few ordinary visitors in background. Core Korean text VERBATIM: \"박물관\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-museum.jpg",
+   "exactKoreanText": "박물관",
+   "original": "output/imagegen/traversation/originals/sign-museum.png",
+   "originalSha256": "5f0740fa8f30dd9e09e9a5fc35456fdf4dcd4d2a9720ba7d2a8b0db55281d9bc",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "63e39feadeace3da78e0ef4264aadafba9e9792d927cedf4270dbf843cd1683d",
+   "bytes": 139511,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:museum"
+   ]
+  },
+  "sign:admission-ticket": {
+   "manifestKey": "sign:admission-ticket",
+   "batch": "12",
+   "date": "2026-11-10",
+   "scene": "Korean cultural-site ticket booth, glass service window, ticket slot and practical physical admission-ticket heading. Stone visitor walkway and queue rails, close customer viewpoint.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cultural-site ticket booth, glass service window, ticket slot and practical physical admission-ticket heading. Stone visitor walkway and queue rails, close customer viewpoint. Core Korean text VERBATIM: \"입장권\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-admission-ticket.jpg",
+   "exactKoreanText": "입장권",
+   "original": "output/imagegen/traversation/originals/sign-admission-ticket.png",
+   "originalSha256": "fee83af19c43924eb5105d564642640fada2b63370f332e8c1518e2b03d164f6",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "4de74893488d1d444d8a0b649ecbaddc503cd52d06eb150f60b458bfce3aa15d",
+   "bytes": 119016,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:admission-ticket"
+   ]
+  },
+  "sign:closed": {
+   "manifestKey": "sign:closed",
+   "batch": "12",
+   "date": "2026-11-10",
+   "scene": "Korean cultural facility glass entrance closed for the day, neatly taped closure notice with exact heading, quiet unlit lobby behind, overcast natural light.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cultural facility glass entrance closed for the day, neatly taped closure notice with exact heading, quiet unlit lobby behind, overcast natural light. Core Korean text VERBATIM: \"휴관\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-closed.jpg",
+   "exactKoreanText": "휴관",
+   "original": "output/imagegen/traversation/originals/sign-closed.png",
+   "originalSha256": "9220dcf32361d827e855966c730a7b982f6f272c4b3d4f339ea24cbe44b5a40c",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "6813794951a64a4c160e536f3d3a04671692adc9ae7fad4537b9c9401561d783",
+   "bytes": 115103,
+   "jpegQuality": 84,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:closed"
+   ]
+  },
+  "sign:photos-allowed": {
+   "manifestKey": "sign:photos-allowed",
+   "batch": "12",
+   "date": "2026-11-10",
+   "scene": "Korean cultural exhibit viewing area with a small actual photography-permitted plaque and camera pictogram, display cases visible. Natural museum indoor light, distinct from no-photo scene.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean cultural exhibit viewing area with a small actual photography-permitted plaque and camera pictogram, display cases visible. Natural museum indoor light, distinct from no-photo scene. Core Korean text VERBATIM: \"사진 촬영 가능\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-photos-allowed.jpg",
+   "exactKoreanText": "사진 촬영 가능",
+   "original": "output/imagegen/traversation/originals/sign-photos-allowed.png",
+   "originalSha256": "18cc4e8e4eeaccfd57354439cc48563d86ea149b04dfca37a590ff52da2b1f07",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "99d025ebbae5d2a17cc4e265747e292baf3ed96f87fa4fde6607f4d704233585",
+   "bytes": 118351,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:photos-allowed"
+   ]
   }
  },
  "failures": []
