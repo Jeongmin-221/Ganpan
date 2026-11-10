@@ -75,12 +75,12 @@
     {
       "id": "dialogue:shopping-pharmacy", "category": "shopping",
       "title": ["At a pharmacy", "약국에서", "薬局で", "在药店", "在藥局", "在藥房"],
-      "signs": ["sign:pharmacy"], "words": ["vocab:medicine", "vocab:cold", "vocab:headache", "vocab:pharmacist", "vocab:prescription"],
+      "signs": ["sign:pharmacy"], "words": ["vocab:cold-medicine", "vocab:prescription", "vocab:cough", "vocab:dosage"],
       "lines": [
         ["Traveler", "감기약이 있나요?", "Do you have medicine for a cold?", "風邪薬はありますか？", "有感冒药吗？", "有感冒藥嗎？", "有傷風藥嗎？"],
-        ["Pharmacist", "어떤 증상이 있으세요?", "What symptoms do you have?", "どのような症状ですか？", "您有什么症状？", "您有什麼症狀？", "您有甚麼症狀？"],
-        ["Traveler", "기침이 나고 머리가 아파요.", "I have a cough and a headache.", "咳が出て、頭が痛いです。", "我咳嗽，还头疼。", "我咳嗽，還有頭痛。", "我有咳嗽和頭痛。"],
-        ["Pharmacist", "이 약을 하루 세 번, 식후에 드세요.", "Take this medicine three times a day after meals.", "この薬を一日三回、食後に飲んでください。", "这个药一天三次，饭后吃。", "這個藥一天三次，飯後吃。", "呢隻藥一日三次，飯後食。"]
+        ["Pharmacist", "처방전 있으세요?", "Do you have a prescription?", "処方箋はお持ちですか？", "您有处方吗？", "您有處方箋嗎？", "你有冇處方？"],
+        ["Traveler", "아니요, 없어요. 기침이 나요.", "No, I don't. I have a cough.", "いいえ、ありません。咳が出ます。", "没有。我咳嗽。", "沒有。我咳嗽。", "冇。我咳。"],
+        ["Pharmacist", "그럼 이 약을 하루 세 번, 식후에 드세요.", "Then take this medicine three times a day after meals.", "では、この薬を一日三回、食後に飲んでください。", "那这个药一天三次，饭后吃。", "那這個藥一天三次，飯後吃。", "噉呢隻藥一日三次，飯後食。"]
       ]
     },
     {
@@ -314,23 +314,23 @@
     {
       "id": "dialogue:card-hotel", "category": "stay",
       "title": ["Checking in at a hotel", "호텔 체크인", "ホテルのチェックイン", "酒店入住", "飯店入住", "酒店入住"],
-      "signs": ["sign:hotel"], "words": ["reservation", "vocab:check-in", "vocab:check-out"],
+      "signs": ["sign:hotel"], "words": ["reservation", "vocab:check-in", "vocab:check-out", "vocab:breakfast"],
       "lines": [
         ["Traveler", "안녕하세요. 체크인하려고요. 예약했어요.", "Hello. I'd like to check in. I have a reservation.", "こんにちは。チェックインをお願いします。予約しています。", "你好，我要办理入住。我有预订。", "你好，我要辦理入住。我有訂房。", "你好，我想登記入住。我有預訂。"],
         ["Staff", "여권 좀 보여 주시겠어요?", "May I see your passport?", "パスポートを見せていただけますか？", "可以看一下您的护照吗？", "可以看一下您的護照嗎？", "可唔可以睇睇你本護照？"],
-        ["Traveler", "네, 여기요. 체크아웃은 몇 시예요?", "Sure, here. What time is check-out?", "はい、どうぞ。チェックアウトは何時ですか？", "给您。退房是几点？", "給您。退房是幾點？", "呢度。幾點退房？"],
-        ["Staff", "오전 11시예요.", "It's at 11 a.m.", "午前11時です。", "上午11点。", "上午11點。", "朝早11點。"]
+        ["Traveler", "네, 여기요. 조식은 몇 시부터예요?", "Sure, here. What time does breakfast start?", "はい、どうぞ。朝食は何時からですか？", "给您。早餐几点开始？", "給您。早餐幾點開始？", "呢度。早餐幾點開始？"],
+        ["Staff", "아침 7시부터예요. 체크아웃은 11시예요.", "From 7 a.m. Check-out is at 11.", "朝7時からです。チェックアウトは11時です。", "早上7点开始。退房是11点。", "早上7點開始。退房是11點。", "朝早7點開始。11點退房。"]
       ]
     },
     {
       "id": "dialogue:card-elevator", "category": "stay",
-      "title": ["Breakfast floor and hours", "조식 층과 시간", "朝食の階と時間", "早餐楼层和时间", "早餐樓層和時間", "早餐樓層同時間"],
-      "signs": ["sign:elevator"], "words": ["vocab:floor", "vocab:breakfast"],
+      "title": ["Taking the elevator", "엘리베이터 타기", "エレベーターに乗る", "坐电梯", "搭電梯", "搭升降機"],
+      "signs": ["sign:elevator"], "words": ["vocab:floor", "vocab:go-up", "vocab:go-down"],
       "lines": [
-        ["Traveler", "조식은 몇 층에서 먹어요?", "Which floor is breakfast on?", "朝食は何階ですか？", "早餐在几楼吃？", "早餐在幾樓吃？", "早餐喺幾樓食？"],
-        ["Staff", "2층 식당이에요. 엘리베이터를 타고 가세요.", "It's in the restaurant on the 2nd floor. Please take the elevator.", "2階のレストランです。エレベーターでどうぞ。", "在2楼餐厅。请坐电梯上去。", "在2樓餐廳。請搭電梯上去。", "喺2樓餐廳。搭升降機上去啦。"],
-        ["Traveler", "몇 시부터예요?", "From what time?", "何時からですか？", "几点开始？", "幾點開始？", "幾點開始？"],
-        ["Staff", "아침 7시부터 10시까지예요.", "From 7 to 10 a.m.", "朝7時から10時までです。", "早上7点到10点。", "早上7點到10點。", "朝早7點到10點。"]
+        ["Traveler", "실례합니다. 엘리베이터가 어디에 있어요?", "Excuse me. Where is the elevator?", "すみません。エレベーターはどこですか？", "不好意思，电梯在哪里？", "不好意思，電梯在哪裡？", "唔好意思，升降機喺邊？"],
+        ["Staff", "저쪽 복도 끝에 있어요.", "It's at the end of that hallway.", "あちらの廊下の突き当たりにあります。", "在那边走廊的尽头。", "在那邊走廊的盡頭。", "喺嗰邊走廊盡頭。"],
+        ["Traveler", "제 방이 7층인데, 이걸 타고 올라가면 되죠?", "My room is on the 7th floor. Do I take this up?", "部屋が7階なんですが、これで上がればいいですか？", "我的房间在7楼，坐这个上去就行吗？", "我的房間在7樓，搭這個上去就可以嗎？", "我間房喺7樓，搭呢部上去就得？"],
+        ["Staff", "네, 맞아요. 로비로 내려가실 때는 1층을 누르세요.", "Yes, that's right. When you go down to the lobby, press 1.", "はい、そうです。ロビーに下りるときは1階を押してください。", "对。下楼去大堂时请按1楼。", "對。下樓到大廳時請按1樓。", "係。落去大堂嘅時候請按1樓。"]
       ]
     },
     {

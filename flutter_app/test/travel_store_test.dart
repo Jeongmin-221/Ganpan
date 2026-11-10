@@ -46,8 +46,8 @@ void main() {
   test(
     'expanded basics reuse all 26 original IDs without changing content',
     () {
-      expect(travelBasics.length, 154);
-      expect(travelBasics.map((w) => w.id).toSet().length, 154);
+      expect(travelBasics.length, 156);
+      expect(travelBasics.map((w) => w.id).toSet().length, 156);
       expect(travelBasics.take(26), words);
     },
   );

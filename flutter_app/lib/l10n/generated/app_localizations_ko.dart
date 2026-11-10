@@ -3922,10 +3922,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get content_vocab_smoking_area_meaning => '담배를 피울 수 있게 정한 곳';
 
   @override
+  String get content_vocab_go_up_meaning => '위쪽으로 가다';
+
+  @override
+  String get content_vocab_go_down_meaning => '아래쪽으로 가다';
+
+  @override
   String get content_sign_restaurant_meaning => '음식을 만들어 파는 곳';
 
   @override
-  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식';
+  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식을 파는 가게';
 
   @override
   String get content_sign_dine_in_meaning => '가게 안에서 음식을 먹음';
@@ -4200,16 +4206,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '감기약이 있나요?';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning =>
-      '어떤 증상이 있으세요?';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '처방전 있으세요?';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_3_meaning =>
-      '기침이 나고 머리가 아파요.';
+      '아니요, 없어요. 기침이 나요.';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '이 약을 하루 세 번, 식후에 드세요.';
+      '그럼 이 약을 하루 세 번, 식후에 드세요.';
 
   @override
   String get content_dialogue_stay_check_in_title => '프런트에서 체크인';
@@ -4548,27 +4553,29 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get content_dialogue_card_hotel_line_3_meaning =>
-      '네, 여기요. 체크아웃은 몇 시예요?';
+      '네, 여기요. 조식은 몇 시부터예요?';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '오전 11시예요.';
+  String get content_dialogue_card_hotel_line_4_meaning =>
+      '아침 7시부터예요. 체크아웃은 11시예요.';
 
   @override
-  String get content_dialogue_card_elevator_title => '조식 층과 시간';
+  String get content_dialogue_card_elevator_title => '엘리베이터 타기';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '조식은 몇 층에서 먹어요?';
+  String get content_dialogue_card_elevator_line_1_meaning =>
+      '실례합니다. 엘리베이터가 어디에 있어요?';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning =>
-      '2층 식당이에요. 엘리베이터를 타고 가세요.';
+  String get content_dialogue_card_elevator_line_2_meaning => '저쪽 복도 끝에 있어요.';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '몇 시부터예요?';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '제 방이 7층인데, 이걸 타고 올라가면 되죠?';
 
   @override
   String get content_dialogue_card_elevator_line_4_meaning =>
-      '아침 7시부터 10시까지예요.';
+      '네, 맞아요. 로비로 내려가실 때는 1층을 누르세요.';
 
   @override
   String get content_dialogue_card_entrance_title => '입구 찾기';
@@ -8696,10 +8703,16 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get content_vocab_smoking_area_meaning => '담배를 피울 수 있게 정한 곳';
 
   @override
+  String get content_vocab_go_up_meaning => '위쪽으로 가다';
+
+  @override
+  String get content_vocab_go_down_meaning => '아래쪽으로 가다';
+
+  @override
   String get content_sign_restaurant_meaning => '음식을 만들어 파는 곳';
 
   @override
-  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식';
+  String get content_sign_snack_shop_meaning => '김밥이나 떡볶이 같은 간단한 음식을 파는 가게';
 
   @override
   String get content_sign_dine_in_meaning => '가게 안에서 음식을 먹음';
@@ -8974,16 +8987,15 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '감기약이 있나요?';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning =>
-      '어떤 증상이 있으세요?';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '처방전 있으세요?';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_3_meaning =>
-      '기침이 나고 머리가 아파요.';
+      '아니요, 없어요. 기침이 나요.';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '이 약을 하루 세 번, 식후에 드세요.';
+      '그럼 이 약을 하루 세 번, 식후에 드세요.';
 
   @override
   String get content_dialogue_stay_check_in_title => '프런트에서 체크인';
@@ -9322,27 +9334,29 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get content_dialogue_card_hotel_line_3_meaning =>
-      '네, 여기요. 체크아웃은 몇 시예요?';
+      '네, 여기요. 조식은 몇 시부터예요?';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '오전 11시예요.';
+  String get content_dialogue_card_hotel_line_4_meaning =>
+      '아침 7시부터예요. 체크아웃은 11시예요.';
 
   @override
-  String get content_dialogue_card_elevator_title => '조식 층과 시간';
+  String get content_dialogue_card_elevator_title => '엘리베이터 타기';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '조식은 몇 층에서 먹어요?';
+  String get content_dialogue_card_elevator_line_1_meaning =>
+      '실례합니다. 엘리베이터가 어디에 있어요?';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning =>
-      '2층 식당이에요. 엘리베이터를 타고 가세요.';
+  String get content_dialogue_card_elevator_line_2_meaning => '저쪽 복도 끝에 있어요.';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '몇 시부터예요?';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '제 방이 7층인데, 이걸 타고 올라가면 되죠?';
 
   @override
   String get content_dialogue_card_elevator_line_4_meaning =>
-      '아침 7시부터 10시까지예요.';
+      '네, 맞아요. 로비로 내려가실 때는 1층을 누르세요.';
 
   @override
   String get content_dialogue_card_entrance_title => '입구 찾기';

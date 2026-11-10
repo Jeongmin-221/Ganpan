@@ -1,9 +1,17 @@
 import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ganpan/data/sign_curriculum.dart';
 import 'package:ganpan/data/travel_catalog.dart';
 import 'package:ganpan/l10n/content_catalog.dart';
+import 'package:ganpan/l10n/generated/app_localizations.dart';
+import 'package:ganpan/l10n/localization.dart';
+import 'package:ganpan/learning_store.dart';
+import 'package:ganpan/reference/reference_integrated_card.dart';
+import 'package:ganpan/reference/reference_widgets.dart';
+import 'package:ganpan/voice_service.dart';
 import 'package:ganpan/reading/category_learning_store.dart';
 import 'package:ganpan/reading/integrated_cards.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -230,4 +238,111 @@ void main() {
       }
     },
   );
+
+  IntegratedCard card(String key) => all.firstWhere((c) => c.key == key);
+  String spoken(IntegratedCard c) =>
+      c.dialogue!.lines.map(catalog.lineText).join(' ');
+
+  test('device QA D2/D4: elevator, hotel, pharmacy and snack bar content', () {
+    final elevator = card('stay/sign/sign:elevator');
+    expect(elevator.words.map((w) => w.ko), ['층', '올라가다', '내려가다']);
+    expect(elevator.photoReview, PhotoReview.replace);
+    expect(cardPhoto(elevator), isNull);
+    final lines = spoken(elevator);
+    expect(lines, contains('엘리베이터가 어디에 있어요?'));
+    expect(lines, contains('복도 끝'));
+    expect(lines, isNot(contains('조식')));
+    for (final stem in ['층', '올라가', '내려가']) {
+      expect(lines, contains(stem));
+    }
+    final hotel = card('stay/sign/sign:hotel');
+    expect(hotel.words.map((w) => w.id), contains('vocab:breakfast'));
+    expect(hotel.words, hasLength(4));
+    expect(spoken(hotel), contains('조식'));
+    final stay = all.where((c) => c.categoryId == 'stay');
+    expect(
+      stay.where((c) => c.words.any((w) => w.id == 'vocab:breakfast')),
+      hasLength(1),
+    );
+    final pharmacy = card('shopping/sign/sign:pharmacy');
+    expect(pharmacy.words.map((w) => w.ko), contains('처방전'));
+    for (final stem in ['감기약', '처방전', '기침', '하루 세 번']) {
+      expect(spoken(pharmacy), contains(stem));
+    }
+    expect(
+      card('restaurant/sign/sign:snack-shop').sign!.en,
+      contains('Snack bar'),
+    );
+  });
+
+  test(
+    'changed content has the same meaning keys in all six languages',
+    () async {
+      final ids = [
+        'sign:snack-shop', 'vocab:go-up', 'vocab:go-down', //
+        for (final d in ['card-elevator', 'card-hotel', 'shopping-pharmacy'])
+          for (var i = 1; i <= 4; i++) 'dialogue:$d:line-$i',
+      ];
+      for (final locale in uiLocales) {
+        final l = await AppLocalizations.delegate.load(locale);
+        for (final id in ids) {
+          final key = contentMessageKeys[id]?['meaning'];
+          expect(key, isNotNull, reason: id);
+          expect(
+            translateKey(l, key!).trim(),
+            isNotEmpty,
+            reason: '$id $locale',
+          );
+        }
+        expect(
+          translateKey(
+            l,
+            contentMessageKeys['dialogue:card-elevator']!['title']!,
+          ),
+          isNotEmpty,
+        );
+      }
+    },
+  );
+
+  for (final (locale, expected) in [
+    (const Locale('ko', 'KR'), '지하철역에서'),
+    (const Locale('en'), 'In a subway station'),
+    (const Locale('ja', 'JP'), '地下鉄の駅で'),
+  ]) {
+    testWidgets('device QA D3: sign place line follows $locale', (t) async {
+      SharedPreferences.setMockInitialValues({});
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('flutter_tts'),
+            (c) async => c.method == 'getVoices' ? [] : 1,
+          );
+      final store = LearningStore(await SharedPreferences.getInstance());
+      final exit = card('transport/sign/sign:exit');
+      await t.pumpWidget(
+        MaterialApp(
+          locale: locale,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CardLessonStep(
+                card: exit,
+                lesson: cardLesson(exit),
+                part: 'sign',
+                catalog: catalog,
+                store: store,
+                voice: VoiceService(),
+              ),
+            ),
+          ),
+        ),
+      );
+      await t.pumpAndSettle();
+      expect(
+        t.widget<Rt>(find.byKey(const ValueKey('lesson-core-context'))).text,
+        expected,
+      );
+    });
+  }
 }

@@ -6684,14 +6684,24 @@
     "description": "Smoking area",
     "placeholders": {}
   },
+  "content_vocab_go_up_meaning": "To go up",
+  "@content_vocab_go_up_meaning": {
+    "description": "To go up",
+    "placeholders": {}
+  },
+  "content_vocab_go_down_meaning": "To go down",
+  "@content_vocab_go_down_meaning": {
+    "description": "To go down",
+    "placeholders": {}
+  },
   "content_sign_restaurant_meaning": "Restaurant",
   "@content_sign_restaurant_meaning": {
     "description": "Restaurant",
     "placeholders": {}
   },
-  "content_sign_snack_shop_meaning": "Korean snack food",
+  "content_sign_snack_shop_meaning": "Snack bar (bunsik shop)",
   "@content_sign_snack_shop_meaning": {
-    "description": "Korean snack food",
+    "description": "Snack bar (bunsik shop)",
     "placeholders": {}
   },
   "content_sign_dine_in_meaning": "Dine in",
@@ -7124,19 +7134,19 @@
     "description": "Do you have medicine for a cold?",
     "placeholders": {}
   },
-  "content_dialogue_shopping_pharmacy_line_2_meaning": "What symptoms do you have?",
+  "content_dialogue_shopping_pharmacy_line_2_meaning": "Do you have a prescription?",
   "@content_dialogue_shopping_pharmacy_line_2_meaning": {
-    "description": "What symptoms do you have?",
+    "description": "Do you have a prescription?",
     "placeholders": {}
   },
-  "content_dialogue_shopping_pharmacy_line_3_meaning": "I have a cough and a headache.",
+  "content_dialogue_shopping_pharmacy_line_3_meaning": "No, I don't. I have a cough.",
   "@content_dialogue_shopping_pharmacy_line_3_meaning": {
-    "description": "I have a cough and a headache.",
+    "description": "No, I don't. I have a cough.",
     "placeholders": {}
   },
-  "content_dialogue_shopping_pharmacy_line_4_meaning": "Take this medicine three times a day after meals.",
+  "content_dialogue_shopping_pharmacy_line_4_meaning": "Then take this medicine three times a day after meals.",
   "@content_dialogue_shopping_pharmacy_line_4_meaning": {
-    "description": "Take this medicine three times a day after meals.",
+    "description": "Then take this medicine three times a day after meals.",
     "placeholders": {}
   },
   "content_dialogue_stay_check_in_title": "Checking in at the front desk",
@@ -7634,39 +7644,39 @@
     "description": "May I see your passport?",
     "placeholders": {}
   },
-  "content_dialogue_card_hotel_line_3_meaning": "Sure, here. What time is check-out?",
+  "content_dialogue_card_hotel_line_3_meaning": "Sure, here. What time does breakfast start?",
   "@content_dialogue_card_hotel_line_3_meaning": {
-    "description": "Sure, here. What time is check-out?",
+    "description": "Sure, here. What time does breakfast start?",
     "placeholders": {}
   },
-  "content_dialogue_card_hotel_line_4_meaning": "It's at 11 a.m.",
+  "content_dialogue_card_hotel_line_4_meaning": "From 7 a.m. Check-out is at 11.",
   "@content_dialogue_card_hotel_line_4_meaning": {
-    "description": "It's at 11 a.m.",
+    "description": "From 7 a.m. Check-out is at 11.",
     "placeholders": {}
   },
-  "content_dialogue_card_elevator_title": "Breakfast floor and hours",
+  "content_dialogue_card_elevator_title": "Taking the elevator",
   "@content_dialogue_card_elevator_title": {
-    "description": "Breakfast floor and hours",
+    "description": "Taking the elevator",
     "placeholders": {}
   },
-  "content_dialogue_card_elevator_line_1_meaning": "Which floor is breakfast on?",
+  "content_dialogue_card_elevator_line_1_meaning": "Excuse me. Where is the elevator?",
   "@content_dialogue_card_elevator_line_1_meaning": {
-    "description": "Which floor is breakfast on?",
+    "description": "Excuse me. Where is the elevator?",
     "placeholders": {}
   },
-  "content_dialogue_card_elevator_line_2_meaning": "It's in the restaurant on the 2nd floor. Please take the elevator.",
+  "content_dialogue_card_elevator_line_2_meaning": "It's at the end of that hallway.",
   "@content_dialogue_card_elevator_line_2_meaning": {
-    "description": "It's in the restaurant on the 2nd floor. Please take the elevator.",
+    "description": "It's at the end of that hallway.",
     "placeholders": {}
   },
-  "content_dialogue_card_elevator_line_3_meaning": "From what time?",
+  "content_dialogue_card_elevator_line_3_meaning": "My room is on the 7th floor. Do I take this up?",
   "@content_dialogue_card_elevator_line_3_meaning": {
-    "description": "From what time?",
+    "description": "My room is on the 7th floor. Do I take this up?",
     "placeholders": {}
   },
-  "content_dialogue_card_elevator_line_4_meaning": "From 7 to 10 a.m.",
+  "content_dialogue_card_elevator_line_4_meaning": "Yes, that's right. When you go down to the lobby, press 1.",
   "@content_dialogue_card_elevator_line_4_meaning": {
-    "description": "From 7 to 10 a.m.",
+    "description": "Yes, that's right. When you go down to the lobby, press 1.",
     "placeholders": {}
   },
   "content_dialogue_card_entrance_title": "Finding an entrance",

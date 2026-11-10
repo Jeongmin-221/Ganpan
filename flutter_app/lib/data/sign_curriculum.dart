@@ -134,8 +134,8 @@ const signCurriculum = <SignLesson>[
   // Shopping
   SignLesson('shopping', 'sign:pharmacy', _p, [
     'vocab:cold-medicine',
-    'vocab:cough',
     'vocab:prescription',
+    'vocab:cough',
     'vocab:dosage',
   ], 'dialogue:shopping-pharmacy'),
   SignLesson('shopping', 'sign:store', _p, [
@@ -161,6 +161,7 @@ const signCurriculum = <SignLesson>[
     'reservation',
     'vocab:check-in',
     'vocab:check-out',
+    'vocab:breakfast',
   ], 'dialogue:card-hotel'),
   SignLesson('stay', 'sign:front-desk', _n, [
     'vocab:towel',
@@ -171,9 +172,10 @@ const signCurriculum = <SignLesson>[
     'stay',
     'sign:elevator',
     _n,
-    ['vocab:floor', 'vocab:breakfast'],
+    ['vocab:floor', 'vocab:go-up', 'vocab:go-down'],
     'dialogue:card-elevator',
-    photo: _improve,
+    // The collected photo is a subway corridor sign, not a hotel elevator.
+    photo: _replace,
   ),
   // Directions
   SignLesson('directions', 'sign:entrance', _n, [

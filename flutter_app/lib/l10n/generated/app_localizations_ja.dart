@@ -3896,10 +3896,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get content_vocab_smoking_area_meaning => '喫煙所';
 
   @override
+  String get content_vocab_go_up_meaning => '上がる';
+
+  @override
+  String get content_vocab_go_down_meaning => '下りる';
+
+  @override
   String get content_sign_restaurant_meaning => '食堂';
 
   @override
-  String get content_sign_snack_shop_meaning => '韓国の軽食';
+  String get content_sign_snack_shop_meaning => '粉食店（キンパやトッポッキの軽食店）';
 
   @override
   String get content_sign_dine_in_meaning => '店内飲食';
@@ -4174,15 +4180,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '風邪薬はありますか？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => 'どのような症状ですか？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '処方箋はお持ちですか？';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_3_meaning =>
-      '咳が出て、頭が痛いです。';
+      'いいえ、ありません。咳が出ます。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      'この薬を一日三回、食後に飲んでください。';
+      'では、この薬を一日三回、食後に飲んでください。';
 
   @override
   String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
@@ -4523,27 +4529,30 @@ class AppLocalizationsJa extends AppLocalizations {
   String get content_dialogue_card_hotel_line_2_meaning => 'パスポートを見せていただけますか？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning =>
-      'はい、どうぞ。チェックアウトは何時ですか？';
+  String get content_dialogue_card_hotel_line_3_meaning => 'はい、どうぞ。朝食は何時からですか？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '午前11時です。';
+  String get content_dialogue_card_hotel_line_4_meaning =>
+      '朝7時からです。チェックアウトは11時です。';
 
   @override
-  String get content_dialogue_card_elevator_title => '朝食の階と時間';
+  String get content_dialogue_card_elevator_title => 'エレベーターに乗る';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '朝食は何階ですか？';
+  String get content_dialogue_card_elevator_line_1_meaning =>
+      'すみません。エレベーターはどこですか？';
 
   @override
   String get content_dialogue_card_elevator_line_2_meaning =>
-      '2階のレストランです。エレベーターでどうぞ。';
+      'あちらの廊下の突き当たりにあります。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '何時からですか？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '部屋が7階なんですが、これで上がればいいですか？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '朝7時から10時までです。';
+  String get content_dialogue_card_elevator_line_4_meaning =>
+      'はい、そうです。ロビーに下りるときは1階を押してください。';
 
   @override
   String get content_dialogue_card_entrance_title => '入口を探す';
@@ -8646,10 +8655,16 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get content_vocab_smoking_area_meaning => '喫煙所';
 
   @override
+  String get content_vocab_go_up_meaning => '上がる';
+
+  @override
+  String get content_vocab_go_down_meaning => '下りる';
+
+  @override
   String get content_sign_restaurant_meaning => '食堂';
 
   @override
-  String get content_sign_snack_shop_meaning => '韓国の軽食';
+  String get content_sign_snack_shop_meaning => '粉食店（キンパやトッポッキの軽食店）';
 
   @override
   String get content_sign_dine_in_meaning => '店内飲食';
@@ -8924,15 +8939,15 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '風邪薬はありますか？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => 'どのような症状ですか？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '処方箋はお持ちですか？';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_3_meaning =>
-      '咳が出て、頭が痛いです。';
+      'いいえ、ありません。咳が出ます。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      'この薬を一日三回、食後に飲んでください。';
+      'では、この薬を一日三回、食後に飲んでください。';
 
   @override
   String get content_dialogue_stay_check_in_title => 'フロントでチェックイン';
@@ -9273,27 +9288,30 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
   String get content_dialogue_card_hotel_line_2_meaning => 'パスポートを見せていただけますか？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning =>
-      'はい、どうぞ。チェックアウトは何時ですか？';
+  String get content_dialogue_card_hotel_line_3_meaning => 'はい、どうぞ。朝食は何時からですか？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '午前11時です。';
+  String get content_dialogue_card_hotel_line_4_meaning =>
+      '朝7時からです。チェックアウトは11時です。';
 
   @override
-  String get content_dialogue_card_elevator_title => '朝食の階と時間';
+  String get content_dialogue_card_elevator_title => 'エレベーターに乗る';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '朝食は何階ですか？';
+  String get content_dialogue_card_elevator_line_1_meaning =>
+      'すみません。エレベーターはどこですか？';
 
   @override
   String get content_dialogue_card_elevator_line_2_meaning =>
-      '2階のレストランです。エレベーターでどうぞ。';
+      'あちらの廊下の突き当たりにあります。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '何時からですか？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '部屋が7階なんですが、これで上がればいいですか？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '朝7時から10時までです。';
+  String get content_dialogue_card_elevator_line_4_meaning =>
+      'はい、そうです。ロビーに下りるときは1階を押してください。';
 
   @override
   String get content_dialogue_card_entrance_title => '入口を探す';

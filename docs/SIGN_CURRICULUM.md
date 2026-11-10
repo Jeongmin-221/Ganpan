@@ -18,7 +18,7 @@
 | 일반 단어를 간판으로 둔 카드 | 21 | **0** |
 | 독립 표현·대화 카드 | 35 | **0** (각 카드의 2·3단계로 통합) |
 | 카드 단계 | 1~3단계(간판/단어/예문 또는 대화) | 모든 카드 3단계: 간판 → 단어 2~4개 → 회화 2~4줄 |
-| 새 단어 / 새 회화 | — | 41개 / 28개 (기존 회화 10개 재사용, 약국 회화 1줄 추가) |
+| 새 단어 / 새 회화 | — | 43개 / 28개 (기존 회화 10개 재사용, 약국 회화 수정) |
 
 카드 ID는 모두 이전 레이아웃에 있던 ID이다(`{category}/sign/{signId}`). 그래서 남은 카드의 완료·컬렉션 기록이 그대로 이어진다.
 
@@ -34,7 +34,7 @@
 > Staff: 네, 이쪽으로 앉으세요. — Yes, please sit over here.  
 > Traveler: 메뉴판 좀 주세요. — Could I have the menu, please?  
 
-**2. 분식** · Korean snack food · 간판 · `restaurant/sign/sign:snack-shop`  
+**2. 분식** · Snack bar (bunsik shop) · 간판 · `restaurant/sign/sign:snack-shop`  
 이미지: `assets/photos/sign-snack-shop.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
 단어: 김밥(Gimbap), 떡볶이(Tteokbokki (spicy rice cakes)), 인분(Serving for one person), 포장(Takeaway / to go)  
 회화 «Ordering at a snack bar» `dialogue:card-snack-shop`
@@ -154,12 +154,12 @@
 
 **15. 약국** · Pharmacy · 간판 · `shopping/sign/sign:pharmacy`  
 이미지: `assets/photos/sign-pharmacy.jpg` — ✅ 판독 가능  
-단어: 감기약(Cold medicine), 기침(Cough), 처방전(Prescription), 복용법(How to take (medicine))  
+단어: 감기약(Cold medicine), 처방전(Prescription), 기침(Cough), 복용법(How to take (medicine))  
 회화 «At a pharmacy» `dialogue:shopping-pharmacy`
 > Traveler: 감기약이 있나요? — Do you have medicine for a cold?  
-> Pharmacist: 어떤 증상이 있으세요? — What symptoms do you have?  
-> Traveler: 기침이 나고 머리가 아파요. — I have a cough and a headache.  
-> Pharmacist: 이 약을 하루 세 번, 식후에 드세요. — Take this medicine three times a day after meals.  
+> Pharmacist: 처방전 있으세요? — Do you have a prescription?  
+> Traveler: 아니요, 없어요. 기침이 나요. — No, I don't. I have a cough.  
+> Pharmacist: 그럼 이 약을 하루 세 번, 식후에 드세요. — Then take this medicine three times a day after meals.  
 
 **16. 편의점** · Convenience store · 간판 · `shopping/sign/sign:store`  
 이미지: `assets/photos/sign-store.jpg` — ✅ 판독 가능  
@@ -201,12 +201,12 @@
 
 **20. 호텔** · Hotel · 간판 · `stay/sign/sign:hotel`  
 이미지: `assets/photos/sign-hotel.jpg` — ✅ 판독 가능  
-단어: 예약(Reservation), 체크인(Check-in), 체크아웃(Check-out)  
+단어: 예약(Reservation), 체크인(Check-in), 체크아웃(Check-out), 조식(Breakfast)  
 회화 «Checking in at a hotel» `dialogue:card-hotel`
 > Traveler: 안녕하세요. 체크인하려고요. 예약했어요. — Hello. I'd like to check in. I have a reservation.  
 > Staff: 여권 좀 보여 주시겠어요? — May I see your passport?  
-> Traveler: 네, 여기요. 체크아웃은 몇 시예요? — Sure, here. What time is check-out?  
-> Staff: 오전 11시예요. — It's at 11 a.m.  
+> Traveler: 네, 여기요. 조식은 몇 시부터예요? — Sure, here. What time does breakfast start?  
+> Staff: 아침 7시부터예요. 체크아웃은 11시예요. — From 7 a.m. Check-out is at 11.  
 
 **21. 프런트** · Front desk · 안내 표지 · `stay/sign/sign:front-desk`  
 이미지: `assets/photos/sign-front-desk.jpg` — ✅ 판독 가능  
@@ -217,13 +217,13 @@
 > Traveler: 감사합니다. 와이파이 비밀번호도 알려 주세요. — Thank you. Please also tell me the Wi-Fi password.  
 
 **22. 엘리베이터** · Elevator · 안내 표지 · `stay/sign/sign:elevator`  
-이미지: `assets/photos/sign-elevator.jpg` — △ 글자 작음(레슨만, 테스트는 사진 없이)  
-단어: 층(Floor of a building), 조식(Breakfast)  
-회화 «Breakfast floor and hours» `dialogue:card-elevator`
-> Traveler: 조식은 몇 층에서 먹어요? — Which floor is breakfast on?  
-> Staff: 2층 식당이에요. 엘리베이터를 타고 가세요. — It's in the restaurant on the 2nd floor. Please take the elevator.  
-> Traveler: 몇 시부터예요? — From what time?  
-> Staff: 아침 7시부터 10시까지예요. — From 7 to 10 a.m.  
+이미지: `assets/photos/sign-elevator.jpg` — ✕ 교체 필요(지하철역 통로 안내판이라 호텔 엘리베이터가 아님. 연습용 그림 표시, 테스트는 사진 없이)  
+단어: 층(Floor of a building), 올라가다(To go up), 내려가다(To go down)  
+회화 «Taking the elevator» `dialogue:card-elevator`
+> Traveler: 실례합니다. 엘리베이터가 어디에 있어요? — Excuse me. Where is the elevator?  
+> Staff: 저쪽 복도 끝에 있어요. — It's at the end of that hallway.  
+> Traveler: 제 방이 7층인데, 이걸 타고 올라가면 되죠? — My room is on the 7th floor. Do I take this up?  
+> Staff: 네, 맞아요. 로비로 내려가실 때는 1층을 누르세요. — Yes, that's right. When you go down to the lobby, press 1.  
 
 
 ### 길 찾기 (directions) — 5장
@@ -377,7 +377,7 @@
 
 `retiredCards`에 이전 카드 → 내용을 이어받은 카드가 하나씩 기록되어 있다. 요점:
 
-- **일반 단어 → 장소 카드의 단어 단계**: 커피·디카페인·포장·테이크아웃 → 카페 / 김밥·포장(매장 식사) → 분식 / 메뉴·주문·계산 → 식당 / 체크인·체크아웃·객실 → 호텔 / 조식 → 엘리베이터(조식 층) / 와이파이 → 프런트 / 입장권 → 매표소 / 카드 결제·계산 → 계산대 / 운영 시간·휴관·전시실 → 박물관
+- **일반 단어 → 장소 카드의 단어 단계**: 커피·디카페인·포장·테이크아웃 → 카페 / 김밥·포장(매장 식사) → 분식 / 메뉴·주문·계산 → 식당 / 체크인·체크아웃·객실·조식 → 호텔 / 와이파이 → 프런트 / 입장권 → 매표소 / 카드 결제·계산 → 계산대 / 운영 시간·휴관·전시실 → 박물관
 - **표현·회화 → 장소 카드의 회화 단계**: 공항에 가고 싶어요 → 버스 정류장 / 드시고 가세요? → 분식 / 안녕하세요 → 호텔 / 천천히 말해 주세요 → 관광 안내소 / 도와주세요 → 경찰서 / 물·반찬 → 셀프
 - **중복 카드 정리**: 승강장 → 타는 곳, 남자·여자·사용 중 → 화장실, 금연 객실 → 금연, 비상계단 → 비상구, 여러 카테고리에 같은 간판이 있던 약국·편의점·출구·주차·안내·매표소·영업중·계산은 대표 카테고리 하나에만 둠
 - **학습 대상에서 제외(''로 표시)**: 주차(여행자 활용도 낮음), 이쪽(대상 없는 표지·비현실 이미지), 공원(이름 없는 표지석·회화 부자연), 교환·환불·사이즈 교환 회화(장소 간판 없음 — 추후 "교환·환불" 안내문 사진이 생기면 복귀 후보), 뜨겁다(사전형), 땅콩 알레르기 회화(연결할 간판 없음)
@@ -387,8 +387,8 @@
 
 - 기존 이미지만 사용했다. 새로 만들지 않았다.
 - `verified` 30장: 사진에서 간판 한국어가 읽힘. 출구는 감사에서 부적합이던 실사 대신 기존 번들 AI 이미지 `assets/signs/sign-4.jpg`("↑ 출구")를 연결했다.
-- `improve` 3장(지하철·환승·엘리베이터): 글자가 작음. 레슨에는 쓰고, 종합 테스트에는 사진 없이 낸다.
-- `replace` 5장: 사진에 학습 표현이 없음. 카드에는 표시하지 않고 기존 연습용 간판 그림(라벨 있음)을 보여준다. 종합 테스트는 사진 없이 한국어만 보여준다.
+- `improve` 2장(지하철·환승): 글자가 작음. 레슨에는 쓰고, 종합 테스트에는 사진 없이 낸다.
+- `replace` 6장: 사진에 학습 표현이 없음(엘리베이터는 2026-11-11 실기기 QA 후 추가: 지하철역 사진이라 호텔 카드와 맞지 않음). 카드에는 표시하지 않고 기존 연습용 간판 그림(라벨 있음)을 보여준다. 종합 테스트는 사진 없이 한국어만 보여준다.
 - 반찬·안녕하세요·영어·공항·드시고 가세요? 같은 가짜 팻말 이미지는 어떤 카드에도 쓰이지 않는다(파일은 보존).
 
 ### 교체가 필요한 이미지 목록
@@ -402,7 +402,7 @@
 | 매표소 `sightseeing/sign/sign:ticket-office` | `assets/photos/sign-ticket-office.jpg` | "매표소" 간판이 정면으로 보이는 사진 |
 | 지하철 (개선) | `assets/photos/sign-subway.jpg` | "지하철" 입구 표지가 크게 보이는 사진 |
 | 환승 (개선) | `assets/photos/sign-transfer.jpg` | "환승" 표지가 주 피사체인 사진(현재 "갈아타는 곳", 2009 타임스탬프) |
-| 엘리베이터 (개선) | `assets/photos/sign-elevator.jpg` | "엘리베이터" 글자가 큰 표지 |
+| 엘리베이터 `stay/sign/sign:elevator` | `assets/photos/sign-elevator.jpg` | 호텔 복도의 "엘리베이터" 안내 표지 |
 
 교체할 때는 `PhotoReview`를 `verified`로 바꾸면 레슨·간판 탭·테스트에 사진이 바로 쓰인다.
 
@@ -428,7 +428,7 @@
 
 ## 번역 상태
 
-- 새 단어 41개와 새 회화 28개(제목 포함), 약국 회화 추가 1줄은 영어·한국어·일본어·중국어 간체·대만 번체·홍콩 번체를 직접 작성했다.
+- 새 단어 43개와 새 회화 28개(제목 포함), 수정한 약국·호텔·엘리베이터 회화는 영어·한국어·일본어·중국어 간체·대만 번체·홍콩 번체를 직접 작성했다.
 - 생성기가 6개 언어 누락 0건을 확인했다.
 - **원어민 검토는 아직 하지 않았다.** 기존 리소스와 같은 상태(`localization_generation_report.json`의 regionalReview 참고).
 - 화자 라벨 `Driver`(기사님)·`Officer`(경찰관)를 `tool/submission_messages.tsv`에 추가했다.

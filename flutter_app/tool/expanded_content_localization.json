@@ -1241,6 +1241,26 @@
         "zh_Hant_HK": "吸煙區"
       }
     },
+    "vocab:go-up": {
+      "meaning": {
+        "en": "To go up",
+        "ko": "위쪽으로 가다",
+        "ja": "上がる",
+        "zh": "上去",
+        "zh_Hant_TW": "上去",
+        "zh_Hant_HK": "上去"
+      }
+    },
+    "vocab:go-down": {
+      "meaning": {
+        "en": "To go down",
+        "ko": "아래쪽으로 가다",
+        "ja": "下りる",
+        "zh": "下去",
+        "zh_Hant_TW": "下去",
+        "zh_Hant_HK": "落去"
+      }
+    },
     "sign:restaurant": {
       "meaning": {
         "en": "Restaurant",
@@ -1253,12 +1273,12 @@
     },
     "sign:snack-shop": {
       "meaning": {
-        "en": "Korean snack food",
-        "ko": "김밥이나 떡볶이 같은 간단한 음식",
-        "ja": "韓国の軽食",
-        "zh": "韩式小吃",
-        "zh_Hant_TW": "韓式小吃",
-        "zh_Hant_HK": "韓式小食"
+        "en": "Snack bar (bunsik shop)",
+        "ko": "김밥이나 떡볶이 같은 간단한 음식을 파는 가게",
+        "ja": "粉食店（キンパやトッポッキの軽食店）",
+        "zh": "韩式小吃店",
+        "zh_Hant_TW": "韓式小吃店",
+        "zh_Hant_HK": "韓式小食店"
       }
     },
     "sign:dine-in": {
@@ -2123,32 +2143,32 @@
     },
     "dialogue:shopping-pharmacy:line-2": {
       "meaning": {
-        "en": "What symptoms do you have?",
-        "ko": "어떤 증상이 있으세요?",
-        "ja": "どのような症状ですか？",
-        "zh": "您有什么症状？",
-        "zh_Hant_TW": "您有什麼症狀？",
-        "zh_Hant_HK": "您有甚麼症狀？"
+        "en": "Do you have a prescription?",
+        "ko": "처방전 있으세요?",
+        "ja": "処方箋はお持ちですか？",
+        "zh": "您有处方吗？",
+        "zh_Hant_TW": "您有處方箋嗎？",
+        "zh_Hant_HK": "你有冇處方？"
       }
     },
     "dialogue:shopping-pharmacy:line-3": {
       "meaning": {
-        "en": "I have a cough and a headache.",
-        "ko": "기침이 나고 머리가 아파요.",
-        "ja": "咳が出て、頭が痛いです。",
-        "zh": "我咳嗽，还头疼。",
-        "zh_Hant_TW": "我咳嗽，還有頭痛。",
-        "zh_Hant_HK": "我有咳嗽和頭痛。"
+        "en": "No, I don't. I have a cough.",
+        "ko": "아니요, 없어요. 기침이 나요.",
+        "ja": "いいえ、ありません。咳が出ます。",
+        "zh": "没有。我咳嗽。",
+        "zh_Hant_TW": "沒有。我咳嗽。",
+        "zh_Hant_HK": "冇。我咳。"
       }
     },
     "dialogue:shopping-pharmacy:line-4": {
       "meaning": {
-        "en": "Take this medicine three times a day after meals.",
-        "ko": "이 약을 하루 세 번, 식후에 드세요.",
-        "ja": "この薬を一日三回、食後に飲んでください。",
-        "zh": "这个药一天三次，饭后吃。",
-        "zh_Hant_TW": "這個藥一天三次，飯後吃。",
-        "zh_Hant_HK": "呢隻藥一日三次，飯後食。"
+        "en": "Then take this medicine three times a day after meals.",
+        "ko": "그럼 이 약을 하루 세 번, 식후에 드세요.",
+        "ja": "では、この薬を一日三回、食後に飲んでください。",
+        "zh": "那这个药一天三次，饭后吃。",
+        "zh_Hant_TW": "那這個藥一天三次，飯後吃。",
+        "zh_Hant_HK": "噉呢隻藥一日三次，飯後食。"
       }
     },
     "dialogue:stay-check-in": {
@@ -3143,72 +3163,72 @@
     },
     "dialogue:card-hotel:line-3": {
       "meaning": {
-        "en": "Sure, here. What time is check-out?",
-        "ko": "네, 여기요. 체크아웃은 몇 시예요?",
-        "ja": "はい、どうぞ。チェックアウトは何時ですか？",
-        "zh": "给您。退房是几点？",
-        "zh_Hant_TW": "給您。退房是幾點？",
-        "zh_Hant_HK": "呢度。幾點退房？"
+        "en": "Sure, here. What time does breakfast start?",
+        "ko": "네, 여기요. 조식은 몇 시부터예요?",
+        "ja": "はい、どうぞ。朝食は何時からですか？",
+        "zh": "给您。早餐几点开始？",
+        "zh_Hant_TW": "給您。早餐幾點開始？",
+        "zh_Hant_HK": "呢度。早餐幾點開始？"
       }
     },
     "dialogue:card-hotel:line-4": {
       "meaning": {
-        "en": "It's at 11 a.m.",
-        "ko": "오전 11시예요.",
-        "ja": "午前11時です。",
-        "zh": "上午11点。",
-        "zh_Hant_TW": "上午11點。",
-        "zh_Hant_HK": "朝早11點。"
+        "en": "From 7 a.m. Check-out is at 11.",
+        "ko": "아침 7시부터예요. 체크아웃은 11시예요.",
+        "ja": "朝7時からです。チェックアウトは11時です。",
+        "zh": "早上7点开始。退房是11点。",
+        "zh_Hant_TW": "早上7點開始。退房是11點。",
+        "zh_Hant_HK": "朝早7點開始。11點退房。"
       }
     },
     "dialogue:card-elevator": {
       "title": {
-        "en": "Breakfast floor and hours",
-        "ko": "조식 층과 시간",
-        "ja": "朝食の階と時間",
-        "zh": "早餐楼层和时间",
-        "zh_Hant_TW": "早餐樓層和時間",
-        "zh_Hant_HK": "早餐樓層同時間"
+        "en": "Taking the elevator",
+        "ko": "엘리베이터 타기",
+        "ja": "エレベーターに乗る",
+        "zh": "坐电梯",
+        "zh_Hant_TW": "搭電梯",
+        "zh_Hant_HK": "搭升降機"
       }
     },
     "dialogue:card-elevator:line-1": {
       "meaning": {
-        "en": "Which floor is breakfast on?",
-        "ko": "조식은 몇 층에서 먹어요?",
-        "ja": "朝食は何階ですか？",
-        "zh": "早餐在几楼吃？",
-        "zh_Hant_TW": "早餐在幾樓吃？",
-        "zh_Hant_HK": "早餐喺幾樓食？"
+        "en": "Excuse me. Where is the elevator?",
+        "ko": "실례합니다. 엘리베이터가 어디에 있어요?",
+        "ja": "すみません。エレベーターはどこですか？",
+        "zh": "不好意思，电梯在哪里？",
+        "zh_Hant_TW": "不好意思，電梯在哪裡？",
+        "zh_Hant_HK": "唔好意思，升降機喺邊？"
       }
     },
     "dialogue:card-elevator:line-2": {
       "meaning": {
-        "en": "It's in the restaurant on the 2nd floor. Please take the elevator.",
-        "ko": "2층 식당이에요. 엘리베이터를 타고 가세요.",
-        "ja": "2階のレストランです。エレベーターでどうぞ。",
-        "zh": "在2楼餐厅。请坐电梯上去。",
-        "zh_Hant_TW": "在2樓餐廳。請搭電梯上去。",
-        "zh_Hant_HK": "喺2樓餐廳。搭升降機上去啦。"
+        "en": "It's at the end of that hallway.",
+        "ko": "저쪽 복도 끝에 있어요.",
+        "ja": "あちらの廊下の突き当たりにあります。",
+        "zh": "在那边走廊的尽头。",
+        "zh_Hant_TW": "在那邊走廊的盡頭。",
+        "zh_Hant_HK": "喺嗰邊走廊盡頭。"
       }
     },
     "dialogue:card-elevator:line-3": {
       "meaning": {
-        "en": "From what time?",
-        "ko": "몇 시부터예요?",
-        "ja": "何時からですか？",
-        "zh": "几点开始？",
-        "zh_Hant_TW": "幾點開始？",
-        "zh_Hant_HK": "幾點開始？"
+        "en": "My room is on the 7th floor. Do I take this up?",
+        "ko": "제 방이 7층인데, 이걸 타고 올라가면 되죠?",
+        "ja": "部屋が7階なんですが、これで上がればいいですか？",
+        "zh": "我的房间在7楼，坐这个上去就行吗？",
+        "zh_Hant_TW": "我的房間在7樓，搭這個上去就可以嗎？",
+        "zh_Hant_HK": "我間房喺7樓，搭呢部上去就得？"
       }
     },
     "dialogue:card-elevator:line-4": {
       "meaning": {
-        "en": "From 7 to 10 a.m.",
-        "ko": "아침 7시부터 10시까지예요.",
-        "ja": "朝7時から10時までです。",
-        "zh": "早上7点到10点。",
-        "zh_Hant_TW": "早上7點到10點。",
-        "zh_Hant_HK": "朝早7點到10點。"
+        "en": "Yes, that's right. When you go down to the lobby, press 1.",
+        "ko": "네, 맞아요. 로비로 내려가실 때는 1층을 누르세요.",
+        "ja": "はい、そうです。ロビーに下りるときは1階を押してください。",
+        "zh": "对。下楼去大堂时请按1楼。",
+        "zh_Hant_TW": "對。下樓到大廳時請按1樓。",
+        "zh_Hant_HK": "係。落去大堂嘅時候請按1樓。"
       }
     },
     "dialogue:card-entrance": {

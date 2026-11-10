@@ -4085,10 +4085,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get content_vocab_smoking_area_meaning => 'Smoking area';
 
   @override
+  String get content_vocab_go_up_meaning => 'To go up';
+
+  @override
+  String get content_vocab_go_down_meaning => 'To go down';
+
+  @override
   String get content_sign_restaurant_meaning => 'Restaurant';
 
   @override
-  String get content_sign_snack_shop_meaning => 'Korean snack food';
+  String get content_sign_snack_shop_meaning => 'Snack bar (bunsik shop)';
 
   @override
   String get content_sign_dine_in_meaning => 'Dine in';
@@ -4375,15 +4381,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get content_dialogue_shopping_pharmacy_line_2_meaning =>
-      'What symptoms do you have?';
+      'Do you have a prescription?';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_3_meaning =>
-      'I have a cough and a headache.';
+      'No, I don\'t. I have a cough.';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      'Take this medicine three times a day after meals.';
+      'Then take this medicine three times a day after meals.';
 
   @override
   String get content_dialogue_stay_check_in_title =>
@@ -4762,29 +4768,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get content_dialogue_card_hotel_line_3_meaning =>
-      'Sure, here. What time is check-out?';
+      'Sure, here. What time does breakfast start?';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => 'It\'s at 11 a.m.';
+  String get content_dialogue_card_hotel_line_4_meaning =>
+      'From 7 a.m. Check-out is at 11.';
 
   @override
-  String get content_dialogue_card_elevator_title =>
-      'Breakfast floor and hours';
+  String get content_dialogue_card_elevator_title => 'Taking the elevator';
 
   @override
   String get content_dialogue_card_elevator_line_1_meaning =>
-      'Which floor is breakfast on?';
+      'Excuse me. Where is the elevator?';
 
   @override
   String get content_dialogue_card_elevator_line_2_meaning =>
-      'It\'s in the restaurant on the 2nd floor. Please take the elevator.';
+      'It\'s at the end of that hallway.';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => 'From what time?';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      'My room is on the 7th floor. Do I take this up?';
 
   @override
   String get content_dialogue_card_elevator_line_4_meaning =>
-      'From 7 to 10 a.m.';
+      'Yes, that\'s right. When you go down to the lobby, press 1.';
 
   @override
   String get content_dialogue_card_entrance_title => 'Finding an entrance';

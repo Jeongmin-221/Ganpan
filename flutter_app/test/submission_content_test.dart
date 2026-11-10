@@ -64,8 +64,8 @@ void main() {
       'sightseeing',
       'everyday',
     ]);
-    // 113 earlier words plus 41 place words of the sign curriculum.
-    expect(travelCatalog.vocabulary, hasLength(154));
+    // 113 earlier words plus 43 place words of the sign curriculum.
+    expect(travelCatalog.vocabulary, hasLength(156));
     expect(travelCatalog.signs, hasLength(68));
     // 24 earlier dialogues plus 28 card conversations.
     expect(travelDialogues, hasLength(52));

@@ -7389,16 +7389,28 @@ abstract class AppLocalizations {
   /// **'Smoking area'**
   String get content_vocab_smoking_area_meaning;
 
+  /// To go up
+  ///
+  /// In en, this message translates to:
+  /// **'To go up'**
+  String get content_vocab_go_up_meaning;
+
+  /// To go down
+  ///
+  /// In en, this message translates to:
+  /// **'To go down'**
+  String get content_vocab_go_down_meaning;
+
   /// Restaurant
   ///
   /// In en, this message translates to:
   /// **'Restaurant'**
   String get content_sign_restaurant_meaning;
 
-  /// Korean snack food
+  /// Snack bar (bunsik shop)
   ///
   /// In en, this message translates to:
-  /// **'Korean snack food'**
+  /// **'Snack bar (bunsik shop)'**
   String get content_sign_snack_shop_meaning;
 
   /// Dine in
@@ -7917,22 +7929,22 @@ abstract class AppLocalizations {
   /// **'Do you have medicine for a cold?'**
   String get content_dialogue_shopping_pharmacy_line_1_meaning;
 
-  /// What symptoms do you have?
+  /// Do you have a prescription?
   ///
   /// In en, this message translates to:
-  /// **'What symptoms do you have?'**
+  /// **'Do you have a prescription?'**
   String get content_dialogue_shopping_pharmacy_line_2_meaning;
 
-  /// I have a cough and a headache.
+  /// No, I don't. I have a cough.
   ///
   /// In en, this message translates to:
-  /// **'I have a cough and a headache.'**
+  /// **'No, I don\'t. I have a cough.'**
   String get content_dialogue_shopping_pharmacy_line_3_meaning;
 
-  /// Take this medicine three times a day after meals.
+  /// Then take this medicine three times a day after meals.
   ///
   /// In en, this message translates to:
-  /// **'Take this medicine three times a day after meals.'**
+  /// **'Then take this medicine three times a day after meals.'**
   String get content_dialogue_shopping_pharmacy_line_4_meaning;
 
   /// Checking in at the front desk
@@ -8529,46 +8541,46 @@ abstract class AppLocalizations {
   /// **'May I see your passport?'**
   String get content_dialogue_card_hotel_line_2_meaning;
 
-  /// Sure, here. What time is check-out?
+  /// Sure, here. What time does breakfast start?
   ///
   /// In en, this message translates to:
-  /// **'Sure, here. What time is check-out?'**
+  /// **'Sure, here. What time does breakfast start?'**
   String get content_dialogue_card_hotel_line_3_meaning;
 
-  /// It's at 11 a.m.
+  /// From 7 a.m. Check-out is at 11.
   ///
   /// In en, this message translates to:
-  /// **'It\'s at 11 a.m.'**
+  /// **'From 7 a.m. Check-out is at 11.'**
   String get content_dialogue_card_hotel_line_4_meaning;
 
-  /// Breakfast floor and hours
+  /// Taking the elevator
   ///
   /// In en, this message translates to:
-  /// **'Breakfast floor and hours'**
+  /// **'Taking the elevator'**
   String get content_dialogue_card_elevator_title;
 
-  /// Which floor is breakfast on?
+  /// Excuse me. Where is the elevator?
   ///
   /// In en, this message translates to:
-  /// **'Which floor is breakfast on?'**
+  /// **'Excuse me. Where is the elevator?'**
   String get content_dialogue_card_elevator_line_1_meaning;
 
-  /// It's in the restaurant on the 2nd floor. Please take the elevator.
+  /// It's at the end of that hallway.
   ///
   /// In en, this message translates to:
-  /// **'It\'s in the restaurant on the 2nd floor. Please take the elevator.'**
+  /// **'It\'s at the end of that hallway.'**
   String get content_dialogue_card_elevator_line_2_meaning;
 
-  /// From what time?
+  /// My room is on the 7th floor. Do I take this up?
   ///
   /// In en, this message translates to:
-  /// **'From what time?'**
+  /// **'My room is on the 7th floor. Do I take this up?'**
   String get content_dialogue_card_elevator_line_3_meaning;
 
-  /// From 7 to 10 a.m.
+  /// Yes, that's right. When you go down to the lobby, press 1.
   ///
   /// In en, this message translates to:
-  /// **'From 7 to 10 a.m.'**
+  /// **'Yes, that\'s right. When you go down to the lobby, press 1.'**
   String get content_dialogue_card_elevator_line_4_meaning;
 
   /// Finding an entrance

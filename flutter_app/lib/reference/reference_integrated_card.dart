@@ -124,7 +124,8 @@ class CardLessonStep extends StatelessWidget {
         if (word.context.trim().isNotEmpty) ...[
           const SizedBox(height: 8),
           Rt(
-            word.context,
+            wordContext(context, word),
+            key: const ValueKey('lesson-core-context'),
             raw: true,
             size: 13,
             weight: FontWeight.w500,

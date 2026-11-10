@@ -1,6 +1,6 @@
 # Stable ID|categories (comma separated)|Korean original|romanization|English|Korean meaning|Japanese|Simplified Chinese|Taiwan Traditional|Hong Kong Traditional|illustration kind|related vocabulary IDs
 sign:restaurant|restaurant|식당|sikdang|Restaurant|음식을 만들어 파는 곳|食堂|餐馆|餐廳|食肆|storefront|vocab:table,vocab:serving,menu
-sign:snack-shop|restaurant|분식|bunsik|Korean snack food|김밥이나 떡볶이 같은 간단한 음식|韓国の軽食|韩式小吃|韓式小吃|韓式小食|storefront|gimbap,vocab:spicy,vocab:serving
+sign:snack-shop|restaurant|분식|bunsik|Snack bar (bunsik shop)|김밥이나 떡볶이 같은 간단한 음식을 파는 가게|粉食店（キンパやトッポッキの軽食店）|韩式小吃店|韓式小吃店|韓式小食店|storefront|gimbap,vocab:spicy,vocab:serving
 sign:dine-in|restaurant|매장 식사|maejang siksa|Dine in|가게 안에서 음식을 먹음|店内飲食|堂食|內用|堂食|menu|vocab:table,vocab:spoon,vocab:chopsticks
 sign:order|restaurant|주문|jumun|Order here|먹을 음식을 고르는 절차|注文|点餐|點餐|落單|counter|menu,vocab:serving,vocab:rice
 sign:self-service|restaurant|셀프|selpeu|Self-service|필요한 것을 직접 가져가는 방식|セルフサービス|自助|自助|自助|notice|water,vocab:spoon,vocab:chopsticks

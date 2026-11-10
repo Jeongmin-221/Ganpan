@@ -20,6 +20,10 @@ String contentText(
 
 String wordMeaning(BuildContext context, Word word) =>
     contentText(context, word.id, 'meaning', word.en);
+
+/// Where a sign is seen ("In a subway station"), in the selected language.
+String wordContext(BuildContext context, Word word) =>
+    contentText(context, word.id, 'context', word.context);
 String exampleMeaning(BuildContext context, Word word) =>
     contentText(context, word.id, 'exampleMeaning', word.translation);
 String categoryName(BuildContext context, TravelCategory category) =>

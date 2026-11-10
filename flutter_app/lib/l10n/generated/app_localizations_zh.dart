@@ -3889,10 +3889,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_vocab_smoking_area_meaning => '吸烟区';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '下去';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
-  String get content_sign_snack_shop_meaning => '韩式小吃';
+  String get content_sign_snack_shop_meaning => '韩式小吃店';
 
   @override
   String get content_sign_dine_in_meaning => '堂食';
@@ -4158,14 +4164,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有处方吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '没有。我咳嗽。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '这个药一天三次，饭后吃。';
+      '那这个药一天三次，饭后吃。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
@@ -4478,25 +4484,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。早餐几点开始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+  String get content_dialogue_card_hotel_line_4_meaning => '早上7点开始。退房是11点。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+  String get content_dialogue_card_elevator_title => '坐电梯';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+  String get content_dialogue_card_elevator_line_1_meaning => '不好意思，电梯在哪里？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+  String get content_dialogue_card_elevator_line_2_meaning => '在那边走廊的尽头。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '我的房间在7楼，坐这个上去就行吗？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+  String get content_dialogue_card_elevator_line_4_meaning => '对。下楼去大堂时请按1楼。';
 
   @override
   String get content_dialogue_card_entrance_title => '找入口';
@@ -8573,10 +8580,16 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_vocab_smoking_area_meaning => '吸烟区';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '下去';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
-  String get content_sign_snack_shop_meaning => '韩式小吃';
+  String get content_sign_snack_shop_meaning => '韩式小吃店';
 
   @override
   String get content_sign_dine_in_meaning => '堂食';
@@ -8842,14 +8855,14 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有处方吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '没有。我咳嗽。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '这个药一天三次，饭后吃。';
+      '那这个药一天三次，饭后吃。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
@@ -9162,25 +9175,26 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
   String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。早餐几点开始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+  String get content_dialogue_card_hotel_line_4_meaning => '早上7点开始。退房是11点。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+  String get content_dialogue_card_elevator_title => '坐电梯';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+  String get content_dialogue_card_elevator_line_1_meaning => '不好意思，电梯在哪里？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+  String get content_dialogue_card_elevator_line_2_meaning => '在那边走廊的尽头。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '我的房间在7楼，坐这个上去就行吗？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+  String get content_dialogue_card_elevator_line_4_meaning => '对。下楼去大堂时请按1楼。';
 
   @override
   String get content_dialogue_card_entrance_title => '找入口';
@@ -13257,10 +13271,16 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_vocab_smoking_area_meaning => '吸烟区';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '下去';
+
+  @override
   String get content_sign_restaurant_meaning => '餐馆';
 
   @override
-  String get content_sign_snack_shop_meaning => '韩式小吃';
+  String get content_sign_snack_shop_meaning => '韩式小吃店';
 
   @override
   String get content_sign_dine_in_meaning => '堂食';
@@ -13526,14 +13546,14 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒药吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什么症状？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有处方吗？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，还头疼。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '没有。我咳嗽。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '这个药一天三次，饭后吃。';
+      '那这个药一天三次，饭后吃。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在前台办理入住';
@@ -13846,25 +13866,26 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的护照吗？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '给您。退房是几点？';
+  String get content_dialogue_card_hotel_line_3_meaning => '给您。早餐几点开始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '上午11点。';
+  String get content_dialogue_card_hotel_line_4_meaning => '早上7点开始。退房是11点。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐楼层和时间';
+  String get content_dialogue_card_elevator_title => '坐电梯';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐在几楼吃？';
+  String get content_dialogue_card_elevator_line_1_meaning => '不好意思，电梯在哪里？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '在2楼餐厅。请坐电梯上去。';
+  String get content_dialogue_card_elevator_line_2_meaning => '在那边走廊的尽头。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '几点开始？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '我的房间在7楼，坐这个上去就行吗？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '早上7点到10点。';
+  String get content_dialogue_card_elevator_line_4_meaning => '对。下楼去大堂时请按1楼。';
 
   @override
   String get content_dialogue_card_entrance_title => '找入口';
@@ -17941,10 +17962,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_vocab_smoking_area_meaning => '吸菸區';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '下去';
+
+  @override
   String get content_sign_restaurant_meaning => '餐廳';
 
   @override
-  String get content_sign_snack_shop_meaning => '韓式小吃';
+  String get content_sign_snack_shop_meaning => '韓式小吃店';
 
   @override
   String get content_sign_dine_in_meaning => '內用';
@@ -18210,14 +18237,14 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒藥嗎？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什麼症狀？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有處方箋嗎？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '沒有。我咳嗽。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '這個藥一天三次，飯後吃。';
+      '那這個藥一天三次，飯後吃。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
@@ -18532,25 +18559,26 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的護照嗎？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '給您。退房是幾點？';
+  String get content_dialogue_card_hotel_line_3_meaning => '給您。早餐幾點開始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '上午11點。';
+  String get content_dialogue_card_hotel_line_4_meaning => '早上7點開始。退房是11點。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐樓層和時間';
+  String get content_dialogue_card_elevator_title => '搭電梯';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐在幾樓吃？';
+  String get content_dialogue_card_elevator_line_1_meaning => '不好意思，電梯在哪裡？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '在2樓餐廳。請搭電梯上去。';
+  String get content_dialogue_card_elevator_line_2_meaning => '在那邊走廊的盡頭。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '我的房間在7樓，搭這個上去就可以嗎？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '早上7點到10點。';
+  String get content_dialogue_card_elevator_line_4_meaning => '對。下樓到大廳時請按1樓。';
 
   @override
   String get content_dialogue_card_entrance_title => '找入口';
@@ -22627,10 +22655,16 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_vocab_smoking_area_meaning => '吸煙區';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '落去';
+
+  @override
   String get content_sign_restaurant_meaning => '食肆';
 
   @override
-  String get content_sign_snack_shop_meaning => '韓式小食';
+  String get content_sign_snack_shop_meaning => '韓式小食店';
 
   @override
   String get content_sign_dine_in_meaning => '堂食';
@@ -22895,14 +22929,14 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有傷風藥嗎？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有甚麼症狀？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '你有冇處方？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我有咳嗽和頭痛。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '冇。我咳。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '呢隻藥一日三次，飯後食。';
+      '噉呢隻藥一日三次，飯後食。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在接待處辦理入住';
@@ -23214,25 +23248,25 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_dialogue_card_hotel_line_2_meaning => '可唔可以睇睇你本護照？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '呢度。幾點退房？';
+  String get content_dialogue_card_hotel_line_3_meaning => '呢度。早餐幾點開始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '朝早11點。';
+  String get content_dialogue_card_hotel_line_4_meaning => '朝早7點開始。11點退房。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐樓層同時間';
+  String get content_dialogue_card_elevator_title => '搭升降機';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐喺幾樓食？';
+  String get content_dialogue_card_elevator_line_1_meaning => '唔好意思，升降機喺邊？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '喺2樓餐廳。搭升降機上去啦。';
+  String get content_dialogue_card_elevator_line_2_meaning => '喺嗰邊走廊盡頭。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+  String get content_dialogue_card_elevator_line_3_meaning => '我間房喺7樓，搭呢部上去就得？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '朝早7點到10點。';
+  String get content_dialogue_card_elevator_line_4_meaning => '係。落去大堂嘅時候請按1樓。';
 
   @override
   String get content_dialogue_card_entrance_title => '搵入口';
@@ -27307,10 +27341,16 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_vocab_smoking_area_meaning => '吸菸區';
 
   @override
+  String get content_vocab_go_up_meaning => '上去';
+
+  @override
+  String get content_vocab_go_down_meaning => '下去';
+
+  @override
   String get content_sign_restaurant_meaning => '餐廳';
 
   @override
-  String get content_sign_snack_shop_meaning => '韓式小吃';
+  String get content_sign_snack_shop_meaning => '韓式小吃店';
 
   @override
   String get content_sign_dine_in_meaning => '內用';
@@ -27576,14 +27616,14 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_dialogue_shopping_pharmacy_line_1_meaning => '有感冒藥嗎？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有什麼症狀？';
+  String get content_dialogue_shopping_pharmacy_line_2_meaning => '您有處方箋嗎？';
 
   @override
-  String get content_dialogue_shopping_pharmacy_line_3_meaning => '我咳嗽，還有頭痛。';
+  String get content_dialogue_shopping_pharmacy_line_3_meaning => '沒有。我咳嗽。';
 
   @override
   String get content_dialogue_shopping_pharmacy_line_4_meaning =>
-      '這個藥一天三次，飯後吃。';
+      '那這個藥一天三次，飯後吃。';
 
   @override
   String get content_dialogue_stay_check_in_title => '在櫃檯辦理入住';
@@ -27898,25 +27938,26 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
   String get content_dialogue_card_hotel_line_2_meaning => '可以看一下您的護照嗎？';
 
   @override
-  String get content_dialogue_card_hotel_line_3_meaning => '給您。退房是幾點？';
+  String get content_dialogue_card_hotel_line_3_meaning => '給您。早餐幾點開始？';
 
   @override
-  String get content_dialogue_card_hotel_line_4_meaning => '上午11點。';
+  String get content_dialogue_card_hotel_line_4_meaning => '早上7點開始。退房是11點。';
 
   @override
-  String get content_dialogue_card_elevator_title => '早餐樓層和時間';
+  String get content_dialogue_card_elevator_title => '搭電梯';
 
   @override
-  String get content_dialogue_card_elevator_line_1_meaning => '早餐在幾樓吃？';
+  String get content_dialogue_card_elevator_line_1_meaning => '不好意思，電梯在哪裡？';
 
   @override
-  String get content_dialogue_card_elevator_line_2_meaning => '在2樓餐廳。請搭電梯上去。';
+  String get content_dialogue_card_elevator_line_2_meaning => '在那邊走廊的盡頭。';
 
   @override
-  String get content_dialogue_card_elevator_line_3_meaning => '幾點開始？';
+  String get content_dialogue_card_elevator_line_3_meaning =>
+      '我的房間在7樓，搭這個上去就可以嗎？';
 
   @override
-  String get content_dialogue_card_elevator_line_4_meaning => '早上7點到10點。';
+  String get content_dialogue_card_elevator_line_4_meaning => '對。下樓到大廳時請按1樓。';
 
   @override
   String get content_dialogue_card_entrance_title => '找入口';
