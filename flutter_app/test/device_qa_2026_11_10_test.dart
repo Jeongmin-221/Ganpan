@@ -25,6 +25,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'conversation_test.dart' show ConversationVoice;
 import 'integrated_learning_test.dart' show smallIntegratedCatalog;
 
+import 'support/card_quiz.dart';
+
 class _Voice extends VoiceService {
   @override
   Future<void> say(String text) async {}
@@ -252,6 +254,7 @@ void main() {
       await t.pumpAndSettle();
       final card = study.cards('cafe').first;
       for (var i = 0; i < cardParts(card).length; i++) {
+        await answerCardQuiz(t);
         await t.tap(next);
         await t.pumpAndSettle();
       }

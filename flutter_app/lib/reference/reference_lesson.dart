@@ -68,6 +68,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
   int step = 0;
   bool busy = false, finished = false;
 
+  /// The card's check question was answered correctly in this visit.
+  bool quizPassed = false;
+
   @override
   void initState() {
     super.initState();
@@ -149,6 +152,13 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
     final current = card;
     if (busy || entering || current == null || steps.isEmpty) return;
     final part = steps[step];
+    // The check question is saved (and completes the card) only after a
+    // correct answer. Finished cards stay finished when reviewed.
+    if (part == 'quiz' &&
+        !quizPassed &&
+        !study.completed(id).contains(current.id)) {
+      return;
+    }
     // Reviewing a finished card simply returns to the grid at the end.
     if (step + 1 >= steps.length && study.completed(id).contains(current.id)) {
       await Navigator.maybePop(context);
@@ -325,6 +335,12 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
   Widget footer(BuildContext context) {
     final last = step + 1 >= steps.length;
     final reviewing = card != null && study.completed(id).contains(card!.id);
+    final waiting =
+        !finished &&
+        steps.isNotEmpty &&
+        steps[step] == 'quiz' &&
+        !quizPassed &&
+        !reviewing;
     return rFooter(
       Column(
         mainAxisSize: MainAxisSize.min,
@@ -418,7 +434,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                   flex: 3,
                   child: RButton(
                     key: const ValueKey('lesson-step-next'),
-                    onTap: busy || card == null ? null : next,
+                    // Dimmed while the check question is unanswered.
+                    color: waiting ? R.blue.withValues(alpha: .35) : R.blue,
+                    onTap: busy || card == null || waiting ? null : next,
                     child: Rt(
                       uiKey(
                         context,
@@ -496,6 +514,9 @@ class _ReferenceLessonState extends State<ReferenceLesson> {
                                   catalog: data,
                                   store: widget.store,
                                   voice: widget.voice,
+                                  quizPassed: quizPassed,
+                                  onQuizPassed: () =>
+                                      setState(() => quizPassed = true),
                                 ),
                               ),
                             ),

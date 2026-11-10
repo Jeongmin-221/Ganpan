@@ -5859,6 +5859,66 @@ abstract class AppLocalizations {
   /// **'Officer'**
   String get sOfficer;
 
+  /// Quick check
+  ///
+  /// In en, this message translates to:
+  /// **'Quick check'**
+  String get uStepQuiz;
+
+  /// What does '{p0}' mean?
+  ///
+  /// In en, this message translates to:
+  /// **'What does \'{p0}\' mean?'**
+  String uQuizWord(String p0);
+
+  /// Choose the right reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the right reply.'**
+  String get uQuizReply;
+
+  /// Check
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get uQuizCheck;
+
+  /// Correct!
+  ///
+  /// In en, this message translates to:
+  /// **'Correct!'**
+  String get uQuizCorrect;
+
+  /// Not quite. Think again!
+  ///
+  /// In en, this message translates to:
+  /// **'Not quite. Think again!'**
+  String get uQuizWrong;
+
+  /// Read the Korean on the sign again.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the Korean on the sign again.'**
+  String get uQuizHintSign;
+
+  /// You learned this word in step 2.
+  ///
+  /// In en, this message translates to:
+  /// **'You learned this word in step 2.'**
+  String get uQuizHintWord;
+
+  /// Listen to what they said once more.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to what they said once more.'**
+  String get uQuizHintReply;
+
+  /// The answer is marked. Choose it and check.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer is marked. Choose it and check.'**
+  String get uQuizReveal;
+
   /// Coffee
   ///
   /// In en, this message translates to:

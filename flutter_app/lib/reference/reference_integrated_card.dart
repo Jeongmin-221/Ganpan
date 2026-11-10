@@ -8,6 +8,7 @@ import '../learning_store.dart';
 import '../reading/integrated_cards.dart';
 import '../voice_service.dart';
 import '../widgets/sign_photo.dart';
+import 'reference_card_quiz.dart';
 import 'reference_catalog.dart';
 import 'reference_widgets.dart';
 
@@ -29,6 +30,7 @@ String stepLabel(BuildContext context, IntegratedCard card, String part) =>
       'words' when card.sign == null => 'uStepWord',
       'words' => 'uStepWords',
       'expressions' => 'uStepSentences',
+      'quiz' => 'uStepQuiz',
       _ => 'sPhaseConversation',
     });
 
@@ -40,6 +42,10 @@ class CardLessonStep extends StatelessWidget {
   final TravelCatalog catalog;
   final LearningStore store;
   final VoiceService voice;
+
+  /// The check question was already answered (or the card is complete).
+  final bool quizPassed;
+  final VoidCallback? onQuizPassed;
   const CardLessonStep({
     super.key,
     required this.card,
@@ -48,6 +54,8 @@ class CardLessonStep extends StatelessWidget {
     required this.catalog,
     required this.store,
     required this.voice,
+    this.quizPassed = false,
+    this.onQuizPassed,
   });
 
   bool get roman => store.settings['roman'] == true;
@@ -362,6 +370,14 @@ class CardLessonStep extends StatelessWidget {
     'words' when card.sign == null => core(context, lesson.core!),
     'words' => words(context),
     'expressions' => sentences(context),
+    'quiz' => CardQuizView(
+      card: card,
+      quiz: lesson.quiz!,
+      catalog: catalog,
+      voice: voice,
+      passed: quizPassed,
+      onPassed: onQuizPassed ?? () {},
+    ),
     _ => dialogue(context),
   };
 }

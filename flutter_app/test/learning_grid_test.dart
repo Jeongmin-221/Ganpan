@@ -19,6 +19,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support/travel_navigation.dart';
 
+import 'support/card_quiz.dart';
+
 class _Voice extends VoiceService {
   @override
   Future<void> say(String text) async {}
@@ -64,7 +66,7 @@ void main() {
             final lesson = cardLesson(card);
             final parts = cardParts(card);
             expect(parts, isNotEmpty, reason: card.id);
-            expect(parts.length, lessThanOrEqualTo(3), reason: card.id);
+            expect(parts.length, lessThanOrEqualTo(4), reason: card.id);
             expect(parts.toSet(), hasLength(parts.length), reason: card.id);
             expect(parts.contains('sign'), card.sign != null);
             expect(parts.contains('dialogue'), card.dialogue != null);
@@ -272,6 +274,7 @@ void main() {
 
     Finder grid(int i) => key('grid-card-$i');
     Future<void> next(WidgetTester t) async {
+      await answerCardQuiz(t);
       await t.tap(key('lesson-step-next'));
       await t.pumpAndSettle();
     }
@@ -283,7 +286,7 @@ void main() {
         final cards = study.cards('transport');
         final card = cards.first; // 출구: sign, words, conversation
         final parts = cardParts(card);
-        expect(parts, ['sign', 'words', 'dialogue']);
+        expect(parts, ['sign', 'words', 'dialogue', 'quiz']);
         await t.tap(grid(0));
         await t.pumpAndSettle();
         final route = ModalRoute.of(t.element(key('lesson-card-${card.id}')));
@@ -292,7 +295,7 @@ void main() {
         expect(key('lesson-previous-card'), findsNothing);
         expect(find.text('1 / ${cards.length}'), findsNothing);
         expect(key('lesson-step-sign'), findsOneWidget);
-        expect(find.text('Step 1 of 3 · Sign'), findsOneWidget);
+        expect(find.text('Step 1 of 4 · Sign'), findsOneWidget);
         expect(key('lesson-step-back'), findsNothing);
 
         await next(t);
@@ -314,6 +317,10 @@ void main() {
         expect(find.text('시청역 2번 출구가 어디예요?'), findsOneWidget);
         expect(study.completed('transport'), isEmpty);
         await next(t);
+        // Step 4: one check question; only a correct answer completes.
+        expect(key('lesson-step-quiz'), findsOneWidget);
+        expect(study.completed('transport'), isEmpty);
+        await next(t);
         expect(key('lesson-complete'), findsOneWidget);
         expect(study.completed('transport'), {card.id});
         expect(study.todayCount, 1);
@@ -325,7 +332,7 @@ void main() {
           findsOneWidget,
         );
         expect(
-          find.descendant(of: grid(0), matching: find.text('3/3')),
+          find.descendant(of: grid(0), matching: find.text('4/4')),
           findsOneWidget,
         );
         expect(
@@ -348,12 +355,12 @@ void main() {
         await t.pumpAndSettle();
         expect(find.byType(ReferenceLesson), findsNothing);
         expect(
-          find.descendant(of: grid(0), matching: find.text('1/3')),
+          find.descendant(of: grid(0), matching: find.text('1/4')),
           findsOneWidget,
         );
         await t.tap(grid(0));
         await t.pumpAndSettle();
-        expect(find.text('Step 2 of 3 · Related words'), findsOneWidget);
+        expect(find.text('Step 2 of 4 · Related words'), findsOneWidget);
         await t.binding.handlePopRoute();
         await t.pumpAndSettle();
         expect(find.byType(ReferenceLesson), findsNothing);

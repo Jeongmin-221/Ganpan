@@ -67,7 +67,12 @@ void main() {
       expect(card.words.length, inInclusiveRange(2, 4), reason: card.key);
       expect(card.dialogue?.id, lesson.dialogueId, reason: card.key);
       expect(card.dialogue!.lines.length, inInclusiveRange(2, 4));
-      expect(cardParts(card), ['sign', 'words', 'dialogue'], reason: card.key);
+      expect(cardParts(card), [
+        'sign',
+        'words',
+        'dialogue',
+        'quiz',
+      ], reason: card.key);
       expect(cardLesson(card).words, card.words, reason: card.key);
       for (final line in card.dialogue!.lines) {
         expect(catalog.lineText(line).trim(), isNotEmpty);

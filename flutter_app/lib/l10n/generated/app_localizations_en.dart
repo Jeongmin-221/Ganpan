@@ -3292,6 +3292,38 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sOfficer => 'Officer';
 
   @override
+  String get uStepQuiz => 'Quick check';
+
+  @override
+  String uQuizWord(String p0) {
+    return 'What does \'$p0\' mean?';
+  }
+
+  @override
+  String get uQuizReply => 'Choose the right reply.';
+
+  @override
+  String get uQuizCheck => 'Check';
+
+  @override
+  String get uQuizCorrect => 'Correct!';
+
+  @override
+  String get uQuizWrong => 'Not quite. Think again!';
+
+  @override
+  String get uQuizHintSign => 'Read the Korean on the sign again.';
+
+  @override
+  String get uQuizHintWord => 'You learned this word in step 2.';
+
+  @override
+  String get uQuizHintReply => 'Listen to what they said once more.';
+
+  @override
+  String get uQuizReveal => 'The answer is marked. Choose it and check.';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

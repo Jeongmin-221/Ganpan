@@ -3131,6 +3131,38 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sOfficer => '警察官';
 
   @override
+  String get uStepQuiz => '確認クイズ';
+
+  @override
+  String uQuizWord(String p0) {
+    return '「$p0」はどんな意味ですか？';
+  }
+
+  @override
+  String get uQuizReply => '正しい返事を選んでください。';
+
+  @override
+  String get uQuizCheck => '答え合わせ';
+
+  @override
+  String get uQuizCorrect => '正解です！';
+
+  @override
+  String get uQuizWrong => 'もう一度考えてみましょう！';
+
+  @override
+  String get uQuizHintSign => '看板の韓国語をもう一度読んでみましょう。';
+
+  @override
+  String get uQuizHintWord => 'ステップ2で学んだ単語です。';
+
+  @override
+  String get uQuizHintReply => '相手の言葉をもう一度聞いてみましょう。';
+
+  @override
+  String get uQuizReveal => '正解に印を付けました。選んで答え合わせしてください。';
+
+  @override
   String get content_coffee_meaning => 'コーヒー';
 
   @override
@@ -7888,6 +7920,38 @@ class AppLocalizationsJaJp extends AppLocalizationsJa {
 
   @override
   String get sOfficer => '警察官';
+
+  @override
+  String get uStepQuiz => '確認クイズ';
+
+  @override
+  String uQuizWord(String p0) {
+    return '「$p0」はどんな意味ですか？';
+  }
+
+  @override
+  String get uQuizReply => '正しい返事を選んでください。';
+
+  @override
+  String get uQuizCheck => '答え合わせ';
+
+  @override
+  String get uQuizCorrect => '正解です！';
+
+  @override
+  String get uQuizWrong => 'もう一度考えてみましょう！';
+
+  @override
+  String get uQuizHintSign => '看板の韓国語をもう一度読んでみましょう。';
+
+  @override
+  String get uQuizHintWord => 'ステップ2で学んだ単語です。';
+
+  @override
+  String get uQuizHintReply => '相手の言葉をもう一度聞いてみましょう。';
+
+  @override
+  String get uQuizReveal => '正解に印を付けました。選んで答え合わせしてください。';
 
   @override
   String get content_coffee_meaning => 'コーヒー';

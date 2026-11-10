@@ -5409,6 +5409,60 @@
     "description": "Officer",
     "placeholders": {}
   },
+  "uStepQuiz": "Quick check",
+  "@uStepQuiz": {
+    "description": "Quick check",
+    "placeholders": {}
+  },
+  "uQuizWord": "What does '{p0}' mean?",
+  "@uQuizWord": {
+    "description": "What does '{p0}' mean?",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "uQuizReply": "Choose the right reply.",
+  "@uQuizReply": {
+    "description": "Choose the right reply.",
+    "placeholders": {}
+  },
+  "uQuizCheck": "Check",
+  "@uQuizCheck": {
+    "description": "Check",
+    "placeholders": {}
+  },
+  "uQuizCorrect": "Correct!",
+  "@uQuizCorrect": {
+    "description": "Correct!",
+    "placeholders": {}
+  },
+  "uQuizWrong": "Not quite. Think again!",
+  "@uQuizWrong": {
+    "description": "Not quite. Think again!",
+    "placeholders": {}
+  },
+  "uQuizHintSign": "Read the Korean on the sign again.",
+  "@uQuizHintSign": {
+    "description": "Read the Korean on the sign again.",
+    "placeholders": {}
+  },
+  "uQuizHintWord": "You learned this word in step 2.",
+  "@uQuizHintWord": {
+    "description": "You learned this word in step 2.",
+    "placeholders": {}
+  },
+  "uQuizHintReply": "Listen to what they said once more.",
+  "@uQuizHintReply": {
+    "description": "Listen to what they said once more.",
+    "placeholders": {}
+  },
+  "uQuizReveal": "The answer is marked. Choose it and check.",
+  "@uQuizReveal": {
+    "description": "The answer is marked. Choose it and check.",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

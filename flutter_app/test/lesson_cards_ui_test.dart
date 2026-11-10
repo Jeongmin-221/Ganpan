@@ -24,6 +24,8 @@ import 'integrated_learning_test.dart'
     show smallIntegratedCatalog, RejectIntegratedWrite;
 import 'support/travel_navigation.dart';
 
+import 'support/card_quiz.dart';
+
 class _Voice extends VoiceService {
   final spoken = <String>[];
   final rates = <double>[];
@@ -133,11 +135,12 @@ void main() {
     await tap(t, key('grid-card-$i'));
     for (
       var n = 0;
-      n < 4 &&
+      n < 6 &&
           key('lesson-complete').evaluate().isEmpty &&
           key('lesson-step-next').evaluate().isNotEmpty;
       n++
     ) {
+      await answerCardQuiz(t);
       await tap(t, key('lesson-step-next'));
     }
     if (key('lesson-complete').evaluate().isNotEmpty) {

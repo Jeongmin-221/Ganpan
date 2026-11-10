@@ -124,3 +124,13 @@ hyDlRetry|Try again|다시 시도|もう一度試す|重试|重試|再試
 hyDlNeedModelShort|Offline translation needs the AI model.|오프라인 번역에는 AI 모델이 필요해요.|オフライン翻訳にはAIモデルが必要です。|离线翻译需要 AI 模型。|離線翻譯需要 AI 模型。|離線翻譯需要 AI 模型。
 sDriver|Driver|기사님|運転手|司机|司機|司機
 sOfficer|Officer|경찰관|警察官|警察|警察|警員
+uStepQuiz|Quick check|확인 문제|確認クイズ|小测验|小測驗|小測驗
+uQuizWord|What does '{p0}' mean?|'{p0}'의 뜻은 무엇일까요?|「{p0}」はどんな意味ですか？|“{p0}”是什么意思？|「{p0}」是甚麼意思？|「{p0}」係咩意思？
+uQuizReply|Choose the right reply.|알맞은 대답을 골라 보세요.|正しい返事を選んでください。|请选择合适的回答。|請選擇合適的回答。|請揀合適嘅回答。
+uQuizCheck|Check|정답 확인|答え合わせ|检查答案|檢查答案|核對答案
+uQuizCorrect|Correct!|정답이에요!|正解です！|答对了！|答對了！|答啱咗！
+uQuizWrong|Not quite. Think again!|다시 생각해 보세요!|もう一度考えてみましょう！|再想一想！|再想一想！|再諗吓！
+uQuizHintSign|Read the Korean on the sign again.|간판의 한국어를 다시 읽어 보세요.|看板の韓国語をもう一度読んでみましょう。|再读一遍招牌上的韩语。|再讀一遍招牌上的韓文。|再睇一次招牌上面嘅韓文。
+uQuizHintWord|You learned this word in step 2.|2단계에서 배운 단어예요.|ステップ2で学んだ単語です。|这是第2步学过的单词。|這是第2步學過的單詞。|呢個係第2步學過嘅單詞。
+uQuizHintReply|Listen to what they said once more.|상대방의 말을 다시 들어 보세요.|相手の言葉をもう一度聞いてみましょう。|再听一遍对方说的话。|再聽一遍對方說的話。|再聽一次對方講嘅說話。
+uQuizReveal|The answer is marked. Choose it and check.|정답을 표시했어요. 골라서 확인해 보세요.|正解に印を付けました。選んで答え合わせしてください。|已标出正确答案。请选择后检查。|已標出正確答案。請選擇後檢查。|已經標咗正確答案。揀咗再核對。

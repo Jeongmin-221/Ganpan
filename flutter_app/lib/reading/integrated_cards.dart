@@ -13,6 +13,7 @@ class IntegratedCard {
   final List<Word> words, expressions;
   final TravelDialogue? dialogue;
   final PhotoReview photoReview;
+  final MiniQuiz? quiz;
   const IntegratedCard(
     this.categoryId,
     this.id, {
@@ -21,8 +22,85 @@ class IntegratedCard {
     this.expressions = const [],
     this.dialogue,
     this.photoReview = PhotoReview.verified,
+    this.quiz,
   });
   String get key => '$categoryId/$id';
+}
+
+/// One choice of a card's check question: a sign or word (shown by its
+/// meaning) or a dialogue line (shown in Korean). [id] decides the answer.
+class QuizChoice {
+  final String id;
+  final Word? word;
+  final DialogueLine? line;
+  const QuizChoice(this.id, {this.word, this.line});
+}
+
+/// A card's check question with its content resolved from the catalog.
+class MiniQuiz {
+  final QuizKind kind;
+  final String answerId;
+
+  /// The word asked about ([QuizKind.word]) or the line the other person
+  /// says ([QuizKind.reply]); the sign itself for [QuizKind.sign].
+  final Word? subject;
+  final DialogueLine? prompt;
+
+  /// In display order: shuffled once per card, the same on every visit.
+  final List<QuizChoice> choices;
+  const MiniQuiz(
+    this.kind,
+    this.answerId,
+    this.choices, {
+    this.subject,
+    this.prompt,
+  });
+  bool correct(String id) => id == answerId;
+}
+
+DialogueLine? _lineById(TravelCatalog catalog, String id) => catalog.dialogues
+    .expand((d) => d.lines)
+    .where((l) => l.id == id)
+    .firstOrNull;
+
+/// Resolves [quiz] for the card at [key]; null if any ID is unknown, so a
+/// broken question can never block a card.
+MiniQuiz? resolveQuiz(
+  TravelCatalog catalog,
+  String category,
+  String key,
+  CardQuiz? quiz,
+) {
+  if (quiz == null) return null;
+  QuizChoice? choice(String id) => switch (quiz.kind) {
+    QuizKind.sign => switch (catalog.signs
+        .where((s) => s.id == id)
+        .firstOrNull) {
+      final Word w => QuizChoice(id, word: w),
+      null => null,
+    },
+    QuizKind.word => switch (catalog.word(id)) {
+      final Word w => QuizChoice(id, word: w),
+      null => null,
+    },
+    QuizKind.reply => switch (_lineById(catalog, id)) {
+      final DialogueLine l => QuizChoice(id, line: l),
+      null => null,
+    },
+  };
+  final choices = [for (final id in quiz.choices) choice(id)];
+  if (choices.any((c) => c == null)) return null;
+  final prompt = quiz.prompt == null ? null : _lineById(catalog, quiz.prompt!);
+  if (quiz.kind == QuizKind.reply && prompt == null) return null;
+  final shift = key.codeUnits.fold(0, (a, b) => a + b) % choices.length;
+  final ordered = [...choices.skip(shift), ...choices.take(shift)];
+  return MiniQuiz(
+    quiz.kind,
+    quiz.answer,
+    List.unmodifiable(ordered.cast<QuizChoice>()),
+    subject: choices.first!.word,
+    prompt: prompt,
+  );
 }
 
 /// The practice illustration of a card's sign, used when no readable photo
@@ -57,15 +135,18 @@ class CardLesson {
   final Word? core;
   final List<Word> words, sentences;
   final TravelDialogue? dialogue;
+  final MiniQuiz? quiz;
   const CardLesson({
     this.core,
     this.words = const [],
     this.sentences = const [],
     this.dialogue,
+    this.quiz,
   });
 
-  /// Steps in order: sign → words → conversation. Only steps with content
-  /// exist. Names match the stored learning parts.
+  /// Steps in order: sign → words → conversation → check question. Only
+  /// steps with content exist. Names match the stored learning parts; the
+  /// 'quiz' part is saved only after a correct answer and completes the card.
   List<String> get parts {
     final sign = core?.isSign ?? false;
     return [
@@ -73,18 +154,24 @@ class CardLesson {
       if ((!sign && core != null) || (sign && words.isNotEmpty)) 'words',
       if (sentences.isNotEmpty) 'expressions',
       if (dialogue != null) 'dialogue',
+      if (quiz != null) 'quiz',
     ];
   }
 }
 
 CardLesson cardLesson(IntegratedCard card) {
   final core = card.sign ?? card.words.firstOrNull;
-  if (core == null) return CardLesson(dialogue: card.dialogue);
+  if (core == null) return CardLesson(dialogue: card.dialogue, quiz: card.quiz);
   final words = [
     for (final w in card.words)
       if (w.id != core.id && _plain(w.ko) != _plain(core.ko)) w,
   ].take(4).toList();
-  return CardLesson(core: core, words: words, dialogue: card.dialogue);
+  return CardLesson(
+    core: core,
+    words: words,
+    dialogue: card.dialogue,
+    quiz: card.quiz,
+  );
 }
 
 /// Learning parts (mini lesson steps) a card really contains.
@@ -103,6 +190,7 @@ List<IntegratedCard> integratedCards(TravelCatalog catalog, String category) =>
             ]),
             dialogue: catalog.dialogue(lesson.dialogueId),
             photoReview: lesson.photo,
+            quiz: resolveQuiz(catalog, category, lesson.key, lesson.quiz),
           ),
     ]);
 

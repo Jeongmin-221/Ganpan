@@ -13,7 +13,35 @@ enum SignKind { place, notice }
 ///   picture until a real photo replaces it. See docs/SIGN_CURRICULUM.md.
 enum PhotoReview { verified, improve, replace }
 
-/// One card: sign → words used at that place → a short real conversation.
+/// The kind of a card's one-question check.
+/// - [sign]: the card's readable photo, "What does this sign mean?"
+/// - [word]: one word from step 2, choose its meaning.
+/// - [reply]: a line the other person says in step 3, choose the reply.
+enum QuizKind { sign, word, reply }
+
+/// A card's single check question, written for that card. Every choice is
+/// a stable content ID: a sign ID, a word ID or a dialogue line ID. The
+/// answer is judged by ID, never by the order the choices are shown in.
+class CardQuiz {
+  final QuizKind kind;
+  final String answer;
+  final List<String> wrong;
+
+  /// For [QuizKind.reply]: the line ID shown as the prompt.
+  final String? prompt;
+  const CardQuiz.sign(this.answer, this.wrong)
+    : kind = QuizKind.sign,
+      prompt = null;
+  const CardQuiz.word(this.answer, this.wrong)
+    : kind = QuizKind.word,
+      prompt = null;
+  const CardQuiz.reply(String this.prompt, this.answer, this.wrong)
+    : kind = QuizKind.reply;
+  List<String> get choices => [answer, ...wrong];
+}
+
+/// One card: sign → words used at that place → a short real conversation
+/// → one check question ([cardQuizzes]).
 class SignLesson {
   final String category, signId, dialogueId;
   final SignKind kind;
@@ -29,6 +57,9 @@ class SignLesson {
     this.dialogueId, {
     this.photo = PhotoReview.verified,
   });
+
+  /// The card's one check question.
+  CardQuiz? get quiz => cardQuizzes[signId];
 
   /// The same card ID the previous layout used, so progress carries over.
   String get cardId => 'sign/$signId';
@@ -368,4 +399,177 @@ const retiredCards = <String, String>{
   'everyday/dialogue/dialogue:everyday-lost-phone':
       'everyday/sign/sign:lost-property',
   'everyday/dialogue/dialogue:everyday-restroom': 'everyday/sign/sign:restroom',
+};
+
+String _line(String dialogue, int n) => 'dialogue:$dialogue:line-$n';
+
+/// The one check question of each card, by sign ID. Questions only ask
+/// what that card taught; wrong answers are other taught content, chosen
+/// so no two choices can both be right in any of the six languages.
+final cardQuizzes = <String, CardQuiz>{
+  // Restaurant
+  'sign:restaurant': const CardQuiz.sign('sign:restaurant', [
+    'sign:cafe',
+    'sign:hotel',
+  ]),
+  'sign:snack-shop': CardQuiz.reply(
+    _line('card-snack-shop', 2),
+    _line('card-snack-shop', 3),
+    [_line('card-open', 1), _line('card-self-service', 1)],
+  ),
+  'sign:self-service': const CardQuiz.word('vocab:side-dish', [
+    'vocab:spoon',
+    'water',
+  ]),
+  'sign:open': const CardQuiz.sign('sign:open', [
+    'sign:discount',
+    'sign:tax-free',
+  ]),
+  // Cafe
+  'sign:cafe': const CardQuiz.word('vocab:decaf', ['vocab:iced', 'takeaway']),
+  'sign:order-counter': const CardQuiz.reply(
+    'dialogue:cafe-iced-latte:line-2',
+    'dialogue:cafe-iced-latte:line-3',
+    ['dialogue:card-cafe:line-3', 'dialogue:card-pickup:line-2'],
+  ),
+  'sign:pickup': const CardQuiz.sign('sign:pickup', [
+    'sign:order-counter',
+    'sign:cashier',
+  ]),
+  // Transport
+  'sign:exit': const CardQuiz.sign('sign:exit', [
+    'sign:entrance',
+    'sign:transfer',
+  ]),
+  'sign:subway': const CardQuiz.word('vocab:line', [
+    'vocab:route',
+    'vocab:bound-for',
+  ]),
+  'sign:transfer': const CardQuiz.word('vocab:platform', [
+    'vocab:floor',
+    'vocab:direction',
+  ]),
+  'sign:boarding': const CardQuiz.word('vocab:last-train', [
+    'vocab:first-train',
+    'vocab:bound-for',
+  ]),
+  'sign:card-top-up': const CardQuiz.reply(
+    'dialogue:transport-top-up:line-2',
+    'dialogue:transport-top-up:line-3',
+    ['dialogue:card-taxi-stand:line-1', 'dialogue:card-boarding:line-3'],
+  ),
+  'sign:bus-stop': const CardQuiz.word('vocab:airport', [
+    'vocab:bus',
+    'vocab:taxi',
+  ]),
+  'sign:taxi-stand': const CardQuiz.sign('sign:taxi-stand', [
+    'sign:bus-stop',
+    'sign:card-top-up',
+  ]),
+  // Shopping
+  'sign:pharmacy': const CardQuiz.word('vocab:prescription', [
+    'vocab:receipt',
+    'vocab:cold-medicine',
+  ]),
+  'sign:store': const CardQuiz.sign('sign:store', [
+    'sign:pharmacy',
+    'sign:cashier',
+  ]),
+  'sign:cashier': const CardQuiz.sign('sign:cashier', [
+    'sign:discount',
+    'sign:tax-free',
+  ]),
+  'sign:discount': const CardQuiz.word('vocab:sale', [
+    'price',
+    'vocab:clothing-size',
+  ]),
+  'sign:tax-free': CardQuiz.reply(
+    _line('card-tax-free', 2),
+    _line('card-tax-free', 3),
+    [_line('card-discount', 3), _line('card-store', 2)],
+  ),
+  // Stay
+  'sign:hotel': CardQuiz.reply(_line('card-hotel', 2), _line('card-hotel', 3), [
+    _line('card-elevator', 1),
+    'dialogue:stay-wifi-towels:line-1',
+  ]),
+  'sign:front-desk': const CardQuiz.word('vocab:password', [
+    'vocab:wifi',
+    'vocab:towel',
+  ]),
+  'sign:elevator': const CardQuiz.word('vocab:go-up', [
+    'vocab:go-down',
+    'vocab:floor',
+  ]),
+  // Directions
+  'sign:entrance': const CardQuiz.sign('sign:entrance', [
+    'sign:exit',
+    'sign:underpass',
+  ]),
+  'sign:crosswalk': const CardQuiz.sign('sign:crosswalk', [
+    'sign:underpass',
+    'sign:construction',
+  ]),
+  'sign:underpass': const CardQuiz.word('vocab:across', [
+    'vocab:stairs',
+    'vocab:nearby',
+  ]),
+  'sign:construction': const CardQuiz.word('vocab:detour', [
+    'vocab:road',
+    'vocab:across',
+  ]),
+  'sign:information': const CardQuiz.sign('sign:information', [
+    'sign:entrance',
+    'sign:crosswalk',
+  ]),
+  // Sightseeing
+  'sign:ticket-office': CardQuiz.reply(
+    _line('card-ticket-office', 2),
+    _line('card-ticket-office', 3),
+    [_line('card-no-photos', 3), _line('card-museum', 3)],
+  ),
+  'sign:tourist-information': const CardQuiz.word('vocab:recommend', [
+    'vocab:tourist-spot',
+    'vocab:exhibition',
+  ]),
+  'sign:museum': const CardQuiz.sign('sign:museum', [
+    'sign:tourist-information',
+    'sign:ticket-office',
+  ]),
+  // Opposite notices are a deliberate meaning contrast.
+  'sign:photos-allowed': const CardQuiz.sign('sign:photos-allowed', [
+    'sign:no-photos',
+    'sign:no-smoking',
+  ]),
+  'sign:no-photos': const CardQuiz.word('vocab:video', [
+    'photo',
+    'vocab:flash',
+  ]),
+  // Everyday. 남자/여자 are never choices for 화장실: both would be right.
+  'sign:restroom': const CardQuiz.sign('sign:restroom', [
+    'sign:emergency-exit',
+    'sign:lost-property',
+  ]),
+  'sign:lost-property': CardQuiz.reply(
+    _line('card-lost-property', 2),
+    _line('card-lost-property', 3),
+    [_line('card-no-smoking', 3), _line('card-emergency-exit', 1)],
+  ),
+  'sign:police-station': const CardQuiz.word('vocab:report', [
+    'vocab:wallet',
+    'vocab:police',
+  ]),
+  'sign:hospital': CardQuiz.reply(
+    _line('card-hospital', 2),
+    _line('card-hospital', 3),
+    ['dialogue:everyday-restroom:line-1', _line('card-no-smoking', 1)],
+  ),
+  'sign:emergency-exit': const CardQuiz.sign('sign:emergency-exit', [
+    'sign:restroom',
+    'sign:no-smoking',
+  ]),
+  'sign:no-smoking': const CardQuiz.word('vocab:smoking-area', [
+    'vocab:cigarette',
+    'vocab:fire',
+  ]),
 };

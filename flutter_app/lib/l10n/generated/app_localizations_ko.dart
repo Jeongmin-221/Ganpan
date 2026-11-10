@@ -3147,6 +3147,38 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sOfficer => '경찰관';
 
   @override
+  String get uStepQuiz => '확인 문제';
+
+  @override
+  String uQuizWord(String p0) {
+    return '\'$p0\'의 뜻은 무엇일까요?';
+  }
+
+  @override
+  String get uQuizReply => '알맞은 대답을 골라 보세요.';
+
+  @override
+  String get uQuizCheck => '정답 확인';
+
+  @override
+  String get uQuizCorrect => '정답이에요!';
+
+  @override
+  String get uQuizWrong => '다시 생각해 보세요!';
+
+  @override
+  String get uQuizHintSign => '간판의 한국어를 다시 읽어 보세요.';
+
+  @override
+  String get uQuizHintWord => '2단계에서 배운 단어예요.';
+
+  @override
+  String get uQuizHintReply => '상대방의 말을 다시 들어 보세요.';
+
+  @override
+  String get uQuizReveal => '정답을 표시했어요. 골라서 확인해 보세요.';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -7926,6 +7958,38 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get sOfficer => '경찰관';
+
+  @override
+  String get uStepQuiz => '확인 문제';
+
+  @override
+  String uQuizWord(String p0) {
+    return '\'$p0\'의 뜻은 무엇일까요?';
+  }
+
+  @override
+  String get uQuizReply => '알맞은 대답을 골라 보세요.';
+
+  @override
+  String get uQuizCheck => '정답 확인';
+
+  @override
+  String get uQuizCorrect => '정답이에요!';
+
+  @override
+  String get uQuizWrong => '다시 생각해 보세요!';
+
+  @override
+  String get uQuizHintSign => '간판의 한국어를 다시 읽어 보세요.';
+
+  @override
+  String get uQuizHintWord => '2단계에서 배운 단어예요.';
+
+  @override
+  String get uQuizHintReply => '상대방의 말을 다시 들어 보세요.';
+
+  @override
+  String get uQuizReveal => '정답을 표시했어요. 골라서 확인해 보세요.';
 
   @override
   String get content_coffee_meaning => '커피 음료';

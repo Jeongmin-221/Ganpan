@@ -3123,6 +3123,38 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sOfficer => '警察';
 
   @override
+  String get uStepQuiz => '小测验';
+
+  @override
+  String uQuizWord(String p0) {
+    return '“$p0”是什么意思？';
+  }
+
+  @override
+  String get uQuizReply => '请选择合适的回答。';
+
+  @override
+  String get uQuizCheck => '检查答案';
+
+  @override
+  String get uQuizCorrect => '答对了！';
+
+  @override
+  String get uQuizWrong => '再想一想！';
+
+  @override
+  String get uQuizHintSign => '再读一遍招牌上的韩语。';
+
+  @override
+  String get uQuizHintWord => '这是第2步学过的单词。';
+
+  @override
+  String get uQuizHintReply => '再听一遍对方说的话。';
+
+  @override
+  String get uQuizReveal => '已标出正确答案。请选择后检查。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -7812,6 +7844,38 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get sOfficer => '警察';
+
+  @override
+  String get uStepQuiz => '小测验';
+
+  @override
+  String uQuizWord(String p0) {
+    return '“$p0”是什么意思？';
+  }
+
+  @override
+  String get uQuizReply => '请选择合适的回答。';
+
+  @override
+  String get uQuizCheck => '检查答案';
+
+  @override
+  String get uQuizCorrect => '答对了！';
+
+  @override
+  String get uQuizWrong => '再想一想！';
+
+  @override
+  String get uQuizHintSign => '再读一遍招牌上的韩语。';
+
+  @override
+  String get uQuizHintWord => '这是第2步学过的单词。';
+
+  @override
+  String get uQuizHintReply => '再听一遍对方说的话。';
+
+  @override
+  String get uQuizReveal => '已标出正确答案。请选择后检查。';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -12505,6 +12569,38 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get sOfficer => '警察';
 
   @override
+  String get uStepQuiz => '小测验';
+
+  @override
+  String uQuizWord(String p0) {
+    return '“$p0”是什么意思？';
+  }
+
+  @override
+  String get uQuizReply => '请选择合适的回答。';
+
+  @override
+  String get uQuizCheck => '检查答案';
+
+  @override
+  String get uQuizCorrect => '答对了！';
+
+  @override
+  String get uQuizWrong => '再想一想！';
+
+  @override
+  String get uQuizHintSign => '再读一遍招牌上的韩语。';
+
+  @override
+  String get uQuizHintWord => '这是第2步学过的单词。';
+
+  @override
+  String get uQuizHintReply => '再听一遍对方说的话。';
+
+  @override
+  String get uQuizReveal => '已标出正确答案。请选择后检查。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -17196,6 +17292,38 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get sOfficer => '警察';
 
   @override
+  String get uStepQuiz => '小測驗';
+
+  @override
+  String uQuizWord(String p0) {
+    return '「$p0」是甚麼意思？';
+  }
+
+  @override
+  String get uQuizReply => '請選擇合適的回答。';
+
+  @override
+  String get uQuizCheck => '檢查答案';
+
+  @override
+  String get uQuizCorrect => '答對了！';
+
+  @override
+  String get uQuizWrong => '再想一想！';
+
+  @override
+  String get uQuizHintSign => '再讀一遍招牌上的韓文。';
+
+  @override
+  String get uQuizHintWord => '這是第2步學過的單詞。';
+
+  @override
+  String get uQuizHintReply => '再聽一遍對方說的話。';
+
+  @override
+  String get uQuizReveal => '已標出正確答案。請選擇後檢查。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -19149,7 +19277,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get m129 => '需要喝咖啡時找這個詞，常與店名一起出現。';
 
   @override
-  String get m130 => '咖啡店窗户上';
+  String get m130 => '咖啡店窗戶上';
 
   @override
   String get m131 => '餐飲招牌上的포장表示可以外帶，其他語境中也表示包裝。';
@@ -21889,6 +22017,38 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get sOfficer => '警員';
 
   @override
+  String get uStepQuiz => '小測驗';
+
+  @override
+  String uQuizWord(String p0) {
+    return '「$p0」係咩意思？';
+  }
+
+  @override
+  String get uQuizReply => '請揀合適嘅回答。';
+
+  @override
+  String get uQuizCheck => '核對答案';
+
+  @override
+  String get uQuizCorrect => '答啱咗！';
+
+  @override
+  String get uQuizWrong => '再諗吓！';
+
+  @override
+  String get uQuizHintSign => '再睇一次招牌上面嘅韓文。';
+
+  @override
+  String get uQuizHintWord => '呢個係第2步學過嘅單詞。';
+
+  @override
+  String get uQuizHintReply => '再聽一次對方講嘅說話。';
+
+  @override
+  String get uQuizReveal => '已經標咗正確答案。揀咗再核對。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -22063,7 +22223,7 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get content_sign_takeaway_exampleMeaning => '請幫我打包外賣。';
 
   @override
-  String get content_sign_takeaway_context => '咖啡店窗户上';
+  String get content_sign_takeaway_context => '咖啡店窗戶上';
 
   @override
   String get content_sign_takeaway_note => '餐飲招牌上的포장表示可供外賣，在其他情境中也可指包裝。';
@@ -26573,6 +26733,38 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get sOfficer => '警察';
+
+  @override
+  String get uStepQuiz => '小測驗';
+
+  @override
+  String uQuizWord(String p0) {
+    return '「$p0」是甚麼意思？';
+  }
+
+  @override
+  String get uQuizReply => '請選擇合適的回答。';
+
+  @override
+  String get uQuizCheck => '檢查答案';
+
+  @override
+  String get uQuizCorrect => '答對了！';
+
+  @override
+  String get uQuizWrong => '再想一想！';
+
+  @override
+  String get uQuizHintSign => '再讀一遍招牌上的韓文。';
+
+  @override
+  String get uQuizHintWord => '這是第2步學過的單詞。';
+
+  @override
+  String get uQuizHintReply => '再聽一遍對方說的話。';
+
+  @override
+  String get uQuizReveal => '已標出正確答案。請選擇後檢查。';
 
   @override
   String get content_coffee_meaning => '咖啡';
