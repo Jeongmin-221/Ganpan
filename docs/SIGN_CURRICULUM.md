@@ -1,6 +1,6 @@
 # Traversation 간판 중심 학습 커리큘럼
 
-2026-11-11. 카드 하나가 하나의 여행 장면이다: **간판 → 그 장소에서 쓰는 단어 → 그 장소의 짧은 실전 회화**.
+2026-11-11. 카드 하나가 하나의 여행 장면이다: **간판 → 그 장소에서 쓰는 단어 → 그 장소의 짧은 실전 회화 → 확인 문제**.
 근거: `docs/SIGN_CONTENT_FULL_AUDIT.md`, `docs/NON_SIGN_CONTENT_LIST.md`(2026-11-10 감사).
 
 - 정의: `flutter_app/lib/data/sign_curriculum.dart` (`signCurriculum`, `retiredCards`, `signLessonPhotoOverrides`)
@@ -17,7 +17,7 @@
 | 안내 표지 카드 | 43 | 26 |
 | 일반 단어를 간판으로 둔 카드 | 21 | **0** |
 | 독립 표현·대화 카드 | 35 | **0** (각 카드의 2·3단계로 통합) |
-| 카드 단계 | 1~3단계(간판/단어/예문 또는 대화) | 모든 카드 3단계: 간판 → 단어 2~4개 → 회화 2~4줄 |
+| 카드 단계 | 1~3단계(간판/단어/예문 또는 대화) | 모든 카드4단계: 간판 → 단어2~4개 → 회화2~4줄 → 카드별 확인 문제1개 |
 | 새 단어 / 새 회화 | — | 43개 / 28개 (기존 회화 10개 재사용, 약국 회화 수정) |
 
 카드 ID는 모두 이전 레이아웃에 있던 ID이다(`{category}/sign/{signId}`). 그래서 남은 카드의 완료·컬렉션 기록이 그대로 이어진다.
@@ -35,7 +35,7 @@
 > Traveler: 메뉴판 좀 주세요. — Could I have the menu, please?  
 
 **2. 분식** · Snack bar (bunsik shop) · 간판 · `restaurant/sign/sign:snack-shop`  
-이미지: `assets/photos/sign-snack-shop.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-snack-shop-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 김밥(Gimbap), 떡볶이(Tteokbokki (spicy rice cakes)), 인분(Serving for one person), 포장(Takeaway / to go)  
 회화 «Ordering at a snack bar» `dialogue:card-snack-shop`
 > Traveler: 김밥 한 줄이랑 떡볶이 1인분 주세요. — One roll of gimbap and one serving of tteokbokki, please.  
@@ -43,7 +43,7 @@
 > Traveler: 아니요, 포장해 주세요. — No, to go, please.  
 
 **3. 셀프** · Self-service · 안내 표지 · `restaurant/sign/sign:self-service`  
-이미지: `assets/photos/sign-self-service.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-self-service-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 물(Water), 반찬(Side dish), 숟가락(Spoon), 젓가락(Chopsticks)  
 회화 «Self-service water and side dishes» `dialogue:card-self-service`
 > Traveler: 물은 어디 있어요? — Where is the water?  
@@ -64,7 +64,7 @@
 ### 카페 (cafe) — 3장
 
 **5. 카페** · Cafe · 간판 · `cafe/sign/sign:cafe`  
-이미지: `assets/photos/sign-cafe.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-cafe-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 아이스(Iced (cold drink)), 디카페인(Decaf), 포장(Takeaway / to go)  
 회화 «Ordering a decaf to go» `dialogue:card-cafe`
 > Traveler: 디카페인 아이스 아메리카노 한 잔 주세요. — One iced decaf americano, please.  
@@ -99,7 +99,7 @@
 > Traveler: 감사합니다. — Thank you.  
 
 **9. 지하철** · Subway · 안내 표지 · `transport/sign/sign:subway`  
-이미지: `assets/photos/sign-subway.jpg` — △ 글자 작음(레슨만, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-subway-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 호선((Subway) line number), 노선(Route)  
 회화 «Which subway line?» `dialogue:card-subway`
 > Traveler: 서울역에 가려면 몇 호선을 타야 해요? — Which line do I take to get to Seoul Station?  
@@ -108,7 +108,7 @@
 > Staff: 개찰구 옆에 있어요. — It's next to the ticket gates.  
 
 **10. 환승** · Transfer · 안내 표지 · `transport/sign/sign:transfer`  
-이미지: `assets/photos/sign-transfer.jpg` — △ 글자 작음(레슨만, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-transfer-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 승강장(Platform), 층(Floor of a building)  
 회화 «Finding a transfer platform» `dialogue:transport-transfer`
 > Traveler: 2호선으로 환승하려면 어디로 가야 해요? — Where should I go to transfer to Line 2?  
@@ -133,7 +133,7 @@
 > Traveler: 만 원 충전해 주세요. — Please add ten thousand won.  
 
 **13. 버스 정류장** · Bus stop · 안내 표지 · `transport/sign/sign:bus-stop`  
-이미지: `assets/photos/sign-bus-stop.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-bus-stop-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 버스(Bus), 공항(Airport)  
 회화 «Taking the airport bus» `dialogue:card-bus-stop`
 > Traveler: 공항에 가고 싶어요. 여기서 공항버스를 타요? — I want to go to the airport. Do I take the airport bus here?  
@@ -217,7 +217,7 @@
 > Traveler: 감사합니다. 와이파이 비밀번호도 알려 주세요. — Thank you. Please also tell me the Wi-Fi password.  
 
 **22. 엘리베이터** · Elevator · 안내 표지 · `stay/sign/sign:elevator`  
-이미지: `assets/photos/sign-elevator.jpg` — ✕ 교체 필요(지하철역 통로 안내판이라 호텔 엘리베이터가 아님. 연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-elevator-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 층(Floor of a building), 올라가다(To go up), 내려가다(To go down)  
 회화 «Taking the elevator» `dialogue:card-elevator`
 > Traveler: 실례합니다. 엘리베이터가 어디에 있어요? — Excuse me. Where is the elevator?  
@@ -275,7 +275,7 @@
 ### 관광 (sightseeing) — 5장
 
 **28. 매표소** · Ticket office · 간판 · `sightseeing/sign/sign:ticket-office`  
-이미지: `assets/photos/sign-ticket-office.jpg` — ✕ 교체 필요(연습용 그림 표시, 테스트는 사진 없이)  
+이미지: `assets/photos/sign-ticket-office-v2.jpg` — ✅ 2026-11-11 새 AI 실사풍 이미지, 한글 판독 검수 완료
 단어: 입장권(Admission ticket), 입장료(Admission fee), 성인(Adult)  
 회화 «Buying admission tickets» `dialogue:card-ticket-office`
 > Traveler: 입장권 두 장 주세요. — Two admission tickets, please.  
@@ -385,26 +385,26 @@
 
 ## 이미지
 
-- 기존 이미지만 사용했다. 새로 만들지 않았다.
-- `verified` 30장: 사진에서 간판 한국어가 읽힘. 출구는 감사에서 부적합이던 실사 대신 기존 번들 AI 이미지 `assets/signs/sign-4.jpg`("↑ 출구")를 연결했다.
-- `improve` 2장(지하철·환승): 글자가 작음. 레슨에는 쓰고, 종합 테스트에는 사진 없이 낸다.
-- `replace` 6장: 사진에 학습 표현이 없음(엘리베이터는 2026-11-11 실기기 QA 후 추가: 지하철역 사진이라 호텔 카드와 맞지 않음). 카드에는 표시하지 않고 기존 연습용 간판 그림(라벨 있음)을 보여준다. 종합 테스트는 사진 없이 한국어만 보여준다.
-- 반찬·안녕하세요·영어·공항·드시고 가세요? 같은 가짜 팻말 이미지는 어떤 카드에도 쓰이지 않는다(파일은 보존).
+2026-11-11: 분식·셀프·카페·버스 정류장·매표소·엘리베이터를 교체하고 지하철·환승의 한글 가독성을 개선했다.
 
-### 교체가 필요한 이미지 목록
+- 현재38장 모두 `verified`. 기존30장과 새8장의 사진을 학습·간판 조회·테스트가 공통 참조한다.
+- 새8장은 Codex 내장 `imagegen`으로 제작한 **가상의 AI 실사풍 학습 예시**다. 실제 촬영 사진으로 표시하지 않는다.
+- 기존 사진·SVG 원본·출처 정보는 삭제/덮어쓰기하지 않았다. 새 파일은 `assets/photos/*-v2.jpg`(800×600), 원본은 `output/imagegen/traversation/originals/`에 보존한다.
+- 공유 매핑: `signLessonPhotoOverrides` → `refreshedSignPhotos`, `cardPhoto()`/`signLessonPhoto()`.
+- 간판 썸네일·상세도 레슨과 같은 `CardPicture`로 표시한다. 상세는 관련 단어·실전 회화를 같은 커리큘럼에서 읽으며, 조회/TTS만으로 단계 완료를 기록하지 않는다.
+- 이미지별 프롬프트·SHA-256·판독 검수: `flutter_app/docs/SIGN_PHOTO_REFRESH_2026-11-11.json`.
+- 과거115개 이미지 기록(`CARD_PHOTO_STATUS.json`, `AI_CARD_PHOTO_BATCHES.json`)은 이력 자료로 보존한다. 현재38장에 대한 교체 적용은 위 refresh manifest가 기준이다.
 
-| 카드 | 현재 파일 | 필요한 사진 |
+| 카드 | 적용 파일 | 주요 한국어 |
 |---|---|---|
-| 분식 `restaurant/sign/sign:snack-shop` | `assets/photos/sign-snack-shop.jpg` | "○○분식" 글자가 보이는 분식집 간판 |
-| 셀프 `restaurant/sign/sign:self-service` | `assets/photos/sign-self-service.jpg` | "물은 셀프" 등 한글 "셀프" 안내문 |
-| 카페 `cafe/sign/sign:cafe` | `assets/photos/sign-cafe.jpg` | 한글 "카페"가 보이는 카페 간판 |
-| 버스 정류장 `transport/sign/sign:bus-stop` | `assets/photos/sign-bus-stop.jpg` | "버스 정류장"/버스 표지가 읽히는 정류장 |
-| 매표소 `sightseeing/sign/sign:ticket-office` | `assets/photos/sign-ticket-office.jpg` | "매표소" 간판이 정면으로 보이는 사진 |
-| 지하철 (개선) | `assets/photos/sign-subway.jpg` | "지하철" 입구 표지가 크게 보이는 사진 |
-| 환승 (개선) | `assets/photos/sign-transfer.jpg` | "환승" 표지가 주 피사체인 사진(현재 "갈아타는 곳", 2009 타임스탬프) |
-| 엘리베이터 `stay/sign/sign:elevator` | `assets/photos/sign-elevator.jpg` | 호텔 복도의 "엘리베이터" 안내 표지 |
-
-교체할 때는 `PhotoReview`를 `verified`로 바꾸면 레슨·간판 탭·테스트에 사진이 바로 쓰인다.
+|분식|`assets/photos/sign-snack-shop-v2.jpg`|동네 분식|
+|셀프|`assets/photos/sign-self-service-v2.jpg`|물 · 반찬은 셀프|
+|카페|`assets/photos/sign-cafe-v2.jpg`|골목 카페|
+|버스 정류장|`assets/photos/sign-bus-stop-v2.jpg`|버스 정류장|
+|매표소|`assets/photos/sign-ticket-office-v2.jpg`|매표소|
+|엘리베이터|`assets/photos/sign-elevator-v2.jpg`|엘리베이터|
+|지하철|`assets/photos/sign-subway-v2.jpg`|지하철|
+|환승|`assets/photos/sign-transfer-v2.jpg`|환승|
 
 ## 종합 테스트 변경
 

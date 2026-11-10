@@ -251,8 +251,8 @@ void main() {
   test('device QA D2/D4: elevator, hotel, pharmacy and snack bar content', () {
     final elevator = card('stay/sign/sign:elevator');
     expect(elevator.words.map((w) => w.ko), ['층', '올라가다', '내려가다']);
-    expect(elevator.photoReview, PhotoReview.replace);
-    expect(cardPhoto(elevator), isNull);
+    expect(elevator.photoReview, PhotoReview.verified);
+    expect(cardPhoto(elevator)?.asset, 'assets/photos/sign-elevator-v2.jpg');
     final lines = spoken(elevator);
     expect(lines, contains('엘리베이터가 어디에 있어요?'));
     expect(lines, contains('복도 끝'));

@@ -165,3 +165,24 @@ commit follows these checkpoints and can be found with `git log -1`.
 | 14 | `26c441d` |
 | 15 | `563de6a` |
 | 16 | `b2ee453` |
+
+
+##2026-11-11: current38-card curriculum refresh
+
+Eight reviewed replacements/improvements were generated with the same built-in tool,
+then encoded using `manage_ai_card_photos.py --replacements` (800×600JPEG,4:3).
+The six temporary practice illustrations (snack bar,self-service,cafe,bus stop,
+ticket office,hotel elevator) and the two small-letter transit photos(subway,
+transfer) now have shared `-v2.jpg` overrides. All original98photo files and
+historical115-card metadata remain unchanged. Added JPEG bytes:971,487.
+
+`SIGN_PHOTO_REFRESH_2026-11-11.json` records normalized prompts,original paths,
+hashes and source/optimized/thumbnail visual review. Original PNGs remain under
+repository-local `output/imagegen/traversation/originals/` and the built-in tool's
+original output directory. No Korean text overlay or correction was applied.
+These are fictional AI examples,not records of real businesses or stations.
+
+The sign browser and sign detail now use the lesson's curriculum and CardPicture,
+including real-photo credit or localized AI-photo captions; related vocabulary,
+speakers and conversation translations also come from the lesson's source data.
+Current implementation and QA results: `../../docs/SIGN_TAB_INTEGRATION_2026-11-11.md`.

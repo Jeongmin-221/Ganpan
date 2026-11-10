@@ -4552,5 +4552,13 @@
     "changes": "Resized/cropped to 800x600 JPEG."
    }
   }
- ]
+ ],
+ "currentCurriculumPhotoRefresh": {
+  "date": "2026-11-11",
+  "cards": 38,
+  "replacedOrImproved": 8,
+  "manifest": "SIGN_PHOTO_REFRESH_2026-11-11.json",
+  "runtimeLookup": "signLessonPhotoOverrides shared by cardPhoto and signLessonPhoto",
+  "note": "Historical115-card rows and their original photo records are preserved below. For the current38-card curriculum, the reviewed replacements in this manifest override the previous photos without overwriting files."
+ }
 }

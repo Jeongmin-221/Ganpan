@@ -1,0 +1,262 @@
+{
+ "tool": "Codex built-in image_gen.imagegen",
+ "date": "2026-11-11",
+ "images": [
+  {
+   "signId": "sign:snack-shop",
+   "assetPath": "assets/photos/sign-snack-shop-v2.jpg",
+   "previousAsset": "assets/photos/sign-snack-shop.jpg",
+   "exactKoreanText": "동네 분식",
+   "learningKorean": "분식",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Neighborhood Korean bunsik restaurant exterior; permanent fascia reads exactly 동네 분식 with 분식 especially large, glass entrance, food menu photos without tiny readable text, everyday street, daylight, eye-level near-frontal. Keep storefront and entry visible, not food only.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-snack-shop-v2.png",
+   "originalSha256": "aa43c3fa357ca5000f160db886e8794eb689b82a5c412ee085b419032e301673",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "3f1d6b7cac19b959db8e937050b2dfe1533db750b6acfe9a799bcdd9422db7b7",
+   "bytes": 120113,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:self-service",
+   "assetPath": "assets/photos/sign-self-service-v2.jpg",
+   "previousAsset": "assets/photos/sign-self-service.jpg",
+   "exactKoreanText": "물 · 반찬은 셀프",
+   "learningKorean": "셀프",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Restaurant self-service water and banchan station, stainless counter, dispenser, cups, chopsticks, covered side-dish trays, tables behind, integrated permanent backboard reads exactly 물 · 반찬은 셀프, especially readable 셀프; warm practical restaurant lighting.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-self-service-v2.png",
+   "originalSha256": "826ac1dfbf8132a99841729f0af7f650c0766975e3b425a21adcf22d42b4529e",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "6dcb91246c60a9d5a4114c16d3275d5f48b0632ec4626a59cefd2a8bab4969df",
+   "bytes": 122167,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:cafe",
+   "assetPath": "assets/photos/sign-cafe-v2.jpg",
+   "previousAsset": "assets/photos/sign-cafe.jpg",
+   "exactKoreanText": "골목 카페",
+   "learningKorean": "카페",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Everyday Korean cafe exterior, slight three-quarter view, glass and warm coffee counter, pale plaster and wood, a few outdoor chairs. Permanent fascia reads exactly 골목 카페, large clear 카페; soft daylight, Korean street context, no English-only sign.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-cafe-v2.png",
+   "originalSha256": "393a3f767787727fa5018b5da6b8e4586c3076e31cfcaebe0035027cf933e64b",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "77614c32e2feea92a2dbe3f4c5cb856023be9d6d56b9835a62119c46717446e3",
+   "bytes": 127607,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:bus-stop",
+   "assetPath": "assets/photos/sign-bus-stop-v2.jpg",
+   "previousAsset": "assets/photos/sign-bus-stop.jpg",
+   "exactKoreanText": "버스 정류장",
+   "learningKorean": "버스 정류장",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Korean city bus stop, glass metal shelter, human-scale official pylon in foreground reads exactly 버스 정류장 and stop name 중앙시장, route6001, bus pictogram; curb boarding area, road, bus beyond; natural transit proportions, not giant word placard.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-bus-stop-v2.png",
+   "originalSha256": "6847dbf5015181947ed70e585f257bfb2ea2dcf2171be5e401b88f957f923098",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "2ec59d5f3053d0d7d7e3a7a31f8d0711738424dba68959e0a48e7897ff856796",
+   "bytes": 120293,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:ticket-office",
+   "assetPath": "assets/photos/sign-ticket-office-v2.jpg",
+   "previousAsset": "assets/photos/sign-ticket-office.jpg",
+   "exactKoreanText": "매표소",
+   "learningKorean": "매표소",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Ticket office at Korean cultural attraction, frontal medium-close timber and stone building, two real ticket windows and counters, leafy site path at side, permanent sign reads exactly 매표소 in large crisp Korean above the windows; no tiny price-list gibberish.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-ticket-office-v2.png",
+   "originalSha256": "eea5e7a44f72e78d4d8668270ef50834298f764cf68f2ba7b274139f2fdc4f92",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "ec6ae144141aa805a232197b2b960f6fbe76209f559a2e7f10ad19dfcbeb187d",
+   "bytes": 135202,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:elevator",
+   "assetPath": "assets/photos/sign-elevator-v2.jpg",
+   "previousAsset": "assets/photos/sign-elevator.jpg",
+   "exactKoreanText": "엘리베이터",
+   "learningKorean": "엘리베이터",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Modest Korean hotel lobby with two brushed-metal elevator doors, call buttons and floor1 indicator, stone wall, warm ceiling lights and lobby seating at edge. Permanent wayfinding panel above doors reads exactly 엘리베이터, large and crisp with pictogram. No subway setting.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-elevator-v2.png",
+   "originalSha256": "515169702a7ef6da1a0f616831f3d7a6b875045ab5809640830edcb681a5d7b3",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "f8f88bab60652cd30216049623f52dd23daf4a0f444170036a3696dc3edfb7c1",
+   "bytes": 111322,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:subway",
+   "assetPath": "assets/photos/sign-subway-v2.jpg",
+   "previousAsset": "assets/photos/sign-subway.jpg",
+   "exactKoreanText": "지하철",
+   "learningKorean": "지하철",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Close Korean subway entrance, wide permanent header reads exactly 지하철 in very large crisp type, train pictogram, green line2 marker, stainless rails and stairs descending, city pavement context. No station-name gibberish, no timestamp, tight readable sign framing.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-subway-v2.png",
+   "originalSha256": "bc7df0b56c2720a1ece894b29c5d050590633a410aa161690ff77272c3ed2138",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "b685d457ec3a8f076842c2229729482a5d958393ac9e69770eafb15ca7917008",
+   "bytes": 119650,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ]
+  },
+  {
+   "signId": "sign:transfer",
+   "assetPath": "assets/photos/sign-transfer-v2.jpg",
+   "previousAsset": "assets/photos/sign-transfer.jpg",
+   "exactKoreanText": "환승",
+   "learningKorean": "환승",
+   "prompt": "Use case: photorealistic-natural. One standalone4:3landscape documentary photograph, real-looking everyday South Korea, photographic textures, realistic architecture, natural lighting and shadows. Exact unobstructed Hangul. Keep sign central with crop-safe margins for800x600mobile image and110x82thumbnail. No illustration/cartoon/3Drender, floating word placard, collage, watermark, branding, or gibberish text. Fictional AI educational example. Korean subway transfer passage, tiled concourse and ceiling utilities, yellow tactile paving, hanging sign close to camera reads exactly 환승 with green2 and orange3 markers and a right arrow toward a visible side passage. Plausible mounting, no timestamp or tiny station names.",
+   "promptRecord": "Normalized generation specification; preserves scene, exact text, framing and constraints of the built-in call.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true,
+    "detailHangulReadable": true,
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+   },
+   "original": "output/imagegen/traversation/originals/sign-transfer-v2.png",
+   "originalSha256": "935fa99d6d3251c4c54d7300d92ed9b44a3b1438f9e38ed4566a4fa43e4e8e09",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "1852458fda4a01fdcce48bd826d80004cafb6194501dae2c9ccc0f0374f42f57",
+   "bytes": 115133,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ]
+  }
+ ]
+}

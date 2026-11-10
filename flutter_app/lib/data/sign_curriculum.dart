@@ -1,4 +1,5 @@
 import 'card_photo.dart';
+import 'refreshed_sign_photos.dart';
 
 /// What a learning card's sign is: the name of a shop or facility (약국,
 /// 호텔), or a notice inside or around a place (출구, 촬영 금지). Both are
@@ -67,7 +68,6 @@ class SignLesson {
 }
 
 const _p = SignKind.place, _n = SignKind.notice;
-const _improve = PhotoReview.improve, _replace = PhotoReview.replace;
 
 /// The whole learning curriculum. Every sign keeps a category it already
 /// belonged to, so every card ID below existed before this curriculum.
@@ -79,35 +79,28 @@ const signCurriculum = <SignLesson>[
     'vocab:order',
     'checkout',
   ], 'dialogue:card-restaurant'),
-  SignLesson(
-    'restaurant',
-    'sign:snack-shop',
-    _p,
-    ['gimbap', 'vocab:tteokbokki', 'vocab:serving', 'takeaway'],
-    'dialogue:card-snack-shop',
-    photo: _replace,
-  ),
-  SignLesson(
-    'restaurant',
-    'sign:self-service',
-    _n,
-    ['water', 'vocab:side-dish', 'vocab:spoon', 'vocab:chopsticks'],
-    'dialogue:card-self-service',
-    photo: _replace,
-  ),
+  SignLesson('restaurant', 'sign:snack-shop', _p, [
+    'gimbap',
+    'vocab:tteokbokki',
+    'vocab:serving',
+    'takeaway',
+  ], 'dialogue:card-snack-shop'),
+  SignLesson('restaurant', 'sign:self-service', _n, [
+    'water',
+    'vocab:side-dish',
+    'vocab:spoon',
+    'vocab:chopsticks',
+  ], 'dialogue:card-self-service'),
   SignLesson('restaurant', 'sign:open', _n, [
     'vocab:business-hours',
     'vocab:break-time',
   ], 'dialogue:card-open'),
   // Cafe
-  SignLesson(
-    'cafe',
-    'sign:cafe',
-    _p,
-    ['vocab:iced', 'vocab:decaf', 'takeaway'],
-    'dialogue:card-cafe',
-    photo: _replace,
-  ),
+  SignLesson('cafe', 'sign:cafe', _p, [
+    'vocab:iced',
+    'vocab:decaf',
+    'takeaway',
+  ], 'dialogue:card-cafe'),
   SignLesson('cafe', 'sign:order-counter', _n, [
     'vocab:latte',
     'vocab:cup-size',
@@ -124,22 +117,14 @@ const signCurriculum = <SignLesson>[
     'vocab:station',
     'vocab:direction',
   ], 'dialogue:card-exit'),
-  SignLesson(
-    'transport',
-    'sign:subway',
-    _n,
-    ['vocab:line', 'vocab:route'],
-    'dialogue:card-subway',
-    photo: _improve,
-  ),
-  SignLesson(
-    'transport',
-    'sign:transfer',
-    _n,
-    ['vocab:platform', 'vocab:floor'],
-    'dialogue:transport-transfer',
-    photo: _improve,
-  ),
+  SignLesson('transport', 'sign:subway', _n, [
+    'vocab:line',
+    'vocab:route',
+  ], 'dialogue:card-subway'),
+  SignLesson('transport', 'sign:transfer', _n, [
+    'vocab:platform',
+    'vocab:floor',
+  ], 'dialogue:transport-transfer'),
   SignLesson('transport', 'sign:boarding', _n, [
     'vocab:bound-for',
     'vocab:first-train',
@@ -149,14 +134,10 @@ const signCurriculum = <SignLesson>[
     'vocab:transport-card',
     'vocab:top-up',
   ], 'dialogue:transport-top-up'),
-  SignLesson(
-    'transport',
-    'sign:bus-stop',
-    _n,
-    ['vocab:bus', 'vocab:airport'],
-    'dialogue:card-bus-stop',
-    photo: _replace,
-  ),
+  SignLesson('transport', 'sign:bus-stop', _n, [
+    'vocab:bus',
+    'vocab:airport',
+  ], 'dialogue:card-bus-stop'),
   SignLesson('transport', 'sign:taxi-stand', _n, [
     'vocab:taxi',
     'vocab:destination',
@@ -199,15 +180,11 @@ const signCurriculum = <SignLesson>[
     'vocab:wifi',
     'vocab:password',
   ], 'dialogue:stay-wifi-towels'),
-  SignLesson(
-    'stay',
-    'sign:elevator',
-    _n,
-    ['vocab:floor', 'vocab:go-up', 'vocab:go-down'],
-    'dialogue:card-elevator',
-    // The collected photo is a subway corridor sign, not a hotel elevator.
-    photo: _replace,
-  ),
+  SignLesson('stay', 'sign:elevator', _n, [
+    'vocab:floor',
+    'vocab:go-up',
+    'vocab:go-down',
+  ], 'dialogue:card-elevator'),
   // Directions
   SignLesson('directions', 'sign:entrance', _n, [
     'vocab:straight',
@@ -233,14 +210,11 @@ const signCurriculum = <SignLesson>[
     'vocab:english',
   ], 'dialogue:card-information'),
   // Sightseeing
-  SignLesson(
-    'sightseeing',
-    'sign:ticket-office',
-    _p,
-    ['vocab:admission-ticket', 'vocab:admission', 'vocab:adult'],
-    'dialogue:card-ticket-office',
-    photo: _replace,
-  ),
+  SignLesson('sightseeing', 'sign:ticket-office', _p, [
+    'vocab:admission-ticket',
+    'vocab:admission',
+    'vocab:adult',
+  ], 'dialogue:card-ticket-office'),
   SignLesson('sightseeing', 'sign:tourist-information', _p, [
     'vocab:tourist-spot',
     'vocab:recommend',
@@ -296,6 +270,7 @@ SignLesson? signLessonFor(String signId) =>
 /// A clearer existing image for a card whose collected photo does not show
 /// the sign's Korean. The original AI subway exit image reads "↑ 출구".
 const signLessonPhotoOverrides = <String, CardPhoto>{
+  ...refreshedSignPhotos,
   'sign:exit': CardPhoto(
     asset: 'assets/signs/sign-4.jpg',
     title: '출구',
