@@ -1,11 +1,13 @@
 // Real photos on learning cards: files, licences and where they are shown.
 import 'dart:io';
+import 'dart:convert';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:crypto/crypto.dart';
 import 'package:ganpan/data/card_photo.dart';
 import 'package:ganpan/data/card_photos.dart';
 import 'package:ganpan/data/travel_catalog.dart';
@@ -46,9 +48,20 @@ void main() {
     }
   });
 
-  test('only commercially reusable licences, with source and author', () {
+  test('real photo licences and AI provenance stay distinct', () {
     final allowed = RegExp(r'^(CC0 1\.0|Public domain|CC BY(-SA)? [0-9.]+)$');
     for (final photo in cardPhotos.values) {
+      if (photo.aiGenerated) {
+        expect(photo.credit, 'AI 생성 학습 이미지');
+        expect(photo.license, 'AI-generated');
+        expect(photo.author, 'OpenAI image generation');
+        expect(
+          photo.licenseUrl,
+          'https://openai.com/policies/row-terms-of-use/',
+        );
+        expect(photo.source, photo.licenseUrl);
+        continue;
+      }
       expect(photo.license, matches(allowed), reason: photo.asset);
       expect(photo.license, isNot(contains('NC')));
       expect(photo.license, isNot(contains('ND')));
@@ -57,6 +70,69 @@ void main() {
       expect(photo.author.trim(), isNotEmpty);
     }
   });
+
+  test(
+    'status matches authored cards, reviewed files and preserved real photos',
+    () {
+      final status = jsonDecode(
+        File('docs/CARD_PHOTO_STATUS.json').readAsStringSync(),
+      ) as Map;
+      final ledger = jsonDecode(
+        File('docs/AI_CARD_PHOTO_BATCHES.json').readAsStringSync(),
+      ) as Map;
+      final authored = {for (final card in allCards) card.key: card};
+      final rows = status['cards'] as List;
+      expect(rows.length, 115);
+      expect(
+        rows.map((row) => '${row['category']}/${row['cardId']}').toSet(),
+        authored.keys.toSet(),
+      );
+      for (final row in rows) {
+        final card = authored['${row['category']}/${row['cardId']}']!;
+        final korean =
+            card.sign?.ko ??
+            (card.dialogue == null
+                ? card.words.first.ko
+                : travelCatalog.lineText(card.dialogue!.lines.first));
+        expect(row['korean'], korean, reason: card.key);
+        if (row['photo'] != null) {
+          expect(
+            cardPhoto(card)?.asset,
+            row['photo']['asset'],
+            reason: card.key,
+          );
+        }
+      }
+      for (final entry in (ledger['baselineRealPhotos'] as Map).entries) {
+        expect(
+          sha256
+              .convert(File(entry.key as String).readAsBytesSync())
+              .toString(),
+          entry.value,
+        );
+      }
+      final images = ledger['images'] as Map;
+      expect(
+        images.values.map((image) => image['sha256']).toSet().length,
+        images.length,
+      );
+      for (final image in images.values) {
+        final photo = cardPhotos[image['manifestKey']]!;
+        expect(photo.aiGenerated, isTrue);
+        expect(
+          sha256.convert(File(photo.asset).readAsBytesSync()).toString(),
+          image['sha256'],
+        );
+        expect(image['review']['koreanExact'], isTrue);
+        expect(image['review']['optimizedVisualChecked'], isTrue);
+        expect(image['review']['thumbnailRecognizable'], isTrue);
+        final codecSize = image['size'] as List;
+        expect(codecSize, [800, 600]);
+      }
+      expect(status['summary']['uniqueAiGeneratedImages'], images.length);
+      expect(cardPhotos.values.where((p) => !p.aiGenerated).length, 18);
+    },
+  );
 
   test('photos belong to real cards or signs, and cards find them', () {
     final ids = {

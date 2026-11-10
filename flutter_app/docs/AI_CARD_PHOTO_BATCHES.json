@@ -1,0 +1,205 @@
+{
+ "tool": "Codex built-in image_gen.imagegen (no external API key)",
+ "style": "photorealistic-natural; documentary everyday South Korea",
+ "termsUrl": "https://openai.com/policies/row-terms-of-use/",
+ "termsCheckedOn": "2026-11-10",
+ "originalsDirectory": "output/imagegen/traversation/originals (local, gitignored)",
+ "baselineCommits": [
+  "3da9183",
+  "d5904c9"
+ ],
+ "baselineRealPhotos": {
+  "assets/photos/sign-gimbap.jpg": "cd786b53982199fbd6606db6b7a17f400246879a60e622bfed6d7434df20636a",
+  "assets/photos/sign-menu.jpg": "7221215360e9e5c16b36083a3f124391977c8d4877c0b1948d747bdd22823562",
+  "assets/photos/sign-restaurant.jpg": "48415a65d121d3026f9a02fbfad447f73aca13ddfe009e95235757a9f8640d17",
+  "assets/photos/sign-snack-shop.jpg": "bda858d80c63756898d21ee185d8ad21641bbba8bb4cc2f753b5707bdbb4edcf",
+  "assets/photos/sign-self-service.jpg": "1f71aa18badebf20b6cf9ab8e947f1215ac23bb7d750f80ce2bd78ccbd85ecaf",
+  "assets/photos/sign-coffee.jpg": "bf6b0ca2993e0ad4ed7762900450342589c9fc4fa0a1944cfe901e341eab808c",
+  "assets/photos/sign-cafe.jpg": "65106d01413fc25d9201011b897b14e8b5b1d48a802ec08e1297d5796eaaa8c4",
+  "assets/photos/sign-exit.jpg": "56cd630e9856f9828742a10f9023d3b5631a2657e7b9f4fe326277c5964c1019",
+  "assets/photos/sign-parking.jpg": "529fc6033a1aaa9fea778fed4f18e10aac513c2d05b087e42f1f89c2926d19d6",
+  "assets/photos/sign-subway.jpg": "196d29b76782ecf250a96885c29a7b9860f2f8130d91971e3f562833f01e3486",
+  "assets/photos/sign-bus-stop.jpg": "334efaa327aa3d403834fba8528a80673c9a46a0a20f2b3a4884e1dd866def30",
+  "assets/photos/sign-platform.jpg": "1b04a36ce15166c6f064fdbaa686f1035a79313dda06c5866a23f17a1b435420",
+  "assets/photos/sign-transfer.jpg": "e24448049178810614cf897a0a8acd2b5a6332380d19ca81913e7820b23ed71d",
+  "assets/photos/sign-ticket-office.jpg": "e4673b3a20cde650c8132d0ef219d17b6b0205e72cadd5028fdb78ef024d0244",
+  "assets/photos/sign-boarding.jpg": "1ad4f48237ee7358b05fe225640e763002a6db562e78aec9d2a258b55cda6643",
+  "assets/photos/sign-check-in.jpg": "c319c57b1103721beb454c8add460173e2ee0ff6c206a8a43f6c8a58340c59b8",
+  "assets/photos/sign-breakfast.jpg": "f9f35e95971df05b7f5de11cfa6147946544e3fc95069f911ddbdbef86d05bde",
+  "assets/photos/sign-elevator.jpg": "b5a04641ef12cab9d4863219ba641ef01c60d18a0ddce20101736ba1fbf34cf4"
+ },
+ "images": {
+  "sign:opening-hours": {
+   "manifestKey": "sign:opening-hours",
+   "batch": "01-pilot",
+   "date": "2026-11-10",
+   "scene": "Glass cafe door with exact opening-hours notice.",
+   "prompt": "Use case: photorealistic-natural. Create ONE landscape 4:3 documentary photograph for a Korean travel language learning card. Scene: the actual entrance of a modest independent cafe in a lived-in South Korean neighborhood, viewed at eye level at a slight oblique angle from close sidewalk distance. A real glass entry door with subtle street reflections, worn metal frame, warm cafe interior and wooden chairs visible through it. The door carries a believable printed opening-hours notice whose ONLY Korean heading is exactly \"운영 시간\" (운 영 space 시 간), with numerals \"09:00 – 21:00\" below. The heading must be large, sharp, correctly spelled, naturally printed on the physical notice and readable at mobile thumbnail size. The door and surrounding real architecture fill the photo, not a floating sign. Overcast natural daylight, realistic materials, slight imperfections, understated colors, candid unstyled camera photograph. Keep the primary notice in the middle 60% so crop-safe. Other signage excluded or naturally out of focus. No extra Korean gibberish, no illustration, no cartoon, no CGI, no render, no promotional perfection, no superimposed captions, no watermark. This is a fictional AI learning example, not documentation of a named real location. Output a single full-frame photograph, not a collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-opening-hours.jpg",
+   "exactKoreanText": "운영 시간",
+   "original": "output/imagegen/traversation/originals/sign-opening-hours.png",
+   "originalSha256": "c609ce89aabdb5089af8177e7d1d88a79cd6659bf8096450de847b34bc2efff8",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "da7b4fa1fbc635e90224f7460d9548bc9b3922d83ac0bdb16e9073571abcc171",
+   "bytes": 119142,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:opening-hours"
+   ]
+  },
+  "sign:pharmacy": {
+   "manifestKey": "sign:pharmacy",
+   "batch": "01-pilot",
+   "date": "2026-11-10",
+   "scene": "Neighborhood pharmacy exterior and medicine shelves.",
+   "prompt": "Use case: photorealistic-natural. ONE full-frame landscape 4:3 documentary camera photograph. A modest neighborhood pharmacy storefront on a real South Korean mixed-use city street, frontal street-level medium-wide view with a small stretch of concrete sidewalk, weathered tile facade, glass sliding door and visible practical medicine shelving inside. Broad familiar green pharmacy sign attached above the door with the EXACT large white Korean text \"약국\", spelled 약 국. Include a modest green cross. The sign is central, large and readable even on a small mobile thumbnail. Soft late afternoon natural daylight, believable reflections, ordinary urban atmosphere, slightly worn materials, muted realistic color. Crop-safe main sign within center 60%. Avoid other legible text or brands by framing and optical defocus. No extra characters, no gibberish Korean, no cartoon, no vector, no illustration, no CGI, no staged advertising polish, no floating sign or caption, no watermark. Fictional AI learning example, not an identified real pharmacy. One complete street photograph, no collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-pharmacy.jpg",
+   "exactKoreanText": "약국",
+   "original": "output/imagegen/traversation/originals/sign-pharmacy.png",
+   "originalSha256": "157b295abd3e69d9046ca1ff48052fa7b55b4e78400c803760472c8e06383bdc",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "16f2081f574bedfe5531147eaa30f30add92f1ea0ddefa53934ecf1f798c4106",
+   "bytes": 120577,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "shopping/sign/sign:pharmacy",
+    "directions/sign/sign:pharmacy"
+   ]
+  },
+  "sign:no-photos": {
+   "manifestKey": "sign:no-photos",
+   "batch": "01-pilot",
+   "date": "2026-11-10",
+   "scene": "Museum exhibit entrance with no-photography plaque.",
+   "prompt": "Use case: photorealistic-natural. ONE landscape 4:3 documentary photograph inside an ordinary South Korean museum. An exhibit room entrance seen at human eye level from an oblique corridor angle, with real stone flooring, brushed metal door trim, softly lit display cases receding through the doorway. A realistic dark museum wall plaque beside the doorway carries a white crossed-out camera pictogram and the EXACT large Korean words \"촬영 금지\", spelled 촬 영 space 금 지. Only that Korean text. Plaque occupies roughly a third of frame, within the central crop-safe area, text crisp and readable at mobile thumbnail size; surrounding exhibit doorway and actual room remain visible. Practical warm ceiling spots, gentle shadows, believable scuffed floor, subtle surface texture. Ordinary unstaged museum atmosphere. No additional signage or readable exhibit labels. No cartoon, illustration, vector, CGI, artificial 3D render, giant floating sign, post-production text overlay, watermark, collage. Fictional educational AI example, no claim of a named real location.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-no-photos.jpg",
+   "exactKoreanText": "촬영 금지",
+   "original": "output/imagegen/traversation/originals/sign-no-photos.png",
+   "originalSha256": "1280482be4b9159534517a8ca3a5baa1b48eec50241248f10d6a38ba9782274b",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "77598d16bb9c69a2b7eceb036c9a297c12733e632c2e9dfb130f284b9b80e2ec",
+   "bytes": 108952,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "sightseeing/sign/sign:no-photos"
+   ]
+  },
+  "sign:entrance": {
+   "manifestKey": "sign:entrance",
+   "batch": "01-pilot",
+   "date": "2026-11-10",
+   "scene": "Community building doorway and entrance arrow.",
+   "prompt": "Use case: photorealistic-natural. ONE full-frame landscape 4:3 natural camera photograph in South Korea. An everyday low-rise brick public community building entrance seen from its short outdoor walkway at eye level, offset angle. A practical blue enamel sign reading EXACTLY \"입구\", spelled 입 구, and a simple arrow pointing into the open doorway is bolted on the adjacent stone wall. Doorway, metal handrail, a few concrete steps and worn exterior tiles form a believable visitor route; simple lobby seen within. Keep the blue entrance sign prominent and centered enough to be crop-safe, large Korean lettering readable as a 3-column app thumbnail. Bright but diffused morning light, realistic shadows, small water stains and normal wear, restrained colors, genuine documentary travel photo texture. No other readable signage, no invented Korean, no named real facility, no graphic illustration, cartoon, vector, CGI, artificial render, promotional polish, watermark, floating label or collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-entrance.jpg",
+   "exactKoreanText": "입구",
+   "original": "output/imagegen/traversation/originals/sign-entrance.png",
+   "originalSha256": "4019eff8e1d679078c0b014f636f71c4f28581221e84650b4d870f5545f843d6",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "12f6e2fa8eef248d0b51cc558f2bb82934c85516e7435c21f0d6ef4477eace1f",
+   "bytes": 134111,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:entrance"
+   ]
+  },
+  "sign:hotel": {
+   "manifestKey": "sign:hotel",
+   "batch": "01-pilot",
+   "date": "2026-11-10",
+   "scene": "Modest urban hotel at blue hour after rain.",
+   "prompt": "Use case: photorealistic-natural. ONE landscape 4:3 unstaged documentary street photograph in a South Korean city at blue hour after light rain. A modest small urban hotel entrance occupying the frame: real gray stone facade, sheltered glass doors, a few warm lobby lights reflected on damp sidewalk, part of adjacent ordinary building. A believable rectangular illuminated sign above the entry reads exactly \"호텔\", spelled 호 텔, in large Korean letters. No other legible text or logos. Hotel sign and entrance remain in central 60% of image and readily recognizable as a three-column mobile learning-card thumbnail. Camera eye level, slight upward viewpoint but no exaggerated wide-angle distortion, natural exposure, practical fluorescent and warm lighting, slight everyday wear. No luxury resort advertising, no cartoon, vector, illustration, CGI or 3D render, floating text, watermark or collage. A fictional AI travel-learning scene, no named real business.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-hotel.jpg",
+   "exactKoreanText": "호텔",
+   "original": "output/imagegen/traversation/originals/sign-hotel.png",
+   "originalSha256": "29a692f6a3a73d5a6abd2c39614cb1052e5de1fb8dec95944e98dd7bcdd0b530",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "67cc2661810602f112f8fa6c20a729a248242e86061c33797fc95676063c854b",
+   "bytes": 121410,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "stay/sign/sign:hotel"
+   ]
+  }
+ },
+ "failures": []
+}

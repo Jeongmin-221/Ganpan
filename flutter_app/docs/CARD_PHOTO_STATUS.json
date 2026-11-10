@@ -9,9 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 88,
+  "needsGenerationCards": 82,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 80
+  "uniqueImagesToGenerate": 75,
+  "aiGeneratedCards": 6,
+  "uniqueAiGeneratedImages": 5
  },
  "cards": [
   {
@@ -854,14 +856,42 @@
    "korean": "약국",
    "meaning": "Pharmacy",
    "currentArt": "assets/signs/sign-2.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:pharmacy",
     "assetPath": "assets/photos/sign-pharmacy.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "약국",
     "sceneHint": "pharmacy Seoul street",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Neighborhood pharmacy exterior and medicine shelves.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:pharmacy",
+     "directions/sign/sign:pharmacy"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-pharmacy.png",
+    "sha256": "16f2081f574bedfe5531147eaa30f30add92f1ea0ddefa53934ecf1f798c4106"
+   },
+   "photo": {
+    "key": "sign:pharmacy",
+    "asset": "assets/photos/sign-pharmacy.jpg",
+    "title": "약국",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1091,14 +1121,41 @@
    "korean": "호텔",
    "meaning": "Hotel",
    "currentArt": "assets/signs/expanded/hotel.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:hotel",
     "assetPath": "assets/photos/sign-hotel.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "호텔",
     "sceneHint": "hotel Seoul exterior",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Modest urban hotel at blue hour after rain.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "stay/sign/sign:hotel"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-hotel.png",
+    "sha256": "67cc2661810602f112f8fa6c20a729a248242e86061c33797fc95676063c854b"
+   },
+   "photo": {
+    "key": "sign:hotel",
+    "asset": "assets/photos/sign-hotel.jpg",
+    "title": "호텔",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1336,14 +1393,42 @@
    "korean": "약국",
    "meaning": "Pharmacy",
    "currentArt": "assets/signs/sign-2.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:pharmacy",
     "assetPath": "assets/photos/sign-pharmacy.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "약국",
     "sceneHint": "pharmacy Seoul street",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Neighborhood pharmacy exterior and medicine shelves.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "shopping/sign/sign:pharmacy",
+     "directions/sign/sign:pharmacy"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-pharmacy.png",
+    "sha256": "16f2081f574bedfe5531147eaa30f30add92f1ea0ddefa53934ecf1f798c4106"
+   },
+   "photo": {
+    "key": "sign:pharmacy",
+    "asset": "assets/photos/sign-pharmacy.jpg",
+    "title": "약국",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1412,14 +1497,41 @@
    "korean": "입구",
    "meaning": "Entrance",
    "currentArt": "assets/signs/expanded/entrance.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:entrance",
     "assetPath": "assets/photos/sign-entrance.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "입구",
     "sceneHint": "building entrance Korea sign",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Community building doorway and entrance arrow.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:entrance"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-entrance.png",
+    "sha256": "12f6e2fa8eef248d0b51cc558f2bb82934c85516e7435c21f0d6ef4477eace1f"
+   },
+   "photo": {
+    "key": "sign:entrance",
+    "asset": "assets/photos/sign-entrance.jpg",
+    "title": "입구",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1707,14 +1819,41 @@
    "korean": "운영 시간",
    "meaning": "Opening hours",
    "currentArt": "assets/signs/expanded/opening-hours.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:opening-hours",
     "assetPath": "assets/photos/sign-opening-hours.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "운영 시간",
     "sceneHint": "opening hours sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Glass cafe door with exact opening-hours notice.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:opening-hours"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-opening-hours.png",
+    "sha256": "da7b4fa1fbc635e90224f7460d9548bc9b3922d83ac0bdb16e9073571abcc171"
+   },
+   "photo": {
+    "key": "sign:opening-hours",
+    "asset": "assets/photos/sign-opening-hours.jpg",
+    "title": "운영 시간",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -1761,14 +1900,41 @@
    "korean": "촬영 금지",
    "meaning": "No photography",
    "currentArt": "assets/signs/expanded/no-photos.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:no-photos",
     "assetPath": "assets/photos/sign-no-photos.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "촬영 금지",
     "sceneHint": "no photography sign museum Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Museum exhibit entrance with no-photography plaque.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read in source; realistic physical signage, architecture and lighting. Optimized sheet review follows import.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "sightseeing/sign/sign:no-photos"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-no-photos.png",
+    "sha256": "77598d16bb9c69a2b7eceb036c9a297c12733e632c2e9dfb130f284b9b80e2ec"
+   },
+   "photo": {
+    "key": "sign:no-photos",
+    "asset": "assets/photos/sign-no-photos.jpg",
+    "title": "촬영 금지",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

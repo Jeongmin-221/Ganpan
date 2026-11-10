@@ -1,7 +1,9 @@
 // Generated from the reviewed photo picks; see docs/CARD_PHOTO_CREDITS.md.
 import 'card_photo.dart';
+import 'ai_card_photos.dart';
 
 const cardPhotos = <String, CardPhoto>{
+  ...aiCardPhotos,
   'sign:menu': CardPhoto(
     asset: 'assets/photos/sign-menu.jpg',
     title: '잇나인 메뉴',

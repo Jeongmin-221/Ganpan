@@ -2,11 +2,12 @@ import 'package:flutter/foundation.dart';
 
 import 'card_photos.dart';
 
-/// A real photograph used as a card picture, with its source and licence.
+/// A card photograph or AI learning image, with explicit provenance.
 /// Photos are resized (and sometimes cropped) copies of the original file.
 class CardPhoto {
   final String asset, title, author, license, licenseUrl, source;
   final bool cropped;
+  final bool aiGenerated;
   const CardPhoto({
     required this.asset,
     required this.title,
@@ -15,10 +16,11 @@ class CardPhoto {
     required this.licenseUrl,
     required this.source,
     this.cropped = false,
+    this.aiGenerated = false,
   });
 
   /// Short credit for captions, e.g. "Photo: Jane Doe · CC BY 2.0".
-  String get credit => '$author · $license';
+  String get credit => aiGenerated ? 'AI 생성 학습 이미지' : '$author · $license';
 
   String get changes => cropped ? 'Cropped and resized.' : 'Resized.';
 }
@@ -41,7 +43,7 @@ void registerCardPhotoLicenses() {
       yield LicenseEntryWithLineBreaks(
         ['Card photos'],
         '${photo.title}\n'
-        'Author: ${photo.author}\n'
+        '${photo.aiGenerated ? 'Generation tool' : 'Author'}: ${photo.author}\n'
         'Licence: ${photo.license} (${photo.licenseUrl})\n'
         'Source: ${photo.source}\n'
         'Changes: ${photo.changes}'
