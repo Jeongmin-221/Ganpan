@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 36,
+  "needsGenerationCards": 30,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 35,
-  "aiGeneratedCards": 52,
-  "uniqueAiGeneratedImages": 45
+  "uniqueImagesToGenerate": 30,
+  "aiGeneratedCards": 58,
+  "uniqueAiGeneratedImages": 50
  },
  "cards": [
   {
@@ -2800,14 +2800,42 @@
    "korean": "안내",
    "meaning": "Information",
    "currentArt": "assets/signs/expanded/information.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:information",
     "assetPath": "assets/photos/sign-information.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "안내",
     "sceneHint": "information desk Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public-building information desk with brochure racks and ordinary waiting chairs, practical overhead information sign, wide indoor eye-level view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:information",
+     "everyday/sign/sign:information"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-information.png",
+    "sha256": "ece98273d9eecc98f5de871a0e9093f598913f1244590f9b090c6925a1c96130"
+   },
+   "photo": {
+    "key": "sign:information",
+    "asset": "assets/photos/sign-information.jpg",
+    "title": "안내",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2818,14 +2846,41 @@
    "korean": "횡단보도",
    "meaning": "Crosswalk",
    "currentArt": "assets/signs/expanded/crosswalk.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:crosswalk",
     "assetPath": "assets/photos/sign-crosswalk.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "횡단보도",
     "sceneHint": "crosswalk Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean urban zebra crossing, pedestrian green light and blue triangular crossing sign with a physical supplementary Korean label. Street-level diagonal view with curbs and real city context.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:crosswalk"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-crosswalk.png",
+    "sha256": "beb2eda3cbac0613700f000bdb904428d5ac6d5950a1f2f3999a4ffb0a07f5eb"
+   },
+   "photo": {
+    "key": "sign:crosswalk",
+    "asset": "assets/photos/sign-crosswalk.jpg",
+    "title": "횡단보도",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2836,14 +2891,41 @@
    "korean": "지하도",
    "meaning": "Underpass",
    "currentArt": "assets/signs/expanded/underpass.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:underpass",
     "assetPath": "assets/photos/sign-underpass.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "지하도",
     "sceneHint": "underground passage Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "South Korean pedestrian underpass stair entrance with handrails, tiled sidewalls, weathered canopy and physical directional sign. Overcast street scene, downward eye-level perspective.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:underpass"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-underpass.png",
+    "sha256": "c2c2bc4e0a3d603db23b8ba0f4285c7682f568edca44344914bfd6a930333a51"
+   },
+   "photo": {
+    "key": "sign:underpass",
+    "asset": "assets/photos/sign-underpass.jpg",
+    "title": "지하도",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2854,14 +2936,41 @@
    "korean": "이쪽",
    "meaning": "This way",
    "currentArt": "assets/signs/expanded/this-way.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:this-way",
     "assetPath": "assets/photos/sign-this-way.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "이쪽",
     "sceneHint": "direction sign arrow Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean station pedestrian corridor at a junction with a real directional wall sign and simple arrow toward the open route, medium shot with receding tiled passage.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:this-way"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-this-way.png",
+    "sha256": "85b12ffbae428f4cabac8ee28ac58145849641e72df4ec98ff4286e39d37dbe1"
+   },
+   "photo": {
+    "key": "sign:this-way",
+    "asset": "assets/photos/sign-this-way.jpg",
+    "title": "이쪽",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -2872,14 +2981,41 @@
    "korean": "공사 중",
    "meaning": "Under construction",
    "currentArt": "assets/signs/expanded/construction.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:construction",
     "assetPath": "assets/photos/sign-construction.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "공사 중",
     "sceneHint": "road construction Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean neighborhood sidewalk under repair, practical cones, temporary railings and worn physical construction sign, asphalt patches. Daylight candid wide view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:construction"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-construction.png",
+    "sha256": "3a81e05a31ada813fe23f1a9d9c7f3eaecbb7f47686902e3db8434b59c279b0f"
+   },
+   "photo": {
+    "key": "sign:construction",
+    "asset": "assets/photos/sign-construction.jpg",
+    "title": "공사 중",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3296,14 +3432,42 @@
    "korean": "안내",
    "meaning": "Information",
    "currentArt": "assets/signs/expanded/information.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:information",
     "assetPath": "assets/photos/sign-information.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "안내",
     "sceneHint": "information desk Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public-building information desk with brochure racks and ordinary waiting chairs, practical overhead information sign, wide indoor eye-level view.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/sign/sign:information",
+     "everyday/sign/sign:information"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-information.png",
+    "sha256": "ece98273d9eecc98f5de871a0e9093f598913f1244590f9b090c6925a1c96130"
+   },
+   "photo": {
+    "key": "sign:information",
+    "asset": "assets/photos/sign-information.jpg",
+    "title": "안내",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

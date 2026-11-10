@@ -1574,6 +1574,177 @@
    "cards": [
     "stay/dialogue/dialogue:stay-wifi-towels"
    ]
+  },
+  "sign:information": {
+   "manifestKey": "sign:information",
+   "batch": "10",
+   "date": "2026-11-10",
+   "scene": "Korean public-building information desk with brochure racks and ordinary waiting chairs, practical overhead information sign, wide indoor eye-level view.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean public-building information desk with brochure racks and ordinary waiting chairs, practical overhead information sign, wide indoor eye-level view. Core Korean text VERBATIM: \"안내\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-information.jpg",
+   "exactKoreanText": "안내",
+   "original": "output/imagegen/traversation/originals/sign-information.png",
+   "originalSha256": "70872e147dbd8de43ce5b66eab70783bbdc5a1b2488fba89285f02ec852b9d6f",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "ece98273d9eecc98f5de871a0e9093f598913f1244590f9b090c6925a1c96130",
+   "bytes": 119497,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:information",
+    "everyday/sign/sign:information"
+   ]
+  },
+  "sign:crosswalk": {
+   "manifestKey": "sign:crosswalk",
+   "batch": "10",
+   "date": "2026-11-10",
+   "scene": "Korean urban zebra crossing, pedestrian green light and blue triangular crossing sign with a physical supplementary Korean label. Street-level diagonal view with curbs and real city context.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean urban zebra crossing, pedestrian green light and blue triangular crossing sign with a physical supplementary Korean label. Street-level diagonal view with curbs and real city context. Core Korean text VERBATIM: \"횡단보도\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-crosswalk.jpg",
+   "exactKoreanText": "횡단보도",
+   "original": "output/imagegen/traversation/originals/sign-crosswalk.png",
+   "originalSha256": "e6b98d8f3b79f98ce4d2f21c2821707d148a43f48ac1a8d8c48c6878b1c87351",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "beb2eda3cbac0613700f000bdb904428d5ac6d5950a1f2f3999a4ffb0a07f5eb",
+   "bytes": 123162,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:crosswalk"
+   ]
+  },
+  "sign:underpass": {
+   "manifestKey": "sign:underpass",
+   "batch": "10",
+   "date": "2026-11-10",
+   "scene": "South Korean pedestrian underpass stair entrance with handrails, tiled sidewalls, weathered canopy and physical directional sign. Overcast street scene, downward eye-level perspective.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: South Korean pedestrian underpass stair entrance with handrails, tiled sidewalls, weathered canopy and physical directional sign. Overcast street scene, downward eye-level perspective. Core Korean text VERBATIM: \"지하도\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-underpass.jpg",
+   "exactKoreanText": "지하도",
+   "original": "output/imagegen/traversation/originals/sign-underpass.png",
+   "originalSha256": "7dce97975d506cdaa088165dc64bc662eba7abb85120c0db208fbca10359b65a",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "c2c2bc4e0a3d603db23b8ba0f4285c7682f568edca44344914bfd6a930333a51",
+   "bytes": 125037,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:underpass"
+   ]
+  },
+  "sign:this-way": {
+   "manifestKey": "sign:this-way",
+   "batch": "10",
+   "date": "2026-11-10",
+   "scene": "Korean station pedestrian corridor at a junction with a real directional wall sign and simple arrow toward the open route, medium shot with receding tiled passage.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean station pedestrian corridor at a junction with a real directional wall sign and simple arrow toward the open route, medium shot with receding tiled passage. Core Korean text VERBATIM: \"이쪽\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-this-way.jpg",
+   "exactKoreanText": "이쪽",
+   "original": "output/imagegen/traversation/originals/sign-this-way.png",
+   "originalSha256": "01bda79930b1d475a71b7653956a00aa9f80c89d9a7057d605aae3f1a08ad57b",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "85b12ffbae428f4cabac8ee28ac58145849641e72df4ec98ff4286e39d37dbe1",
+   "bytes": 115257,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:this-way"
+   ]
+  },
+  "sign:construction": {
+   "manifestKey": "sign:construction",
+   "batch": "10",
+   "date": "2026-11-10",
+   "scene": "Korean neighborhood sidewalk under repair, practical cones, temporary railings and worn physical construction sign, asphalt patches. Daylight candid wide view.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean neighborhood sidewalk under repair, practical cones, temporary railings and worn physical construction sign, asphalt patches. Daylight candid wide view. Core Korean text VERBATIM: \"공사 중\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-construction.jpg",
+   "exactKoreanText": "공사 중",
+   "original": "output/imagegen/traversation/originals/sign-construction.png",
+   "originalSha256": "08816467a9ca694f58d3fad55acfcc40984277280174a61fa3aea1e8d2b95352",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "3a81e05a31ada813fe23f1a9d9c7f3eaecbb7f47686902e3db8434b59c279b0f",
+   "bytes": 142231,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/sign/sign:construction"
+   ]
   }
  },
  "failures": []
