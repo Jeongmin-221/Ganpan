@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 5,
+  "needsGenerationCards": 0,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 5,
-  "aiGeneratedCards": 83,
-  "uniqueAiGeneratedImages": 75
+  "uniqueImagesToGenerate": 0,
+  "aiGeneratedCards": 88,
+  "uniqueAiGeneratedImages": 80
  },
  "cards": [
   {
@@ -4331,14 +4331,41 @@
    "contentId": "travel:slowly",
    "korean": "천천히 말해 주세요",
    "meaning": "Please speak slowly",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/travel:slowly",
     "assetPath": "assets/photos/expression-travel-slowly.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "천천히 말해 주세요",
     "sceneHint": "Please speak slowly",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler at Korean information desk listening to staff who gestures calmly. Traveler's actual phone in foreground shows exact Korean request to speak slowly, natural office environment.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/expression/travel:slowly"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-travel-slowly.png",
+    "sha256": "ccef351eb05a52db053a5f5bf449fc752f62713fb4db931a05422f7e6dbb8ff1"
+   },
+   "photo": {
+    "key": "expression/travel:slowly",
+    "asset": "assets/photos/expression-travel-slowly.jpg",
+    "title": "천천히 말해 주세요",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4348,14 +4375,41 @@
    "contentId": "vocab:english",
    "korean": "영어",
    "meaning": "English",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/vocab:english",
     "assetPath": "assets/photos/expression-vocab-english.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "영어",
     "sceneHint": "English",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean tourism information counter with map leaflets and a small real language-service sign displaying exact Korean word for English, simple flag-free language notice. Natural daylight.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/expression/vocab:english"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-vocab-english.png",
+    "sha256": "a0e014eb58d33fff9b570378a961d59e524a6e35ecc71552a7bba68b81ddae50"
+   },
+   "photo": {
+    "key": "expression/vocab:english",
+    "asset": "assets/photos/expression-vocab-english.jpg",
+    "title": "영어",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4366,14 +4420,41 @@
    "korean": "안녕하세요.",
    "meaning": "A simple greeting",
    "dialogue": "안녕하세요. / 안녕하세요. / 천천히 말해 주세요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "dialogue/dialogue:greeting",
     "assetPath": "assets/photos/dialogue-dialogue-greeting.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "안녕하세요.",
     "sceneHint": "A simple greeting",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean small guesthouse front entry, local host and arriving traveler exchange a relaxed greeting with slight nods; foreground real phone shows exact Korean greeting including punctuation.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/dialogue/dialogue:greeting"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-greeting.png",
+    "sha256": "d0ecdd1ea8f4a49988363c48c630edd03cd458e547edf39381ed8459fb4bd40e"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:greeting",
+    "asset": "assets/photos/dialogue-dialogue-greeting.jpg",
+    "title": "안녕하세요.",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4384,7 +4465,7 @@
    "korean": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
    "meaning": "A lost phone",
    "dialogue": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요? / 안내 데스크에 물어보세요. / 영어로 설명해 주실 수 있나요?",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:lost-property",
    "generation": {
     "manifestKey": "dialogue/dialogue:everyday-lost-phone",
@@ -4392,7 +4473,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
     "sceneHint": "A lost phone",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Concerned traveler at Korean station lost-property desk, attendant consults storage while traveler shows an empty phone case and a paper translation card carrying exact Korean lost-phone question. No missing phone paradox.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/dialogue/dialogue:everyday-lost-phone"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-everyday-lost-phone.png",
+    "sha256": "072001c7faa87ffcada737c795822b79b55c7cc716c6d720ce995e6d83c6f82a"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:everyday-lost-phone",
+    "asset": "assets/photos/dialogue-dialogue-everyday-lost-phone.jpg",
+    "title": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4403,7 +4511,7 @@
    "korean": "실례합니다. 화장실을 이용해도 되나요?",
    "meaning": "Finding an available restroom",
    "dialogue": "실례합니다. 화장실을 이용해도 되나요? / 지금은 사용 중이에요. 잠시 기다려 주세요. / 네, 감사합니다.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:occupied",
    "generation": {
     "manifestKey": "dialogue/dialogue:everyday-restroom",
@@ -4411,7 +4519,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "실례합니다. 화장실을 이용해도 되나요?",
     "sceneHint": "Finding an available restroom",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Traveler asks staff at Korean cafe entrance about using restroom, corridor and restroom pictogram visible beyond. Foreground real phone shows exact polite Korean restroom request.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/dialogue/dialogue:everyday-restroom"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-everyday-restroom.png",
+    "sha256": "0130cd39e66fd0f58ee1231de18ad00de5b7aac6d3bf17bd7fedab6d085baacc"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:everyday-restroom",
+    "asset": "assets/photos/dialogue-dialogue-everyday-restroom.jpg",
+    "title": "실례합니다. 화장실을 이용해도 되나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   }
  ]

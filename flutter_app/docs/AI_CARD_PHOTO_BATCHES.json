@@ -2595,6 +2595,176 @@
    "cards": [
     "everyday/expression/hello"
    ]
+  },
+  "expression/travel:slowly": {
+   "manifestKey": "expression/travel:slowly",
+   "batch": "16",
+   "date": "2026-11-10",
+   "scene": "Traveler at Korean information desk listening to staff who gestures calmly. Traveler's actual phone in foreground shows exact Korean request to speak slowly, natural office environment.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler at Korean information desk listening to staff who gestures calmly. Traveler's actual phone in foreground shows exact Korean request to speak slowly, natural office environment. Core Korean text VERBATIM: \"천천히 말해 주세요\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-travel-slowly.jpg",
+   "exactKoreanText": "천천히 말해 주세요",
+   "original": "output/imagegen/traversation/originals/expression-travel-slowly.png",
+   "originalSha256": "ab20658c5645c9302e664b69335d434fcfca4279d09dfaa0f5986fa29e28a6c7",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "ccef351eb05a52db053a5f5bf449fc752f62713fb4db931a05422f7e6dbb8ff1",
+   "bytes": 113128,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/expression/travel:slowly"
+   ]
+  },
+  "expression/vocab:english": {
+   "manifestKey": "expression/vocab:english",
+   "batch": "16",
+   "date": "2026-11-10",
+   "scene": "Korean tourism information counter with map leaflets and a small real language-service sign displaying exact Korean word for English, simple flag-free language notice. Natural daylight.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean tourism information counter with map leaflets and a small real language-service sign displaying exact Korean word for English, simple flag-free language notice. Natural daylight. Core Korean text VERBATIM: \"영어\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-vocab-english.jpg",
+   "exactKoreanText": "영어",
+   "original": "output/imagegen/traversation/originals/expression-vocab-english.png",
+   "originalSha256": "15e84a034d193d5d86d7fae4b0b4097ca9ad41a128fb7d6f9d52623b8058a918",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "a0e014eb58d33fff9b570378a961d59e524a6e35ecc71552a7bba68b81ddae50",
+   "bytes": 121569,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/expression/vocab:english"
+   ]
+  },
+  "dialogue/dialogue:greeting": {
+   "manifestKey": "dialogue/dialogue:greeting",
+   "batch": "16",
+   "date": "2026-11-10",
+   "scene": "Korean small guesthouse front entry, local host and arriving traveler exchange a relaxed greeting with slight nods; foreground real phone shows exact Korean greeting including punctuation.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean small guesthouse front entry, local host and arriving traveler exchange a relaxed greeting with slight nods; foreground real phone shows exact Korean greeting including punctuation. Core Korean text VERBATIM: \"안녕하세요.\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-greeting.jpg",
+   "exactKoreanText": "안녕하세요.",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-greeting.png",
+   "originalSha256": "ebb852f1e8554e288ba3002b9d99099fed9acad828261ad64ec976e4892d4a83",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "d0ecdd1ea8f4a49988363c48c630edd03cd458e547edf39381ed8459fb4bd40e",
+   "bytes": 115682,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/dialogue/dialogue:greeting"
+   ]
+  },
+  "dialogue/dialogue:everyday-lost-phone": {
+   "manifestKey": "dialogue/dialogue:everyday-lost-phone",
+   "batch": "16",
+   "date": "2026-11-10",
+   "scene": "Concerned traveler at Korean station lost-property desk, attendant consults storage while traveler shows an empty phone case and a paper translation card carrying exact Korean lost-phone question. No missing phone paradox.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Concerned traveler at Korean station lost-property desk, attendant consults storage while traveler shows an empty phone case and a paper translation card carrying exact Korean lost-phone question. No missing phone paradox. Core Korean text VERBATIM: \"휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-everyday-lost-phone.jpg",
+   "exactKoreanText": "휴대전화를 잃어버렸어요. 분실물 센터가 어디예요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-everyday-lost-phone.png",
+   "originalSha256": "4ef799944ae9bf5a83d8f5b01f30ee120a28323c8dbf99b404185785dbdf2073",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "072001c7faa87ffcada737c795822b79b55c7cc716c6d720ce995e6d83c6f82a",
+   "bytes": 115772,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/dialogue/dialogue:everyday-lost-phone"
+   ]
+  },
+  "dialogue/dialogue:everyday-restroom": {
+   "manifestKey": "dialogue/dialogue:everyday-restroom",
+   "batch": "16",
+   "date": "2026-11-10",
+   "scene": "Traveler asks staff at Korean cafe entrance about using restroom, corridor and restroom pictogram visible beyond. Foreground real phone shows exact polite Korean restroom request.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Traveler asks staff at Korean cafe entrance about using restroom, corridor and restroom pictogram visible beyond. Foreground real phone shows exact polite Korean restroom request. Core Korean text VERBATIM: \"실례합니다. 화장실을 이용해도 되나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-everyday-restroom.jpg",
+   "exactKoreanText": "실례합니다. 화장실을 이용해도 되나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-everyday-restroom.png",
+   "originalSha256": "a724363aadcfbf441a922ab870001649d08dee404e7aeda7ef8aee7f2606fef4",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "0130cd39e66fd0f58ee1231de18ad00de5b7aac6d3bf17bd7fedab6d085baacc",
+   "bytes": 121385,
+   "jpegQuality": 90,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/dialogue/dialogue:everyday-restroom"
+   ]
   }
  },
  "failures": []
