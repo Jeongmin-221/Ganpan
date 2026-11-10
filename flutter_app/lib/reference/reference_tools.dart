@@ -9,6 +9,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../learning_store.dart';
 import '../l10n/localization.dart';
 import '../l10n/ui_messages.dart';
+import '../translation/hy_c_translation_engine.dart';
+import '../translation/hy_model_manager.dart';
+import '../widgets/hy_model_download_panel.dart';
 import '../translation/conversation_controller.dart';
 import '../translation/translation_service.dart';
 import '../translation/translation_messages.dart';
@@ -55,6 +58,12 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
   bool wasBusy = false;
   Timer? armCancel;
   final savedMessages = <int>{};
+
+  /// The model manager when this translator uses the HY-C engine.
+  HyModelManager? get modelManager => switch (conversation.engine) {
+    HyCTranslationEngine(:final HyModelManager models) => models,
+    _ => null,
+  };
   @override
   void initState() {
     super.initState();
@@ -354,10 +363,17 @@ class _ReferenceTranslatorState extends State<ReferenceTranslator>
                       _autoReadToggle(),
                     ],
                   ),
+                  // Play-delivered model: explicit, user-started download.
+                  if (modelManager case final manager?)
+                    HyModelDownloadPanel(
+                      manager: manager,
+                      onReady: conversation.refreshModelAvailability,
+                    ),
                   if (conversation.requiresModel &&
                       conversation.engine.supported &&
                       !conversation.modelReady &&
-                      !conversation.modelChecking) ...[
+                      !conversation.modelChecking &&
+                      !(modelManager?.downloadable ?? false)) ...[
                     const SizedBox(height: 6),
                     const LText(UiMessages.sModelNeeded),
                     const SizedBox(height: 4),

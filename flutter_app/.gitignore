@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Play AI pack model file (1.13 GB): prepared locally, never committed.
+/android/hy_mt2_translation/src/main/assets/

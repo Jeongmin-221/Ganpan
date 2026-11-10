@@ -3041,6 +3041,82 @@ class AppLocalizationsZh extends AppLocalizations {
   String get uAiExample => 'AI 示例';
 
   @override
+  String get hyDlPrepTitle => '准备离线翻译';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要在无网络时翻译，需要约 $p0 的 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下载大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建议使用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要约 $p0 的可用空间';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下载后可离线使用';
+
+  @override
+  String get hyDlDownload => '下载';
+
+  @override
+  String get hyDlLater => '稍后';
+
+  @override
+  String get hyDlPreparing => '正在准备下载…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '正在下载 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '正在安装模型…';
+
+  @override
+  String get hyDlWaitingWifi => '正在等待 Wi-Fi，也可以使用移动数据继续。';
+
+  @override
+  String get hyDlNeedsConfirm => '需要在 Google Play 中确认后继续。';
+
+  @override
+  String get hyDlContinue => '继续';
+
+  @override
+  String get hyDlCancel => '取消下载';
+
+  @override
+  String get hyDlCanceled => '已取消下载。';
+
+  @override
+  String get hyDlFailed => '下载未完成。';
+
+  @override
+  String get hyDlFailNetwork => '请检查网络连接后重试。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '存储空间不足。请腾出约 $p0 后重试。';
+  }
+
+  @override
+  String get hyDlFailPlay => '此安装无法通过 Google Play 获取模型。';
+
+  @override
+  String get hyDlRetry => '重试';
+
+  @override
+  String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -7099,6 +7175,82 @@ class AppLocalizationsZhHans extends AppLocalizationsZh {
 
   @override
   String get uAiExample => 'AI 示例';
+
+  @override
+  String get hyDlPrepTitle => '准备离线翻译';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要在无网络时翻译，需要约 $p0 的 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下载大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建议使用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要约 $p0 的可用空间';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下载后可离线使用';
+
+  @override
+  String get hyDlDownload => '下载';
+
+  @override
+  String get hyDlLater => '稍后';
+
+  @override
+  String get hyDlPreparing => '正在准备下载…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '正在下载 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '正在安装模型…';
+
+  @override
+  String get hyDlWaitingWifi => '正在等待 Wi-Fi，也可以使用移动数据继续。';
+
+  @override
+  String get hyDlNeedsConfirm => '需要在 Google Play 中确认后继续。';
+
+  @override
+  String get hyDlContinue => '继续';
+
+  @override
+  String get hyDlCancel => '取消下载';
+
+  @override
+  String get hyDlCanceled => '已取消下载。';
+
+  @override
+  String get hyDlFailed => '下载未完成。';
+
+  @override
+  String get hyDlFailNetwork => '请检查网络连接后重试。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '存储空间不足。请腾出约 $p0 后重试。';
+  }
+
+  @override
+  String get hyDlFailPlay => '此安装无法通过 Google Play 获取模型。';
+
+  @override
+  String get hyDlRetry => '重试';
+
+  @override
+  String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -11161,6 +11313,82 @@ class AppLocalizationsZhHansCn extends AppLocalizationsZh {
   String get uAiExample => 'AI 示例';
 
   @override
+  String get hyDlPrepTitle => '准备离线翻译';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要在无网络时翻译，需要约 $p0 的 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下载大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建议使用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要约 $p0 的可用空间';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下载后可离线使用';
+
+  @override
+  String get hyDlDownload => '下载';
+
+  @override
+  String get hyDlLater => '稍后';
+
+  @override
+  String get hyDlPreparing => '正在准备下载…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '正在下载 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '正在安装模型…';
+
+  @override
+  String get hyDlWaitingWifi => '正在等待 Wi-Fi，也可以使用移动数据继续。';
+
+  @override
+  String get hyDlNeedsConfirm => '需要在 Google Play 中确认后继续。';
+
+  @override
+  String get hyDlContinue => '继续';
+
+  @override
+  String get hyDlCancel => '取消下载';
+
+  @override
+  String get hyDlCanceled => '已取消下载。';
+
+  @override
+  String get hyDlFailed => '下载未完成。';
+
+  @override
+  String get hyDlFailNetwork => '请检查网络连接后重试。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '存储空间不足。请腾出约 $p0 后重试。';
+  }
+
+  @override
+  String get hyDlFailPlay => '此安装无法通过 Google Play 获取模型。';
+
+  @override
+  String get hyDlRetry => '重试';
+
+  @override
+  String get hyDlNeedModelShort => '离线翻译需要 AI 模型。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -15219,6 +15447,82 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get uAiExample => 'AI 示例';
+
+  @override
+  String get hyDlPrepTitle => '準備離線翻譯';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要在沒有網路時翻譯，需要約 $p0 的 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下載大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建議使用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要約 $p0 的可用空間';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下載後可離線使用';
+
+  @override
+  String get hyDlDownload => '下載';
+
+  @override
+  String get hyDlLater => '稍後';
+
+  @override
+  String get hyDlPreparing => '正在準備下載…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '正在下載 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '正在安裝模型…';
+
+  @override
+  String get hyDlWaitingWifi => '正在等待 Wi-Fi，也可以使用行動數據繼續。';
+
+  @override
+  String get hyDlNeedsConfirm => '需要在 Google Play 中確認後繼續。';
+
+  @override
+  String get hyDlContinue => '繼續';
+
+  @override
+  String get hyDlCancel => '取消下載';
+
+  @override
+  String get hyDlCanceled => '已取消下載。';
+
+  @override
+  String get hyDlFailed => '下載未完成。';
+
+  @override
+  String get hyDlFailNetwork => '請檢查網路連線後重試。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '儲存空間不足。請騰出約 $p0 後重試。';
+  }
+
+  @override
+  String get hyDlFailPlay => '此安裝無法透過 Google Play 取得模型。';
+
+  @override
+  String get hyDlRetry => '重試';
+
+  @override
+  String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
 
   @override
   String get content_coffee_meaning => '咖啡';
@@ -19283,6 +19587,82 @@ class AppLocalizationsZhHantHk extends AppLocalizationsZh {
   String get uAiExample => 'AI 示例';
 
   @override
+  String get hyDlPrepTitle => '準備離線翻譯';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要喺冇網絡時翻譯，需要約 $p0 嘅 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下載大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建議用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要約 $p0 嘅可用空間';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下載後可以離線使用';
+
+  @override
+  String get hyDlDownload => '下載';
+
+  @override
+  String get hyDlLater => '遲啲先';
+
+  @override
+  String get hyDlPreparing => '準備緊下載…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '下載緊 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '安裝緊模型…';
+
+  @override
+  String get hyDlWaitingWifi => '等緊 Wi-Fi，都可以用流動數據繼續。';
+
+  @override
+  String get hyDlNeedsConfirm => '要喺 Google Play 確認先可以繼續。';
+
+  @override
+  String get hyDlContinue => '繼續';
+
+  @override
+  String get hyDlCancel => '取消下載';
+
+  @override
+  String get hyDlCanceled => '已取消下載。';
+
+  @override
+  String get hyDlFailed => '下載未完成。';
+
+  @override
+  String get hyDlFailNetwork => '請檢查網絡連線再試。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '儲存空間唔夠。請清出約 $p0 再試。';
+  }
+
+  @override
+  String get hyDlFailPlay => '呢個安裝版本冇辦法經 Google Play 攞模型。';
+
+  @override
+  String get hyDlRetry => '再試';
+
+  @override
+  String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
+
+  @override
   String get content_coffee_meaning => '咖啡';
 
   @override
@@ -23341,6 +23721,82 @@ class AppLocalizationsZhHantTw extends AppLocalizationsZh {
 
   @override
   String get uAiExample => 'AI 示例';
+
+  @override
+  String get hyDlPrepTitle => '準備離線翻譯';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '要在沒有網路時翻譯，需要約 $p0 的 AI 模型。';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '下載大小：$p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => '建議使用 Wi-Fi';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '需要約 $p0 的可用空間';
+  }
+
+  @override
+  String get hyDlPrepOffline => '下載後可離線使用';
+
+  @override
+  String get hyDlDownload => '下載';
+
+  @override
+  String get hyDlLater => '稍後';
+
+  @override
+  String get hyDlPreparing => '正在準備下載…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '正在下載 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '正在安裝模型…';
+
+  @override
+  String get hyDlWaitingWifi => '正在等待 Wi-Fi，也可以使用行動數據繼續。';
+
+  @override
+  String get hyDlNeedsConfirm => '需要在 Google Play 中確認後繼續。';
+
+  @override
+  String get hyDlContinue => '繼續';
+
+  @override
+  String get hyDlCancel => '取消下載';
+
+  @override
+  String get hyDlCanceled => '已取消下載。';
+
+  @override
+  String get hyDlFailed => '下載未完成。';
+
+  @override
+  String get hyDlFailNetwork => '請檢查網路連線後重試。';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '儲存空間不足。請騰出約 $p0 後重試。';
+  }
+
+  @override
+  String get hyDlFailPlay => '此安裝無法透過 Google Play 取得模型。';
+
+  @override
+  String get hyDlRetry => '重試';
+
+  @override
+  String get hyDlNeedModelShort => '離線翻譯需要 AI 模型。';
 
   @override
   String get content_coffee_meaning => '咖啡';

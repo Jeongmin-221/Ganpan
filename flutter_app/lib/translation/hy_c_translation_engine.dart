@@ -3,19 +3,22 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 import 'hy_model_access.dart';
+import 'hy_model_manager.dart';
 import 'hy_runtime.dart';
 import 'hy_terminology.dart';
 import 'translation_service.dart';
 
 class HyCTranslationEngine implements TerminologyTranslationEngine {
   final HyModelAccess models;
+  final bool _ownsModels;
   final HyRuntime Function() runtimeFactory;
   final Future<HyTerminology> Function() terminologyLoader;
   HyCTranslationEngine({
     HyModelAccess? models,
     HyRuntime Function()? runtimeFactory,
     Future<HyTerminology> Function()? terminologyLoader,
-  }) : models = models ?? AndroidHyModelAccess(),
+  }) : _ownsModels = models == null,
+       models = models ?? HyModelManager(),
        runtimeFactory = runtimeFactory ?? LlamaHyRuntime.new,
        terminologyLoader = terminologyLoader ?? HyTerminology.load;
 
@@ -166,5 +169,9 @@ class HyCTranslationEngine implements TerminologyTranslationEngine {
     if (_disposed) return;
     _disposed = true;
     unawaited(releaseModel().catchError((Object _) {}));
+    // The engine's own model manager (and its Play listener) ends with it.
+    if (_ownsModels && models is HyModelManager) {
+      (models as HyModelManager).dispose();
+    }
   }
 }

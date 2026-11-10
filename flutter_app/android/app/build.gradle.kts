@@ -30,6 +30,13 @@ android {
         versionName = flutter.versionName
     }
 
+    // The on-demand AI pack is bundled only when its model file has been
+    // prepared locally (tool/prepare_ai_pack.ps1); APK builds never include it.
+    val hyModel = rootProject.file("hy_mt2_translation/src/main/assets/models/Hy-MT2-1.8B-Q4_K_M.gguf")
+    if (hyModel.isFile && (project.findProperty("hyAiPack")?.toString() ?: "true") != "false") {
+        assetPacks.add(":hy_mt2_translation")
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -47,4 +54,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Play for On-device AI: on-demand AI pack delivery (beta).
+    implementation("com.google.android.play:ai-delivery:0.2.0-beta01")
 }

@@ -9,6 +9,8 @@ const stableIconPaths = <String, String>{
   'imageOff': 'M3 3l18 18M4 8v12h16v-3M8 4h12v9M4 16l5-5 4 4',
   'collection': 'M6 3h13v15H6zM3 7v14h13M10 9l2 2 4-4',
   'warning': 'M12 3 2 21h20L12 3zM12 9v5M12 17v1',
+  'download': 'M12 3v12M7 10l5 5 5-5M5 21h14',
+  'storage': 'M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01',
 };
 
 class Ri extends StatelessWidget {

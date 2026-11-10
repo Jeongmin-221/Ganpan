@@ -3207,6 +3207,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String get uAiExample => 'AI example';
 
   @override
+  String get hyDlPrepTitle => 'Get offline translation ready';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return 'To translate without internet, an AI model of about $p0 is needed.';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return 'Download size: $p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => 'Wi-Fi recommended';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return 'Needs about $p0 of free storage';
+  }
+
+  @override
+  String get hyDlPrepOffline => 'Works offline after the download';
+
+  @override
+  String get hyDlDownload => 'Download';
+
+  @override
+  String get hyDlLater => 'Later';
+
+  @override
+  String get hyDlPreparing => 'Preparing the download…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return 'Downloading $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => 'Installing the model…';
+
+  @override
+  String get hyDlWaitingWifi =>
+      'Waiting for Wi-Fi. You can also continue with mobile data.';
+
+  @override
+  String get hyDlNeedsConfirm =>
+      'Google Play needs your confirmation to continue.';
+
+  @override
+  String get hyDlContinue => 'Continue';
+
+  @override
+  String get hyDlCancel => 'Cancel download';
+
+  @override
+  String get hyDlCanceled => 'Download canceled.';
+
+  @override
+  String get hyDlFailed => 'The download did not finish.';
+
+  @override
+  String get hyDlFailNetwork => 'Check your internet connection and try again.';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return 'Not enough storage. Free up about $p0 and try again.';
+  }
+
+  @override
+  String get hyDlFailPlay =>
+      'Google Play could not provide the model for this installation.';
+
+  @override
+  String get hyDlRetry => 'Try again';
+
+  @override
+  String get hyDlNeedModelShort => 'Offline translation needs the AI model.';
+
+  @override
   String get content_coffee_meaning => 'Coffee';
 
   @override

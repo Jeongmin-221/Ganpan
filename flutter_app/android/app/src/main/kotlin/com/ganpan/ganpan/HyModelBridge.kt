@@ -15,9 +15,9 @@ import java.util.concurrent.Executors
 class HyModelBridge(private val activity: Activity, messenger: BinaryMessenger) {
     companion object {
         private const val PICK = 7316
-        private const val BYTES = 1133080448L
-        private const val SHA = "dc5f44fcf1fa496ee7ad725982c0c8c553a4de00259b53af84c4b89fb0c06699"
-        private const val NAME = "Hy-MT2-1.8B-Q4_K_M.gguf"
+        private const val BYTES = HyModelFile.BYTES
+        private const val SHA = HyModelFile.SHA
+        private const val NAME = HyModelFile.NAME
     }
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
@@ -98,19 +98,7 @@ class HyModelBridge(private val activity: Activity, messenger: BinaryMessenger) 
 
     private class ModelError(val code: String) : Exception()
     private fun hex(bytes: ByteArray) = bytes.joinToString("") { "%02x".format(it) }
-    private fun verify(file: File) {
-        if (file.length() != BYTES) throw ModelError("modelInvalid")
-        val digest = MessageDigest.getInstance("SHA-256")
-        file.inputStream().buffered(1024 * 1024).use { input ->
-            val buffer = ByteArray(1024 * 1024)
-            while (true) {
-                val n = input.read(buffer)
-                if (n < 0) break
-                digest.update(buffer, 0, n)
-            }
-        }
-        if (hex(digest.digest()) != SHA) throw ModelError("modelInvalid")
-    }
+    private fun verify(file: File) = HyModelFile.verify(file)
 
     private fun run(result: MethodChannel.Result, action: () -> Any) {
         if (working || picker != null) {
@@ -123,7 +111,8 @@ class HyModelBridge(private val activity: Activity, messenger: BinaryMessenger) 
                 val value = action()
                 main.post { working = false; result.success(value) }
             } catch (error: Exception) {
-                val code = (error as? ModelError)?.code ?: "modelImport"
+                val code = (error as? ModelError)?.code
+                    ?: (error as? HyModelFile.Invalid)?.code ?: "modelImport"
                 main.post { working = false; result.error(code, "Local model operation failed.", null) }
             }
         }

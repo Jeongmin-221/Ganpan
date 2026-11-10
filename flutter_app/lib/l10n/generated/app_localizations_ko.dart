@@ -3065,6 +3065,82 @@ class AppLocalizationsKo extends AppLocalizations {
   String get uAiExample => 'AI 예시';
 
   @override
+  String get hyDlPrepTitle => '오프라인 번역 준비';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '인터넷 없이 번역하려면 약 $p0의 AI 모델이 필요합니다.';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '다운로드 크기: $p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => 'Wi-Fi 연결을 권장해요';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '저장 공간이 약 $p0 정도 필요해요';
+  }
+
+  @override
+  String get hyDlPrepOffline => '다운로드 후 인터넷 없이 사용할 수 있어요';
+
+  @override
+  String get hyDlDownload => '다운로드';
+
+  @override
+  String get hyDlLater => '나중에';
+
+  @override
+  String get hyDlPreparing => '다운로드를 준비하고 있어요…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '다운로드 중 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '모델을 설치하고 있어요…';
+
+  @override
+  String get hyDlWaitingWifi => 'Wi-Fi를 기다리고 있어요. 모바일 데이터로 계속할 수도 있어요.';
+
+  @override
+  String get hyDlNeedsConfirm => '계속하려면 Google Play에서 확인이 필요해요.';
+
+  @override
+  String get hyDlContinue => '계속하기';
+
+  @override
+  String get hyDlCancel => '다운로드 취소';
+
+  @override
+  String get hyDlCanceled => '다운로드를 취소했어요.';
+
+  @override
+  String get hyDlFailed => '다운로드를 완료하지 못했어요.';
+
+  @override
+  String get hyDlFailNetwork => '인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '저장 공간이 부족해요. 약 $p0 정도를 비우고 다시 시도해 주세요.';
+  }
+
+  @override
+  String get hyDlFailPlay => '이 설치본에서는 Google Play로 모델을 받을 수 없어요.';
+
+  @override
+  String get hyDlRetry => '다시 시도';
+
+  @override
+  String get hyDlNeedModelShort => '오프라인 번역에는 AI 모델이 필요해요.';
+
+  @override
   String get content_coffee_meaning => '커피 음료';
 
   @override
@@ -7178,6 +7254,82 @@ class AppLocalizationsKoKr extends AppLocalizationsKo {
 
   @override
   String get uAiExample => 'AI 예시';
+
+  @override
+  String get hyDlPrepTitle => '오프라인 번역 준비';
+
+  @override
+  String hyDlPrepBody(String p0) {
+    return '인터넷 없이 번역하려면 약 $p0의 AI 모델이 필요합니다.';
+  }
+
+  @override
+  String hyDlPrepSize(String p0) {
+    return '다운로드 크기: $p0';
+  }
+
+  @override
+  String get hyDlPrepWifi => 'Wi-Fi 연결을 권장해요';
+
+  @override
+  String hyDlPrepStorage(String p0) {
+    return '저장 공간이 약 $p0 정도 필요해요';
+  }
+
+  @override
+  String get hyDlPrepOffline => '다운로드 후 인터넷 없이 사용할 수 있어요';
+
+  @override
+  String get hyDlDownload => '다운로드';
+
+  @override
+  String get hyDlLater => '나중에';
+
+  @override
+  String get hyDlPreparing => '다운로드를 준비하고 있어요…';
+
+  @override
+  String hyDlDownloading(String p0, String p1) {
+    return '다운로드 중 $p0 / $p1';
+  }
+
+  @override
+  String get hyDlInstalling => '모델을 설치하고 있어요…';
+
+  @override
+  String get hyDlWaitingWifi => 'Wi-Fi를 기다리고 있어요. 모바일 데이터로 계속할 수도 있어요.';
+
+  @override
+  String get hyDlNeedsConfirm => '계속하려면 Google Play에서 확인이 필요해요.';
+
+  @override
+  String get hyDlContinue => '계속하기';
+
+  @override
+  String get hyDlCancel => '다운로드 취소';
+
+  @override
+  String get hyDlCanceled => '다운로드를 취소했어요.';
+
+  @override
+  String get hyDlFailed => '다운로드를 완료하지 못했어요.';
+
+  @override
+  String get hyDlFailNetwork => '인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String hyDlFailStorage(String p0) {
+    return '저장 공간이 부족해요. 약 $p0 정도를 비우고 다시 시도해 주세요.';
+  }
+
+  @override
+  String get hyDlFailPlay => '이 설치본에서는 Google Play로 모델을 받을 수 없어요.';
+
+  @override
+  String get hyDlRetry => '다시 시도';
+
+  @override
+  String get hyDlNeedModelShort => '오프라인 번역에는 AI 모델이 필요해요.';
 
   @override
   String get content_coffee_meaning => '커피 음료';

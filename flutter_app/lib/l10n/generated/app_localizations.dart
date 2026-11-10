@@ -5715,6 +5715,138 @@ abstract class AppLocalizations {
   /// **'AI example'**
   String get uAiExample;
 
+  /// Get offline translation ready
+  ///
+  /// In en, this message translates to:
+  /// **'Get offline translation ready'**
+  String get hyDlPrepTitle;
+
+  /// To translate without internet, an AI model of about {p0} is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'To translate without internet, an AI model of about {p0} is needed.'**
+  String hyDlPrepBody(String p0);
+
+  /// Download size: {p0}
+  ///
+  /// In en, this message translates to:
+  /// **'Download size: {p0}'**
+  String hyDlPrepSize(String p0);
+
+  /// Wi-Fi recommended
+  ///
+  /// In en, this message translates to:
+  /// **'Wi-Fi recommended'**
+  String get hyDlPrepWifi;
+
+  /// Needs about {p0} of free storage
+  ///
+  /// In en, this message translates to:
+  /// **'Needs about {p0} of free storage'**
+  String hyDlPrepStorage(String p0);
+
+  /// Works offline after the download
+  ///
+  /// In en, this message translates to:
+  /// **'Works offline after the download'**
+  String get hyDlPrepOffline;
+
+  /// Download
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get hyDlDownload;
+
+  /// Later
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get hyDlLater;
+
+  /// Preparing the download…
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the download…'**
+  String get hyDlPreparing;
+
+  /// Downloading {p0} / {p1}
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {p0} / {p1}'**
+  String hyDlDownloading(String p0, String p1);
+
+  /// Installing the model…
+  ///
+  /// In en, this message translates to:
+  /// **'Installing the model…'**
+  String get hyDlInstalling;
+
+  /// Waiting for Wi-Fi. You can also continue with mobile data.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for Wi-Fi. You can also continue with mobile data.'**
+  String get hyDlWaitingWifi;
+
+  /// Google Play needs your confirmation to continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play needs your confirmation to continue.'**
+  String get hyDlNeedsConfirm;
+
+  /// Continue
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get hyDlContinue;
+
+  /// Cancel download
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel download'**
+  String get hyDlCancel;
+
+  /// Download canceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Download canceled.'**
+  String get hyDlCanceled;
+
+  /// The download did not finish.
+  ///
+  /// In en, this message translates to:
+  /// **'The download did not finish.'**
+  String get hyDlFailed;
+
+  /// Check your internet connection and try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection and try again.'**
+  String get hyDlFailNetwork;
+
+  /// Not enough storage. Free up about {p0} and try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage. Free up about {p0} and try again.'**
+  String hyDlFailStorage(String p0);
+
+  /// Google Play could not provide the model for this installation.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Play could not provide the model for this installation.'**
+  String get hyDlFailPlay;
+
+  /// Try again
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get hyDlRetry;
+
+  /// Offline translation needs the AI model.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline translation needs the AI model.'**
+  String get hyDlNeedModelShort;
+
   /// Coffee
   ///
   /// In en, this message translates to:

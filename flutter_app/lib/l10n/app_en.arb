@@ -5266,6 +5266,139 @@
     "description": "AI example",
     "placeholders": {}
   },
+  "hyDlPrepTitle": "Get offline translation ready",
+  "@hyDlPrepTitle": {
+    "description": "Get offline translation ready",
+    "placeholders": {}
+  },
+  "hyDlPrepBody": "To translate without internet, an AI model of about {p0} is needed.",
+  "@hyDlPrepBody": {
+    "description": "To translate without internet, an AI model of about {p0} is needed.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hyDlPrepSize": "Download size: {p0}",
+  "@hyDlPrepSize": {
+    "description": "Download size: {p0}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hyDlPrepWifi": "Wi-Fi recommended",
+  "@hyDlPrepWifi": {
+    "description": "Wi-Fi recommended",
+    "placeholders": {}
+  },
+  "hyDlPrepStorage": "Needs about {p0} of free storage",
+  "@hyDlPrepStorage": {
+    "description": "Needs about {p0} of free storage",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hyDlPrepOffline": "Works offline after the download",
+  "@hyDlPrepOffline": {
+    "description": "Works offline after the download",
+    "placeholders": {}
+  },
+  "hyDlDownload": "Download",
+  "@hyDlDownload": {
+    "description": "Download",
+    "placeholders": {}
+  },
+  "hyDlLater": "Later",
+  "@hyDlLater": {
+    "description": "Later",
+    "placeholders": {}
+  },
+  "hyDlPreparing": "Preparing the download…",
+  "@hyDlPreparing": {
+    "description": "Preparing the download…",
+    "placeholders": {}
+  },
+  "hyDlDownloading": "Downloading {p0} / {p1}",
+  "@hyDlDownloading": {
+    "description": "Downloading {p0} / {p1}",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      },
+      "p1": {
+        "type": "String"
+      }
+    }
+  },
+  "hyDlInstalling": "Installing the model…",
+  "@hyDlInstalling": {
+    "description": "Installing the model…",
+    "placeholders": {}
+  },
+  "hyDlWaitingWifi": "Waiting for Wi-Fi. You can also continue with mobile data.",
+  "@hyDlWaitingWifi": {
+    "description": "Waiting for Wi-Fi. You can also continue with mobile data.",
+    "placeholders": {}
+  },
+  "hyDlNeedsConfirm": "Google Play needs your confirmation to continue.",
+  "@hyDlNeedsConfirm": {
+    "description": "Google Play needs your confirmation to continue.",
+    "placeholders": {}
+  },
+  "hyDlContinue": "Continue",
+  "@hyDlContinue": {
+    "description": "Continue",
+    "placeholders": {}
+  },
+  "hyDlCancel": "Cancel download",
+  "@hyDlCancel": {
+    "description": "Cancel download",
+    "placeholders": {}
+  },
+  "hyDlCanceled": "Download canceled.",
+  "@hyDlCanceled": {
+    "description": "Download canceled.",
+    "placeholders": {}
+  },
+  "hyDlFailed": "The download did not finish.",
+  "@hyDlFailed": {
+    "description": "The download did not finish.",
+    "placeholders": {}
+  },
+  "hyDlFailNetwork": "Check your internet connection and try again.",
+  "@hyDlFailNetwork": {
+    "description": "Check your internet connection and try again.",
+    "placeholders": {}
+  },
+  "hyDlFailStorage": "Not enough storage. Free up about {p0} and try again.",
+  "@hyDlFailStorage": {
+    "description": "Not enough storage. Free up about {p0} and try again.",
+    "placeholders": {
+      "p0": {
+        "type": "String"
+      }
+    }
+  },
+  "hyDlFailPlay": "Google Play could not provide the model for this installation.",
+  "@hyDlFailPlay": {
+    "description": "Google Play could not provide the model for this installation.",
+    "placeholders": {}
+  },
+  "hyDlRetry": "Try again",
+  "@hyDlRetry": {
+    "description": "Try again",
+    "placeholders": {}
+  },
+  "hyDlNeedModelShort": "Offline translation needs the AI model.",
+  "@hyDlNeedModelShort": {
+    "description": "Offline translation needs the AI model.",
+    "placeholders": {}
+  },
   "content_coffee_meaning": "Coffee",
   "@content_coffee_meaning": {
     "description": "Coffee",

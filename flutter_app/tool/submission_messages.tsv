@@ -100,3 +100,25 @@ uPrevStep|Back|이전|戻る|上一步|上一步|上一步
 uFinishCard|Finish card|학습 완료|学習完了|完成学习|完成學習|完成學習
 uCardDoneTitle|Card complete!|카드 학습 완료!|カード学習完了！|卡片学习完成！|卡片學習完成！|卡片學習完成！
 uAiExample|AI example|AI 예시|AI例|AI 示例|AI 示例|AI 示例
+hyDlPrepTitle|Get offline translation ready|오프라인 번역 준비|オフライン翻訳の準備|准备离线翻译|準備離線翻譯|準備離線翻譯
+hyDlPrepBody|To translate without internet, an AI model of about {p0} is needed.|인터넷 없이 번역하려면 약 {p0}의 AI 모델이 필요합니다.|インターネットなしで翻訳するには、約{p0}のAIモデルが必要です。|要在无网络时翻译，需要约 {p0} 的 AI 模型。|要在沒有網路時翻譯，需要約 {p0} 的 AI 模型。|要喺冇網絡時翻譯，需要約 {p0} 嘅 AI 模型。
+hyDlPrepSize|Download size: {p0}|다운로드 크기: {p0}|ダウンロードサイズ：{p0}|下载大小：{p0}|下載大小：{p0}|下載大小：{p0}
+hyDlPrepWifi|Wi-Fi recommended|Wi-Fi 연결을 권장해요|Wi-Fi接続をおすすめします|建议使用 Wi-Fi|建議使用 Wi-Fi|建議用 Wi-Fi
+hyDlPrepStorage|Needs about {p0} of free storage|저장 공간이 약 {p0} 정도 필요해요|約{p0}の空き容量が必要です|需要约 {p0} 的可用空间|需要約 {p0} 的可用空間|需要約 {p0} 嘅可用空間
+hyDlPrepOffline|Works offline after the download|다운로드 후 인터넷 없이 사용할 수 있어요|ダウンロード後はオフラインで使えます|下载后可离线使用|下載後可離線使用|下載後可以離線使用
+hyDlDownload|Download|다운로드|ダウンロード|下载|下載|下載
+hyDlLater|Later|나중에|あとで|稍后|稍後|遲啲先
+hyDlPreparing|Preparing the download…|다운로드를 준비하고 있어요…|ダウンロードを準備しています…|正在准备下载…|正在準備下載…|準備緊下載…
+hyDlDownloading|Downloading {p0} / {p1}|다운로드 중 {p0} / {p1}|ダウンロード中 {p0} / {p1}|正在下载 {p0} / {p1}|正在下載 {p0} / {p1}|下載緊 {p0} / {p1}
+hyDlInstalling|Installing the model…|모델을 설치하고 있어요…|モデルをインストールしています…|正在安装模型…|正在安裝模型…|安裝緊模型…
+hyDlWaitingWifi|Waiting for Wi-Fi. You can also continue with mobile data.|Wi-Fi를 기다리고 있어요. 모바일 데이터로 계속할 수도 있어요.|Wi-Fiを待っています。モバイルデータで続けることもできます。|正在等待 Wi-Fi，也可以使用移动数据继续。|正在等待 Wi-Fi，也可以使用行動數據繼續。|等緊 Wi-Fi，都可以用流動數據繼續。
+hyDlNeedsConfirm|Google Play needs your confirmation to continue.|계속하려면 Google Play에서 확인이 필요해요.|続行するにはGoogle Playでの確認が必要です。|需要在 Google Play 中确认后继续。|需要在 Google Play 中確認後繼續。|要喺 Google Play 確認先可以繼續。
+hyDlContinue|Continue|계속하기|続ける|继续|繼續|繼續
+hyDlCancel|Cancel download|다운로드 취소|ダウンロードをキャンセル|取消下载|取消下載|取消下載
+hyDlCanceled|Download canceled.|다운로드를 취소했어요.|ダウンロードをキャンセルしました。|已取消下载。|已取消下載。|已取消下載。
+hyDlFailed|The download did not finish.|다운로드를 완료하지 못했어요.|ダウンロードを完了できませんでした。|下载未完成。|下載未完成。|下載未完成。
+hyDlFailNetwork|Check your internet connection and try again.|인터넷 연결을 확인하고 다시 시도해 주세요.|インターネット接続を確認して、もう一度お試しください。|请检查网络连接后重试。|請檢查網路連線後重試。|請檢查網絡連線再試。
+hyDlFailStorage|Not enough storage. Free up about {p0} and try again.|저장 공간이 부족해요. 약 {p0} 정도를 비우고 다시 시도해 주세요.|空き容量が足りません。約{p0}を空けてからもう一度お試しください。|存储空间不足。请腾出约 {p0} 后重试。|儲存空間不足。請騰出約 {p0} 後重試。|儲存空間唔夠。請清出約 {p0} 再試。
+hyDlFailPlay|Google Play could not provide the model for this installation.|이 설치본에서는 Google Play로 모델을 받을 수 없어요.|このインストールではGoogle Playからモデルを取得できません。|此安装无法通过 Google Play 获取模型。|此安裝無法透過 Google Play 取得模型。|呢個安裝版本冇辦法經 Google Play 攞模型。
+hyDlRetry|Try again|다시 시도|もう一度試す|重试|重試|再試
+hyDlNeedModelShort|Offline translation needs the AI model.|오프라인 번역에는 AI 모델이 필요해요.|オフライン翻訳にはAIモデルが必要です。|离线翻译需要 AI 模型。|離線翻譯需要 AI 模型。|離線翻譯需要 AI 模型。
