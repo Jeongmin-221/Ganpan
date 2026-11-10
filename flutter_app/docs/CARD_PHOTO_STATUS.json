@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 30,
+  "needsGenerationCards": 25,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 30,
-  "aiGeneratedCards": 58,
-  "uniqueAiGeneratedImages": 50
+  "uniqueImagesToGenerate": 25,
+  "aiGeneratedCards": 63,
+  "uniqueAiGeneratedImages": 55
  },
  "cards": [
   {
@@ -3045,7 +3045,7 @@
    "contentId": "museum",
    "korean": "박물관",
    "meaning": "Museum",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:museum",
    "generation": {
     "manifestKey": "expression/museum",
@@ -3053,7 +3053,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "박물관",
     "sceneHint": "Museum",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Ordinary Korean municipal museum exterior entrance, low-rise stone facade, glass doors and a broad physical museum sign. Trees and visitor pathway, documentary afternoon photo.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/expression/museum"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-museum.png",
+    "sha256": "5ce25d1024edc6f4c92146be1e8e74e8eccda78bea58ba691b2a85bd64311516"
+   },
+   "photo": {
+    "key": "expression/museum",
+    "asset": "assets/photos/expression-museum.jpg",
+    "title": "박물관",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3063,7 +3090,7 @@
    "contentId": "restroom",
    "korean": "화장실",
    "meaning": "Restroom",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:restroom",
    "generation": {
     "manifestKey": "expression/restroom",
@@ -3071,7 +3098,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "화장실",
     "sceneHint": "Restroom",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public facility restroom entrance with clear physical restroom signage, male/female pictograms and real hallway context. Eye-level indoor photograph.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/expression/restroom"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-restroom.png",
+    "sha256": "f2479577c5fc489af9f27e3d88df1d98437b008be04730f52659d3f08fc54baf"
+   },
+   "photo": {
+    "key": "expression/restroom",
+    "asset": "assets/photos/expression-restroom.jpg",
+    "title": "화장실",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3082,7 +3136,7 @@
    "korean": "입구가 어디예요?",
    "meaning": "Asking for directions",
    "dialogue": "입구가 어디예요? / 저쪽이에요.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:entrance",
    "generation": {
     "manifestKey": "dialogue/dialogue:directions",
@@ -3090,7 +3144,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "입구가 어디예요?",
     "sceneHint": "Asking for directions",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "At a Korean public-building forecourt, traveler asks a local who naturally points at visible entry doors. Foreground real phone shows exact entrance question, cloudy daylight.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/dialogue/dialogue:directions"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions.png",
+    "sha256": "e927d211cb0feb759d007319d830d11a331189748c3431debc86fa229560eaed"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:directions",
+    "asset": "assets/photos/dialogue-dialogue-directions.jpg",
+    "title": "입구가 어디예요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3101,7 +3182,7 @@
    "korean": "길을 건너고 싶은데, 횡단보도가 어디예요?",
    "meaning": "Finding the crosswalk",
    "dialogue": "길을 건너고 싶은데, 횡단보도가 어디예요? / 앞 사거리에서 왼쪽으로 가세요. / 저쪽이요? 감사합니다.",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:crosswalk",
    "generation": {
     "manifestKey": "dialogue/dialogue:directions-crosswalk",
@@ -3109,7 +3190,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "길을 건너고 싶은데, 횡단보도가 어디예요?",
     "sceneHint": "Finding the crosswalk",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean street corner where a local points a traveler to a visible zebra crossing and pedestrian signal. Traveler phone in foreground shows exact crosswalk question.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/dialogue/dialogue:directions-crosswalk"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions-crosswalk.png",
+    "sha256": "289da02dadff4c3ee8d2efcc408d30beccdad10ce8deec881b2f910762b4b45b"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:directions-crosswalk",
+    "asset": "assets/photos/dialogue-dialogue-directions-crosswalk.jpg",
+    "title": "길을 건너고 싶은데, 횡단보도가 어디예요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -3120,7 +3228,7 @@
    "korean": "공사 중인데, 이 길로 가도 되나요?",
    "meaning": "Walking around construction",
    "dialogue": "공사 중인데, 이 길로 가도 되나요? / 오른쪽 길로 돌아가세요. / 그다음에는 똑바로 가면 되나요?",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "linkedSign": "sign:construction",
    "generation": {
     "manifestKey": "dialogue/dialogue:directions-construction",
@@ -3128,7 +3236,34 @@
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "공사 중인데, 이 길로 가도 되나요?",
     "sceneHint": "Walking around construction",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean sidewalk blocked by repair fencing, worker points traveler toward a safe pedestrian detour. Foreground real phone displays exact construction-route question, real cones and street context.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "directions/dialogue/dialogue:directions-construction"
+    ],
+    "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions-construction.png",
+    "sha256": "7fddcf156391b5ae76047bfa6ffd41edb1b1c2d58985b1856c1f1aa31146840b"
+   },
+   "photo": {
+    "key": "dialogue/dialogue:directions-construction",
+    "asset": "assets/photos/dialogue-dialogue-directions-construction.jpg",
+    "title": "공사 중인데, 이 길로 가도 되나요?",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

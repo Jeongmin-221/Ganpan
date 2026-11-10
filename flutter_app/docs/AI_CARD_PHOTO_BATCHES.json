@@ -1745,6 +1745,176 @@
    "cards": [
     "directions/sign/sign:construction"
    ]
+  },
+  "expression/museum": {
+   "manifestKey": "expression/museum",
+   "batch": "11",
+   "date": "2026-11-10",
+   "scene": "Ordinary Korean municipal museum exterior entrance, low-rise stone facade, glass doors and a broad physical museum sign. Trees and visitor pathway, documentary afternoon photo.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Ordinary Korean municipal museum exterior entrance, low-rise stone facade, glass doors and a broad physical museum sign. Trees and visitor pathway, documentary afternoon photo. Core Korean text VERBATIM: \"박물관\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-museum.jpg",
+   "exactKoreanText": "박물관",
+   "original": "output/imagegen/traversation/originals/expression-museum.png",
+   "originalSha256": "47d3fa62757ffa5e11032a9846d9638f05275beaec47f1a3e2faf47fa5b0e0ea",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "5ce25d1024edc6f4c92146be1e8e74e8eccda78bea58ba691b2a85bd64311516",
+   "bytes": 153520,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/expression/museum"
+   ]
+  },
+  "expression/restroom": {
+   "manifestKey": "expression/restroom",
+   "batch": "11",
+   "date": "2026-11-10",
+   "scene": "Korean public facility restroom entrance with clear physical restroom signage, male/female pictograms and real hallway context. Eye-level indoor photograph.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean public facility restroom entrance with clear physical restroom signage, male/female pictograms and real hallway context. Eye-level indoor photograph. Core Korean text VERBATIM: \"화장실\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-restroom.jpg",
+   "exactKoreanText": "화장실",
+   "original": "output/imagegen/traversation/originals/expression-restroom.png",
+   "originalSha256": "1f2a5929ce9502093206172a22103a4bf0247189dd2f2bef2717afc874caf160",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "f2479577c5fc489af9f27e3d88df1d98437b008be04730f52659d3f08fc54baf",
+   "bytes": 111612,
+   "jpegQuality": 92,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/expression/restroom"
+   ]
+  },
+  "dialogue/dialogue:directions": {
+   "manifestKey": "dialogue/dialogue:directions",
+   "batch": "11",
+   "date": "2026-11-10",
+   "scene": "At a Korean public-building forecourt, traveler asks a local who naturally points at visible entry doors. Foreground real phone shows exact entrance question, cloudy daylight.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: At a Korean public-building forecourt, traveler asks a local who naturally points at visible entry doors. Foreground real phone shows exact entrance question, cloudy daylight. Core Korean text VERBATIM: \"입구가 어디예요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-directions.jpg",
+   "exactKoreanText": "입구가 어디예요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions.png",
+   "originalSha256": "0338127b61b759bac539164fb9358b65d7da0758eb8cefaaa4913aaba0857785",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "e927d211cb0feb759d007319d830d11a331189748c3431debc86fa229560eaed",
+   "bytes": 120678,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/dialogue/dialogue:directions"
+   ]
+  },
+  "dialogue/dialogue:directions-crosswalk": {
+   "manifestKey": "dialogue/dialogue:directions-crosswalk",
+   "batch": "11",
+   "date": "2026-11-10",
+   "scene": "Korean street corner where a local points a traveler to a visible zebra crossing and pedestrian signal. Traveler phone in foreground shows exact crosswalk question.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean street corner where a local points a traveler to a visible zebra crossing and pedestrian signal. Traveler phone in foreground shows exact crosswalk question. Core Korean text VERBATIM: \"길을 건너고 싶은데, 횡단보도가 어디예요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-directions-crosswalk.jpg",
+   "exactKoreanText": "길을 건너고 싶은데, 횡단보도가 어디예요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions-crosswalk.png",
+   "originalSha256": "eafb3a359379fa53a35792b693becb89236853283d7fd8a3cd636206be3d4b85",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "289da02dadff4c3ee8d2efcc408d30beccdad10ce8deec881b2f910762b4b45b",
+   "bytes": 121734,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/dialogue/dialogue:directions-crosswalk"
+   ]
+  },
+  "dialogue/dialogue:directions-construction": {
+   "manifestKey": "dialogue/dialogue:directions-construction",
+   "batch": "11",
+   "date": "2026-11-10",
+   "scene": "Korean sidewalk blocked by repair fencing, worker points traveler toward a safe pedestrian detour. Foreground real phone displays exact construction-route question, real cones and street context.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean sidewalk blocked by repair fencing, worker points traveler toward a safe pedestrian detour. Foreground real phone displays exact construction-route question, real cones and street context. Core Korean text VERBATIM: \"공사 중인데, 이 길로 가도 되나요?\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/dialogue-dialogue-directions-construction.jpg",
+   "exactKoreanText": "공사 중인데, 이 길로 가도 되나요?",
+   "original": "output/imagegen/traversation/originals/dialogue-dialogue-directions-construction.png",
+   "originalSha256": "dc3c6c1109fc69f05ce56dc9779a1e4dd9016df963f9fb5ff0496ef79d34c312",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "7fddcf156391b5ae76047bfa6ffd41edb1b1c2d58985b1856c1f1aa31146840b",
+   "bytes": 122186,
+   "jpegQuality": 82,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "directions/dialogue/dialogue:directions-construction"
+   ]
   }
  },
  "failures": []
