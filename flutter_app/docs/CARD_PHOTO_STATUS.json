@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 82,
+  "needsGenerationCards": 72,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 75,
-  "aiGeneratedCards": 6,
-  "uniqueAiGeneratedImages": 5
+  "uniqueImagesToGenerate": 70,
+  "aiGeneratedCards": 16,
+  "uniqueAiGeneratedImages": 10
  },
  "cards": [
   {
@@ -24,14 +24,42 @@
    "korean": "포장",
    "meaning": "Takeaway / to go",
    "currentArt": "assets/signs/sign-0.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:takeaway",
     "assetPath": "assets/photos/sign-takeaway.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "포장",
     "sceneHint": "takeout coffee cups Korea cafe",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Inside a small Korean cafe by the takeaway handoff counter, paper carrier bag and two lidded cups beside a compact physical counter sign. Oblique waist-level view with real espresso machine and tiled wall beyond.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:takeaway",
+     "cafe/sign/sign:takeaway"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-takeaway.png",
+    "sha256": "40f8095823beec19340dfec4d1d9e503cc105d52c1fe0ba005adf960e1c5f622"
+   },
+   "photo": {
+    "key": "sign:takeaway",
+    "asset": "assets/photos/sign-takeaway.jpg",
+    "title": "포장",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -82,14 +110,43 @@
    "korean": "영업중",
    "meaning": "Open for business",
    "currentArt": "assets/signs/sign-2.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:open",
     "assetPath": "assets/photos/sign-open.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "영업중",
     "sceneHint": "Korean shop open sign door",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Modest Korean neighborhood restaurant glass entrance at dusk, a practical illuminated open sign inside the glass, warm tables and street reflections visible.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:open",
+     "cafe/sign/sign:open",
+     "shopping/sign/sign:open"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-open.png",
+    "sha256": "4cae6d104e4815627ef4b30d0332ab23f75e888749de6dad08b4acee6c51c74e"
+   },
+   "photo": {
+    "key": "sign:open",
+    "asset": "assets/photos/sign-open.jpg",
+    "title": "영업중",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -100,14 +157,43 @@
    "korean": "계산",
    "meaning": "Payment / checkout",
    "currentArt": "assets/signs/sign-3.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:checkout",
     "assetPath": "assets/photos/sign-checkout.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "계산",
     "sceneHint": "Korean convenience store counter",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "A small Korean convenience-store payment area with real POS screen turned away, baskets, packaged goods and a ceiling-hung payment sign. Camera from customer queue.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:checkout",
+     "cafe/sign/sign:checkout",
+     "shopping/sign/sign:checkout"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-checkout.png",
+    "sha256": "9687744dd0c31798788747a8214c0a667ce46c90c4813a9d54853ff0cf9faa8f"
+   },
+   "photo": {
+    "key": "sign:checkout",
+    "asset": "assets/photos/sign-checkout.jpg",
+    "title": "계산",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -158,14 +244,41 @@
    "korean": "매장 식사",
    "meaning": "Dine in",
    "currentArt": "assets/signs/expanded/dine-in.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:dine-in",
     "assetPath": "assets/photos/sign-dine-in.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "매장 식사",
     "sceneHint": "Korean restaurant interior tables",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Small Korean neighborhood eatery, view through open door toward two usable dining tables with metal chopsticks and water jugs; physical dine-in service notice beside door.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:dine-in"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-dine-in.png",
+    "sha256": "a85ed49d7345ad2631fdef83daf1d2882d823d77171506e4acc7df1b6d191c23"
+   },
+   "photo": {
+    "key": "sign:dine-in",
+    "asset": "assets/photos/sign-dine-in.jpg",
+    "title": "매장 식사",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -176,14 +289,41 @@
    "korean": "주문",
    "meaning": "Order here",
    "currentArt": "assets/signs/expanded/order.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:order",
     "assetPath": "assets/photos/sign-order.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "주문",
     "sceneHint": "kiosk order Korea restaurant",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean casual restaurant self-order kiosk with simple physical heading above screen, customer approach and actual kitchen pass behind. Screen details defocused.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:order"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-order.png",
+    "sha256": "41b0eaf048c555554b0a6f712a0cc112ab753e1c8e25f9564bd491d3027fb3cb"
+   },
+   "photo": {
+    "key": "sign:order",
+    "asset": "assets/photos/sign-order.jpg",
+    "title": "주문",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -307,14 +447,42 @@
    "korean": "포장",
    "meaning": "Takeaway / to go",
    "currentArt": "assets/signs/sign-0.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:takeaway",
     "assetPath": "assets/photos/sign-takeaway.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "포장",
     "sceneHint": "takeout coffee cups Korea cafe",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Inside a small Korean cafe by the takeaway handoff counter, paper carrier bag and two lidded cups beside a compact physical counter sign. Oblique waist-level view with real espresso machine and tiled wall beyond.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:takeaway",
+     "cafe/sign/sign:takeaway"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-takeaway.png",
+    "sha256": "40f8095823beec19340dfec4d1d9e503cc105d52c1fe0ba005adf960e1c5f622"
+   },
+   "photo": {
+    "key": "sign:takeaway",
+    "asset": "assets/photos/sign-takeaway.jpg",
+    "title": "포장",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -345,14 +513,43 @@
    "korean": "영업중",
    "meaning": "Open for business",
    "currentArt": "assets/signs/sign-2.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:open",
     "assetPath": "assets/photos/sign-open.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "영업중",
     "sceneHint": "Korean shop open sign door",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Modest Korean neighborhood restaurant glass entrance at dusk, a practical illuminated open sign inside the glass, warm tables and street reflections visible.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:open",
+     "cafe/sign/sign:open",
+     "shopping/sign/sign:open"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-open.png",
+    "sha256": "4cae6d104e4815627ef4b30d0332ab23f75e888749de6dad08b4acee6c51c74e"
+   },
+   "photo": {
+    "key": "sign:open",
+    "asset": "assets/photos/sign-open.jpg",
+    "title": "영업중",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -363,14 +560,43 @@
    "korean": "계산",
    "meaning": "Payment / checkout",
    "currentArt": "assets/signs/sign-3.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:checkout",
     "assetPath": "assets/photos/sign-checkout.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "계산",
     "sceneHint": "Korean convenience store counter",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "A small Korean convenience-store payment area with real POS screen turned away, baskets, packaged goods and a ceiling-hung payment sign. Camera from customer queue.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:checkout",
+     "cafe/sign/sign:checkout",
+     "shopping/sign/sign:checkout"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-checkout.png",
+    "sha256": "9687744dd0c31798788747a8214c0a667ce46c90c4813a9d54853ff0cf9faa8f"
+   },
+   "photo": {
+    "key": "sign:checkout",
+    "asset": "assets/photos/sign-checkout.jpg",
+    "title": "계산",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -902,14 +1128,43 @@
    "korean": "영업중",
    "meaning": "Open for business",
    "currentArt": "assets/signs/sign-2.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:open",
     "assetPath": "assets/photos/sign-open.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "영업중",
     "sceneHint": "Korean shop open sign door",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Modest Korean neighborhood restaurant glass entrance at dusk, a practical illuminated open sign inside the glass, warm tables and street reflections visible.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:open",
+     "cafe/sign/sign:open",
+     "shopping/sign/sign:open"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-open.png",
+    "sha256": "4cae6d104e4815627ef4b30d0332ab23f75e888749de6dad08b4acee6c51c74e"
+   },
+   "photo": {
+    "key": "sign:open",
+    "asset": "assets/photos/sign-open.jpg",
+    "title": "영업중",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -938,14 +1193,43 @@
    "korean": "계산",
    "meaning": "Payment / checkout",
    "currentArt": "assets/signs/sign-3.jpg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:checkout",
     "assetPath": "assets/photos/sign-checkout.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "계산",
     "sceneHint": "Korean convenience store counter",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "A small Korean convenience-store payment area with real POS screen turned away, baskets, packaged goods and a ceiling-hung payment sign. Camera from customer queue.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "restaurant/sign/sign:checkout",
+     "cafe/sign/sign:checkout",
+     "shopping/sign/sign:checkout"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-checkout.png",
+    "sha256": "9687744dd0c31798788747a8214c0a667ce46c90c4813a9d54853ff0cf9faa8f"
+   },
+   "photo": {
+    "key": "sign:checkout",
+    "asset": "assets/photos/sign-checkout.jpg",
+    "title": "계산",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {

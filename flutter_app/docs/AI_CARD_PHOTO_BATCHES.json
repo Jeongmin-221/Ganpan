@@ -199,6 +199,181 @@
    "cards": [
     "stay/sign/sign:hotel"
    ]
+  },
+  "sign:takeaway": {
+   "manifestKey": "sign:takeaway",
+   "batch": "02",
+   "date": "2026-11-10",
+   "scene": "Inside a small Korean cafe by the takeaway handoff counter, paper carrier bag and two lidded cups beside a compact physical counter sign. Oblique waist-level view with real espresso machine and tiled wall beyond.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Inside a small Korean cafe by the takeaway handoff counter, paper carrier bag and two lidded cups beside a compact physical counter sign. Oblique waist-level view with real espresso machine and tiled wall beyond. Core Korean text VERBATIM: \"포장\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-takeaway.jpg",
+   "exactKoreanText": "포장",
+   "original": "output/imagegen/traversation/originals/sign-takeaway.png",
+   "originalSha256": "987c58910e00d04458e438c00a6f3eff771d7afdb5d2d6e9b86f8bb16b5549d2",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "40f8095823beec19340dfec4d1d9e503cc105d52c1fe0ba005adf960e1c5f622",
+   "bytes": 117425,
+   "jpegQuality": 84,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/sign/sign:takeaway",
+    "cafe/sign/sign:takeaway"
+   ]
+  },
+  "sign:open": {
+   "manifestKey": "sign:open",
+   "batch": "02",
+   "date": "2026-11-10",
+   "scene": "Modest Korean neighborhood restaurant glass entrance at dusk, a practical illuminated open sign inside the glass, warm tables and street reflections visible.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Modest Korean neighborhood restaurant glass entrance at dusk, a practical illuminated open sign inside the glass, warm tables and street reflections visible. Core Korean text VERBATIM: \"영업중\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-open.jpg",
+   "exactKoreanText": "영업중",
+   "original": "output/imagegen/traversation/originals/sign-open.png",
+   "originalSha256": "f729a39479b87447ef415ee04df1c479964af34be99fb8821224501a08bfcdad",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "4cae6d104e4815627ef4b30d0332ab23f75e888749de6dad08b4acee6c51c74e",
+   "bytes": 116069,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/sign/sign:open",
+    "cafe/sign/sign:open",
+    "shopping/sign/sign:open"
+   ]
+  },
+  "sign:checkout": {
+   "manifestKey": "sign:checkout",
+   "batch": "02",
+   "date": "2026-11-10",
+   "scene": "A small Korean convenience-store payment area with real POS screen turned away, baskets, packaged goods and a ceiling-hung payment sign. Camera from customer queue.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: A small Korean convenience-store payment area with real POS screen turned away, baskets, packaged goods and a ceiling-hung payment sign. Camera from customer queue. Core Korean text VERBATIM: \"계산\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-checkout.jpg",
+   "exactKoreanText": "계산",
+   "original": "output/imagegen/traversation/originals/sign-checkout.png",
+   "originalSha256": "613ca944745fc813173db3467ae6c0a8afcebe86f28fc0967758df37249d4542",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "9687744dd0c31798788747a8214c0a667ce46c90c4813a9d54853ff0cf9faa8f",
+   "bytes": 114181,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/sign/sign:checkout",
+    "cafe/sign/sign:checkout",
+    "shopping/sign/sign:checkout"
+   ]
+  },
+  "sign:dine-in": {
+   "manifestKey": "sign:dine-in",
+   "batch": "02",
+   "date": "2026-11-10",
+   "scene": "Small Korean neighborhood eatery, view through open door toward two usable dining tables with metal chopsticks and water jugs; physical dine-in service notice beside door.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Small Korean neighborhood eatery, view through open door toward two usable dining tables with metal chopsticks and water jugs; physical dine-in service notice beside door. Core Korean text VERBATIM: \"매장 식사\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-dine-in.jpg",
+   "exactKoreanText": "매장 식사",
+   "original": "output/imagegen/traversation/originals/sign-dine-in.png",
+   "originalSha256": "f98c741ca492e5846d3e766ddd1757ce5a7e1a41d966443b3b130205f567b0df",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "a85ed49d7345ad2631fdef83daf1d2882d823d77171506e4acc7df1b6d191c23",
+   "bytes": 118601,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/sign/sign:dine-in"
+   ]
+  },
+  "sign:order": {
+   "manifestKey": "sign:order",
+   "batch": "02",
+   "date": "2026-11-10",
+   "scene": "Korean casual restaurant self-order kiosk with simple physical heading above screen, customer approach and actual kitchen pass behind. Screen details defocused.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean casual restaurant self-order kiosk with simple physical heading above screen, customer approach and actual kitchen pass behind. Screen details defocused. Core Korean text VERBATIM: \"주문\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-order.jpg",
+   "exactKoreanText": "주문",
+   "original": "output/imagegen/traversation/originals/sign-order.png",
+   "originalSha256": "c816df4f75c67e499f5a9f93e99be1b890363186b781a060e1ac723077fb72db",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "41b0eaf048c555554b0a6f712a0cc112ab753e1c8e25f9564bd491d3027fb3cb",
+   "bytes": 111700,
+   "jpegQuality": 88,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "restaurant/sign/sign:order"
+   ]
   }
  },
  "failures": []
