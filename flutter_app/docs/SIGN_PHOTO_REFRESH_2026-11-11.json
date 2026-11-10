@@ -18,7 +18,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-snack-shop-v2.png",
    "originalSha256": "aa43c3fa357ca5000f160db886e8794eb689b82a5c412ee085b419032e301673",
@@ -50,7 +52,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-self-service-v2.png",
    "originalSha256": "826ac1dfbf8132a99841729f0af7f650c0766975e3b425a21adcf22d42b4529e",
@@ -82,7 +86,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-cafe-v2.png",
    "originalSha256": "393a3f767787727fa5018b5da6b8e4586c3076e31cfcaebe0035027cf933e64b",
@@ -114,7 +120,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-bus-stop-v2.png",
    "originalSha256": "6847dbf5015181947ed70e585f257bfb2ea2dcf2171be5e401b88f957f923098",
@@ -146,7 +154,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-ticket-office-v2.png",
    "originalSha256": "eea5e7a44f72e78d4d8668270ef50834298f764cf68f2ba7b274139f2fdc4f92",
@@ -178,7 +188,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-elevator-v2.png",
    "originalSha256": "515169702a7ef6da1a0f616831f3d7a6b875045ab5809640830edcb681a5d7b3",
@@ -210,7 +222,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-subway-v2.png",
    "originalSha256": "bc7df0b56c2720a1ece894b29c5d050590633a410aa161690ff77272c3ed2138",
@@ -242,7 +256,9 @@
     "optimizedVisualChecked": true,
     "thumbnailRecognizable": true,
     "detailHangulReadable": true,
-    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo."
+    "note": "Source and800x600JPEG opened;400x300and110x82review sheet inspected. Thumbnail scene identification checked; small bus-stop text is intended to be read in the detail photo.",
+    "squareThumbnailRecognizable": true,
+    "thumbnailFit": "110x82 4:3 preview and110x110 centered cover crop opened and visually checked."
    },
    "original": "output/imagegen/traversation/originals/sign-transfer-v2.png",
    "originalSha256": "935fa99d6d3251c4c54d7300d92ed9b44a3b1438f9e38ed4566a4fa43e4e8e09",
