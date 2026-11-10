@@ -2425,6 +2425,176 @@
    "cards": [
     "everyday/sign/sign:lost-property"
    ]
+  },
+  "sign:police-station": {
+   "manifestKey": "sign:police-station",
+   "batch": "15",
+   "date": "2026-11-10",
+   "scene": "Korean neighborhood police-station public entrance with blue sign and familiar police emblem shape without named department, glass doors and simple patrol bicycle, ordinary urban setting.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean neighborhood police-station public entrance with blue sign and familiar police emblem shape without named department, glass doors and simple patrol bicycle, ordinary urban setting. Core Korean text VERBATIM: \"경찰서\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-police-station.jpg",
+   "exactKoreanText": "경찰서",
+   "original": "output/imagegen/traversation/originals/sign-police-station.png",
+   "originalSha256": "dac1df21cc8fa527fd13288746979081470607296c1e68c118ccebe82ceaa679",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "60a05f3740f52c4eddcaad49cddbc287ba18fed07baa73a73a46b684b263f2aa",
+   "bytes": 123682,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:police-station"
+   ]
+  },
+  "sign:hospital": {
+   "manifestKey": "sign:hospital",
+   "batch": "15",
+   "date": "2026-11-10",
+   "scene": "Small Korean neighborhood hospital entrance in mixed-use building, physical generic Korean hospital sign, glass doors and wheelchair-access ramp, ordinary daytime street environment.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Small Korean neighborhood hospital entrance in mixed-use building, physical generic Korean hospital sign, glass doors and wheelchair-access ramp, ordinary daytime street environment. Core Korean text VERBATIM: \"병원\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-hospital.jpg",
+   "exactKoreanText": "병원",
+   "original": "output/imagegen/traversation/originals/sign-hospital.png",
+   "originalSha256": "e5ce07a40e7fb9dcb3a117f3ca78815efb8e935c7f3c21264559d3b48ddee83f",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "0374bf4986b6824ee9e6a2661c100cf079521739ae5000868b32ef387f563961",
+   "bytes": 116958,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:hospital"
+   ]
+  },
+  "sign:emergency-exit": {
+   "manifestKey": "sign:emergency-exit",
+   "batch": "15",
+   "date": "2026-11-10",
+   "scene": "Korean public-building emergency exit door with correct green running-person exit pictogram and physical Korean label, tiled hallway and heavy door push bar, practical fluorescent light.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean public-building emergency exit door with correct green running-person exit pictogram and physical Korean label, tiled hallway and heavy door push bar, practical fluorescent light. Core Korean text VERBATIM: \"비상구\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-emergency-exit.jpg",
+   "exactKoreanText": "비상구",
+   "original": "output/imagegen/traversation/originals/sign-emergency-exit.png",
+   "originalSha256": "6cedcf1e1035819a816d203a445b28300dea27603a3bdca4c413faafb6508768",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "ac8bf8d66a999aa017a8547971fd9a14ba913a152f3512eaabc537429deed03f",
+   "bytes": 115061,
+   "jpegQuality": 86,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:emergency-exit"
+   ]
+  },
+  "sign:no-smoking": {
+   "manifestKey": "sign:no-smoking",
+   "batch": "15",
+   "date": "2026-11-10",
+   "scene": "Korean everyday street outside public-building entrance with physical no-smoking plaque, familiar crossed cigarette pictogram and exact Korean wording. Real stone wall and doorway, daylight.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Korean everyday street outside public-building entrance with physical no-smoking plaque, familiar crossed cigarette pictogram and exact Korean wording. Real stone wall and doorway, daylight. Core Korean text VERBATIM: \"금연\". Preserve every Hangul syllable, spacing and punctuation exactly. The core words must be a believable physical sign integrated into the actual place, large, sharp and readable in a small thumbnail; show surrounding architecture and travel context. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/sign-no-smoking.jpg",
+   "exactKoreanText": "금연",
+   "original": "output/imagegen/traversation/originals/sign-no-smoking.png",
+   "originalSha256": "b2c78162e0c7bb1f65db48f610446242418eb55cebf958c5e40082f6868a80ae",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "2bda64d1a77982d04e79c66f8f58d0c6f7e6333dc6d76ffae20d1db74e635770",
+   "bytes": 133026,
+   "jpegQuality": 76,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/sign/sign:no-smoking"
+   ]
+  },
+  "expression/hello": {
+   "manifestKey": "expression/hello",
+   "batch": "15",
+   "date": "2026-11-10",
+   "scene": "Ordinary Korean neighborhood guesthouse reception where a host gives a slight natural greeting bow to arriving traveler. Traveler's actual phone on counter shows exact Korean greeting, warm morning light.",
+   "prompt": "Use case: photorealistic-natural. Create ONE full-frame landscape 4:3 documentary camera photograph for a Korean travel learning card. Scene: Ordinary Korean neighborhood guesthouse reception where a host gives a slight natural greeting bow to arriving traveler. Traveler's actual phone on counter shows exact Korean greeting, warm morning light. Core Korean text VERBATIM: \"안녕하세요\". Preserve every Hangul syllable, spacing and punctuation exactly. If text appears on the specified real phone, paper or label, it must be naturally part of that surface with correct perspective, sharp readable Korean, no speech bubbles or overlaid subtitles. The real-world activity or object must convey the phrase even at thumbnail size. Authentic everyday South Korea; realistic materials, subtle wear, believable human anatomy if present, natural camera perspective, restrained color, real natural or practical lighting and shadows. Main subject and Korean text crop-safe near the central area. Any other signage or product writing must be excluded, turned away, or optically blurred so no gibberish is readable. Fictional educational AI example, no named real business or recognizable person. Avoid cartoon, anime, vector, illustration, CGI, game render, floating sign, flat text overlay, unnaturally pristine promotional scene, logos, watermark and collage. Candid side view: people engage with each other, never pose or look into the camera; do not hold a phone out toward the viewer. Use a new ordinary location appropriate to this scene, not the setting from earlier images.",
+   "review": {
+    "sourceVisualChecked": true,
+    "koreanExact": true,
+    "meaningMatches": true,
+    "photorealistic": true,
+    "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+    "optimizedVisualChecked": true,
+    "thumbnailRecognizable": true
+   },
+   "assetPath": "assets/photos/expression-hello.jpg",
+   "exactKoreanText": "안녕하세요",
+   "original": "output/imagegen/traversation/originals/expression-hello.png",
+   "originalSha256": "d1b6d7f4bb7f9b6d39e7221671b73b354e4a83d6a5c2cea37c7e3fcc71d479e6",
+   "originalSize": [
+    1448,
+    1086
+   ],
+   "sha256": "eed5f5dbab2043e8212e2a694d8a81389a2a2df42d2a2a3347540fdbcba1c605",
+   "bytes": 119463,
+   "jpegQuality": 80,
+   "size": [
+    800,
+    600
+   ],
+   "cards": [
+    "everyday/expression/hello"
+   ]
   }
  },
  "failures": []

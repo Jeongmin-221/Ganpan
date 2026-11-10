@@ -9,11 +9,11 @@
   "totalCards": 115,
   "realPhotoCards": 22,
   "realPhotoViaLinkedSignCards": 5,
-  "needsGenerationCards": 10,
+  "needsGenerationCards": 5,
   "uniquePhotos": 18,
-  "uniqueImagesToGenerate": 10,
-  "aiGeneratedCards": 78,
-  "uniqueAiGeneratedImages": 70
+  "uniqueImagesToGenerate": 5,
+  "aiGeneratedCards": 83,
+  "uniqueAiGeneratedImages": 75
  },
  "cards": [
   {
@@ -4108,14 +4108,41 @@
    "korean": "경찰서",
    "meaning": "Police station",
    "currentArt": "assets/signs/expanded/police-station.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:police-station",
     "assetPath": "assets/photos/sign-police-station.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "경찰서",
     "sceneHint": "police station Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean neighborhood police-station public entrance with blue sign and familiar police emblem shape without named department, glass doors and simple patrol bicycle, ordinary urban setting.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:police-station"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-police-station.png",
+    "sha256": "60a05f3740f52c4eddcaad49cddbc287ba18fed07baa73a73a46b684b263f2aa"
+   },
+   "photo": {
+    "key": "sign:police-station",
+    "asset": "assets/photos/sign-police-station.jpg",
+    "title": "경찰서",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4126,14 +4153,41 @@
    "korean": "병원",
    "meaning": "Hospital",
    "currentArt": "assets/signs/expanded/hospital.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:hospital",
     "assetPath": "assets/photos/sign-hospital.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "병원",
     "sceneHint": "hospital Seoul",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Small Korean neighborhood hospital entrance in mixed-use building, physical generic Korean hospital sign, glass doors and wheelchair-access ramp, ordinary daytime street environment.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:hospital"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-hospital.png",
+    "sha256": "0374bf4986b6824ee9e6a2661c100cf079521739ae5000868b32ef387f563961"
+   },
+   "photo": {
+    "key": "sign:hospital",
+    "asset": "assets/photos/sign-hospital.jpg",
+    "title": "병원",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4144,14 +4198,41 @@
    "korean": "비상구",
    "meaning": "Emergency exit",
    "currentArt": "assets/signs/expanded/emergency-exit.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:emergency-exit",
     "assetPath": "assets/photos/sign-emergency-exit.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "비상구",
     "sceneHint": "emergency exit sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean public-building emergency exit door with correct green running-person exit pictogram and physical Korean label, tiled hallway and heavy door push bar, practical fluorescent light.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:emergency-exit"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-emergency-exit.png",
+    "sha256": "ac8bf8d66a999aa017a8547971fd9a14ba913a152f3512eaabc537429deed03f"
+   },
+   "photo": {
+    "key": "sign:emergency-exit",
+    "asset": "assets/photos/sign-emergency-exit.jpg",
+    "title": "비상구",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4162,14 +4243,41 @@
    "korean": "금연",
    "meaning": "No smoking",
    "currentArt": "assets/signs/expanded/no-smoking.svg",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "sign:no-smoking",
     "assetPath": "assets/photos/sign-no-smoking.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "금연",
     "sceneHint": "no smoking sign Korea",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Korean everyday street outside public-building entrance with physical no-smoking plaque, familiar crossed cigarette pictogram and exact Korean wording. Real stone wall and doorway, daylight.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/sign/sign:no-smoking"
+    ],
+    "original": "output/imagegen/traversation/originals/sign-no-smoking.png",
+    "sha256": "2bda64d1a77982d04e79c66f8f58d0c6f7e6333dc6d76ffae20d1db74e635770"
+   },
+   "photo": {
+    "key": "sign:no-smoking",
+    "asset": "assets/photos/sign-no-smoking.jpg",
+    "title": "금연",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
@@ -4179,14 +4287,41 @@
    "contentId": "hello",
    "korean": "안녕하세요",
    "meaning": "Hello",
-   "status": "needs_generation",
+   "status": "ai_generated",
    "generation": {
     "manifestKey": "expression/hello",
     "assetPath": "assets/photos/expression-hello.jpg",
     "size": "800x600 JPEG (4:3), under 200 KB",
     "exactKoreanText": "안녕하세요",
     "sceneHint": "Hello",
-    "label": "AI-generated example (must stay marked as AI in the app)"
+    "label": "AI-generated example (must stay marked as AI in the app)",
+    "method": "Codex built-in image_gen.imagegen (no external API key)",
+    "promptSummary": "Ordinary Korean neighborhood guesthouse reception where a host gives a slight natural greeting bow to arriving traveler. Traveler's actual phone on counter shows exact Korean greeting, warm morning light.",
+    "review": {
+     "sourceVisualChecked": true,
+     "koreanExact": true,
+     "meaningMatches": true,
+     "photorealistic": true,
+     "notes": "Core Korean text visually read against the original card; real-world activity, perspective and physical text placement checked.",
+     "optimizedVisualChecked": true,
+     "thumbnailRecognizable": true
+    },
+    "sharedWith": [
+     "everyday/expression/hello"
+    ],
+    "original": "output/imagegen/traversation/originals/expression-hello.png",
+    "sha256": "eed5f5dbab2043e8212e2a694d8a81389a2a2df42d2a2a3347540fdbcba1c605"
+   },
+   "photo": {
+    "key": "expression/hello",
+    "asset": "assets/photos/expression-hello.jpg",
+    "title": "안녕하세요",
+    "author": "OpenAI image generation",
+    "license": "AI-generated",
+    "licenseUrl": "https://openai.com/policies/row-terms-of-use/",
+    "source": "https://openai.com/policies/row-terms-of-use/",
+    "aiGenerated": true,
+    "changes": "Resized/cropped to 800x600 JPEG."
    }
   },
   {
