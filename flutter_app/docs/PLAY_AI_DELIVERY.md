@@ -59,6 +59,22 @@ APK builds (`flutter build apk`) never contain the pack. Release signing still
 uses the debug key (`android/app/build.gradle.kts`); a Play upload needs the
 real upload key first.
 
+`ai-delivery` brings `asset-delivery` → `androidx.work:work-runtime`, whose
+manifest registers `androidx.work.WorkManagerInitializer` with
+`androidx.startup`. That class must be in the APK's dex or the app crashes
+before Flutter starts. On 2026-11-11 an incremental debug build reused stale
+merged dex and shipped exactly that (see
+`docs/DEVICE_QA_SIGN_CURRICULUM_2026-11-11.md` in the repository root). The
+dependency setup is correct; check every APK before installing it:
+
+```
+python tool/check_apk_assets.py <apk>      # Flutter assets
+python tool/check_apk_packaging.py <apk>   # manifest classes exist in dex
+```
+
+If the packaging check fails, rebuild that output (`flutter clean` or remove
+`build/app`) and check again; do not install the failing APK.
+
 ## Verification status
 
 Verified here: Dart analysis, unit/widget tests with fake providers
